@@ -5,7 +5,6 @@ var verbsFirst = []Verb{
 	{Name: "altkv"},
 	{Name: "bar", Flags: []string{
 		"fields -f %s",
-		"low --lo %s",
 		"high --hi %s",
 	}},
 	{Name: "bootstrap", Flags: []string{
@@ -15,7 +14,6 @@ var verbsFirst = []Verb{
 	{Name: "bootstrap-ci", Flags: []string{
 		"fields -f %s",
 		"statistics -a %s",
-		"group-by -g %s",
 		"confidence -c %s",
 		"seed main --seed %s",
 	}},
@@ -29,16 +27,12 @@ var verbsFirst = []Verb{
 	}},
 	{Name: "cat", Flags: []string{
 		"number -n",
-		"number-name -N %s",
-		"start --start %s",
-		"group-by -g %s",
 		"file-name --filename",
 		"delimiter main --ifs %s",
 		"implicit-header main --implicit-csv-header",
 		"decompress -",
 		"output-delimiter main --ofs %s",
 		"pair-separator main --ips %s",
-		"output-pair-separator main --ops %s",
 		"repeat-delimiter main --repifs",
 		"line-ending main --ors %s",
 		"headerless-output main --headerless-csv-output",
@@ -47,29 +41,21 @@ var verbsFirst = []Verb{
 		"quote-all main --quote-all",
 		"skip-comments main --skip-comments",
 		"text-values main -S",
-		"octal main -O",
 		"number-format main --ofmt %s",
 		"nesting-separator main --flatsep %s",
-		"no-flatten main --no-auto-flatten",
 		"no-unflatten main --no-auto-unflatten",
 	}},
 	{Name: "check", Flags: []string{
 		"max-errors -n %s",
 	}},
-	{Name: "clean-whitespace", Flags: []string{
-		"keys-only -k",
-		"values-only -v",
-	}},
+	{Name: "clean-whitespace"},
 	{Name: "count", Flags: []string{
 		"group-by -g %s",
 		"distinct-only -n",
-		"count-name -o %s",
 	}},
 	{Name: "count-distinct", Flags: []string{
 		"fields -f %s",
-		"exclude -x %s",
 		"distinct-only -n",
-		"separate -u",
 	}},
 	{Name: "count-similar", Flags: []string{
 		"group-by -g %s",
@@ -82,7 +68,6 @@ var verbsFirst = []Verb{
 	}},
 	{Name: "decimate", Flags: []string{
 		"every -n %s",
-		"group-by -g %s",
 	}},
 	{Name: "describe", Flags: []string{
 		"max-values -n %s",
@@ -98,7 +83,6 @@ var verbsFirst = []Verb{
 	{Name: "filter", Args: 1, Flags: []string{
 		"invert -x",
 		"define -s %s",
-		"seed main --seed %s",
 	}},
 	{Name: "flatten", Flags: []string{
 		"fields -f %s",
@@ -106,7 +90,6 @@ var verbsFirst = []Verb{
 	{Name: "format-values", Flags: []string{
 		"integer-format -i %s",
 		"float-format -f %s",
-		"text-format -s %s",
 	}},
 	{Name: "fraction", Flags: []string{
 		"fields -f %s",

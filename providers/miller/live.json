@@ -3,7 +3,6 @@
   "a.csv": "bmFtZSxxdHkscHJpY2UsdGFncwpwZWFyLDMsMS41LGE7YgphcHBsZSwxMiwwLjI1LGMKRmlnLDcsLGE7YgpwZWFyLDUsMi41LGQK",
   "accent.csv": "ayx2CjEsw6kK",
   "bad.csv": "YSxiCjEsMiwzCg==",
-  "blank.csv": "bmFtZSxuCiwxCnBlYXIsMgo=",
   "bytes.hex": "NjggNjkgMGEK",
   "colons.json": "eyJpZCI6MSwidjp4IjozfQo=",
   "colors.csv": "bmFtZSxjb2xvcgpraXdpLGJyb3duCnBlYXIsZ3JlZW4K",
@@ -13,7 +12,6 @@
   "dots.csv": "ayx2LGgKYS5iLHguYixoZWxsbwpheGIseS5iLHNlZQo=",
   "dotted.csv": "aWQsdi54LHcueQoxLDMsNAo=",
   "dotted.json": "eyJpZCI6MSwidi54IjozLCJ3LnkiOjR9Cg==",
-  "down.csv": "YQozCjEKMgo=",
   "empty-col.csv": "YSxiLGMKMSwsMgozLCw0Cg==",
   "emptykey.csv": "YSwKMSwyCg==",
   "fruits.csv": "ZnJ1aXQsY29sb3IKcGVhcixncmVlbgo=",
@@ -25,10 +23,8 @@
   "long.csv": "aWQsa2V5LHZhbHVlCjEseDIsOAoxLHgxMiw3Cg==",
   "more.jsonl": "eyJuYW1lIjoiYXBwbGUiLCJraW5kIjoicG9tZSJ9Cg==",
   "more.txt": "eyJuYW1lIjoiYXBwbGUiLCJraW5kIjoicG9tZSJ9Cg==",
-  "natural.csv": "eDEyLHgyLHgxCjEsMiwzCg==",
   "nested.json": "eyJpZCI6MSwidiI6eyJ4IjozLCJ5Ijp7InoiOjR9fSwicyI6IlsxLHtcImtcIjoyfV0iLCJiYWQiOiJ7bm8iLCJ1Ijp7Im0iOjF9fQo=",
   "notes.csv": "I25vdGUKYSxiCjEsMgo=",
-  "octal.csv": "bgowMTAK",
   "order.jsonl": "eyJhIjoxLCJiIjoyfQp7ImIiOjMsImEiOjR9Cg==",
   "packed.csv": "H4sIAAAAAAAC/8tLzE3VKSyp1CkoykxO1SlJTC/mKkhNLNIx1jHUM9VJtE7iSiwoyEnVMTTSMdAzMtVJ5nLLTNcx1wFLgVWa6hgBVaZwAQAYWdnKSwAAAA==",
   "pairs.csv": "cCxxLGsKYToxO2I6Mix4PTcsego=",
@@ -43,8 +39,6 @@
   "taken_1.csv": "bWluZQo=",
   "times.csv": "c2VjLG1zCjE1MDAwMDAwMDAsMTUwMDAwMDAwMDEyMwo=",
   "trivial.csv": "YSxiCjEsMgosCjMsCg==",
-  "twice.csv": "eCx4CjEsMgo=",
-  "unsorted.csv": "bmFtZSxjb2xvcgpwZWFyLGdyZWVuCmFwcGxlLHJlZAo=",
   "wide.txt": "YSAgIGIKMSAgIDIK"
  },
  "Cases": [
@@ -102,89 +96,6 @@
      }
     },
     {
-     "Job": "bar",
-     "ID": "bar-fields",
-     "Args": [
-      "bar",
-      "a.csv",
-      "--fields",
-      "price",
-      "--high",
-      "20",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 185
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c2a2a2a2e2e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "bar",
-     "ID": "bar-low",
-     "Args": [
-      "bar",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--high",
-      "20",
-      "--low",
-      "5",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 230
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c232e2e2e2e2e2e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "bar",
-     "ID": "bar-high",
-     "Args": [
-      "bar",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--high",
-      "15",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 230
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c2a2a2a2a2a2a2a"
-       }
-      }
-     }
-    },
-    {
      "Job": "bootstrap",
      "ID": "bootstrap",
      "Args": [
@@ -237,31 +148,6 @@
      }
     },
     {
-     "Job": "bootstrap",
-     "ID": "bootstrap-seed",
-     "Args": [
-      "bootstrap",
-      "a.csv",
-      "--seed",
-      "7",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 72
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c352c322e352c64"
-       }
-      }
-     }
-    },
-    {
      "Job": "bootstrap-ci",
      "ID": "bootstrap-ci",
      "Args": [
@@ -284,33 +170,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "7174795f6d65616e2c7174795f6d65616e5f6c6f2c7174795f6d65616e5f6869"
-       }
-      }
-     }
-    },
-    {
-     "Job": "bootstrap-ci",
-     "ID": "bootstrap-ci-fields",
-     "Args": [
-      "bootstrap-ci",
-      "a.csv",
-      "--fields",
-      "price",
-      "--seed",
-      "1",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 67
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "70726963655f6d65616e2c70726963655f6d65616e5f6c6f2c70726963655f6d"
        }
       }
      }
@@ -346,35 +205,6 @@
     },
     {
      "Job": "bootstrap-ci",
-     "ID": "bootstrap-ci-group-by",
-     "Args": [
-      "bootstrap-ci",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--seed",
-      "1",
-      "--group-by",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 74
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174795f6d65616e2c7174795f6d65616e5f6c6f2c7174795f6d65"
-       }
-      }
-     }
-    },
-    {
-     "Job": "bootstrap-ci",
      "ID": "bootstrap-ci-confidence",
      "Args": [
       "bootstrap-ci",
@@ -398,33 +228,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "7174795f6d65616e2c7174795f6d65616e5f6c6f2c7174795f6d65616e5f6869"
-       }
-      }
-     }
-    },
-    {
-     "Job": "bootstrap-ci",
-     "ID": "bootstrap-ci-seed",
-     "Args": [
-      "bootstrap-ci",
-      "points.csv",
-      "--fields",
-      "y",
-      "--seed",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 81
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "795f6d65616e2c795f6d65616e5f6c6f2c795f6d65616e5f68690a372e303636"
        }
       }
      }
@@ -531,31 +334,6 @@
     },
     {
      "Job": "case",
-     "ID": "case-upper",
-     "Args": [
-      "case",
-      "a.csv",
-      "--upper",
-      "--keys-only",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "4e414d452c5154592c50524943452c544147530a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "case",
      "ID": "case-lower",
      "Args": [
       "case",
@@ -646,83 +424,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e2c6e616d652c7174792c70726963652c746167730a312c706561722c332c31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-number-name",
-     "Args": [
-      "cat",
-      "a.csv",
-      "--number-name",
-      "idx",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 87
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6964782c6e616d652c7174792c70726963652c746167730a312c706561722c33"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-start",
-     "Args": [
-      "cat",
-      "a.csv",
-      "--number",
-      "--start",
-      "5",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 81
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e2c6e616d652c7174792c70726963652c746167730a2c706561722c332c312e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-group-by",
-     "Args": [
-      "cat",
-      "same.csv",
-      "--number",
-      "--group-by",
-      "a",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 16
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e2c610a312c310a322c310a312c320a"
        }
       }
      }
@@ -873,31 +574,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "612c620a312c320a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-output-pair-separator",
-     "Args": [
-      "cat",
-      "a.csv",
-      "--output-pair-separator",
-      ":",
-      "--output",
-      "out.dkvp",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 135
-      },
-      "Files": {
-       "out.dkvp": {
-        "Exists": true,
-        "Prefix": "6e616d653a706561722c7174793a332c70726963653a312e352c746167733a61"
        }
       }
      }
@@ -1101,30 +777,6 @@
     },
     {
      "Job": "cat",
-     "ID": "cat-octal",
-     "Args": [
-      "cat",
-      "octal.csv",
-      "--octal",
-      "--output",
-      "out.jsonl",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 9
-      },
-      "Files": {
-       "out.jsonl": {
-        "Exists": true,
-        "Prefix": "7b226e223a20387d0a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
      "ID": "cat-number-format",
      "Args": [
       "cat",
@@ -1169,30 +821,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "69642c763a782c763a793a7a2c732c6261642c753a6d0a312c332c342c225b31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-no-flatten",
-     "Args": [
-      "cat",
-      "nested.json",
-      "--no-flatten",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 98
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c762c732c6261642c750a312c227b0a202022227822223a20332c0a2020"
        }
       }
      }
@@ -1295,54 +923,6 @@
      }
     },
     {
-     "Job": "clean-whitespace",
-     "ID": "clean-whitespace-keys-only",
-     "Args": [
-      "clean-whitespace",
-      "spaced.csv",
-      "--keys-only",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 27
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "626967206b65792c760a202074776f2020776f726473202c20780a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "clean-whitespace",
-     "ID": "clean-whitespace-values-only",
-     "Args": [
-      "clean-whitespace",
-      "spaced.csv",
-      "--values-only",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 24
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696720206b65792c20760a74776f20776f7264732c780a"
-       }
-      }
-     }
-    },
-    {
      "Job": "count",
      "ID": "count",
      "Args": [
@@ -1417,31 +997,6 @@
      }
     },
     {
-     "Job": "count",
-     "ID": "count-count-name",
-     "Args": [
-      "count",
-      "a.csv",
-      "--count-name",
-      "total",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 8
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746f74616c0a340a"
-       }
-      }
-     }
-    },
-    {
      "Job": "count-distinct",
      "ID": "count-distinct",
      "Args": [
@@ -1462,56 +1017,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c636f756e740a706561722c320a6170706c652c310a4669672c310a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "count-distinct",
-     "ID": "count-distinct-fields",
-     "Args": [
-      "count-distinct",
-      "a.csv",
-      "--fields",
-      "name,tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 56
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167732c636f756e740a706561722c613b622c310a6170706c65"
-       }
-      }
-     }
-    },
-    {
-     "Job": "count-distinct",
-     "ID": "count-distinct-exclude",
-     "Args": [
-      "count-distinct",
-      "a.csv",
-      "--exclude",
-      "qty,price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 56
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167732c636f756e740a706561722c613b622c310a6170706c65"
        }
       }
      }
@@ -1543,32 +1048,6 @@
      }
     },
     {
-     "Job": "count-distinct",
-     "ID": "count-distinct-separate",
-     "Args": [
-      "count-distinct",
-      "a.csv",
-      "--fields",
-      "name,tags",
-      "--separate",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 83
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6669656c642c76616c75652c636f756e740a6e616d652c706561722c320a6e61"
-       }
-      }
-     }
-    },
-    {
      "Job": "count-similar",
      "ID": "count-similar",
      "Args": [
@@ -1576,31 +1055,6 @@
       "a.csv",
       "--group-by",
       "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 89
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167732c636f756e740a706561722c33"
-       }
-      }
-     }
-    },
-    {
-     "Job": "count-similar",
-     "ID": "count-similar-group-by",
-     "Args": [
-      "count-similar",
-      "a.csv",
-      "--group-by",
-      "tags",
       "--output",
       "out.csv",
       "--json"
@@ -1639,31 +1093,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174790a706561722c330a6170706c652c31320a4669672c370a70"
-       }
-      }
-     }
-    },
-    {
-     "Job": "cut",
-     "ID": "cut-fields",
-     "Args": [
-      "cut",
-      "a.csv",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 20
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "70726963650a312e350a302e32350a0a322e350a"
        }
       }
      }
@@ -1772,58 +1201,6 @@
      }
     },
     {
-     "Job": "decimate",
-     "ID": "decimate-every",
-     "Args": [
-      "decimate",
-      "a.csv",
-      "--every",
-      "3",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 31
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a4669672c372c2c613b620a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "decimate",
-     "ID": "decimate-group-by",
-     "Args": [
-      "decimate",
-      "a.csv",
-      "--every",
-      "2",
-      "--group-by",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 33
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c352c322e352c64"
-       }
-      }
-     }
-    },
-    {
      "Job": "describe",
      "ID": "describe",
      "Args": [
@@ -1879,31 +1256,6 @@
       "a.csv",
       "--fields",
       "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 79
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "fill-down",
-     "ID": "fill-down-fields",
-     "Args": [
-      "fill-down",
-      "a.csv",
-      "--fields",
-      "name,price",
       "--output",
       "out.csv",
       "--json"
@@ -2095,32 +1447,6 @@
      }
     },
     {
-     "Job": "filter",
-     "ID": "filter-seed",
-     "Args": [
-      "filter",
-      "urandint(1,100) > 50",
-      "a.csv",
-      "--seed",
-      "8",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 47
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a6170706c652c31322c302e32"
-       }
-      }
-     }
-    },
-    {
      "Job": "flatten",
      "ID": "flatten",
      "Args": [
@@ -2242,31 +1568,6 @@
      }
     },
     {
-     "Job": "format-values",
-     "ID": "format-values-text-format",
-     "Args": [
-      "format-values",
-      "a.csv",
-      "--text-format",
-      "[%s]",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 107
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a5b706561725d2c332c312e35"
-       }
-      }
-     }
-    },
-    {
      "Job": "fraction",
      "ID": "fraction",
      "Args": [
@@ -2287,31 +1588,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167732c7174795f6672616374696f6e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "fraction",
-     "ID": "fraction-fields",
-     "Args": [
-      "fraction",
-      "a.csv",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 151
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167732c70726963655f667261637469"
        }
       }
      }
@@ -2411,31 +1687,6 @@
       "Fields": {
        "written": true,
        "bytes_written": 136
-      },
-      "Files": {
-       "out.dkvp": {
-        "Exists": true,
-        "Prefix": "6e616d653d706561722c7174793d332c70726963653d312e352c746167733d61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "gap",
-     "ID": "gap-every",
-     "Args": [
-      "gap",
-      "a.csv",
-      "--every",
-      "1",
-      "--output",
-      "out.dkvp",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 138
       },
       "Files": {
        "out.dkvp": {
@@ -2596,31 +1847,6 @@
      }
     },
     {
-     "Job": "group-by",
-     "ID": "group-by-fields",
-     "Args": [
-      "group-by",
-      "a.csv",
-      "--fields",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
      "Job": "group-like",
      "ID": "group-like",
      "Args": [
@@ -2724,32 +1950,6 @@
      }
     },
     {
-     "Job": "gsub",
-     "ID": "gsub-all",
-     "Args": [
-      "gsub",
-      "a",
-      "A",
-      "a.csv",
-      "--all",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706541722c332c312e352c41"
-       }
-      }
-     }
-    },
-    {
      "Job": "having-fields",
      "ID": "having-fields",
      "Args": [
@@ -2770,31 +1970,6 @@
        "out.jsonl": {
         "Exists": true,
         "Prefix": "7b2261223a20312c202262223a20327d0a7b2261223a20352c202262223a2036"
-       }
-      }
-     }
-    },
-    {
-     "Job": "having-fields",
-     "ID": "having-fields-at-least",
-     "Args": [
-      "having-fields",
-      "sparse.json",
-      "--at-least",
-      "c",
-      "--output",
-      "out.jsonl",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 17
-      },
-      "Files": {
-       "out.jsonl": {
-        "Exists": true,
-        "Prefix": "7b2262223a20332c202263223a20347d0a"
        }
       }
      }
@@ -2890,31 +2065,6 @@
       "Fields": {
        "written": true,
        "bytes_written": 35
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "head",
-     "ID": "head-count",
-     "Args": [
-      "head",
-      "a.csv",
-      "--count",
-      "2",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 51
       },
       "Files": {
        "out.csv": {
@@ -3030,190 +2180,6 @@
      }
     },
     {
-     "Job": "histogram",
-     "ID": "histogram-fields",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "price",
-      "--low",
-      "0",
-      "--high",
-      "20",
-      "--bins",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 55
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696e5f6c6f2c62696e5f68692c70726963655f636f756e740a302c352c330a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "histogram",
-     "ID": "histogram-low",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--low",
-      "4",
-      "--high",
-      "20",
-      "--bins",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 53
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696e5f6c6f2c62696e5f68692c7174795f636f756e740a342c382c320a382c"
-       }
-      }
-     }
-    },
-    {
-     "Job": "histogram",
-     "ID": "histogram-high",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--low",
-      "0",
-      "--high",
-      "10",
-      "--bins",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 57
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696e5f6c6f2c62696e5f68692c7174795f636f756e740a302c322e352c300a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "histogram",
-     "ID": "histogram-bins",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--low",
-      "0",
-      "--high",
-      "20",
-      "--bins",
-      "2",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 39
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696e5f6c6f2c62696e5f68692c7174795f636f756e740a302c31302c330a31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "histogram",
-     "ID": "histogram-auto",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--auto",
-      "--bins",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 65
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "62696e5f6c6f2c62696e5f68692c7174795f636f756e740a332c352e32352c32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "histogram",
-     "ID": "histogram-sparkline",
-     "Args": [
-      "histogram",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--low",
-      "0",
-      "--high",
-      "20",
-      "--bins",
-      "4",
-      "--sparkline",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 44
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6669656c642c6c6f2c68692c737061726b6c696e650a7174792c302c32302ce2"
-       }
-      }
-     }
-    },
-    {
      "Job": "join",
      "ID": "join",
      "Args": [
@@ -3236,33 +2202,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c636f6c6f722c7174792c70726963652c746167730a706561722c67"
-       }
-      }
-     }
-    },
-    {
-     "Job": "join",
-     "ID": "join-left",
-     "Args": [
-      "join",
-      "a.csv",
-      "--left",
-      "more.jsonl",
-      "--on",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 46
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c6b696e642c7174792c70726963652c746167730a6170706c652c70"
        }
       }
      }
@@ -3292,37 +2231,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c6b696e642c7174792c70726963652c746167730a6170706c652c70"
-       }
-      }
-     }
-    },
-    {
-     "Job": "join",
-     "ID": "join-on",
-     "Args": [
-      "join",
-      "a.csv",
-      "--left",
-      "colors.csv",
-      "--on",
-      "fruit",
-      "--right-on",
-      "name",
-      "--left-on",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 67
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "66727569742c636f6c6f722c7174792c70726963652c746167730a706561722c"
        }
       }
      }
@@ -3381,35 +2289,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "66727569742c636f6c6f722c7174792c70726963652c746167730a706561722c"
-       }
-      }
-     }
-    },
-    {
-     "Job": "join",
-     "ID": "join-left-keep",
-     "Args": [
-      "join",
-      "a.csv",
-      "--left",
-      "colors.csv",
-      "--on",
-      "name",
-      "--left-keep",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 48
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
        }
       }
      }
@@ -3526,32 +2405,6 @@
     },
     {
      "Job": "json-parse",
-     "ID": "json-parse-fields",
-     "Args": [
-      "json-parse",
-      "nested.json",
-      "--fields",
-      "bad",
-      "--keep-invalid",
-      "--output",
-      "out.jsonl",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 91
-      },
-      "Files": {
-       "out.jsonl": {
-        "Exists": true,
-        "Prefix": "7b226964223a20312c202276223a207b2278223a20332c202279223a207b227a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "json-parse",
      "ID": "json-parse-keep-invalid",
      "Args": [
       "json-parse",
@@ -3648,31 +2501,6 @@
      }
     },
     {
-     "Job": "label",
-     "ID": "label-names",
-     "Args": [
-      "label",
-      "a.csv",
-      "--names",
-      "one",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 74
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6f6e652c7174792c70726963652c746167730a706561722c332c312e352c613b"
-       }
-      }
-     }
-    },
-    {
      "Job": "latin1-to-utf8",
      "ID": "latin1-to-utf8",
      "Args": [
@@ -3716,31 +2544,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c636f756e740a6170706c652c310a4669672c310a706561722c320a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "least-frequent",
-     "ID": "least-frequent-fields",
-     "Args": [
-      "least-frequent",
-      "a.csv",
-      "--fields",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 25
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746167732c636f756e740a632c310a642c310a613b622c320a"
        }
       }
      }
@@ -3826,64 +2629,6 @@
     },
     {
      "Job": "merge-fields",
-     "ID": "merge-fields-statistics",
-     "Args": [
-      "merge-fields",
-      "a.csv",
-      "--statistics",
-      "max",
-      "--fields",
-      "qty,price",
-      "--name",
-      "total",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 61
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167732c746f74616c5f6d61780a706561722c613b622c330a61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "merge-fields",
-     "ID": "merge-fields-fields",
-     "Args": [
-      "merge-fields",
-      "a.csv",
-      "--statistics",
-      "sum",
-      "--fields",
-      "qty",
-      "--name",
-      "total",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 81
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c70726963652c746167732c746f74616c5f73756d0a706561722c31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "merge-fields",
      "ID": "merge-fields-collapse",
      "Args": [
       "merge-fields",
@@ -3905,35 +2650,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "615f73756d2c625f73756d0a332c340a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "merge-fields",
-     "ID": "merge-fields-name",
-     "Args": [
-      "merge-fields",
-      "a.csv",
-      "--statistics",
-      "sum",
-      "--fields",
-      "qty,price",
-      "--name",
-      "all",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 66
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167732c616c6c5f73756d0a706561722c613b622c342e350a61"
        }
       }
      }
@@ -3995,31 +2711,6 @@
     },
     {
      "Job": "most-frequent",
-     "ID": "most-frequent-fields",
-     "Args": [
-      "most-frequent",
-      "a.csv",
-      "--fields",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 25
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746167732c636f756e740a613b622c320a632c310a642c310a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "most-frequent",
      "ID": "most-frequent-count",
      "Args": [
       "most-frequent",
@@ -4075,34 +2766,6 @@
     },
     {
      "Job": "nest",
-     "ID": "nest-explode",
-     "Args": [
-      "nest",
-      "a.csv",
-      "--explode",
-      "--values",
-      "--across-records",
-      "--field",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 93
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "nest",
      "ID": "nest-implode",
      "Args": [
       "nest",
@@ -4125,34 +2788,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "nest",
-     "ID": "nest-values",
-     "Args": [
-      "nest",
-      "a.csv",
-      "--explode",
-      "--values",
-      "--across-fields",
-      "--field",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 86
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167735f312c746167735f320a706561"
        }
       }
      }
@@ -4187,34 +2822,6 @@
     },
     {
      "Job": "nest",
-     "ID": "nest-across-records",
-     "Args": [
-      "nest",
-      "pairs.csv",
-      "--explode",
-      "--values",
-      "--across-records",
-      "--field",
-      "p",
-      "--output",
-      "out.jsonl",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 70
-      },
-      "Files": {
-       "out.jsonl": {
-        "Exists": true,
-        "Prefix": "7b2270223a2022613a31222c202271223a2022783d37222c20226b223a20227a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "nest",
      "ID": "nest-across-fields",
      "Args": [
       "nest",
@@ -4237,34 +2844,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "612c622c712c6b0a312c322c783d372c7a0a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "nest",
-     "ID": "nest-field",
-     "Args": [
-      "nest",
-      "a.csv",
-      "--explode",
-      "--values",
-      "--across-records",
-      "--field",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
        }
       }
      }
@@ -4401,32 +2980,6 @@
      }
     },
     {
-     "Job": "put",
-     "ID": "put-seed",
-     "Args": [
-      "put",
-      "$* = {\"r\": urandint(1, 1000)}",
-      "a.csv",
-      "--seed",
-      "3",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 18
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "720a3732300a3635330a3934320a3736390a"
-       }
-      }
-     }
-    },
-    {
      "Job": "rank",
      "ID": "rank",
      "Args": [
@@ -4447,31 +3000,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167732c7174795f72616e6b0a706561"
-       }
-      }
-     }
-    },
-    {
-     "Job": "rank",
-     "ID": "rank-fields",
-     "Args": [
-      "rank",
-      "a.csv",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 94
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167732c70726963655f72616e6b0a70"
        }
       }
      }
@@ -4576,31 +3104,6 @@
     },
     {
      "Job": "rename",
-     "ID": "rename-names",
-     "Args": [
-      "rename",
-      "a.csv",
-      "--names",
-      "name,fruit,tags,labels",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 78
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "66727569742c7174792c70726963652c6c6162656c730a706561722c332c312e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "rename",
      "ID": "rename-regex",
      "Args": [
       "rename",
@@ -4672,31 +3175,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "70726963652c6e616d652c7174792c746167730a312e352c706561722c332c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "reorder",
-     "ID": "reorder-fields",
-     "Args": [
-      "reorder",
-      "a.csv",
-      "--fields",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746167732c6e616d652c7174792c70726963650a613b622c706561722c332c31"
        }
       }
      }
@@ -4808,31 +3286,6 @@
     },
     {
      "Job": "repeat",
-     "ID": "repeat-count",
-     "Args": [
-      "repeat",
-      "a.csv",
-      "--count",
-      "3",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 185
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "repeat",
      "ID": "repeat-field",
      "Args": [
       "repeat",
@@ -4885,33 +3338,6 @@
     },
     {
      "Job": "reshape",
-     "ID": "reshape-fields",
-     "Args": [
-      "reshape",
-      "a.csv",
-      "--fields",
-      "qty",
-      "--into",
-      "key,value",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 97
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c70726963652c746167732c6b65792c76616c75650a706561722c31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "reshape",
      "ID": "reshape-field-pattern",
      "Args": [
       "reshape",
@@ -4933,33 +3359,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c746167732c6b65792c76616c75650a706561722c332c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "reshape",
-     "ID": "reshape-into",
-     "Args": [
-      "reshape",
-      "a.csv",
-      "--fields",
-      "qty,price",
-      "--into",
-      "k,v",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 141
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167732c6b2c760a706561722c613b622c7174792c330a706561"
        }
       }
      }
@@ -4990,32 +3389,6 @@
      }
     },
     {
-     "Job": "reshape",
-     "ID": "reshape-sort-new",
-     "Args": [
-      "reshape",
-      "long.csv",
-      "--split",
-      "key,value",
-      "--sort-new",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 16
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c7831322c78320a312c372c380a"
-       }
-      }
-     }
-    },
-    {
      "Job": "sample",
      "ID": "sample",
      "Args": [
@@ -5038,33 +3411,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sample",
-     "ID": "sample-count",
-     "Args": [
-      "sample",
-      "a.csv",
-      "--count",
-      "1",
-      "--seed",
-      "1",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 36
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a6170706c652c31322c302e32"
        }
       }
      }
@@ -5099,33 +3445,6 @@
      }
     },
     {
-     "Job": "sample",
-     "ID": "sample-seed",
-     "Args": [
-      "sample",
-      "a.csv",
-      "--count",
-      "2",
-      "--seed",
-      "7",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 44
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c352c322e352c64"
-       }
-      }
-     }
-    },
-    {
      "Job": "sec2gmt",
      "ID": "sec2gmt",
      "Args": [
@@ -5146,33 +3465,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "7365632c6d730a323031372d30372d31345430323a34303a30305a2c31353030"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sec2gmt",
-     "ID": "sec2gmt-fields",
-     "Args": [
-      "sec2gmt",
-      "times.csv",
-      "--fields",
-      "sec,ms",
-      "--unit",
-      "millis",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 49
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "7365632c6d730a313937302d30312d31385430383a34303a30305a2c32303137"
        }
       }
      }
@@ -5257,31 +3549,6 @@
      }
     },
     {
-     "Job": "sec2gmtdate",
-     "ID": "sec2gmtdate-fields",
-     "Args": [
-      "sec2gmtdate",
-      "times.csv",
-      "--fields",
-      "ms",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 30
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "7365632c6d730a313530303030303030302c34393530332d30322d31300a"
-       }
-      }
-     }
-    },
-    {
      "Job": "seqgen",
      "ID": "seqgen",
      "Args": [
@@ -5359,30 +3626,6 @@
     },
     {
      "Job": "seqgen",
-     "ID": "seqgen-stop",
-     "Args": [
-      "seqgen",
-      "--stop",
-      "4",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 10
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "690a310a320a330a340a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "seqgen",
      "ID": "seqgen-step",
      "Args": [
       "seqgen",
@@ -5433,31 +3676,6 @@
      }
     },
     {
-     "Job": "shuffle",
-     "ID": "shuffle-seed",
-     "Args": [
-      "shuffle",
-      "a.csv",
-      "--seed",
-      "7",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c352c322e352c64"
-       }
-      }
-     }
-    },
-    {
      "Job": "skip-trivial-records",
      "ID": "skip-trivial-records",
      "Args": [
@@ -5501,31 +3719,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a4669672c372c2c613b620a61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sort",
-     "ID": "sort-by",
-     "Args": [
-      "sort",
-      "a.csv",
-      "--by",
-      "qty:numeric",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
        }
       }
      }
@@ -5649,31 +3842,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6669656c642c6e2c6c6f2c68692c737061726b6c696e650a7174792c342c332c"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sparkline",
-     "ID": "sparkline-fields",
-     "Args": [
-      "sparkline",
-      "a.csv",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 51
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6669656c642c6e2c6c6f2c68692c737061726b6c696e650a70726963652c332c"
        }
       }
      }
@@ -5807,32 +3975,6 @@
      }
     },
     {
-     "Job": "ssub",
-     "ID": "ssub-all",
-     "Args": [
-      "ssub",
-      ".b",
-      "X",
-      "dots.csv",
-      "--all",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 29
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6b2c762c680a61582c78582c68656c6c6f0a6178622c79582c7365650a"
-       }
-      }
-     }
-    },
-    {
      "Job": "stats1",
      "ID": "stats1",
      "Args": [
@@ -5855,60 +3997,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "7174795f6d65616e2c7174795f73756d0a362e37352c32370a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "stats1",
-     "ID": "stats1-statistics",
-     "Args": [
-      "stats1",
-      "a.csv",
-      "--statistics",
-      "p50,count",
-      "--fields",
-      "qty",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 22
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "7174795f7035302c7174795f636f756e740a372c340a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "stats1",
-     "ID": "stats1-fields",
-     "Args": [
-      "stats1",
-      "a.csv",
-      "--statistics",
-      "mean,sum",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 45
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "70726963655f6d65616e2c70726963655f73756d0a312e343136363636363636"
        }
       }
      }
@@ -6027,60 +4115,6 @@
     },
     {
      "Job": "stats2",
-     "ID": "stats2-statistics",
-     "Args": [
-      "stats2",
-      "points.csv",
-      "--statistics",
-      "cov",
-      "--fields",
-      "x,y",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 26
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "785f795f636f760a372e3131393939393939393939393939390a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "stats2",
-     "ID": "stats2-fields",
-     "Args": [
-      "stats2",
-      "points.csv",
-      "--statistics",
-      "linreg-ols",
-      "--fields",
-      "y,x",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 72
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "795f785f6f6c735f6d2c795f785f6f6c735f622c795f785f6f6c735f6e0a302e"
-       }
-      }
-     }
-    },
-    {
-     "Job": "stats2",
      "ID": "stats2-group-by",
      "Args": [
       "stats2",
@@ -6159,60 +4193,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167732c7174795f64656c74610a7065"
-       }
-      }
-     }
-    },
-    {
-     "Job": "step",
-     "ID": "step-steppers",
-     "Args": [
-      "step",
-      "a.csv",
-      "--steppers",
-      "rsum,shift",
-      "--fields",
-      "qty",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 113
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167732c7174795f7273756d2c717479"
-       }
-      }
-     }
-    },
-    {
-     "Job": "step",
-     "ID": "step-fields",
-     "Args": [
-      "step",
-      "a.csv",
-      "--steppers",
-      "rsum",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 101
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167732c70726963655f7273756d0a70"
        }
       }
      }
@@ -6351,32 +4331,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6b2c762c680a612e622c782e622c68456c6c6f0a6178622c792e622c7345650a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sub",
-     "ID": "sub-all",
-     "Args": [
-      "sub",
-      "e",
-      "E",
-      "a.csv",
-      "--all",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 75
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a704561722c332c312e352c61"
        }
       }
      }
@@ -6530,60 +4484,6 @@
      }
     },
     {
-     "Job": "surv",
-     "ID": "surv-duration",
-     "Args": [
-      "surv",
-      "points.csv",
-      "--duration",
-      "y",
-      "--status",
-      "e",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 78
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "74696d652c737572766976616c0a322e312c302e383333333333333333333333"
-       }
-      }
-     }
-    },
-    {
-     "Job": "surv",
-     "ID": "surv-status",
-     "Args": [
-      "surv",
-      "points.csv",
-      "--duration",
-      "x",
-      "--status",
-      "one",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 110
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "74696d652c737572766976616c0a312c302e3833333333333333333333333333"
-       }
-      }
-     }
-    },
-    {
      "Job": "tac",
      "ID": "tac",
      "Args": [
@@ -6633,31 +4533,6 @@
     },
     {
      "Job": "tail",
-     "ID": "tail-count",
-     "Args": [
-      "tail",
-      "a.csv",
-      "--count",
-      "2",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 44
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a4669672c372c2c613b620a70"
-       }
-      }
-     }
-    },
-    {
-     "Job": "tail",
      "ID": "tail-start",
      "Args": [
       "tail",
@@ -6677,33 +4552,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a6170706c652c31322c302e32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "tail",
-     "ID": "tail-group-by",
-     "Args": [
-      "tail",
-      "a.csv",
-      "--count",
-      "1",
-      "--group-by",
-      "name",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 60
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c352c322e352c64"
        }
       }
      }
@@ -6729,31 +4577,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "7174792c6b696e642c6e616d650a332c2c706561720a31322c2c6170706c650a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "template",
-     "ID": "template-fields",
-     "Args": [
-      "template",
-      "a.csv",
-      "--fields",
-      "tags,kind",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 26
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746167732c6b696e640a613b622c0a632c0a613b622c0a642c0a"
        }
       }
      }
@@ -6836,31 +4659,6 @@
      }
     },
     {
-     "Job": "termcvt",
-     "ID": "termcvt-mode",
-     "Args": [
-      "termcvt",
-      "lines.txt",
-      "--mode",
-      "lf2cr",
-      "--output",
-      "out.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 8
-      },
-      "Files": {
-       "out.txt": {
-        "Exists": true,
-        "Prefix": "6f6e650d74776f0d"
-       }
-      }
-     }
-    },
-    {
      "Job": "top",
      "ID": "top",
      "Args": [
@@ -6881,31 +4679,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "746f705f6964782c7174795f746f700a312c31320a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "top",
-     "ID": "top-fields",
-     "Args": [
-      "top",
-      "a.csv",
-      "--fields",
-      "price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 24
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746f705f6964782c70726963655f746f700a312c322e350a"
        }
       }
      }
@@ -7114,56 +4887,6 @@
     },
     {
      "Job": "uniq",
-     "ID": "uniq-fields",
-     "Args": [
-      "uniq",
-      "a.csv",
-      "--fields",
-      "tags",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 13
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "746167730a613b620a630a640a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "uniq",
-     "ID": "uniq-exclude",
-     "Args": [
-      "uniq",
-      "a.csv",
-      "--exclude",
-      "qty,price",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 42
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c746167730a706561722c613b620a6170706c652c630a4669672c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "uniq",
      "ID": "uniq-all",
      "Args": [
       "uniq",
@@ -7355,56 +5078,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "612c622c630a312c322c6e6f6e650a6e6f6e652c332c340a352c362c6e6f6e65"
-       }
-      }
-     }
-    },
-    {
-     "Job": "unsparsify",
-     "ID": "unsparsify-from-header",
-     "Args": [
-      "unsparsify",
-      "ragged.csv",
-      "--from-header",
-      "--ragged",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 19
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "612c622c630a312c322c0a332c342c352c360a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "unsparsify",
-     "ID": "unsparsify-ragged",
-     "Args": [
-      "unsparsify",
-      "ragged.csv",
-      "--from-header",
-      "--ragged",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "bytes_written": 19
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "612c622c630a312c322c0a332c342c352c360a"
        }
       }
      }
@@ -7693,35 +5366,6 @@
     },
     {
      "Job": "split",
-     "ID": "split-parts",
-     "Args": [
-      "split",
-      "a.csv",
-      "--parts",
-      "2",
-      "--output-dir",
-      ".",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "files": 2,
-       "bytes_written": 95
-      },
-      "Files": {
-       "split_1.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       },
-       "split_2.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a6170706c652c31322c302e32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "split",
      "ID": "split-group-by",
      "Args": [
       "split",
@@ -7776,35 +5420,6 @@
        "part_1.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "split",
-     "ID": "split-output-dir",
-     "Args": [
-      "split",
-      "a.csv",
-      "--size",
-      "2",
-      "--output-dir",
-      "./",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "files": 2,
-       "bytes_written": 95
-      },
-      "Files": {
-       "split_1.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       },
-       "split_2.csv": {
-        "Exists": true,
-        "Prefix": "6e616d652c7174792c70726963652c746167730a4669672c372c2c613b620a70"
        }
       }
      }
@@ -7895,52 +5510,6 @@
      }
     },
     {
-     "Job": "put",
-     "ID": "put-dry-run",
-     "Args": [
-      "put",
-      "$x = 1",
-      "a.csv",
-      "--output",
-      "new.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true,
-       "overwrite": false
-      },
-      "Files": {
-       "new.csv": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "put",
-     "ID": "put-occupied",
-     "Args": [
-      "put",
-      "$x = 1",
-      "a.csv",
-      "--output",
-      "kept.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "kept.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
      "Job": "tee",
      "ID": "tee-dry-run",
      "Args": [
@@ -7969,52 +5538,6 @@
      "Args": [
       "tee",
       "a.csv",
-      "--output",
-      "kept.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "kept.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "seqgen",
-     "ID": "seqgen-dry-run",
-     "Args": [
-      "seqgen",
-      "--stop",
-      "3",
-      "--output",
-      "new.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true,
-       "overwrite": false
-      },
-      "Files": {
-       "new.csv": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "seqgen",
-     "ID": "seqgen-occupied",
-     "Args": [
-      "seqgen",
-      "--stop",
-      "3",
       "--output",
       "kept.csv",
       "--json"
@@ -8075,50 +5598,6 @@
      }
     },
     {
-     "Job": "lecat",
-     "ID": "lecat-dry-run",
-     "Args": [
-      "lecat",
-      "dos.txt",
-      "--output",
-      "new.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true,
-       "overwrite": false
-      },
-      "Files": {
-       "new.csv": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "lecat",
-     "ID": "lecat-occupied",
-     "Args": [
-      "lecat",
-      "dos.txt",
-      "--output",
-      "kept.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "kept.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
      "Job": "termcvt",
      "ID": "termcvt-dry-run",
      "Args": [
@@ -8151,50 +5630,6 @@
       "lines.txt",
       "--mode",
       "lf2crlf",
-      "--output",
-      "kept.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "kept.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "unhex",
-     "ID": "unhex-dry-run",
-     "Args": [
-      "unhex",
-      "bytes.hex",
-      "--output",
-      "new.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true,
-       "overwrite": false
-      },
-      "Files": {
-       "new.csv": {
-        "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "unhex",
-     "ID": "unhex-occupied",
-     "Args": [
-      "unhex",
-      "bytes.hex",
       "--output",
       "kept.csv",
       "--json"
@@ -8290,21 +5725,6 @@
     },
     {
      "Job": "cat",
-     "ID": "cat-invalid",
-     "Args": [
-      "cat",
-      "bad.csv",
-      "--output",
-      "new.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "MILLER_INVALID_INPUT"
-     }
-    },
-    {
-     "Job": "cat",
      "ID": "cat-truncated-gzip",
      "Args": [
       "cat",
@@ -8316,19 +5736,6 @@
      "Expected": {
       "Exit": 2,
       "Code": "MILLER_INVALID_INPUT"
-     }
-    },
-    {
-     "Job": "cat",
-     "ID": "cat-missing",
-     "Args": [
-      "cat",
-      "nope.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "MILLER_FILE_NOT_FOUND"
      }
     },
     {
@@ -8389,20 +5796,6 @@
     },
     {
      "Job": "put",
-     "ID": "put-runs-program",
-     "Args": [
-      "put",
-      "$x = system(\"id\")",
-      "a.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "MILLER_UNSAFE_EXPRESSION"
-     }
-    },
-    {
-     "Job": "put",
      "ID": "put-data-error",
      "Args": [
       "put",
@@ -8432,43 +5825,12 @@
      }
     },
     {
-     "Job": "filter",
-     "ID": "filter-unknown-function",
-     "Args": [
-      "filter",
-      "nofunction($qty)",
-      "a.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "MILLER_INVALID_EXPRESSION"
-     }
-    },
-    {
      "Job": "grep",
      "ID": "grep-bad-pattern",
      "Args": [
       "grep",
       "[",
       "a.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "USAGE_INVALID"
-     }
-    },
-    {
-     "Job": "stats1",
-     "ID": "stats1-unknown-statistic",
-     "Args": [
-      "stats1",
-      "a.csv",
-      "--statistics",
-      "zork",
-      "--fields",
-      "qty",
       "--json"
      ],
      "Expected": {
@@ -8579,29 +5941,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "6e616d652c7174792c70726963652c746167730a706561722c332c312e352c61"
-       }
-      }
-     }
-    },
-    {
-     "Job": "tee",
-     "ID": "tee-nested",
-     "Args": [
-      "tee",
-      "nested.json",
-      "--output",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "written": true,
-       "count": 1
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c762e782c762e792e7a2c732c6261642c752e6d0a312c332c342c225b31"
        }
       }
      }

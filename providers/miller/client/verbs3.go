@@ -66,7 +66,6 @@ var verbsThird = []Verb{
 	{Name: "tail", Flags: []string{
 		"count -n %s",
 		"start -n +%s",
-		"group-by -g %s",
 	}},
 	{Name: "tee"},
 	{Name: "template", Flags: []string{
@@ -90,7 +89,6 @@ var verbsThird = []Verb{
 	{Name: "unhex", Aux: true},
 	{Name: "uniq", Flags: []string{
 		"fields -g %s",
-		"exclude -x %s",
 		"all -a",
 		"counts -c",
 		"distinct-only -n",
@@ -101,8 +99,6 @@ var verbsThird = []Verb{
 	{Name: "unsparsify", Flags: []string{
 		"fields -f %s",
 		"fill --fill-with %s",
-		"from-header --from-header",
-		"ragged main --allow-ragged-csv-input",
 	}},
 	{Name: "utf8-to-latin1"},
 }

@@ -80,7 +80,7 @@ read = "termcvt --lf2crlf on a file without a last line feed, and unhex on a wro
 
 [[facts]]
 kind = "inference"
-statement = "Scope: one command runs one verb. Chains with then stay out, because a caller can pass the output file of one command to the next. Special reading and writing options belong to ncly miller cat alone. These options stay out as low-level tuning: colors, profiling, batches, legacy flags, regular expression separators, prepipe commands, and variants of a verb that another command or put covers."
+statement = "Scope: one command runs one verb. Chains with then stay out, because a caller can pass the output file of one command to the next. Special reading and writing options belong to ncly miller cat alone. These options stay out as low-level tuning: colors, profiling, batches, legacy flags, regular expression separators, prepipe commands, .mlrrc profiles, and variants of a verb that another command, a second run, or put covers. An option that the plain call of a verb always needs, such as -f of cut, belongs to the operation, and its assertion proves it. The live proof has 2 minutes for every assertion of the provider, and each exposed option needs one, so rare options stay out until a user asks for them."
 
 [[facts]]
 kind = "inference"

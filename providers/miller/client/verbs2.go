@@ -10,8 +10,6 @@ var verbsSecond = []Verb{
 		"low --lo %s",
 		"high --hi %s",
 		"bins --nbins %s",
-		"auto --auto",
-		"sparkline -s",
 	}},
 	{Name: "join", Flags: []string{
 		"left -f %s",
@@ -19,7 +17,6 @@ var verbsSecond = []Verb{
 		"on -j %s",
 		"left-on -l %s",
 		"right-on -r %s",
-		"left-keep --lk %s",
 		"unpaired-only --np",
 		"unpaired-left --ul",
 		"unpaired-right --ur",
@@ -66,7 +63,6 @@ var verbsSecond = []Verb{
 		"quiet -q",
 		"define -s %s",
 		"timezone main --tz %s",
-		"seed main --seed %s",
 	}},
 	{Name: "rank", Flags: []string{
 		"fields -f %s",
@@ -94,7 +90,6 @@ var verbsSecond = []Verb{
 		"field-pattern -r %s",
 		"into -o %s",
 		"split -s %s",
-		"sort-new -S",
 	}},
 	{Name: "sample", Flags: []string{
 		"count -k %s",

@@ -43,6 +43,7 @@ func TestRefusals(t *testing.T) {
 		{"data error", breaks("mlr: data error at NR=1 FNR=1 FILENAME=in.csv"), "step", flags{"steppers": "delta", "fields": "a", "output": "out.csv"}, []string{"in.csv"}, client.CodeDataError},
 		{"wrong option", breaks(`mlr grep: invalid regex "["`), "grep", flags{"output": "out.csv"}, []string{"[", "in.csv"}, contract.UsageInvalid},
 		{"wrong expression", breaks("mlr: function name not found: f"), "put", flags{"output": "out.csv"}, []string{"f(1)", "in.csv"}, client.CodeInvalidExpression},
+		{"wrong statement", breaks("mlr: unlashed-emit node types must be local variables, field names, oosvars, or maps; got int_literal"), "put", flags{"output": "out.csv"}, []string{"emit 3", "in.csv"}, client.CodeInvalidExpression},
 		{"no result", "exit 0", "filter", flags{"output": "out.csv"}, []string{"false", "in.csv"}, client.CodeEmptyOutput},
 		{"Latin-1 as JSON", `printf '[{"a":"\351"}]\n'`, "cat", flags{"output": "out.json"}, []string{"in.csv"}, client.CodeNotUTF8},
 		{"wrong order", table, "sort", flags{"by": "a:zork", "output": "out.csv"}, []string{"in.csv"}, contract.UsageInvalid},

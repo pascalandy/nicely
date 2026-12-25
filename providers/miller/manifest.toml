@@ -83,7 +83,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller bar"
@@ -97,7 +97,6 @@ args = [
 ]
 flags = [
   { name = "fields", value = "fields", required = true, summary = "miller.flag.fields" },
-  { name = "low", value = "number", type = "number", summary = "miller.flag.low" },
   { name = "high", value = "number", type = "number", summary = "miller.flag.high" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
@@ -107,7 +106,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller bootstrap"
@@ -130,7 +129,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller bootstrap-ci"
@@ -145,7 +144,6 @@ args = [
 flags = [
   { name = "fields", value = "fields", required = true, summary = "miller.flag.bootstrap_ci.fields" },
   { name = "statistics", value = "text", summary = "miller.flag.statistics" },
-  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
   { name = "confidence", value = "number", type = "number", summary = "miller.flag.confidence" },
   { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
   { name = "from", value = "format", summary = "miller.flag.from" },
@@ -156,7 +154,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller case"
@@ -184,7 +182,7 @@ flag_groups = [{ flags = ["upper", "lower", "title"], min = 1, max = 1 }, { flag
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller cat"
@@ -198,16 +196,12 @@ args = [
 ]
 flags = [
   { name = "number", summary = "miller.flag.number" },
-  { name = "number-name", value = "text", summary = "miller.flag.number_name" },
-  { name = "start", value = "number", type = "integer", summary = "miller.flag.start" },
-  { name = "group-by", value = "fields", summary = "miller.flag.cat.group_by" },
   { name = "file-name", summary = "miller.flag.file_name" },
   { name = "delimiter", value = "text", summary = "miller.flag.delimiter" },
   { name = "implicit-header", summary = "miller.flag.implicit_header" },
   { name = "decompress", value = "choice", values = ["gzip", "bzip2", "zlib"], summary = "miller.flag.decompress" },
   { name = "output-delimiter", value = "text", summary = "miller.flag.output_delimiter" },
   { name = "pair-separator", value = "text", summary = "miller.flag.pair_separator" },
-  { name = "output-pair-separator", value = "text", summary = "miller.flag.output_pair_separator" },
   { name = "repeat-delimiter", summary = "miller.flag.repeat_delimiter" },
   { name = "line-ending", value = "choice", values = ["lf", "crlf"], summary = "miller.flag.line_ending" },
   { name = "headerless-output", summary = "miller.flag.headerless_output" },
@@ -216,10 +210,8 @@ flags = [
   { name = "quote-all", summary = "miller.flag.quote_all" },
   { name = "skip-comments", summary = "miller.flag.skip_comments" },
   { name = "text-values", summary = "miller.flag.text_values" },
-  { name = "octal", summary = "miller.flag.octal" },
   { name = "number-format", value = "text", summary = "miller.flag.number_format" },
   { name = "nesting-separator", value = "text", summary = "miller.flag.nesting_separator" },
-  { name = "no-flatten", summary = "miller.flag.no_flatten" },
   { name = "no-unflatten", summary = "miller.flag.no_unflatten" },
   { name = "from", value = "format", values = ["csv", "csvlite", "tsv", "tsvlite", "json", "jsonl", "yaml", "dkvp", "dkvpx", "nidx", "xtab", "pprint", "box", "markdown", "dcf", "recutils", "asv", "usv"], summary = "miller.flag.from" },
   { name = "to", value = "format", values = ["csv", "csvlite", "tsv", "tsvlite", "json", "jsonl", "yaml", "dkvp", "dkvpx", "nidx", "xtab", "pprint", "box", "markdown", "dcf", "recutils", "asv", "usv"], summary = "miller.flag.to" },
@@ -229,7 +221,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller check"
@@ -266,18 +258,15 @@ args = [
   { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
 ]
 flags = [
-  { name = "keys-only", summary = "miller.flag.keys_only" },
-  { name = "values-only", summary = "miller.flag.values_only" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
   { name = "force", shorthand = "f", summary = "miller.flag.force" },
 ]
-flag_groups = [{ flags = ["keys-only", "values-only"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller count"
@@ -292,7 +281,6 @@ args = [
 flags = [
   { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
   { name = "distinct-only", summary = "miller.flag.distinct_only" },
-  { name = "count-name", value = "text", summary = "miller.flag.count_name" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -301,7 +289,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller count-distinct"
@@ -314,20 +302,17 @@ args = [
   { name = "input", required = true, variadic = true, summary = "miller.arg.input" },
 ]
 flags = [
-  { name = "fields", value = "fields", summary = "miller.flag.count_distinct.fields" },
-  { name = "exclude", value = "fields", summary = "miller.flag.exclude" },
+  { name = "fields", value = "fields", required = true, summary = "miller.flag.count_distinct.fields" },
   { name = "distinct-only", summary = "miller.flag.count_distinct.distinct_only" },
-  { name = "separate", summary = "miller.flag.separate" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
   { name = "force", shorthand = "f", summary = "miller.flag.force" },
 ]
-flag_groups = [{ flags = ["fields", "exclude"], min = 1, max = 1 }, { flags = ["distinct-only", "separate"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller count-similar"
@@ -349,7 +334,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller cut"
@@ -374,7 +359,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller decimate"
@@ -388,7 +373,6 @@ args = [
 ]
 flags = [
   { name = "every", value = "number", type = "integer", summary = "miller.flag.every" },
-  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -397,7 +381,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller describe"
@@ -419,7 +403,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller fill-down"
@@ -444,7 +428,7 @@ flag_groups = [{ flags = ["fields", "all"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller fill-empty"
@@ -466,7 +450,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller filter"
@@ -482,7 +466,6 @@ args = [
 flags = [
   { name = "invert", summary = "miller.flag.invert" },
   { name = "define", value = "name-value", variadic = true, summary = "miller.flag.define" },
-  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -491,7 +474,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller flatten"
@@ -513,7 +496,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller format-values"
@@ -528,7 +511,6 @@ args = [
 flags = [
   { name = "integer-format", value = "text", summary = "miller.flag.integer_format" },
   { name = "float-format", value = "text", summary = "miller.flag.float_format" },
-  { name = "text-format", value = "text", summary = "miller.flag.text_format" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -537,7 +519,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller fraction"
@@ -562,7 +544,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller gap"
@@ -586,7 +568,7 @@ flag_groups = [{ flags = ["every", "group-by"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller grep"
@@ -611,7 +593,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller group-by"
@@ -633,7 +615,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller group-like"
@@ -654,7 +636,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller gsub"
@@ -681,7 +663,7 @@ flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller having-fields"
@@ -707,7 +689,7 @@ flag_groups = [{ flags = ["at-least", "which-are", "at-most", "any-matching"], m
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller head"
@@ -730,7 +712,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller hex"
@@ -750,7 +732,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, lines = { type = "array", items = { type = "string" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller histogram"
@@ -764,11 +746,9 @@ args = [
 ]
 flags = [
   { name = "fields", value = "fields", required = true, summary = "miller.flag.histogram.fields" },
-  { name = "low", value = "number", type = "number", summary = "miller.flag.histogram.low" },
+  { name = "low", value = "number", type = "number", summary = "miller.flag.low" },
   { name = "high", value = "number", type = "number", summary = "miller.flag.histogram.high" },
   { name = "bins", value = "number", type = "integer", summary = "miller.flag.bins" },
-  { name = "auto", summary = "miller.flag.auto" },
-  { name = "sparkline", summary = "miller.flag.sparkline" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -777,7 +757,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller join"
@@ -795,7 +775,6 @@ flags = [
   { name = "on", value = "fields", required = true, summary = "miller.flag.on" },
   { name = "left-on", value = "fields", summary = "miller.flag.left_on" },
   { name = "right-on", value = "fields", summary = "miller.flag.right_on" },
-  { name = "left-keep", value = "fields", summary = "miller.flag.left_keep" },
   { name = "unpaired-only", summary = "miller.flag.unpaired_only" },
   { name = "unpaired-left", summary = "miller.flag.unpaired_left" },
   { name = "unpaired-right", summary = "miller.flag.unpaired_right" },
@@ -807,7 +786,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller json-parse"
@@ -830,7 +809,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller json-stringify"
@@ -852,7 +831,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller label"
@@ -874,7 +853,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller latin1-to-utf8"
@@ -895,7 +874,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller least-frequent"
@@ -918,7 +897,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller lecat"
@@ -937,7 +916,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, lines = { type = "array", items = { type = "string" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller merge-fields"
@@ -964,7 +943,7 @@ flag_groups = [{ flags = ["fields", "collapse"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller most-frequent"
@@ -987,7 +966,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller nest"
@@ -1017,7 +996,7 @@ flag_groups = [{ flags = ["explode", "implode"], min = 1, max = 1 }, { flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller nothing"
@@ -1038,7 +1017,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller put"
@@ -1055,7 +1034,6 @@ flags = [
   { name = "quiet", summary = "miller.flag.quiet" },
   { name = "define", value = "name-value", variadic = true, summary = "miller.flag.define" },
   { name = "timezone", value = "text", summary = "miller.flag.timezone" },
-  { name = "seed", value = "number", type = "integer", summary = "miller.flag.seed" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -1064,7 +1042,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller rank"
@@ -1087,7 +1065,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller regularize"
@@ -1108,7 +1086,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller remove-empty-columns"
@@ -1129,7 +1107,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller rename"
@@ -1153,7 +1131,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller reorder"
@@ -1179,7 +1157,7 @@ flag_groups = [{ flags = ["end", "before", "after"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller repeat"
@@ -1203,7 +1181,7 @@ flag_groups = [{ flags = ["count", "field"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller reshape"
@@ -1220,7 +1198,6 @@ flags = [
   { name = "field-pattern", value = "text", variadic = true, summary = "miller.flag.reshape.field_pattern" },
   { name = "into", value = "text", summary = "miller.flag.into" },
   { name = "split", value = "text", summary = "miller.flag.split" },
-  { name = "sort-new", summary = "miller.flag.sort_new" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -1230,7 +1207,7 @@ flag_groups = [{ flags = ["fields", "field-pattern", "split"], min = 1, max = 1 
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sample"
@@ -1254,7 +1231,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sec2gmt"
@@ -1278,7 +1255,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sec2gmtdate"
@@ -1300,7 +1277,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller seqgen"
@@ -1311,7 +1288,7 @@ modes = { dry_run = true }
 requires = { bins = ["mlr"] }
 flags = [
   { name = "name", value = "text", summary = "miller.flag.seqgen.name" },
-  { name = "start", value = "number", type = "number", summary = "miller.flag.seqgen.start" },
+  { name = "start", value = "number", type = "number", summary = "miller.flag.start" },
   { name = "stop", value = "number", type = "number", required = true, summary = "miller.flag.stop" },
   { name = "step", value = "number", type = "number", summary = "miller.flag.step" },
   { name = "to", value = "format", summary = "miller.flag.to" },
@@ -1321,7 +1298,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller shuffle"
@@ -1343,7 +1320,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller skip-trivial-records"
@@ -1364,7 +1341,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sort"
@@ -1387,7 +1364,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sort-within-records"
@@ -1411,7 +1388,7 @@ flag_groups = [{ flags = ["field-pattern", "recursive"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sparkline"
@@ -1433,7 +1410,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sparsify"
@@ -1455,7 +1432,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller split"
@@ -1481,7 +1458,7 @@ flag_groups = [{ flags = ["size", "parts", "group-by"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "outputs", "files", "bytes_written"], properties = { inputs = { type = "array", items = { type = "string" } }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes_written"], properties = { path = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } } } }, files = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "outputs", "files", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, outputs = { type = "array" }, files = { type = "integer" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "outputs", "files", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller ssub"
@@ -1508,7 +1485,7 @@ flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller stats1"
@@ -1535,7 +1512,7 @@ flag_groups = [{ flags = ["fields", "field-pattern"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller stats2"
@@ -1560,7 +1537,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller step"
@@ -1585,7 +1562,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller sub"
@@ -1612,7 +1589,7 @@ flag_groups = [{ flags = ["fields", "field-pattern", "all"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller summary"
@@ -1626,7 +1603,7 @@ args = [
 ]
 flags = [
   { name = "statistics", value = "text", summary = "miller.flag.summary.statistics" },
-  { name = "exclude", value = "fields", summary = "miller.flag.summary.exclude" },
+  { name = "exclude", value = "fields", summary = "miller.flag.exclude" },
   { name = "all", summary = "miller.flag.summary.all" },
   { name = "transpose", summary = "miller.flag.transpose" },
   { name = "from", value = "format", summary = "miller.flag.from" },
@@ -1638,7 +1615,7 @@ flag_groups = [{ flags = ["statistics", "exclude", "all"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller surv"
@@ -1661,7 +1638,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller tac"
@@ -1682,7 +1659,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller tail"
@@ -1697,7 +1674,6 @@ args = [
 flags = [
   { name = "count", value = "number", type = "integer", summary = "miller.flag.tail.count" },
   { name = "start", value = "number", type = "integer", summary = "miller.flag.tail.start" },
-  { name = "group-by", value = "fields", summary = "miller.flag.group_by" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -1707,7 +1683,7 @@ flag_groups = [{ flags = ["count", "start"], min = 0, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller tee"
@@ -1728,7 +1704,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written", "output", "bytes_written", "records", "count"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller template"
@@ -1753,7 +1729,7 @@ flag_groups = [{ flags = ["fields", "template-file"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller termcvt"
@@ -1773,7 +1749,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written", "output", "bytes_written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller top"
@@ -1799,7 +1775,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller unflatten"
@@ -1821,7 +1797,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller unhex"
@@ -1840,7 +1816,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written", "output", "bytes_written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller uniq"
@@ -1854,7 +1830,6 @@ args = [
 ]
 flags = [
   { name = "fields", value = "fields", summary = "miller.flag.uniq.fields" },
-  { name = "exclude", value = "fields", summary = "miller.flag.uniq.exclude" },
   { name = "all", summary = "miller.flag.uniq.all" },
   { name = "counts", summary = "miller.flag.counts" },
   { name = "distinct-only", summary = "miller.flag.uniq.distinct_only" },
@@ -1863,11 +1838,11 @@ flags = [
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
   { name = "force", shorthand = "f", summary = "miller.flag.force" },
 ]
-flag_groups = [{ flags = ["fields", "exclude", "all"], min = 1, max = 1 }]
+flag_groups = [{ flags = ["fields", "all"], min = 1, max = 1 }]
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller unspace"
@@ -1889,7 +1864,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller unsparsify"
@@ -1904,8 +1879,6 @@ args = [
 flags = [
   { name = "fields", value = "fields", summary = "miller.flag.unsparsify.fields" },
   { name = "fill", value = "text", summary = "miller.flag.fill" },
-  { name = "from-header", summary = "miller.flag.from_header" },
-  { name = "ragged", summary = "miller.flag.ragged" },
   { name = "from", value = "format", summary = "miller.flag.from" },
   { name = "to", value = "format", summary = "miller.flag.to" },
   { name = "output", shorthand = "o", value = "file", summary = "miller.flag.output" },
@@ -1914,7 +1887,7 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }
 
 [[commands]]
 path = "miller utf8-to-latin1"
@@ -1935,4 +1908,4 @@ flags = [
 
 [commands.result]
 schema = { type = "object", required = ["inputs", "written"], properties = { inputs = { type = "array" }, written = { type = "boolean" }, records = { type = "array", items = { type = "object" } }, count = { type = "integer", minimum = 0 }, output = { type = "string" }, bytes_written = { type = "integer" } } }
-dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true }, inputs = { type = "array" }, output = { type = "string" }, overwrite = { type = "boolean" }, pending_checks = { type = "array" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "inputs", "overwrite", "pending_checks"], properties = { dry_run = { const = true } } }

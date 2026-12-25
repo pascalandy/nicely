@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "184e187c4ca8c2f8c5414b525ba5fd0398097724ab4d3c146afa1ca677ebfd02"
+selection_sha256 = "0a8fa8ec8e6e7d5aec1a691064d83ca64e950d903432c9b34bba40c8d098881b"
 
 [[jobs]]
 id = "altkv"
@@ -16,7 +16,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "bar"
 source = "bar"
-flags = []
+flags = ["-f", "--hi"]
 class = "command"
 wave = 1
 command = "miller bar"
@@ -26,7 +26,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "bootstrap"
 source = "bootstrap"
-flags = []
+flags = ["--seed"]
 class = "command"
 wave = 1
 command = "miller bootstrap"
@@ -36,7 +36,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "bootstrap-ci"
 source = "bootstrap-ci"
-flags = []
+flags = ["-f", "--seed"]
 class = "command"
 wave = 1
 command = "miller bootstrap-ci"
@@ -46,7 +46,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "case"
 source = "case"
-flags = []
+flags = ["-u"]
 class = "command"
 wave = 1
 command = "miller case"
@@ -96,7 +96,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "count-distinct"
 source = "count-distinct"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller count-distinct"
@@ -106,7 +106,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "count-similar"
 source = "count-similar"
-flags = []
+flags = ["-g"]
 class = "command"
 wave = 1
 command = "miller count-similar"
@@ -116,7 +116,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "cut"
 source = "cut"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller cut"
@@ -126,7 +126,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "decimate"
 source = "decimate"
-flags = []
+flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller decimate"
@@ -146,7 +146,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "fill-down"
 source = "fill-down"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller fill-down"
@@ -196,7 +196,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "fraction"
 source = "fraction"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller fraction"
@@ -206,7 +206,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "gap"
 source = "gap"
-flags = []
+flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller gap"
@@ -246,7 +246,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "gsub"
 source = "gsub"
-flags = []
+flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller gsub"
@@ -256,7 +256,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "having-fields"
 source = "having-fields"
-flags = []
+flags = ["--at-least"]
 class = "command"
 wave = 1
 command = "miller having-fields"
@@ -266,7 +266,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "head"
 source = "head"
-flags = []
+flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller head"
@@ -286,7 +286,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "histogram"
 source = "histogram"
-flags = []
+flags = ["-f", "--lo", "--hi", "--nbins"]
 class = "command"
 wave = 1
 command = "miller histogram"
@@ -296,7 +296,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "join"
 source = "join"
-flags = []
+flags = ["-f", "-j"]
 class = "command"
 wave = 1
 command = "miller join"
@@ -306,7 +306,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "json-parse"
 source = "json-parse"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller json-parse"
@@ -346,7 +346,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "least-frequent"
 source = "least-frequent"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller least-frequent"
@@ -366,7 +366,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "merge-fields"
 source = "merge-fields"
-flags = []
+flags = ["-a", "-f", "-o"]
 class = "command"
 wave = 1
 command = "miller merge-fields"
@@ -376,7 +376,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "most-frequent"
 source = "most-frequent"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller most-frequent"
@@ -386,7 +386,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "nest"
 source = "nest"
-flags = []
+flags = ["--explode", "--values", "--across-records", "-f"]
 class = "command"
 wave = 1
 command = "miller nest"
@@ -416,7 +416,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "rank"
 source = "rank"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller rank"
@@ -456,7 +456,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "reorder"
 source = "reorder"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller reorder"
@@ -466,7 +466,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "repeat"
 source = "repeat"
-flags = []
+flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller repeat"
@@ -476,7 +476,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "reshape"
 source = "reshape"
-flags = []
+flags = ["-i", "-o"]
 class = "command"
 wave = 1
 command = "miller reshape"
@@ -486,7 +486,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sample"
 source = "sample"
-flags = []
+flags = ["-k", "--seed"]
 class = "command"
 wave = 1
 command = "miller sample"
@@ -516,7 +516,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "seqgen"
 source = "seqgen"
-flags = []
+flags = ["--stop"]
 class = "command"
 wave = 1
 command = "miller seqgen"
@@ -526,7 +526,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "shuffle"
 source = "shuffle"
-flags = []
+flags = ["--seed"]
 class = "command"
 wave = 1
 command = "miller shuffle"
@@ -546,7 +546,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sort"
 source = "sort"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller sort"
@@ -566,7 +566,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sparkline"
 source = "sparkline"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller sparkline"
@@ -586,7 +586,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "split"
 source = "split"
-flags = []
+flags = ["-m", "--folder"]
 class = "command"
 wave = 1
 command = "miller split"
@@ -596,7 +596,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "ssub"
 source = "ssub"
-flags = []
+flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller ssub"
@@ -606,7 +606,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "stats1"
 source = "stats1"
-flags = []
+flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller stats1"
@@ -616,7 +616,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "stats2"
 source = "stats2"
-flags = []
+flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller stats2"
@@ -626,7 +626,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "step"
 source = "step"
-flags = []
+flags = ["-a", "-f"]
 class = "command"
 wave = 1
 command = "miller step"
@@ -636,7 +636,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sub"
 source = "sub"
-flags = []
+flags = ["-a"]
 class = "command"
 wave = 1
 command = "miller sub"
@@ -656,7 +656,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "surv"
 source = "surv"
-flags = []
+flags = ["-d", "-s"]
 class = "command"
 wave = 1
 command = "miller surv"
@@ -676,7 +676,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "tail"
 source = "tail"
-flags = []
+flags = ["-n"]
 class = "command"
 wave = 1
 command = "miller tail"
@@ -696,7 +696,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "template"
 source = "template"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller template"
@@ -706,7 +706,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "termcvt"
 source = "termcvt"
-flags = []
+flags = ["--lf2cr"]
 class = "command"
 wave = 1
 command = "miller termcvt"
@@ -716,7 +716,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "top"
 source = "top"
-flags = []
+flags = ["-f"]
 class = "command"
 wave = 1
 command = "miller top"
@@ -746,7 +746,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "uniq"
 source = "uniq"
-flags = []
+flags = ["-g"]
 class = "command"
 wave = 1
 command = "miller uniq"

@@ -36,10 +36,6 @@ other = "Replace numbers with bars of asterisks"
 description = "Summary of the --fields flag"
 other = "Number fields to turn into bars, separated by commas"
 
-["miller.flag.low"]
-description = "Summary of the --low flag"
-other = "Value of the shortest bar, 0 by default"
-
 ["miller.flag.high"]
 description = "Summary of the --high flag"
 other = "Value of the longest bar, 100 by default"
@@ -67,10 +63,6 @@ other = "Number fields to measure, separated by commas"
 ["miller.flag.statistics"]
 description = "Summary of the --statistics flag"
 other = "Statistics to estimate, such as mean,p90"
-
-["miller.flag.group_by"]
-description = "Summary of the --group-by flag"
-other = "Group by these fields, separated by commas"
 
 ["miller.flag.confidence"]
 description = "Summary of the --confidence flag"
@@ -112,18 +104,6 @@ other = "Convert files to another format, or join files, and number the records"
 description = "Summary of the --number flag"
 other = "Add the field n with the number of the record"
 
-["miller.flag.number_name"]
-description = "Summary of the --number-name flag"
-other = "Add this field with the number of the record"
-
-["miller.flag.start"]
-description = "Summary of the --start flag"
-other = "Number of the first record, 1 by default"
-
-["miller.flag.cat.group_by"]
-description = "Summary of the --group-by flag"
-other = "Number the records of each group apart"
-
 ["miller.flag.file_name"]
 description = "Summary of the --file-name flag"
 other = "Add the name of the input file"
@@ -147,10 +127,6 @@ other = "Field separator of the output, a character or a name such as tab"
 ["miller.flag.pair_separator"]
 description = "Summary of the --pair-separator flag"
 other = "Separator of a name and its value in the input"
-
-["miller.flag.output_pair_separator"]
-description = "Summary of the --output-pair-separator flag"
-other = "Separator of a name and its value in the output"
 
 ["miller.flag.repeat_delimiter"]
 description = "Summary of the --repeat-delimiter flag"
@@ -184,10 +160,6 @@ other = "Ignore the lines that start with a number sign"
 description = "Summary of the --text-values flag"
 other = "Keep each number as text"
 
-["miller.flag.octal"]
-description = "Summary of the --octal flag"
-other = "Read a number with a leading zero as octal"
-
 ["miller.flag.number_format"]
 description = "Summary of the --number-format flag"
 other = "Format of the decimal numbers, such as %.2f"
@@ -195,10 +167,6 @@ other = "Format of the decimal numbers, such as %.2f"
 ["miller.flag.nesting_separator"]
 description = "Summary of the --nesting-separator flag"
 other = "Separator in the names of nested fields, a period by default"
-
-["miller.flag.no_flatten"]
-description = "Summary of the --no-flatten flag"
-other = "Keep nested values as JSON text in a flat format"
 
 ["miller.flag.no_unflatten"]
 description = "Summary of the --no-unflatten flag"
@@ -220,13 +188,13 @@ other = "Trim spaces and join repeated spaces in field names and values"
 description = "Summary of miller count"
 other = "Count records, in total or by group"
 
+["miller.flag.group_by"]
+description = "Summary of the --group-by flag"
+other = "Group by these fields, separated by commas"
+
 ["miller.flag.distinct_only"]
 description = "Summary of the --distinct-only flag"
 other = "Return only the number of groups"
-
-["miller.flag.count_name"]
-description = "Summary of the --count-name flag"
-other = "Name of the count field"
 
 ["miller.command.count_distinct"]
 description = "Summary of miller count-distinct"
@@ -236,17 +204,9 @@ other = "Count the records of each distinct value"
 description = "Summary of the --fields flag"
 other = "Fields whose values to count, separated by commas"
 
-["miller.flag.exclude"]
-description = "Summary of the --exclude flag"
-other = "Count the values of all fields but these"
-
 ["miller.flag.count_distinct.distinct_only"]
 description = "Summary of the --distinct-only flag"
 other = "Return only the number of distinct values"
-
-["miller.flag.separate"]
-description = "Summary of the --separate flag"
-other = "Count the values of each field apart"
 
 ["miller.command.count_similar"]
 description = "Summary of miller count-similar"
@@ -347,10 +307,6 @@ other = "Format of integers, such as %05d"
 ["miller.flag.float_format"]
 description = "Summary of the --float-format flag"
 other = "Format of decimal numbers, such as %.2f"
-
-["miller.flag.text_format"]
-description = "Summary of the --text-format flag"
-other = "Format of text, such as [%s]"
 
 ["miller.command.fraction"]
 description = "Summary of miller fraction"
@@ -484,7 +440,7 @@ other = "Count the values in ranges of equal size"
 description = "Summary of the --fields flag"
 other = "Number fields, separated by commas"
 
-["miller.flag.histogram.low"]
+["miller.flag.low"]
 description = "Summary of the --low flag"
 other = "Start of the first range"
 
@@ -495,14 +451,6 @@ other = "End of the last range"
 ["miller.flag.bins"]
 description = "Summary of the --bins flag"
 other = "Number of ranges, 20 by default"
-
-["miller.flag.auto"]
-description = "Summary of the --auto flag"
-other = "Take the limits from the data"
-
-["miller.flag.sparkline"]
-description = "Summary of the --sparkline flag"
-other = "Draw one line of blocks per field"
 
 ["miller.command.join"]
 description = "Summary of miller join"
@@ -527,10 +475,6 @@ other = "Join fields of the left file, when their names differ"
 ["miller.flag.right_on"]
 description = "Summary of the --right-on flag"
 other = "Join fields of the input, when their names differ"
-
-["miller.flag.left_keep"]
-description = "Summary of the --left-keep flag"
-other = "Fields to keep from the left file"
 
 ["miller.flag.unpaired_only"]
 description = "Summary of the --unpaired-only flag"
@@ -768,10 +712,6 @@ other = "Names of the new key field and value field"
 description = "Summary of the --split flag"
 other = "Key field and value field to turn into columns"
 
-["miller.flag.sort_new"]
-description = "Summary of the --sort-new flag"
-other = "Sort the new columns by name"
-
 ["miller.command.sample"]
 description = "Summary of miller sample"
 other = "Draw records at random without replacement"
@@ -812,7 +752,7 @@ other = "Make records with a sequence of numbers"
 description = "Summary of the --name flag"
 other = "Name of the field, i by default"
 
-["miller.flag.seqgen.start"]
+["miller.flag.start"]
 description = "Summary of the --start flag"
 other = "First number, 1 by default"
 
@@ -984,7 +924,7 @@ other = "Summarize each field, with its type, count, mean, and range"
 description = "Summary of the --statistics flag"
 other = "Only these statistics, such as mean,median,null_count"
 
-["miller.flag.summary.exclude"]
+["miller.flag.exclude"]
 description = "Summary of the --exclude flag"
 other = "All statistics but these"
 
@@ -1104,10 +1044,6 @@ other = "Keep one of each distinct value or record"
 description = "Summary of the --fields flag"
 other = "Fields to compare, and to return"
 
-["miller.flag.uniq.exclude"]
-description = "Summary of the --exclude flag"
-other = "Compare all fields but these"
-
 ["miller.flag.uniq.all"]
 description = "Summary of the --all flag"
 other = "Compare whole records"
@@ -1135,10 +1071,6 @@ other = "Give each record all field names of the input"
 ["miller.flag.unsparsify.fields"]
 description = "Summary of the --fields flag"
 other = "Add only these fields"
-
-["miller.flag.from_header"]
-description = "Summary of the --from-header flag"
-other = "Add only the names of the header line"
 
 ["miller.command.utf8_to_latin1"]
 description = "Summary of miller utf8-to-latin1"

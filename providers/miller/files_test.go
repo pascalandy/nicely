@@ -30,7 +30,7 @@ func TestArguments(t *testing.T) {
 		{"tail", flags{"start": "3"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv tail -n +3"},
 		{"sec2gmt", flags{"fields": "a", "decimals": "3", "unit": "millis"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv sec2gmt -3 --millis a"},
 		{"join", flags{"left": "l.json", "on": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv join -f l.json -j a --ijson"},
-		{"put", flags{"seed": "3"}, map[string][]string{"define": {"k=1"}}, []string{"$b = @k", "a.csv"}, start + "--icsv --ojsonl --seed 3 --from a.csv put -s k=1 -e $b = @k"},
+		{"put", flags{"timezone": "UTC"}, map[string][]string{"define": {"k=1"}}, []string{"$b = @k", "a.csv"}, start + "--icsv --ojsonl --tz UTC --from a.csv put -s k=1 -e $b = @k"},
 		{"seqgen", flags{"stop": "3"}, nil, nil, start + "--icsv --ojsonl -n seqgen --stop 3"},
 		{"lecat", nil, nil, []string{"-a.csv"}, "lecat --mono ./-a.csv"},
 	} {

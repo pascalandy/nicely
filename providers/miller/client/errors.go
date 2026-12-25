@@ -59,6 +59,7 @@ var rules = []rule{
 	{`cannot parse DSL expression`, CodeInvalidExpression, language},
 	{`function name not found|invoked with \d+ argument|must not override a built-in`, CodeInvalidExpression, language},
 	{`filter expression did not evaluate|filter statement|couldn't assign variable|type-assertion failed`, CodeInvalidExpression, language},
+	{`node types must be|unhandled AST node|is not valid (for|on)|has already been defined|subroutine name not found|has arity|returned non-boolean`, CodeInvalidExpression, language},
 	{`only valid within|blocks cannot refer to|begin/end blocks|blocks can only be`, CodeInvalidExpression, language},
 	{`header/data length mismatch|data length`, CodeInvalidInput, nil},
 	{`JSON parser|unexpected end of JSON|JSON input|invalid character|valid but unmillerable JSON`, CodeInvalidInput, nil},
