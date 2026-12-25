@@ -76,6 +76,13 @@ read = "each call with an exit other than 0"
 
 [[facts]]
 kind = "sourced"
+statement = "Error texts: libheif builds each message from a fixed name of the error and of its cause. The lines on a missing decoder, an unsupported codec or feature, a lost color profile, a large XMP block, and a decoding warning come from the source alone. No run showed them."
+source = "sources/libheif-messages.txt"
+revision = "v1.23.7"
+read = "each listed line"
+
+[[facts]]
+kind = "sourced"
 statement = "Silent damage: a changed byte inside the compressed image data decodes with exit 0 and an empty stderr, because the format holds no checksum. The provider cannot detect it, and the skill says so."
 source = "sources/heif-dec-runs.txt"
 revision = "1.23.7"

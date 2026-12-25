@@ -1,0 +1,40 @@
+Lines of the libheif 1.23.7 source that print or name an error, with their line numbers.
+The files come from https://github.com/strukturag/libheif at the tag v1.23.7.
+
+libheif/error.cc
+117: return "Invalid input";
+121: return "Unsupported feature";
+127: return "Decoder plugin generated an error";
+255: return "Security limit exceeded";
+283: return "Unsupported codec";
+329: return "No decoding plugin installed for this compression format";
+331: return "Support for this compression format has not been built in";
+
+examples/common.cc
+128: fprintf(stderr, "Input file does not appear to start with a valid box length.");
+144: fprintf(stderr, "Input file is not a supported format. %s\n", filetype_check.message);
+
+examples/heif_dec.cc
+298: std::cerr << "Warning: " << err.message << "\n";
+306: fprintf(stderr, "could not write image\n");
+352: fprintf(stderr, "could not write depth image\n");
+426: fprintf(stderr, "could not write auxiliary image\n");
+487: std::cerr << "Invalid EXIF metadata, it is too small.\n";
+495: std::cerr << "Invalid EXIF metadata, offset out of range.\n";
+576: std::cerr << "Warning: " << err.message << "\n";
+589: fprintf(stderr, "could not write image\n");
+860: std::cerr << "File contains no image sequence\n";
+988: fprintf(stderr, "could not write image\n");
+1006: fprintf(stderr, "File doesn't contain any images\n");
+
+heifio/encoder_png.cc
+123: fprintf(stderr, "Invalid ICC profile. Writing PNG file without ICC.\n");
+152: fprintf(stderr, "Invalid EXIF data (offset too large)\n");
+
+heifio/encoder_jpeg.cc
+189: fprintf(stderr, "Invalid EXIF data (offset too large)\n");
+254: fprintf(stderr, "XMP data too large, ExtendedXMP is not supported yet.\n");
+
+heifio/encoder_webp.cc
+68: fprintf(stderr, "Image dimension is too large for WEBP\n");
+179: fprintf(stderr, "Invalid ICC profile. Writing WebP file without ICC.\n");

@@ -60,7 +60,7 @@ func invalid(hint, format string, args ...any) error {
 // losses counts what heif-dec reports on stderr with exit 0.
 type losses struct{ Metadata, Warnings int }
 
-// stderrRows holds the texts of the two files sources/heif-dec-*runs.txt, and the names that libheif gives to its errors.
+// stderrRows holds texts of the two files sources/heif-dec-*runs.txt and of sources/libheif-messages.txt.
 // The first row that fits wins, so a narrow cause stands before a wide one.
 var stderrRows = []struct{ text, cause string }{
 	{"No decoder with that ID found", "decoder"},
@@ -80,7 +80,7 @@ var stderrRows = []struct{ text, cause string }{
 	{"Decoder plugin generated an error: ", "damaged"},
 }
 
-// lossRows holds the lines on metadata that the image lost. A JPEG file is then not written at all.
+// lossRows holds the lines of sources/libheif-messages.txt on metadata that the image lost. A JPEG file is then not written at all.
 var lossRows = []string{"Invalid EXIF data", "Invalid ICC profile", "XMP data too large"}
 
 func mapStderr(input, format string, ended wrap.Ended) (losses, error) {
