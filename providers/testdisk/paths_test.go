@@ -78,14 +78,17 @@ func TestFormats(t *testing.T) {
 		"vhdx": "vhdxfile", "vhd": "conectix", "vdi": "<<< Oracle VM VirtualBox Disk Image >>>\n" + strings.Repeat("\x00", 24) + "\x7f\x10\xda\xbe",
 		"gz": "\x1f\x8b\x08", "xz": "\xfd7zXZ\x00", "zst": "\x28\xb5\x2f\xfd", "bz2": "BZh9", "zip": "PK\x03\x04", "7z": "7z\xbc\xaf\x27\x1c",
 	} {
-		path := write(t, filepath.Join(dir, "disk."+name), append([]byte(start), make([]byte, 1024)...))
-		for _, command := range []string{"testdisk list", "testdisk log"} {
-			args := []string{path}
-			if command == "testdisk log" {
-				args = append(args, filepath.Join(dir, "new.log"))
+		// A small compressed image and a text VMDK are shorter than one sector.
+		for _, rest := range []int{0, 1024} {
+			path := write(t, filepath.Join(dir, "disk."+name), append([]byte(start), make([]byte, rest)...))
+			for _, command := range []string{"testdisk list", "testdisk log"} {
+				args := []string{path}
+				if command == "testdisk log" {
+					args = append(args, filepath.Join(dir, "new.log"))
+				}
+				want := contract.Verdict{Lead: client.CodeUnsupportedImage, Exit: contract.ExitUsage}
+				refuses(t, provider.Call{Path: command, Args: args, Printer: printer(t)}, want, dir)
 			}
-			want := contract.Verdict{Lead: client.CodeUnsupportedImage, Exit: contract.ExitUsage}
-			refuses(t, provider.Call{Path: command, Args: args, Printer: printer(t)}, want, dir)
 		}
 	}
 }

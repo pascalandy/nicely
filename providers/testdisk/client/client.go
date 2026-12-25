@@ -124,10 +124,14 @@ func checkImage(path string) (int64, error) {
 	if err := platform.CheckRegularInput(path); err != nil {
 		return 0, mapInput(path, err)
 	}
+	// A compressed image and a text VMDK can be shorter than one sector.
+	if err := checkFormat(path); err != nil {
+		return 0, err
+	}
 	if info.Size() < minImage {
 		return 0, &PathError{CodeInvalidImage, path}
 	}
-	return info.Size(), checkFormat(path)
+	return info.Size(), nil
 }
 
 func checkFormat(path string) error {
@@ -136,12 +140,12 @@ func checkFormat(path string) error {
 		return mapInput(path, err)
 	}
 	defer func() { _ = f.Close() }()
-	head := make([]byte, minImage)
-	if _, err := io.ReadFull(f, head); err != nil {
+	head, err := io.ReadAll(io.LimitReader(f, minImage))
+	if err != nil {
 		return &RuntimeError{err}
 	}
 	for _, format := range formats {
-		if bytes.HasPrefix(head[format.offset:], []byte(format.magic)) {
+		if len(head) > format.offset && bytes.HasPrefix(head[format.offset:], []byte(format.magic)) {
 			return &FormatError{path, format.name, format.compressed}
 		}
 	}
