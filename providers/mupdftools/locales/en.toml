@@ -604,6 +604,14 @@ other = "MuPDF cannot read {{.Subject}}"
 description = "Hint of MUPDFTOOLS_INPUT_INVALID"
 other = "Use a complete PDF, XPS, EPUB, CBZ, SVG, or image file. A page file of create must name files that exist"
 
+["mupdftools.error.damaged"]
+description = "Message of MUPDFTOOLS_DAMAGED"
+other = "{{.Subject}} is cut or damaged"
+
+["mupdftools.hint.damaged"]
+description = "Hint of MUPDFTOOLS_DAMAGED"
+other = "Get a complete copy. Without one, repair it with ncly mupdftools clean, and compare the result with the original"
+
 ["mupdftools.error.not_pdf"]
 description = "Message of MUPDFTOOLS_NOT_PDF"
 other = "{{.Subject}} is a document of another format than PDF"
@@ -783,6 +791,10 @@ other = "Start the pattern with a letter, or put a leading hyphen in brackets, s
 ["mupdftools.hint.password"]
 description = "Hint for an invalid password"
 other = "Write one line of 1 to 127 bytes without a comma in the password file"
+
+["mupdftools.text.repaired"]
+description = "Warning of clean about a damaged input"
+other = "{{.Input}} was cut or damaged. The result can lack pages, text, or images"
 
 ["mupdftools.text.wrote"]
 description = "Human output after a write"

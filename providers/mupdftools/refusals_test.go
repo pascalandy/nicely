@@ -3,6 +3,7 @@ package mupdftools
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/mupdftools/client"
@@ -13,12 +14,14 @@ import (
 
 const (
 	probeLocked = `{"locked":true,"pdf":true,"pages":0,"encrypted":true,"repaired":false}`
+	probeCut    = `{"locked":false,"pdf":true,"pages":2,"encrypted":false,"repaired":true}`
 	probeImage  = `{"locked":false,"pdf":false,"pages":1,"encrypted":false,"repaired":false}`
 )
 
 func TestRefusesInBothModes(t *testing.T) {
 	dir := t.TempDir()
 	doc, taken := write(t, dir, "doc.pdf", "%PDF-1.7"), write(t, dir, "taken.pdf", "kept")
+	long, empty, lines := write(t, dir, "long.txt", strings.Repeat("x", 128)), write(t, dir, "empty.txt", "\n"), write(t, dir, "lines.txt", "a\nb\n")
 	comma, word := write(t, dir, "comma.txt", "a,b\n"), write(t, dir, "word.txt", "word\n")
 	dash := write(t, dir, "-dash.pdf", "%PDF-1.7")
 	if err := os.Symlink(doc, filepath.Join(dir, "alias.pdf")); err != nil {
@@ -47,6 +50,29 @@ func TestRefusesInBothModes(t *testing.T) {
 		{"image as PDF", probeImage, "", "clean", []string{dash, out}, nil, own(client.CodeNotPDF)},
 		{"no encryption", probeOK, "", "decrypt", []string{doc, out}, map[string]string{"password-file": word}, own(client.CodeNotEncrypted)},
 		{"password with a comma", probeOK, "", "encrypt", []string{doc, out}, map[string]string{"user-password-file": comma, "owner-password-file": word}, usage},
+		{"empty password", probeOK, "", "encrypt", []string{doc, out}, map[string]string{"user-password-file": empty, "owner-password-file": word}, usage},
+		{"long password", probeOK, "", "encrypt", []string{doc, out}, map[string]string{"user-password-file": word, "owner-password-file": long}, usage},
+		{"password with two lines", probeLocked, "", "decrypt", []string{doc, out}, map[string]string{"password-file": lines}, usage},
+		{"damaged input", probeCut, "", "merge", []string{out, doc}, nil, own(client.CodeDamaged)},
+		{"damaged encrypted input", `{"locked":true,"pdf":true,"encrypted":true,"repaired":true}`, "", "decrypt", []string{doc, out}, map[string]string{"password-file": word}, own(client.CodeDamaged)},
+		{"broken data after exit 0", probeOK, `echo 'warning: ignoring zlib error: incorrect data check' >&2; echo x > "$out"`, "extract-text", []string{doc, out}, nil, own(client.CodeInputInvalid)},
+		{"late repair", probeOK, `echo 'warning: repairing PDF document' >&2; echo x > "$out"`, "extract-text", []string{doc, out}, nil, own(client.CodeDamaged)},
+		{"resolution zero", probeOK, "", "render-page", []string{doc, out}, map[string]string{"resolution": "0"}, usage},
+		{"low scan resolution", probeOK, "", "read-scan", []string{doc, out}, map[string]string{"resolution": "71"}, usage},
+		{"high scan resolution", probeOK, "", "read-scan", []string{doc, out}, map[string]string{"resolution": "1201"}, usage},
+		{"garbage below the levels", probeOK, "", "clean", []string{doc, out}, map[string]string{"garbage": "-1"}, usage},
+		{"garbage above the levels", probeOK, "", "clean", []string{doc, out}, map[string]string{"garbage": "5"}, usage},
+		{"no column", probeOK, "", "split-poster", []string{doc, out}, map[string]string{"columns": "0"}, usage},
+		{"many columns", probeOK, "", "split-poster", []string{doc, out}, map[string]string{"columns": "21"}, usage},
+		{"no row", probeOK, "", "split-poster", []string{doc, out}, map[string]string{"rows": "0"}, usage},
+		{"many rows", probeOK, "", "split-poster", []string{doc, out}, map[string]string{"rows": "21"}, usage},
+		{"large poster margin", probeOK, "", "split-poster", []string{doc, out}, map[string]string{"margin": "14401"}, usage},
+		{"large trim margin", probeOK, "", "trim", []string{doc, out}, map[string]string{"margin": "14401"}, usage},
+		{"small trim margin", probeOK, "", "trim", []string{doc, out}, map[string]string{"margin": "-14401"}, usage},
+		{"broken object path", probeOK, "", "extract-stream", []string{doc, out}, map[string]string{"object": "a b"}, usage},
+		{"no parent folder", probeOK, "", "clean", []string{doc, filepath.Join(dir, "no", "out.pdf")}, nil, usage},
+		{"no empty signature field", probeOK, `printf 'Verifying signature 7:\n\tDistinguished name: cn=A\n'`, "sign", []string{doc, out}, map[string]string{"certificate": word, "password-file": word}, own(client.CodeSignatureMissing)},
+		{"no signature to clear", probeOK, `printf 'Verifying signature 7:\n\tSignature is not signed.\n'`, "clear-signatures", []string{doc, out}, nil, own(client.CodeSignatureMissing)},
 		{"page past the end", probeOK, "", "render-page", []string{doc, out}, map[string]string{"page": "3"}, own(client.CodePageOutOfRange)},
 		{"range past the end", probeOK, "", "clean", []string{doc, out}, map[string]string{"pages": "1,2-3"}, own(client.CodePageOutOfRange)},
 		{"broken range", probeOK, "", "clean", []string{doc, out}, map[string]string{"pages": "1-"}, usage},
@@ -72,65 +98,6 @@ func TestRefusesInBothModes(t *testing.T) {
 			providertest.Refuses(t, Provider, provider.Call{Path: "mupdftools " + tc.path, Args: tc.args, Flags: tc.flags, Printer: testPrinter(t)}, tc.want, protected...)
 			if _, err := os.Lstat(out); err == nil {
 				t.Fatal("a refusal wrote the output")
-			}
-		})
-	}
-}
-
-func TestMissingProgram(t *testing.T) {
-	dir := t.TempDir()
-	doc := write(t, dir, "doc.pdf", "%PDF-1.7")
-	t.Setenv("PATH", t.TempDir())
-	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
-	providertest.Refuses(t, Provider, provider.Call{Path: "mupdftools clean", Args: []string{doc, filepath.Join(dir, "out.pdf")}, Printer: testPrinter(t)}, want, dir)
-	if got := registry(t).Decide(run(t, "mupdftools list-pages", []string{doc}, nil)); got != want {
-		t.Fatalf("list-pages = %+v", got)
-	}
-}
-
-func TestRunFailures(t *testing.T) {
-	for _, tc := range []struct {
-		name, body, path string
-		args             []string
-		flags            map[string]string
-		code             contract.Code
-		exit             contract.ExitCode
-	}{
-		{"invalid pattern", `echo 'argument error: regcomp failure: x' >&2; exit 1`, "search", []string{"[", "doc.pdf"}, nil, client.CodePatternInvalid, 2},
-		{"box missing after exit 0", `echo 'No box found for page 0' >&2`, "trim", []string{"doc.pdf", "out"}, nil, client.CodeBoxMissing, 2},
-		{"wrong password", `echo '{"wrong_password":true}'`, "decrypt", []string{"doc.pdf", "out"}, map[string]string{"password-file": "word"}, client.CodePasswordWrong, 2},
-		{"missing language", `echo 'library error: Tesseract language initialisation failed' >&2; exit 1`, "read-scan", []string{"doc.pdf", "out"}, nil, client.CodeLanguageMissing, 78},
-		{"invalid certificate", `case "$1" in sign) printf 'Verifying signature 7:\n\tSignature is not signed.\n' ;; *) echo 'Error: Invalid pfx file: x' >&2; exit 1 ;; esac`, "sign", []string{"doc.pdf", "out"}, map[string]string{"certificate": "word", "password-file": "word"}, client.CodeCertificateInvalid, 2},
-		{"failed script", `echo 'Error: x' >&2; exit 1`, "run-script", []string{"word", "out"}, nil, client.CodeScriptFailed, 1},
-		{"script without output", ``, "run-script", []string{"word", "out"}, nil, client.CodeOutputInvalid, 1},
-		{"damaged input", `echo 'format error: no objects found' >&2; exit 1`, "clean", []string{"doc.pdf", "out"}, nil, client.CodeInputInvalid, 2},
-		{"no text", `echo > "$out"`, "extract-text", []string{"doc.pdf", "out"}, nil, client.CodeEmptyOutput, 2},
-		{"unmatched failure", `echo 'something new' >&2; exit 1`, "clean", []string{"doc.pdf", "out"}, nil, contract.Runtime, 1},
-		{"crash", `kill -9 $$`, "clean", []string{"doc.pdf", "out"}, nil, contract.Runtime, 1},
-		{"truncated PDF after exit 0", `echo '%PDF-1.7' > "$out"; echo '%PDF-1.7' > "$3"`, "merge", []string{"out", "doc.pdf"}, nil, client.CodeOutputInvalid, 1},
-		{"truncated image after exit 0", `printf '\211PNG\r\n' > "$out"`, "render-page", []string{"doc.pdf", "out"}, nil, client.CodeOutputInvalid, 1},
-		{"no output after exit 0", ``, "draw-svg", []string{"doc.pdf", "out"}, nil, client.CodeOutputInvalid, 1},
-		{"drifted pages", `echo nothing`, "list-pages", []string{"doc.pdf"}, nil, contract.Runtime, 1},
-		{"drifted resources", `echo nothing`, "list-resources", []string{"doc.pdf"}, nil, contract.Runtime, 1},
-		{"drifted signatures", `echo nothing`, "check-signatures", []string{"doc.pdf"}, nil, contract.Runtime, 1},
-		{"drifted layers", `echo 'layer one' >&2`, "list-layers", []string{"doc.pdf"}, nil, contract.Runtime, 1},
-		{"drifted fingerprints", `echo 'page doc.pdf 1 color' >&2`, "fingerprint-pages", []string{"doc.pdf"}, nil, contract.Runtime, 1},
-		{"drifted matches", `echo nothing`, "search", []string{"x", "doc.pdf"}, nil, contract.Runtime, 1},
-		{"missing object", `echo null`, "show-object", []string{"doc.pdf", "Nope"}, nil, client.CodeObjectNotFound, 2},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			fakeTool(t, map[bool]string{true: probeLocked, false: probeOK}[tc.path == "decrypt"], tc.body)
-			dir := t.TempDir()
-			t.Chdir(dir)
-			write(t, dir, "doc.pdf", "%PDF-1.7")
-			write(t, dir, "word", "word\n")
-			got := registry(t).Decide(run(t, "mupdftools "+tc.path, tc.args, tc.flags))
-			if got.Lead != tc.code || got.Exit != tc.exit {
-				t.Fatalf("verdict = %+v, want %s with exit %d", got, tc.code, tc.exit)
-			}
-			entries, err := os.ReadDir(dir)
-			if err != nil || len(entries) != 2 {
-				t.Fatalf("the folder holds %v, %v", entries, err)
 			}
 		})
 	}

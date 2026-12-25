@@ -36,6 +36,8 @@ type session struct {
 	client Client
 	ctx    context.Context
 	call   provider.Call
+	// repairs lets the clean job read a damaged PDF.
+	repairs bool
 }
 
 func (s session) program(input string, args []string) wrap.Program {
@@ -47,7 +49,7 @@ func (s session) program(input string, args []string) wrap.Program {
 
 // open checks the program before any other work, in both modes.
 func (c Client) open(ctx context.Context, call provider.Call) (session, error) {
-	s := session{c, ctx, call}
+	s := session{client: c, ctx: ctx, call: call}
 	if _, problem := wrap.Check(ctx, call, s.program("", nil)); problem != nil {
 		return s, &OutcomeError{*problem}
 	}
@@ -69,12 +71,12 @@ func (s session) run(input string, args ...string) (wrap.Ended, error) {
 	if err != nil {
 		return ended, err
 	}
-	return ended, judge(input, ended)
+	return ended, s.judge(input, ended)
 }
 
-func judge(input string, ended wrap.Ended) error {
+func (s session) judge(input string, ended wrap.Ended) error {
 	// stdout can quote a document, so only a failed run and stderr can hold a diagnostic.
-	if err := diagnose(input, string(ended.Stderr)); err != nil {
+	if err := s.diagnose(input, string(ended.Stderr)); err != nil {
 		return err
 	}
 	if ended.Exit != 0 {
@@ -123,6 +125,9 @@ func (s session) probe(path string) (Document, error) {
 	}
 	if err := json.Unmarshal(ended.Stdout, &d); err != nil {
 		return d, &RuntimeError{fmt.Errorf("decode the probe: %w", err)}
+	}
+	if d.Repaired && !s.repairs {
+		return d, &Error{CodeDamaged, path}
 	}
 	if !d.Locked && d.Pages < 1 {
 		return d, &Error{CodeInputInvalid, path}

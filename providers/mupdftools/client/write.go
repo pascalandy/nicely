@@ -6,6 +6,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -26,8 +27,11 @@ type Written struct {
 	Pages     int
 	Bytes     int64
 	Overwrite bool
+	// Repaired tells that mutool rebuilt a damaged input.
+	Repaired bool
 	// Printed is the text of a user script. Kind is the kind of an extracted resource.
-	Printed, Kind string
+	// Encryption is what MuPDF reads back from an encrypted file.
+	Printed, Kind, Encryption string
 }
 
 // job is one writing command, as write runs it.
@@ -36,6 +40,8 @@ type job struct {
 	// support holds files that the run reads and must not replace, such as a password file.
 	support []string
 	format  string
+	// repairs accepts a damaged PDF. unplanned keeps a dry run from running the job.
+	repairs, unplanned bool
 	// need checks one input and returns its document.
 	need func(session, string) (Document, error)
 	// plan checks the request against the documents and returns the pages of the result.
@@ -52,6 +58,7 @@ func (c Client) write(ctx context.Context, call provider.Call, to Target, j job)
 	if err != nil {
 		return Written{}, err
 	}
+	s.repairs = j.repairs
 	for _, path := range append(append([]string{}, j.inputs...), j.support...) {
 		if err := checkFile(path); err != nil {
 			return Written{}, err
@@ -77,15 +84,13 @@ func (c Client) write(ctx context.Context, call provider.Call, to Target, j job)
 				return Written{}, err
 			}
 			docs = append(docs, d)
+			result.Repaired = result.Repaired || d.Repaired
 		}
 	}
 	if result.Pages, err = j.plan(s, docs); err != nil {
 		return Written{}, err
 	}
-	if to.DryRun {
-		return result, nil
-	}
-	result.Bytes, err = out.Publish(func(stage string) error {
+	produce := func(stage string) error {
 		if err := j.make(s, docs, stage, &result); err != nil {
 			return err
 		}
@@ -93,7 +98,8 @@ func (c Client) write(ctx context.Context, call provider.Call, to Target, j job)
 			return &Error{CodeOutputInvalid, to.Path}
 		}
 		return nil
-	}, func(r io.Reader) error {
+	}
+	verify := func(r io.Reader) error {
 		data, err := io.ReadAll(r)
 		if err != nil {
 			return err
@@ -104,11 +110,36 @@ func (c Client) write(ctx context.Context, call provider.Call, to Target, j job)
 			return &Error{CodeOutputInvalid, to.Path}
 		}
 		return err
-	})
+	}
+	switch {
+	case !to.DryRun:
+		result.Bytes, err = out.Publish(produce, verify)
+	case !j.unplanned:
+		err = rehearse(filepath.Ext(to.Path), produce, verify)
+	}
 	if err != nil {
 		return Written{}, publishError(to.Path, err)
 	}
 	return result, nil
+}
+
+// rehearse makes and checks the same file in a private folder, so a dry run refuses what a run refuses.
+func rehearse(extension string, produce func(string) error, verify func(io.Reader) error) error {
+	dir, err := os.MkdirTemp("", "ncly-mupdftools-")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.RemoveAll(dir) }()
+	stage := filepath.Join(dir, "result"+extension)
+	if err := produce(stage); err != nil {
+		return err
+	}
+	file, err := os.Open(stage)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = file.Close() }()
+	return verify(file)
 }
 
 func outputError(path string, err error) error {

@@ -67,7 +67,7 @@ func (c Client) ExtractStream(ctx context.Context, call provider.Call, input str
 // RunScript runs a script of the user. The script writes its result at scriptArgs[0].
 func (c Client) RunScript(ctx context.Context, call provider.Call, script string, to Target, words []string) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: []string{script}, format: "script", verify: func([]byte) error { return nil },
+		inputs: []string{script}, format: "script", unplanned: true, verify: func([]byte) error { return nil },
 		plan: func(session, []Document) (int, error) { return 0, nil },
 		make: func(s session, _ []Document, stage string, w *Written) error {
 			ended, err := s.exec(script, append([]string{"run", fileArg(script), stage}, words...)...)

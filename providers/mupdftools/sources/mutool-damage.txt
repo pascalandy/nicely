@@ -1,0 +1,66 @@
+## E-BROKEN-DATA: damage that mutool hides or does not explain. The lines of stderr are sorted
+$ mutool draw -q -F png -o /tmp/x.png cut.pdf 1
+err: format error: cannot find startxref
+err: warning: repairing PDF document
+err: warning: trying to repair broken xref
+exit 0
+
+$ mutool draw -q -F png -o /tmp/x.png broken.pdf 1
+err: warning: ... repeated 2 times...
+err: warning: ignoring zlib error: incorrect data check
+exit 0
+
+$ mutool convert -F pdf -o /tmp/x.pdf half.cbz
+err: format error: premature end of data in png image
+err: warning: cannot decode image on page, leaving it blank
+exit 0
+
+$ mutool convert -F pdf -o /tmp/x.pdf cut.png
+err: format error: premature end of data in png image
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool convert -F pdf -o /tmp/x.pdf /tmp/head.png
+err: format error: not a png image (wrong signature)
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool convert -F pdf -o /tmp/x.pdf /tmp/cut.cbz
+err: format error: cannot find end of central directory
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool convert -F pdf -o /tmp/x.pdf /tmp/cut.jpg
+err: library error: jpeg error: JPEG datastream contains no image
+err: warning: dropping unclosed document writer
+err: warning: dropping unclosed output
+exit 1
+
+$ mutool draw -q -F png -o /tmp/x.png pad.pdf 1
+err: warning: padding truncated image
+exit 0
+
+$ mutool info vector.pdf
+out: vector.pdf:
+out: 
+out: PDF-1.4
+out: 
+out: Pages: 1
+out: 
+exit 0
+
+$ mutool info m.pdf 3-2
+out: m.pdf:
+out: 
+out: PDF-1.7
+out: 
+out: Pages: 3
+out: 
+exit 0
+
+$ mutool clean two.pdf /tmp/n.out
+err: warning: skipping invalid page range
+exit 0

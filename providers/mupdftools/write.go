@@ -40,6 +40,15 @@ func writing(run writer) provider.Handler {
 		if result.Pages > 0 {
 			data["pages"] = result.Pages
 		}
+		if call.Path == "mupdftools encrypt" {
+			data["encryption"] = result.Encryption
+		}
+		if call.Path == "mupdftools clean" {
+			data["repaired"] = result.Repaired
+			if result.Repaired {
+				provider.PrintLine(call, call.Printer.T("mupdftools.text.repaired", fields{"Input": provider.Display(result.Inputs[0])}))
+			}
+		}
 		shown := fields{"Input": provider.Display(result.Inputs[0]), "Output": provider.Display(result.Output)}
 		if dry {
 			data["dry_run"], data["overwrite"] = true, result.Overwrite

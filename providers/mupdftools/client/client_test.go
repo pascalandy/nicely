@@ -20,6 +20,14 @@ func TestCountPages(t *testing.T) {
 	}
 }
 
+func TestRisingPages(t *testing.T) {
+	for selection, want := range map[string]string{"": "", "3": "3", "4-2,1": "2-4,1", "N-2": "2-N", "2-N": "2-N", "N-N": "N-N", "10-9": "9-10"} {
+		if got := risingPages(selection); got != want {
+			t.Errorf("%q = %q, want %q", selection, got, want)
+		}
+	}
+}
+
 func TestFileArg(t *testing.T) {
 	for path, want := range map[string]string{"a.pdf": "a.pdf", "-a.pdf": "./-a.pdf", "1-2": "./1-2", "N": "./N", "../x/a": "../x/a"} {
 		if got := fileArg(path); got != want {
@@ -55,6 +63,9 @@ func TestParseResources(t *testing.T) {
 	want := []Resource{{"font", 1, 3, "Type1 'A (B)'"}}
 	if got, err := parseResources(text); err != nil || !reflect.DeepEqual(got, want) {
 		t.Fatalf("resources = %+v, %v", got, err)
+	}
+	if got, err := parseResources("a.pdf:\n\nPDF-1.4\n\nPages: 1\n\nRetrieving info from pages 1-1...\n"); err != nil || len(got) != 0 {
+		t.Fatalf("a page without resources = %+v, %v", got, err)
 	}
 	if _, err := parseResources(strings.TrimSuffix(text, "\t1\t(6 0 R):\tType1 'A (B)' (3 0 R)\n\n")); err == nil {
 		t.Fatal("a missing row was accepted")

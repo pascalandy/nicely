@@ -6,4 +6,4 @@ var d = Document.openDocument(scriptArgs[0]);
 d.save(scriptArgs[1], "encrypt=" + scriptArgs[2] + ",user-password=" + user + ",owner-password=" + owner);
 var out = Document.openDocument(scriptArgs[1]);
 if (!out.needsPassword() || !out.authenticatePassword(user)) throw new Error("NCLY the new password does not open the output");
-print(JSON.stringify({ pages: out.countPages() }));
+print(JSON.stringify({ pages: out.countPages(), encryption: out.getMetaData("encryption") }));

@@ -33,7 +33,7 @@ func (e scriptEnd) answer() ([]byte, error) { return e.stdout, e.err }
 func (s session) ask(name, input string, args ...string) scriptEnd {
 	ended, err := s.script(name, input, args...)
 	if err == nil {
-		err = judge(input, ended)
+		err = s.judge(input, ended)
 	}
 	return scriptEnd{ended.Stdout, err}
 }
@@ -51,6 +51,9 @@ func checkPassword(path string) error {
 	return nil
 }
 
+// ciphers names the end of the text that MuPDF gives for the encryption of a file.
+var ciphers = map[string]string{"aes-256": " 256-bit AES", "aes-128": " 128-bit AES", "rc4-128": " 128-bit RC4", "rc4-40": " 40-bit RC4"}
+
 // Encrypt writes a PDF that asks for a password.
 func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, to Target, method, userFile, ownerFile string) (Written, error) {
 	return c.write(ctx, call, to, job{
@@ -62,7 +65,11 @@ func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, t
 			return docs[0].Pages, checkPassword(ownerFile)
 		},
 		make: func(s session, _ []Document, stage string, w *Written) error {
-			return s.scripted("encrypt.js", w, fileArg(input), stage, method, userFile, ownerFile)
+			err := s.scripted("encrypt.js", w, fileArg(input), stage, method, userFile, ownerFile)
+			if err == nil && !strings.HasSuffix(w.Encryption, ciphers[method]) {
+				err = &Error{CodeOutputInvalid, to.Path}
+			}
+			return err
 		},
 	})
 }
@@ -71,6 +78,7 @@ func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, t
 func (s session) scripted(name string, w *Written, args ...string) error {
 	var got struct {
 		Pages         int
+		Encryption    string
 		WrongPassword bool `json:"wrong_password"`
 	}
 	if err := decode(w.Inputs[0], s.ask(name, w.Inputs[0], args...), &got); err != nil {
@@ -79,6 +87,7 @@ func (s session) scripted(name string, w *Written, args ...string) error {
 	if got.WrongPassword {
 		return &Error{CodePasswordWrong, w.Inputs[0]}
 	}
+	w.Encryption = got.Encryption
 	if w.Pages == 0 {
 		w.Pages = got.Pages // The page count of a locked file is known only now.
 	}

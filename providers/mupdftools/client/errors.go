@@ -12,6 +12,7 @@ const (
 	CodeFileNotFound       contract.Code = "MUPDFTOOLS_FILE_NOT_FOUND"
 	CodePermissionDenied   contract.Code = "MUPDFTOOLS_PERMISSION_DENIED"
 	CodeInputInvalid       contract.Code = "MUPDFTOOLS_INPUT_INVALID"
+	CodeDamaged            contract.Code = "MUPDFTOOLS_DAMAGED"
 	CodeNotPDF             contract.Code = "MUPDFTOOLS_NOT_PDF"
 	CodePasswordRequired   contract.Code = "MUPDFTOOLS_PASSWORD_REQUIRED"
 	CodePasswordWrong      contract.Code = "MUPDFTOOLS_PASSWORD_WRONG"
@@ -58,7 +59,8 @@ type RuntimeError struct{ Err error }
 func (e *RuntimeError) Error() string { return e.Err.Error() }
 func (e *RuntimeError) Unwrap() error { return e.Err }
 
-// diagnostics maps the stderr of mutool 1.28.7 to codes, in order. Source: sources/mutool-experiments.txt.
+// diagnostics maps the stderr of mutool 1.28.7 to codes, in order. Sources: sources/mutool-experiments.txt and,
+// for E-BROKEN-DATA, sources/mutool-damage.txt.
 var diagnostics = []struct {
 	pattern string
 	code    contract.Code
@@ -72,15 +74,30 @@ var diagnostics = []struct {
 	{"No signatures found!", CodeSignatureMissing},                    // E-UNSIGNED, after exit 0
 	{"cannot find page", CodeObjectNotFound},                          // E-OBJECT
 	{"no objects found", CodeInputInvalid},                            // E-DAMAGED
+	{repairNote, CodeDamaged},                                         // E-BROKEN-DATA, after exit 0
+	{"ignoring zlib error", CodeInputInvalid},                         // E-BROKEN-DATA, after exit 0
+	{"padding truncated image", CodeInputInvalid},                     // E-BROKEN-DATA, after exit 0
+	{"cannot decode image on page", CodeInputInvalid},                 // E-BROKEN-DATA, after exit 0
+	{"in png image", CodeInputInvalid},                                // E-BROKEN-DATA
+	{"not a png image", CodeInputInvalid},                             // E-BROKEN-DATA
+	{"jpeg error:", CodeInputInvalid},                                 // E-BROKEN-DATA
+	{"cannot find end of central directory", CodeInputInvalid},        // E-BROKEN-DATA
 	{"cannot find document handler", CodeInputInvalid},                // E-DAMAGED
 	{"cmark autoheaderid extension not found", CodeInputInvalid},      // E-MARKDOWN
 	{"cannot draw '", CodeInputInvalid},                               // E-DAMAGED
 	{"No such file or directory", CodeInputInvalid},                   // E-CREATE, a file that a page names
 }
 
+// repairNote is the line of mutool when it rebuilds the object list of a cut or damaged PDF.
+const repairNote = "warning: repairing PDF document"
+
 // diagnose returns the typed error of the first pattern in the text of a run, or nil.
-func diagnose(input, text string) error {
+// Only a session that repairs accepts a damaged PDF.
+func (s session) diagnose(input, text string) error {
 	for _, d := range diagnostics {
+		if s.repairs && d.code == CodeDamaged {
+			continue
+		}
 		if strings.Contains(text, d.pattern) {
 			return &Error{Code: d.code, Subject: input}
 		}
