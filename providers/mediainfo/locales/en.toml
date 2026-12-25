@@ -1,0 +1,249 @@
+# English catalog for ncly mediainfo.
+
+["mediainfo.summary"]
+description = "Summary of the mediainfo provider"
+other = "Read the technical details and tags of local media files with MediaInfo"
+
+["mediainfo.inspect"]
+description = "Summary of mediainfo inspect"
+other = "Show the streams of a media file, with their codec, size, duration, and tags"
+
+["mediainfo.query"]
+description = "Summary of mediainfo query"
+other = "Get chosen fields of each stream of one kind"
+
+["mediainfo.template"]
+description = "Summary of mediainfo template"
+other = "Fill a text template with the fields of a media file"
+
+["mediainfo.report"]
+description = "Summary of mediainfo report"
+other = "Save a report about a media file as text, HTML, CSV, or an archive metadata format"
+
+["mediainfo.graph"]
+description = "Summary of mediainfo graph"
+other = "Draw the objects of an immersive audio file as SVG or DOT"
+
+["mediainfo.trace"]
+description = "Summary of mediainfo trace"
+other = "Save each element that MediaInfo reads in a media file, with its offset"
+
+["mediainfo.cover"]
+description = "Summary of mediainfo cover"
+other = "Save a cover image that a media file holds"
+
+["mediainfo.program"]
+description = "Summary of mediainfo program"
+other = "Save one program of an MPEG transport stream as its own file"
+
+["mediainfo.parameters"]
+description = "Summary of mediainfo parameters"
+other = "List the fields that a query or a template can use"
+
+["mediainfo.formats"]
+description = "Summary of mediainfo formats"
+other = "List the output formats that MediaInfo names"
+
+["mediainfo.arg.input"]
+description = "Summary of the input argument"
+other = "Local media file"
+
+["mediainfo.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the file to write"
+
+["mediainfo.arg.template"]
+description = "Summary of the template argument"
+other = "Text file with one section per line, such as Video;%Width% pixels"
+
+["mediainfo.flag.full"]
+description = "Summary of --full"
+other = "Show every internal field"
+
+["mediainfo.flag.parse-speed"]
+description = "Summary of --parse-speed"
+other = "How much of the file to read, from 0 for the fastest to 1 for all of it. The default is 0.5"
+
+["mediainfo.flag.section"]
+description = "Summary of --section of query"
+other = "Kind of stream to read"
+
+["mediainfo.flag.only-section"]
+description = "Summary of --section of parameters"
+other = "List only the fields of this kind of stream"
+
+["mediainfo.flag.field"]
+description = "Summary of --field"
+other = "Name of a field, as mediainfo parameters lists it. Repeat it for more fields"
+
+["mediainfo.flag.format"]
+description = "Summary of --format of report"
+other = "Format of the report. The default is text"
+
+["mediainfo.flag.graph-format"]
+description = "Summary of --format of graph"
+other = "Format of the drawing. The default is svg"
+
+["mediainfo.flag.trace-format"]
+description = "Summary of --format of trace"
+other = "Format of the trace. The default is text"
+
+["mediainfo.flag.index"]
+description = "Summary of --index"
+other = "Which cover to save, from 1. The default is 1"
+
+["mediainfo.flag.program"]
+description = "Summary of --program"
+other = "Number of the program to save"
+
+["mediainfo.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without asking"
+
+["mediainfo.text.stream"]
+description = "One stream of mediainfo inspect. Kind stays in English"
+other = "{{.Kind}}: {{.Format}}"
+
+["mediainfo.text.truncated"]
+description = "Line of mediainfo inspect for a file that is cut short"
+other = "The file is truncated."
+
+["mediainfo.text.blocked"]
+description = "Line of mediainfo inspect for addresses that were not opened"
+other = "Remote addresses that the file names and that stayed closed: {{.References}}."
+
+["mediainfo.text.value"]
+description = "One value of mediainfo query"
+other = "{{.Stream}}. {{.Field}}: {{.Value}}"
+
+["mediainfo.text.parameter"]
+description = "One field of mediainfo parameters"
+other = "{{.Section}}: {{.Name}}"
+
+["mediainfo.text.format"]
+description = "One format of mediainfo formats"
+other = "{{.Name}}: {{.Description}}"
+
+["mediainfo.text.plan"]
+description = "Human output of a dry run"
+other = "Would write {{.Output}}."
+
+["mediainfo.text.done"]
+description = "Human output after a write"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["mediainfo.pending.packets"]
+description = "Check that a dry run of mediainfo program leaves for the run"
+other = "The run compares the packets of the new file with the input."
+
+["mediainfo.error.invalid"]
+description = "Error for a refused option or path"
+other = "Invalid call: {{.Detail}}."
+
+["mediainfo.error.not-recognized"]
+description = "Error for a file that is no known media file"
+other = "MediaInfo does not know the format of {{.Path}}."
+
+["mediainfo.error.no-content"]
+description = "Error for a media file without the asked content"
+other = "{{.Path}} holds nothing for this output."
+
+["mediainfo.error.remote"]
+description = "Error for a file that names a remote address"
+other = "{{.Path}} names an mms address, which MediaInfo would open."
+
+["mediainfo.error.program"]
+description = "Error for a program number that the file lacks"
+other = "{{.Path}} has no program {{.Program}}."
+
+["mediainfo.error.conflict"]
+description = "Error when another program changed the output"
+other = "{{.Path}} changed during the write."
+
+["mediainfo.error.runtime"]
+description = "Error for a failure without a known cause"
+other = "MediaInfo gave no usable result."
+
+["mediainfo.hint.input"]
+description = "Hint for a bad input path"
+other = "Pass an existing local file that you can read."
+
+["mediainfo.hint.local"]
+description = "Hint for an input that is an address"
+other = "Download the file first, then pass its local path. A path cannot hold ://."
+
+["mediainfo.hint.output"]
+description = "Hint for a bad output path"
+other = "Pass a new file name in an existing folder, other than the input."
+
+["mediainfo.hint.program-output"]
+description = "Hint for an output path that MediaInfo cannot take"
+other = "Remove each semicolon and quote from the output path."
+
+["mediainfo.hint.speed"]
+description = "Hint for a bad --parse-speed"
+other = "Pass a number from 0 to 1."
+
+["mediainfo.hint.section"]
+description = "Hint for a missing section or field"
+other = "Pass --section with a kind of stream, and --field with a name."
+
+["mediainfo.hint.field"]
+description = "Hint for an unknown field"
+other = "List the names with ncly mediainfo parameters. Letter case matters."
+
+["mediainfo.hint.template"]
+description = "Hint for a bad template file"
+other = "Write one section per line, such as Video;%Width% pixels. A line cannot name a file."
+
+["mediainfo.hint.format"]
+description = "Hint for an unknown format"
+other = "Pass one of the values that --help lists."
+
+["mediainfo.hint.index"]
+description = "Hint for a cover number outside the file"
+other = "Pass an index from 1 to the number of cover images."
+
+["mediainfo.hint.program"]
+description = "Hint for a bad --program"
+other = "Pass a program number from 1 to 65535."
+
+["mediainfo.hint.program-list"]
+description = "Hint that lists the programs of the file"
+other = "Programs of this file: {{.Known}}."
+
+["mediainfo.hint.not-recognized"]
+description = "Hint for a file that is no known media file"
+other = "Check that the file is a complete audio, video, image, or subtitle file."
+
+["mediainfo.hint.no-content-report"]
+description = "Hint for an empty report"
+other = "The niso format describes only images. Choose another format."
+
+["mediainfo.hint.no-content-graph"]
+description = "Hint for a file without a graph"
+other = "Use an audio file with AC-4, MPEG-H, Dolby ED2, IAB, or ADM objects."
+
+["mediainfo.hint.no-content-trace"]
+description = "Hint for an empty trace"
+other = "MediaInfo traces no element of this format. Use ncly mediainfo inspect."
+
+["mediainfo.hint.no-content-cover"]
+description = "Hint for a file without a cover"
+other = "The file holds no cover image. Choose another file."
+
+["mediainfo.hint.no-content-program"]
+description = "Hint for a file that is no transport stream"
+other = "Use an MPEG transport stream, such as a .ts file."
+
+["mediainfo.hint.remote"]
+description = "Hint for a file that names a remote address"
+other = "Remove the address from a copy of the file, or choose another file."
+
+["mediainfo.hint.conflict"]
+description = "Hint after a change of the output"
+other = "Check the file, then run the command again when no other program writes it."
+
+["mediainfo.hint.runtime"]
+description = "Hint for a failure without a known cause"
+other = "Check the input, the free disk space, and ncly doctor mediainfo."

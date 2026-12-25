@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "0a5bc91d5d3bde4df5490a06b9f98569deed4e99c863c647dc98f65ba2fa55e4"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["inspect", "report", "graph", "trace", "query", "template", "cover", "program", "parameters", "output-formats"]

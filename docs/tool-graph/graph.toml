@@ -79,7 +79,8 @@ command = "sudo pacman -S mkvtoolnix-cli"
 kind = "cli"
 collections = ["video", "movie"]
 evidence = "brew 18,018 (formula `media-info`)"
-status = "candidate"
+status = "distilled"
+provider = "mediainfo"
 access = "open"
 
 [tool.mediainfo.install.macos]

@@ -1,0 +1,421 @@
+Runs of MediaInfo 26.12 with templates and output formats.
+
+$ mediainfo --Output=Video;%Width%x%Height% clip.avi
+16x12
+exit 0
+
+$ mediainfo --Output=Audio;%Format% multi.ts
+MPEG AudioMPEG Audio
+exit 0
+
+$ mediainfo --Output=Video;%Nope% clip.avi
+
+exit 0
+
+$ mediainfo --Output=Bad;%Width% clip.avi
+General
+Complete name                            : clip.avi
+Format              [cut at 80 of 1263 bytes]
+exit 0
+
+$ mediainfo --Output=General; clip.avi
+General
+Complete name                            : clip.avi
+Format              [cut at 80 of 1263 bytes]
+exit 0
+
+$ mediainfo --Output=%Format% clip.avi
+General
+Complete name                            : clip.avi
+Format              [cut at 80 of 1263 bytes]
+exit 0
+
+$ cat t.txt
+Video;V %Width%
+General;G %Format%
+exit 0
+
+$ mediainfo --Output=file://t.txt clip.avi
+G AVIV 16
+exit 0
+
+$ mediainfo --Output=file://none.txt clip.avi
+General
+Complete name                            : clip.avi
+Format              [cut at 80 of 1263 bytes]
+exit 0
+
+$ mediainfo --Output=Nope clip.avi
+General
+Complete name                            : clip.avi
+Format                                   : AVI
+Format/Info                              : Audio Video Interleave
+Format settings                          : BitmapInfoHeader
+File size                                : 3.16 KiB
+Duration       [cut at 300 of 1263 bytes]
+exit 0
+
+$ mediainfo --Output=Text dot.png
+General
+Complete name                            : dot.png
+Format                                   : PNG
+Format/Info                              : Portable Network Graphic
+File size                                : 78.0 Bytes
+
+Image
+Format                                   : PNG
+Format/Info                              : Portable Network Graphic
+Compression                              : Deflate
+Format settings                          : Linear
+Width                                    : 16 pixels
+Height                                   : 12 pixels
+Display aspect ratio                     : 4:3
+Color space                              : RGB
+Bit depth                                : 8 bits[cut at 700 of 816 bytes]
+exit 0
+
+$ mediainfo --Output=HTML dot.png
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MediaInfo</title>
+    <style>
+      :root { color-scheme: var(--color-scheme, light); }
+      @media (prefers-color-scheme: dark) {
+        :root { --color-scheme: dark; --border-color: blue; }
+      }
+      table { width: 100%; padding: 2px; border-spacing: 2px; border:1px solid var(--border-color, navy); margin-bottom: 18px; }
+      td.Prefix { width: 25vw; min-width: 150px; max-width: 500px; font-style: italic; }
+      h2 { margin-top: 0px; }
+      .cover-image {
+        height: 100px;
+        width: auto;
+        cursor: pointer;
+      }[cut at 700 of 3538 bytes]
+exit 0
+
+$ mediainfo --Output=XML dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaInfo
+    xmlns="https://mediaarea.net/mediainfo"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://mediaarea.net/mediainfo https://mediaarea.net/mediainfo/mediainfo_2_0.xsd"
+    version="2.0">
+<creatingLibrary version="26.12" url="https://mediaarea.net/MediaInfo">MediaInfoLib</creatingLibrary>
+<media ref="dot.png">
+<track type="General">
+<ImageCount>1</ImageCount>
+<FileExtension>png</FileExtension>
+<Format>PNG</Format>
+<FileSize>78</FileSize>
+<StreamSize>0</StreamSize>
+<File_Created_Date>2026-12-25 17:27:34 UTC</File_Created_Date>
+<File_Created_Date_Local>2026-12-25 17:27:34</File_Created_Date_Local>
+<File_M[cut at 700 of 1275 bytes]
+exit 0
+
+$ mediainfo --Output=OLDXML dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<Mediainfo version="26.12">
+<File>
+<track type="General">
+<Complete_name>dot.png</Complete_name>
+<Format>PNG</Format>
+<Format_Info>Portable Network Graphic</Format_Info>
+<File_size>78.0 Bytes</File_size>
+</track>
+<track type="Image">
+<Format>PNG</Format>
+<Format_Info>Portable Network Graphic</Format_Info>
+<Compression>Deflate</Compression>
+<Format_settings>Linear</Format_settings>
+<Width>16 pixels</Width>
+<Height>12 pixels</Height>
+<Display_aspect_ratio>4:3</Display_aspect_ratio>
+<Color_space>RGB</Color_space>
+<Bit_depth>8 bits</Bit_depth>
+<Compression_mode>Lossless</Compression_mode>
+<Stream_size>78.0 Bytes (100%)</Stream_size>
+</track>
+</File>
+</Media[cut at 700 of 707 bytes]
+exit 0
+
+$ mediainfo --Output=JSON dot.png
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"dot.png","track":[{"@type":"General","ImageCount":"1",
+"FileExtension":"png",
+"Format":"PNG",
+"FileSize":"78",
+"StreamSize":"0",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17"},{"@type":"Image","Format":"PNG",
+"Format_Compression":"Deflate",
+"Format_Settings_Packing":"Linear",
+"Width":"16",
+"Height":"12",
+"PixelAspectRatio":"1.000",
+"DisplayAspectRatio":"1.333",
+"ColorSpace":"RGB",
+"BitDepth":"8",
+"Compression_Mode":"Lossless",
+"S[cut at 700 of 722 bytes]
+exit 0
+
+$ mediainfo --Output=CSV dot.png
+General
+Complete name,dot.png
+Format,PNG
+Format/Info,Portable Network Graphic
+File size,78.0 Bytes
+
+Image
+Format,PNG
+Format/Info,Portable Network Graphic
+Compression,Deflate
+Format settings,Linear
+Width,16 pixels
+Height,12 pixels
+Display aspect ratio,4:3
+Color space,RGB
+Bit depth,8 bits
+Compression mode,Lossless
+Stream size,78.0 Bytes (100%)
+
+
+exit 0
+
+$ mediainfo --Output=EBUCore_1.8_ps dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<ebucore:ebuCoreMain xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ebucore="urn:ebu:metadata-schema:ebucore" xmlns:xalan="http://xml.apache.org/xalan" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ebu:metadata-schema:ebucore https://www.ebu.ch/metadata/schemas/EBUCore/20171009/ebucore.xsd" version="1.8" writingLibraryName="MediaInfoLib" writingLibraryVersion="26.12" dateLastModified="2026-12-25" timeLastModified="17:32:16">
+	<ebucore:coreMetadata>
+		<ebucore:format>
+			<ebucore:containerFormat containerFormatName="PNG">
+				<ebucore:containerEncoding [cut at 700 of 957 bytes]
+exit 0
+
+$ mediainfo --Output=EBUCore_1.8_ps_JSON dot.png
+{
+	"ebucore:ebuCoreMain": {
+		"@version": "1.8",
+		"@writingLibraryName": "MediaInfoLib",
+		"@writingLibraryVersion": "26.12",
+		"@dateLastModified": "2026-12-25",
+		"@timeLastModified": "17:32:16",
+		"ebucore:coreMetadata": [
+			{
+				"ebucore:format": [
+					{
+						"ebucore:containerFormat": [
+							{
+								"@containerFormatName": "PNG",
+								"ebucore:containerEncoding": [
+									{
+										"@formatLabel": "PNG"
+									}
+								]
+							}
+						],
+						"ebucore:fileSize": [
+							{
+								"#value": "78"
+							}
+						],
+						"ebucore:fileName": [
+							{
+								"#value": "dot.png"
+							}
+						],
+						"ebucore:locator": [
+							{
+								"#value": "dot.png"
+							}[cut at 700 of 737 bytes]
+exit 0
+
+$ mediainfo --Output=EBUCore_1.6 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<ebucore:ebuCoreMain xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ebucore="urn:ebu:metadata-schema:ebuCore_2015" xmlns:xalan="http://xml.apache.org/xalan" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ebu:metadata-schema:ebuCore_2015 https://www.ebu.ch/metadata/schemas/EBUCore/20150522/ebucore_20150522.xsd" version="1.6" dateLastModified="2026-12-25" timeLastModified="17:32:16">
+	<ebucore:coreMetadata>
+		<ebucore:format>
+			<ebucore:containerFormat containerFormatName="PNG">
+				<ebucore:containerEncoding formatLabel="PNG" />
+			</ebucore:containerFo[cut at 700 of 912 bytes]
+exit 0
+
+$ mediainfo --Output=EBUCore+ dot.png
+{
+  "@context": {
+    "ec": "http://www.ebu.ch/metadata/ontologies/ebucoreplus#",
+    "mi": "https://mediaarea.net/mediainfo/ebucoreplus#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "time": "http://www.w3.org/2006/time#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": "ec:MediaResource",
+  "ec:fileName": "dot.png",
+  "ec:hasLocator": {
+    "@type": "ec:Locator",
+    "ec:locatorTargetInformation": "dot.png"
+  },
+  "ec:fileSize": 78,
+  "ec:hasFormat": {
+    "@type": "ec:ContainerFormat",
+    "skos:prefLabel": "PNG"
+  },
+  "ec:hasMimeType": {
+    "@type": "ec:MimeType",
+    "skos:notation": "image/png"
+  },
+  "ec[cut at 700 of 1746 bytes]
+exit 0
+
+$ mediainfo --Output=EBUQC dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<Report xmlns="tag:qc.ebu.ch,2026-04">
+	<ReportId>urn:uuid:102ea3c8-af7b-4fff-853e-3f01fa10fb1c</ReportId>
+	<ExecutionStatus>complete</ExecutionStatus>
+	<CheckResult>true</CheckResult>
+	<ContentId>
+		<ContentIdentifier>
+			<ID>dot.png</ID>
+		</ContentIdentifier>
+	</ContentId>
+	<LastModifiedDateTime>2026-12-25T17:32:16Z</LastModifiedDateTime>
+	<ToolInformation>
+		<ToolID>https://mediaarea.net/MediaInfo</ToolID>
+		<ToolName>MediaInfoLib</ToolName>
+		<Vendor>MediaArea</Vendor>
+		<Version>26.12</Version>
+	</ToolInformation>
+	<Profile>
+		<ID>urn:uuid:89f627b1-f24e-4a0c-bb06-89c14a40f666</ID>[cut at 700 of 3140 bytes]
+exit 0
+
+$ mediainfo --Output=FIMS_1.3 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by MediaInfoLib - v26.12 -->
+<!-- Based on EBUCore -->
+<!-- Preliminary version (not for production) -->
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<bms:bmContent xmlns:desc="http://description.fims.tv" xmlns:tim="http://baseTime.fims.tv"
+    xmlns:bms="http://base.fims.tv" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://base.fims.tv https://mediaarea.net/temp/baseMediaService-V1_3_0.xsd">
+	<bms:resourceID/>
+	<bms:bmContentFormats>
+		<bms:bmContentFormat>
+			<bms:resourceID/>
+			<bms:resourceCreationDate>Z</bms:resourceCreationDate>
+			<bms:bmEssenceLocators>
+				<bms:bmEssence[cut at 700 of 1331 bytes]
+exit 0
+
+$ mediainfo --Output=MPEG-7_Strict dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<mpeg7:Mpeg7 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:mpeg7:schema:2004" xmlns:mpeg7="urn:mpeg:mpeg7:schema:2004" xsi:schemaLocation="urn:mpeg:mpeg7:schema:2004 http://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-7_schema_files/mpeg7-v2.xsd">
+	<mpeg7:DescriptionMetadata>
+		<mpeg7:PrivateIdentifier>dot.png</mpeg7:PrivateIdentifier>
+		<mpeg7:CreationTime>2026-12-25T17:32:16+00:00</mpeg7:CreationTime>
+		<mpeg7:Instrument>
+			<mpeg7:Tool>
+				<mpeg7:Name>MediaInfoLib - v26.12</mpeg7:Name>
+			</mpeg7:Tool>
+		</mpeg7:Instrument>
+	</mpeg7:DescriptionMetad[cut at 700 of 1408 bytes]
+exit 0
+
+$ mediainfo --Output=MPEG-7_Extended dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<mpeg7:Mpeg7 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:mpeg7-extended:schema:2023" xmlns:mpeg7="urn:mpeg:mpeg7-extended:schema:2023" xsi:schemaLocation="urn:mpeg:mpeg7-extended:schema:2023 https://mediaarea.net/xsd/mpeg7-v2-extended.xsd">
+	<mpeg7:DescriptionMetadata>
+		<mpeg7:PrivateIdentifier>dot.png</mpeg7:PrivateIdentifier>
+		<mpeg7:CreationTime>2026-12-25T17:32:16+00:00</mpeg7:CreationTime>
+		<mpeg7:Instrument>
+			<mpeg7:Tool>
+				<mpeg7:Name>MediaInfoLib - v26.12</mpeg7:Name>
+			</mpeg7:Tool>
+		</mpeg7:Instrument>
+	</mpeg7:DescriptionMetadata>
+	<mpeg7:De[cut at 700 of 1393 bytes]
+exit 0
+
+$ mediainfo --Output=PBCore_2.1 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<pbcoreInstantiationDocument xsi:schemaLocation="http://www.pbcore.org/PBCore/PBCoreNamespace.html https://raw.githubusercontent.com/WGBH/PBCore_2.1/master/pbcore-2.1.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.pbcore.org/PBCore/PBCoreNamespace.html">
+	<instantiationIdentifier source="File Name">dot.png</instantiationIdentifier>
+	<instantiationDate dateType="file modification">2026-12-25T17:29:17Z</instantiationDate>
+	<instantiationDigital>image/png</instantiationDigital>
+	<instantiationStandard>PNG</instantiationStandard>
+	<instantiationLocation>dot.png[cut at 700 of 1944 bytes]
+exit 0
+
+$ mediainfo --Output=PBCore_2.0 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<pbcoreInstantiationDocument xsi:schemaLocation="http://www.pbcore.org/PBCore/PBCoreNamespace.html http://pbcore.org/xsd/pbcore-2.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.pbcore.org/PBCore/PBCoreNamespace.html">
+	<instantiationIdentifier source="File Name">dot.png</instantiationIdentifier>
+	<instantiationDate dateType="file modification">2026-12-25T17:29:17Z</instantiationDate>
+	<instantiationDigital>image/png</instantiationDigital>
+	<instantiationStandard>PNG</instantiationStandard>
+	<instantiationLocation>dot.png</instantiationLocation>
+	<instanti[cut at 700 of 1909 bytes]
+exit 0
+
+$ mediainfo --Output=PBCore_1.2 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<!-- Warning: MediaInfo outputs only pbcoreInstantiation, other mandatory PBCore data is junk -->
+<PBCoreDescriptionDocument xsi:schemaLocation="http://www.pbcore.org/PBCore/PBCoreNamespace.html http://www.pbcore.org/PBCore/PBCoreXSD_Ver_1-2-1.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.pbcore.org/PBCore/PBCoreNamespace.html">
+	<pbcoreIdentifier>
+		<identifier />
+		<identifierSource />
+	</pbcoreIdentifier>
+	<pbcoreTitle>
+		<title />
+	</pbcoreTitle>
+	<pbcoreDescription>
+		<description />
+		<descriptionType />
+	</pbcoreDescription>
+	<pbcoreInstantiation>
+	[cut at 700 of 1222 bytes]
+exit 0
+
+$ mediainfo --Output=NISO_Z39.87 dot.png
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<mix:mix xmlns:mix="http://www.loc.gov/mix/v20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/mix/v20 http://www.loc.gov/standards/mix/mix20/mix20.xsd">
+	<mix:BasicDigitalObjectInformation>
+		<mix:ObjectIdentifier>
+			<mix:objectIdentifierType>MediaInfo</mix:objectIdentifierType>
+			<mix:objectIdentifierValue>dot.png</mix:objectIdentifierValue>
+		</mix:ObjectIdentifier>
+		<mix:fileSize>78</mix:fileSize>
+		<mix:Compression>
+			<mix:compressionScheme>PNG</mix:compressionScheme>
+		</mix:Compression>
+	</mix:BasicDigitalObjectInformation>
+	<mix:[cut at 700 of 2424 bytes]
+exit 0
+
+$ mediainfo --Output=NISO_Z39.87 tone.wav
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at 2026-12-25T17:32:16Z by MediaInfoLib - v26.12 -->
+<mix:mix xmlns:mix="http://www.loc.gov/mix/v20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/mix/v20 http://www.loc.gov/standards/mix/mix20/mix20.xsd" />
+
+exit 0
+
+MPEG-7_Strict and MPEG-7_Relaxed are equal for dot.png
+MPEG-7_Strict and MPEG-7_Relaxed are equal for clip.avi
+MPEG-7_Strict and MPEG-7_Relaxed are equal for song.mp3

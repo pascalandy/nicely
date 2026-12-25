@@ -1,0 +1,139 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "926bfbb1ac8f7880d9e177b86ea77eb8b2ae1d84f411143a1fe5eb2ecab77520"
+
+[[jobs]]
+id = "inspect"
+source = "mediainfo"
+flags = ["--Output=JSON"]
+class = "command"
+wave = 1
+command = "mediainfo inspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report"
+source = "mediainfo"
+flags = []
+class = "command"
+wave = 1
+command = "mediainfo report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "graph"
+source = "mediainfo"
+flags = ["--Output=Graph_Svg"]
+class = "command"
+wave = 1
+command = "mediainfo graph"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "trace"
+source = "mediainfo"
+flags = ["--Details=1"]
+class = "command"
+wave = 1
+command = "mediainfo trace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "query"
+source = "mediainfo"
+flags = ["--Output=[xxx;]Text"]
+class = "command"
+wave = 1
+command = "mediainfo query"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "template"
+source = "mediainfo"
+flags = ["--Output=file://Text.txt"]
+class = "command"
+wave = 1
+command = "mediainfo template"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cover"
+source = "mediainfo"
+flags = ["--Cover_Data=base64"]
+class = "command"
+wave = 1
+command = "mediainfo cover"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "program"
+source = "mediainfo"
+flags = ["--File_Duplicate=...", "--File_IsSeekable=0"]
+class = "command"
+wave = 1
+command = "mediainfo program"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "parameters"
+source = "mediainfo"
+flags = ["--Info-Parameters"]
+class = "command"
+wave = 1
+command = "mediainfo parameters"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "output-formats"
+source = "mediainfo"
+flags = ["--Info_OutputFormats"]
+class = "command"
+wave = 1
+command = "mediainfo formats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "mediainfo"
+flags = ["--Help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-output"
+source = "mediainfo"
+flags = ["--Help-Output"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-option"
+source = "mediainfo"
+flags = ["--Help-AnOption"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "mediainfo"
+flags = ["--Version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "log-file"
+source = "mediainfo"
+flags = ["--LogFile=..."]
+status = "out-of-scope"
+reason = "duplicate"

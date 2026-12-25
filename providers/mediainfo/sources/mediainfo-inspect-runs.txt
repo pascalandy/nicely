@@ -1,0 +1,224 @@
+Runs of MediaInfo 26.12 on small local fixtures. Each long output is cut.
+
+$ mediainfo --Version
+MediaInfo Command line, 
+MediaInfoLib - v26.12
+exit 0
+
+$ mediainfo --Output=JSON tone.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"tone.wav","track":[{"@type":"General","AudioCount":"1",
+"FileExtension":"wav",
+"Format":"Wave",
+"Format_Settings":"PcmWaveformat",
+"FileSize":"4044",
+"Duration":"0.250",
+"OverallBitRate_Mode":"CBR",
+"OverallBitRate":"129408",
+"StreamSize":"44",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17"},{"@type":"Audio","Format":"PCM",
+"Format_Settings_Endianness":"Little",
+"Format_Settings_Sign":"Signed",
+"CodecID":"1",
+"Duration":"0.250",
+"BitRate_Mode":"CBR",
+"BitRate":"128000",
+"Channels":"1",
+"SamplingRate":"8000",
+"SamplingCount":"2000",
+"BitDepth":"16",
+"StreamSize":"4000"}]}
+}
+
+exit 0
+
+$ mediainfo --Output=JSON trunc.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"trunc.wav","track":[{"@type":"General","AudioCount":"1",
+"FileExtension":"wav",
+"Format":"Wave",
+"Format_Settings":"PcmWaveformat",
+"FileSize":"600",
+"Duration":"0.035",
+"OverallBitRate_Mode":"CBR",
+"OverallBitRate":"137143",
+"StreamSize":"44",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17",
+"extra":{"IsTruncated":"Yes","ConformanceErrors":[{"RIFF":[{"GeneralCompliance":"File size is less than expected size (actual 600, expected 4044, 15%, offset 0x8)"}],"WAVE":[{"GeneralCompliance":"Element size is not permitted (actual 4032, expected <=588, offset 0xC)","data":[{"GeneralCompliance":"Element size is not permitted (actual 4000, expected <=556, conf, offset 0x2C)"}]}]}]}},{"@type":"Audio","Format":"PCM",
+"Format_Settings_Endianness":"Little",
+"Format_Settings_Sign":"Signed",
+"CodecID":"1",
+"Duration":"0.035",
+"BitRate_Mode":"CBR",
+"BitRate":"128000",
+"Channels":"1",
+"SamplingRate":"8000",
+"SamplingCount":"278",
+"BitDepth":"16",
+"StreamSize":"556"}]}
+}
+
+exit 0
+
+$ mediainfo --Output=JSON note.txt
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"note.txt","track":[{"@type":"General","FileExtension":"txt",
+"FileSize":"17",
+"StreamSize":"17",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17"}]}
+}
+
+exit 0
+
+$ mediainfo --Output=JSON empty.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"empty.wav","track":[{"@type":"General","FileExtension":"wav",
+"FileSize":"0",
+"StreamSize":"0",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17"}]}
+}
+
+exit 0
+
+$ mediainfo --Output=JSON song.mp3
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"song.mp3","track":[{"@type":"General","AudioCount":"1",
+"ImageCount":"1",
+"FileExtension":"mp3",
+"Format":"MPEG Audio",
+"FileSize":"2234",
+"Duration":"0.522",
+"OverallBitRate_Mode":"CBR",
+"OverallBitRate":"32000",
+"StreamSize":"154",
+"Title":"Demo title",
+"Track":"Demo title",
+"Performer":"Demo artist",
+"File_Created_Date":"2026-12-25 17:27:34 UTC",
+"File_Created_Date_Local":"2026-12-25 17:27:34",
+"File_Modified_Date":"2026-12-25 17:29:17 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:29:17",
+"Cover":"Yes",
+"Cover_Type":"Cover",
+"Cover_Mime":"image/png"},{"@type":"Audio","Format":"MPEG Audio",
+"Format_Version":"1",
+"Format_Profile":"Layer 3",
+"Duration":"0.522",
+"BitRate_Mode":"CBR",
+"BitRate":"32000",
+"Channels":"1",
+"SamplesPerFrame":"1152",
+"SamplingRate":"44100",
+"SamplingCount":"23040",
+"FrameRate":"38.281",
+"FrameCount":"20",
+"Compression_Mode":"Lossy",
+"StreamSize":"2080"},{"@type":"Image","Type":"Cover",
+"Format":"PNG",
+"Format_Compression":"Deflate",
+"Format_Settings_Packing":"Linear",
+"MuxingMode":"ID3v2 APIC",
+"Width":"16",
+"Height":"12",
+"PixelAspectRatio":"1.000",
+"DisplayAspectRatio":"1.333",
+"ColorSpace":"RGB",
+"BitDepth":"8",
+"Compression_Mode":"Lossless",
+"StreamSize":"78"}]}
+}
+
+exit 0
+
+$ mediainfo --ParseSpeed=0 --Output=General;%Duration% song.mp3
+104
+exit 0
+
+$ mediainfo --Output=General;%Duration% song.mp3
+522
+exit 0
+
+$ mediainfo --Output=JSON nope.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":null
+}
+
+stderr: E: File not found: nope.wav
+exit 1
+
+$ mediainfo --Output=JSON trunc.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":null
+}
+
+stderr: E: File can not be opened: trunc.wav
+exit 1
+
+$ mediainfo --Output=JSON http://127.0.0.1:1/a.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":null
+}
+
+stderr: E: http://127.0.0.1:1/a.wav, Failed to connect to 127.0.0.1:1 after 0 ms: Could not connect to server
+exit 1
+
+$ mediainfo --Output=JSON ./x://a.wav
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":null
+}
+
+stderr: E: ./x://a.wav, URL rejected: Bad hostname
+exit 1
+
+$ mediainfo --Output=JSON ./--Full
+{
+"creatingLibrary":{"name":"MediaInfoLib","version":"26.12","url":"https://mediaarea.net/MediaInfo"},
+"media":{"@ref":"./--Full","track":[{"@type":"General","AudioCount":"1",
+"Format":"Wave",
+"Format_Settings":"PcmWaveformat",
+"FileSize":"4044",
+"Duration":"0.250",
+"OverallBitRate_Mode":"CBR",
+"OverallBitRate":"129408",
+"StreamSize":"44",
+"File_Created_Date":"2026-12-25 17:28:09 UTC",
+"File_Created_Date_Local":"2026-12-25 17:28:09",
+"File_Modified_Date":"2026-12-25 17:28:09 UTC",
+"File_Modified_Date_Local":"2026-12-25 17:28:09",
+"extra":{"FileExtension_Invalid":"act at9 bw64 wav","ConformanceWarnings":[{"GeneralCompliance":"File name extension is not expected for this file format (actual , expected one of act at9 bw64 wav)"}]}},{"@type":"Audio","Format":"PCM",
+"Format_Settings_Endianness":"Little",
+"Format_Settings_Sign":"Signed",
+"CodecID":"1",
+"Duration":"0.250",
+"BitRate_Mode":"CBR",
+"BitRate":"128000",
+"Channels":"1",
+"SamplingRate":"8000",
+"SamplingCount":"2000",
+"BitDepth":"16",
+"StreamSize":"4000"}]}
+}
+
+exit 0
+

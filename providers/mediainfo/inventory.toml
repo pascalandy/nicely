@@ -1,0 +1,537 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mediainfo"
+executable = "mediainfo"
+public_name = "mediainfo"
+version = "26.12"
+
+[[sources]]
+id = "mediainfo-help"
+kind = "help"
+revision = "26.12"
+location = "sources/mediainfo-help.txt"
+sha256 = "b322a4a95069f59255ba26e8d484271fbbc0cf8a4b9b562c5ca7fce1ad1b2159"
+items = [
+  "inspect",
+  "inspect-full",
+  "inspect-parse-speed",
+  "report",
+  "report-html",
+  "report-xml",
+  "report-old-xml",
+  "report-csv",
+  "graph",
+  "graph-dot",
+  "trace",
+  "trace-xml",
+  "cover",
+  "program",
+  "parameters",
+  "output-formats",
+  "show-help",
+  "show-help-output",
+  "show-help-option",
+  "show-version",
+  "log-file"
+]
+
+[[sources]]
+id = "mediainfo-help-output"
+kind = "help"
+revision = "26.12"
+location = "sources/mediainfo-help-output.txt"
+sha256 = "7f7370399414e427c8d93ec320f23533837ef371a519c998467f6438477d1cd1"
+items = [
+  "query",
+  "template"
+]
+
+[[sources]]
+id = "mediainfo-formats"
+kind = "help"
+revision = "26.12"
+location = "sources/mediainfo-formats.txt"
+sha256 = "8cf1a37d7dab2941bedeef993dbdd35d2fce0c1436cf4d36c0d7641947276611"
+items = [
+  "report-ebucore",
+  "report-ebucore-json",
+  "report-ebucore-1-6",
+  "report-ebucore-plus",
+  "report-ebu-qc",
+  "report-fims",
+  "report-mpeg-7",
+  "report-mpeg-7-extended",
+  "report-pbcore",
+  "report-pbcore-2-0",
+  "report-pbcore-1-2",
+  "report-niso"
+]
+
+[[sources]]
+id = "mediainfo-parameters"
+kind = "help"
+revision = "26.12"
+location = "sources/mediainfo-parameters.txt"
+sha256 = "f8569954f11bc9cfacff6bb2612531d748773689226732ea569f6075e2062650"
+items = []
+
+[[sources]]
+id = "mediainfo-inspect-runs"
+kind = "docs"
+revision = "26.12"
+location = "sources/mediainfo-inspect-runs.txt"
+sha256 = "b6f7c80ad8a29f644f3fd190eeb4c8e8cb99aa130d4f81eb95da92d46fc4fade"
+items = []
+
+[[sources]]
+id = "mediainfo-report-runs"
+kind = "docs"
+revision = "26.12"
+location = "sources/mediainfo-report-runs.txt"
+sha256 = "6cd6473ebe286d529b01a254f968868cf5e3dad17e8bbb4539734c4efb417948"
+items = []
+
+[[sources]]
+id = "mediainfo-files-runs"
+kind = "docs"
+revision = "26.12"
+location = "sources/mediainfo-files-runs.txt"
+sha256 = "b47630af86751753b350c54012eace098304f8ad6a1d45d12bcbc4d1d48e846b"
+items = []
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "graph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cover"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "program"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "parameters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "output-formats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-output"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help-option"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "log-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "inspect"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=JSON"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-full"
+source_id = "mediainfo-help"
+kind = "flag"
+source = "mediainfo"
+flags = ["--Full"]
+target = "parameter"
+job = "inspect"
+name = "full"
+assertion = "inspect-full"
+
+[[coverage]]
+id = "inspect-parse-speed"
+source_id = "mediainfo-help"
+kind = "flag"
+source = "mediainfo"
+flags = ["--ParseSpeed=..."]
+target = "parameter"
+job = "inspect"
+name = "parse-speed"
+assertion = "inspect-parse-speed"
+
+[[coverage]]
+id = "report"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = []
+target = "result"
+job = "report"
+
+[[coverage]]
+id = "report-html"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=HTML"]
+target = "variant"
+job = "report"
+name = "html"
+assertion = "report-html"
+
+[[coverage]]
+id = "report-xml"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=XML"]
+target = "variant"
+job = "report"
+name = "xml"
+assertion = "report-xml"
+
+[[coverage]]
+id = "report-old-xml"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=OLDXML"]
+target = "variant"
+job = "report"
+name = "old-xml"
+assertion = "report-old-xml"
+
+[[coverage]]
+id = "report-csv"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=CSV"]
+target = "variant"
+job = "report"
+name = "csv"
+assertion = "report-csv"
+
+[[coverage]]
+id = "report-ebucore"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=EBUCore_1.8_ps"]
+target = "variant"
+job = "report"
+name = "ebucore"
+assertion = "report-ebucore"
+
+[[coverage]]
+id = "report-ebucore-json"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=EBUCore_1.8_ps_JSON"]
+target = "variant"
+job = "report"
+name = "ebucore-json"
+assertion = "report-ebucore-json"
+
+[[coverage]]
+id = "report-ebucore-1-6"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=EBUCore_1.6"]
+target = "variant"
+job = "report"
+name = "ebucore-1-6"
+assertion = "report-ebucore-1-6"
+
+[[coverage]]
+id = "report-ebucore-plus"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=EBUCore+"]
+target = "variant"
+job = "report"
+name = "ebucore-plus"
+assertion = "report-ebucore-plus"
+
+[[coverage]]
+id = "report-ebu-qc"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=EBUQC"]
+target = "variant"
+job = "report"
+name = "ebu-qc"
+assertion = "report-ebu-qc"
+
+[[coverage]]
+id = "report-fims"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=FIMS_1.3"]
+target = "variant"
+job = "report"
+name = "fims"
+assertion = "report-fims"
+
+[[coverage]]
+id = "report-mpeg-7"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=MPEG-7_Strict"]
+target = "variant"
+job = "report"
+name = "mpeg-7"
+assertion = "report-mpeg-7"
+
+[[coverage]]
+id = "report-mpeg-7-extended"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=MPEG-7_Extended"]
+target = "variant"
+job = "report"
+name = "mpeg-7-extended"
+assertion = "report-mpeg-7-extended"
+
+[[coverage]]
+id = "report-pbcore"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=PBCore_2.1"]
+target = "variant"
+job = "report"
+name = "pbcore"
+assertion = "report-pbcore"
+
+[[coverage]]
+id = "report-pbcore-2-0"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=PBCore_2.0"]
+target = "variant"
+job = "report"
+name = "pbcore-2-0"
+assertion = "report-pbcore-2-0"
+
+[[coverage]]
+id = "report-pbcore-1-2"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=PBCore_1.2"]
+target = "variant"
+job = "report"
+name = "pbcore-1-2"
+assertion = "report-pbcore-1-2"
+
+[[coverage]]
+id = "report-niso"
+source_id = "mediainfo-formats"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=NISO_Z39.87"]
+target = "variant"
+job = "report"
+name = "niso"
+assertion = "report-niso"
+
+[[coverage]]
+id = "graph"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=Graph_Svg"]
+target = "result"
+job = "graph"
+
+[[coverage]]
+id = "graph-dot"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=Graph_Dot"]
+target = "variant"
+job = "graph"
+name = "dot"
+assertion = "graph-dot"
+
+[[coverage]]
+id = "trace"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Details=1"]
+target = "result"
+job = "trace"
+
+[[coverage]]
+id = "trace-xml"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Details=1", "--Output=XML"]
+target = "variant"
+job = "trace"
+name = "xml"
+assertion = "trace-xml"
+
+[[coverage]]
+id = "query"
+source_id = "mediainfo-help-output"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=[xxx;]Text"]
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "template"
+source_id = "mediainfo-help-output"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Output=file://Text.txt"]
+target = "result"
+job = "template"
+
+[[coverage]]
+id = "cover"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Cover_Data=base64"]
+target = "result"
+job = "cover"
+
+[[coverage]]
+id = "program"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--File_Duplicate=...", "--File_IsSeekable=0"]
+target = "result"
+job = "program"
+
+[[coverage]]
+id = "parameters"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Info-Parameters"]
+target = "result"
+job = "parameters"
+
+[[coverage]]
+id = "output-formats"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Info_OutputFormats"]
+target = "result"
+job = "output-formats"
+
+[[coverage]]
+id = "show-help"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-help-output"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Help-Output"]
+target = "exclusion"
+job = "show-help-output"
+
+[[coverage]]
+id = "show-help-option"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Help-AnOption"]
+target = "exclusion"
+job = "show-help-option"
+
+[[coverage]]
+id = "show-version"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--Version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "log-file"
+source_id = "mediainfo-help"
+kind = "operation"
+source = "mediainfo"
+flags = ["--LogFile=..."]
+target = "exclusion"
+job = "log-file"

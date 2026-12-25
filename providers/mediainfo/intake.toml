@@ -1,0 +1,114 @@
+# Intake record for MediaInfo 26.12, whose executable is mediainfo.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: mediainfo is a command-line program without subcommands. It reads local media files, is free, and needs no account or key. --Version prints 26.12 on its second line. The BSD-2-Clause package mediainfo comes from pacman, and media-info from brew."
+source = "sources/mediainfo-help.txt, sources/mediainfo-inspect-runs.txt, and docs/tool-graph/graph.toml"
+revision = "26.12"
+read = "the usage, the call with --Version, and the install commands of the tool"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: --Output=JSON gives typed streams. No option gives the text report, and --Output=<name> gives the formats that --Info_OutputFormats lists. Graph_Svg and Graph_Dot draw the objects of immersive audio. --Details=1 traces each parsed element. --Cover_Data=base64 adds the cover images. --File_Duplicate copies one program of an MPEG transport stream. --Info-Parameters lists the fields."
+source = "sources/mediainfo-help.txt and sources/mediainfo-formats.txt"
+revision = "26.12"
+read = "the whole help and the list"
+
+[[facts]]
+kind = "sourced"
+statement = "Templates: --Output=Video;%Width% gives one field of each stream of that kind, without a separator between streams. --Output=file://<path> reads a template with one section per line."
+source = "sources/mediainfo-help-output.txt and sources/mediainfo-report-runs.txt"
+revision = "26.12"
+read = "the whole help, and the calls with a template"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: mediainfo exits 0 and prints the plain report for an unknown section, an empty template, a missing template file, and an unknown format. An unknown field gives an empty text. --Info_OutputFormats prints its list and exits 1. The provider checks sections, fields, and template files before the call, and checks the shape of each output after it."
+source = "sources/mediainfo-report-runs.txt"
+revision = "26.12"
+read = "the calls with Bad, Nope, General without text, and none.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Files that are no media: mediainfo exits 0 for them and for an empty file, and gives only the General stream without Format. The provider refuses such a file. A truncated file keeps its streams, with IsTruncated and ConformanceErrors under extra, and the provider reports both."
+source = "sources/mediainfo-inspect-runs.txt"
+revision = "26.12"
+read = "the calls on note.txt, empty.wav, and trunc.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a missing file and an unreadable file exit 1, with null as media, and with File not found or File can not be opened on stderr."
+source = "sources/mediainfo-inspect-runs.txt"
+revision = "26.12"
+read = "the calls on nope.wav and on trunc.wav without read permission"
+
+[[facts]]
+kind = "sourced"
+statement = "Empty results: a graph of a file without immersive audio holds only the message that lists the supported formats. A NISO Z39.87 document of a file without an image has no element inside its root. A trace of a subtitle file is empty. The provider refuses each one."
+source = "sources/mediainfo-files-runs.txt and sources/mediainfo-report-runs.txt"
+revision = "26.12"
+read = "the graph of tone.wav, the NISO call on tone.wav, and the trace of subs.srt"
+
+[[facts]]
+kind = "sourced"
+statement = "Covers: %Cover_Data% gives the images in base64, joined by a slash between two spaces. A file without a cover gives an empty text."
+source = "sources/mediainfo-files-runs.txt"
+revision = "26.12"
+read = "the calls on song.mp3, two.mp3, and tone.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "Programs: --File_Duplicate appends to a file that exists, exits 0 for a folder that is missing, and writes only the program table for a program that is missing. The provider gives it a new private file, and refuses an output without the packets of a stream."
+source = "sources/mediainfo-files-runs.txt"
+revision = "26.12"
+read = "the calls with program_number 1, 2, and 9, on p3.ts, and on no/p.ts"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: mediainfo treats a path that holds :// as a URL. It also opens each URL that a local playlist names. A proxy variable with an unknown scheme stops http, https, ftp, sftp, and mmsh before any connection. It does not stop mms. The provider refuses a path with ://, sets these variables, and refuses a file that holds an mms address."
+source = "sources/mediainfo-inspect-runs.txt and sources/mediainfo-files-runs.txt"
+revision = "26.12"
+read = "the calls with URLs, and the count of connections for each scheme"
+
+[[facts]]
+kind = "inference"
+statement = "Search for mms addresses: the provider reads the first and the last 32 MiB of a file, in ASCII and in UTF-16. A playlist is smaller than that, and a container keeps its references near one end. An address that is encoded in another way, or that stands in the middle of a larger file, stays unseen."
+
+[[facts]]
+kind = "sourced"
+statement = "Parsing speed: --ParseSpeed takes 0 to 1. At 0, the duration of song.mp3 is 104 ms. By default it is 522 ms."
+source = "sources/mediainfo-help.txt and sources/mediainfo-inspect-runs.txt"
+revision = "26.12"
+read = "the option, and the two calls on song.mp3"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one local file per call. The provider leaves out remote files with their curl, SSL, and SSH options, because it declares no network use. It leaves out the FFmpeg plugin, external metadata, hidden fields, older stream names, byte order marks, and the version and time stamps of the text report. MPEG-7_Relaxed gave the same bytes as MPEG-7_Strict, and the segment-first EBUCore gives the same data in another order, so both stay out."
+
+[[facts]]
+kind = "inference"
+statement = "Other gaps: create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply to a local program that reads one file and ends."
+
+[[experiments]]
+command = "mediainfo --Output=JSON multi.ts"
+result = "exit 0. Each program is a Menu stream whose MenuID is its number, and extra holds two objects without a list"
+
+[[experiments]]
+command = "mediainfo '--Output=General;%FileName%' 'café.avi', with LC_ALL set to C, C.UTF-8, and an unknown locale"
+result = "exit 0 and the right name each time"
+
+[[experiments]]
+command = "mediainfo --Output=EBUCore_1.8_sp tone.wav, compared with EBUCore_1.8_ps"
+result = "the same bytes"
+
+[[experiments]]
+command = "mediainfo --Output=<each format> adm.wav > /dev/full"
+result = "exit 0 each time, without a word. A whole output ends with an empty line, and a text or CSV report ends with two"
+
+[[experiments]]
+command = "mediainfo --File_Duplicate=file://out3.ts;program_number=1 late.ts, compared packet by packet"
+result = "the packets of the stream equal the last ones of the input. The packets before the first program table are left out"
+
+[[experiments]]
+command = "mediainfo --Output=file://t4.txt clip.avi, where t4.txt holds General;file:///etc/hostname"
+result = "exit 0. The output is the content of /etc/hostname, so the provider refuses a template that names a file"

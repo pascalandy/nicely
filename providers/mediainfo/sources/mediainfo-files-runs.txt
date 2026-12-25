@@ -1,0 +1,186 @@
+Runs of MediaInfo 26.12 for graphs, traces, covers, programs, and playlists.
+
+$ mediainfo --Output=Graph_Dot tone.wav
+graph {
+    color="#1565c0"
+    fontcolor="#1565c0"
+    labelloc=t
+    label=<<b>tone.wav</b>>
+    message [shape=plaintext, fontcolor="#1565c0", label=<<b>Graphs are currently available for AC-4, MPEG-H, Dolby ED2, IAB and ADM formats.</b>>]
+}
+exit 0
+
+$ mediainfo --Output=Graph_Dot adm.wav
+graph {
+    color="#1565c0"
+    fontcolor="#1565c0"
+    labelloc=t
+    label=<<b>adm.wav</b>>
+    subgraph cluster_0 {
+        label=<<b>Audio (PCM)</b>>
+        rank=same {
+            Audio_Programme0 [
+                shape=plaintext
+                label=<<table border='0' cellborder='0' cellspacing='0'><tr><td colspan='2' bgcolor='#303f9f'><font color='#ffffff'><b>Programme #1</b><br/>Demo</font></td></tr><tr><td align='text' bgcolor='#c5cae9' port='ID'><font color='#000000'> ID</font><br align='left'/></td><td align='text' bgcolor='#c5cae9'><font color='#000000'>APR_1001</font><br align=[cut at 600 of 1792 bytes]
+exit 0
+
+$ mediainfo --Output=Graph_Svg adm.wav
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="148" height="333" viewBox="0 0 148 333">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 6.625 -1.109375 L 6.484375 -0.96875 C 6.4375 -0.921875 6.390625 -0.90625 6.328125 -0.9062[cut at 300 of 37147 bytes]
+exit 0
+
+$ mediainfo --Details=1 tone.wav
+000 Wave (4044 bytes)
+000  Header (12 bytes)
+000   Name:                                 RIFF
+004   Size:                                 4036 (0x00000FC4)
+008   Real Name:                            WAVE
+00C  Stream format - Audio (24 bytes)
+00C   Header (8 bytes)
+00C    Name:                                fmt 
+010    Size:                                16 (0x00000010)
+014   FormatTag:                            1 (0x0001)
+016   Channels:                             1 (0x0001)
+018   SamplesPerSec:                        8000 (0x00001F40)
+01C   AvgBytesPerSec:                       16000 (0x00003E80)
+020   BlockAlign:                           2 (0x0002)
+022   BitsPerSample:                        16 (0x0010)
+024  Raw datas - Unknown - 1 (4008 bytes)
+024   Header (8 bytes)
+024    Name:                                data
+028    Size:                                4000 (0x00000FA0)
+02C   Block (4000 bytes)
+02C    Data:                                (4000 bytes)
+
+exit 0
+
+$ mediainfo --Details=1 --Output=XML tone.wav
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaTrace
+    xmlns="https://mediaarea.net/mediatrace"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://mediaarea.net/mediatrace https://mediaarea.net/mediatrace/mediatrace_0_2.xsd"
+    version="0.2">
+<creatingLibrary version="26.12" url="https://mediaarea.net/MediaInfo">MediaInfoLib</creatingLibrary>
+<media ref="tone.wav" parser="Wave">
+<block offset="0" name="Wave" size="4044">
+    <block offset="0" name="Header" size="12">
+        <data offset="0" name="Name">RIFF</data>
+        <data offset="4" name="Size">4036</data>
+        <data offset="8" name="Real Name">WAVE</data>
+    </block>
+    <block offset="12" name="Stream format" info="Audio" size="24">
+        <block offset="12" name="Header" size="8">
+            <data offset="12" name="Name">fmt </data>
+            <data offset="16" name="Size">16</data>
+        </block>
+        <data offset="20" name="FormatTag">1</data>
+        <data offset="22" name="Channels">1</data>
+        <data offset="24" name="SamplesPerSec">8000</data>
+        <data offset="28" name="AvgBytesPerSec">16000</data>
+        <data offset="32" name="BlockAlign">2</data>
+     [cut at 1200 of 1697 bytes]
+exit 0
+
+$ mediainfo --Details=1 note.txt
+
+exit 0
+
+$ mediainfo --Details=1 --Output=XML note.txt
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaTrace
+    xmlns="https://mediaarea.net/mediatrace"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://mediaarea.net/mediatrace https://mediaarea.net/mediatrace/mediatrace_0_2.xsd"
+    version="0.2">
+<creatingLibrary version="26.12" url="https://mediaarea.net/MediaInfo">MediaInfoLib</creatingLibrary>
+<media ref="note.txt" parser="Unknown">
+</media>
+</MediaTrace>
+
+exit 0
+
+$ mediainfo --Details=1 subs.srt
+
+exit 0
+
+$ mediainfo --Cover_Data=base64 --Output=General;%Cover_Data%|%Cover_Mime%|%Cover_Type% song.mp3
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlEQVR4nGM4IWdDEmIY1TCqATsCAELy2YGYev1YAAAAAElFTkSuQmCC|image/png|Cover
+exit 0
+
+$ mediainfo --Cover_Data=base64 --Output=General;%Cover_Data%|%Cover_Mime%|%Cover_Type% two.mp3
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlEQVR4nGM4IWdDEmIY1TCqATsCAELy2YGYev1YAAAAAElFTkSuQmCC / iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAADklEQVR4nGNgBAMGCAUAAGIADXcYlVsAAAAASUVORK5CYII=|image/png / image/png|Cover / Cover (back)
+exit 0
+
+$ mediainfo --Cover_Data=base64 --Output=General;%Cover_Data% tone.wav
+
+exit 0
+
+$ mediainfo --File_Duplicate=file://p1.ts;program_number=1 --File_IsSeekable=0 multi.ts
+General
+ID                                       : 1 (0x1)
+C[cut at 60 of 2358 bytes]
+exit 0
+
+$ wc -c multi.ts p1.ts
+25944 multi.ts
+13536 p1.ts
+39480 total
+exit 0
+
+$ mediainfo --File_Duplicate=file://p2.ts;program_number=2 --File_IsSeekable=0 multi.ts
+General
+ID                                       : 1 (0x1)
+C[cut at 60 of 2358 bytes]
+exit 0
+
+$ wc -c multi.ts p2.ts
+25944 multi.ts
+13536 p2.ts
+39480 total
+exit 0
+
+$ mediainfo --File_Duplicate=file://p9.ts;program_number=9 --File_IsSeekable=0 multi.ts
+General
+ID                                       : 1 (0x1)
+C[cut at 60 of 2358 bytes]
+exit 0
+
+$ wc -c multi.ts p9.ts
+25944 multi.ts
+ 1128 p9.ts
+27072 total
+exit 0
+
+$ mediainfo --File_Duplicate=file://p3.ts;program_number=1 --File_IsSeekable=0 multi.ts
+General
+ID                                       : 1 (0x1)
+C[cut at 60 of 2358 bytes]
+exit 0
+
+$ wc -c p3.ts
+13540 p3.ts
+exit 0
+
+$ mediainfo --File_Duplicate=file://no/p.ts;program_number=1 --File_IsSeekable=0 multi.ts
+General
+ID                                       : 1 (0x1)
+C[cut at 60 of 2358 bytes]
+exit 0
+
+A listener on 127.0.0.1:8766 counts the connections of each call.
+#EXTM3U
+#EXT-X-TARGETDURATION:10
+#EXTINF:10,
+http://127.0.0.1:8766/seg-http.ts
+#EXT-X-ENDLIST
+http: connections=1, with every proxy variable set to blocked://x: 0 E: http://127.0.0.1:8766/seg-http.ts, Unsupported proxy scheme for 'blocked://x'
+https: connections=1, with every proxy variable set to blocked://x: 0 E: https://127.0.0.1:8766/seg-https.ts, Unsupported proxy scheme for 'blocked://x'
+ftp: connections=1, with every proxy variable set to blocked://x: 0 E: ftp://127.0.0.1:8766/seg-ftp.ts, Unsupported proxy scheme for 'blocked://x'
+sftp: connections=1, with every proxy variable set to blocked://x: 0 E: sftp://127.0.0.1:8766/seg-sftp.ts, Unsupported proxy scheme for 'blocked://x'
+mms: connections=2, with every proxy variable set to blocked://x: 1 
+mmsh: connections=1, with every proxy variable set to blocked://x: 0 
