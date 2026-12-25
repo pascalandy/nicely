@@ -93,7 +93,7 @@ func parsePipe(output string, text []string) (Report, error) {
 		}
 		miss.Line = line + 1
 		miss.Column = column(text[line], miss.Word, miss.Column)
-		miss.Word, miss.Suggestions = barePair(miss.Word, miss.Suggestions)
+		miss.Suggestions = completeAll(miss.Word, miss.Suggestions)
 		report.Misses = append(report.Misses, miss)
 	}
 	if line != len(text) {

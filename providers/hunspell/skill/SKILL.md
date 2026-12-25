@@ -28,6 +28,8 @@ The default dictionary is `en_US`. Name another one, or a path without its exten
 
 - A misspelled word is a result, not a failure. The command exits 0, so read the counts
 - `fix` always takes the first suggestion, which is often wrong for names. Run `check` first, and `learn` the names
+- With a French or German dictionary, a word can include the period after it. Each suggestion then has that period too, so replace the whole word. Leave the period out for `learn`
+- A word after periods, such as `...hello`, counts as wrong with these dictionaries. `fix` leaves it
 - A line of the sed script replaces every match on its line, also inside a longer word. Prefer `fix`
 - `fix` changes HTML entities, such as `caf&eacute;`, only in part. Review HTML results
 - Text must be UTF-8. Convert other files first

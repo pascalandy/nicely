@@ -27,6 +27,14 @@ type Replacement struct {
 	From, To string
 }
 
+// replacement gives the text that takes the place of the word. A word after periods stays.
+func (r Replacement) replacement() string {
+	if afterPeriods(r.From) {
+		return r.From
+	}
+	return complete(r.From, r.To)
+}
+
 // Fixed reports a planned or completed correction.
 type Fixed struct {
 	Overwrite    bool
@@ -83,10 +91,13 @@ func (c Client) Fix(ctx context.Context, call provider.Call, input, output strin
 	if !proven {
 		return Fixed{}, &RuntimeError{Err: fmt.Errorf("the corrected text differs from the reported replacements")}
 	}
-	for i, r := range result.Replacements {
-		word, suggestion := barePair(r.From, []string{r.To})
-		result.Replacements[i].From, result.Replacements[i].To = word, suggestion[0]
+	made := []Replacement{}
+	for _, r := range result.Replacements {
+		if !afterPeriods(r.From) {
+			made = append(made, Replacement{r.Line, r.From, r.replacement()})
+		}
 	}
+	result.Replacements = made
 	result.Bytes, err = publish(out, []byte(corrected))
 	return result, err
 }
@@ -113,7 +124,7 @@ func parseReplacements(stderr string) ([]Replacement, error) {
 }
 
 // replay proves that the result is the text with the reported replacements, and with nothing else changed.
-// It gives the result with the periods that a replacement removed.
+// It gives the text with each replacement in its complete form.
 func replay(text, result string, replacements []Replacement) (string, bool) {
 	before, after := strings.Split(text, "\n"), strings.Split(result, "\n")
 	if len(before) != len(after) {
@@ -150,7 +161,7 @@ func replayLine(before, after string, steps []Replacement, failed map[[2]int]boo
 	for at := 0; at <= len(before) && at <= len(after); at++ {
 		if strings.HasPrefix(before[at:], step.From) && strings.HasPrefix(after[at:], step.To) {
 			if rest, ok := replayLine(before[at+len(step.From):], after[at+len(step.To):], steps[1:], failed); ok {
-				return before[:at] + keepPeriods(step.From, step.To) + rest, true
+				return before[:at] + step.replacement() + rest, true
 			}
 		}
 		if at == len(before) || at == len(after) || before[at] != after[at] {

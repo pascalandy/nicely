@@ -66,7 +66,7 @@ read = "the run with cut"
 
 [[facts]]
 kind = "sourced"
-statement = "With a period in WORDCHARS, as in the French and German dictionaries, a misspelled word at the end of a sentence includes the period. Its replacement does not, so -U and -u2 remove the period. The client puts it back."
+statement = "With a period in WORDCHARS, as in the French and German dictionaries, a misspelled word at the end of a sentence includes the period. Its replacement does not, so -U and -u2 remove the period. The client completes each suggestion with the periods. hunspell also calls a right word wrong after periods, such as ...hello, so fix and sed-script leave such a word."
 source = "sources/hunspell-review-experiments.txt"
 revision = "1.7.6"
 read = "the runs with dot"
