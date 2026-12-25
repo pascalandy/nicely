@@ -1,0 +1,48 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "cd74de91d15abe32fca2830b8d9d40938761a0de87e57e8558fe7d12ce65a0a3"
+
+[[jobs]]
+id = "usage"
+source = "duf"
+flags = []
+class = "command"
+wave = 1
+command = "duf list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "inodes"
+source = "duf"
+flags = ["-inodes"]
+class = "command"
+wave = 1
+command = "duf inodes"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "json"
+source = "duf"
+flags = ["-json"]
+class = "command"
+wave = 1
+command = "duf mounts"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "duf"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "duf"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,111 @@
+# Intake record for duf 0.9.1.
+# Facts come from the saved help and manual, and from isolated experiments on this machine and in bubblewrap.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: duf 0.9.1 ships the executable duf. Arch Linux provides it via sudo pacman -S duf and macOS via brew install duf. It needs no account, key, payment, or network."
+source = "sources/duf-help.txt and docs/tool-graph/graph.toml"
+revision = "duf 0.9.1"
+read = "duf -version, duf -help, and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: duf has no subcommand. Without an operation flag it lists filesystems with their block usage, -inodes lists them with their inode usage, and -json prints every mounted device as JSON. Paths limit the tables to the filesystems that hold them. -help and -version are upkeep. No operation downloads anything or uses a server, so the exclusion that the human approved covers no job."
+source = "sources/duf-help.txt"
+revision = "duf 0.9.1"
+read = "full -help output, and OPTIONS and USAGE of the manual"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: with -json, duf ignores the paths, -all, -only, -hide, -only-fs, -hide-fs, -only-mp, -hide-mp, and -sort, and prints every mount with exit 0. Only the tables apply them, and they round each size. The client reads the selection and the order from an ASCII table of the mount point, type, and filesystem, then the exact numbers of the same mounts from -json. A row that no JSON entry explains gives RUNTIME."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "the same filters with and without -json"
+
+[[facts]]
+kind = "sourced"
+statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a mount point becomes 4 spaces, and a line break continues on a row whose other cells are empty. An empty selection prints nothing and exits 0."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "tables of tmpfs mounts with unusual names in bubblewrap"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: without -warnings, duf leaves out a mount that it cannot read, and exits 0 in silence. The client always passes -warnings, and reports each stderr line in unreadable and unreadable_samples."
+source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "-warnings, and a mount below a folder of mode 000"
+
+[[facts]]
+kind = "sourced"
+statement = "Mount point filters: duf puts the pattern of -only-mp and -hide-mp in lowercase and compares it with the unchanged mount point, so a mount such as /Foo never matches. A comma in a mount point cannot be written either. The client therefore applies both filters to the rows that duf selects, with * for any text and ? for one character, and ignores case."
+source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "-only-mp /Foo, -hide-mp '/A*', and -only-mp '/t?p'"
+
+[[facts]]
+kind = "sourced"
+statement = "Combined filters: -all ignores -only and -hide, -only overrides -hide, and -only-fs overrides -hide-fs, each in silence. The provider refuses these pairs. -only-mp and -hide-mp apply together."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "each pair in bubblewrap"
+
+[[facts]]
+kind = "sourced"
+statement = "Defaults: without -all, duf leaves out filesystems without blocks, such as proc, and overlay mounts. It sorts by mount point, in ascending order, inside each device group."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "tables with and without -all, and with -sort"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes and messages: a path that does not exist exits 1 with 'lstat <path>: no such file or directory', and an unreadable one with 'permission denied', both on stdout. An unknown device group or column exits 1. An unknown flag exits 2. duf cleans <link>/.. as text, which names another folder, so the client resolves such a path first."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "observed stdout, stderr, and exit codes"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider does not expose -output, -style, -theme, -width, -avail-threshold, or -usage-threshold, which only shape the table. The client fixes the first four, sets -warnings, and turns off forced colors with CLICOLOR_FORCE=0."
+source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "option list in -help, and a run with CLICOLOR_FORCE=1"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit: duf leaves out a mount whose name is not valid UTF-8, from the tables, from -json, and from -warnings. The provider cannot report it."
+source = "isolated duf 0.9.1 experiments"
+revision = "duf 0.9.1"
+read = "a tmpfs mount whose name ends with the byte ff"
+
+[[facts]]
+kind = "inference"
+statement = "A mount on a server that no longer answers can block duf, because it asks the kernel for the numbers of each mount. The client stops each run of duf after 30 seconds."
+
+[[experiments]]
+command = "duf -json /nope"
+result = "exit 0; every mount, as without the path"
+
+[[experiments]]
+command = "duf /nope"
+result = "exit 1; stdout: lstat /nope: no such file or directory; empty stderr"
+
+[[experiments]]
+command = "duf -all -only local"
+result = "exit 0; the special devices are listed too"
+
+[[experiments]]
+command = "duf -only special -hide special"
+result = "exit 0; the special devices are listed"
+
+[[experiments]]
+command = "duf -only-mp /Foo, with a tmpfs mounted on /Foo"
+result = "exit 0; empty output"
+
+[[experiments]]
+command = "duf -json -warnings, with a mount on /x/y and /x of mode 000"
+result = "exit 0; stderr: /x/y: permission denied"
+
+[[experiments]]
+command = "duf -all -only-fs proc,tmpfs -sort size"
+result = "exit 0; /proc, of size 0, comes before /"

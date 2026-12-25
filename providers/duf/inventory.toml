@@ -1,0 +1,202 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "duf"
+executable = "duf"
+public_name = "duf"
+version = "0.9.1"
+
+[[sources]]
+id = "duf-help"
+kind = "help"
+revision = "0.9.1"
+location = "sources/duf-help.txt"
+sha256 = "516048a07c98aa3f262f85dc981b8fa05876b09198a16ee84e2ac65a688cb06e"
+items = [
+  "usage",
+  "inodes",
+  "json",
+  "show-help",
+  "show-version",
+  "usage-paths",
+  "usage-all",
+  "usage-only",
+  "usage-hide",
+  "usage-only-fs",
+  "usage-hide-fs",
+  "usage-only-mp",
+  "usage-hide-mp",
+  "usage-sort",
+]
+
+[[jobs]]
+id = "usage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inodes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "usage"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = []
+target = "result"
+job = "usage"
+
+[[coverage]]
+id = "inodes"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = ["-inodes"]
+target = "result"
+job = "inodes"
+
+[[coverage]]
+id = "json"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = ["-json"]
+target = "result"
+job = "json"
+
+[[coverage]]
+id = "show-help"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "usage-paths"
+source_id = "duf-help"
+kind = "operation"
+source = "duf"
+flags = []
+target = "variant"
+job = "usage"
+name = "paths"
+assertion = "usage-paths"
+
+[[coverage]]
+id = "usage-all"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-all"]
+target = "parameter"
+job = "usage"
+name = "all"
+assertion = "usage-all"
+
+[[coverage]]
+id = "usage-only"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-only"]
+target = "parameter"
+job = "usage"
+name = "only"
+assertion = "usage-only"
+
+[[coverage]]
+id = "usage-hide"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-hide"]
+target = "parameter"
+job = "usage"
+name = "hide"
+assertion = "usage-hide"
+
+[[coverage]]
+id = "usage-only-fs"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-only-fs"]
+target = "parameter"
+job = "usage"
+name = "only-fs"
+assertion = "usage-only-fs"
+
+[[coverage]]
+id = "usage-hide-fs"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-hide-fs"]
+target = "parameter"
+job = "usage"
+name = "hide-fs"
+assertion = "usage-hide-fs"
+
+[[coverage]]
+id = "usage-only-mp"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-only-mp"]
+target = "parameter"
+job = "usage"
+name = "only-mp"
+assertion = "usage-only-mp"
+
+[[coverage]]
+id = "usage-hide-mp"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-hide-mp"]
+target = "parameter"
+job = "usage"
+name = "hide-mp"
+assertion = "usage-hide-mp"
+
+[[coverage]]
+id = "usage-sort"
+source_id = "duf-help"
+kind = "flag"
+source = "duf"
+flags = ["-sort"]
+target = "parameter"
+job = "usage"
+name = "sort"
+assertion = "usage-sort"

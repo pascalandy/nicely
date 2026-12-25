@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "206c7857e0bfcd8d138680bbc4db3d82c6308d14b275da00a3024e0594591e1c"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["usage", "inodes", "json"]

@@ -1,0 +1,33 @@
+{
+  "Fixtures": {
+    "note.txt": "bm90ZQo="
+  },
+  "Cases": [
+    {
+      "ID": "reads",
+      "Assertions": [
+        {"Job": "usage", "ID": "usage", "Args": ["list", "--only-mp", "?dev", "--only-mp", "?tmp", "--json"], "Expected": {"Fields": {"count": 2, "without_size": 0, "truncated": false, "unreadable": 0}}},
+        {"Job": "usage", "ID": "usage-paths", "Args": ["list", "note.txt", ".", "--all", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 0}}},
+        {"Job": "usage", "ID": "usage-all", "Args": ["list", "--all", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1}}},
+        {"Job": "usage", "ID": "usage-all-default", "Args": ["list", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "usage", "ID": "usage-only", "Args": ["list", "--only", "special", "--only-mp", "?dev", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "usage", "ID": "usage-only-other", "Args": ["list", "--only", "network", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "usage", "ID": "usage-hide", "Args": ["list", "--hide", "special", "--only-mp", "?dev", "--json"], "Expected": {"Fields": {"count": 0}}},
+        {"Job": "usage", "ID": "usage-only-fs", "Args": ["list", "--all", "--only-fs", "proc", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1}}},
+        {"Job": "usage", "ID": "usage-hide-fs", "Args": ["list", "--hide-fs", "devtmpfs", "--only-mp", "?dev*", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "usage", "ID": "usage-only-mp", "Args": ["list", "--only-mp", "?DEV/*", "--json"], "Expected": {"Fields": {"count": 6}}},
+        {"Job": "usage", "ID": "usage-hide-mp", "Args": ["list", "--only-mp", "?dev*", "--hide-mp", "?dev/?ull", "--json"], "Expected": {"Fields": {"count": 5}}},
+        {"Job": "usage", "ID": "usage-sort", "Args": ["list", "--all", "--only-mp", "?dev", "--only-mp", "?proc", "--sort", "size", "--max-results", "1", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 1, "truncated": true}}},
+        {"Job": "usage", "ID": "usage-sort-default", "Args": ["list", "--all", "--only-mp", "?dev", "--only-mp", "?proc", "--max-results", "1", "--json"], "Expected": {"Fields": {"count": 1, "without_size": 0, "truncated": true}}},
+        {"Job": "usage", "ID": "usage-missing-path", "Args": ["list", "nope", "--json"], "Expected": {"Exit": 2, "Code": "DUF_PATH_NOT_FOUND"}},
+        {"Job": "usage", "ID": "usage-unknown-group", "Args": ["list", "--only", "disk", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
+        {"Job": "usage", "ID": "usage-all-with-only", "Args": ["list", "--all", "--only", "local", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
+        {"Job": "inodes", "ID": "inodes", "Args": ["inodes", "--only-mp", "?dev", "--only-mp", "?tmp", "--json"], "Expected": {"Fields": {"count": 2, "without_inodes": 0, "unreadable": 0}}},
+        {"Job": "inodes", "ID": "inodes-none", "Args": ["inodes", "--all", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 1, "without_inodes": 1}}},
+        {"Job": "inodes", "ID": "inodes-missing-path", "Args": ["inodes", "nope", "--json"], "Expected": {"Exit": 2, "Code": "DUF_PATH_NOT_FOUND"}},
+        {"Job": "json", "ID": "json", "Args": ["mounts", "--json"], "Expected": {"Fields": {"count": 0, "unreadable": 0}}},
+        {"Job": "json", "ID": "json-extra-argument", "Args": ["mounts", "nope", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}}
+      ]
+    }
+  ]
+}

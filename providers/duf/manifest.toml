@@ -1,0 +1,121 @@
+format_version = 1
+contract_version = 1
+domain = "duf"
+
+[programs.duf]
+version = "0.9.1"
+install = { brew = ["brew", "install", "duf"], pacman = ["sudo", "pacman", "-S", "duf"] }
+
+[[errors]]
+code = "DUF_PATH_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "DUF_PERMISSION_DENIED"
+exit = 2
+
+[[commands]]
+path = "duf"
+summary = "duf.summary"
+examples = [
+  "ncly duf list",
+  "ncly duf inodes --only local",
+  "ncly duf mounts --json",
+]
+
+[[commands]]
+path = "duf list"
+summary = "duf.command.list"
+examples = [
+  "ncly duf list",
+  "ncly duf list . --all",
+  "ncly duf list --only local --sort avail --max-results 3 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duf"] }
+args = [{ name = "paths", variadic = true, summary = "duf.arg.paths" }]
+flags = [
+  { name = "all", summary = "duf.flag.all" },
+  { name = "only", value = "group", variadic = true, values = ["local", "network", "fuse", "special", "loops", "binds"], summary = "duf.flag.only" },
+  { name = "hide", value = "group", variadic = true, values = ["local", "network", "fuse", "special", "loops", "binds"], summary = "duf.flag.hide" },
+  { name = "only-fs", value = "type", variadic = true, summary = "duf.flag.only_fs" },
+  { name = "hide-fs", value = "type", variadic = true, summary = "duf.flag.hide_fs" },
+  { name = "only-mp", value = "mount-point", variadic = true, summary = "duf.flag.only_mp" },
+  { name = "hide-mp", value = "mount-point", variadic = true, summary = "duf.flag.hide_mp" },
+  { name = "sort", value = "column", default = "mountpoint", values = ["mountpoint", "size", "used", "avail", "usage", "inodes", "inodes_used", "inodes_avail", "inodes_usage", "type", "filesystem"], summary = "duf.flag.sort" },
+  { name = "max-results", value = "count", type = "integer", default = 1000, summary = "duf.flag.max_results" },
+]
+flag_groups = [
+  { flags = ["all", "only", "hide"], max = 1 },
+  { flags = ["only-fs", "hide-fs"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["filesystems", "count", "truncated", "without_size", "unreadable", "unreadable_samples"]
+
+[commands.result.schema.properties]
+filesystems = { type = "array", items = { type = "object", required = ["mount_point", "device", "group", "type", "size_bytes", "used_bytes", "available_bytes"], properties = { mount_point = { type = "string" }, device = { type = "string" }, group = { type = "string" }, type = { type = "string" }, size_bytes = { type = "integer" }, used_bytes = { type = "integer" }, available_bytes = { type = "integer" }, used_percent = { type = "number", minimum = 0 } } } }
+count = { type = "integer", minimum = 0 }
+truncated = { type = "boolean" }
+without_size = { type = "integer", minimum = 0 }
+unreadable = { type = "integer", minimum = 0 }
+unreadable_samples = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "duf inodes"
+summary = "duf.command.inodes"
+examples = [
+  "ncly duf inodes",
+  "ncly duf inodes --only local --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duf"] }
+args = [{ name = "paths", variadic = true, summary = "duf.arg.paths" }]
+flags = [
+  { name = "all", summary = "duf.flag.all" },
+  { name = "only", value = "group", variadic = true, values = ["local", "network", "fuse", "special", "loops", "binds"], summary = "duf.flag.only" },
+  { name = "hide", value = "group", variadic = true, values = ["local", "network", "fuse", "special", "loops", "binds"], summary = "duf.flag.hide" },
+  { name = "only-fs", value = "type", variadic = true, summary = "duf.flag.only_fs" },
+  { name = "hide-fs", value = "type", variadic = true, summary = "duf.flag.hide_fs" },
+  { name = "only-mp", value = "mount-point", variadic = true, summary = "duf.flag.only_mp" },
+  { name = "hide-mp", value = "mount-point", variadic = true, summary = "duf.flag.hide_mp" },
+  { name = "sort", value = "column", default = "mountpoint", values = ["mountpoint", "size", "used", "avail", "usage", "inodes", "inodes_used", "inodes_avail", "inodes_usage", "type", "filesystem"], summary = "duf.flag.sort" },
+  { name = "max-results", value = "count", type = "integer", default = 1000, summary = "duf.flag.max_results" },
+]
+flag_groups = [
+  { flags = ["all", "only", "hide"], max = 1 },
+  { flags = ["only-fs", "hide-fs"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["filesystems", "count", "truncated", "without_inodes", "unreadable", "unreadable_samples"]
+
+[commands.result.schema.properties]
+filesystems = { type = "array", items = { type = "object", required = ["mount_point", "device", "group", "type", "inodes", "inodes_used", "inodes_available"], properties = { mount_point = { type = "string" }, device = { type = "string" }, group = { type = "string" }, type = { type = "string" }, inodes = { type = "integer" }, inodes_used = { type = "integer" }, inodes_available = { type = "integer" }, used_percent = { type = "number", minimum = 0 } } } }
+count = { type = "integer", minimum = 0 }
+truncated = { type = "boolean" }
+without_inodes = { type = "integer", minimum = 0 }
+unreadable = { type = "integer", minimum = 0 }
+unreadable_samples = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "duf mounts"
+summary = "duf.command.mounts"
+examples = [
+  "ncly duf mounts",
+  "ncly duf mounts --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duf"] }
+
+[commands.result.schema]
+type = "object"
+required = ["mounts", "count", "unreadable", "unreadable_samples"]
+
+[commands.result.schema.properties]
+mounts = { type = "array", items = { type = "object", required = ["mount_point", "device", "group", "type", "options", "size_bytes", "used_bytes", "available_bytes", "inodes", "inodes_used", "inodes_available", "blocks", "block_size_bytes"], properties = { mount_point = { type = "string" }, device = { type = "string" }, group = { type = "string" }, type = { type = "string" }, options = { type = "array", items = { type = "string" } }, size_bytes = { type = "integer" }, used_bytes = { type = "integer" }, available_bytes = { type = "integer" }, inodes = { type = "integer" }, inodes_used = { type = "integer" }, inodes_available = { type = "integer" }, blocks = { type = "integer" }, block_size_bytes = { type = "integer" } } } }
+count = { type = "integer", minimum = 0 }
+unreadable = { type = "integer", minimum = 0 }
+unreadable_samples = { type = "array", items = { type = "string" } }

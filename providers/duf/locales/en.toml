@@ -1,0 +1,131 @@
+# English catalog for ncly duf.
+
+["duf.summary"]
+description = "One-line summary of the duf provider"
+other = "Show the space and the inodes of mounted filesystems"
+
+["duf.command.list"]
+description = "Summary of duf list"
+other = "Show the size, used space, and available space of mounted filesystems"
+
+["duf.command.inodes"]
+description = "Summary of duf inodes"
+other = "Show the total, used, and available inodes of mounted filesystems"
+
+["duf.command.mounts"]
+description = "Summary of duf mounts"
+other = "List every mount with its options, blocks, space, and inodes"
+
+["duf.arg.paths"]
+description = "Summary of the paths argument"
+other = "Files or folders whose filesystems to show, or every filesystem when none is given"
+
+["duf.flag.all"]
+description = "Summary of --all"
+other = "Include filesystems that duf hides, such as proc and overlay mounts"
+
+["duf.flag.only"]
+description = "Summary of --only"
+other = "Device group to keep, which can repeat"
+
+["duf.flag.hide"]
+description = "Summary of --hide"
+other = "Device group to leave out, which can repeat"
+
+["duf.flag.only_fs"]
+description = "Summary of --only-fs"
+other = "Filesystem type to keep, such as btrfs, which can repeat"
+
+["duf.flag.hide_fs"]
+description = "Summary of --hide-fs"
+other = "Filesystem type to leave out, such as tmpfs, which can repeat"
+
+["duf.flag.only_mp"]
+description = "Summary of --only-mp"
+other = "Mount point to keep, with * and ? as wildcards, which can repeat"
+
+["duf.flag.hide_mp"]
+description = "Summary of --hide-mp"
+other = "Mount point to leave out, with * and ? as wildcards, which can repeat"
+
+["duf.flag.sort"]
+description = "Summary of --sort"
+other = "Column to sort by, in ascending order inside each device group"
+
+["duf.flag.max_results"]
+description = "Summary of --max-results"
+other = "Most filesystems to show after the sort, from 1 to 100000"
+
+["duf.text.usage"]
+description = "Used amount, total, and available amount of one filesystem, as sizes or inode counts"
+other = "{{.Used}} of {{.Total}} used, {{.Free}} available"
+
+["duf.text.share"]
+description = "Used share of one filesystem, in percent"
+other = "{{.Share}}%"
+
+["duf.text.count"]
+description = "Human output with the number of filesystems"
+one = "Filesystems: {{.Count}}"
+other = "Filesystems: {{.Count}}"
+
+["duf.text.truncated"]
+description = "Human output when more filesystems match than --max-results"
+other = "More filesystems match. Raise --max-results or add a filter."
+
+["duf.text.unreadable"]
+description = "Human output before the mounts that duf could not read"
+one = "Left out, because duf could not read it: {{.Count}}"
+other = "Left out, because duf could not read it: {{.Count}}"
+
+["duf.text.hidden"]
+description = "Human output when no filesystem is shown and --all is not set"
+other = "No filesystem to show. duf hides some of them, such as overlay mounts. Add --all to include them."
+
+["duf.error.path_not_found"]
+description = "Error when a path leads to no file or folder"
+other = "Path not found: {{.Value}}."
+
+["duf.hint.path_not_found"]
+description = "Hint for a missing path"
+other = "Pass an existing file or folder."
+
+["duf.error.permission_denied"]
+description = "Error when a path cannot be read"
+other = "Permission denied for {{.Value}}."
+
+["duf.hint.permission_denied"]
+description = "Hint for an unreadable path"
+other = "Check the permissions of its folders, or pass a parent folder that you can read."
+
+["duf.error.empty_value"]
+description = "Error when a filter has an empty value"
+other = "Empty value for {{.Value}}."
+
+["duf.hint.empty_value"]
+description = "Hint for an empty filter value"
+other = "Give the filter a value, or remove it."
+
+["duf.error.comma"]
+description = "Error when a filesystem type holds a comma"
+other = "Not one filesystem type: {{.Value}}."
+
+["duf.hint.comma"]
+description = "Hint for a filesystem type with a comma"
+other = "Repeat the flag for each type."
+
+["duf.error.max_results"]
+description = "Error for an invalid --max-results"
+other = "Invalid --max-results: {{.Value}}."
+
+["duf.hint.max_results"]
+description = "Hint for an invalid --max-results"
+other = "Pass a whole number from 1 to 100000."
+
+["duf.error.runtime"]
+description = "Error for an unexpected end or answer of duf"
+other = "duf failed, or its answer changed during the call."
+
+["duf.hint.runtime"]
+description = "Hint for an unexpected end or answer of duf"
+other = "Repeat the command. If it fails again, run duf directly to see its message."

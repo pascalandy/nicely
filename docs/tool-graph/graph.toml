@@ -2280,7 +2280,9 @@ command = "sudo pacman -S dust"
 kind = "cli"
 collections = ["disk"]
 evidence = "brew 13,272"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "duf"
 
 [tool.duf.install.macos]
 with = "brew"
