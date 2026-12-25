@@ -1,0 +1,919 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "sqlite"
+executable = "sqlite3"
+public_name = "sqlite"
+version = "3.54.1"
+
+[[sources]]
+id = "sqlite-options"
+kind = "help"
+revision = "3.54.1"
+location = "sources/sqlite3-options.txt"
+sha256 = "63f71f5d1dd725ab21e09d304d4d922fb8d83157d43c3d8e0e13cd33d2b9d135"
+items = [
+  "query",
+  "execute",
+  "show-help",
+  "show-version",
+  "interactive-shell",
+]
+
+[[sources]]
+id = "sqlite-commands"
+kind = "help"
+revision = "3.54.1"
+location = "sources/sqlite3-commands.txt"
+sha256 = "00fd7d46632b9879f1d26be1bb69458b4f21e01bad0172381346baef3c2a9407"
+items = [
+  "export",
+  "build",
+  "explain",
+  "advise",
+  "import",
+  "dump",
+  "recover",
+  "backup",
+  "restore",
+  "clone",
+  "changeset",
+  "hexdump",
+  "schema",
+  "tables",
+  "indexes",
+  "info",
+  "usage",
+  "check",
+  "lint",
+  "hash",
+  "archive-create",
+  "archive-list",
+  "archive-extract",
+  "archive-add",
+  "archive-remove",
+  "query-param",
+  "export-param",
+  "export-json",
+  "export-tabs",
+  "export-markdown",
+  "export-html",
+  "export-no-header",
+  "import-tabs",
+  "import-skip",
+  "dump-table",
+  "changeset-patchset",
+  "schema-like",
+  "schema-indent",
+  "schema-statistics",
+  "hash-table",
+  "hash-schema",
+  "hash-bits",
+  "archive-add-changed",
+  "command-help",
+  "library-version",
+  "vfs-info",
+  "vfs-list",
+  "vfs-name",
+  "testcase",
+  "testcase-check",
+  "imposter",
+  "save",
+  "databases",
+  "run-shell",
+  "run-system",
+  "open-spreadsheet",
+  "open-browser",
+]
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "execute"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "explain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "advise"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "recover"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "backup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "restore"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clone"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "changeset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hexdump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "indexes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "usage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lint"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive-extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-shell"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "command-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "library-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-name"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "testcase"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "testcase-check"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "imposter"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "save"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "databases"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "run-shell"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "run-system"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "open-spreadsheet"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "open-browser"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "query"
+source_id = "sqlite-options"
+kind = "operation"
+source = "sqlite3"
+flags = ["-readonly", "-json"]
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "export"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".once"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "execute"
+source_id = "sqlite-options"
+kind = "operation"
+source = "sqlite3"
+flags = ["-bail"]
+target = "result"
+job = "execute"
+
+[[coverage]]
+id = "build"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".read"
+flags = []
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "explain"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".eqp"
+flags = ["on"]
+target = "result"
+job = "explain"
+
+[[coverage]]
+id = "advise"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".expert"
+flags = []
+target = "result"
+job = "advise"
+
+[[coverage]]
+id = "import"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".import"
+flags = ["--csv"]
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "dump"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".dump"
+flags = []
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "recover"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".recover"
+flags = []
+target = "result"
+job = "recover"
+
+[[coverage]]
+id = "backup"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".backup"
+flags = []
+target = "result"
+job = "backup"
+
+[[coverage]]
+id = "restore"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".restore"
+flags = []
+target = "result"
+job = "restore"
+
+[[coverage]]
+id = "clone"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".clone"
+flags = []
+target = "result"
+job = "clone"
+
+[[coverage]]
+id = "changeset"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".session"
+flags = ["changeset"]
+target = "result"
+job = "changeset"
+
+[[coverage]]
+id = "hexdump"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".dbtotxt"
+flags = []
+target = "result"
+job = "hexdump"
+
+[[coverage]]
+id = "schema"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".schema"
+flags = []
+target = "result"
+job = "schema"
+
+[[coverage]]
+id = "tables"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".tables"
+flags = []
+target = "result"
+job = "tables"
+
+[[coverage]]
+id = "indexes"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".indexes"
+flags = []
+target = "result"
+job = "indexes"
+
+[[coverage]]
+id = "info"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".dbinfo"
+flags = []
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "usage"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".diskused"
+flags = []
+target = "result"
+job = "usage"
+
+[[coverage]]
+id = "check"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".intck"
+flags = []
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "lint"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".lint"
+flags = ["fkey-indexes"]
+target = "result"
+job = "lint"
+
+[[coverage]]
+id = "hash"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".sha3sum"
+flags = []
+target = "result"
+job = "hash"
+
+[[coverage]]
+id = "archive-create"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--create"]
+target = "result"
+job = "archive-create"
+
+[[coverage]]
+id = "archive-list"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--list"]
+target = "result"
+job = "archive-list"
+
+[[coverage]]
+id = "archive-extract"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--extract"]
+target = "result"
+job = "archive-extract"
+
+[[coverage]]
+id = "archive-add"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--insert"]
+target = "result"
+job = "archive-add"
+
+[[coverage]]
+id = "archive-remove"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--remove"]
+target = "result"
+job = "archive-remove"
+
+[[coverage]]
+id = "query-param"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".parameter"
+flags = ["set"]
+target = "parameter"
+job = "query"
+name = "param"
+assertion = "query-param"
+
+[[coverage]]
+id = "export-param"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".parameter set"
+flags = []
+target = "parameter"
+job = "export"
+name = "param"
+assertion = "export-param"
+
+[[coverage]]
+id = "export-json"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".mode"
+flags = ["json"]
+target = "variant"
+job = "export"
+name = "json"
+assertion = "export-json"
+
+[[coverage]]
+id = "export-tabs"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".mode"
+flags = ["tabs"]
+target = "variant"
+job = "export"
+name = "tabs"
+assertion = "export-tabs"
+
+[[coverage]]
+id = "export-markdown"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".mode"
+flags = ["markdown"]
+target = "variant"
+job = "export"
+name = "markdown"
+assertion = "export-markdown"
+
+[[coverage]]
+id = "export-html"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".mode"
+flags = ["html"]
+target = "variant"
+job = "export"
+name = "html"
+assertion = "export-html"
+
+[[coverage]]
+id = "export-no-header"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".headers"
+flags = ["off"]
+target = "parameter"
+job = "export"
+name = "no-header"
+assertion = "export-no-header"
+
+[[coverage]]
+id = "import-tabs"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".import"
+flags = ["--colsep"]
+target = "variant"
+job = "import"
+name = "tabs"
+assertion = "import-tabs"
+
+[[coverage]]
+id = "import-skip"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".import"
+flags = ["--skip"]
+target = "parameter"
+job = "import"
+name = "skip"
+assertion = "import-skip"
+
+[[coverage]]
+id = "dump-table"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".dump"
+flags = ["OBJECTS"]
+target = "parameter"
+job = "dump"
+name = "table"
+assertion = "dump-table"
+
+[[coverage]]
+id = "changeset-patchset"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".session"
+flags = ["patchset"]
+target = "variant"
+job = "changeset"
+name = "patchset"
+assertion = "changeset-patchset"
+
+[[coverage]]
+id = "schema-like"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".schema"
+flags = ["PATTERN"]
+target = "parameter"
+job = "schema"
+name = "like"
+assertion = "schema-like"
+
+[[coverage]]
+id = "schema-indent"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".schema"
+flags = ["--indent"]
+target = "parameter"
+job = "schema"
+name = "indent"
+assertion = "schema-indent"
+
+[[coverage]]
+id = "schema-statistics"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".fullschema"
+flags = []
+target = "variant"
+job = "schema"
+name = "statistics"
+assertion = "schema-statistics"
+
+[[coverage]]
+id = "hash-table"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".sha3sum"
+flags = ["PATTERN"]
+target = "parameter"
+job = "hash"
+name = "table"
+assertion = "hash-table"
+
+[[coverage]]
+id = "hash-schema"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".sha3sum"
+flags = ["--schema"]
+target = "parameter"
+job = "hash"
+name = "schema"
+assertion = "hash-schema"
+
+[[coverage]]
+id = "hash-bits"
+source_id = "sqlite-commands"
+kind = "flag"
+source = ".sha3sum"
+flags = ["--sha3-512"]
+target = "parameter"
+job = "hash"
+name = "bits"
+assertion = "hash-bits"
+
+[[coverage]]
+id = "archive-add-changed"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".archive"
+flags = ["--update"]
+target = "variant"
+job = "archive-add"
+name = "changed-only"
+assertion = "archive-add-changed"
+
+[[coverage]]
+id = "show-help"
+source_id = "sqlite-options"
+kind = "operation"
+source = "sqlite3"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "sqlite-options"
+kind = "operation"
+source = "sqlite3"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "interactive-shell"
+source_id = "sqlite-options"
+kind = "operation"
+source = "sqlite3"
+flags = ["-interactive"]
+target = "exclusion"
+job = "interactive-shell"
+
+[[coverage]]
+id = "command-help"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".help"
+flags = []
+target = "exclusion"
+job = "command-help"
+
+[[coverage]]
+id = "library-version"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".version"
+flags = []
+target = "exclusion"
+job = "library-version"
+
+[[coverage]]
+id = "vfs-info"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".vfsinfo"
+flags = []
+target = "exclusion"
+job = "vfs-info"
+
+[[coverage]]
+id = "vfs-list"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".vfslist"
+flags = []
+target = "exclusion"
+job = "vfs-list"
+
+[[coverage]]
+id = "vfs-name"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".vfsname"
+flags = []
+target = "exclusion"
+job = "vfs-name"
+
+[[coverage]]
+id = "testcase"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".testcase"
+flags = []
+target = "exclusion"
+job = "testcase"
+
+[[coverage]]
+id = "testcase-check"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".check"
+flags = []
+target = "exclusion"
+job = "testcase-check"
+
+[[coverage]]
+id = "imposter"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".imposter"
+flags = []
+target = "exclusion"
+job = "imposter"
+
+[[coverage]]
+id = "save"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".save"
+flags = []
+target = "exclusion"
+job = "save"
+
+[[coverage]]
+id = "databases"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".databases"
+flags = []
+target = "exclusion"
+job = "databases"
+
+[[coverage]]
+id = "run-shell"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".shell"
+flags = []
+target = "exclusion"
+job = "run-shell"
+
+[[coverage]]
+id = "run-system"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".system"
+flags = []
+target = "exclusion"
+job = "run-system"
+
+[[coverage]]
+id = "open-spreadsheet"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".excel"
+flags = []
+target = "exclusion"
+job = "open-spreadsheet"
+
+[[coverage]]
+id = "open-browser"
+source_id = "sqlite-commands"
+kind = "operation"
+source = ".www"
+flags = []
+target = "exclusion"
+job = "open-browser"

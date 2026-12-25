@@ -1,0 +1,393 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "2fcf5a86d8310dc4cbfc5a7a6c9b8548eea9b67e526ff766ec0b7ed5b5b22d17"
+
+[[jobs]]
+id = "query"
+source = "sqlite3"
+flags = ["-readonly", "-json"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite query"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export"
+source = ".once"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite export"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "execute"
+source = "sqlite3"
+flags = ["-bail"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite execute"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "build"
+source = ".read"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite build"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "explain"
+source = ".eqp"
+flags = ["on"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite explain"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "advise"
+source = ".expert"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite advise"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import"
+source = ".import"
+flags = ["--csv"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite import"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump"
+source = ".dump"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite dump"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "recover"
+source = ".recover"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite recover"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "backup"
+source = ".backup"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite backup"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "restore"
+source = ".restore"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite restore"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clone"
+source = ".clone"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite clone"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "changeset"
+source = ".session"
+flags = ["changeset"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite changeset"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hexdump"
+source = ".dbtotxt"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite hexdump"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "schema"
+source = ".schema"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite schema"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tables"
+source = ".tables"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite tables"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "indexes"
+source = ".indexes"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite indexes"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "info"
+source = ".dbinfo"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite info"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "usage"
+source = ".diskused"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite usage"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check"
+source = ".intck"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite check"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "lint"
+source = ".lint"
+flags = ["fkey-indexes"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite lint"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hash"
+source = ".sha3sum"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite hash"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "archive-create"
+source = ".archive"
+flags = ["--create"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite archive create"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "archive-list"
+source = ".archive"
+flags = ["--list"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite archive list"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "archive-extract"
+source = ".archive"
+flags = ["--extract"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite archive extract"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "archive-add"
+source = ".archive"
+flags = ["--insert"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite archive add"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "archive-remove"
+source = ".archive"
+flags = ["--remove"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "sqlite archive remove"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "sqlite3"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "sqlite3"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-shell"
+source = "sqlite3"
+flags = ["-interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "command-help"
+source = ".help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "library-version"
+source = ".version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-info"
+source = ".vfsinfo"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-list"
+source = ".vfslist"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "vfs-name"
+source = ".vfsname"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "testcase"
+source = ".testcase"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "testcase-check"
+source = ".check"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "imposter"
+source = ".imposter"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "save"
+source = ".save"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "databases"
+source = ".databases"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "run-shell"
+source = ".shell"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "run-system"
+source = ".system"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "open-spreadsheet"
+source = ".excel"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "open-browser"
+source = ".www"
+flags = []
+status = "out-of-scope"
+reason = "interactive"

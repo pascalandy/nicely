@@ -1,0 +1,80 @@
+# Intake record for the SQLite command-line shell 3.54.1.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the tool sqlite ships the executable sqlite3. Arch installs it with sudo pacman -S sqlite, and macOS with brew install sqlite. The first word of --version is 3.54.1"
+source = "sources/sqlite3-options.txt and sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the usage line, and the run of --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the shell takes a database, then SQL statements and dot-commands as arguments. Each dot-command that gives a result, writes a file, or changes a database is one operation"
+source = "sources/sqlite3-commands.txt and sources/sqlite3-command-help.txt"
+revision = "3.54.1"
+read = "the whole list of .help -all, and the help of each wrapped dot-command"
+
+[[facts]]
+kind = "sourced"
+statement = "Safe mode: -safe refuses ATTACH, readfile(), load_extension(), .shell and other effects outside the database. The message ends with 'in safe mode'. .nonce suspends it for one dot-command"
+source = "sources/sqlite3-command-help.txt and sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the help of .nonce, and the runs with -safe"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a failed statement exits 1. The message after the position is 'file is not a database', 'database disk image is malformed', 'database is locked', 'attempt to write a readonly database', or the SQL error"
+source = "sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the runs that end with a nonzero exit"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: .clone exits 0 after errors, .intck counts 0 errors on a file that is no database, and .import exits 0 after it fills or drops columns. .restore of an absent file exits 0 and empties the database"
+source = "sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the runs of .clone, .intck, .import and .restore"
+
+[[facts]]
+kind = "sourced"
+statement = "Limits of copies: .dump writes 16 digits of a REAL value and cuts text at a NUL byte, and .clone fails on generated columns. .recover writes 17 digits. The client compares hashes, and refuses a copy that differs"
+source = "sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the last runs of .dump, .recover and .clone"
+
+[[facts]]
+kind = "sourced"
+statement = "VACUUM attaches a temporary database, so safe mode refuses it. The client runs that one statement alone, without safe mode"
+source = "sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the last run"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: .dbinfo, .diskused, .intck, .lint, .expert and EXPLAIN QUERY PLAN print text only. The client parses each one, and answers RUNTIME when the shape drifts"
+source = "sources/sqlite3-runs.txt"
+revision = "3.54.1"
+read = "the runs of these commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Init file: the shell reads a user init file unless -noinit is set. The client always sets -noinit and -batch"
+source = "sources/sqlite3-options.txt"
+revision = "3.54.1"
+read = "the lines of -noinit and -batch"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: settings of one shell session give no result of their own, so no item lists them. They include .bail, .cd, .changes, .connection, .crlf, .dbconfig, .echo, .explain, .filectrl, .limit, .load, .log, .nullvalue, .open, .output, .print, .progress, .prompt, .scanstats, .stats, .timeout, .timer and .trace"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the provider leaves out the other output modes, .dump --data-only, the options of .recover, the append and ZIP file systems, and archive globs"
+
+[[facts]]
+kind = "inference"
+statement = "The other programs of the Arch package, such as sqldiff and sqlite3_rsync, are other tools. .save is an alias of .backup, .databases repeats the path that the caller gave, and .shell runs a program that the caller can run"
+
+[[experiments]]
+command = "bash runs.sh, in a folder of disposable databases"
+result = "sources/sqlite3-runs.txt holds each command, its output and its exit"

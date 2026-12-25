@@ -1,0 +1,113 @@
+.archive ...             Manage SQL archives
+   Each command must have exactly one of the following options:
+     -c, --create               Create a new archive
+     -u, --update               Add or update files with changed mtime
+     -i, --insert               Like -u but always add even if unchanged
+     -r, --remove               Remove files from archive
+     -t, --list                 List contents of archive
+     -x, --extract              Extract files from archive
+   Optional arguments:
+     -v, --verbose              Print each filename as it is processed
+     -f FILE, --file FILE       Use archive FILE (default is current db)
+     -a FILE, --append FILE     Open FILE using the apndvfs VFS
+     -C DIR, --directory DIR    Read/extract files from directory DIR
+     -g, --glob                 Use glob matching for names in archive
+     -n, --dryrun               Show the SQL that would have occurred
+   Examples:
+     .ar -cf ARCHIVE foo bar  # Create ARCHIVE from files foo and bar
+     .ar -tf ARCHIVE          # List members of ARCHIVE
+     .ar -xvf ARCHIVE         # Verbosely extract files from ARCHIVE
+   See also:
+      http://sqlite.org/cli.html#sqlite_archive_support
+.backup ?DB? FILE        Backup DB (default "main") to FILE
+   Options:
+       --append            Use the appendvfs
+       --async             Write to FILE without journal and fsync()
+.diskused ?SCHEMA?       Report database space and size stats
+.dump ?OBJECTS?          Render database content as SQL
+   Options:
+     --data-only            Output only INSERT statements
+     --newlines             Allow unescaped newline characters in output
+     --nosys                Omit system tables (ex: "sqlite_stat1")
+     --preserve-rowids      Include ROWID values in the output
+   OBJECTS is a LIKE pattern for tables, indexes, triggers or views to dump
+   Additional LIKE patterns can be given in subsequent arguments
+.expert                  EXPERIMENTAL. Suggest indexes for queries
+.fullschema ?--indent?   Show schema and the content of sqlite_stat tables
+USAGE: .import [OPTIONS] FILE TABLE
+
+Import CSV or similar text from FILE into TABLE.  If TABLE does
+not exist, it is created using the first row of FILE as the column
+names.  If FILE begins with "|" then it is a command that is run
+and the output from the command is used as the input data.  If
+FILE begins with "<<" followed by a label, then content is read from
+the script until the first line that matches the label.
+
+The content of FILE is interpreted using RFC-4180 ("CSV") quoting
+rules unless the current mode is "ascii" or "tabs" or unless one
+the --ascii option is used.
+
+The column and row separators must be single ASCII characters.  If
+multiple characters or a Unicode character are specified for the
+separators, then only the first byte of the separator is used.  Except,
+if the row separator is \n and the mode is not --ascii, then \r\n is
+understood as a row separator too.
+
+Options:
+  --ascii         Do not use RFC-4180 quoting.  Use \037 and \036
+                  as column and row separators on input, unless other
+                  delimiters are specified using --colsep and/or --rowsep
+  --colsep CHAR   Use CHAR as the column separator.
+  --csv           Input is standard RFC-4180 CSV.
+  --esc CHAR      Use CHAR as an escape character in unquoted CSV inputs.
+  --qesc CHAR     Use CHAR as an escape character in quoted CSV inputs.
+  --rowsep CHAR   Use CHAR as the row separator.
+  --schema S      When creating TABLE, put it in schema S
+  --skip N        Ignore the first N rows of input
+  -v              Verbose mode
+.intck ?STEPS?           Run an incremental integrity check on the db
+.lint OPTIONS            Report potential schema issues.
+     Options:
+        fkey-indexes     Find missing foreign key indexes
+.recover                 Recover as much data as possible from corrupt db.
+   --ignore-freelist        Ignore pages that appear to be on db freelist
+   --lost-and-found TABLE   Alternative name for the lost-and-found table
+   --no-rowids              Do not attempt to recover rowid values
+                            that are not also INTEGER PRIMARY KEYs
+.restore ?DB? FILE       Restore content of DB (default "main") from FILE
+.schema ?PATTERN?        Show the CREATE statements matching PATTERN
+   Options:
+      --indent             Try to pretty-print the schema
+      --nosys              Omit objects whose names start with "sqlite_"
+.session ?NAME? CMD ...  Create or control sessions
+   Subcommands:
+     attach TABLE             Attach TABLE
+     changeset FILE           Write a changeset into FILE
+     close                    Close one session
+     enable ?BOOLEAN?         Set or query the enable bit
+     filter GLOB...           Reject tables matching GLOBs
+     indirect ?BOOLEAN?       Mark or query the indirect status
+     isempty                  Query whether the session is empty
+     list                     List currently open session names
+     open DB NAME             Open a new session on DB
+     patchset FILE            Write a patchset into FILE
+   If ?NAME? is omitted, the first defined session is used.
+.sha3sum ...             Compute a SHA3 hash of database content
+    Options:
+      --schema              Also hash the sqlite_schema table
+      --sha3-224            Use the sha3-224 algorithm
+      --sha3-256            Use the sha3-256 algorithm (default)
+      --sha3-384            Use the sha3-384 algorithm
+      --sha3-512            Use the sha3-512 algorithm
+    Any other argument is a LIKE pattern for tables to hash
+.parameter CMD ...       Manage SQL parameter bindings
+   clear                   Erase all bindings
+   init                    Initialize the TEMP table that holds bindings
+   list                    List the current parameter bindings
+   set PARAMETER VALUE     Given SQL parameter PARAMETER a value of VALUE
+                           PARAMETER should start with one of: $ : @ ?
+   unset PARAMETER         Remove PARAMETER from the binding table
+.eqp on|off|full|...     Enable or disable automatic EXPLAIN QUERY PLAN
+   Other Modes:
+      trigger               Like "full" but also show trigger bytecode
+.nonce STRING            Suspend safe mode for one command if nonce matches

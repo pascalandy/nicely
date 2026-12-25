@@ -1,0 +1,461 @@
+# English catalog for ncly sqlite.
+
+["sqlite.summary"]
+description = "One-line summary of the provider"
+other = "Read, change, copy, and check local SQLite databases"
+
+["sqlite.command.query"]
+description = "Summary of sqlite query"
+other = "Read the rows of one SELECT statement"
+
+["sqlite.command.explain"]
+description = "Summary of sqlite explain"
+other = "Show the query plan of one statement"
+
+["sqlite.command.advise"]
+description = "Summary of sqlite advise"
+other = "Suggest indexes for one statement"
+
+["sqlite.command.schema"]
+description = "Summary of sqlite schema"
+other = "Show the CREATE statements of a database"
+
+["sqlite.command.tables"]
+description = "Summary of sqlite tables"
+other = "List the tables and views"
+
+["sqlite.command.indexes"]
+description = "Summary of sqlite indexes"
+other = "List the indexes with their tables"
+
+["sqlite.command.info"]
+description = "Summary of sqlite info"
+other = "Show the header fields and object counts"
+
+["sqlite.command.usage"]
+description = "Summary of sqlite usage"
+other = "Show the space that each table and index takes"
+
+["sqlite.command.check"]
+description = "Summary of sqlite check"
+other = "Check the integrity of a database"
+
+["sqlite.command.lint"]
+description = "Summary of sqlite lint"
+other = "Find foreign keys without an index"
+
+["sqlite.command.hash"]
+description = "Summary of sqlite hash"
+other = "Compute the SHA3 hash of the content"
+
+["sqlite.command.export"]
+description = "Summary of sqlite export"
+other = "Write the rows of one SELECT statement to a file"
+
+["sqlite.command.build"]
+description = "Summary of sqlite build"
+other = "Make a new database from a SQL script"
+
+["sqlite.command.dump"]
+description = "Summary of sqlite dump"
+other = "Write a database or one table as a SQL script"
+
+["sqlite.command.recover"]
+description = "Summary of sqlite recover"
+other = "Save what a damaged database still holds as a SQL script"
+
+["sqlite.command.backup"]
+description = "Summary of sqlite backup"
+other = "Copy a database, also while other programs use it"
+
+["sqlite.command.clone"]
+description = "Summary of sqlite clone"
+other = "Write every row into a new database"
+
+["sqlite.command.hexdump"]
+description = "Summary of sqlite hexdump"
+other = "Write the pages of a database as text"
+
+["sqlite.command.changeset"]
+description = "Summary of sqlite changeset"
+other = "Save the row changes of a SQL script without applying them"
+
+["sqlite.command.execute"]
+description = "Summary of sqlite execute"
+other = "Run SQL that changes a database"
+
+["sqlite.command.restore"]
+description = "Summary of sqlite restore"
+other = "Replace the content of a database with a backup"
+
+["sqlite.command.import"]
+description = "Summary of sqlite import"
+other = "Load a CSV or tab-separated file into a table"
+
+["sqlite.command.archive"]
+description = "Summary of sqlite archive"
+other = "Work with SQLite archives of files"
+
+["sqlite.command.archive_create"]
+description = "Summary of sqlite archive create"
+other = "Put files and folders in a new SQLite archive"
+
+["sqlite.command.archive_list"]
+description = "Summary of sqlite archive list"
+other = "List the members of a SQLite archive"
+
+["sqlite.command.archive_extract"]
+description = "Summary of sqlite archive extract"
+other = "Take one file out of a SQLite archive"
+
+["sqlite.command.archive_add"]
+description = "Summary of sqlite archive add"
+other = "Add or replace members of a SQLite archive"
+
+["sqlite.command.archive_remove"]
+description = "Summary of sqlite archive remove"
+other = "Remove members from a SQLite archive"
+
+["sqlite.arg.database"]
+description = "Summary of the argument database"
+other = "Path of the database"
+
+["sqlite.arg.sql"]
+description = "Summary of the argument sql"
+other = "One SQL statement"
+
+["sqlite.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the new file"
+
+["sqlite.arg.script"]
+description = "Summary of the argument script"
+other = "Path of the SQL script"
+
+["sqlite.arg.backup"]
+description = "Summary of the argument backup"
+other = "Path of the backup database"
+
+["sqlite.arg.input"]
+description = "Summary of the argument input"
+other = "Path of the file to load"
+
+["sqlite.arg.table"]
+description = "Summary of the argument table"
+other = "Name of the table"
+
+["sqlite.arg.archive"]
+description = "Summary of the argument archive"
+other = "Path of the archive"
+
+["sqlite.arg.files"]
+description = "Summary of the argument files"
+other = "Relative paths of the files and folders"
+
+["sqlite.arg.member"]
+description = "Summary of the argument member"
+other = "Name of the member"
+
+["sqlite.arg.members"]
+description = "Summary of the argument members"
+other = "Names of the members"
+
+["sqlite.flag.param"]
+description = "Summary of the flag for param"
+other = "Bind a value to :name in the statement, once per parameter"
+
+["sqlite.flag.format"]
+description = "Summary of the flag for format"
+other = "Format of the output file"
+
+["sqlite.flag.import_format"]
+description = "Summary of the flag for import format"
+other = "Format of the input file"
+
+["sqlite.flag.skip"]
+description = "Summary of the flag for skip"
+other = "Number of first lines to leave out"
+
+["sqlite.flag.bits"]
+description = "Summary of the flag for bits"
+other = "Size of the hash in bits"
+
+["sqlite.flag.force"]
+description = "Summary of the flag for force"
+other = "Replace or change the existing file without a question"
+
+["sqlite.flag.sql"]
+description = "Summary of the flag for sql"
+other = "SQL text to run"
+
+["sqlite.flag.script"]
+description = "Summary of the flag for script"
+other = "File with the SQL to run"
+
+["sqlite.flag.table"]
+description = "Summary of the flag for table"
+other = "Work on this table only"
+
+["sqlite.flag.like"]
+description = "Summary of the flag for like"
+other = "Show only the objects whose name matches this LIKE pattern"
+
+["sqlite.flag.indent"]
+description = "Summary of the flag for indent"
+other = "Indent the statements"
+
+["sqlite.flag.statistics"]
+description = "Summary of the flag for statistics"
+other = "Add the statistics that ANALYZE saved"
+
+["sqlite.flag.schema"]
+description = "Summary of the flag for schema"
+other = "Include the schema in the hash"
+
+["sqlite.flag.no_header"]
+description = "Summary of the flag for no header"
+other = "Leave out the line of column names"
+
+["sqlite.flag.patchset"]
+description = "Summary of the flag for patchset"
+other = "Write the shorter patchset form"
+
+["sqlite.flag.no_transaction"]
+description = "Summary of the flag for no transaction"
+other = "Run the script without a transaction around it, such as for VACUUM"
+
+["sqlite.flag.changed_only"]
+description = "Summary of the flag for changed only"
+other = "Skip files whose time and mode did not change"
+
+["sqlite.text.wrote"]
+description = "After a new file is written"
+other = "Wrote {{.Path}}."
+
+["sqlite.text.wrote_plan"]
+description = "Dry run of a new file"
+other = "Would write {{.Path}}."
+
+["sqlite.text.changed"]
+description = "After a database changed"
+other = "Changed {{.Path}}."
+
+["sqlite.text.changed_plan"]
+description = "Dry run of a change"
+other = "Would change {{.Path}}. The change passed on a private copy."
+
+["sqlite.text.valid"]
+description = "After an integrity check without a finding"
+other = "The database is valid."
+
+["sqlite.text.no_index"]
+description = "When no index would help"
+other = "No new index would help."
+
+["sqlite.text.total"]
+description = "Number of listed items"
+other = "Total: {{.Total}}"
+
+["sqlite.text.line"]
+description = "One line of data, shown as it is"
+other = "{{.Line}}"
+
+["sqlite.pending.write"]
+description = "Pending check of a dry run that changes a database"
+other = "The write to the database itself can still fail, such as when another program locks it."
+
+["sqlite.error.file_not_found"]
+description = "Message of the error file not found"
+other = "File not found: {{.Detail}}."
+
+["sqlite.hint.file_not_found"]
+description = "Hint of the error file not found"
+other = "Check the path, and pass an existing file."
+
+["sqlite.error.permission_denied"]
+description = "Message of the error permission denied"
+other = "Permission denied: {{.Detail}}."
+
+["sqlite.hint.permission_denied"]
+description = "Hint of the error permission denied"
+other = "Check the permissions of the file and its folder."
+
+["sqlite.error.database_invalid"]
+description = "Message of the error database invalid"
+other = "Damaged, or not a SQLite database: {{.Detail}}."
+
+["sqlite.hint.database_invalid"]
+description = "Hint of the error database invalid"
+other = "Pass a valid database, or save its rows with ncly sqlite recover."
+
+["sqlite.error.database_locked"]
+description = "Message of the error database locked"
+other = "Another program locks the database: {{.Detail}}."
+
+["sqlite.hint.database_locked"]
+description = "Hint of the error database locked"
+other = "Wait until the other program ends its transaction, then run the command again."
+
+["sqlite.error.integrity_failed"]
+description = "Message of the error integrity failed"
+other = "The integrity check found damage: {{.Detail}}."
+
+["sqlite.hint.integrity_failed"]
+description = "Hint of the error integrity failed"
+other = "Restore a backup, or save the rows with ncly sqlite recover."
+
+["sqlite.error.sql_invalid"]
+description = "Message of the error sql invalid"
+other = "SQLite refuses the SQL: {{.Detail}}."
+
+["sqlite.hint.sql_invalid"]
+description = "Hint of the error sql invalid"
+other = "Correct the SQL. ncly sqlite schema shows the tables and columns."
+
+["sqlite.error.sql_unsafe"]
+description = "Message of the error sql unsafe"
+other = "The SQL reaches outside the database: {{.Detail}}."
+
+["sqlite.hint.sql_unsafe"]
+description = "Hint of the error sql unsafe"
+other = "Remove the ATTACH, the file function, or the dot-command."
+
+["sqlite.error.sql_writes"]
+description = "Message of the error sql writes"
+other = "The SQL writes to a database opened for reading: {{.Detail}}."
+
+["sqlite.hint.sql_writes"]
+description = "Hint of the error sql writes"
+other = "Use ncly sqlite execute for SQL that changes a database."
+
+["sqlite.error.transaction"]
+description = "Message of the error transaction"
+other = "The transactions of the SQL do not fit: {{.Detail}}."
+
+["sqlite.hint.transaction"]
+description = "Hint of the error transaction"
+other = "End each BEGIN with COMMIT. For execute, remove both, or pass --no-transaction."
+
+["sqlite.error.changeset_partial"]
+description = "Message of the error changeset partial"
+other = "A changeset cannot hold every change: {{.Detail}}."
+
+["sqlite.hint.changeset_partial"]
+description = "Hint of the error changeset partial"
+other = "Change only rows of tables that have a primary key, and leave the schema unchanged."
+
+["sqlite.error.import_invalid"]
+description = "Message of the error import invalid"
+other = "The file does not fit the table: {{.Detail}}."
+
+["sqlite.hint.import_invalid"]
+description = "Hint of the error import invalid"
+other = "Correct that line, or pass --skip 1 when the table exists and the file starts with column names."
+
+["sqlite.error.not_archive"]
+description = "Message of the error not archive"
+other = "Not a SQLite archive: {{.Detail}}."
+
+["sqlite.hint.not_archive"]
+description = "Hint of the error not archive"
+other = "Pass an archive that ncly sqlite archive create made."
+
+["sqlite.error.not_found"]
+description = "Message of the error not found"
+other = "Not found: {{.Detail}}."
+
+["sqlite.hint.not_found"]
+description = "Hint of the error not found"
+other = "List the names with ncly sqlite tables or ncly sqlite archive list."
+
+["sqlite.error.no_result"]
+description = "Message of the error no result"
+other = "There is nothing to write to {{.Detail}}."
+
+["sqlite.hint.no_result"]
+description = "Hint of the error no result"
+other = "Check that the input gives at least one row, table, change, or byte."
+
+["sqlite.error.no_tables"]
+description = "Message of the error no tables"
+other = "The database has no table to hash: {{.Detail}}."
+
+["sqlite.hint.no_tables"]
+description = "Hint of the error no tables"
+other = "Pass a database with a table, or add --schema."
+
+["sqlite.error.copy_incomplete"]
+description = "Message of the error copy incomplete"
+other = "sqlite3 cannot copy every value of {{.Detail}} in this form."
+
+["sqlite.hint.copy_incomplete"]
+description = "Hint of the error copy incomplete"
+other = "Use ncly sqlite backup for an exact copy, or ncly sqlite recover for a script with every digit."
+
+["sqlite.error.output_conflict"]
+description = "Message of the error output conflict"
+other = "Another program changed the output: {{.Detail}}."
+
+["sqlite.hint.output_conflict"]
+description = "Hint of the error output conflict"
+other = "Check the output, then run the command again."
+
+["sqlite.error.output_in_use"]
+description = "Message of the error output in use"
+other = "A journal shows that a program uses the output: {{.Detail}}."
+
+["sqlite.hint.output_in_use"]
+description = "Hint of the error output in use"
+other = "Choose another output, or close the program that uses it."
+
+["sqlite.error.invalid"]
+description = "Message for a bad value of the caller"
+other = "Invalid value: {{.Detail}}."
+
+["sqlite.error.runtime"]
+description = "Message for a failure without a known cause"
+other = "sqlite3 failed, or gave an unexpected answer."
+
+["sqlite.hint.runtime"]
+description = "Hint about runtime"
+other = "Check the disk space and the database with ncly sqlite check, then run the command again."
+
+["sqlite.hint.input"]
+description = "Hint about input"
+other = "Pass a regular local file."
+
+["sqlite.hint.output"]
+description = "Hint about output"
+other = "Pass a new path in an existing folder, different from the input."
+
+["sqlite.hint.param"]
+description = "Hint about param"
+other = "Write each parameter as name=value, with letters, digits, and underscores in the name."
+
+["sqlite.hint.sql"]
+description = "Hint about sql"
+other = "Pass one SQL statement, without a dot-command."
+
+["sqlite.hint.columns"]
+description = "Hint about columns"
+other = "Give each column its own name with AS."
+
+["sqlite.hint.header"]
+description = "Hint about header"
+other = "Use --no-header with --format csv or --format tabs."
+
+["sqlite.hint.name"]
+description = "Hint about name"
+other = "Pass a name that does not start with a hyphen."
+
+["sqlite.hint.skip"]
+description = "Hint about skip"
+other = "Pass 0 or more."
+
+["sqlite.hint.bits"]
+description = "Hint about bits"
+other = "Pass 224, 256, 384, or 512."
+
+["sqlite.hint.member"]
+description = "Hint about member"
+other = "Pass a relative path without .., such as notes.txt."

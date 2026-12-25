@@ -1231,9 +1231,12 @@ command = "sudo pacman -S duckdb"
 
 [tool.sqlite]
 kind = "cli"
+executable = "sqlite3"
 collections = ["spreadsheet"]
 evidence = "brew 126,214 (#152)"
-status = "candidate"
+status = "distilled"
+provider = "sqlite"
+access = "open"
 
 [tool.sqlite.install.macos]
 with = "brew"

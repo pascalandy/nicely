@@ -1,0 +1,957 @@
+format_version = 1
+contract_version = 1
+domain = "sqlite"
+
+[programs.sqlite3]
+version = "3.54.1"
+install = { brew = ["brew", "install", "sqlite"], pacman = ["sudo", "pacman", "-S", "sqlite"] }
+
+[[errors]]
+code = "SQLITE_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "SQLITE_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "SQLITE_DATABASE_INVALID"
+exit = 2
+commands = ["sqlite query", "sqlite explain", "sqlite advise", "sqlite schema", "sqlite tables", "sqlite indexes", "sqlite info", "sqlite usage", "sqlite check", "sqlite lint", "sqlite hash", "sqlite export", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite execute", "sqlite restore", "sqlite import", "sqlite archive create", "sqlite archive list", "sqlite archive extract", "sqlite archive add", "sqlite archive remove"]
+
+[[errors]]
+code = "SQLITE_DATABASE_LOCKED"
+exit = 1
+
+[[errors]]
+code = "SQLITE_INTEGRITY_FAILED"
+exit = 1
+commands = ["sqlite check"]
+
+[[errors]]
+code = "SQLITE_SQL_INVALID"
+exit = 2
+commands = ["sqlite query", "sqlite explain", "sqlite advise", "sqlite export", "sqlite build", "sqlite execute", "sqlite changeset"]
+
+[[errors]]
+code = "SQLITE_SQL_UNSAFE"
+exit = 2
+commands = ["sqlite query", "sqlite explain", "sqlite advise", "sqlite export", "sqlite build", "sqlite execute", "sqlite changeset"]
+
+[[errors]]
+code = "SQLITE_SQL_WRITES"
+exit = 2
+commands = ["sqlite query", "sqlite explain", "sqlite advise", "sqlite export"]
+
+[[errors]]
+code = "SQLITE_IMPORT_INVALID"
+exit = 2
+commands = ["sqlite import"]
+
+[[errors]]
+code = "SQLITE_NOT_ARCHIVE"
+exit = 2
+commands = ["sqlite archive list", "sqlite archive extract", "sqlite archive add", "sqlite archive remove"]
+
+[[errors]]
+code = "SQLITE_NOT_FOUND"
+exit = 2
+commands = ["sqlite schema", "sqlite hash", "sqlite dump", "sqlite archive extract", "sqlite archive remove"]
+
+[[errors]]
+code = "SQLITE_NO_RESULT"
+exit = 2
+commands = ["sqlite hash", "sqlite export", "sqlite build", "sqlite recover", "sqlite changeset", "sqlite archive extract"]
+
+[[errors]]
+code = "SQLITE_COPY_INCOMPLETE"
+exit = 1
+commands = ["sqlite dump", "sqlite clone"]
+
+[[errors]]
+code = "SQLITE_OUTPUT_CONFLICT"
+exit = 1
+commands = ["sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract", "sqlite import"]
+
+[[commands]]
+path = "sqlite"
+summary = "sqlite.summary"
+examples = [
+  "ncly sqlite tables app.db",
+  'ncly sqlite query app.db "SELECT * FROM users LIMIT 5" --json',
+  "ncly sqlite backup app.db copy.db --dry-run",
+]
+
+[[commands]]
+path = "sqlite query"
+summary = "sqlite.command.query"
+examples = [
+  'ncly sqlite query app.db "SELECT id, name FROM users LIMIT 20" --json',
+  'ncly sqlite query app.db "SELECT * FROM users WHERE name = :name" --param name=Ada --json',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "sql", required = true, summary = "sqlite.arg.sql" },
+]
+flags = [
+  { name = "param", shorthand = "p", value = "pair", variadic = true, summary = "sqlite.flag.param" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "rows", "row_count"]
+
+[commands.result.schema.properties]
+columns = { type = "array", items = { type = "string" } }
+rows = { type = "array", items = { type = "object" } }
+row_count = { type = "integer" }
+
+[[commands]]
+path = "sqlite explain"
+summary = "sqlite.command.explain"
+examples = [
+  "ncly sqlite explain app.db \"SELECT * FROM users WHERE name = 'Ada'\"",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "sql", required = true, summary = "sqlite.arg.sql" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["steps", "step_count"]
+
+[commands.result.schema.properties]
+steps = { type = "array", items = { type = "object", required = ["depth", "detail"], properties = { depth = { type = "integer" }, detail = { type = "string" } } } }
+step_count = { type = "integer" }
+
+[[commands]]
+path = "sqlite advise"
+summary = "sqlite.command.advise"
+examples = [
+  "ncly sqlite advise app.db \"SELECT * FROM users WHERE name = 'Ada'\"",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "sql", required = true, summary = "sqlite.arg.sql" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["indexes", "index_count", "plan"]
+
+[commands.result.schema.properties]
+indexes = { type = "array", items = { type = "string" } }
+index_count = { type = "integer" }
+plan = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "sqlite schema"
+summary = "sqlite.command.schema"
+examples = [
+  "ncly sqlite schema app.db",
+  "ncly sqlite schema app.db --like users --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+flags = [
+  { name = "like", value = "pattern", summary = "sqlite.flag.like" },
+  { name = "indent", summary = "sqlite.flag.indent" },
+  { name = "statistics", summary = "sqlite.flag.statistics" },
+]
+flag_groups = [{ flags = ["like", "statistics"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["sql", "bytes", "indent", "statistics"]
+
+[commands.result.schema.properties]
+sql = { type = "string" }
+bytes = { type = "integer" }
+indent = { type = "boolean" }
+statistics = { type = "boolean" }
+
+[[commands]]
+path = "sqlite tables"
+summary = "sqlite.command.tables"
+examples = [
+  "ncly sqlite tables app.db --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["tables", "count"]
+
+[commands.result.schema.properties]
+tables = { type = "array", items = { type = "object", required = ["name", "type", "columns"], properties = { name = { type = "string" }, type = { type = "string" }, columns = { type = "integer" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqlite indexes"
+summary = "sqlite.command.indexes"
+examples = [
+  "ncly sqlite indexes app.db --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["indexes", "count"]
+
+[commands.result.schema.properties]
+indexes = { type = "array", items = { type = "object", required = ["name", "table", "sql"], properties = { name = { type = "string" }, table = { type = "string" }, sql = { type = "string" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqlite info"
+summary = "sqlite.command.info"
+examples = [
+  "ncly sqlite info app.db --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["encoding", "page_size", "page_count", "freelist_pages", "write_format", "read_format", "schema_format", "schema_cookie", "user_version", "application_id", "tables", "indexes", "triggers", "views", "schema_bytes"]
+
+[commands.result.schema.properties]
+encoding = { type = "string" }
+page_size = { type = "integer" }
+page_count = { type = "integer" }
+freelist_pages = { type = "integer" }
+write_format = { type = "integer" }
+read_format = { type = "integer" }
+schema_format = { type = "integer" }
+schema_cookie = { type = "integer" }
+user_version = { type = "integer" }
+application_id = { type = "integer" }
+tables = { type = "integer" }
+indexes = { type = "integer" }
+triggers = { type = "integer" }
+views = { type = "integer" }
+schema_bytes = { type = "integer" }
+
+[[commands]]
+path = "sqlite usage"
+summary = "sqlite.command.usage"
+examples = [
+  "ncly sqlite usage app.db --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["page_size", "page_count", "data_pages", "freelist_pages", "autovacuum_pages", "database_bytes", "payload_bytes", "objects"]
+
+[commands.result.schema.properties]
+page_size = { type = "integer" }
+page_count = { type = "integer" }
+data_pages = { type = "integer" }
+freelist_pages = { type = "integer" }
+autovacuum_pages = { type = "integer" }
+database_bytes = { type = "integer" }
+payload_bytes = { type = "integer" }
+objects = { type = "array", items = { type = "object", required = ["name", "pages", "bytes", "payload_bytes", "unused_bytes"], properties = { name = { type = "string" }, pages = { type = "integer" }, bytes = { type = "integer" }, payload_bytes = { type = "integer" }, unused_bytes = { type = "integer" } } } }
+
+[[commands]]
+path = "sqlite check"
+summary = "sqlite.command.check"
+examples = [
+  "ncly sqlite check app.db",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["steps", "valid"]
+
+[commands.result.schema.properties]
+steps = { type = "integer" }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "sqlite lint"
+summary = "sqlite.command.lint"
+examples = [
+  "ncly sqlite lint app.db --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["missing_indexes", "count"]
+
+[commands.result.schema.properties]
+missing_indexes = { type = "array", items = { type = "object", required = ["sql", "parent"], properties = { sql = { type = "string" }, parent = { type = "string" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqlite hash"
+summary = "sqlite.command.hash"
+examples = [
+  "ncly sqlite hash app.db",
+  "ncly sqlite hash app.db --table users --bits 512 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+flags = [
+  { name = "table", value = "name", summary = "sqlite.flag.table" },
+  { name = "schema", summary = "sqlite.flag.schema" },
+  { name = "bits", value = "number", type = "integer", values = ["224", "256", "384", "512"], default = 256, summary = "sqlite.flag.bits" },
+]
+flag_groups = [{ flags = ["table", "schema"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["hash", "bits", "schema"]
+
+[commands.result.schema.properties]
+hash = { type = "string" }
+bits = { type = "integer" }
+schema = { type = "boolean" }
+
+[[commands]]
+path = "sqlite export"
+summary = "sqlite.command.export"
+examples = [
+  'ncly sqlite export app.db "SELECT * FROM users" users.csv --dry-run',
+  'ncly sqlite export app.db "SELECT * FROM users" users.json --format json --json',
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "sql", required = true, summary = "sqlite.arg.sql" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "format", value = "name", values = ["csv", "json", "tabs", "markdown", "html"], default = "csv", summary = "sqlite.flag.format" },
+  { name = "no-header", summary = "sqlite.flag.no_header" },
+  { name = "param", shorthand = "p", value = "pair", variadic = true, summary = "sqlite.flag.param" },
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "row_count", "format", "no_header"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+row_count = { type = "integer" }
+format = { type = "string" }
+no_header = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "row_count", "format", "no_header", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+row_count = { type = "integer" }
+format = { type = "string" }
+no_header = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite build"
+summary = "sqlite.command.build"
+examples = [
+  "ncly sqlite build dump.sql app.db --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "script", required = true, summary = "sqlite.arg.script" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "changes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite dump"
+summary = "sqlite.command.dump"
+examples = [
+  "ncly sqlite dump app.db app.sql --dry-run",
+  "ncly sqlite dump app.db users.sql --table users --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "table", value = "name", summary = "sqlite.flag.table" },
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "changes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite recover"
+summary = "sqlite.command.recover"
+examples = [
+  "ncly sqlite recover broken.db rescued.sql --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "changes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+changes = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite backup"
+summary = "sqlite.command.backup"
+examples = [
+  "ncly sqlite backup app.db app-copy.db --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite clone"
+summary = "sqlite.command.clone"
+examples = [
+  "ncly sqlite clone app.db rewritten.db --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite hexdump"
+summary = "sqlite.command.hexdump"
+examples = [
+  "ncly sqlite hexdump small.db small.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite changeset"
+summary = "sqlite.command.changeset"
+examples = [
+  "ncly sqlite changeset app.db rename.changeset --sql \"UPDATE users SET name = 'Lin' WHERE id = 1\" --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "sql", value = "text", summary = "sqlite.flag.sql" },
+  { name = "script", value = "file", summary = "sqlite.flag.script" },
+  { name = "patchset", summary = "sqlite.flag.patchset" },
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+flag_groups = [{ flags = ["sql", "script"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "patchset"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+patchset = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "patchset", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+patchset = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite execute"
+summary = "sqlite.command.execute"
+examples = [
+  'ncly sqlite execute app.db --sql "DELETE FROM users WHERE id = 1" --force --dry-run',
+  "ncly sqlite execute app.db --script migrate.sql --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+]
+flags = [
+  { name = "sql", value = "text", summary = "sqlite.flag.sql" },
+  { name = "script", value = "file", summary = "sqlite.flag.script" },
+  { name = "no-transaction", summary = "sqlite.flag.no_transaction" },
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+flag_groups = [{ flags = ["sql", "script"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "changes"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+changes = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "changes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+changes = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite restore"
+summary = "sqlite.command.restore"
+examples = [
+  "ncly sqlite restore app.db app-copy.db --force --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "backup", required = true, summary = "sqlite.arg.backup" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "objects"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+objects = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "objects", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+objects = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite import"
+summary = "sqlite.command.import"
+examples = [
+  "ncly sqlite import app.db users.csv users --dry-run",
+  "ncly sqlite import app.db more.csv users --skip 1 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "sqlite.arg.database" },
+  { name = "input", required = true, summary = "sqlite.arg.input" },
+  { name = "table", required = true, summary = "sqlite.arg.table" },
+]
+flags = [
+  { name = "format", value = "name", values = ["csv", "tabs"], default = "csv", summary = "sqlite.flag.import_format" },
+  { name = "skip", value = "number", type = "integer", default = 0, summary = "sqlite.flag.skip" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "table", "rows", "created_database"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+table = { type = "string" }
+rows = { type = "integer" }
+created_database = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "table", "rows", "created_database", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+table = { type = "string" }
+rows = { type = "integer" }
+created_database = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite archive"
+summary = "sqlite.command.archive"
+examples = [
+  "ncly sqlite archive create files.sqlar notes.txt --json",
+  "ncly sqlite archive list files.sqlar --json",
+]
+
+[[commands]]
+path = "sqlite archive create"
+summary = "sqlite.command.archive_create"
+examples = [
+  "ncly sqlite archive create files.sqlar notes.txt images --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "archive", required = true, summary = "sqlite.arg.archive" },
+  { name = "files", required = true, variadic = true, summary = "sqlite.arg.files" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "count", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+count = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite archive list"
+summary = "sqlite.command.archive_list"
+examples = [
+  "ncly sqlite archive list files.sqlar --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "archive", required = true, summary = "sqlite.arg.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["members", "count"]
+
+[commands.result.schema.properties]
+members = { type = "array", items = { type = "object", required = ["name", "mode", "modified", "size"], properties = { name = { type = "string" }, mode = { type = "integer" }, modified = { type = "integer" }, size = { type = "integer" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqlite archive extract"
+summary = "sqlite.command.archive_extract"
+examples = [
+  "ncly sqlite archive extract files.sqlar notes.txt out.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "archive", required = true, summary = "sqlite.arg.archive" },
+  { name = "member", required = true, summary = "sqlite.arg.member" },
+  { name = "output", required = true, summary = "sqlite.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite archive add"
+summary = "sqlite.command.archive_add"
+examples = [
+  "ncly sqlite archive add files.sqlar notes.txt --force --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "archive", required = true, summary = "sqlite.arg.archive" },
+  { name = "files", required = true, variadic = true, summary = "sqlite.arg.files" },
+]
+flags = [
+  { name = "changed-only", summary = "sqlite.flag.changed_only" },
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "changed_only"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+changed_only = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "changed_only", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+changed_only = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "sqlite archive remove"
+summary = "sqlite.command.archive_remove"
+examples = [
+  "ncly sqlite archive remove files.sqlar notes.txt --force --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["sqlite3"] }
+args = [
+  { name = "archive", required = true, summary = "sqlite.arg.archive" },
+  { name = "members", required = true, variadic = true, summary = "sqlite.arg.members" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "sqlite.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "changed_only"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+changed_only = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "changed_only", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+changed_only = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

@@ -1,0 +1,37 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "84e6e21cc987bdf50328f1abce295729c8f649b8c1f6ac36a666fc0986eb9699"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = [
+  "query",
+  "export",
+  "execute",
+  "build",
+  "explain",
+  "advise",
+  "import",
+  "dump",
+  "recover",
+  "backup",
+  "restore",
+  "clone",
+  "changeset",
+  "hexdump",
+  "schema",
+  "tables",
+  "indexes",
+  "info",
+  "usage",
+  "check",
+  "lint",
+  "hash",
+  "archive-create",
+  "archive-list",
+  "archive-extract",
+  "archive-add",
+  "archive-remove",
+]

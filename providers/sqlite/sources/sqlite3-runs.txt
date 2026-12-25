@@ -1,0 +1,185 @@
+$ sqlite3 --version
+3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6alt1 (64-bit)
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly -json a.db select id, title, price from book
+[{"id":1,"title":"One","price":9.5},
+{"id":2,"title":"Two","price":null},
+{"id":3,"title":"Three","price":3.25}]
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly -json a.db select id from book where 0
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly a.db delete from book
+Error in 6th command line argument: attempt to write a readonly database
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly a.db selec 1
+Parse error in 6th command line argument: near "selec": syntax error
+  selec 1
+  ^--- error here
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly a.db select * from nope
+Parse error in 6th command line argument: no such table: nope
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly junk.db select 1 from sqlite_schema
+Parse error in 6th command line argument: file is not a database (26)
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly corr.db pragma integrity_check
+Error in 6th command line argument: database disk image is malformed
+*** in database main ***
+Tree 3 page 3: btreeInitPage() returns error code 11
+wrong # of entries in index book_title
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly corr.db .intck
+database disk image is malformed
+corruption found while scanning database object book
+corruption found while scanning database object book_title
+19 steps, 2 errors
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly junk.db .intck
+file is not a database
+0 steps, 0 errors
+[exit 26]
+$ sqlite3 -noinit -batch -bail -readonly junk.db .dump
+sql error: file is not a database (26)
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+/**** ERROR: (26) file is not a database *****/
+;
+ROLLBACK; -- due to errors
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly junk.db .clone never.db
+Error: (26) file is not a database on [SELECT name, sql FROM sqlite_schema WHERE type='table' ORDER BY rowid ASC]
+Error: (26) file is not a database on [SELECT name, sql FROM sqlite_schema WHERE type!='table' ORDER BY rowid ASC]
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly nope.db select 1
+1
+[exit 0]
+$ sqlite3 -noinit -batch -bail -safe -readonly a.db attach 'b.db' as b
+line 0: cannot run ATTACH in safe mode
+[exit 1]
+$ sqlite3 -noinit -batch -bail -safe -readonly a.db select readfile('man.txt')
+line 0: cannot use the readfile() function in safe mode
+[exit 1]
+$ sqlite3 -noinit -batch -bail -safe -readonly a.db .shell echo hi
+argv[7]: cannot run .shell in safe mode
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly -cmd .timeout 100 a.db select 1 from book
+Parse error in 8th command line argument: database is locked (5)
+[exit 1]
+$ sqlite3 -noinit -batch -bail r.db .restore absent.db
+[exit 0]
+$ sqlite3 -noinit -batch -bail r.db .tables
+[exit 0]
+$ sqlite3 -noinit -batch -bail i.db .import --csv ragged.csv people
+ragged.csv:2: expected 2 columns but found 1 - filling the rest with NULL
+ragged.csv:3: expected 2 columns but found 3 - extras ignored
+[exit 0]
+$ sqlite3 -noinit -batch -bail i.db create table u(id integer primary key, v) insert into u values(1,'a') .import --csv dup.csv u
+dup.csv:1: INSERT failed: UNIQUE constraint failed: u.id
+[exit 1]
+$ sqlite3 -noinit -batch -bail i.db .import --csv empty.csv nn
+empty.csv: empty file
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly x.sqlar .archive -r zz
+not found in archive: zz
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly x.sqlar .archive -x -C out zz
+not found in archive: zz
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly a.db .archive -t
+database does not contain an 'sqlar' table
+[exit 1]
+$ sqlite3 -noinit -batch -bail -readonly a.db .dbinfo
+database page size:  4096
+write format:        1
+read format:         1
+reserved bytes:      0
+file change counter: 7
+database page count: 6
+freelist page count: 0
+schema cookie:       5
+schema format:       4
+default cache size:  0
+autovacuum top root: 0
+incremental vacuum:  0
+text encoding:       1 (utf8)
+user version:        0
+application id:      0
+software version:    3054001
+number of tables:    4
+number of indexes:   1
+number of triggers:  0
+number of views:     1
+schema size:         350
+data version         1
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly a.db .lint fkey-indexes
+CREATE INDEX 'book_author_id' ON 'book'('author_id'); --> author(id)
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly a.db .expert select * from book where price>3
+CREATE INDEX book_idx_000ca02b ON book(price);
+
+SEARCH book USING INDEX book_idx_000ca02b (price>?)
+
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly a.db .sha3sum --sha3-256 book
+706e5265fea393d05d2fb0db27314c2b067c7980a6695a82c37aa76e27d88a65|book
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly a.db explain query plan select * from book where id in (select author_id from book)
+QUERY PLAN
+|--SCAN book
+`--LIST SUBQUERY 1
+   |--SCAN book
+   `--CREATE BLOOM FILTER
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly fl.db .dump
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+CREATE TABLE s(v);
+INSERT INTO s VALUES(0.3);
+INSERT INTO s VALUES(0.3333333333333333);
+INSERT INTO s VALUES(0.1);
+INSERT INTO s VALUES(1e+300);
+INSERT INTO s VALUES(1.797693134862316e+308);
+INSERT INTO s VALUES(4.940656458412465e-324);
+INSERT INTO s VALUES(9e+999);
+INSERT INTO s VALUES(2);
+INSERT INTO s VALUES(1.234567890123457e+16);
+COMMIT;
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly fl.db .recover
+.dbconfig defensive off
+BEGIN;
+PRAGMA writable_schema = on;
+PRAGMA foreign_keys = off;
+PRAGMA encoding = 'UTF-8';
+PRAGMA page_size = '4096';
+PRAGMA auto_vacuum = '0';
+PRAGMA user_version = '0';
+PRAGMA application_id = '0';
+CREATE TABLE s(v);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (1, 0.30000000000000004);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (2, 0.33333333333333332);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (3, 0.1);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (4, 1.0e+300);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (5, 1.7976931348623157e+308);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (6, 4.9406564584124654e-324);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (7, 9.0e+999);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (8, 2.0);
+INSERT OR IGNORE INTO 's'(_rowid_, 'v') VALUES (9, 12345678901234568.0);
+PRAGMA writable_schema = off;
+COMMIT;
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly k/nul.db .dump
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+CREATE TABLE s(v);
+INSERT INTO s VALUES('a');
+COMMIT;
+[exit 0]
+$ sqlite3 -noinit -batch -bail -readonly k/gen.db .clone gen.c.db
+g... Error 1: table g has 1 columns but 2 values were supplied on [INSERT OR IGNORE INTO "g" VALUES(?,?);]
+done
+[exit 0]
+$ sqlite3 -noinit -batch -bail -safe a.db VACUUM
+line 0: cannot run ATTACH in safe mode
+[exit 1]
