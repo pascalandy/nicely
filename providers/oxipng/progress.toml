@@ -10,7 +10,9 @@ flags = ["--out"]
 class = "command"
 wave = 1
 command = "oxipng optimize"
-status = "implemented"
+status = "tested"
+tool_version = "10.2.1"
+evidence = "providers/oxipng/live.json"
 owner = "claude-opus"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "oxipng replace"
-status = "implemented"
+status = "tested"
+tool_version = "10.2.1"
+evidence = "providers/oxipng/live.json"
 owner = "claude-opus"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--dir"]
 class = "command"
 wave = 1
 command = "oxipng export"
-status = "implemented"
+status = "tested"
+tool_version = "10.2.1"
+evidence = "providers/oxipng/live.json"
 owner = "claude-opus"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--dry-run"]
 class = "command"
 wave = 1
 command = "oxipng estimate"
-status = "implemented"
+status = "tested"
+tool_version = "10.2.1"
+evidence = "providers/oxipng/live.json"
 owner = "claude-opus"
 
 [[jobs]]
