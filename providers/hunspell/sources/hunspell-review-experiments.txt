@@ -1,0 +1,10 @@
+Runs of Hunspell 1.7.6 in a scratch folder. cut.aff is the start of toy.aff, and cut.dic is toy.dic. lat.aff holds SET ISO8859-1 only.
+
+$ hunspell -d ./cut -l n.txt
+wrld
+err: Failure loading aff file ././cut.aff
+[exit 0]
+
+$ echo βeta | hunspell -d ./lat -i UTF-8 -l
+err: error - iconv: UTF-8 -> ISO8859-1
+[exit 0]

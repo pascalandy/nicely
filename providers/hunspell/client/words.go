@@ -243,7 +243,7 @@ func (c Client) Suffixes(ctx context.Context, call provider.Call, word string, o
 		return nil, err
 	}
 	if s.Lost {
-		return nil, &UsageError{Field: "word", Detail: "the dictionary encoding lacks a character of the word"}
+		return nil, &UsageError{Field: "encoding", Detail: "the dictionary encoding lacks a character of the word"}
 	}
 	forms := []string{}
 	for _, line := range lines {

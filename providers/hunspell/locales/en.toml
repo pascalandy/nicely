@@ -89,7 +89,7 @@ description = "Summary of --dictionary"
 other = "Dictionary names or paths without extension, joined by commas"
 
 ["hunspell.flag.load"]
-description = "Summary of --load"
+description = "Summary of --dictionary of the dictionaries command"
 other = "Dictionary to load, to see its files"
 
 ["hunspell.flag.personal"]
@@ -236,14 +236,6 @@ other = "{{.Subject}} changed during the write."
 description = "Hint: output conflict"
 other = "Read the file, then try again when no other program writes it."
 
-["hunspell.error.old_version"]
-description = "Error: old version"
-other = "hunspell {{.Version}} is too old."
-
-["hunspell.hint.old_version"]
-description = "Hint: old version"
-other = "Update hunspell to 1.7.6 or newer with your package manager."
-
 ["hunspell.error.runtime"]
 description = "Error: runtime"
 other = "hunspell failed to complete the operation."
@@ -275,6 +267,14 @@ other = "Pass names joined by commas, such as en_US,en_med."
 ["hunspell.hint.word"]
 description = "Hint for an invalid word"
 other = "Pass one word without spaces or a slash, that does not start with an asterisk."
+
+["hunspell.hint.encoding"]
+description = "Hint for a word outside the dictionary encoding"
+other = "Use a UTF-8 dictionary, or a word whose characters this dictionary can hold."
+
+["hunspell.hint.personal"]
+description = "Hint for an invalid path of a personal dictionary"
+other = "Pass a regular file, or a new file in an existing folder. A link and a folder are refused."
 
 ["hunspell.warning.unsupported_characters"]
 description = "Warning about characters outside the dictionary encoding"

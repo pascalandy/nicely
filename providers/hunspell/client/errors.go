@@ -38,11 +38,6 @@ type SubjectError struct {
 
 func (e *SubjectError) Error() string { return fmt.Sprintf("%s: %s", e.Code, e.Subject) }
 
-// OldVersionError reports a Hunspell release older than the tested one.
-type OldVersionError struct{ Found string }
-
-func (e *OldVersionError) Error() string { return "hunspell is too old: " + e.Found }
-
 // OverwriteRequiredError reports an occupied output without authorization.
 type OverwriteRequiredError struct{ Path string }
 
@@ -60,7 +55,7 @@ func (e *RuntimeError) Error() string { return "hunspell failed: " + e.Err.Error
 
 func (e *RuntimeError) Unwrap() error { return e.Err }
 
-// stderrRules maps the messages that sources/hunspell-experiments.txt records.
+// stderrRules maps the messages that sources/hunspell-experiments.txt and sources/hunspell-review-experiments.txt record.
 // hunspell exits 0 with each of them except the first, so every run is checked.
 var stderrRules = []struct {
 	pattern string
@@ -70,6 +65,7 @@ var stderrRules = []struct {
 	{"Hash Manager Error", CodeInvalidDictionary},
 	{"missing or bad word count in the dic file", CodeInvalidDictionary},
 	{"empty dic file", CodeInvalidDictionary},
+	{"Failure loading aff file ", CodeInvalidDictionary},
 	{"error - iconv_open: ", CodeInvalidDictionary},
 }
 

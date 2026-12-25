@@ -21,58 +21,939 @@
     "letter.fodt": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxvZmZpY2U6ZG9jdW1lbnQ+PG9mZmljZTptZXRhPnp6bWV0YTwvb2ZmaWNlOm1ldGE+CjxvZmZpY2U6Ym9keT48dGV4dDpwPmhlbGxvIHdybGQ8L3RleHQ6cD4KPC9vZmZpY2U6Ym9keT48L29mZmljZTpkb2N1bWVudD4K",
     "letter.odt": "UEsDBBQAAAAAAAAAIVzviL5akwAAAJMAAAALAAAAY29udGVudC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiPz4KPG9mZmljZTpkb2N1bWVudD48b2ZmaWNlOm1ldGE+enptZXRhPC9vZmZpY2U6bWV0YT4KPG9mZmljZTpib2R5Pjx0ZXh0OnA+aGVsbG8gd3JsZDwvdGV4dDpwPgo8L29mZmljZTpib2R5Pjwvb2ZmaWNlOmRvY3VtZW50PgpQSwECFAMUAAAAAAAAACFc74i+WpMAAACTAAAACwAAAAAAAAAAAAAAgAEAAAAAY29udGVudC54bWxQSwUGAAAAAAEAAQA5AAAAvAAAAAAA",
     "latin1.txt": "Y2Fm6Qo=",
-    "kept.txt": "a2VwdAo="
+    "kept.txt": "a2VwdAo=",
+    "cut.aff": "U0VUIFVURi04ClRSWSBlc2lhbnJ0b2xjZHVnbXBoYnlmdmt3egpXT1JEQ0hBUlMgJwpSRVAgMQpSRVAgZiBwaApXQVJOICEKU0ZYIFMgWSAxClNGWCBTIDAgcyBbXnNdClNGWCBEIFkgMQpTRlggRCAwIA==",
+    "cut.dic": "OQpoZWxsbwpjYXQvUyBwbzpub3VuCndhbGsvU0QgcG86dmVyYgp3b3JsZAp0aGUKcmFyZS8hCmZvb3QvQwpiYWxsL0MKY2Fmw6kK",
+    "lat.aff": "U0VUIElTTzg4NTktMQo=",
+    "lat.dic": "MQpoZWxsbwo="
   },
   "Cases": [
     {
       "ID": "hunspell",
       "Assertions": [
-        {"Job": "check", "ID": "check", "Args": ["check", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"word_count": 11, "correct_count": 9, "misspelled_count": 2}}},
-        {"Job": "check", "ID": "check-pipe-commands", "Args": ["check", "commands.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"word_count": 2, "correct_count": 0, "misspelled_count": 2}, "Files": {"commands.txt": {"Exists": true, "Same": true}}}},
-        {"Job": "check", "ID": "check-missing", "Args": ["check", "absent.txt", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_FILE_NOT_FOUND"}},
-        {"Job": "list-misspelled", "ID": "list-misspelled", "Args": ["list", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 2}}},
-        {"Job": "list-misspelled", "ID": "personal", "Args": ["list", "notes.txt", "--personal", "names.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "extension", "Args": ["list", "notes.txt", "--dictionary", "toy,extra", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "extension-missing", "Args": ["list", "notes.txt", "--dictionary", "toy,absent", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_DICTIONARY_NOT_FOUND"}},
-        {"Job": "list-misspelled", "ID": "dictionary-missing", "Args": ["list", "notes.txt", "--dictionary", "absent", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_DICTIONARY_NOT_FOUND"}},
-        {"Job": "list-misspelled", "ID": "dictionary-damaged", "Args": ["list", "notes.txt", "--dictionary", "bad", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_INVALID_DICTIONARY"}},
-        {"Job": "list-misspelled", "ID": "invalid-text", "Args": ["list", "latin1.txt", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_INVALID_TEXT"}},
-        {"Job": "list-misspelled", "ID": "rare", "Args": ["list", "notes.txt", "--rare", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 3}}},
-        {"Job": "list-misspelled", "ID": "check-url", "Args": ["list", "url.txt", "--check-url", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "without-check-url", "Args": ["list", "url.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 0}}},
-        {"Job": "list-misspelled", "ID": "check-apostrophe", "Args": ["list", "apostrophe.txt", "--dictionary", "ap", "--check-apostrophe", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "without-check-apostrophe", "Args": ["list", "apostrophe.txt", "--dictionary", "ap", "--json"], "Expected": {"Fields": {"count": 0}}},
-        {"Job": "list-misspelled", "ID": "first-field", "Args": ["list", "table.tsv", "--first-field", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "without-first-field", "Args": ["list", "table.tsv", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 3}}},
-        {"Job": "list-misspelled", "ID": "format-html", "Args": ["list", "page.html", "--format", "html", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "format-xml", "Args": ["list", "data.xml", "--format", "xml", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "format-tex", "Args": ["list", "paper.tex", "--format", "tex", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "format-nroff", "Args": ["list", "page.1", "--format", "nroff", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "format-odf", "Args": ["list", "letter.fodt", "--format", "odf", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-misspelled", "ID": "format-text", "Args": ["list", "page.html", "--format", "text", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 4}}},
-        {"Job": "list-misspelled", "ID": "zipped-document", "Args": ["list", "letter.odt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "list-accepted", "ID": "list-accepted", "Args": ["accepted", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 9}}},
-        {"Job": "list-lines", "ID": "list-lines", "Args": ["lines", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 2}}},
-        {"Job": "list-lines", "ID": "correct-lines", "Args": ["lines", "notes.txt", "--correct", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "check-entries", "ID": "check-entries", "Args": ["entries", "words.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "check-entries", "ID": "entries-several-words", "Args": ["entries", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_NOT_ONE_WORD"}},
-        {"Job": "locate", "ID": "locate", "Args": ["locate", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 2, "suggested_count": 1}}},
-        {"Job": "fix", "ID": "fix", "Args": ["fix", "notes.txt", "out.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"replacement_count": 1}, "Files": {"out.txt": {"Exists": true, "Prefix": "68656c6c6f20776f726c6420636174730a746865207a7a7a7a71717120726172"}, "notes.txt": {"Exists": true, "Same": true}}}},
-        {"Job": "fix", "ID": "fix-dry-run", "Args": ["fix", "notes.txt", "out.txt", "--dry-run", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.txt": {"Exists": false}}}},
-        {"Job": "fix", "ID": "fix-occupied", "Args": ["fix", "notes.txt", "kept.txt", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.txt": {"Exists": true, "Same": true}}}},
-        {"Job": "fix", "ID": "fix-zipped", "Args": ["fix", "letter.odt", "out.odt", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "HUNSPELL_UNSUPPORTED_FORMAT", "Files": {"out.odt": {"Exists": false}}}},
-        {"Job": "sed-script", "ID": "sed-script", "Args": ["sed-script", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 1}}},
-        {"Job": "stem", "ID": "stem", "Args": ["stem", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"word_count": 11, "known_count": 9}}},
-        {"Job": "analyze", "ID": "analyze", "Args": ["analyze", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"word_count": 11, "known_count": 9}}},
-        {"Job": "suffixes", "ID": "suffixes", "Args": ["suffixes", "walk", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"count": 2}}},
-        {"Job": "suffixes", "ID": "suffixes-two-words", "Args": ["suffixes", "walk home", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
-        {"Job": "trace", "ID": "trace", "Args": ["trace", "notes.txt", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"word_count": 11, "correct_count": 9}}},
-        {"Job": "dictionaries", "ID": "dictionaries", "Args": ["dictionaries", "--json"], "Expected": {"Fields": {"count": 4, "loaded_count": 0}}},
-        {"Job": "dictionaries", "ID": "dictionary", "Args": ["dictionaries", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"loaded_count": 2}}},
-        {"Job": "learn", "ID": "learn", "Args": ["learn", "new.txt", "Zork", "café", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"added_count": 2, "bytes_written": 11}, "Files": {"new.txt": {"Exists": true, "Prefix": "5a6f726b0a636166c3a90a"}}}},
-        {"Job": "learn", "ID": "learn-extend", "Args": ["learn", "names.txt", "Zork", "wrld", "--force", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"added_count": 1, "already_known_count": 1}, "Files": {"names.txt": {"Exists": true, "Prefix": "77726c640a5a6f726b0a"}}}},
-        {"Job": "learn", "ID": "learn-dry-run", "Args": ["learn", "new.txt", "Zork", "--dry-run", "--dictionary", "toy", "--json"], "Expected": {"Fields": {"dry_run": true, "added_count": 1}, "Files": {"new.txt": {"Exists": false}}}},
-        {"Job": "learn", "ID": "learn-occupied", "Args": ["learn", "names.txt", "Zork", "--dictionary", "toy", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"names.txt": {"Exists": true, "Same": true}}}}
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "word_count": 11,
+              "correct_count": 9,
+              "misspelled_count": 2
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-pipe-commands",
+          "Args": [
+            "check",
+            "commands.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "word_count": 2,
+              "correct_count": 0,
+              "misspelled_count": 2
+            },
+            "Files": {
+              "commands.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-missing",
+          "Args": [
+            "check",
+            "absent.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "list-misspelled",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "personal",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--personal",
+            "names.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "extension",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "toy,extra",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "extension-missing",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "toy,absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_DICTIONARY_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "dictionary-missing",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_DICTIONARY_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "dictionary-damaged",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "bad",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_INVALID_DICTIONARY"
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "invalid-text",
+          "Args": [
+            "list",
+            "latin1.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_INVALID_TEXT"
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "rare",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--rare",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "check-url",
+          "Args": [
+            "list",
+            "url.txt",
+            "--check-url",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "without-check-url",
+          "Args": [
+            "list",
+            "url.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "check-apostrophe",
+          "Args": [
+            "list",
+            "apostrophe.txt",
+            "--dictionary",
+            "ap",
+            "--check-apostrophe",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "without-check-apostrophe",
+          "Args": [
+            "list",
+            "apostrophe.txt",
+            "--dictionary",
+            "ap",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "first-field",
+          "Args": [
+            "list",
+            "table.tsv",
+            "--first-field",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "without-first-field",
+          "Args": [
+            "list",
+            "table.tsv",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-html",
+          "Args": [
+            "list",
+            "page.html",
+            "--format",
+            "html",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-xml",
+          "Args": [
+            "list",
+            "data.xml",
+            "--format",
+            "xml",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-tex",
+          "Args": [
+            "list",
+            "paper.tex",
+            "--format",
+            "tex",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-nroff",
+          "Args": [
+            "list",
+            "page.1",
+            "--format",
+            "nroff",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-odf",
+          "Args": [
+            "list",
+            "letter.fodt",
+            "--format",
+            "odf",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "format-text",
+          "Args": [
+            "list",
+            "page.html",
+            "--format",
+            "text",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "zipped-document",
+          "Args": [
+            "list",
+            "letter.odt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-accepted",
+          "ID": "list-accepted",
+          "Args": [
+            "accepted",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 9
+            }
+          }
+        },
+        {
+          "Job": "list-lines",
+          "ID": "list-lines",
+          "Args": [
+            "lines",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list-lines",
+          "ID": "correct-lines",
+          "Args": [
+            "lines",
+            "notes.txt",
+            "--correct",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check-entries",
+          "ID": "check-entries",
+          "Args": [
+            "entries",
+            "words.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check-entries",
+          "ID": "entries-several-words",
+          "Args": [
+            "entries",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_NOT_ONE_WORD"
+          }
+        },
+        {
+          "Job": "locate",
+          "ID": "locate",
+          "Args": [
+            "locate",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "suggested_count": 1
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix",
+          "Args": [
+            "fix",
+            "notes.txt",
+            "out.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "replacement_count": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f20776f726c6420636174730a746865207a7a7a7a71717120726172"
+              },
+              "notes.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-dry-run",
+          "Args": [
+            "fix",
+            "notes.txt",
+            "out.txt",
+            "--dry-run",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-occupied",
+          "Args": [
+            "fix",
+            "notes.txt",
+            "kept.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-zipped",
+          "Args": [
+            "fix",
+            "letter.odt",
+            "out.odt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_UNSUPPORTED_FORMAT",
+            "Files": {
+              "out.odt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sed-script",
+          "ID": "sed-script",
+          "Args": [
+            "sed-script",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "stem",
+          "ID": "stem",
+          "Args": [
+            "stem",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "word_count": 11,
+              "known_count": 9
+            }
+          }
+        },
+        {
+          "Job": "analyze",
+          "ID": "analyze",
+          "Args": [
+            "analyze",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "word_count": 11,
+              "known_count": 9
+            }
+          }
+        },
+        {
+          "Job": "suffixes",
+          "ID": "suffixes",
+          "Args": [
+            "suffixes",
+            "walk",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "suffixes",
+          "ID": "suffixes-two-words",
+          "Args": [
+            "suffixes",
+            "walk home",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace",
+          "Args": [
+            "trace",
+            "notes.txt",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "word_count": 11,
+              "correct_count": 9
+            }
+          }
+        },
+        {
+          "Job": "dictionaries",
+          "ID": "dictionaries",
+          "Args": [
+            "dictionaries",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 6,
+              "loaded_count": 0
+            }
+          }
+        },
+        {
+          "Job": "dictionaries",
+          "ID": "dictionary",
+          "Args": [
+            "dictionaries",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "loaded_count": 2
+            }
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn",
+          "Args": [
+            "learn",
+            "new.txt",
+            "Zork",
+            "café",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "added_count": 2,
+              "bytes_written": 11
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5a6f726b0a636166c3a90a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn-extend",
+          "Args": [
+            "learn",
+            "names.txt",
+            "Zork",
+            "wrld",
+            "--force",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "added_count": 1,
+              "already_known_count": 1
+            },
+            "Files": {
+              "names.txt": {
+                "Exists": true,
+                "Prefix": "77726c640a5a6f726b0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn-dry-run",
+          "Args": [
+            "learn",
+            "new.txt",
+            "Zork",
+            "--dry-run",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "added_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn-occupied",
+          "Args": [
+            "learn",
+            "names.txt",
+            "Zork",
+            "--dictionary",
+            "toy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "names.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "list-misspelled",
+          "ID": "list-cut-affixes",
+          "Args": [
+            "list",
+            "notes.txt",
+            "--dictionary",
+            "cut",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_INVALID_DICTIONARY"
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn-encoding",
+          "Args": [
+            "learn",
+            "new.txt",
+            "βeta",
+            "--dictionary",
+            "lat",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-cut-affixes",
+          "Args": [
+            "fix",
+            "notes.txt",
+            "out.txt",
+            "--dictionary",
+            "cut",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_INVALID_DICTIONARY",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "learn",
+          "ID": "learn-encoding-dry-run",
+          "Args": [
+            "learn",
+            "new.txt",
+            "βeta",
+            "--dictionary",
+            "lat",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-cut-affixes-dry-run",
+          "Args": [
+            "fix",
+            "notes.txt",
+            "out.txt",
+            "--dictionary",
+            "cut",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HUNSPELL_INVALID_DICTIONARY",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        }
       ]
     }
   ]

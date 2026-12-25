@@ -10,7 +10,7 @@ read = "the list of /usr/bin files and the install commands"
 
 [[facts]]
 kind = "sourced"
-statement = "Version: hunspell --version, -v, and -vv print one line, @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6). The first dotted number is the Ispell version that the pipe interface follows. The real version comes last. So a probe that reads the first number finds 3.2.06 for every release, and the client reads the number after the word Hunspell."
+statement = "Version: hunspell --version, -v, and -vv print one line, @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6). The first dotted number is the Ispell version that the pipe interface follows. The real version comes last. The doctor and the live runner read the number after the word Hunspell."
 source = "sources/hunspell-experiments.txt and sources/hunspell-help.txt"
 revision = "1.7.6"
 read = "the --version and -vv runs"
@@ -56,6 +56,13 @@ statement = "Hidden text failures: with a dictionary in another encoding, a word
 source = "sources/hunspell-experiments.txt"
 revision = "1.7.6"
 read = "the parts on the dictionary encoding and on other hidden failures"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: with a cut affix file, hunspell prints Failure loading aff file, exits 0, and checks the text without the rules that it did not read. The client refuses the dictionary."
+source = "sources/hunspell-review-experiments.txt"
+revision = "1.7.6"
+read = "the run with cut"
 
 [[facts]]
 kind = "sourced"

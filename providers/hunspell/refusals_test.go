@@ -47,6 +47,7 @@ func TestRefusals(t *testing.T) {
 		{"no extension", "hunspell fix", loaded, "exit 9", []string{text, out}, map[string]string{"dictionary": "toy,none"}, client.CodeDictionaryNotFound, usage},
 		{"empty name", "hunspell fix", loaded, "exit 9", []string{text, out}, map[string]string{"dictionary": "toy,"}, contract.UsageInvalid, usage},
 		{"damaged dictionary", "hunspell fix", loaded + "; echo 'Hash Manager Error : 4' >&2", "exit 9", []string{text, out}, nil, client.CodeInvalidDictionary, usage},
+		{"cut affix file", "hunspell fix", loaded + "; echo 'Failure loading aff file ./toy.aff' >&2", "exit 9", []string{text, out}, nil, client.CodeInvalidDictionary, usage},
 		{"unknown encoding", "hunspell fix", loaded + "; echo 'error - iconv_open: X -> UTF-8' >&2", "exit 9", []string{text, out}, nil, client.CodeInvalidDictionary, usage},
 		{"drifted list", "hunspell fix", "echo other >&2", "exit 9", []string{text, out}, nil, contract.Runtime, failed},
 		{"learn occupied", "hunspell learn", loaded, "exit 9", []string{kept, "word"}, nil, contract.ConfirmationRequired, usage},

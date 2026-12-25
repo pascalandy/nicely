@@ -53,7 +53,7 @@ func (c Client) Fix(ctx context.Context, call provider.Call, input, output strin
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
 		return Fixed{}, &UsageError{Field: "output", Detail: err.Error()}
 	}
-	out, overwrite, err := target(output, w.Force)
+	out, err := target(output, w.Force)
 	if err != nil {
 		return Fixed{}, err
 	}
@@ -62,7 +62,7 @@ func (c Client) Fix(ctx context.Context, call provider.Call, input, output strin
 		return Fixed{}, err
 	}
 	defer s.close()
-	result := Fixed{Overwrite: overwrite}
+	result := Fixed{Overwrite: out.was != nil}
 	if w.DryRun {
 		return result, nil
 	}
@@ -169,17 +169,21 @@ func (c Client) Learn(ctx context.Context, call provider.Call, personal string, 
 			return Learned{}, err
 		}
 	}
+	out, err := target(personal, w.Force)
+	var usage *UsageError
+	if errors.As(err, &usage) {
+		usage.Field = "personal"
+	}
+	if err != nil {
+		return Learned{}, err
+	}
 	old := []byte{}
-	if _, err := os.Lstat(personal); !errors.Is(err, fs.ErrNotExist) {
+	if out.was != nil {
 		if old, err = readPersonal(personal); err != nil {
 			return Learned{}, err
 		}
 	}
-	out, overwrite, err := target(personal, w.Force)
-	if err != nil {
-		return Learned{}, err
-	}
-	result := Learned{Overwrite: overwrite, Added: []string{}, Known: []string{}}
+	result := Learned{Overwrite: out.was != nil, Added: []string{}, Known: []string{}}
 	have := splitLines(string(old))
 	commands := ""
 	for _, word := range words {
@@ -196,7 +200,7 @@ func (c Client) Learn(ctx context.Context, call provider.Call, personal string, 
 		return Learned{}, err
 	}
 	defer s.close()
-	if w.DryRun || len(result.Added) == 0 {
+	if len(result.Added) == 0 {
 		return result, nil
 	}
 	// hunspell saves only to a personal dictionary that exists.
@@ -208,7 +212,7 @@ func (c Client) Learn(ctx context.Context, call provider.Call, personal string, 
 		return Learned{}, err
 	}
 	if s.Lost {
-		return Learned{}, &UsageError{Field: "word", Detail: "the dictionary encoding lacks a character of a word"}
+		return Learned{}, &UsageError{Field: "encoding", Detail: "the dictionary encoding lacks a character of a word"}
 	}
 	saved, err := os.ReadFile(list)
 	if err != nil {
@@ -217,17 +221,39 @@ func (c Client) Learn(ctx context.Context, call provider.Call, personal string, 
 	if want := string(old) + strings.Join(result.Added, "\n") + "\n"; string(saved) != want {
 		return Learned{}, &RuntimeError{Err: fmt.Errorf("the saved personal dictionary differs from the request")}
 	}
+	if w.DryRun {
+		return result, nil
+	}
 	result.Bytes, err = publish(out, saved)
 	return result, err
 }
 
-func target(path string, force bool) (platform.FileOutput, bool, error) {
-	out := platform.FileOutput{Path: path, Replace: force}
-	if err := out.Check(); err != nil {
-		return out, false, outputError(path, err)
+// destination is an output with the file that the caller allowed to replace, if any.
+type destination struct {
+	platform.FileOutput
+	force bool
+	was   fs.FileInfo
+}
+
+// target checks an output before the work. A file that another program makes later is not the one that the caller allowed.
+func target(path string, force bool) (destination, error) {
+	if err := (platform.FileOutput{Path: path, Replace: force}).Check(); err != nil {
+		return destination{}, outputError(path, err)
 	}
-	_, err := os.Lstat(path)
-	return out, err == nil, nil
+	was, err := os.Lstat(path)
+	if err != nil {
+		was = nil
+	}
+	return destination{platform.FileOutput{Path: path, Replace: was != nil}, force, was}, nil
+}
+
+// unchanged reports whether the file to replace is still the one that target saw.
+func (d destination) unchanged() bool {
+	if d.was == nil {
+		return true
+	}
+	now, err := os.Lstat(d.Path)
+	return err == nil && os.SameFile(d.was, now) && d.was.Mode() == now.Mode() && d.was.Size() == now.Size() && d.was.ModTime().Equal(now.ModTime())
 }
 
 func outputError(path string, err error) error {
@@ -243,7 +269,7 @@ func outputError(path string, err error) error {
 	}
 }
 
-func publish(out platform.FileOutput, content []byte) (int64, error) {
+func publish(out destination, content []byte) (int64, error) {
 	size, err := out.Publish(
 		func(stage string) error { return os.WriteFile(stage, content, 0o600) },
 		func(r io.Reader) error {
@@ -251,11 +277,18 @@ func publish(out platform.FileOutput, content []byte) (int64, error) {
 			if err == nil && !bytes.Equal(got, content) {
 				err = fmt.Errorf("the staged file differs from the result")
 			}
+			// This is the last step before the replacement, so another program has the least time to write between them.
+			if err == nil && !out.unchanged() {
+				err = platform.ErrOutputChanged
+			}
 			return err
 		},
 	)
 	if err == nil {
 		return size, nil
+	}
+	if out.force && errors.Is(err, fs.ErrExist) {
+		err = platform.ErrOutputChanged
 	}
 	for _, known := range []error{fs.ErrExist, fs.ErrPermission, platform.ErrOutputChanged} {
 		if errors.Is(err, known) {

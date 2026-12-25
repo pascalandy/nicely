@@ -73,10 +73,6 @@ func mapError(call provider.Call, err error) contract.Outcome {
 				fields{"Subject": provider.Display(subject.Subject), "Line": subject.Line})
 		}
 	}
-	var old *client.OldVersionError
-	if errors.As(err, &old) {
-		return provider.Fail(call, contract.PrereqMissing, "hunspell.error.old_version", "hunspell.hint.old_version", fields{"Version": old.Found})
-	}
 	var overwrite *client.OverwriteRequiredError
 	if errors.As(err, &overwrite) {
 		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})

@@ -3,17 +3,12 @@ package client
 
 import (
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"runtime"
-	"strconv"
 	"strings"
 
-	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -21,8 +16,7 @@ const (
 	// DefaultDictionary is what hunspell uses when no locale is set.
 	DefaultDictionary = "en_US"
 
-	minimumVersion = "1.7.6"
-	sizeLimit      = 64_000_000
+	sizeLimit = 64_000_000
 )
 
 // Client runs hunspell through sdk/wrap.
@@ -77,51 +71,12 @@ func (c Client) exec(ctx context.Context, call provider.Call, input string, args
 	return ended, nil
 }
 
-var realVersion = regexp.MustCompile(`Hunspell ([0-9]+(?:\.[0-9]+)+)`)
-
-// prerequisite finds hunspell and checks its real version.
-// The version line starts with the Ispell version 3.2.06, which is all that the SDK probe compares.
+// prerequisite finds hunspell and checks its version.
 func (c Client) prerequisite(ctx context.Context, call provider.Call) error {
-	found, problem := wrap.Check(ctx, call, c.program("", nil))
-	if problem != nil {
+	if _, problem := wrap.Check(ctx, call, c.program("", nil)); problem != nil {
 		return &WrapOutcomeError{Outcome: *problem}
 	}
-	stdout, stderr := runner.Capture{Limit: 4096}, runner.Capture{Limit: 4096}
-	result, err := runner.Run(ctx, runner.Program{
-		Path: found.Path, Args: []string{"--version"}, Env: runner.Environ(os.Environ(), environment()),
-		Stdout: &stdout, Stderr: &stderr, Limit: wrap.ProbeLimit, KeepParentReaper: true,
-	})
-	if err != nil {
-		return &RuntimeError{Err: err}
-	}
-	if result.Signal != nil {
-		return &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(result.Signal)}}
-	}
-	match := realVersion.FindSubmatch(stdout.Bytes())
-	if match == nil {
-		return &RuntimeError{Err: fmt.Errorf("no Hunspell version in the version line")}
-	}
-	if version := string(match[1]); older(version, minimumVersion) {
-		return &OldVersionError{Found: version}
-	}
 	return nil
-}
-
-func older(found, want string) bool {
-	a, b := strings.Split(found, "."), strings.Split(want, ".")
-	for i := range max(len(a), len(b)) {
-		var x, y int
-		if i < len(a) {
-			x, _ = strconv.Atoi(a[i])
-		}
-		if i < len(b) {
-			y, _ = strconv.Atoi(b[i])
-		}
-		if x != y {
-			return x < y
-		}
-	}
-	return false
 }
 
 // session holds the private copy of one text and the arguments that every run on it shares.

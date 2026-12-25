@@ -116,7 +116,6 @@ func TestPrerequisite(t *testing.T) {
 		t.Setenv("PATH", t.TempDir())
 		check(t)
 	})
-	// The SDK probe reads 3.2.06 here, so only the client can refuse this release.
 	t.Run("older release", func(t *testing.T) {
 		fake(t, strings.Replace(versionLine, "1.7.6", "1.7.2", 1), loaded, "exit 9")
 		check(t)

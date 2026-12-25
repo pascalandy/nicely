@@ -106,11 +106,14 @@ func TestLearn(t *testing.T) {
 	}
 	holds(t, list, "old\nnew\n")
 
-	for name, mode := range map[string]string{"lost word": "exit 0", "encoding": saves + "; echo 'error - iconv: UTF-8 -> X' >&2"} {
+	for mode, want := range map[string]contract.Verdict{
+		"exit 0": {Lead: contract.Runtime, Exit: contract.ExitRuntime},
+		saves + "; echo 'error - iconv: UTF-8 -> X' >&2": {Lead: contract.UsageInvalid, Exit: contract.ExitUsage},
+	} {
 		fake(t, versionLine, loaded, mode)
 		call.Args = []string{list, "more"}
-		if out := handleLearn(t.Context(), call); len(out.Errors) != 1 {
-			t.Fatalf("%s: %+v", name, out)
+		if v := registry(t).Decide(handleLearn(t.Context(), call)); v != want {
+			t.Fatalf("%s: %+v", mode, v)
 		}
 		holds(t, list, "old\nnew\n")
 	}
