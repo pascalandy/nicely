@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "trashcli put"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.24.5.26"
+evidence = "providers/trashcli/live.json:13"
 
 [[jobs]]
 id = "put-interactive"
