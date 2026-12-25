@@ -1,0 +1,440 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "qrencode"
+executable = "qrencode"
+public_name = "qrencode"
+version = "4.1.1"
+
+[[sources]]
+id = "qrencode-help"
+kind = "help"
+revision = "4.1.1"
+location = "sources/qrencode-help.txt"
+sha256 = "b967f7c14cecd1c9b372b17a43d2c80a3911f6b926b20c18bc2b26c4fb9eeb57"
+items = [
+  "encode",
+  "micro",
+  "structured",
+  "type-utf8",
+  "read-from",
+  "size",
+  "level",
+  "symversion",
+  "margin",
+  "dpi",
+  "ignorecase",
+  "eight-bit",
+  "foreground",
+  "background",
+  "strict-version",
+  "type-png32",
+  "type-svg",
+  "type-eps",
+  "type-xpm",
+  "type-ascii",
+  "type-ascii-inverted",
+  "type-utf8-inverted",
+  "type-ansi",
+  "type-ansi256",
+  "type-ansiutf8",
+  "type-ansiutf8-inverted",
+  "type-ansi256utf8",
+  "show-help",
+  "show-long-help",
+  "show-version",
+]
+
+[[sources]]
+id = "qrencode-manual"
+kind = "manual"
+revision = "4.1.1"
+location = "sources/qrencode-manual.txt"
+sha256 = "fbfca1765c4fcaa3db4e605911464fe95f0f9ccd16072f3f841ec1aa4bd21251"
+items = [
+  "example-version-level",
+  "example-ignorecase-structured",
+  "example-large-file",
+]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "micro"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-long-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-t", "PNG", "-o"]
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "micro"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-M"]
+target = "result"
+job = "micro"
+
+[[coverage]]
+id = "structured"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-S"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "type-utf8"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-t", "UTF8"]
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "read-from"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-r"]
+target = "parameter"
+job = "encode"
+name = "input"
+assertion = "encode-input"
+
+[[coverage]]
+id = "size"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-s"]
+target = "parameter"
+job = "encode"
+name = "size"
+assertion = "encode-size"
+
+[[coverage]]
+id = "level"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-l"]
+target = "parameter"
+job = "encode"
+name = "level"
+assertion = "encode-level"
+
+[[coverage]]
+id = "symversion"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-v"]
+target = "parameter"
+job = "encode"
+name = "symbol-version"
+assertion = "encode-symbol-version"
+
+[[coverage]]
+id = "margin"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-m"]
+target = "parameter"
+job = "encode"
+name = "margin"
+assertion = "encode-margin"
+
+[[coverage]]
+id = "dpi"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-d"]
+target = "parameter"
+job = "encode"
+name = "dpi"
+assertion = "encode-dpi"
+
+[[coverage]]
+id = "ignorecase"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-i"]
+target = "parameter"
+job = "encode"
+name = "ignore-case"
+assertion = "encode-ignore-case"
+
+[[coverage]]
+id = "eight-bit"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-8"]
+target = "parameter"
+job = "encode"
+name = "eight-bit"
+assertion = "encode-eight-bit"
+
+[[coverage]]
+id = "foreground"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["--foreground"]
+target = "parameter"
+job = "encode"
+name = "foreground"
+assertion = "encode-foreground"
+
+[[coverage]]
+id = "background"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["--background"]
+target = "parameter"
+job = "encode"
+name = "background"
+assertion = "encode-background"
+
+[[coverage]]
+id = "strict-version"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["--strict-version"]
+target = "parameter"
+job = "encode"
+name = "strict-version"
+assertion = "encode-strict-version"
+
+[[coverage]]
+id = "type-png32"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "PNG32"]
+target = "variant"
+job = "encode"
+name = "png32"
+assertion = "encode-png32"
+
+[[coverage]]
+id = "type-svg"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "SVG"]
+target = "variant"
+job = "encode"
+name = "svg"
+assertion = "encode-svg"
+
+[[coverage]]
+id = "type-eps"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "EPS"]
+target = "variant"
+job = "encode"
+name = "eps"
+assertion = "encode-eps"
+
+[[coverage]]
+id = "type-xpm"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "XPM"]
+target = "variant"
+job = "encode"
+name = "xpm"
+assertion = "encode-xpm"
+
+[[coverage]]
+id = "type-ascii"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ASCII"]
+target = "variant"
+job = "show"
+name = "ascii"
+assertion = "show-ascii"
+
+[[coverage]]
+id = "type-ascii-inverted"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ASCIIi"]
+target = "variant"
+job = "show"
+name = "ascii-inverted"
+assertion = "show-ascii-inverted"
+
+[[coverage]]
+id = "type-utf8-inverted"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "UTF8i"]
+target = "variant"
+job = "show"
+name = "utf8-inverted"
+assertion = "show-utf8-inverted"
+
+[[coverage]]
+id = "type-ansi"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ANSI"]
+target = "variant"
+job = "show"
+name = "ansi"
+assertion = "show-ansi"
+
+[[coverage]]
+id = "type-ansi256"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ANSI256"]
+target = "variant"
+job = "show"
+name = "ansi256"
+assertion = "show-ansi256"
+
+[[coverage]]
+id = "type-ansiutf8"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ANSIUTF8"]
+target = "variant"
+job = "show"
+name = "ansiutf8"
+assertion = "show-ansiutf8"
+
+[[coverage]]
+id = "type-ansiutf8-inverted"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ANSIUTF8i"]
+target = "variant"
+job = "show"
+name = "ansiutf8-inverted"
+assertion = "show-ansiutf8-inverted"
+
+[[coverage]]
+id = "type-ansi256utf8"
+source_id = "qrencode-help"
+kind = "flag"
+source = "qrencode"
+flags = ["-t", "ANSI256UTF8"]
+target = "variant"
+job = "show"
+name = "ansi256utf8"
+assertion = "show-ansi256utf8"
+
+[[coverage]]
+id = "show-help"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-long-help"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["--help"]
+target = "exclusion"
+job = "show-long-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "qrencode-help"
+kind = "operation"
+source = "qrencode"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "example-version-level"
+source_id = "qrencode-manual"
+kind = "example"
+source = "qrencode"
+flags = ["-l", "L", "-v", "1", "-o"]
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "example-ignorecase-structured"
+source_id = "qrencode-manual"
+kind = "example"
+source = "qrencode"
+flags = ["-i", "-S", "-v", "1"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "example-large-file"
+source_id = "qrencode-manual"
+kind = "example"
+source = "qrencode"
+flags = ["-S", "-v", "40", "-l", "L", "-r", "-o"]
+target = "result"
+job = "split"

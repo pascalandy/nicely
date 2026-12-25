@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all twenty external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all twenty-one external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
 | `mpv` | external | `mpv` | none | none | Inspect, play, encode, and extract media with mpv | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
+| `qrencode` | external | `qrencode` | none | none | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes | Distilled; verified with `just distill verify` |
 | `skill` | bundled | none | none | none | Find, view, and check the skills that teach agents | Established ([spec](../providers/skill/spec.md)) |
 | `subliminal` | external | `subliminal` | `ffprobe`, `mkvmerge` | none | Download subtitles for videos and manage the subliminal cache | Distilled; live proof in [W27B](../plan/waves/W27B-provider-distillation.md) |
 | `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "e92065fef3a300034f3c237ee18349e12ffb7fbc54250efaf9fc1ee4816517e8"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "micro", "split", "show"]

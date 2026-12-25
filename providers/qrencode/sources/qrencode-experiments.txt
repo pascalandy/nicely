@@ -1,0 +1,74 @@
+# Observed with qrencode 4.1.1 (Arch qrencode 4.1.1-4), stderr merged into stdout
+# nul.bin holds 61 00 62 0a 63, big.txt holds 3000 bytes, huge.txt holds 113440 digits, empty.txt is empty
+$ LC_ALL=C qrencode -r missing.txt -o x.png
+Cannot read input file missing.txt.
+[exit 1]
+$ LC_ALL=C qrencode -r empty.txt -o x.png
+No input data.
+[exit 1]
+$ LC_ALL=C qrencode -o x.png 
+Failed to encode the input data: Invalid argument
+[exit 1]
+$ LC_ALL=C qrencode -r big.txt -o x.png
+Failed to encode the input data: Input data too large
+[exit 1]
+$ LC_ALL=C qrencode -r huge.txt -S -v 40 -o x.png
+Input data is too large.
+[exit 1]
+$ LC_ALL=C qrencode -v 1 --strict-version -o x.png aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Failed to encode the input data: Input data too large
+[exit 1]
+$ LC_ALL=C qrencode -M -l H -o x.png 1
+Failed to encode the input data: Invalid argument
+[exit 1]
+$ LC_ALL=C qrencode -M -v 5 -o x.png 1
+Version number should be less or equal to 4.
+[exit 1]
+$ LC_ALL=C qrencode -S -o x.png a
+Version number must be specified to encode structured symbols.
+[exit 1]
+$ LC_ALL=C qrencode -S -M -v 1 -o x.png a
+Micro QR Code does not support structured symbols.
+[exit 1]
+$ LC_ALL=C qrencode -s 0 -o x.png a
+Invalid size: 0
+[exit 1]
+$ LC_ALL=C qrencode --foreground=xyz -o x.png a
+Invalid foreground color value.
+[exit 1]
+$ LC_ALL=C qrencode -t jpg -o x.png a
+Invalid image type: jpg
+[exit 1]
+$ LC_ALL=C qrencode -o missing/x.png a
+Failed to create file: missing/x.png
+No such file or directory
+[exit 1]
+# A full disk gives exit 0
+$ LC_ALL=C qrencode -t PNG -o /dev/full a
+[exit 0]
+$ LC_ALL=C qrencode -t SVG -o /dev/full a
+[exit 0]
+# Without -8, the data ends at the first NUL byte, so nul.bin gives the symbol of a
+$ qrencode -t ASCII -r nul.bin | sha256sum; qrencode -t ASCII a | sha256sum; qrencode -8 -t ASCII -r nul.bin | sha256sum
+069644868ccd4e4533d391c19d0f152bbd2ae1c17daf023dfbee44c2cb0eabd7  -
+069644868ccd4e4533d391c19d0f152bbd2ae1c17daf023dfbee44c2cb0eabd7  -
+667c9e75f331fad367de4c55b02bb3749047f2a1c9b161499e6bc7f9ca9eb781  -
+# An XPM image without a margin lacks its closing brace
+$ qrencode -t XPM -s 1 -m 0 -o - a | tail -n 1
+"FFFFFFFBFFBBFBFBFBFFF",
+$ qrencode -t XPM -s 1 -m 1 -o - a | tail -n 1
+"BBBBBBBBBBBBBBBBBBBBBBB"};
+# Structured symbols
+$ LC_ALL=C qrencode -S -v 1 --verbose -o s.png The quick brown fox jumps over the lazy dog
+File: s-01.png, Version: 1
+File: s-02.png, Version: 1
+File: s-03.png, Version: 1
+[exit 0]
+# With a size above 1, the closing brace repeats
+$ qrencode -t XPM -s 2 -m 1 -o - a | tail -n 2
+"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"};
+# It repeats with a margin of 2 and a size of 1 too
+$ qrencode -t XPM -s 1 -m 2 -o - a | tail -n 2
+"BBBBBBBBBBBBBBBBBBBBBBBBB"};
+"BBBBBBBBBBBBBBBBBBBBBBBBB"};

@@ -1,0 +1,276 @@
+format_version = 1
+contract_version = 1
+domain = "qrencode"
+
+[programs.qrencode]
+version = "4.1.1"
+install = { brew = ["brew", "install", "qrencode"], pacman = ["sudo", "pacman", "-S", "qrencode"] }
+
+[[errors]]
+code = "QRENCODE_PARTIAL_OUTPUT"
+exit = 1
+commands = ["qrencode split"]
+modes = ["run"]
+
+[[errors]]
+code = "QRENCODE_OUTPUT_CONFLICT"
+exit = 1
+commands = ["qrencode encode", "qrencode micro", "qrencode split"]
+modes = ["run"]
+
+[[errors]]
+code = "QRENCODE_DATA_TOO_LARGE"
+exit = 2
+
+[[commands]]
+path = "qrencode"
+summary = "qrencode.summary"
+
+[[commands]]
+path = "qrencode encode"
+summary = "qrencode.encode"
+examples = [
+  "ncly qrencode encode link.png --text https://example.com --dry-run",
+  "ncly qrencode encode link.svg --text https://example.com --level H",
+  "ncly qrencode encode note.png --input note.txt --size 8",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["qrencode"] }
+args = [{ name = "output", required = true, summary = "qrencode.output" }]
+flag_groups = [{ flags = ["text", "input"], min = 1, max = 1 }, { flags = ["ignore-case", "eight-bit"], max = 1 }]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "qrencode.flag.text" },
+  { name = "input", shorthand = "i", value = "path", summary = "qrencode.flag.input" },
+  { name = "format", value = "format", values = ["png", "png32", "svg", "eps", "xpm"], summary = "qrencode.flag.format" },
+  { name = "size", shorthand = "s", value = "pixels", type = "integer", default = 3, summary = "qrencode.flag.size" },
+  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 4, summary = "qrencode.flag.margin" },
+  { name = "dpi", value = "number", type = "integer", default = 72, summary = "qrencode.flag.dpi" },
+  { name = "level", shorthand = "l", value = "level", values = ["L", "M", "Q", "H"], default = "L", summary = "qrencode.flag.level" },
+  { name = "symbol-version", value = "number", type = "integer", summary = "qrencode.flag.symbol-version" },
+  { name = "strict-version", summary = "qrencode.flag.strict-version" },
+  { name = "ignore-case", summary = "qrencode.flag.ignore-case" },
+  { name = "eight-bit", summary = "qrencode.flag.eight-bit" },
+  { name = "foreground", value = "color", summary = "qrencode.flag.foreground" },
+  { name = "background", value = "color", summary = "qrencode.flag.background" },
+  { name = "force", shorthand = "f", summary = "qrencode.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "qrencode micro"
+summary = "qrencode.micro"
+examples = [
+  "ncly qrencode micro part.png --text 12345 --dry-run",
+  "ncly qrencode micro part.png --text 12345",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["qrencode"] }
+args = [{ name = "output", required = true, summary = "qrencode.output" }]
+flag_groups = [{ flags = ["text", "input"], min = 1, max = 1 }, { flags = ["ignore-case", "eight-bit"], max = 1 }]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "qrencode.flag.text" },
+  { name = "input", shorthand = "i", value = "path", summary = "qrencode.flag.input" },
+  { name = "format", value = "format", values = ["png", "png32", "svg", "eps", "xpm"], summary = "qrencode.flag.format" },
+  { name = "size", shorthand = "s", value = "pixels", type = "integer", default = 3, summary = "qrencode.flag.size" },
+  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 2, summary = "qrencode.flag.margin" },
+  { name = "dpi", value = "number", type = "integer", default = 72, summary = "qrencode.flag.dpi" },
+  { name = "level", shorthand = "l", value = "level", values = ["L", "M", "Q"], default = "L", summary = "qrencode.flag.level.micro" },
+  { name = "symbol-version", value = "number", type = "integer", summary = "qrencode.flag.symbol-version.micro" },
+  { name = "strict-version", summary = "qrencode.flag.strict-version" },
+  { name = "ignore-case", summary = "qrencode.flag.ignore-case" },
+  { name = "eight-bit", summary = "qrencode.flag.eight-bit" },
+  { name = "foreground", value = "color", summary = "qrencode.flag.foreground" },
+  { name = "background", value = "color", summary = "qrencode.flag.background" },
+  { name = "force", shorthand = "f", summary = "qrencode.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "qrencode split"
+summary = "qrencode.split"
+examples = [
+  "ncly qrencode split pages.png --input note.txt --symbol-version 10 --dry-run",
+  "ncly qrencode split pages.png --input note.txt --symbol-version 10",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["qrencode"] }
+args = [{ name = "output", required = true, summary = "qrencode.output.split" }]
+flag_groups = [{ flags = ["text", "input"], min = 1, max = 1 }, { flags = ["ignore-case", "eight-bit"], max = 1 }]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "qrencode.flag.text" },
+  { name = "input", shorthand = "i", value = "path", summary = "qrencode.flag.input" },
+  { name = "format", value = "format", values = ["png", "png32", "svg", "eps", "xpm"], summary = "qrencode.flag.format" },
+  { name = "size", shorthand = "s", value = "pixels", type = "integer", default = 3, summary = "qrencode.flag.size" },
+  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 4, summary = "qrencode.flag.margin" },
+  { name = "dpi", value = "number", type = "integer", default = 72, summary = "qrencode.flag.dpi" },
+  { name = "level", shorthand = "l", value = "level", values = ["L", "M", "Q", "H"], default = "L", summary = "qrencode.flag.level" },
+  { name = "symbol-version", value = "number", type = "integer", required = true, summary = "qrencode.flag.symbol-version.split" },
+  { name = "ignore-case", summary = "qrencode.flag.ignore-case" },
+  { name = "eight-bit", summary = "qrencode.flag.eight-bit" },
+  { name = "foreground", value = "color", summary = "qrencode.flag.foreground" },
+  { name = "background", value = "color", summary = "qrencode.flag.background" },
+  { name = "force", shorthand = "f", summary = "qrencode.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["symbols", "outputs", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.schema.properties]
+symbols = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, maxItems = 16, items = { type = "object", required = ["path", "bytes_written"], properties = { path = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } } } }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "symbols", "outputs", "format", "level", "symbol_version", "modules", "width", "margin", "data_bytes", "contrast_ratio"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+symbols = { type = "integer", minimum = 1 }
+outputs = { type = "array", minItems = 1, maxItems = 16, items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+format = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+margin = { type = "integer", minimum = 0 }
+data_bytes = { type = "integer", minimum = 1 }
+contrast_ratio = { type = "number", minimum = 1 }
+dpi = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "qrencode show"
+summary = "qrencode.show"
+examples = [
+  "ncly qrencode show --text https://example.com",
+  "ncly qrencode show --text https://example.com --style ansiutf8",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["qrencode"] }
+flag_groups = [{ flags = ["text", "input"], min = 1, max = 1 }, { flags = ["ignore-case", "eight-bit"], max = 1 }]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "qrencode.flag.text" },
+  { name = "input", shorthand = "i", value = "path", summary = "qrencode.flag.input" },
+  { name = "style", value = "style", values = ["utf8", "utf8-inverted", "ascii", "ascii-inverted", "ansi", "ansi256", "ansiutf8", "ansiutf8-inverted", "ansi256utf8"], default = "utf8", summary = "qrencode.flag.style" },
+  { name = "margin", shorthand = "m", value = "modules", type = "integer", default = 4, summary = "qrencode.flag.margin" },
+  { name = "level", shorthand = "l", value = "level", values = ["L", "M", "Q", "H"], default = "L", summary = "qrencode.flag.level" },
+  { name = "symbol-version", value = "number", type = "integer", summary = "qrencode.flag.symbol-version" },
+  { name = "ignore-case", summary = "qrencode.flag.ignore-case" },
+  { name = "eight-bit", summary = "qrencode.flag.eight-bit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["drawing", "style", "level", "symbol_version", "modules", "lines", "columns", "drawing_bytes", "data_bytes", "ink_marks_dark", "color"]
+
+[commands.result.schema.properties]
+drawing = { type = "string" }
+style = { type = "string" }
+level = { type = "string" }
+symbol_version = { type = "integer", minimum = 1 }
+modules = { type = "integer", minimum = 1 }
+lines = { type = "integer", minimum = 1 }
+columns = { type = "integer", minimum = 1 }
+drawing_bytes = { type = "integer", minimum = 1 }
+data_bytes = { type = "integer", minimum = 1 }
+ink_marks_dark = { type = "boolean" }
+color = { type = "boolean" }

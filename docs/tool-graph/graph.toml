@@ -486,8 +486,10 @@ status = "candidate"
 [tool.qrencode]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 41,521 (#403); raycast 41,248 (QR Code Generator)"
-status = "candidate"
+evidence = "brew 41,521 (#403); raycast 41,248 (QR Code Generator); provider: `ncly qrencode`"
+status = "distilled"
+provider = "qrencode"
+access = "open"
 
 [tool.qrencode.install.macos]
 with = "brew"

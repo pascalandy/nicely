@@ -1,0 +1,65 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "d7b775e048c220f41a730dfa1c0a1ca40ba16005d99c270d5e334561e5041339"
+
+[[jobs]]
+id = "encode"
+source = "qrencode"
+flags = ["-t", "PNG", "-o"]
+class = "command"
+wave = 1
+command = "qrencode encode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "micro"
+source = "qrencode"
+flags = ["-M"]
+class = "command"
+wave = 1
+command = "qrencode micro"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "qrencode"
+flags = ["-S"]
+class = "command"
+wave = 1
+command = "qrencode split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show"
+source = "qrencode"
+flags = ["-t", "UTF8"]
+class = "command"
+wave = 1
+command = "qrencode show"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "qrencode"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-long-help"
+source = "qrencode"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "qrencode"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,73 @@
+# Intake record for qrencode 4.1.1.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: one executable, qrencode, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/qrencode-help.txt"
+revision = "4.1.1"
+read = "the version lines and the usage"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: encode one QR Code to an image file, encode a Micro QR Code with -M, split the data over structured symbols with -S and -v, and draw a symbol as terminal text with a text type of -t. The flags -h, --help, and -V are upkeep."
+source = "sources/qrencode-help.txt"
+revision = "4.1.1"
+read = "the whole option list"
+
+[[facts]]
+kind = "sourced"
+statement = "Limits: versions run from 1 to 40, or 1 to 4 for Micro QR. The margin defaults to 4 modules, or 2 for Micro QR. Structured symbols need a version and go to NAME-01.png, NAME-02.png, and so on."
+source = "sources/qrencode-help.txt and sources/qrencode-manual.txt"
+revision = "4.1.1"
+read = "OPTIONS, SYMBOL VERSIONS, and MICRO QR CODE"
+
+[[facts]]
+kind = "sourced"
+statement = "Colors: the help supports them only in PNG, EPS, and SVG, in 6 or 8 hexadecimal digits. The provider refuses them for XPM, and refuses alpha for EPS, which cannot hold it."
+source = "sources/qrencode-help.txt"
+revision = "4.1.1"
+read = "--foreground and --background"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: each refusal exits 1. The stderr texts are 'Input data too large', 'Input data is too large.', 'No input data.', and 'Cannot read input file'. Micro QR has no level H."
+source = "sources/qrencode-experiments.txt"
+revision = "4.1.1"
+read = "the refused calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a write to a full disk exits 0. The provider reads each staged image whole, and compares every module with a second drawing of the same data before publication."
+source = "sources/qrencode-experiments.txt"
+revision = "4.1.1"
+read = "the calls on /dev/full"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: without -8, the data ends at its first NUL byte, and the exit is 0. The provider refuses such data unless the caller selects the 8-bit mode."
+source = "sources/qrencode-experiments.txt"
+revision = "4.1.1"
+read = "the three digests of nul.bin"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an XPM image closes its array after each pixel row of the lower margin, and never with margin 0. The exit is 0. The provider closes the array once, then compares the whole file with the symbol."
+source = "sources/qrencode-experiments.txt"
+revision = "4.1.1"
+read = "the last lines of the XPM images"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these flags are not exposed. -c is the default, and --verbose only prints names. --rle, --svg-path, and --inline change how an SVG is written, not its symbol. -k reads the data as Shift-JIS, which can misread UTF-8, while the default mode keeps every byte."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps no-machine-output, prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. The provider reads the ASCII drawing as a matrix. Split checks every image before it publishes the first one."
+
+[[experiments]]
+command = "the commands of sources/qrencode-experiments.txt"
+result = "each command stands in the file with its output and its exit"
+
+[[experiments]]
+command = "zbarimg --raw -q i.png, after qrencode -i -o i.png hello"
+result = "HELLO: -i changes the data to upper case"

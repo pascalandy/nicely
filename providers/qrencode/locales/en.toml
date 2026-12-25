@@ -1,0 +1,209 @@
+# English catalog for ncly qrencode.
+
+["qrencode.summary"]
+description = "Summary of the qrencode provider"
+other = "Make QR Codes as image files or terminal text"
+
+["qrencode.encode"]
+description = "Summary of qrencode encode"
+other = "Write one QR Code to an image file"
+
+["qrencode.micro"]
+description = "Summary of qrencode micro"
+other = "Write one Micro QR Code, for a few characters, to an image file"
+
+["qrencode.split"]
+description = "Summary of qrencode split"
+other = "Split data over up to 16 linked QR Codes, one image each"
+
+["qrencode.show"]
+description = "Summary of qrencode show"
+other = "Draw one QR Code as terminal text"
+
+["qrencode.output"]
+description = "Summary of the output argument"
+other = "Path of the image file to write"
+
+["qrencode.output.split"]
+description = "Summary of the output argument of split"
+other = "Path to number, so pages.png gives pages-01.png and the next ones"
+
+["qrencode.flag.text"]
+description = "Summary of --text"
+other = "Text to encode"
+
+["qrencode.flag.input"]
+description = "Summary of --input"
+other = "File whose exact bytes to encode, its last newline included"
+
+["qrencode.flag.format"]
+description = "Summary of --format"
+other = "Image format, which otherwise follows the output extension"
+
+["qrencode.flag.size"]
+description = "Summary of --size"
+other = "Side of one module in pixels, from 1 to 1000"
+
+["qrencode.flag.margin"]
+description = "Summary of --margin"
+other = "Width of the light border in modules, from 0 to 1000"
+
+["qrencode.flag.dpi"]
+description = "Summary of --dpi"
+other = "Print resolution to store in a PNG or SVG image"
+
+["qrencode.flag.level"]
+description = "Summary of --level"
+other = "Error correction, from L (lowest) to H (highest)"
+
+["qrencode.flag.level.micro"]
+description = "Summary of --level for a Micro QR Code"
+other = "Error correction, from L (lowest) to Q (highest)"
+
+["qrencode.flag.symbol-version"]
+description = "Summary of --symbol-version"
+other = "Smallest symbol version, from 1 to 40"
+
+["qrencode.flag.symbol-version.micro"]
+description = "Summary of --symbol-version for a Micro QR Code"
+other = "Smallest symbol version, from 1 to 4"
+
+["qrencode.flag.symbol-version.split"]
+description = "Summary of --symbol-version for split"
+other = "Version of every symbol, from 1 to 40"
+
+["qrencode.flag.strict-version"]
+description = "Summary of --strict-version"
+other = "Refuse data that needs a larger version than --symbol-version"
+
+["qrencode.flag.ignore-case"]
+description = "Summary of --ignore-case"
+other = "Change the text to upper case, which gives a smaller symbol"
+
+["qrencode.flag.eight-bit"]
+description = "Summary of --eight-bit"
+other = "Encode every byte in 8-bit mode, as binary data needs"
+
+["qrencode.flag.foreground"]
+description = "Summary of --foreground"
+other = "Color of the dark modules, as RRGGBB or RRGGBBAA"
+
+["qrencode.flag.background"]
+description = "Summary of --background"
+other = "Color of the light modules, as RRGGBB or RRGGBBAA"
+
+["qrencode.flag.force"]
+description = "Summary of --force"
+other = "Replace existing output files"
+
+["qrencode.flag.style"]
+description = "Summary of --style"
+other = "Characters and colors of the drawing"
+
+["qrencode.text.done"]
+description = "Result of one written image"
+other = "Wrote {{.Output}}: symbol version {{.Version}}, {{.Width}} pixels wide."
+
+["qrencode.text.plan"]
+description = "Plan of one image in a dry run"
+other = "Would write {{.Output}}: symbol version {{.Version}}, {{.Width}} pixels wide."
+
+["qrencode.error.large"]
+description = "Error when the data does not fit"
+other = "The data does not fit in the symbol."
+
+["qrencode.hint.large.encode"]
+description = "Hint when the data does not fit in one QR Code"
+other = "Shorten the data, lower --level, drop --strict-version, or use ncly qrencode split."
+
+["qrencode.hint.large.micro"]
+description = "Hint when the data does not fit in a Micro QR Code"
+other = "Shorten the data, lower --level, or use ncly qrencode encode."
+
+["qrencode.hint.large.split"]
+description = "Hint when the data does not fit in 16 symbols"
+other = "Shorten the data, lower --level, or raise --symbol-version."
+
+["qrencode.hint.large.show"]
+description = "Hint when the data does not fit in a drawing"
+other = "Shorten the data, or lower --level."
+
+["qrencode.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["qrencode.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["qrencode.error.partial"]
+description = "Error when split stopped after some files"
+other = "Wrote {{.Done}} of {{.Total}} images, then failed at {{.Path}}."
+
+["qrencode.hint.partial"]
+description = "Hint when split stopped after some files"
+other = "Inspect the numbered files, fix the destination, then run again with --force."
+
+["qrencode.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["qrencode.hint.range"]
+description = "Hint for a number out of range"
+other = "Pass a whole number in that range."
+
+["qrencode.hint.color"]
+description = "Hint for a refused color"
+other = "Pass two different colors, such as --foreground 1A2B3C. Only PNG and SVG take transparency, and XPM takes no color."
+
+["qrencode.hint.level"]
+description = "Hint for a refused error correction level"
+other = "Pass L, M, Q, or H. A Micro QR Code has no level H."
+
+["qrencode.hint.strict"]
+description = "Hint when --strict-version stands alone"
+other = "Add --symbol-version with the version to keep."
+
+["qrencode.hint.data"]
+description = "Hint when the data is missing or its options conflict"
+other = "Pass --text or --input with some data, and one of --ignore-case and --eight-bit at most."
+
+["qrencode.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["qrencode.hint.binary"]
+description = "Hint for data with a NUL byte"
+other = "Add --eight-bit, because the other modes stop at a NUL byte."
+
+["qrencode.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the input."
+
+["qrencode.hint.format"]
+description = "Hint when no image format fits"
+other = "Use the extension .png, .svg, .eps, or .xpm, or pass --format."
+
+["qrencode.hint.dpi"]
+description = "Hint for a DPI that the format cannot hold"
+other = "Drop --dpi, or choose PNG or SVG."
+
+["qrencode.hint.pixels"]
+description = "Hint for an image that is too wide"
+other = "Lower --size or --margin."
+
+["qrencode.hint.split"]
+description = "Hint when split has no version"
+other = "Pass --symbol-version. A larger version gives fewer images."
+
+["qrencode.hint.style"]
+description = "Hint for an unknown style"
+other = "Read the values of --style with ncly describe qrencode show."
+
+["qrencode.error.runtime"]
+description = "Error for an unexpected failure"
+other = "qrencode did not give the expected result, so nothing was saved."
+
+["qrencode.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free disk space and the output folder, then run ncly doctor qrencode."

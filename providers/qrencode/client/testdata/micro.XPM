@@ -1,0 +1,21 @@
+/* XPM */
+static const char *const qrcode_xpm[] = {
+/* width height ncolors chars_per_pixel */
+"13 13 2 1",
+/* colors */
+"F c #000000",
+"B c #ffffff",
+/* pixels */
+"BBBBBBBBBBBBB",
+"BFFFFFFFBFBFB",
+"BFBBBBBFBFBBB",
+"BFBFFFBFBBFFB",
+"BFBFFFBFBFBBB",
+"BFBFFFBFBBFFB",
+"BFBBBBBFBBBBB",
+"BFFFFFFFBBFFB",
+"BBBBBBBBBFBFB",
+"BFFBBBFBBBFFB",
+"BBFBFFFFFFBFB",
+"BFFFFFFFFBFFB",
+"BBBBBBBBBBBBB"};

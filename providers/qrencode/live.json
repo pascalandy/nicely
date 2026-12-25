@@ -1,0 +1,1187 @@
+{
+  "Fixtures": {
+    "note.txt": "bGluZSBvbmUKbGluZSB0d28K",
+    "nul.bin": "YQBiCmM=",
+    "empty.txt": "",
+    "big.txt": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh",
+    "kept.png": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
+    "kept-02.png": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Cases": [
+    {
+      "ID": "qrencode",
+      "Assertions": [
+        {
+          "Job": "encode",
+          "ID": "encode",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 1,
+              "modules": 21,
+              "width": 87,
+              "margin": 4,
+              "dpi": 72,
+              "data_bytes": 5,
+              "contrast_ratio": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000057000000570103"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-input",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "note.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "data_bytes": 18,
+              "symbol_version": 2
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000006300000063"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-size",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--size",
+            "5",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "modules": 21,
+              "width": 145
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000009100000091"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-level",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "--level",
+            "H",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 3,
+              "modules": 29
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000006f0000006f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-level-default",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 2,
+              "modules": 25
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000006300000063"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-symbol-version",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--symbol-version",
+            "7",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 7,
+              "modules": 45
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000009f0000009f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-margin",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--margin",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "margin": 1,
+              "width": 69
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000004500000045"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dpi",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--dpi",
+            "300",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dpi": 300,
+              "width": 87
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-ignore-case",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "--ignore-case",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 1,
+              "modules": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-digits",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "11111111111111111111",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 1
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-eight-bit",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "11111111111111111111",
+            "--eight-bit",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 2
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000006300000063"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-eight-bit-binary",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "nul.bin",
+            "--eight-bit",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "data_bytes": 5
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-foreground",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--foreground",
+            "112233",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "contrast_ratio": 16.15
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-background",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--background",
+            "FFEEDD",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "contrast_ratio": 18.53
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-strict-version",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--symbol-version",
+            "1",
+            "--strict-version",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QRENCODE_DATA_TOO_LARGE",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-raised-version",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 2
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000006300000063"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-png32",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--format",
+            "png32",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000057000000570806"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-svg",
+          "Args": [
+            "encode",
+            "out.svg",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87,
+              "dpi": 72
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-eps",
+          "Args": [
+            "encode",
+            "out.eps",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "out.eps": {
+                "Exists": true,
+                "Prefix": "252150532d41646f62652d322e3020455053462d312e320a2525426f756e6469"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-xpm",
+          "Args": [
+            "encode",
+            "out.xpm",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "out.xpm": {
+                "Exists": true,
+                "Prefix": "2f2a2058504d202a2f0a73746174696320636f6e73742063686172202a636f6e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dry-run",
+          "Args": [
+            "encode",
+            "out.png",
+            "--text",
+            "hello",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "width": 87
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-occupied",
+          "Args": [
+            "encode",
+            "kept.png",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-force",
+          "Args": [
+            "encode",
+            "kept.png",
+            "--force",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 87
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-force-dry-run",
+          "Args": [
+            "encode",
+            "kept.png",
+            "--force",
+            "--dry-run",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-too-large",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "big.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QRENCODE_DATA_TOO_LARGE",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-empty",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "empty.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-missing",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "none.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-nul",
+          "Args": [
+            "encode",
+            "out.png",
+            "--input",
+            "nul.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-xpm-size",
+          "Args": [
+            "encode",
+            "out.xpm",
+            "--size",
+            "2",
+            "--margin",
+            "0",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 42
+            },
+            "Files": {
+              "out.xpm": {
+                "Exists": true,
+                "Prefix": "2f2a2058504d202a2f0a73746174696320636f6e73742063686172202a636f6e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "micro",
+          "ID": "micro",
+          "Args": [
+            "micro",
+            "out.png",
+            "--text",
+            "12345",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 1,
+              "modules": 11,
+              "margin": 2,
+              "width": 45
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000002d0000002d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "micro",
+          "ID": "micro-level",
+          "Args": [
+            "micro",
+            "out.png",
+            "--text",
+            "12345",
+            "--level",
+            "Q",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbol_version": 4,
+              "modules": 17
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000003f0000003f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "micro",
+          "ID": "micro-dry-run",
+          "Args": [
+            "micro",
+            "out.png",
+            "--dry-run",
+            "--text",
+            "12345",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "micro",
+          "ID": "micro-occupied",
+          "Args": [
+            "micro",
+            "kept.png",
+            "--text",
+            "12345",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "micro",
+          "ID": "micro-too-large",
+          "Args": [
+            "micro",
+            "out.png",
+            "--text",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QRENCODE_DATA_TOO_LARGE",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split",
+          "Args": [
+            "split",
+            "out.png",
+            "--text",
+            "The quick brown fox jumps over the lazy dog",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbols": 3,
+              "symbol_version": 1,
+              "modules": 21
+            },
+            "Files": {
+              "out-01.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              },
+              "out-02.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              },
+              "out-03.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-ignore-case",
+          "Args": [
+            "split",
+            "out.png",
+            "--ignore-case",
+            "--text",
+            "The quick brown fox jumps over the lazy dog",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbols": 3
+            },
+            "Files": {
+              "out-01.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              },
+              "out-02.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              },
+              "out-03.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005700000057"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-file",
+          "Args": [
+            "split",
+            "out.png",
+            "--input",
+            "big.txt",
+            "--symbol-version",
+            "40",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "symbols": 2,
+              "symbol_version": 40,
+              "data_bytes": 3000
+            },
+            "Files": {
+              "out-01.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000022b0000022b"
+              },
+              "out-02.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000022b0000022b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-dry-run",
+          "Args": [
+            "split",
+            "out.png",
+            "--dry-run",
+            "--text",
+            "The quick brown fox jumps over the lazy dog",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "symbols": 3,
+              "overwrite": false
+            },
+            "Files": {
+              "out-01.png": {
+                "Exists": false
+              },
+              "out-02.png": {
+                "Exists": false
+              },
+              "out-03.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-occupied",
+          "Args": [
+            "split",
+            "kept.png",
+            "--text",
+            "The quick brown fox jumps over the lazy dog",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept-01.png": {
+                "Exists": false
+              },
+              "kept-02.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-too-large",
+          "Args": [
+            "split",
+            "out.png",
+            "--input",
+            "big.txt",
+            "--symbol-version",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QRENCODE_DATA_TOO_LARGE",
+            "Files": {
+              "out-01.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ascii",
+          "Args": [
+            "show",
+            "--style",
+            "ascii",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 29,
+              "columns": 58,
+              "drawing_bytes": 1711,
+              "color": false,
+              "ink_marks_dark": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ascii-inverted",
+          "Args": [
+            "show",
+            "--style",
+            "ascii-inverted",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 29,
+              "columns": 58,
+              "drawing_bytes": 1711,
+              "color": false,
+              "ink_marks_dark": false
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show",
+          "Args": [
+            "show",
+            "--style",
+            "utf8",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 15,
+              "columns": 29,
+              "drawing_bytes": 1204,
+              "color": false,
+              "ink_marks_dark": false
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-utf8-inverted",
+          "Args": [
+            "show",
+            "--style",
+            "utf8-inverted",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 15,
+              "columns": 29,
+              "drawing_bytes": 790,
+              "color": false,
+              "ink_marks_dark": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ansi",
+          "Args": [
+            "show",
+            "--style",
+            "ansi",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 29,
+              "columns": 58,
+              "drawing_bytes": 3162,
+              "color": true,
+              "ink_marks_dark": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ansi256",
+          "Args": [
+            "show",
+            "--style",
+            "ansi256",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 29,
+              "columns": 58,
+              "drawing_bytes": 4645,
+              "color": true,
+              "ink_marks_dark": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ansiutf8",
+          "Args": [
+            "show",
+            "--style",
+            "ansiutf8",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 15,
+              "columns": 29,
+              "drawing_bytes": 1414,
+              "color": true,
+              "ink_marks_dark": false
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ansiutf8-inverted",
+          "Args": [
+            "show",
+            "--style",
+            "ansiutf8-inverted",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 15,
+              "columns": 29,
+              "drawing_bytes": 1000,
+              "color": true,
+              "ink_marks_dark": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-ansi256utf8",
+          "Args": [
+            "show",
+            "--style",
+            "ansi256utf8",
+            "--text",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 15,
+              "columns": 29,
+              "drawing_bytes": 1579,
+              "color": true,
+              "ink_marks_dark": false
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-too-large",
+          "Args": [
+            "show",
+            "--input",
+            "big.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QRENCODE_DATA_TOO_LARGE"
+          }
+        }
+      ]
+    }
+  ]
+}
