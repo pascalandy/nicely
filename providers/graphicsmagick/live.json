@@ -17,6 +17,7 @@
   "old.ppm": "b2xk",
   "jobs.txt": "IyB0d28gaW1hZ2VzCmNvbnZlcnQgZy5wZ20gLXJlc2l6ZSAyeDEhIHNtYWxsLnBnbQpjb252ZXJ0IHNtYWxsLnBnbSAtZmxvcCBvdXQucGdtCg==",
   "bad.txt": "Y29udmVydCBnLnBnbSAtd3JpdGUgb3RoZXIucGdtIG91dC5wZ20K",
+  "sheet.txt": "bW9udGFnZSAtdGlsZSAyeDEgLWdlb21ldHJ5IDR4MiswKzAgZy5wZ20gay5wZ20gb3V0LnBnbQo=",
   "used.txt": "Y29udmVydCBnLnBnbSAtZmxvcCBvbGQucGdtCg==",
   "poster.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxyZXNpemUgZ2VvbWV0cnk9IjJ4MSEiLz48d3JpdGUgZmlsZW5hbWU9InNtYWxsLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPgo=",
   "bad.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxib2d1cy8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT4K",
@@ -4302,6 +4303,38 @@
        },
        "out.pgm": {
         "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "batch",
+     "ID": "batch-montage",
+     "Args": [
+      "batch",
+      "sheet.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a36353533350a00003232646496969696646432320000c8c8dc"
        }
       }
      }

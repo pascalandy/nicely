@@ -26,6 +26,7 @@ GraphicsMagick is free and local. It needs no account or key. Version 1.3.49 or 
 ## Scripts
 
 - A batch script holds one `convert`, `composite`, or `montage` line per image, such as `convert a.png -resize 50% b.jpg`. The options are those of `gm` for the flags of these commands, in the order that you write. A line can read an image that an earlier line writes
+- In a `montage` line, write the options before the images. `gm` reads them in order, and resizes the images instead of the tiles otherwise
 - An MSL script holds one `image` element, or a `group` of them. An `image` starts with `read`. It then takes `resize`, `scale`, `sample`, `crop`, `shave`, `rotate`, `border`, `blur`, `sharpen`, `gamma`, `solarize`, `flip`, `flop`, `trim`, `normalize`, `equalize`, `enhance`, `despeckle`, `minify`, `magnify`, and `write`
 - Everything else in a script gives `GRAPHICSMAGICK_SCRIPT_INVALID`, because `gm` could read or write other files with it
 - All images of a script are made and checked before the first one is saved

@@ -3,6 +3,7 @@ package client
 import (
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -123,6 +124,13 @@ func (s script) job(path, verb string, render func([][]string) string) (job, err
 					return err
 				}
 				lines[i] = append(lines[i], text)
+			}
+			if verb == "batch" && lines[i][0] == "montage" {
+				first, err := session.unlabeled()
+				if err != nil {
+					return err
+				}
+				lines[i] = slices.Insert(lines[i], 1, first...)
 			}
 		}
 		private := session.path("")

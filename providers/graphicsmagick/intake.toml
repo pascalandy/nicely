@@ -92,6 +92,13 @@ revision = "GraphicsMagick 1.3.49"
 read = "the runs of benchmark, time, compare, and convert -list"
 
 [[facts]]
+kind = "sourced"
+statement = "montage measures its label font even without a label, and starts Ghostscript (gs) for its default font. With a font file in -font, gm works alone and gives the same pixels. +label drops the label that an image holds. So the client gives a private blank font, and gs is no required program."
+source = "sources/gm-montage-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope of the options: the provider exposes the options that the inventory lists. It leaves out the drawing and text options (such as -draw, -font, and -label), the effects (such as -charcoal, -swirl, and -wave), the color science options, and the debug and resource options. Several of them read other files or start other programs."
 

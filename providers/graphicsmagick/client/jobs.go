@@ -25,7 +25,7 @@ func target(path string, encode []string) (File, error) {
 }
 
 // one builds a job with one output, whose arguments come from the decoded inputs.
-func (r Request) one(encode []string, args func([]*picture) ([]string, error)) (job, error) {
+func (r Request) one(encode []string, args func(*session, []*picture) ([]string, error)) (job, error) {
 	f, err := target(r.Output, encode)
 	if err != nil {
 		return job{}, err
@@ -35,7 +35,7 @@ func (r Request) one(encode []string, args func([]*picture) ([]string, error)) (
 		if err != nil {
 			return err
 		}
-		words, err := args(list)
+		words, err := args(s, list)
 		if err != nil {
 			return err
 		}
@@ -64,7 +64,7 @@ func convert(r Request) (job, error) {
 	if frame != "" && !integer(0, 1_000_000)(frame) {
 		return job{}, invalid("frame", "--frame is no frame number")
 	}
-	return r.one(file, func(list []*picture) ([]string, error) {
+	return r.one(file, func(_ *session, list []*picture) ([]string, error) {
 		source := list[0].arg
 		if frame != "" {
 			if n, _ := strconv.Atoi(frame); n >= len(list[0].frames) {
@@ -98,7 +98,7 @@ func combine(r Request) (job, error) {
 	case delay != "" && !integer(0, 65_535)(delay), loop != "" && !integer(0, 65_535)(loop):
 		return job{}, invalid("timing", "the delay or the loop is out of range")
 	}
-	return r.one(nil, func(list []*picture) ([]string, error) {
+	return r.one(nil, func(_ *session, list []*picture) ([]string, error) {
 		if mode == "average" || mode == "sequence" && strings.EqualFold(filepath.Ext(r.Output), ".gif") {
 			if err := sameFrames(list); err != nil {
 				return nil, err
@@ -151,7 +151,7 @@ func difference(r Request) (job, error) {
 	if err != nil {
 		return job{}, err
 	}
-	return r.one(nil, func(list []*picture) ([]string, error) {
+	return r.one(nil, func(_ *session, list []*picture) ([]string, error) {
 		if err := sameSize(list); err != nil {
 			return nil, err
 		}
@@ -175,7 +175,7 @@ func composite(r Request) (job, error) {
 	if mask := r.Flags["mask"]; mask != "" {
 		r.Inputs = append(slices.Clone(r.Inputs), mask)
 	}
-	return r.one(nil, func(list []*picture) ([]string, error) {
+	return r.one(nil, func(_ *session, list []*picture) ([]string, error) {
 		for _, p := range list {
 			if err := p.single(); err != nil {
 				return nil, err
@@ -202,8 +202,12 @@ func montage(r Request) (job, error) {
 	if err != nil {
 		return job{}, err
 	}
-	return r.one(nil, func(list []*picture) ([]string, error) {
-		return append(append([]string{"montage"}, words...), arguments(list)...), nil
+	return r.one(nil, func(s *session, list []*picture) ([]string, error) {
+		first, err := s.unlabeled()
+		if err != nil {
+			return nil, err
+		}
+		return slices.Concat([]string{"montage"}, first, words, arguments(list)), nil
 	})
 }
 

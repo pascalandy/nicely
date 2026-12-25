@@ -25,6 +25,7 @@ type session struct {
 	call     provider.Call
 	manifest []byte
 	dir      string
+	font     string
 	count    int
 }
 

@@ -1,0 +1,36 @@
+Runs of GraphicsMagick 1.3.49. PATH holds only gm, unless the line says with gs. l.miff is g.pgm with the label hello. blank.bdf is client/blank.bdf.
+
+$ gm montage PNM:g.pgm PNM:k.pgm MIFF:a.miff
+execvp failed, errno = 2 (No such file or directory)
+gm montage: "gs" "-sstdout=%stderr" "-q" "-dBATCH" "-dSAFER" "-dMaxBitmap=50000000" "-dNOPAUSE" "-sDEVICE=ppmr
+execvp failed, errno = 2 (No such file or directory)
+gm montage: "gs" "-sstdout=%stderr" "-q" "-dBATCH" "-dSAFER" "-dMaxBitmap=50000000" "-dNOPAUSE" "-sDEVICE=ppmr
+gm montage: Postscript delegate failed (/tmp/gmJMZahz).
+[exit 0]
+
+$ gm montage -font blank.bdf PNM:g.pgm PNM:k.pgm MIFF:h.miff
+[exit 0]
+
+with gs: gm montage PNM:g.pgm PNM:k.pgm MIFF:gs.miff
+
+$ gm identify -format %w %h %#\n MIFF:h.miff MIFF:gs.miff
+256 126 2d664ddd778b4b83132586c0801c343128ac4f0f0dad188865e3cda6a1636abf
+256 126 2d664ddd778b4b83132586c0801c343128ac4f0f0dad188865e3cda6a1636abf
+
+[exit 0]
+
+$ gm montage -font blank.bdf MIFF:l.miff MIFF:l1.miff
+[exit 0]
+
+$ gm montage -font blank.bdf +label MIFF:l.miff MIFF:l2.miff
+[exit 0]
+
+$ gm montage -font blank.bdf PNM:g.pgm MIFF:l0.miff
+[exit 0]
+
+$ gm identify -format %w %h %#\n MIFF:l1.miff MIFF:l2.miff MIFF:l0.miff
+128 142 da10068d180657e60d1f9e980670f81d78c4b6ba1bdd94a2c22d6e06e3cea004
+128 126 4738f4801d1082a6881b7aa5642f782f85a92eebed048df4f24d796806d99893
+128 126 4738f4801d1082a6881b7aa5642f782f85a92eebed048df4f24d796806d99893
+
+[exit 0]
