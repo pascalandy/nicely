@@ -1,12 +1,16 @@
 # The host and SDK worker runners used equal cleanup deadlines. The host could
 # kill the handler before its deferred cleanup removed private partial output.
 # Every call uses the ordinary signal adapter; no fixture-specific exception.
+# The force-stop of the host, after 13 seconds in the product, comes once a stubborn worker
+# has outlasted the signal, so a busy machine leaves the handler the rest of the 15 seconds.
+# The runner of the handler keeps its real 15 seconds, so only the host can stop the worker.
 install hello
 cp input.txt input.before
 cp output.txt output.before
 
 env CLEANUP_WORKER=stubborn
-env CLEANUP_FILES=20000
+env CLEANUP_FILES=2000
+env NCLY_TEST_STOP_AT=survived@13s
 protect input.txt output.txt
 signal INT worker.pid ncly hello staged worker.sh
 answer stderr INTERRUPTED
@@ -18,8 +22,9 @@ gone worker.pid
 gone grandchild.pid
 cmp input.txt input.before
 cmp output.txt output.before
+grep -count=1 '^13s$' stops
 
-rm worker.pid grandchild.pid cleanup.done
+rm worker.pid grandchild.pid cleanup.done survived stops
 protect input.txt output.txt
 signal TERM worker.pid ncly hello staged worker.sh
 answer stderr TERMINATED
@@ -31,9 +36,12 @@ gone worker.pid
 gone grandchild.pid
 cmp input.txt input.before
 cmp output.txt output.before
+grep -count=1 '^13s$' stops
 
-# The same provider also cleans up directly, with its ordinary worker budget.
-rm worker.pid grandchild.pid cleanup.done
+# The same provider also cleans up directly, with its ordinary worker budget: its own
+# runner stops the worker after 15 seconds.
+env NCLY_TEST_STOP_AT=survived@15s
+rm worker.pid grandchild.pid cleanup.done survived stops
 protect input.txt output.txt
 signal TERM worker.pid ncly-hello staged worker.sh
 answer stderr TERMINATED
@@ -43,9 +51,10 @@ gone worker.pid
 gone grandchild.pid
 cmp input.txt input.before
 cmp output.txt output.before
+grep '\A15s\n\z' stops
 
 # A cooperative worker follows the same path without needing the force stop.
-rm worker.pid grandchild.pid cleanup.done
+rm worker.pid grandchild.pid cleanup.done survived stops
 env CLEANUP_WORKER=cooperative
 protect input.txt output.txt
 signal INT worker.pid ncly hello staged worker.sh
@@ -73,14 +82,14 @@ printf 'partial output\n' > "$1/partial"
 python3 -c 'import os, signal; os.setsid(); signal.signal(signal.SIGINT, signal.SIG_DFL); signal.signal(signal.SIGTERM, signal.SIG_DFL); os.execl("/bin/sh", "sh", "grandchild.sh")' >/dev/null 2>&1 &
 while [ ! -f grandchild.pid ]; do sleep 0.01; done
 if [ "$CLEANUP_WORKER" = stubborn ]; then
-  trap '' INT TERM
+  trap ': > survived' INT TERM
 else
   trap 'exit 130' INT
   trap 'exit 143' TERM
 fi
 echo $$ > worker.tmp
 mv worker.tmp worker.pid
-exec sleep 30
+while :; do sleep 1; done
 -- grandchild.sh --
 if [ "$CLEANUP_WORKER" = stubborn ]; then
   trap '' INT TERM

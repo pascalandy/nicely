@@ -118,15 +118,19 @@ func sameWriter(a, b io.Writer) (same bool) {
 	return a == b
 }
 
-// drain lets each copy run until its stream ends or until the deadline,
-// then stops it. Output written after the deadline is lost. A copy to a
+// drain lets each copy run until its stream ends or until the deadline
+// fires, then stops it. Output written after the deadline is lost. A copy to a
 // terminal can wait in a write that closing its pipe never ends, so drain
 // leaves it at the deadline. That copy then ends after its write.
-func drain(streams []*stream, deadline time.Time) {
+func drain(streams []*stream, deadline <-chan time.Time) {
+	passed := false
 	for _, s := range streams {
-		select {
-		case <-s.done:
-		case <-time.After(time.Until(deadline)):
+		if !passed {
+			select {
+			case <-s.done:
+			case <-deadline:
+				passed = true
+			}
 		}
 		_ = s.r.Close()
 		if !s.terminal {

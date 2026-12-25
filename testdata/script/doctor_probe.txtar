@@ -49,14 +49,20 @@ pseudo stdout hello.badtool hello.errtool hello.hangtool hello.newtool hello.not
 ! exists ran
 
 # A probe that outlasts --timeout is killed with its descendants, and its check fails with
-# CHECK_TIMEOUT, as does each check that had not started
+# CHECK_TIMEOUT, as does each check that had not started. The timeout ends once hangtool
+# and its descendant run, so a busy machine never ends it earlier. Each of the three probes
+# that started got what was left of the hour
 env HANG=1
-exits 78 ncly doctor hello --timeout 1s --json
+env NCLY_TEST_STOP_AT=hung
+exits 78 ncly doctor hello --timeout 1h --json
 stdout '\{"id":"hello\.errtool","component":"hello","status":"pass",'
 stdout '\{"id":"hello\.hangtool","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"hangtool --version did not finish within --timeout\.","hint":"Run ncly doctor again with a longer --timeout\."\},\{"id":"hello\.newtool","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"Doctor ran out of time before it checked newtool\.","hint":"Run ncly doctor again with a longer --timeout\."\}'
 stdout '\{"id":"hello\.plain","component":"hello","status":"fail","code":"CHECK_TIMEOUT",'
 gone hang.pid
 gone hangchild.pid
+grep -count=3 '^59m[0-9.]+s$' stops
+grep -count=3 '^[0-9]' stops
+env NCLY_TEST_STOP_AT=
 env HANG=
 
 # A timeout that is no duration is a usage error
@@ -169,6 +175,7 @@ if [ "$HANG" = 1 ]; then
   echo $$ > "$WORK/hang.pid"
   /bin/sleep 30 &
   echo $! > "$WORK/hangchild.pid"
+  : > "$WORK/hung"
   wait
 fi
 echo "hangtool 1.0"

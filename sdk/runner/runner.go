@@ -92,6 +92,14 @@ type Result struct {
 // shortens it.
 var Cleanup = 15 * time.Second
 
+// ForceStopAfter returns the channel that ends the wait before Run
+// force-stops a program at its Limit, or the workers during cleanup. The wait
+// counts from start. Only the test binary replaces it, to end the wait at a
+// state that a scenario observes.
+var ForceStopAfter = func(start time.Time, wait time.Duration) <-chan time.Time {
+	return time.After(time.Until(start.Add(wait)))
+}
+
 // DrainLimit bounds how long the runner reads a program's streams after the
 // program exits, because a descendant may hold them open. It runs on its
 // own clock, apart from Cleanup.
@@ -137,16 +145,13 @@ func Run(ctx context.Context, p Program) (Result, error) {
 		_ = s.w.Close()
 	}
 	if err != nil {
-		drain(streams, time.Now())
+		drain(streams, time.After(0))
 		return Result{}, err
 	}
 	copyStdin()
 	var limit <-chan time.Time
-	limitEnds := time.Now().Add(p.Limit)
 	if p.Limit > 0 {
-		timer := time.NewTimer(p.Limit)
-		defer timer.Stop()
-		limit = timer.C
+		limit = ForceStopAfter(time.Now(), p.Limit)
 	}
 	// waited closes once the program has exited.
 	waited := make(chan struct{})
@@ -194,24 +199,24 @@ func Run(ctx context.Context, p Program) (Result, error) {
 				}
 			}
 		case stopping:
-			cleanupEnds := time.Now().Add(Cleanup)
+			start := time.Now()
 			signalTree(tree, result.Signal, 0)
-			waitCleanup(tree, waited, cmd.Process.Pid, cleanupEnds, p.CleanupReserve)
-			descendants.Go(func() { stopDescendants(tree, cleanupEnds) })
+			waitCleanup(tree, waited, cmd.Process.Pid, start, p.CleanupReserve)
+			descendants.Go(func() { stopDescendants(tree, start.Add(Cleanup)) })
 			e = cleaned
 		case killing:
 			signalTree(tree, syscall.SIGKILL, 0)
 			<-waited
-			drain(streams, time.Now())
+			drain(streams, time.After(0))
 			e = killed
 		case draining:
 			// The drain limit counts from the exit, never from the end of
 			// cleanup, so a descendant that outlives the program cannot write
 			// into its answer once the limit has passed.
-			drain(streams, exitedAt.Add(DrainLimit))
+			drain(streams, time.After(time.Until(exitedAt.Add(DrainLimit))))
 			e = drained
 		case reading:
-			drain(streams, limitEnds)
+			drain(streams, limit)
 			signalTree(tree, syscall.SIGKILL, 0)
 			e = drained
 		}

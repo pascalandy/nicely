@@ -84,8 +84,13 @@ func testNcly() {
 
 // shortCleanup gives cleanup 4 seconds instead of 15, so that a scenario
 // reaches the SIGKILL of cleanup quickly. The drain limit keeps its 2
-// seconds, so the scenarios still tell the two clocks apart.
+// seconds, so the scenarios still tell the two clocks apart. A scenario that
+// ends a wait with NCLY_TEST_STOP_AT keeps the 15 seconds.
 func shortCleanup() {
+	if name := os.Getenv("NCLY_TEST_STOP_AT"); name != "" {
+		runner.ForceStopAfter = stopAt(name)
+		return
+	}
 	runner.Cleanup = 4 * time.Second
 }
 

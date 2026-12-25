@@ -9,6 +9,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/runner"
 )
 
 // boundaryHook returns the boundary hook of record support that
@@ -64,5 +66,37 @@ func timeoutAt(name string) func(context.Context, time.Duration, error) (context
 			}
 		}()
 		return ctx, func() { end(context.Canceled); stop() }
+	}
+}
+
+// stopAt returns a wait before a force-stop that ends once a file exists in
+// $WORK, whatever its duration. On a busy machine, the real wait can end before
+// the state that a scenario proves. <file>@<duration>, such as survived@13s,
+// ends only the waits of that duration. Every other wait stays real, so the
+// runner of ncly and that of its provider keep different ends. Each wait
+// appends its duration to $WORK/stops, so the scenario still checks it. Without
+// the file, the wait ends after a minute, so a scenario that never expects it
+// can name a file that nothing writes.
+func stopAt(name string) func(start time.Time, wait time.Duration) <-chan time.Time {
+	product := runner.ForceStopAfter
+	name, only, _ := strings.Cut(name, "@")
+	return func(start time.Time, wait time.Duration) <-chan time.Time {
+		if f, err := os.OpenFile(filepath.Join(os.Getenv("WORK"), "stops"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); err == nil {
+			_, _ = f.WriteString(wait.String() + "\n")
+			_ = f.Close()
+		}
+		if only != "" && only != wait.String() {
+			return product(start, wait)
+		}
+		ended := make(chan time.Time, 1)
+		go func() {
+			for end := time.Now().Add(time.Minute); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+				if _, err := os.Stat(filepath.Join(os.Getenv("WORK"), name)); err == nil {
+					break
+				}
+			}
+			ended <- time.Now()
+		}()
+		return ended
 	}
 }

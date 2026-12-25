@@ -5,10 +5,14 @@ env CFG=$WORK/.config/nicely
 mkdir $CFG
 cp config.toml $CFG/config.toml
 
+# Completion gives skill list the 2 seconds of its contract. No file named never ends that
+# limit here, so a busy machine changes no answer
+env NCLY_TEST_STOP_AT=never
 exec ncly __complete skill view ''
 stdout '^alpha$'
 stdout '^nicely$'
 stdout '^:4$'
+grep '\A2s\n\z' stops
 exec ncly __complete skill view n
 stdout '^nicely$'
 ! stdout alpha

@@ -9,20 +9,22 @@ import (
 )
 
 // waitCleanup reserves a tail of the existing deadline for the direct program
-// after forcing its descendants to stop. The final deadline never moves.
-func waitCleanup(tree *platform.Tree, exited <-chan struct{}, program int, ends time.Time, reserve time.Duration) {
+// after forcing its descendants to stop. Both deadlines count from start.
+func waitCleanup(tree *platform.Tree, exited <-chan struct{}, program int, start time.Time, reserve time.Duration) {
 	reserve = min(max(reserve, 0), Cleanup)
+	stop := ForceStopAfter(start, Cleanup-reserve)
 	if reserve > 0 {
 		select {
 		case <-exited:
 			return
-		case <-time.After(time.Until(ends) - reserve):
+		case <-stop:
 			signalTree(tree, syscall.SIGKILL, program)
 		}
+		stop = time.After(time.Until(start.Add(Cleanup)))
 	}
 	select {
 	case <-exited:
-	case <-time.After(time.Until(ends)):
+	case <-stop:
 		signalTree(tree, syscall.SIGKILL, 0)
 		<-exited
 	}
