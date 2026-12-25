@@ -222,6 +222,9 @@ The terms of this context live in [distillation.md](01-taxonomy/distillation.md)
   - Avoid: parking lot, for an Idea item
 - Milestone
   - Def: one frozen file of `docs/milestones/`
+- Page type
+  - Def: what a reader needs from a doc page: tutorial, how-to, reference, or explanation
+  - Avoid: north-star doc
 - Principle
   - Def: a rule that shapes every design choice
 - Queue

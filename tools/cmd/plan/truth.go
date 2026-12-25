@@ -25,12 +25,13 @@ type providerEntry struct {
 	keys                []string
 }
 
-// checkDocTruth enforces parity, reachability, and the startup budget.
+// checkDocTruth enforces parity, layout, reachability, and the startup budget.
 func checkDocTruth(root string) ([]string, error) {
 	var problems []string
 	for _, fn := range []func(string) ([]string, error){
 		checkProviderParity,
 		checkBundledSkillParity,
+		checkLayout,
 		checkReachability,
 		checkStartupBudget,
 	} {

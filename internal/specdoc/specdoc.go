@@ -1,4 +1,4 @@
-// Package specdoc reads the tables of the north-star docs, so that tests can
+// Package specdoc reads the tables of the reference docs, so that tests can
 // check that the code and the spec agree.
 package specdoc
 

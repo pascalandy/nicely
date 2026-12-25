@@ -17,6 +17,7 @@ Keep mockups and receipts outside the repository because receipts name private h
 
 Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [D025](../explanation/decisions/D025-docs-layout.md) records the rationale.
 
+- Put each page in the folder of its type, as [Place a page](../INDEX.md#place-a-page) says
 - State each file's one question in its opening
 - Keep each meaning in one place and link from elsewhere
 - Keep each file within 2,500 tokens, its bytes divided by 4, and AGENTS.md within 1,250. `just limits` checks each commit and names skipped files in its [rules](../../tools/cmd/plan/limits.go)
@@ -24,7 +25,7 @@ Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [
 - Link principles to decisions, with one file and index row per decision
 - Keep diagrams as Mermaid source in the doc they explain
 
-Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/reference/providers.md`, bundled skill parity in `docs/reference/commands.md`, active-doc reachability, and the startup reading budget. It also compares two claims with their source: a count above a list, and a sentence that waits for done milestones. Run `just docs-audit` to inspect the full documentation inventory and startup budget.
+Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/reference/providers.md`, bundled skill parity in `docs/reference/commands.md`, active-doc reachability, and the startup reading budget. It refuses a content page at the root of `docs/`, other than `docs/INDEX.md`. It also compares two claims with their source: a count above a list, and a sentence that waits for done milestones. Run `just docs-audit` to inspect the full documentation inventory and startup budget.
 
 ## Write clear technical English
 

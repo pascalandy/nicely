@@ -2,30 +2,46 @@
 
 Which document should you read for your task?
 
-## Using Nicely
+## How-to guides
 
-Each user and contributor guide has one page type.
+| Page | Answers |
+|---|---|
+| [Install Nicely](how-to/installation.md) | How to install `ncly`, shell completions, and providers on macOS or Linux |
+| [Manage keys and grants](how-to/keys.md) | How to store API keys, grant them to providers, or pass them through `fnox exec` |
+| [Add an official provider](how-to/official-provider.md) | How to propose or distill an official provider with `distill-a-provider` and `just distill` |
 
-| Type | Document | Answers |
-|---|---|---|
-| How-to | [Install Nicely](how-to/installation.md) | How to install `ncly`, shell completions, and providers on macOS or Linux |
-| How-to | [Manage keys and grants](how-to/keys.md) | How to store API keys, grant them to providers, or pass them through `fnox exec` |
-| How-to | [Add an official provider](how-to/official-provider.md) | How to propose or distill an official provider with `distill-a-provider` and `just distill` |
-| Reference | [Commands and skills](reference/commands.md) | Core commands, global flags, bundled skills, and cancellation limits |
-| Reference | [First-party providers](reference/providers.md) | Every provider in `providers/`, its required programs and keys, and its verification status |
-| Reference | [Deferred ideas](reference/ideas.md) | Deferred `6xx` ideas, parked providers, and revisit conditions outside active waves |
-| Explanation | [How Nicely works](explanation/how-nicely-works.md) | Why Nicely pairs a minimal core with external providers, shared contracts, and layered checks |
+## Reference
 
-## Engineering specs and agent routing
+| Page | Answers |
+|---|---|
+| [Commands and skills](reference/commands.md) | Core commands, global flags, bundled skills, and cancellation limits |
+| [First-party providers](reference/providers.md) | Every provider in `providers/`, its required programs and keys, and its verification status |
+| [Deferred ideas](reference/ideas.md) | Deferred `6xx` ideas, parked providers, and revisit conditions outside active waves |
 
-Maintainers and coding agents use these specifications as source truth.
+Maintainers and coding agents use these specifications as source truth:
 
-- [AGENTS.md](../AGENTS.md) and [RULES.md](../RULES.md): session entry point and repository rules
-- [Vision](explanation/vision.md) and [Principles](explanation/principles.md): product scope and design rules
-- [Architecture](reference/architecture.md): package layers, ownership map, and reserved names
-- [Contract](reference/contract.md) and [Core spec](reference/core-spec.md): wire protocol, agent contract, and core command specs
-- [Decisions](explanation/decisions/README.md), [Glossary](glossary/README.md), and [Rule indexes](reference/rules/README.md): ADRs, shared terms, and check coverage
-- [Developer preferences](reference/dev-preferences.md): prose limits, review flow, and release rules
+| Page | Answers |
+|---|---|
+| [Contract](reference/contract.md) | Wire protocol and agent contract, with one page per section |
+| [Core spec](reference/core-spec.md) | Specs of the core commands |
+| [Architecture](reference/architecture.md) | Package layers, ownership map, and reserved names |
+| [Developer preferences](reference/dev-preferences.md) | Prose limits, review flow, and release rules |
+| [Rule indexes](reference/rules/README.md) | Which check enforces each rule |
+
+[AGENTS.md](../AGENTS.md) and [RULES.md](../RULES.md) hold the session entry point and the repository rules.
+
+## Explanation
+
+| Page | Answers |
+|---|---|
+| [How Nicely works](explanation/how-nicely-works.md) | Why Nicely pairs a minimal core with external providers, shared contracts, and layered checks |
+| [Vision](explanation/vision.md) | What Nicely is, and the scope of the product |
+| [Principles](explanation/principles.md) | Which rules shape every design choice |
+| [Decisions](explanation/decisions/README.md) | Why each rule exists, with one record per decision |
+
+## Glossary
+
+The [glossary](glossary/README.md) defines the shared terms.
 
 ## Planning, tool graph, and QA
 
@@ -38,3 +54,22 @@ Maintainers and coding agents use these specifications as source truth.
 Read this folder for provenance only. Never take active rules from it.
 
 - [Milestones](milestones/README.md): 16 frozen historical milestone records
+
+## Place a page
+
+Each page has one type, and its folder shows that type. Choose the type by what the reader needs:
+
+| The reader needs to | Folder |
+|---|---|
+| Learn by doing | `tutorial/` |
+| Complete a task | `how-to/` |
+| Look up a fact or a rule | `reference/` |
+| Understand why | `explanation/` |
+
+- Name the file for its topic, without its type
+- Link the page from the section of its type on this page, or from the parent page of its family
+- Create `tutorial/` with its first page
+- Keep this index as the only content page at the root of `docs/`
+- Put a decision in `explanation/decisions/`, a term in `glossary/`, and a UAT record in `qa/`
+
+A short page stays at an old address only when a released text links there. [D087](explanation/decisions/D087-page-type-folders.md) records why.

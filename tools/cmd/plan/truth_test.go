@@ -12,7 +12,7 @@ func TestCheckProviderParity(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
-		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Providers](providers.md) [Commands](commands.md)\n")
+		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Providers](reference/providers.md) [Commands](reference/commands.md)\n")
 		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n")
 		write(t, filepath.Join(root, "providers", "skill", "manifest.toml"), "domain = \"skill\"\n")
 		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n\n[programs.codex]\n")
@@ -142,7 +142,7 @@ func TestCheckBundledSkillParity(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
-		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Commands](commands.md) [Providers](providers.md)\n")
+		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Commands](reference/commands.md) [Providers](reference/providers.md)\n")
 		write(t, filepath.Join(root, "docs", "reference", "providers.md"), "# Providers\n\n## First-party providers\n\n| Provider | Kind | Required programs | Conditional programs | Keys |\n|---|---|---|---|---|\n")
 		return root
 	}

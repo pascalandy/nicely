@@ -16,7 +16,7 @@ A card that adds a check moves its rule up, as D068 says.
 
 | File | Rules |
 |---|---|
-| [session.md](session.md) | G01 to G23 of `AGENTS.md`, and W01 to W05 of `RULES.md` |
+| [session.md](session.md) | G01 to G23 and G25 of `AGENTS.md`, G24 of D081, and W01 to W05 of `RULES.md` |
 | [preferences.md](preferences.md) | D01 to D26 of `dev-preferences.md`: mockups, docs, and Python |
 | [landing.md](landing.md) | D27 to D46 of `dev-preferences.md`: reviews, merges, stacks, UATs, and releases |
 | [principles.md](principles.md) | P01 to P32 of `principles.md` |

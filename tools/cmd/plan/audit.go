@@ -88,7 +88,7 @@ func runAudit(args []string, out io.Writer) error {
 }
 
 func inventoryZones(root string) ([]zoneStats, zoneStats, error) {
-	order := []string{"root", "user-docs", "north-star", "tool-graph", "qa", "providers", "repo-skills", "plan", "milestones", "archived", "template", "other"}
+	order := []string{"root", "docs", "tutorial", "how-to", "reference", "explanation", "glossary", "tool-graph", "qa", "providers", "repo-skills", "plan", "milestones", "archived", "template", "other"}
 	byZone := map[string]*zoneStats{}
 	for _, name := range order {
 		byZone[name] = &zoneStats{name: name}
@@ -144,8 +144,16 @@ func classifyZone(rel string) string {
 	switch {
 	case !strings.Contains(rel, "/"):
 		return "root"
-	case strings.HasPrefix(rel, "docs/north-star/"):
-		return "north-star"
+	case strings.HasPrefix(rel, "docs/tutorial/"):
+		return "tutorial"
+	case strings.HasPrefix(rel, "docs/how-to/"):
+		return "how-to"
+	case strings.HasPrefix(rel, "docs/reference/"):
+		return "reference"
+	case strings.HasPrefix(rel, "docs/explanation/"):
+		return "explanation"
+	case strings.HasPrefix(rel, "docs/glossary/"):
+		return "glossary"
 	case strings.HasPrefix(rel, "docs/milestones/"):
 		return "milestones"
 	case strings.HasPrefix(rel, "docs/archived/"):
@@ -155,7 +163,7 @@ func classifyZone(rel string) string {
 	case strings.HasPrefix(rel, "docs/qa/"):
 		return "qa"
 	case strings.HasPrefix(rel, "docs/"):
-		return "user-docs"
+		return "docs"
 	case strings.HasPrefix(rel, "providers/"):
 		return "providers"
 	case strings.HasPrefix(rel, ".agents/") || strings.HasPrefix(rel, "skills/"):

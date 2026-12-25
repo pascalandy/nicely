@@ -23,20 +23,22 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 		}
 	})
 
-	t.Run("orphaned user doc fails", func(t *testing.T) {
-		root := repository(t)
-		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
-		write(t, filepath.Join(root, "docs", "INDEX.md"), "# Docs\n")
-		write(t, filepath.Join(root, "docs", "stray.md"), "# Stray\n")
-		var out strings.Builder
-		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("check passed with an orphaned user doc")
-		}
-		if !strings.Contains(out.String(), "docs/stray.md: unreachable") {
-			t.Errorf("unexpected output:\n%s", out.String())
-		}
-	})
+	for _, folder := range []string{"tutorial", "how-to", "reference", "explanation"} {
+		t.Run("orphaned "+folder+" page fails", func(t *testing.T) {
+			root := repository(t)
+			write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
+			write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
+			write(t, filepath.Join(root, "docs", "INDEX.md"), "# Docs\n")
+			write(t, filepath.Join(root, "docs", folder, "stray.md"), "# Stray\n")
+			var out strings.Builder
+			if err := run([]string{"check", root}, &out); err == nil {
+				t.Fatal("check passed with an orphaned page")
+			}
+			if !strings.Contains(out.String(), "docs/"+folder+"/stray.md: unreachable") {
+				t.Errorf("unexpected output:\n%s", out.String())
+			}
+		})
+	}
 
 	t.Run("hidden cache dir inside transcript is ignored", func(t *testing.T) {
 		root := repository(t)
