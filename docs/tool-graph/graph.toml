@@ -4039,7 +4039,7 @@ executable = "openhue"
 collections = ["home"]
 evidence = "brew 50,752 (#347)"
 status = "candidate"
-access = "open"
+access = "account"
 
 [tool.openhue-cli.install.macos]
 with = "brew"
@@ -4097,11 +4097,11 @@ access = "open"
 
 [tool.pyatv.install.macos]
 with = "uv"
-command = "uv tool install pyatv"
+command = "uv tool install --python 3.13 pyatv"
 
 [tool.pyatv.install.linux]
 with = "uv"
-command = "uv tool install pyatv"
+command = "uv tool install --python 3.13 pyatv"
 
 [tool.python-kasa]
 kind = "cli"
