@@ -164,3 +164,26 @@ func TestPathsAreTidy(t *testing.T) {
 		}
 	}
 }
+
+// An old archive can hold names in another encoding than UTF-8.
+func TestFolderNameThatIsNoUTF8(t *testing.T) {
+	folder := t.TempDir()
+	name := "caf\xe9"
+	if err := os.Mkdir(folder+"/"+name+"-probe", 0o700); err != nil {
+		t.Skip("this file system refuses a name that is not UTF-8")
+	}
+	err := inFolder(folder+"/new", func(stage string) (content, error) {
+		if err := errors.Join(os.MkdirAll(stage+"/"+name+"/in", 0o700), os.WriteFile(stage+"/"+name+"/in/f", []byte("x"), 0o600), os.Chmod(stage+"/"+name+"/in", 0o500)); err != nil {
+			return content{}, err
+		}
+		return staged(stage, false)
+	})
+	info, statErr := os.Stat(folder + "/new/" + name + "/in")
+	if data, readErr := os.ReadFile(folder + "/new/" + name + "/in/f"); err != nil || statErr != nil || readErr != nil || string(data) != "x" || info.Mode().Perm() != 0o500 {
+		t.Errorf("%v %v %v %q", err, statErr, readErr, data)
+	}
+	if entries, _ := os.ReadDir(folder + "/new"); len(entries) != 1 {
+		t.Errorf("the private folder stays: %v", entries)
+	}
+	_ = os.Chmod(folder+"/new/"+name+"/in", 0o700)
+}

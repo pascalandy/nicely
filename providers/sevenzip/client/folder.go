@@ -88,10 +88,19 @@ func finish(root *os.Root, name string, info fs.FileInfo) error {
 	return errors.Join(root.Chmod(name, made.Mode().Perm()&info.Mode().Perm()), root.Chtimes(name, info.ModTime(), info.ModTime()))
 }
 
+// walk visits what the private folder holds, by its path below that folder.
+// fs.WalkDir on os.DirFS would refuse a folder name that is no UTF-8, which an old archive can hold.
+func walk(stage string, visit func(rel string, d fs.DirEntry, err error) error) error {
+	return filepath.WalkDir(stage, func(path string, d fs.DirEntry, err error) error {
+		rel, relErr := filepath.Rel(stage, path)
+		return visit(rel, d, errors.Join(err, relErr))
+	})
+}
+
 // unlock returns the folders below stage as they were, and opens each one, so that the caller can read and remove its content.
 func unlock(stage string) map[string]fs.FileInfo {
 	folders := map[string]fs.FileInfo{}
-	_ = fs.WalkDir(os.DirFS(stage), ".", func(rel string, d fs.DirEntry, err error) error {
+	_ = walk(stage, func(rel string, d fs.DirEntry, err error) error {
 		if err != nil || rel == "." || !d.IsDir() {
 			return nil
 		}

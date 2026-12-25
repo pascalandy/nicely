@@ -131,7 +131,7 @@ type content struct {
 // 7z refuses most of these links, and moves an absolute one below the private folder, where it would point nowhere later.
 func staged(stage string, flat bool) (content, error) {
 	got := content{folders: unlock(stage)}
-	err := fs.WalkDir(os.DirFS(stage), ".", func(rel string, d fs.DirEntry, err error) error {
+	err := walk(stage, func(rel string, d fs.DirEntry, err error) error {
 		if err != nil || rel == "." {
 			return err
 		}
