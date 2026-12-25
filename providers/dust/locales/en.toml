@@ -94,11 +94,11 @@ other = "Measure files whose status changed more than (+N), less than (-N), or e
 
 ["dust.flag.files_from"]
 description = "Summary of --files-from"
-other = "Measure the paths of this file too, one per line"
+other = "Measure the paths of this file, one per line, without a path argument"
 
 ["dust.flag.files0_from"]
 description = "Summary of --files0-from"
-other = "Measure the paths of this file too, separated by NUL bytes"
+other = "Measure the paths of this file, separated by NUL bytes, without a path argument"
 
 ["dust.flag.time"]
 description = "Summary of --time"
@@ -194,21 +194,29 @@ other = "A value is not valid UTF-8"
 description = "Fix for the error not_utf8"
 other = "Give each value as UTF-8 text"
 
-["dust.error.list_not_utf8"]
-description = "Error for a path list that is not UTF-8"
-other = "The list {{.Value}} is not valid UTF-8"
+["dust.error.file_not_utf8"]
+description = "Error for an option file that is not UTF-8"
+other = "The file {{.Value}} is not valid UTF-8"
 
-["dust.hint.list_not_utf8"]
-description = "Fix for the error list_not_utf8"
-other = "Save the list of paths as UTF-8 text"
+["dust.hint.file_not_utf8"]
+description = "Fix for the error file_not_utf8"
+other = "Save the file as UTF-8 text"
 
-["dust.error.list_too_large"]
-description = "Error for a path list over the size limit"
-other = "The list {{.Value}} is larger than 16 MB"
+["dust.error.file_too_large"]
+description = "Error for an option file over the size limit"
+other = "The file {{.Value}} is larger than 16 MB"
 
-["dust.hint.list_too_large"]
-description = "Fix for the error list_too_large"
-other = "Split the list, or measure a parent folder"
+["dust.hint.file_too_large"]
+description = "Fix for the error file_too_large"
+other = "Give a shorter file"
+
+["dust.error.paths_and_list"]
+description = "Error for path arguments beside a path list"
+other = "dust cannot measure path arguments together with the list {{.Value}}"
+
+["dust.hint.paths_and_list"]
+description = "Fix for the error paths_and_list"
+other = "Write every path in the list, or leave out the list"
 
 ["dust.error.empty_list"]
 description = "Error for a path list without a path"

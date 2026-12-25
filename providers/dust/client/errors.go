@@ -45,7 +45,7 @@ var stderrRules = []struct {
 	reason string
 }{
 	{"Ignoring bad value for regex", CodeInvalidPattern, "pattern"},
-	{"Ignoring invalid min-size: ", contract.UsageInvalid, "size"},
+	{"Ignoring invalid min-size:", contract.UsageInvalid, "size"},
 	{"Invalid value for time filter: ", contract.UsageInvalid, "days"},
 	{"No such file or directory: ", CodePathNotFound, "path_vanished"},
 }
@@ -66,7 +66,6 @@ func mapStderr(stderr []byte) error {
 var scanPrefixes = []string{
 	"No such file or directory: ",
 	"Did not have permissions for ",
-	"Too many Interrupted Errors occurred while scanning filesystem",
 }
 
 const (

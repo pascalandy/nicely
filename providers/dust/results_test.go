@@ -38,26 +38,33 @@ func TestInputNeverBecomesAnOption(t *testing.T) {
 	t.Chdir(t.TempDir())
 	write(t, "-list", "-file\n")
 	write(t, "-file", "")
-	data(t, run(provider.Call{
-		Path: "dust times", Args: []string{"-file"}, Printer: testPrinter(t), JSON: true,
-		Flags: map[string]string{"mtime": "-1", "ignore-hidden": "true", "files-from": "-list", "ignore-all-in-file": "-list", "time": "accessed"},
-		Lists: map[string][]string{"filter": {"-x"}},
-	}))
-	got, err := os.ReadFile(seen)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, want := range []string{"--mtime=-1", "--ignore-hidden", "--files-from=./-list", "--ignore-all-in-file=./-list", "--filter=-x", "--filetime=a", "--full-paths", "--print-errors"} {
-		if !strings.Contains(string(got), want+"\n") {
-			t.Errorf("no %s in %q", want, got)
+	for _, tc := range []struct {
+		args  []string
+		flags map[string]string
+		want  []string
+		end   string
+	}{
+		{[]string{"-file"}, map[string]string{"mtime": "-1", "ignore-hidden": "true", "ignore-all-in-file": "-list", "time": "accessed"}, []string{"--mtime=-1", "--ignore-hidden", "--ignore-all-in-file=./-list", "--filter=-x", "--filetime=a", "--full-paths", "--print-errors"}, "\n--\n-file\n/dev/null\n/dev/null\n"},
+		{nil, map[string]string{"files-from": "-list"}, []string{"--files-from=./-list"}, "\n--\n/dev/null\n/dev/null\n"},
+	} {
+		data(t, run(provider.Call{Path: "dust times", Args: tc.args, Printer: testPrinter(t), JSON: true, Flags: tc.flags, Lists: map[string][]string{"filter": {"-x"}}}))
+		got, err := os.ReadFile(seen)
+		if err != nil {
+			t.Fatal(err)
 		}
-	}
-	if !strings.HasSuffix(string(got), "\n--\n-file\n/dev/null\n/dev/null\n") {
-		t.Errorf("the paths must follow --, without a config: %q", got)
+		for _, want := range tc.want {
+			if !strings.Contains(string(got), want+"\n") {
+				t.Errorf("no %s in %q", want, got)
+			}
+		}
+		if !strings.HasSuffix(string(got), tc.end) {
+			t.Errorf("the paths must follow --, without a config: %q", got)
+		}
 	}
 }
 
-func TestFoldersDropsFiles(t *testing.T) {
+// TestKindDropsTheOther measures a file, a folder, and a link to that folder.
+func TestKindDropsTheOther(t *testing.T) {
 	fake(t, prints(`{"size":"9B","name":"top","children":[{"size":"5B","name":"top/file","children":[]},{"size":"3B","name":"top/dir","children":[]},{"size":"1B","name":"top/link","children":[]}]}`))
 	t.Chdir(t.TempDir())
 	if err := os.MkdirAll("top/dir", 0o700); err != nil {
@@ -67,10 +74,13 @@ func TestFoldersDropsFiles(t *testing.T) {
 	if err := os.Symlink("dir", "top/link"); err != nil {
 		t.Fatal(err)
 	}
-	for follow, want := range map[string]int{"false": 1, "true": 2} {
-		got := data(t, run(provider.Call{Path: "dust folders", Args: []string{"top"}, Flags: map[string]string{"dereference-links": follow}, Printer: testPrinter(t), JSON: true}))
-		if got["count"] != want || got["total_bytes"] != int64(9) {
-			t.Errorf("dereference-links=%s: got %+v", follow, got)
+	for _, tc := range []struct {
+		path, follow string
+		want         int
+	}{{"dust folders", "false", 1}, {"dust folders", "true", 2}, {"dust files", "false", 2}, {"dust files", "true", 1}, {"dust measure", "false", 3}} {
+		got := data(t, run(provider.Call{Path: tc.path, Args: []string{"top"}, Flags: map[string]string{"dereference-links": tc.follow}, Printer: testPrinter(t), JSON: true}))
+		if got["count"] != tc.want || got["total_bytes"] != int64(9) {
+			t.Errorf("%s dereference-links=%s: got %+v", tc.path, tc.follow, got)
 		}
 	}
 }

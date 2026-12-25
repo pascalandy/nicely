@@ -47,6 +47,8 @@
         {"Job": "measure", "ID": "measure-limit-filesystem-default", "Args": ["measure", "--files-from", "root.list", "--filter", "^/usr/bin/dust$", "--json"], "Expected": {"Fields": {"count": 3}}},
         {"Job": "measure", "ID": "measure-missing-path", "Args": ["measure", "a.txt", "nope", "--json"], "Expected": {"Exit": 2, "Code": "DUST_PATH_NOT_FOUND"}},
         {"Job": "measure", "ID": "measure-missing-listed-path", "Args": ["measure", "--files-from", "missing.list", "--json"], "Expected": {"Exit": 2, "Code": "DUST_PATH_NOT_FOUND"}},
+        {"Job": "measure", "ID": "measure-path-and-list", "Args": ["measure", "c.png", "--files-from", "paths.list", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
+        {"Job": "measure", "ID": "measure-empty-min-size", "Args": ["measure", "a.txt", "--min-size", "", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
         {"Job": "measure", "ID": "measure-missing-list", "Args": ["measure", "--files-from", "nope", "--json"], "Expected": {"Exit": 2, "Code": "DUST_PATH_NOT_FOUND"}},
         {"Job": "measure", "ID": "measure-empty-list", "Args": ["measure", "--files-from", "empty.list", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
         {"Job": "measure", "ID": "measure-invalid-pattern", "Args": ["measure", "--filter", "[", "--json"], "Expected": {"Exit": 2, "Code": "DUST_INVALID_PATTERN"}},

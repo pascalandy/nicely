@@ -100,15 +100,15 @@ func (r *Report) takeOthers() {
 	})
 }
 
-// keepFolders drops each entry that is surely not a folder. An entry that
-// changed after the measure stays.
-func (r *Report) keepFolders(follow bool) {
+// keep drops each entry that is surely of the other kind. An entry that is
+// gone since the measure stays.
+func (r *Report) keep(kind Kind, follow bool) {
 	stat := os.Lstat
 	if follow {
 		stat = os.Stat
 	}
 	r.Entries = slices.DeleteFunc(r.Entries, func(e Entry) bool {
 		info, err := stat(e.Name)
-		return err == nil && !info.IsDir()
+		return err == nil && info.IsDir() != (kind == FolderKind)
 	})
 }

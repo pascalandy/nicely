@@ -25,17 +25,28 @@ type Operation struct {
 	Flags []string
 	// Plain marks a number without the unit B, as --filecount prints it.
 	Plain bool
-	// FoldersOnly drops the files that --only-dir still shows directly under a measured path.
-	FoldersOnly bool
+	// Kind drops the entries of the other kind, which dust still shows.
+	Kind Kind
 }
+
+// Kind is the kind of path that an operation keeps.
+type Kind int
+
+// The kinds. dust shows an empty folder with --only-file, and a file directly
+// under a measured path with --only-dir.
+const (
+	AnyKind Kind = iota
+	FileKind
+	FolderKind
+)
 
 // The operations of dust.
 var (
 	DiskUsage = Operation{}
 	FileCount = Operation{Flags: []string{"--filecount"}, Plain: true}
 	FileTypes = Operation{Flags: []string{"--file-types"}}
-	OnlyFiles = Operation{Flags: []string{"--only-file"}}
-	OnlyDirs  = Operation{Flags: []string{"--only-dir"}, FoldersOnly: true}
+	OnlyFiles = Operation{Flags: []string{"--only-file"}, Kind: FileKind}
+	OnlyDirs  = Operation{Flags: []string{"--only-dir"}, Kind: FolderKind}
 )
 
 // NewestTime reads the newest time of kind a, c, or m.
@@ -136,8 +147,8 @@ func (c Client) Measure(ctx context.Context, call provider.Call, q Query, op Ope
 		return Report{}, err
 	}
 	report.Problems = problems
-	if op.FoldersOnly {
-		report.keepFolders(q.follows())
+	if op.Kind != AnyKind {
+		report.keep(op.Kind, q.follows())
 	}
 	return report, nil
 }

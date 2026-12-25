@@ -104,6 +104,11 @@ func TestRefusals(t *testing.T) {
 	write(t, in("latin.list"), "caf\xe9\n")
 	write(t, in("missing.list"), in("kept.txt")+"\n"+in("nope")+"\n")
 	write(t, in("missing0.list"), in("kept.txt")+"\x00"+in("nope")+"\x00")
+	write(t, in("ok.list"), in("kept.txt"))
+	write(t, in("large.list"), "")
+	if err := os.Truncate(in("large.list"), 16_000_001); err != nil {
+		t.Fatal(err)
+	}
 	if err := syscall.Mkfifo(in("pipe"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -115,6 +120,9 @@ func TestRefusals(t *testing.T) {
 	paths := func(args ...string) provider.Call { return provider.Call{Path: "dust measure", Args: args} }
 	flag := func(name, value string) provider.Call {
 		return provider.Call{Path: "dust measure", Flags: map[string]string{name: value}}
+	}
+	both := func(name, value string) provider.Call {
+		return provider.Call{Path: "dust measure", Args: []string{in("kept.txt")}, Flags: map[string]string{name: value}}
 	}
 	list := func(name, value string) provider.Call {
 		return provider.Call{Path: "dust measure", Lists: map[string][]string{name: {value}}}
@@ -136,6 +144,11 @@ func TestRefusals(t *testing.T) {
 		{"list not utf8", unused, flag("files-from", in("latin.list")), usage},
 		{"missing listed path", unused, flag("files-from", in("missing.list")), own(client.CodePathNotFound)},
 		{"missing listed path after nul", unused, flag("files0-from", in("missing0.list")), own(client.CodePathNotFound)},
+		{"path beside a list", unused, both("files-from", in("ok.list")), usage},
+		{"path beside a nul list", unused, both("files0-from", in("ok.list")), usage},
+		{"ignore file not utf8", unused, flag("ignore-all-in-file", in("latin.list")), usage},
+		{"ignore file too large", unused, flag("ignore-all-in-file", in("large.list")), usage},
+		{"list too large", unused, flag("files-from", in("large.list")), usage},
 		{"ignore file is a pipe", unused, flag("ignore-all-in-file", in("pipe")), usage},
 		{"missing ignore file", unused, flag("ignore-all-in-file", in("nope")), own(client.CodePathNotFound)},
 		{"empty list flag", unused, flag("files-from", ""), usage},
@@ -148,6 +161,7 @@ func TestRefusals(t *testing.T) {
 		{"filter not utf8", unused, list("filter", "\xe9"), usage},
 		{"pattern", fails("Ignoring bad value for regex Syntax(\nregex parse error:", "1"), list("filter", "["), own(client.CodeInvalidPattern)},
 		{"size with exit 0", fails("Ignoring invalid min-size: 1x", "0"), flag("min-size", "1x"), usage},
+		{"empty size with exit 0", fails("Ignoring invalid min-size: ", "0"), flag("min-size", ""), usage},
 		{"days of dust", fails(`Invalid value for time filter: "+1"`, "1"), flag("mtime", "+1"), usage},
 		{"path vanished", fails("No such file or directory: a", "1"), paths(), own(client.CodePathNotFound)},
 		{"unknown failure", fails("boom", "1"), paths(), failed},

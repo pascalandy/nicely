@@ -20,4 +20,6 @@ Read `complete` before you trust a total. When it is false, `problems` names wha
 Read `limit_reached` before you say that nothing else is large. The total still counts the entries that the limit leaves out.
 `dust` reads a date before 1970 as the same distance after 1970.
 
+A value of `--ignore-directory` or `--collapse` that is not under the measured path changes nothing, without a message.
+
 This provider deletes nothing. To find files by name or age without a size, use `ncly fd`.

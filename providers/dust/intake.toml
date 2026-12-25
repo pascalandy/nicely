@@ -45,7 +45,7 @@ read = "observed stderr and exit codes"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: dust exits 0 when one of several paths is missing, when it cannot read a folder, when --min-size is invalid, and when --files-from cannot be read, in which case it measures the current folder. The client checks each path, each listed path, and each option file first, refuses an invalid size from its message, and reports each other known message with complete = false. An unknown message is RUNTIME."
+statement = "Gap exit-lies: dust exits 0 when one of several paths is missing, when it cannot read a folder, when --min-size is invalid, when path arguments stand beside a list, which it then ignores, and when --files-from cannot be read, in which case it measures the current folder. The client refuses path arguments beside a list, checks each path, each listed path, and each option file first, refuses an invalid size from its message, and reports each other known message with complete = false. An unknown message is RUNTIME."
 source = "isolated dust 1.2.8 experiments"
 revision = "dust 1.2.8"
 read = "observed stderr and exit codes"
@@ -63,6 +63,13 @@ statement = "Folders: --only-dir still shows the files that sit directly under a
 source = "isolated dust 1.2.8 experiments"
 revision = "dust 1.2.8"
 read = "dust -D on a folder without subfolders"
+
+[[facts]]
+kind = "sourced"
+statement = "Files: --only-file still shows each empty folder. The client drops each entry that is a folder on disk."
+source = "isolated dust 1.2.8 experiments"
+revision = "dust 1.2.8"
+read = "dust -F on a folder that holds an empty folder"
 
 [[facts]]
 kind = "sourced"
@@ -85,6 +92,18 @@ result = "exit 0; stderr: No such file or directory: nope; the JSON holds only a
 [[experiments]]
 command = "dust -j --files-from missing"
 result = "exit 0; stderr: Failed to read file; the JSON holds the current folder"
+
+[[experiments]]
+command = "dust -j --files-from list b, where the list names a"
+result = "exit 0; no message; the JSON holds only a"
+
+[[experiments]]
+command = "dust -j -F on a folder that holds the empty folder e"
+result = "exit 0; the JSON holds e"
+
+[[experiments]]
+command = "dust -j -I on a file that is not UTF-8"
+result = "exit 1; stderr: Failed to read file; stream did not contain valid UTF-8"
 
 [[experiments]]
 command = "dust -j --min-size foo"
