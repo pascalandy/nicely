@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:29"
 
 [[jobs]]
 id = "user-stylesheet"
@@ -22,10 +20,8 @@ flags = ["--stylesheet"]
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:364"
 
 [[jobs]]
 id = "attachment"
@@ -34,10 +30,8 @@ flags = ["--attachment"]
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:417"
 
 [[jobs]]
 id = "pdf-variant"
@@ -46,10 +40,8 @@ flags = ["--pdf-variant"]
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:703"
 
 [[jobs]]
 id = "pdf-forms"
@@ -58,10 +50,8 @@ flags = ["--pdf-forms"]
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:527"
 
 [[jobs]]
 id = "pdf-tags"
@@ -70,10 +60,8 @@ flags = ["--pdf-tags"]
 class = "command"
 wave = 1
 command = "weasyprint render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "70.0"
-evidence = "providers/weasyprint/live.json:641"
 
 [[jobs]]
 id = "show-help"

@@ -100,13 +100,3 @@ func TestStylesheetBehindLink(t *testing.T) {
 		t.Errorf("%s", got)
 	}
 }
-
-func TestCountSilent(t *testing.T) {
-	log := []byte("ERROR: Failed to load image at 'file:///d/a%20%C3%A9.png': \nWARNING: 'file:///d/b.png'\n")
-	if got := countSilent(log, []string{"/d/a é.png", "/d/b.png", "/d/a"}); got != 2 {
-		t.Error(got)
-	}
-	if got := countSilent(nil, nil); got != 0 {
-		t.Error(got)
-	}
-}

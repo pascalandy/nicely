@@ -12,8 +12,9 @@ WeasyPrint is free and local. It needs no account or key. Version 70.0 or newer 
 - Nothing loads from the web. A page with web images, styles, or attachments gives `WEASYPRINT_RESOURCE_REMOTE`: save them next to the page. A link that a reader clicks stays in the PDF
 - A missing or damaged image, stylesheet, font, or attachment gives `WEASYPRINT_RESOURCE_MISSING`. A web font counts there too. WeasyPrint alone would drop it and report success
 - The check for damage finds a PNG, JPEG, or GIF file that is cut, and a PNG with a wrong checksum. It reads only the files that the page or its CSS names
-- It does not see a cut TIFF, or other damage in a JPEG or GIF
-- It does not read an image in an SVG file, an SVG `<image>`, a `data:` address, or a page with `<base>`. Look at the PDF then
+- The check does not see a cut TIFF, or other damage in a JPEG or GIF
+- The check does not read an image in an SVG file, an SVG `<image>`, a `data:` address, or a page with `<base>`. Look at the PDF then
+- `missing_resources` is a minimum. With several problems on one page, correct them and run the command again
 - Print only pages that you trust. A page can place any file that you can read in its PDF, such as with a link to an attachment
 - `other_warnings` counts smaller losses that do not stop the command, such as unknown CSS or a character that no font has. When it is not 0, look at the PDF before you use it
 - With a form, hide its buttons with CSS when it uses the method post or has no action. WeasyPrint breaks the PDF there, so the command answers `WEASYPRINT_INPUT_INVALID`

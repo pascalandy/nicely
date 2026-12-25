@@ -70,6 +70,19 @@ echo "ERROR: Failed to load image at 'http://a': ValueError: URI uses disallowed
 	}
 }
 
+func TestDamagedImageCountsOnce(t *testing.T) {
+	dir := t.TempDir()
+	writeFile(t, filepath.Join(dir, "l'a.png"), "\x89PNG\r\n\x1a\n")
+	input := writeFile(t, filepath.Join(dir, "a.html"), `<img src="l'a.png?v=1">`)
+	for _, log := range []string{"", `echo "ERROR: Failed to load image at \"file:///l'a.png?v=1\": " >&2`} {
+		tool(t, log)
+		v, data := run(t, newCall(t, flags{"allow-missing": "true", "dry-run": "true"}, nil, input, filepath.Join(dir, "x.pdf")))
+		if v.Exit != 0 || data["missing_resources"] != 1 {
+			t.Errorf("%q: %+v %v", log, v, data)
+		}
+	}
+}
+
 func TestPaths(t *testing.T) {
 	tool(t, `[ -f "$2" ] || exit 8`)
 	t.Chdir(t.TempDir())

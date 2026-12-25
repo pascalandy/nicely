@@ -62,28 +62,6 @@ func damagedImages(page string, stylesheets []string) []string {
 	return found
 }
 
-// countSilent counts the damaged images that the log of weasyprint does not name, so none counts twice.
-func countSilent(log []byte, damaged []string) int {
-	var named []string
-	for line := range bytes.Lines(log) {
-		if bytes.HasPrefix(line, []byte("ERROR: Failed to load image at ")) {
-			text := string(line)
-			if plain, err := url.PathUnescape(text); err == nil {
-				text = plain
-			}
-			named = append(named, text)
-		}
-	}
-	count := 0
-	for _, path := range damaged {
-		full, err := filepath.Abs(path)
-		if err != nil || !slices.ContainsFunc(named, func(line string) bool { return strings.Contains(line, "'file://"+full+"'") }) {
-			count++
-		}
-	}
-	return count
-}
-
 // damaged reads the frame of a PNG, JPEG, or GIF image up to its end mark. Every other format passes.
 func damaged(raw []byte) bool {
 	switch {

@@ -214,7 +214,8 @@ func (c Client) draw(ctx context.Context, call provider.Call, r Request, p plan,
 		return Losses{}, errors.New("the log of weasyprint is too long")
 	}
 	losses := countLosses(ended.Stderr)
-	losses.Missing += countSilent(ended.Stderr, damagedImages(r.Input, r.Stylesheets))
+	// The log names some damaged images and is silent about others. The larger count never counts one twice.
+	losses.Missing = max(losses.Missing, len(damagedImages(r.Input, r.Stylesheets)))
 	return losses, nil
 }
 
