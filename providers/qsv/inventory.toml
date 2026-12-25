@@ -5,7 +5,7 @@ contract_version = 1
 requested = "qsv"
 executable = "qsv"
 public_name = "qsv"
-version = "30.0.0"
+version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
 
 [[sources]]
 id = "qsv-help"
