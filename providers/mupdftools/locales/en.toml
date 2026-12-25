@@ -666,7 +666,7 @@ other = "A page of {{.Subject}} lacks the chosen box"
 
 ["mupdftools.hint.box_missing"]
 description = "Hint of MUPDFTOOLS_BOX_MISSING"
-other = "Choose a box that each page has. When list-pages shows the box, the page inherits it: run ncly mupdftools merge on this one file first, then trim the copy"
+other = "Choose a box that each page has. When list-pages marks it as inherited, run ncly mupdftools merge on this one file first, then trim the copy"
 
 ["mupdftools.error.signature_missing"]
 description = "Message of MUPDFTOOLS_SIGNATURE_MISSING"
