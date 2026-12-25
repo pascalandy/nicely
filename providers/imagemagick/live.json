@@ -1,0 +1,7155 @@
+{
+ "Fixtures": {
+  "g.pgm": "UDUKNCAyCjI1NQoAMmSWyNzw/w==",
+  "k.pgm": "UDUKNCAyCjI1NQqWZDIA//DcyA==",
+  "s.pgm": "UDUKMyAyCjI1NQqZmZmZmZk=",
+  "tiny.pgm": "UDUKMiAxCjI1NQoAZA==",
+  "low.pgm": "UDUKNCAyCjI1NQpkbniCjJagqg==",
+  "pad.pgm": "UDUKNCA0CjI1NQr//////wA8//9aAP//////",
+  "big.pgm": "UDUKOCA4CjI1NQo8PDw8tLS0tDw8PDy0tLS0PDw8PLS0tLQ8PDw8tLS0tDw8PDy0tLS0PDw8PLS0tLQ8PDw8tLS0tDw8PDy0tLS0",
+  "rgb.ppm": "UDYKMiAyCjI1NQr/AAAA/wAAAP////8=",
+  "note.pgm": "UDUKIyBub3RlCjQgMgoyNTUKATJklsjc8P8=",
+  "turned.tiff": "SUkqABAAAAAAMmSWyNzw/w8AAAEDAAEAAAAEAAAAAQEDAAEAAAACAAAAAgEDAAEAAAAIAAAAAwEDAAEAAAABAAAABgEDAAEAAAABAAAADQECAAwAAADKAAAAEQEEAAEAAAAIAAAAEgEDAAEAAAAGAAAAFQEDAAEAAAABAAAAFgEDAAEAAAACAAAAFwEEAAEAAAAIAAAAHAEDAAEAAAABAAAAKQEDAAIAAAAAAAEAMQECAEQAAADWAAAAUwEDAAEAAAABAAAAAAAAAHR1cm5lZC50aWZmAEdyYXBoaWNzTWFnaWNrIDEuMy40OSAyMDI2LTEwLTA4IFExNiBodHRwOi8vd3d3LkdyYXBoaWNzTWFnaWNrLm9yZy8A",
+  "clip.gif": "R0lGODlhBAACAPIHAAAAADIyMmRkZJaWlsjIyNzc3PDw8P///yH5BAAUAAAAIf8LTkVUU0NBUEUyLjADAQMAACwAAAAABAACAAADBgghQ2UnAQAh+QQAFAAAACwAAAAABAACAAADBjgScFYkAQA7",
+  "cut.jpg": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAACAAQBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EAB4QAAEDBAMAAAAAAAAAAAAAAAECBAYD",
+  "old.pgm": "b2xk",
+  "old.gif": "b2xk",
+  "red.ppm": "UDYKMiAxCjI1NQr/AAD/AAA=",
+  "moving.webp": "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAQAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQA=",
+  "near.pgm": "UDUKNCAyCjI1NQoCMmSWyNzw/w==",
+  "half.pgm": "UDUKMiAxCjI1NQoA/w==",
+  "zero.pgm": "UDUKMiAxCjI1NQoAAA==",
+  "spot.pgm": "UDUKNiA2CjI1NQpkZGRkZGRkZGRkZGRkZP9kZGRkZGRkZGRkZGRkZGRkZGRkZGQ=",
+  "part.pgm": "UDUKMiAxCjI1NQqWZA==",
+  "off.pgm": "UDUKMiAxCjI1NQqMbg==",
+  "tall.pgm": "UDUKMiAzCjI1NQoBAgMEBQY=",
+  "old.raw": "b2xk",
+  "old-0.pgm": "b2xk",
+  "pic.pgm": "UDUKNCAyCjI1NQoAMmSWyNzw/w==",
+  "askew.pgm": "UDUKNDAgNDAKMjU1CgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////////////////////////////////wAAAAAAAAAA/////////////////////////////////////////////////////wAAAAAAAAAAAP////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "ring.pgm": "UDUKNiA2CjI1NQr6+vr6+vr6PDw8PPr6PDw8PPr6PDw8PPr6PDw8PPr6+vr6+vo=",
+  "edge.pgm": "UDUKNCAyCjI1NQr/+mT///pa+g==",
+  "clear.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAABAQMAAADD8p2OAAAABlBMVEX/AAD/AAD/OybuAAAAAXRSTlMAQObYZgAAAApJREFUCNdjMAAAADIAMcNGgLgAAAAASUVORK5CYII=",
+  "photo.avif": "AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANRtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+AABAAAAAAAAACcAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVGlwcnAAAAA2aXBjbwAAAAxhdjFDgQAcAAAAABRpc3BlAAAAAAAAAAQAAAACAAAADnBpeGkAAAAAAQgAAAAWaXBtYQAAAAAAAAABAAEDgQIDAAAAL21kYXQSAAoFGAQ7CoAyHBAAiGn2279fH4tHfdzljC77L2NAbyGQC9gbesA=",
+  "photo.heic": "AAAAHGZ0eXBoZWl4AAAAAG1pZjFoZWl4bWlhZgAAAWJtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAABhgABAAAAAAAAADIAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABodmMxAAAAAA5waXRtAAAAAAABAAAA4mlwcnAAAADDaXBjbwAAAHFodmNDAQQIAAAAn/gAAAAAHvAA/Pz4+AAADwNgAAEAF0ABDAH//wQIAAADAJ/4AAADAAAeugJAYQABACZCAQEECAAAAwCf+AAAAwAAHsCCBBZbqrprmwIAAAMAMgAAAwACEGIAAQAGRAHBc8GJAAAAFGlzcGUAAAAAAAAAQAAAAEAAAAAoY2xhcAAAAAQAAAABAAAAAgAAAAH////EAAAAAv///8IAAAACAAAADnBpeGkAAAAAAQgAAAAXaXBtYQAAAAAAAAABAAEEgQIEgwAAADptZGF0AAAALigBriZC1MSArfFt55ibxX6sy2t5fle9Hde+5cWUgKCqoFWW0ICL8N7FQGx2c18=",
+  "photo.jxl": "/woIcBAUNwIIAAEASABLGIsVwglsXHB5iIyMPJlMPgM=",
+  "cut.avif": "AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANRtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+AABAAAAAAAAACcAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVGlwcnAAAAA2aXBjbwAAAAxhdjFDgQAcAAAAABRpc3BlAAAAAAAAAAQAAAACAAAADnBpeGkAAAAAAQgAAAAWaXBtYQAAAAAAAAABAAEDgQIDAAAAL21kYXQSAAoFGAQ7CoAyHBAAiGn2279fH4tHfdzljC77L2NAbyE=",
+  "ink.tiff": "SUkqABAAAAAA//8AAP//ABAAAAEDAAEAAAACAAAAAQEDAAEAAAABAAAAAgEDAAQAAADWAAAAAwEDAAEAAAABAAAABgEDAAEAAAAFAAAACgEDAAEAAAABAAAAEQEEAAEAAAAIAAAAEgEDAAEAAAABAAAAFQEDAAEAAAAEAAAAFgEDAAEAAAABAAAAFwEEAAEAAAAIAAAAHAEDAAEAAAABAAAAKQEDAAIAAAAAAAEAPgEFAAIAAAAOAQAAPwEFAAYAAADeAAAATAEDAAEAAAABAAAAAAAAAAgACAAIAAgAhetRAAAAgADD9agAAAAAAs3MTAAAAAABzcxMAAAAgADNzEwAAAAAAo/C9QAAAAAQNxqgAAAAAAIrhwoAAAAgAA==",
+  "jobs.mgk": "IyB0d28gaW1hZ2VzCi1yZWFkIGcucGdtIC1yZXNpemUgMngxISAtd3JpdGUgc21hbGwucGdtIC1kZWxldGUgMC0tMQpzbWFsbC5wZ20gXAogIC1mbG9wIC13cml0ZSBvdXQucGdtCg==",
+  "stack.mgk": "KCBnLnBnbSAtZmxvcCApIGsucGdtICthcHBlbmQgLWRlcHRoIDE2IC13cml0ZSBvdXQucGdtCg==",
+  "bad.mgk": "Zy5wZ20gLWRyYXcgJ2ltYWdlIG92ZXIgMCwwIDAsMCBrLnBnbScgLXdyaXRlIG91dC5wZ20K",
+  "used.mgk": "Zy5wZ20gLWZsb3AgLXdyaXRlIG9sZC5wZ20K",
+  "late.mgk": "Zy5wZ20gLWZsb3AgLXdyaXRlIGZpcnN0LnBnbQotY3JvcCAyeDIrNTArNTAgLXdyaXRlIG91dC5wZ20K",
+  "empty.mgk": "LWZsb3AgZy5wZ20gLXdyaXRlIG91dC5wZ20K",
+  "poster.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxyZXNpemUgZ2VvbWV0cnk9IjJ4MSEiLz48d3JpdGUgZmlsZW5hbWU9InNtYWxsLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPgo=",
+  "bad.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxib2d1cy8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT4K",
+  "used.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjx3cml0ZSBmaWxlbmFtZT0ib2xkLnBnbSIvPjwvaW1hZ2U+Cg==",
+  "png.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxmbG9wLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wbmciLz48L2ltYWdlPgo=",
+  "both.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJmaXJzdC5wZ20iLz48L2ltYWdlPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iay5wZ20iLz48ZmxvcC8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT48L2dyb3VwPgo=",
+  "late.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48d3JpdGUgZmlsZW5hbWU9ImZpcnN0LnBnbSIvPjwvaW1hZ2U+PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxjcm9wIGdlb21ldHJ5PSIyeDIrNTArNTAiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPjwvZ3JvdXA+Cg==",
+  "look.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxuZWdhdGUvPjxtb2R1bGF0ZSBmYWN0b3I9IjUwIi8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT4K",
+  "junk.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxyZXNpemUgZ2VvbWV0cnk9Imp1bmsiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPgo=",
+  "old.webp": "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAQAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQA="
+ },
+ "Cases": [
+  {
+   "ID": "imagemagick",
+   "Assertions": [
+    {
+     "Job": "convert",
+     "ID": "convert",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-dry-run",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-occupied",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "old.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-force",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "old.pgm",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-frame",
+     "Args": [
+      "convert",
+      "clip.gif",
+      "out.pgm",
+      "--frame",
+      "1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-background",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--extent",
+      "6x4",
+      "--background",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620340a3235350a003264960000c8dcf0ff0000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-fuzz",
+     "Args": [
+      "convert",
+      "edge.pgm",
+      "out.pgm",
+      "--trim",
+      "--fuzz",
+      "5",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 13,
+       "files": 1,
+       "width": 1,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3120320a3235350a645a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-auto-orient",
+     "Args": [
+      "convert",
+      "turned.tiff",
+      "out.pgm",
+      "--auto-orient",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 2,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220340a3235350ac800dc32f064ff96"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-deskew",
+     "Args": [
+      "convert",
+      "askew.pgm",
+      "out.pgm",
+      "--deskew",
+      "40",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 2038,
+       "files": 1,
+       "width": 45,
+       "height": 45,
+       "depth": 8,
+       "frames": 1,
+       "colors": 148,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a34352034350a3235350affffffffffffffffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-trim",
+     "Args": [
+      "convert",
+      "pad.pgm",
+      "out.pgm",
+      "--trim",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 15,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350a003c5a00"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-crop",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--crop",
+      "2x1+1+1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 13,
+       "files": 1,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350adcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-resize",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--resize",
+      "2x1!",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 13,
+       "files": 1,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350a77b9"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-rotate",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--rotate",
+      "90",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 2,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220340a3235350ac800dc32f064ff96"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-flip",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--flip",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350ac8dcf0ff00326496"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-flop",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--flop",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-transparent",
+     "Args": [
+      "convert",
+      "rgb.ppm",
+      "out.png",
+      "--transparent",
+      "red",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 332,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 2,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": true,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000020000000202030000000fd8e5"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-despeckle",
+     "Args": [
+      "convert",
+      "spot.pgm",
+      "out.pgm",
+      "--despeckle",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 47,
+       "files": 1,
+       "width": 6,
+       "height": 6,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620360a3235350a5e616262615e6163646463616264ef656362626465"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-blur",
+     "Args": [
+      "convert",
+      "big.pgm",
+      "out.pgm",
+      "--blur",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 75,
+       "files": 1,
+       "width": 8,
+       "height": 8,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820380a3235350a3c3c3c5d93b4b4b43c3c3c5d93b4b4b43c3c3c5d93"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-sharpen",
+     "Args": [
+      "convert",
+      "big.pgm",
+      "out.pgm",
+      "--sharpen",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 75,
+       "files": 1,
+       "width": 8,
+       "height": 8,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820380a3235350a3c3c3c21cfb4b4b43c3c3c21cfb4b4b43c3c3c21cf"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-normalize",
+     "Args": [
+      "convert",
+      "low.pgm",
+      "out.pgm",
+      "--normalize",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a0024496d92b6dbff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-auto-level",
+     "Args": [
+      "convert",
+      "low.pgm",
+      "out.pgm",
+      "--auto-level",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a0024496d92b6dbff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-equalize",
+     "Args": [
+      "convert",
+      "low.pgm",
+      "out.pgm",
+      "--equalize",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a204060809fbfdfff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-level",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--level",
+      "20%,80%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 5,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a000052a5f8ffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-brightness-contrast",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--brightness-contrast",
+      "20x0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 6,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a336597c9fbffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-gamma",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--gamma",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a0071a0c4e2edf7ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-modulate",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--modulate",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a0019324b646e7880"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-negate",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--negate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350affcd9b6937230f00"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-sepia",
+     "Args": [
+      "convert",
+      "rgb.ppm",
+      "out.ppm",
+      "--sepia",
+      "80",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 23,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220320a3235350a401e00f1c686160000ffffd9"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-grayscale",
+     "Args": [
+      "convert",
+      "rgb.ppm",
+      "out.ppm",
+      "--grayscale",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 23,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220320a3235350a363636b6b6b6121212ffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-threshold",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--threshold",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a000000ffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-monochrome",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--monochrome",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a000000ffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-posterize",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--posterize",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a000000ffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-colors",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--colors",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a323232d5d5d5d5d5"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-vignette",
+     "Args": [
+      "convert",
+      "ring.pgm",
+      "out.pgm",
+      "--vignette",
+      "0x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 47,
+       "files": 1,
+       "width": 6,
+       "height": 6,
+       "depth": 8,
+       "frames": 1,
+       "colors": 16,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620360a3235350afffefefefefefeb990808bfdfe905e4f55fbfe804f"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-border-color",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--border",
+      "1x1",
+      "--border-color",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620340a3235350a00000000000000003264960000c8dcf0ff00000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-border",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--border",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 9,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620340a3235350adfdfdfdfdfdfdf00326496dfdfc8dcf0ffdfdfdfdf"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-gravity",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--extent",
+      "6x4",
+      "--gravity",
+      "Center",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620340a3235350affffffffffffff00326496ffffc8dcf0ffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-extent",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--extent",
+      "6x4",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3620340a3235350a00326496ffffc8dcf0ffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-opaque",
+     "Args": [
+      "convert",
+      "clear.png",
+      "out.ppm",
+      "--opaque",
+      "--background",
+      "lime",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 23,
+       "files": 1,
+       "width": 4,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420310a3235350a00ff0000ff00ff0000ff0000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-strip",
+     "Args": [
+      "convert",
+      "note.pgm",
+      "out.pgm",
+      "--strip",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a01326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-depth",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--depth",
+      "16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 29,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a36353533350a0000323264649696c8c8dcdcf0f0ffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-quality",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.jpg",
+      "--quality",
+      "40",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 174,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 40,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe000104a46494600010100000100010000ffdb004300140e0f120f0d14"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-interlace",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.png",
+      "--interlace",
+      "Line",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 304,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000040000000208000000012dc412"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-avif",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.avif",
+      "--quality",
+      "90",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 288,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.avif": {
+        "Exists": true,
+        "Prefix": "0000001c6674797061766966000000006d696631617669666d696166000000d4"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-heic",
+     "Args": [
+      "convert",
+      "photo.avif",
+      "out.heic",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 452,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.heic": {
+        "Exists": true,
+        "Prefix": "0000001c6674797068656963000000006d696631686569636d69616600000168"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-jxl",
+     "Args": [
+      "convert",
+      "photo.heic",
+      "out.jxl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 62,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.jxl": {
+        "Exists": true,
+        "Prefix": "ff0a08f0010013880200c800b59fe0258ccdf6c22021e1ac616837e79f210695"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-from-jxl",
+     "Args": [
+      "convert",
+      "photo.jxl",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-animation",
+     "Args": [
+      "convert",
+      "clip.gif",
+      "out.webp",
+      "--resize",
+      "200%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 186,
+       "files": 1,
+       "width": 8,
+       "height": 4,
+       "depth": 8,
+       "frames": 2,
+       "colors": 30,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 20,
+       "loop": 4
+      },
+      "Files": {
+       "out.webp": {
+        "Exists": true,
+        "Prefix": "52494646b200000057454250565038580a00000002000000070000030000414e"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-moving-webp",
+     "Args": [
+      "convert",
+      "moving.webp",
+      "out.gif",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 147,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 10,
+       "loop": 0
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f00000ff000000000021ff0b4e45545343415045322e"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-ink",
+     "Args": [
+      "convert",
+      "ink.tiff",
+      "out.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 17,
+       "files": 1,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a3235350aff0000ff0000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-frames-refused",
+     "Args": [
+      "convert",
+      "clip.gif",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-damaged",
+     "Args": [
+      "convert",
+      "cut.jpg",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_IMAGE_INVALID"
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-damaged-avif",
+     "Args": [
+      "convert",
+      "cut.avif",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_IMAGE_INVALID"
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-crop-outside",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--crop",
+      "2x2+50+50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-color-unknown",
+     "Args": [
+      "convert",
+      "g.pgm",
+      "out.pgm",
+      "--extent",
+      "6x4",
+      "--background",
+      "nocolor",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "combine-row",
+     "ID": "combine-row",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "row",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 27,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a3235350a0032649696643200c8dcf0fffff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-row",
+     "ID": "combine-row-dry-run",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "row",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-row",
+     "ID": "combine-row-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "row",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-row",
+     "ID": "combine-row-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "row",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 27,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a3235350a0032649696643200c8dcf0fffff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-column",
+     "ID": "combine-column",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "column",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 27,
+       "files": 1,
+       "width": 4,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420340a3235350a00326496c8dcf0ff96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-column",
+     "ID": "combine-column-dry-run",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "column",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-column",
+     "ID": "combine-column-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "column",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-column",
+     "ID": "combine-column-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "column",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 27,
+       "files": 1,
+       "width": 4,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420340a3235350a00326496c8dcf0ff96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "stack",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a4b4b4b4be4e6e6e4"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack-dry-run",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "stack",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "stack",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "stack",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a4b4b4b4be4e6e6e4"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack-operator",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "stack",
+      "--operator",
+      "Max",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96646496fff0f0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-stack",
+     "ID": "combine-stack-sizes",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "s.pgm",
+      "--mode",
+      "stack",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "combine-flatten",
+     "ID": "combine-flatten",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "tiny.pgm",
+      "--mode",
+      "flatten",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00646496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-flatten",
+     "ID": "combine-flatten-dry-run",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "g.pgm",
+      "tiny.pgm",
+      "--mode",
+      "flatten",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-flatten",
+     "ID": "combine-flatten-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "tiny.pgm",
+      "--mode",
+      "flatten",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-flatten",
+     "ID": "combine-flatten-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "tiny.pgm",
+      "--mode",
+      "flatten",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00646496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-mosaic",
+     "ID": "combine-mosaic",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "tiny.pgm",
+      "g.pgm",
+      "--mode",
+      "mosaic",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-mosaic",
+     "ID": "combine-mosaic-dry-run",
+     "Args": [
+      "combine",
+      "out.pgm",
+      "tiny.pgm",
+      "g.pgm",
+      "--mode",
+      "mosaic",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-mosaic",
+     "ID": "combine-mosaic-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "tiny.pgm",
+      "g.pgm",
+      "--mode",
+      "mosaic",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-mosaic",
+     "ID": "combine-mosaic-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "tiny.pgm",
+      "g.pgm",
+      "--mode",
+      "mosaic",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-morph",
+     "ID": "combine-morph",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "morph",
+      "--steps",
+      "1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 238,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 3,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-morph",
+     "ID": "combine-morph-dry-run",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "morph",
+      "--steps",
+      "1",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 3,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-morph",
+     "ID": "combine-morph-occupied",
+     "Args": [
+      "combine",
+      "old.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "morph",
+      "--steps",
+      "1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.gif": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-morph",
+     "ID": "combine-morph-force",
+     "Args": [
+      "combine",
+      "old.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "morph",
+      "--steps",
+      "1",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 238,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 3,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-morph",
+     "ID": "combine-morph-steps",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "morph",
+      "--steps",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 333,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 4,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 171,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-dry-run",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-occupied",
+     "Args": [
+      "combine",
+      "old.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.gif": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-force",
+     "Args": [
+      "combine",
+      "old.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 171,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-delay",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--delay",
+      "20",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 171,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 20,
+       "loop": 0
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-loop",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "k.pgm",
+      "--mode",
+      "sequence",
+      "--loop",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 171,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 3
+      },
+      "Files": {
+       "out.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-sizes",
+     "Args": [
+      "combine",
+      "out.gif",
+      "g.pgm",
+      "s.pgm",
+      "--mode",
+      "sequence",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "combine-channels",
+     "ID": "combine-channels",
+     "Args": [
+      "combine",
+      "out.ppm",
+      "g.pgm",
+      "k.pgm",
+      "low.pgm",
+      "--mode",
+      "channels",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a00966432646e643278960082c8ff8cdcf096f0dca0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-channels",
+     "ID": "combine-channels-dry-run",
+     "Args": [
+      "combine",
+      "out.ppm",
+      "g.pgm",
+      "k.pgm",
+      "low.pgm",
+      "--mode",
+      "channels",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-channels",
+     "ID": "combine-channels-occupied",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "low.pgm",
+      "--mode",
+      "channels",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-channels",
+     "ID": "combine-channels-force",
+     "Args": [
+      "combine",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "low.pgm",
+      "--mode",
+      "channels",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a725a4229ebe5dcd2"
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames",
+     "Args": [
+      "split",
+      "clip.gif",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 130,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "clip-0.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       },
+       "clip-1.gif": {
+        "Exists": true,
+        "Prefix": "47494638396104000200f20700000000323232646464969696c8c8c8dcdcdcf0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames-format",
+     "Args": [
+      "split",
+      "clip.gif",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 38,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "clip-0.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       },
+       "clip-1.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames-dry-run",
+     "Args": [
+      "split",
+      "clip.gif",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "clip-0.pgm": {
+        "Exists": false
+       },
+       "clip-1.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames-occupied",
+     "Args": [
+      "split",
+      "old.webp",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old-0.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames-force",
+     "Args": [
+      "split",
+      "old.webp",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 38,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old-0.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a3636363636363636"
+       },
+       "old-1.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a3636363636363636"
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-channels",
+     "ID": "split-channels",
+     "Args": [
+      "split",
+      "rgb.ppm",
+      "--by",
+      "channels",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 3,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "rgb-red.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350aff0000ff"
+       },
+       "rgb-green.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350a00ff00ff"
+       },
+       "rgb-blue.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350a0000ffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-channels",
+     "ID": "split-channels-dry-run",
+     "Args": [
+      "split",
+      "rgb.ppm",
+      "--by",
+      "channels",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "rgb-red.pgm": {
+        "Exists": false
+       },
+       "rgb-green.pgm": {
+        "Exists": false
+       },
+       "rgb-blue.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-channels",
+     "ID": "split-channels-alpha",
+     "Args": [
+      "split",
+      "clear.png",
+      "--by",
+      "channels",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 60,
+       "files": 4,
+       "width": 4,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "clear-red.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420310a3235350affffffff"
+       },
+       "clear-green.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420310a3235350a00000000"
+       },
+       "clear-blue.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420310a3235350a00000000"
+       },
+       "clear-alpha.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420310a3235350a0000ffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create",
+     "Args": [
+      "create",
+      "out.pgm",
+      "--size",
+      "3x2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 25,
+       "files": 1,
+       "width": 3,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3320320a36353533350affffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-dry-run",
+     "Args": [
+      "create",
+      "out.pgm",
+      "--size",
+      "3x2",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 3,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-occupied",
+     "Args": [
+      "create",
+      "old.pgm",
+      "--size",
+      "3x2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-force",
+     "Args": [
+      "create",
+      "old.pgm",
+      "--size",
+      "3x2",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 25,
+       "files": 1,
+       "width": 3,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3320320a36353533350affffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-color",
+     "Args": [
+      "create",
+      "out.pgm",
+      "--size",
+      "3x2",
+      "--color",
+      "gray50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 25,
+       "files": 1,
+       "width": 3,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3320320a36353533350a7f7f7f7f7f7f7f7f7f7f7f7f"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-to",
+     "Args": [
+      "create",
+      "out.ppm",
+      "--size",
+      "1x3",
+      "--color",
+      "red",
+      "--to",
+      "blue",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 31,
+       "files": 1,
+       "width": 1,
+       "height": 3,
+       "depth": 16,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3120330a36353533350affff0000000080000000800000000000ffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-color-unknown",
+     "Args": [
+      "create",
+      "out.pgm",
+      "--size",
+      "3x2",
+      "--color",
+      "nocolor",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "out.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a181818d6d6d6e0e0e0eaeaeaf4f4f4f8f8f8fcfcfc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-dry-run",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "out.ppm",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-occupied",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "old.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-force",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "old.pgm",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a18d6e0eaf4f8fcff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-fuzz",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "out.ppm",
+      "--fuzz",
+      "5",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350accccccd6d6d6e0e0e0eaeaeaf4f4f4f8f8f8fcfcfc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-highlight-color",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "out.ppm",
+      "--highlight-color",
+      "lime",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000d6d6d6e0e0e0eaeaeaf4f4f4f8f8f8fcfcfc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-lowlight-color",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "near.pgm",
+      "out.ppm",
+      "--lowlight-color",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a181818000000000000000000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "difference",
+     "ID": "difference-sizes",
+     "Args": [
+      "difference",
+      "g.pgm",
+      "s.pgm",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-dry-run",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-occupied",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "old.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-force",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "old.pgm",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-compose",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--compose",
+      "Difference",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 7,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96003200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-gravity",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--gravity",
+      "SouthEast",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 6,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff00064"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-offset",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--offset",
+      "+1+1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 6,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200ff0064c8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-dissolve",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--dissolve",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a4b643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-tile",
+     "Args": [
+      "composite",
+      "tiny.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--tile",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a0064006400640064"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-mask",
+     "Args": [
+      "composite",
+      "g.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--mask",
+      "low.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a5b4e4a4ce1e4e9ed"
+       }
+      }
+     }
+    },
+    {
+     "Job": "composite",
+     "ID": "composite-mask-size",
+     "Args": [
+      "composite",
+      "g.pgm",
+      "k.pgm",
+      "out.pgm",
+      "--mask",
+      "s.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+0+0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a36353533350a00003232646496969696646432320000c8c8dc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-dry-run",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+0+0",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-occupied",
+     "Args": [
+      "montage",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+0+0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-force",
+     "Args": [
+      "montage",
+      "old.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+0+0",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a36353533350a00003232646496969696646432320000c8c8dc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-tile",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+0+0",
+      "--tile",
+      "1x2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 4,
+       "height": 4,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420340a36353533350a0000323264649696c8c8dcdcf0f0ffff969664"
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-geometry",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+1+1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 110,
+       "files": 1,
+       "width": 12,
+       "height": 4,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a313220340a36353533350affffffffffffffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-background",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+1+1",
+      "--background",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 110,
+       "files": 1,
+       "width": 12,
+       "height": 4,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a313220340a36353533350a000000000000000000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "montage",
+     "ID": "montage-arrangement",
+     "Args": [
+      "montage",
+      "out.pgm",
+      "g.pgm",
+      "k.pgm",
+      "--geometry",
+      "4x2+1+1",
+      "--arrangement",
+      "Concatenate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a36353533350a00003232646496969696646432320000c8c8dc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "k.pgm",
+      "--in-place",
+      "--force",
+      "--flop",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 38,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       },
+       "k.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-dry-run",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "k.pgm",
+      "--in-place",
+      "--force",
+      "--flop",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": true
+      },
+      "Files": {
+       "g.pgm": {
+        "Exists": true,
+        "Same": true
+       },
+       "k.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-occupied",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "k.pgm",
+      "--in-place",
+      "--flop",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "g.pgm": {
+        "Exists": true,
+        "Same": true
+       },
+       "k.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-output-dir",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "k.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--flop",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 70,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a969696646464323232000000fffffff0f0f0dcdcdc"
+       },
+       "k.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000323232646464969696c8c8c8dcdcdcf0f0f0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-format",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "pbm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 9,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 1,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.pbm": {
+        "Exists": true,
+        "Prefix": "50340a3420320ae000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-background",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--extent",
+      "6x4",
+      "--background",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 83,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620340a3235350a000000323232646464969696000000000000c8c8c8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-fuzz",
+     "Args": [
+      "mogrify",
+      "edge.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--trim",
+      "--fuzz",
+      "5",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 17,
+       "files": 1,
+       "width": 1,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "edge.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3120320a3235350a6464645a5a5a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-auto-orient",
+     "Args": [
+      "mogrify",
+      "turned.tiff",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--auto-orient",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 2,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "turned.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220340a3235350ac800dc32f064ff96"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-deskew",
+     "Args": [
+      "mogrify",
+      "askew.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--deskew",
+      "40",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 6088,
+       "files": 1,
+       "width": 45,
+       "height": 45,
+       "depth": 8,
+       "frames": 1,
+       "colors": 148,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "askew.ppm": {
+        "Exists": true,
+        "Prefix": "50360a34352034350a3235350affffffffffffffffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-trim",
+     "Args": [
+      "mogrify",
+      "pad.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--trim",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 23,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 3,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "pad.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220320a3235350a0000003c3c3c5a5a5a000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-crop",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--crop",
+      "2x1+1+1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 17,
+       "files": 1,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a3235350adcdcdcf0f0f0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-resize",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--resize",
+      "2x1!",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 17,
+       "files": 1,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a3235350a777777b9b9b9"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-rotate",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--rotate",
+      "90",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 2,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220340a3235350ac8c8c8000000dcdcdc323232f0f0f0646464ffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-flip",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--flip",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350ac8c8c8dcdcdcf0f0f0ffffff000000323232646464"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-flop",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--flop",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a969696646464323232000000fffffff0f0f0dcdcdc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-transparent",
+     "Args": [
+      "mogrify",
+      "rgb.ppm",
+      "--output-dir",
+      ".",
+      "--format",
+      "png",
+      "--transparent",
+      "red",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 332,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 2,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": true,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "rgb.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000020000000202030000000fd8e5"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-despeckle",
+     "Args": [
+      "mogrify",
+      "spot.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--despeckle",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 119,
+       "files": 1,
+       "width": 6,
+       "height": 6,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "spot.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620360a3235350a5e5e5e6161616262626262626161615e5e5e616161"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-blur",
+     "Args": [
+      "mogrify",
+      "big.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--blur",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 203,
+       "files": 1,
+       "width": 8,
+       "height": 8,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "big.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3820380a3235350a3c3c3c3c3c3c3c3c3c5d5d5d939393b4b4b4b4b4b4"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-sharpen",
+     "Args": [
+      "mogrify",
+      "big.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--sharpen",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 203,
+       "files": 1,
+       "width": 8,
+       "height": 8,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "big.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3820380a3235350a3c3c3c3c3c3c3c3c3c212121cfcfcfb4b4b4b4b4b4"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-normalize",
+     "Args": [
+      "mogrify",
+      "low.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--normalize",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "low.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a0000002424244949496d6d6d929292b6b6b6dbdbdb"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-auto-level",
+     "Args": [
+      "mogrify",
+      "low.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--auto-level",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "low.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a0000002424244949496d6d6d929292b6b6b6dbdbdb"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-equalize",
+     "Args": [
+      "mogrify",
+      "low.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--equalize",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "low.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a2020204040406060608080809f9f9fbfbfbfdfdfdf"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-level",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--level",
+      "20%,80%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 5,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000000000525252a5a5a5f8f8f8ffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-brightness-contrast",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--brightness-contrast",
+      "20x0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 6,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a333333656565979797c9c9c9fbfbfbffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-gamma",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--gamma",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000717171a0a0a0c4c4c4e2e2e2edededf7f7f7"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-modulate",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--modulate",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a0000001919193232324b4b4b6464646e6e6e787878"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-negate",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--negate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350affffffcdcdcd9b9b9b6969693737372323230f0f0f"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-sepia",
+     "Args": [
+      "mogrify",
+      "rgb.ppm",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--sepia",
+      "80",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 15,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "rgb.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350a23cb05fc"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-grayscale",
+     "Args": [
+      "mogrify",
+      "rgb.ppm",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--grayscale",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 15,
+       "files": 1,
+       "width": 2,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 4,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "rgb.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220320a3235350a36b612ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-threshold",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--threshold",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000000000000000ffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-monochrome",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--monochrome",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000000000000000ffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-posterize",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--posterize",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a000000000000000000ffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-colors",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--colors",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a323232323232323232d5d5d5d5d5d5d5d5d5d5d5d5"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-vignette",
+     "Args": [
+      "mogrify",
+      "ring.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--vignette",
+      "0x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 119,
+       "files": 1,
+       "width": 6,
+       "height": 6,
+       "depth": 8,
+       "frames": 1,
+       "colors": 16,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "ring.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620360a3235350afffffffefefefefefefefefefefefefefefefefefe"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-border-color",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--border",
+      "1x1",
+      "--border-color",
+      "black",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 83,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620340a3235350a000000000000000000000000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-border",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--border",
+      "1x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 83,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 9,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620340a3235350adfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdfdf"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-gravity",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--extent",
+      "6x4",
+      "--gravity",
+      "Center",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 83,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620340a3235350affffffffffffffffffffffffffffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-extent",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--extent",
+      "6x4",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 83,
+       "files": 1,
+       "width": 6,
+       "height": 4,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3620340a3235350a000000323232646464969696ffffffffffffc8c8c8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-opaque",
+     "Args": [
+      "mogrify",
+      "clear.png",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--opaque",
+      "--background",
+      "lime",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 23,
+       "files": 1,
+       "width": 4,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "clear.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420310a3235350a00ff0000ff00ff0000ff0000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-strip",
+     "Args": [
+      "mogrify",
+      "note.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--strip",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 35,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "note.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350a010101323232646464969696c8c8c8dcdcdcf0f0f0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-depth",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--depth",
+      "16",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 61,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a36353533350a00000000000032323232323264646464646496"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-quality",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "jpg",
+      "--quality",
+      "40",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 174,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 40,
+       "alpha": false,
+       "lossless": false,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ffe000104a46494600010100000100010000ffdb004300140e0f120f0d14"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-interlace",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "--output-dir",
+      ".",
+      "--format",
+      "png",
+      "--interlace",
+      "Line",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 304,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "g.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000040000000208000000012dc412"
+       }
+      }
+     }
+    },
+    {
+     "Job": "mogrify",
+     "ID": "mogrify-late",
+     "Args": [
+      "mogrify",
+      "g.pgm",
+      "cut.jpg",
+      "--output-dir",
+      ".",
+      "--format",
+      "ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_IMAGE_INVALID"
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script",
+     "Args": [
+      "script",
+      "jobs.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 26,
+       "files": 2,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "small.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350a77b9"
+       },
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350ab977"
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-dry-run",
+     "Args": [
+      "script",
+      "jobs.mgk",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "small.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-occupied",
+     "Args": [
+      "script",
+      "used.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-force",
+     "Args": [
+      "script",
+      "used.mgk",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-refused",
+     "Args": [
+      "script",
+      "bad.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SCRIPT_INVALID"
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-late",
+     "Args": [
+      "script",
+      "late.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-stack",
+     "Args": [
+      "script",
+      "stack.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 45,
+       "files": 1,
+       "width": 8,
+       "height": 2,
+       "depth": 16,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820320a36353533350a96966464323200009696646432320000fffff0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-no-image",
+     "Args": [
+      "script",
+      "empty.mgk",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure",
+     "Args": [
+      "conjure",
+      "poster.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 26,
+       "files": 2,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "small.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350a77b9"
+       },
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3220310a3235350ab977"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-dry-run",
+     "Args": [
+      "conjure",
+      "poster.msl",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "width": 2,
+       "height": 1,
+       "depth": 8,
+       "frames": 1,
+       "colors": 2,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0,
+       "overwrite": false
+      },
+      "Files": {
+       "small.pgm": {
+        "Exists": false
+       },
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-occupied",
+     "Args": [
+      "conjure",
+      "used.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-force",
+     "Args": [
+      "conjure",
+      "used.msl",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "old.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-refused",
+     "Args": [
+      "conjure",
+      "bad.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SCRIPT_INVALID"
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-late",
+     "Args": [
+      "conjure",
+      "late.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-group",
+     "Args": [
+      "conjure",
+      "both.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 38,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "first.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a96643200fff0dcc8"
+       },
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a00326496c8dcf0ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-png",
+     "Args": [
+      "conjure",
+      "png.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 302,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000040000000208000000005ac322"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-look",
+     "Args": [
+      "conjure",
+      "look.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 19,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false,
+       "lossless": true,
+       "delay": 0,
+       "loop": 0
+      },
+      "Files": {
+       "out.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3420320a3235350a80674e351c120800"
+       }
+      }
+     }
+    },
+    {
+     "Job": "conjure",
+     "ID": "conjure-junk",
+     "Args": [
+      "conjure",
+      "junk.msl",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SCRIPT_INVALID"
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 12,
+       "bytes": 12,
+       "width": 2,
+       "height": 2
+      },
+      "Files": {
+       "out.raw": {
+        "Exists": true,
+        "Prefix": "ff000000ff000000ffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-dry-run",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes": 12,
+       "width": 2,
+       "height": 2,
+       "overwrite": false
+      },
+      "Files": {
+       "out.raw": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-occupied",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "old.raw",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.raw": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-force",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "old.raw",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 12,
+       "bytes": 12,
+       "width": 2,
+       "height": 2
+      },
+      "Files": {
+       "old.raw": {
+        "Exists": true,
+        "Prefix": "ff000000ff000000ffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-map",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--map",
+      "bgr",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 12,
+       "bytes": 12,
+       "width": 2,
+       "height": 2
+      },
+      "Files": {
+       "out.raw": {
+        "Exists": true,
+        "Prefix": "0000ff00ff00ff0000ffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-storage",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--storage",
+      "short",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 24,
+       "bytes": 24,
+       "width": 2,
+       "height": 2
+      },
+      "Files": {
+       "out.raw": {
+        "Exists": true,
+        "Prefix": "ffff000000000000ffff000000000000ffffffffffffffff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-region",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--region",
+      "1x1+1+0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 3,
+       "bytes": 3,
+       "width": 1,
+       "height": 1
+      },
+      "Files": {
+       "out.raw": {
+        "Exists": true,
+        "Prefix": "00ff00"
+       }
+      }
+     }
+    },
+    {
+     "Job": "stream",
+     "ID": "stream-outside",
+     "Args": [
+      "stream",
+      "rgb.ppm",
+      "out.raw",
+      "--region",
+      "2x2+1+0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "identify",
+     "ID": "identify",
+     "Args": [
+      "identify",
+      "g.pgm",
+      "clip.gif",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes": 19,
+       "files": 2,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false
+      }
+     }
+    },
+    {
+     "Job": "identify",
+     "ID": "identify-animation",
+     "Args": [
+      "identify",
+      "moving.webp",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes": 140,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 2,
+       "colors": 1,
+       "quality": 0,
+       "alpha": false
+      }
+     }
+    },
+    {
+     "Job": "identify",
+     "ID": "identify-avif",
+     "Args": [
+      "identify",
+      "photo.avif",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes": 287,
+       "files": 1,
+       "width": 4,
+       "height": 2,
+       "depth": 8,
+       "frames": 1,
+       "colors": 8,
+       "quality": 0,
+       "alpha": false
+      }
+     }
+    },
+    {
+     "Job": "identify",
+     "ID": "identify-damaged",
+     "Args": [
+      "identify",
+      "g.pgm",
+      "cut.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_IMAGE_INVALID"
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare",
+     "Args": [
+      "compare",
+      "zero.pgm",
+      "half.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "identical": false,
+       "total": 46340.2429050604,
+       "normalized": 0.707106781186548
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-metric",
+     "Args": [
+      "compare",
+      "zero.pgm",
+      "half.pgm",
+      "--metric",
+      "MAE",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "identical": false,
+       "total": 32767.5,
+       "normalized": 0.5
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-fuzz",
+     "Args": [
+      "compare",
+      "g.pgm",
+      "near.pgm",
+      "--metric",
+      "AE",
+      "--fuzz",
+      "5",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "identical": false,
+       "total": 0,
+       "normalized": 0
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-identical",
+     "Args": [
+      "compare",
+      "g.pgm",
+      "pic.pgm",
+      "--metric",
+      "SSIM",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "identical": true,
+       "total": 0,
+       "normalized": 0
+      }
+     }
+    },
+    {
+     "Job": "compare",
+     "ID": "compare-sizes",
+     "Args": [
+      "compare",
+      "g.pgm",
+      "s.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "find",
+     "ID": "find",
+     "Args": [
+      "find",
+      "k.pgm",
+      "part.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1,
+       "found": true,
+       "exact": true,
+       "x": 0,
+       "y": 0,
+       "total": 0,
+       "normalized": 0
+      }
+     }
+    },
+    {
+     "Job": "find",
+     "ID": "find-metric",
+     "Args": [
+      "find",
+      "k.pgm",
+      "off.pgm",
+      "--metric",
+      "MSE",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1,
+       "found": true,
+       "exact": false,
+       "x": 0,
+       "y": 0,
+       "total": 100.78431372549,
+       "normalized": 0.00153787004998078
+      }
+     }
+    },
+    {
+     "Job": "find",
+     "ID": "find-large",
+     "Args": [
+      "find",
+      "part.pgm",
+      "k.pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SIZE_MISMATCH"
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark",
+     "Args": [
+      "benchmark",
+      "big.pgm",
+      "--iterations",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 8,
+       "height": 8,
+       "iterations": 2
+      }
+     }
+    },
+    {
+     "Job": "benchmark",
+     "ID": "benchmark-resize",
+     "Args": [
+      "benchmark",
+      "big.pgm",
+      "--iterations",
+      "2",
+      "--resize",
+      "50%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 4,
+       "height": 4,
+       "iterations": 2
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list",
+     "Args": [
+      "list",
+      "color",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "count": 678
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-compose",
+     "Args": [
+      "list",
+      "compose",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "count": 79
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-format",
+     "Args": [
+      "list",
+      "format",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "count": 277
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

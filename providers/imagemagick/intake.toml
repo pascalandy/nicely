@@ -1,0 +1,170 @@
+# Intake record for ImageMagick 7.1.2-36.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: ImageMagick 7 installs one executable, magick, whose first argument can name a tool. pacman and Homebrew name the package imagemagick."
+source = "sources/magick-help.txt and docs/tool-graph/graph.toml"
+revision = "ImageMagick 7.1.2-36"
+read = "the usage lines, and the install commands of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Tools: animate, compare, composite, conjure, display, identify, import, mogrify, montage, and stream. animate, display, and import need an X server and a person, so they are out of scope as interactive. Help, usage, and version are upkeep."
+source = "sources/magick-help.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the help of each tool"
+
+[[facts]]
+kind = "sourced"
+statement = "Flag-selected jobs of magick: it joins images with -append, +append, -evaluate-sequence, -flatten, -mosaic, -morph, -adjoin, or -combine. It splits them with +adjoin or -separate, and also runs -size, -script, -bench, and -list. compare also draws the changes, and finds a part with -subimage-search."
+source = "sources/magick-help.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the image operators and settings of magick, and the help of compare"
+
+[[facts]]
+kind = "sourced"
+statement = "magick convert prints that the convert command is deprecated. The client calls magick without it."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run of magick convert"
+
+[[facts]]
+kind = "sourced"
+statement = "A file name can hold a format before a colon or a frame in brackets. So the client copies each input to a private name and always names its format."
+source = "sources/magick-help.txt and sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the last paragraph of the help of magick, and the run on a frame in brackets"
+
+[[facts]]
+kind = "sourced"
+statement = "Variables and files in the home folder change the configuration, the fonts, and the precision of magick. The client clears those variables and gives a private home folder. Limits can restrict the security policy, but cannot relax it."
+source = "sources/magick-docs.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the list of variables"
+
+[[facts]]
+kind = "sourced"
+statement = "magick reads an empty limit as zero, and then opens no image. So the client keeps the limits of the caller."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run with an empty MAGICK_WIDTH_LIMIT"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: magick exits 0 after a crop outside the image, a trim without edges, an unknown color, or a missing format. The client takes any text on stderr as a failure and decodes each result."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the operations that fail with exit 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: conjure exits 1 after a success, and ignores a damaged geometry. The client reads its stderr, decodes each result, and accepts only checked elements."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs of conjure"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: compare exits 1 for images that differ, and for SSIM and NCC of identical images too. The client compares the pixel signatures to tell whether two images are identical."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs of compare on one image"
+
+[[facts]]
+kind = "sourced"
+statement = "compare measures images of different sizes without a message. The client refuses them. With -subimage-search, it can name a place where the part leaves the image, and the client then reports that it found none."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run on C.miff, and the last run of -subimage-search"
+
+[[facts]]
+kind = "sourced"
+statement = "stream writes an empty file with exit 0 for a region outside the image. The client checks the region and the exact size of the file."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run of stream"
+
+[[facts]]
+kind = "sourced"
+statement = "One text on stderr is harmless: libpng names a damaged color profile (iCCP) and still decodes every pixel."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run on icc.png"
+
+[[facts]]
+kind = "sourced"
+statement = "Refusals of a request: unrecognized color, geometry does not contain image, negative or zero image size, no encode delegate, no images found for operation, and no images for write."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs that print them"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: -bench prints one text line per number of threads on stderr, compare prints its numbers on stderr, and -list prints tables. The client parses them, and any other shape is a RUNTIME error."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs of -bench and compare"
+
+[[facts]]
+kind = "sourced"
+statement = "montage prints the label that an image holds under its tile, also with +label. The client removes the label first, so a montage needs no font."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs of montage"
+
+[[facts]]
+kind = "sourced"
+statement = "This build works with HDRI: an exact result can hold fractions, which a 16-bit file rounds. The client compares whole 16-bit values before it reports whether a file is lossless."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the signatures of h.miff, h.png, and h.pam"
+
+[[facts]]
+kind = "sourced"
+statement = "identify tells CMYK images by their color space. The client turns each image that is neither sRGB nor gray into sRGB first, and drops its ink profile."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the run on ink.jpg"
+
+[[facts]]
+kind = "sourced"
+statement = "magick writes and reads every frame of an animated WebP file, and also AVIF, HEIC, and JPEG XL images when its build holds them."
+source = "sources/magick-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the last runs"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the options: the provider exposes the options that the inventory lists. It leaves out text and drawing (such as -annotate, -draw, and -font), most effects, color science, Fourier and morphology operators, and encryption (-encipher). It also leaves out the analysis reports, the resource and debug options, and the network cache server. Several of them read other files, need fonts of the machine, or start other programs."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the formats: the provider reads and writes PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, and PNM. magick knows over 200 formats, and reads some through a delegate program, a script, or the network."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the scripts: a magick script holds the options that the skill lists, and an MSL script holds the elements that the skill lists."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply to a local program that writes files."
+
+[[experiments]]
+command = "magick MIFF:A.miff -crop 2x2+50+50 MIFF:e.miff"
+result = "exit 0; geometry does not contain image"
+
+[[experiments]]
+command = "magick conjure MSL:ok.msl"
+result = "exit 1 without a message, and the file is complete"
+
+[[experiments]]
+command = "magick compare -metric SSIM MIFF:A.miff MIFF:A.miff null:"
+result = "exit 1; 0 (0), for one image compared with itself"
+
+[[experiments]]
+command = "magick stream -map rgb -storage-type char -extract 2x2+100+1 MIFF:A.miff out.raw"
+result = "exit 0, and an empty file"
+
+[[experiments]]
+command = "MAGICK_WIDTH_LIMIT= magick a.png MIFF:e.miff"
+result = "exit 1; Image width exceeds user limit"

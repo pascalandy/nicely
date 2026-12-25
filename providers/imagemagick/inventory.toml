@@ -1,0 +1,1788 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "imagemagick"
+executable = "magick"
+public_name = "imagemagick"
+version = "7.1.2-36"
+
+[[sources]]
+id = "magick-help"
+kind = "help"
+revision = "7.1.2-36"
+location = "sources/magick-help.txt"
+sha256 = "caab389a6c2194f88497a0e645230ab65809cff9e99c9416ae106220c6cf7547"
+items = [
+  "convert",
+  "convert-background",
+  "convert-fuzz",
+  "convert-auto-orient",
+  "convert-deskew",
+  "convert-trim",
+  "convert-crop",
+  "convert-resize",
+  "convert-rotate",
+  "convert-flip",
+  "convert-flop",
+  "convert-transparent",
+  "convert-despeckle",
+  "convert-blur",
+  "convert-sharpen",
+  "convert-normalize",
+  "convert-auto-level",
+  "convert-equalize",
+  "convert-level",
+  "convert-brightness-contrast",
+  "convert-gamma",
+  "convert-modulate",
+  "convert-negate",
+  "convert-sepia",
+  "convert-grayscale",
+  "convert-threshold",
+  "convert-monochrome",
+  "convert-posterize",
+  "convert-colors",
+  "convert-vignette",
+  "convert-border-color",
+  "convert-border",
+  "convert-gravity",
+  "convert-extent",
+  "convert-opaque",
+  "convert-strip",
+  "convert-depth",
+  "convert-quality",
+  "convert-interlace",
+  "combine-row",
+  "combine-column",
+  "combine-stack",
+  "combine-stack-operator",
+  "combine-flatten",
+  "combine-mosaic",
+  "combine-morph",
+  "combine-morph-steps",
+  "combine-sequence",
+  "combine-sequence-delay",
+  "combine-sequence-loop",
+  "combine-channels",
+  "split-frames",
+  "split-channels",
+  "create",
+  "difference",
+  "difference-fuzz",
+  "difference-highlight-color",
+  "difference-lowlight-color",
+  "composite",
+  "composite-compose",
+  "composite-gravity",
+  "composite-offset",
+  "composite-dissolve",
+  "composite-mask",
+  "composite-tile",
+  "montage",
+  "montage-tile",
+  "montage-geometry",
+  "montage-background",
+  "montage-arrangement",
+  "mogrify",
+  "mogrify-output-dir",
+  "mogrify-format",
+  "mogrify-background",
+  "mogrify-fuzz",
+  "mogrify-auto-orient",
+  "mogrify-deskew",
+  "mogrify-trim",
+  "mogrify-crop",
+  "mogrify-resize",
+  "mogrify-rotate",
+  "mogrify-flip",
+  "mogrify-flop",
+  "mogrify-transparent",
+  "mogrify-despeckle",
+  "mogrify-blur",
+  "mogrify-sharpen",
+  "mogrify-normalize",
+  "mogrify-auto-level",
+  "mogrify-equalize",
+  "mogrify-level",
+  "mogrify-brightness-contrast",
+  "mogrify-gamma",
+  "mogrify-modulate",
+  "mogrify-negate",
+  "mogrify-sepia",
+  "mogrify-grayscale",
+  "mogrify-threshold",
+  "mogrify-monochrome",
+  "mogrify-posterize",
+  "mogrify-colors",
+  "mogrify-vignette",
+  "mogrify-border-color",
+  "mogrify-border",
+  "mogrify-gravity",
+  "mogrify-extent",
+  "mogrify-opaque",
+  "mogrify-strip",
+  "mogrify-depth",
+  "mogrify-quality",
+  "mogrify-interlace",
+  "script",
+  "conjure",
+  "stream",
+  "stream-map",
+  "stream-storage",
+  "stream-region",
+  "identify",
+  "compare",
+  "compare-metric",
+  "compare-fuzz",
+  "find",
+  "find-metric",
+  "benchmark",
+  "benchmark-resize",
+  "list",
+  "animate",
+  "display",
+  "import",
+  "show-help",
+  "show-usage",
+  "show-version",
+]
+
+[[sources]]
+id = "magick-manual"
+kind = "manual"
+revision = "7.1.2-36"
+location = "sources/magick-manual.txt"
+sha256 = "c5a79c656722cc8f04c91060a59a498eece3d6c0988c45920f4d81ea1459435f"
+items = [
+  "split-frames-format",
+]
+
+[[sources]]
+id = "magick-docs"
+kind = "docs"
+revision = "7.1.2-36"
+location = "sources/magick-docs.txt"
+sha256 = "389e66f0751cded37dcbcb720ad9d3a48c42f1ac7ec79d1c9224e9086bab5c51"
+items = [
+  "create-color",
+  "create-to",
+]
+
+[[sources]]
+id = "magick-experiments"
+kind = "docs"
+revision = "7.1.2-36"
+location = "sources/magick-experiments.txt"
+sha256 = "6a5c449bf372262824dc133feff0ae6497cf2d77ea991aebab8eefb2786c0545"
+items = [
+  "convert-frame",
+  "convert-legacy",
+]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-row"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-column"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-stack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-flatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-mosaic"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-morph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-sequence"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine-channels"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-frames"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-channels"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "difference"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "composite"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "montage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mogrify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "conjure"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stream"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "identify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "find"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "animate"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "display"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "convert-legacy"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "convert-frame"
+source_id = "magick-experiments"
+kind = "example"
+source = "magick"
+flags = ["file[1]"]
+target = "parameter"
+job = "convert"
+name = "frame"
+assertion = "convert-frame"
+
+[[coverage]]
+id = "convert-background"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-background"]
+target = "parameter"
+job = "convert"
+name = "background"
+assertion = "convert-background"
+
+[[coverage]]
+id = "convert-fuzz"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-fuzz"]
+target = "parameter"
+job = "convert"
+name = "fuzz"
+assertion = "convert-fuzz"
+
+[[coverage]]
+id = "convert-auto-orient"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-auto-orient"]
+target = "parameter"
+job = "convert"
+name = "auto-orient"
+assertion = "convert-auto-orient"
+
+[[coverage]]
+id = "convert-deskew"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-deskew"]
+target = "parameter"
+job = "convert"
+name = "deskew"
+assertion = "convert-deskew"
+
+[[coverage]]
+id = "convert-trim"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-trim"]
+target = "parameter"
+job = "convert"
+name = "trim"
+assertion = "convert-trim"
+
+[[coverage]]
+id = "convert-crop"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-crop"]
+target = "parameter"
+job = "convert"
+name = "crop"
+assertion = "convert-crop"
+
+[[coverage]]
+id = "convert-resize"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-resize"]
+target = "parameter"
+job = "convert"
+name = "resize"
+assertion = "convert-resize"
+
+[[coverage]]
+id = "convert-rotate"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-rotate"]
+target = "parameter"
+job = "convert"
+name = "rotate"
+assertion = "convert-rotate"
+
+[[coverage]]
+id = "convert-flip"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-flip"]
+target = "parameter"
+job = "convert"
+name = "flip"
+assertion = "convert-flip"
+
+[[coverage]]
+id = "convert-flop"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-flop"]
+target = "parameter"
+job = "convert"
+name = "flop"
+assertion = "convert-flop"
+
+[[coverage]]
+id = "convert-transparent"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-transparent"]
+target = "parameter"
+job = "convert"
+name = "transparent"
+assertion = "convert-transparent"
+
+[[coverage]]
+id = "convert-despeckle"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-despeckle"]
+target = "parameter"
+job = "convert"
+name = "despeckle"
+assertion = "convert-despeckle"
+
+[[coverage]]
+id = "convert-blur"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-blur"]
+target = "parameter"
+job = "convert"
+name = "blur"
+assertion = "convert-blur"
+
+[[coverage]]
+id = "convert-sharpen"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-sharpen"]
+target = "parameter"
+job = "convert"
+name = "sharpen"
+assertion = "convert-sharpen"
+
+[[coverage]]
+id = "convert-normalize"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-normalize"]
+target = "parameter"
+job = "convert"
+name = "normalize"
+assertion = "convert-normalize"
+
+[[coverage]]
+id = "convert-auto-level"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-auto-level"]
+target = "parameter"
+job = "convert"
+name = "auto-level"
+assertion = "convert-auto-level"
+
+[[coverage]]
+id = "convert-equalize"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-equalize"]
+target = "parameter"
+job = "convert"
+name = "equalize"
+assertion = "convert-equalize"
+
+[[coverage]]
+id = "convert-level"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-level"]
+target = "parameter"
+job = "convert"
+name = "level"
+assertion = "convert-level"
+
+[[coverage]]
+id = "convert-brightness-contrast"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-brightness-contrast"]
+target = "parameter"
+job = "convert"
+name = "brightness-contrast"
+assertion = "convert-brightness-contrast"
+
+[[coverage]]
+id = "convert-gamma"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-gamma"]
+target = "parameter"
+job = "convert"
+name = "gamma"
+assertion = "convert-gamma"
+
+[[coverage]]
+id = "convert-modulate"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-modulate"]
+target = "parameter"
+job = "convert"
+name = "modulate"
+assertion = "convert-modulate"
+
+[[coverage]]
+id = "convert-negate"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-negate"]
+target = "parameter"
+job = "convert"
+name = "negate"
+assertion = "convert-negate"
+
+[[coverage]]
+id = "convert-sepia"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-sepia-tone"]
+target = "parameter"
+job = "convert"
+name = "sepia"
+assertion = "convert-sepia"
+
+[[coverage]]
+id = "convert-grayscale"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-colorspace"]
+target = "parameter"
+job = "convert"
+name = "grayscale"
+assertion = "convert-grayscale"
+
+[[coverage]]
+id = "convert-threshold"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-threshold"]
+target = "parameter"
+job = "convert"
+name = "threshold"
+assertion = "convert-threshold"
+
+[[coverage]]
+id = "convert-monochrome"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-monochrome"]
+target = "parameter"
+job = "convert"
+name = "monochrome"
+assertion = "convert-monochrome"
+
+[[coverage]]
+id = "convert-posterize"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-posterize"]
+target = "parameter"
+job = "convert"
+name = "posterize"
+assertion = "convert-posterize"
+
+[[coverage]]
+id = "convert-colors"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-colors"]
+target = "parameter"
+job = "convert"
+name = "colors"
+assertion = "convert-colors"
+
+[[coverage]]
+id = "convert-vignette"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-vignette"]
+target = "parameter"
+job = "convert"
+name = "vignette"
+assertion = "convert-vignette"
+
+[[coverage]]
+id = "convert-border-color"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-bordercolor"]
+target = "parameter"
+job = "convert"
+name = "border-color"
+assertion = "convert-border-color"
+
+[[coverage]]
+id = "convert-border"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-border"]
+target = "parameter"
+job = "convert"
+name = "border"
+assertion = "convert-border"
+
+[[coverage]]
+id = "convert-gravity"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-gravity"]
+target = "parameter"
+job = "convert"
+name = "gravity"
+assertion = "convert-gravity"
+
+[[coverage]]
+id = "convert-extent"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-extent"]
+target = "parameter"
+job = "convert"
+name = "extent"
+assertion = "convert-extent"
+
+[[coverage]]
+id = "convert-opaque"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-alpha"]
+target = "parameter"
+job = "convert"
+name = "opaque"
+assertion = "convert-opaque"
+
+[[coverage]]
+id = "convert-strip"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-strip"]
+target = "parameter"
+job = "convert"
+name = "strip"
+assertion = "convert-strip"
+
+[[coverage]]
+id = "convert-depth"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-depth"]
+target = "parameter"
+job = "convert"
+name = "depth"
+assertion = "convert-depth"
+
+[[coverage]]
+id = "convert-quality"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-quality"]
+target = "parameter"
+job = "convert"
+name = "quality"
+assertion = "convert-quality"
+
+[[coverage]]
+id = "convert-interlace"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-interlace"]
+target = "parameter"
+job = "convert"
+name = "interlace"
+assertion = "convert-interlace"
+
+[[coverage]]
+id = "combine-row"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["+append"]
+target = "result"
+job = "combine-row"
+
+[[coverage]]
+id = "combine-column"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-append"]
+target = "result"
+job = "combine-column"
+
+[[coverage]]
+id = "combine-stack"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-evaluate-sequence"]
+target = "result"
+job = "combine-stack"
+
+[[coverage]]
+id = "combine-stack-operator"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-evaluate-sequence"]
+target = "parameter"
+job = "combine-stack"
+name = "operator"
+assertion = "combine-stack-operator"
+
+[[coverage]]
+id = "combine-flatten"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-flatten"]
+target = "result"
+job = "combine-flatten"
+
+[[coverage]]
+id = "combine-mosaic"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-mosaic"]
+target = "result"
+job = "combine-mosaic"
+
+[[coverage]]
+id = "combine-morph"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-morph"]
+target = "result"
+job = "combine-morph"
+
+[[coverage]]
+id = "combine-morph-steps"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-morph"]
+target = "parameter"
+job = "combine-morph"
+name = "steps"
+assertion = "combine-morph-steps"
+
+[[coverage]]
+id = "combine-sequence"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-adjoin"]
+target = "result"
+job = "combine-sequence"
+
+[[coverage]]
+id = "combine-sequence-delay"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-adjoin", "-delay"]
+target = "parameter"
+job = "combine-sequence"
+name = "delay"
+assertion = "combine-sequence-delay"
+
+[[coverage]]
+id = "combine-sequence-loop"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-adjoin", "-loop"]
+target = "parameter"
+job = "combine-sequence"
+name = "loop"
+assertion = "combine-sequence-loop"
+
+[[coverage]]
+id = "combine-channels"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-combine"]
+target = "result"
+job = "combine-channels"
+
+[[coverage]]
+id = "split-frames"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["+adjoin"]
+target = "result"
+job = "split-frames"
+
+[[coverage]]
+id = "split-frames-format"
+source_id = "magick-manual"
+kind = "example"
+source = "magick"
+flags = ["+adjoin", "file.png"]
+target = "parameter"
+job = "split-frames"
+name = "format"
+assertion = "split-frames-format"
+
+[[coverage]]
+id = "split-channels"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-separate"]
+target = "result"
+job = "split-channels"
+
+[[coverage]]
+id = "create"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-size"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "create-color"
+source_id = "magick-docs"
+kind = "example"
+source = "magick"
+flags = ["-size", "canvas:color"]
+target = "parameter"
+job = "create"
+name = "color"
+assertion = "create-color"
+
+[[coverage]]
+id = "create-to"
+source_id = "magick-docs"
+kind = "example"
+source = "magick"
+flags = ["-size", "gradient:color-color"]
+target = "parameter"
+job = "create"
+name = "to"
+assertion = "create-to"
+
+[[coverage]]
+id = "difference"
+source_id = "magick-help"
+kind = "operation"
+source = "compare"
+flags = ["-highlight-color"]
+target = "result"
+job = "difference"
+
+[[coverage]]
+id = "difference-fuzz"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-highlight-color", "-fuzz"]
+target = "parameter"
+job = "difference"
+name = "fuzz"
+assertion = "difference-fuzz"
+
+[[coverage]]
+id = "difference-highlight-color"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-highlight-color"]
+target = "parameter"
+job = "difference"
+name = "highlight-color"
+assertion = "difference-highlight-color"
+
+[[coverage]]
+id = "difference-lowlight-color"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-highlight-color", "-lowlight-color"]
+target = "parameter"
+job = "difference"
+name = "lowlight-color"
+assertion = "difference-lowlight-color"
+
+[[coverage]]
+id = "composite"
+source_id = "magick-help"
+kind = "operation"
+source = "composite"
+flags = []
+target = "result"
+job = "composite"
+
+[[coverage]]
+id = "composite-compose"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["-compose"]
+target = "parameter"
+job = "composite"
+name = "compose"
+assertion = "composite-compose"
+
+[[coverage]]
+id = "composite-gravity"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["-gravity"]
+target = "parameter"
+job = "composite"
+name = "gravity"
+assertion = "composite-gravity"
+
+[[coverage]]
+id = "composite-offset"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["-geometry"]
+target = "parameter"
+job = "composite"
+name = "offset"
+assertion = "composite-offset"
+
+[[coverage]]
+id = "composite-dissolve"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["-dissolve"]
+target = "parameter"
+job = "composite"
+name = "dissolve"
+assertion = "composite-dissolve"
+
+[[coverage]]
+id = "composite-mask"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["mask"]
+target = "parameter"
+job = "composite"
+name = "mask"
+assertion = "composite-mask"
+
+[[coverage]]
+id = "composite-tile"
+source_id = "magick-help"
+kind = "flag"
+source = "composite"
+flags = ["-tile"]
+target = "parameter"
+job = "composite"
+name = "tile"
+assertion = "composite-tile"
+
+[[coverage]]
+id = "montage"
+source_id = "magick-help"
+kind = "operation"
+source = "montage"
+flags = []
+target = "result"
+job = "montage"
+
+[[coverage]]
+id = "montage-tile"
+source_id = "magick-help"
+kind = "flag"
+source = "montage"
+flags = ["-tile"]
+target = "parameter"
+job = "montage"
+name = "tile"
+assertion = "montage-tile"
+
+[[coverage]]
+id = "montage-geometry"
+source_id = "magick-help"
+kind = "flag"
+source = "montage"
+flags = ["-geometry"]
+target = "parameter"
+job = "montage"
+name = "geometry"
+assertion = "montage-geometry"
+
+[[coverage]]
+id = "montage-background"
+source_id = "magick-help"
+kind = "flag"
+source = "montage"
+flags = ["-background"]
+target = "parameter"
+job = "montage"
+name = "background"
+assertion = "montage-background"
+
+[[coverage]]
+id = "montage-arrangement"
+source_id = "magick-help"
+kind = "flag"
+source = "montage"
+flags = ["-mode"]
+target = "parameter"
+job = "montage"
+name = "arrangement"
+assertion = "montage-arrangement"
+
+[[coverage]]
+id = "mogrify"
+source_id = "magick-help"
+kind = "operation"
+source = "mogrify"
+flags = []
+target = "result"
+job = "mogrify"
+
+[[coverage]]
+id = "mogrify-output-dir"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-path"]
+target = "parameter"
+job = "mogrify"
+name = "output-dir"
+assertion = "mogrify-output-dir"
+
+[[coverage]]
+id = "mogrify-format"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-format"]
+target = "parameter"
+job = "mogrify"
+name = "format"
+assertion = "mogrify-format"
+
+[[coverage]]
+id = "mogrify-background"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-background"]
+target = "parameter"
+job = "mogrify"
+name = "background"
+assertion = "mogrify-background"
+
+[[coverage]]
+id = "mogrify-fuzz"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-fuzz"]
+target = "parameter"
+job = "mogrify"
+name = "fuzz"
+assertion = "mogrify-fuzz"
+
+[[coverage]]
+id = "mogrify-auto-orient"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-auto-orient"]
+target = "parameter"
+job = "mogrify"
+name = "auto-orient"
+assertion = "mogrify-auto-orient"
+
+[[coverage]]
+id = "mogrify-deskew"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-deskew"]
+target = "parameter"
+job = "mogrify"
+name = "deskew"
+assertion = "mogrify-deskew"
+
+[[coverage]]
+id = "mogrify-trim"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-trim"]
+target = "parameter"
+job = "mogrify"
+name = "trim"
+assertion = "mogrify-trim"
+
+[[coverage]]
+id = "mogrify-crop"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-crop"]
+target = "parameter"
+job = "mogrify"
+name = "crop"
+assertion = "mogrify-crop"
+
+[[coverage]]
+id = "mogrify-resize"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-resize"]
+target = "parameter"
+job = "mogrify"
+name = "resize"
+assertion = "mogrify-resize"
+
+[[coverage]]
+id = "mogrify-rotate"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-rotate"]
+target = "parameter"
+job = "mogrify"
+name = "rotate"
+assertion = "mogrify-rotate"
+
+[[coverage]]
+id = "mogrify-flip"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-flip"]
+target = "parameter"
+job = "mogrify"
+name = "flip"
+assertion = "mogrify-flip"
+
+[[coverage]]
+id = "mogrify-flop"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-flop"]
+target = "parameter"
+job = "mogrify"
+name = "flop"
+assertion = "mogrify-flop"
+
+[[coverage]]
+id = "mogrify-transparent"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-transparent"]
+target = "parameter"
+job = "mogrify"
+name = "transparent"
+assertion = "mogrify-transparent"
+
+[[coverage]]
+id = "mogrify-despeckle"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-despeckle"]
+target = "parameter"
+job = "mogrify"
+name = "despeckle"
+assertion = "mogrify-despeckle"
+
+[[coverage]]
+id = "mogrify-blur"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-blur"]
+target = "parameter"
+job = "mogrify"
+name = "blur"
+assertion = "mogrify-blur"
+
+[[coverage]]
+id = "mogrify-sharpen"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-sharpen"]
+target = "parameter"
+job = "mogrify"
+name = "sharpen"
+assertion = "mogrify-sharpen"
+
+[[coverage]]
+id = "mogrify-normalize"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-normalize"]
+target = "parameter"
+job = "mogrify"
+name = "normalize"
+assertion = "mogrify-normalize"
+
+[[coverage]]
+id = "mogrify-auto-level"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-auto-level"]
+target = "parameter"
+job = "mogrify"
+name = "auto-level"
+assertion = "mogrify-auto-level"
+
+[[coverage]]
+id = "mogrify-equalize"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-equalize"]
+target = "parameter"
+job = "mogrify"
+name = "equalize"
+assertion = "mogrify-equalize"
+
+[[coverage]]
+id = "mogrify-level"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-level"]
+target = "parameter"
+job = "mogrify"
+name = "level"
+assertion = "mogrify-level"
+
+[[coverage]]
+id = "mogrify-brightness-contrast"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-brightness-contrast"]
+target = "parameter"
+job = "mogrify"
+name = "brightness-contrast"
+assertion = "mogrify-brightness-contrast"
+
+[[coverage]]
+id = "mogrify-gamma"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-gamma"]
+target = "parameter"
+job = "mogrify"
+name = "gamma"
+assertion = "mogrify-gamma"
+
+[[coverage]]
+id = "mogrify-modulate"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-modulate"]
+target = "parameter"
+job = "mogrify"
+name = "modulate"
+assertion = "mogrify-modulate"
+
+[[coverage]]
+id = "mogrify-negate"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-negate"]
+target = "parameter"
+job = "mogrify"
+name = "negate"
+assertion = "mogrify-negate"
+
+[[coverage]]
+id = "mogrify-sepia"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-sepia-tone"]
+target = "parameter"
+job = "mogrify"
+name = "sepia"
+assertion = "mogrify-sepia"
+
+[[coverage]]
+id = "mogrify-grayscale"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-colorspace"]
+target = "parameter"
+job = "mogrify"
+name = "grayscale"
+assertion = "mogrify-grayscale"
+
+[[coverage]]
+id = "mogrify-threshold"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-threshold"]
+target = "parameter"
+job = "mogrify"
+name = "threshold"
+assertion = "mogrify-threshold"
+
+[[coverage]]
+id = "mogrify-monochrome"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-monochrome"]
+target = "parameter"
+job = "mogrify"
+name = "monochrome"
+assertion = "mogrify-monochrome"
+
+[[coverage]]
+id = "mogrify-posterize"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-posterize"]
+target = "parameter"
+job = "mogrify"
+name = "posterize"
+assertion = "mogrify-posterize"
+
+[[coverage]]
+id = "mogrify-colors"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-colors"]
+target = "parameter"
+job = "mogrify"
+name = "colors"
+assertion = "mogrify-colors"
+
+[[coverage]]
+id = "mogrify-vignette"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-vignette"]
+target = "parameter"
+job = "mogrify"
+name = "vignette"
+assertion = "mogrify-vignette"
+
+[[coverage]]
+id = "mogrify-border-color"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-bordercolor"]
+target = "parameter"
+job = "mogrify"
+name = "border-color"
+assertion = "mogrify-border-color"
+
+[[coverage]]
+id = "mogrify-border"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-border"]
+target = "parameter"
+job = "mogrify"
+name = "border"
+assertion = "mogrify-border"
+
+[[coverage]]
+id = "mogrify-gravity"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-gravity"]
+target = "parameter"
+job = "mogrify"
+name = "gravity"
+assertion = "mogrify-gravity"
+
+[[coverage]]
+id = "mogrify-extent"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-extent"]
+target = "parameter"
+job = "mogrify"
+name = "extent"
+assertion = "mogrify-extent"
+
+[[coverage]]
+id = "mogrify-opaque"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-alpha"]
+target = "parameter"
+job = "mogrify"
+name = "opaque"
+assertion = "mogrify-opaque"
+
+[[coverage]]
+id = "mogrify-strip"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-strip"]
+target = "parameter"
+job = "mogrify"
+name = "strip"
+assertion = "mogrify-strip"
+
+[[coverage]]
+id = "mogrify-depth"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-depth"]
+target = "parameter"
+job = "mogrify"
+name = "depth"
+assertion = "mogrify-depth"
+
+[[coverage]]
+id = "mogrify-quality"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-quality"]
+target = "parameter"
+job = "mogrify"
+name = "quality"
+assertion = "mogrify-quality"
+
+[[coverage]]
+id = "mogrify-interlace"
+source_id = "magick-help"
+kind = "flag"
+source = "mogrify"
+flags = ["-interlace"]
+target = "parameter"
+job = "mogrify"
+name = "interlace"
+assertion = "mogrify-interlace"
+
+[[coverage]]
+id = "script"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-script"]
+target = "result"
+job = "script"
+
+[[coverage]]
+id = "conjure"
+source_id = "magick-help"
+kind = "operation"
+source = "conjure"
+flags = []
+target = "result"
+job = "conjure"
+
+[[coverage]]
+id = "stream"
+source_id = "magick-help"
+kind = "operation"
+source = "stream"
+flags = []
+target = "result"
+job = "stream"
+
+[[coverage]]
+id = "stream-map"
+source_id = "magick-help"
+kind = "flag"
+source = "stream"
+flags = ["-map"]
+target = "parameter"
+job = "stream"
+name = "map"
+assertion = "stream-map"
+
+[[coverage]]
+id = "stream-storage"
+source_id = "magick-help"
+kind = "flag"
+source = "stream"
+flags = ["-storage-type"]
+target = "parameter"
+job = "stream"
+name = "storage"
+assertion = "stream-storage"
+
+[[coverage]]
+id = "stream-region"
+source_id = "magick-help"
+kind = "flag"
+source = "stream"
+flags = ["-extract"]
+target = "parameter"
+job = "stream"
+name = "region"
+assertion = "stream-region"
+
+[[coverage]]
+id = "identify"
+source_id = "magick-help"
+kind = "operation"
+source = "identify"
+flags = []
+target = "result"
+job = "identify"
+
+[[coverage]]
+id = "compare"
+source_id = "magick-help"
+kind = "operation"
+source = "compare"
+flags = []
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compare-metric"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-metric"]
+target = "parameter"
+job = "compare"
+name = "metric"
+assertion = "compare-metric"
+
+[[coverage]]
+id = "compare-fuzz"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-fuzz"]
+target = "parameter"
+job = "compare"
+name = "fuzz"
+assertion = "compare-fuzz"
+
+[[coverage]]
+id = "find"
+source_id = "magick-help"
+kind = "operation"
+source = "compare"
+flags = ["-subimage-search"]
+target = "result"
+job = "find"
+
+[[coverage]]
+id = "find-metric"
+source_id = "magick-help"
+kind = "flag"
+source = "compare"
+flags = ["-subimage-search", "-metric"]
+target = "parameter"
+job = "find"
+name = "metric"
+assertion = "find-metric"
+
+[[coverage]]
+id = "benchmark"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-bench"]
+target = "result"
+job = "benchmark"
+
+[[coverage]]
+id = "benchmark-resize"
+source_id = "magick-help"
+kind = "flag"
+source = "magick"
+flags = ["-bench", "-resize"]
+target = "parameter"
+job = "benchmark"
+name = "resize"
+assertion = "benchmark-resize"
+
+[[coverage]]
+id = "list"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-list"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "animate"
+source_id = "magick-help"
+kind = "operation"
+source = "animate"
+flags = []
+target = "exclusion"
+job = "animate"
+
+[[coverage]]
+id = "display"
+source_id = "magick-help"
+kind = "operation"
+source = "display"
+flags = []
+target = "exclusion"
+job = "display"
+
+[[coverage]]
+id = "import"
+source_id = "magick-help"
+kind = "operation"
+source = "import"
+flags = []
+target = "exclusion"
+job = "import"
+
+[[coverage]]
+id = "convert-legacy"
+source_id = "magick-experiments"
+kind = "operation"
+source = "convert"
+flags = []
+target = "exclusion"
+job = "convert-legacy"
+
+[[coverage]]
+id = "show-help"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-usage"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-usage"]
+target = "exclusion"
+job = "show-usage"
+
+[[coverage]]
+id = "show-version"
+source_id = "magick-help"
+kind = "operation"
+source = "magick"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"

@@ -1,0 +1,765 @@
+# English catalog for ncly imagemagick.
+
+["imagemagick.summary"]
+description = "Summary of the imagemagick provider"
+other = "Convert, change, compare, and combine images with ImageMagick"
+
+["imagemagick.arg.convert.input"]
+description = "Summary of the argument input of convert"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM"
+
+["imagemagick.arg.convert.output"]
+description = "Summary of the argument output of convert"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.flag.frame"]
+description = "Summary of --frame"
+other = "Frame to take from an image with several frames, counted from 0"
+
+["imagemagick.flag.background"]
+description = "Summary of --background"
+other = "Color of the new parts of --extent, --rotate, --deskew, and --vignette, and behind --opaque"
+
+["imagemagick.flag.fuzz"]
+description = "Summary of --fuzz"
+other = "How far a color can be off for --trim and --transparent, in percent"
+
+["imagemagick.flag.auto-orient"]
+description = "Summary of --auto-orient"
+other = "Turn the image upright, as its orientation tag says"
+
+["imagemagick.flag.deskew"]
+description = "Summary of --deskew"
+other = "Straighten a scan that is a little askew. 40 percent works for most scans"
+
+["imagemagick.flag.trim"]
+description = "Summary of --trim"
+other = "Cut off the edges that have the color of the corners"
+
+["imagemagick.flag.crop"]
+description = "Summary of --crop"
+other = "Part to keep, such as 200x100+10+20 for its size and its left and top offsets"
+
+["imagemagick.flag.resize"]
+description = "Summary of --resize"
+other = "New size, such as 50%, 800x600 to fit inside, 800x to fix the width, 800x600^ to cover, or 800x600! to stretch. End with > to only shrink"
+
+["imagemagick.flag.rotate"]
+description = "Summary of --rotate"
+other = "Angle, clockwise. --background fills the new corners"
+
+["imagemagick.flag.flip"]
+description = "Summary of --flip"
+other = "Swap top and bottom"
+
+["imagemagick.flag.flop"]
+description = "Summary of --flop"
+other = "Swap left and right"
+
+["imagemagick.flag.transparent"]
+description = "Summary of --transparent"
+other = "Color to make clear"
+
+["imagemagick.flag.despeckle"]
+description = "Summary of --despeckle"
+other = "Remove single spots, such as the noise of a scan"
+
+["imagemagick.flag.blur"]
+description = "Summary of --blur"
+other = "Blur, such as 0x2. A radius of 0 lets magick choose it"
+
+["imagemagick.flag.sharpen"]
+description = "Summary of --sharpen"
+other = "Sharpen, written like --blur"
+
+["imagemagick.flag.normalize"]
+description = "Summary of --normalize"
+other = "Stretch the contrast, and cut a few of the darkest and brightest pixels"
+
+["imagemagick.flag.auto-level"]
+description = "Summary of --auto-level"
+other = "Stretch the contrast from the darkest to the brightest value"
+
+["imagemagick.flag.equalize"]
+description = "Summary of --equalize"
+other = "Spread the brightness evenly over the full range"
+
+["imagemagick.flag.level"]
+description = "Summary of --level"
+other = "Black point and white point, such as 10%,90%"
+
+["imagemagick.flag.brightness-contrast"]
+description = "Summary of --brightness-contrast"
+other = "Change of the brightness and of the contrast, from -100 to 100, such as 10x5"
+
+["imagemagick.flag.gamma"]
+description = "Summary of --gamma"
+other = "Gamma correction, from 0.01 to 100. Over 1 is brighter"
+
+["imagemagick.flag.modulate"]
+description = "Summary of --modulate"
+other = "Brightness, saturation, and hue in percent, such as 120,80. 100 keeps a value"
+
+["imagemagick.flag.negate"]
+description = "Summary of --negate"
+other = "Replace each color with its opposite"
+
+["imagemagick.flag.sepia"]
+description = "Summary of --sepia"
+other = "Give the look of an old photo. 80 percent is a common threshold"
+
+["imagemagick.flag.grayscale"]
+description = "Summary of --grayscale"
+other = "Turn the colors into shades of gray"
+
+["imagemagick.flag.threshold"]
+description = "Summary of --threshold"
+other = "Turn each color value black below this percent, and full above it"
+
+["imagemagick.flag.monochrome"]
+description = "Summary of --monochrome"
+other = "Reduce the image to black and white dots"
+
+["imagemagick.flag.posterize"]
+description = "Summary of --posterize"
+other = "Levels to keep for each color channel, from 2 to 256"
+
+["imagemagick.flag.colors"]
+description = "Summary of --colors"
+other = "Most colors to keep, from 1 to 65536"
+
+["imagemagick.flag.vignette"]
+description = "Summary of --vignette"
+other = "Fade the corners to --background, written like --blur"
+
+["imagemagick.flag.border-color"]
+description = "Summary of --border-color"
+other = "Color of --border, as a name or #rrggbb"
+
+["imagemagick.flag.border"]
+description = "Summary of --border"
+other = "Width and height of a border, such as 10x10"
+
+["imagemagick.flag.gravity"]
+description = "Summary of --gravity"
+other = "Place of the image on the canvas of --extent"
+
+["imagemagick.flag.extent"]
+description = "Summary of --extent"
+other = "Size of a canvas around the image, such as 800x600. It cuts what does not fit"
+
+["imagemagick.flag.opaque"]
+description = "Summary of --opaque"
+other = "Fill the clear parts with --background"
+
+["imagemagick.flag.strip"]
+description = "Summary of --strip"
+other = "Remove the comments, the profiles, and the other metadata"
+
+["imagemagick.flag.depth"]
+description = "Summary of --depth"
+other = "Bits of each color value in the file"
+
+["imagemagick.flag.quality"]
+description = "Summary of --quality"
+other = "Quality of a JPEG, WebP, AVIF, HEIC, or JPEG XL file, or the compression of a PNG file, from 1 to 100"
+
+["imagemagick.flag.interlace"]
+description = "Summary of --interlace"
+other = "Line or Plane shows a coarse image first while the file loads"
+
+["imagemagick.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output"
+
+["imagemagick.convert"]
+description = "Summary of imagemagick convert"
+other = "Change the format, the size, or the look of one image"
+
+["imagemagick.arg.combine.output"]
+description = "Summary of the argument output of combine"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.arg.combine.input"]
+description = "Summary of the argument input of combine"
+other = "Images, in order"
+
+["imagemagick.flag.mode"]
+description = "Summary of --mode"
+other = "What the images become together"
+
+["imagemagick.flag.operator"]
+description = "Summary of --operator"
+other = "How the mode stack mixes the values of each pixel. Mean is the default"
+
+["imagemagick.flag.steps"]
+description = "Summary of --steps"
+other = "Images to add between each pair, with the mode morph"
+
+["imagemagick.flag.delay"]
+description = "Summary of --delay"
+other = "Time of each frame of a GIF file, in hundredths of a second"
+
+["imagemagick.flag.loop"]
+description = "Summary of --loop"
+other = "Times that a GIF file plays. 0 plays it forever"
+
+["imagemagick.combine"]
+description = "Summary of imagemagick combine"
+other = "Join images in a row, a column, a stack, or an animation, or join color channels"
+
+["imagemagick.arg.split.input"]
+description = "Summary of the argument input of split"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM"
+
+["imagemagick.flag.by"]
+description = "Summary of --by"
+other = "Parts to save"
+
+["imagemagick.flag.split.output-dir"]
+description = "Summary of --output-dir of split"
+other = "Existing folder for the results. Each name gets the number of the frame or the name of the channel"
+
+["imagemagick.flag.format"]
+description = "Summary of --format"
+other = "Format of the results, which also gives their extension"
+
+["imagemagick.split"]
+description = "Summary of imagemagick split"
+other = "Save each frame or each color channel of an image as its own file"
+
+["imagemagick.arg.create.output"]
+description = "Summary of the argument output of create"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.flag.size"]
+description = "Summary of --size"
+other = "Width and height, such as 800x600"
+
+["imagemagick.flag.color"]
+description = "Summary of --color"
+other = "Color of the canvas, or of its top with --to. White is the default"
+
+["imagemagick.flag.to"]
+description = "Summary of --to"
+other = "Color of the bottom, for a gradient"
+
+["imagemagick.create"]
+description = "Summary of imagemagick create"
+other = "Draw a canvas of one color, or a gradient"
+
+["imagemagick.arg.difference.reference"]
+description = "Summary of the argument reference of difference"
+other = "Image to compare with"
+
+["imagemagick.arg.difference.compared"]
+description = "Summary of the argument compared of difference"
+other = "Image to check"
+
+["imagemagick.arg.difference.output"]
+description = "Summary of the argument output of difference"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.flag.difference.fuzz"]
+description = "Summary of --fuzz of difference"
+other = "Largest change of a color that still counts as equal, in percent"
+
+["imagemagick.flag.highlight-color"]
+description = "Summary of --highlight-color"
+other = "Color of the changed pixels, as a name or #rrggbb"
+
+["imagemagick.flag.lowlight-color"]
+description = "Summary of --lowlight-color"
+other = "Color of the equal pixels, as a name or #rrggbb"
+
+["imagemagick.difference"]
+description = "Summary of imagemagick difference"
+other = "Draw where two images of the same size differ"
+
+["imagemagick.arg.composite.overlay"]
+description = "Summary of the argument overlay of composite"
+other = "Image to put on top"
+
+["imagemagick.arg.composite.base"]
+description = "Summary of the argument base of composite"
+other = "Image below"
+
+["imagemagick.arg.composite.output"]
+description = "Summary of the argument output of composite"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.flag.compose"]
+description = "Summary of --compose"
+other = "How the two images mix. Over is the default"
+
+["imagemagick.flag.composite.gravity"]
+description = "Summary of --gravity of composite"
+other = "Place of the overlay on the base"
+
+["imagemagick.flag.offset"]
+description = "Summary of --offset"
+other = "Distance from that place, such as +10+20"
+
+["imagemagick.flag.dissolve"]
+description = "Summary of --dissolve"
+other = "Opacity of the overlay, from 0 to 100"
+
+["imagemagick.flag.mask"]
+description = "Summary of --mask"
+other = "Image as large as the base, whose bright parts let the overlay through"
+
+["imagemagick.flag.tile"]
+description = "Summary of --tile"
+other = "Repeat the overlay over the whole base"
+
+["imagemagick.composite"]
+description = "Summary of imagemagick composite"
+other = "Put one image on another one, such as a logo on a photo"
+
+["imagemagick.arg.montage.output"]
+description = "Summary of the argument output of montage"
+other = "Path of the image to write. Its extension picks the format"
+
+["imagemagick.arg.montage.input"]
+description = "Summary of the argument input of montage"
+other = "Images, in order"
+
+["imagemagick.flag.montage.tile"]
+description = "Summary of --tile of montage"
+other = "Columns and rows, such as 3x2. More images give more pages"
+
+["imagemagick.flag.geometry"]
+description = "Summary of --geometry"
+other = "Size of each tile and the space around it, such as 200x150+5+5"
+
+["imagemagick.flag.montage.background"]
+description = "Summary of --background of montage"
+other = "Color behind the tiles, as a name or #rrggbb"
+
+["imagemagick.flag.arrangement"]
+description = "Summary of --arrangement"
+other = "Concatenate puts the images side by side without space"
+
+["imagemagick.montage"]
+description = "Summary of imagemagick montage"
+other = "Lay images out in a grid, as a contact sheet"
+
+["imagemagick.arg.mogrify.input"]
+description = "Summary of the argument input of mogrify"
+other = "Images to change"
+
+["imagemagick.flag.output-dir"]
+description = "Summary of --output-dir"
+other = "Existing folder for the results, under the same names"
+
+["imagemagick.flag.in-place"]
+description = "Summary of --in-place"
+other = "Replace the input files themselves"
+
+["imagemagick.mogrify"]
+description = "Summary of imagemagick mogrify"
+other = "Change many images in one call, in a folder or in place"
+
+["imagemagick.arg.script.script"]
+description = "Summary of the argument script of script"
+other = "Text file with the options of magick, such as: -read a.png -resize 50% -write b.jpg"
+
+["imagemagick.script"]
+description = "Summary of imagemagick script"
+other = "Run a magick script that reads, changes, and writes images in one process"
+
+["imagemagick.arg.conjure.script"]
+description = "Summary of the argument script of conjure"
+other = "MSL file, which is XML"
+
+["imagemagick.conjure"]
+description = "Summary of imagemagick conjure"
+other = "Run an image script in the Magick Scripting Language (MSL)"
+
+["imagemagick.arg.stream.input"]
+description = "Summary of the argument input of stream"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM"
+
+["imagemagick.arg.stream.output"]
+description = "Summary of the argument output of stream"
+other = "Path of the .raw file to write"
+
+["imagemagick.flag.map"]
+description = "Summary of --map"
+other = "Order of the channels, or i for the brightness alone. rgb is the default"
+
+["imagemagick.flag.storage"]
+description = "Summary of --storage"
+other = "Type of each value: 1, 2, or 4 bytes in the byte order of this machine. char is the default"
+
+["imagemagick.flag.region"]
+description = "Summary of --region"
+other = "Part to save, such as 200x100+10+20"
+
+["imagemagick.stream"]
+description = "Summary of imagemagick stream"
+other = "Save the bare pixel values of an image for another program"
+
+["imagemagick.arg.identify.input"]
+description = "Summary of the argument input of identify"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM"
+
+["imagemagick.identify"]
+description = "Summary of imagemagick identify"
+other = "Show the format, the size, and the colors of images"
+
+["imagemagick.arg.compare.reference"]
+description = "Summary of the argument reference of compare"
+other = "Image to compare with"
+
+["imagemagick.arg.compare.compared"]
+description = "Summary of the argument compared of compare"
+other = "Image to check"
+
+["imagemagick.flag.metric"]
+description = "Summary of --metric"
+other = "Measure to use. RMSE is the default"
+
+["imagemagick.flag.compare.fuzz"]
+description = "Summary of --fuzz of compare"
+other = "Largest change of a color that the metric AE ignores, in percent"
+
+["imagemagick.compare"]
+description = "Summary of imagemagick compare"
+other = "Measure how much two images of the same size differ"
+
+["imagemagick.arg.find.image"]
+description = "Summary of the argument image of find"
+other = "Image to search"
+
+["imagemagick.arg.find.part"]
+description = "Summary of the argument part of find"
+other = "Image to find, not larger than the other one"
+
+["imagemagick.flag.find.metric"]
+description = "Summary of --metric of find"
+other = "Measure of the best place. RMSE is the default"
+
+["imagemagick.find"]
+description = "Summary of imagemagick find"
+other = "Find where a small image lies in a larger one, such as a button in a screenshot"
+
+["imagemagick.arg.benchmark.input"]
+description = "Summary of the argument input of benchmark"
+other = "Image, as PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM"
+
+["imagemagick.flag.iterations"]
+description = "Summary of --iterations"
+other = "Times to repeat the conversion for each number of threads"
+
+["imagemagick.benchmark"]
+description = "Summary of imagemagick benchmark"
+other = "Repeat a conversion to measure its speed with one thread and with more"
+
+["imagemagick.arg.list.kind"]
+description = "Summary of the argument kind of list"
+other = "What to list"
+
+["imagemagick.list"]
+description = "Summary of imagemagick list"
+other = "List the colors, the formats, or the limits that magick knows"
+
+["imagemagick.hint.input"]
+description = "Hint for a refused value: input"
+other = "Pass the path of an existing image or script that you can read."
+
+["imagemagick.hint.output"]
+description = "Hint for a refused value: output"
+other = "Pass a file name in an existing folder. It must differ from every input, and it cannot be a link or a folder."
+
+["imagemagick.hint.twice"]
+description = "Hint for a refused value: twice"
+other = "Give each output its own name. Inputs with the same name need separate calls."
+
+["imagemagick.hint.format"]
+description = "Hint for a refused value: format"
+other = "Use one of these extensions: .png, .jpg, .jpeg, .gif, .tif, .tiff, .bmp, .webp, .avif, .heic, .jxl, .pbm, .pgm, or .ppm."
+
+["imagemagick.hint.frames"]
+description = "Hint for a refused value: frames"
+other = "Only .gif, .tiff, and .webp hold several frames. Use one of them, or save each frame with ncly imagemagick split."
+
+["imagemagick.hint.single"]
+description = "Hint for a refused value: single"
+other = "Take one frame first with ncly imagemagick convert --frame."
+
+["imagemagick.hint.frame"]
+description = "Hint for a refused value: frame"
+other = "Pass a frame number from 0. Run ncly imagemagick identify to see how many frames the image has."
+
+["imagemagick.hint.color"]
+description = "Hint for a refused value: color"
+other = "Use a name from ncly imagemagick list color, or #rgb, #rrggbb, or #rrggbbaa."
+
+["imagemagick.hint.crop"]
+description = "Hint for a refused value: crop"
+other = "Use WIDTHxHEIGHT+LEFT+TOP, such as 200x100+0+0, with a part that lies inside the image. An image of one color has nothing to trim."
+
+["imagemagick.hint.resize"]
+description = "Hint for a refused value: resize"
+other = "Use 50%, 800x600, 800x, x600, 800x600^, or 800x600!, with sides from 1 to 32768 and percents up to 1000. The result needs one pixel or more on each side."
+
+["imagemagick.hint.rotate"]
+description = "Hint for a refused value: rotate"
+other = "Use degrees from -360 to 360."
+
+["imagemagick.hint.radius"]
+description = "Hint for a refused value: radius"
+other = "Use RADIUSxSIGMA, such as 0x2, with a radius up to 100 and a sigma from 0.1 to 100."
+
+["imagemagick.hint.percent"]
+description = "Hint for a refused value: percent"
+other = "Use a number from 0 to 100, without the percent sign."
+
+["imagemagick.hint.level"]
+description = "Hint for a refused value: level"
+other = "Use two whole percents, the black point first, such as 10%,90%."
+
+["imagemagick.hint.contrast"]
+description = "Hint for a refused value: contrast"
+other = "Use two whole numbers from -100 to 100, such as 10x5. Join a negative one to its flag, as in --brightness-contrast=-10x5."
+
+["imagemagick.hint.posterize"]
+description = "Hint for a refused value: posterize"
+other = "Use a number from 2 to 256."
+
+["imagemagick.hint.gamma"]
+description = "Hint for a refused value: gamma"
+other = "Use a number from 0.01 to 100."
+
+["imagemagick.hint.modulate"]
+description = "Hint for a refused value: modulate"
+other = "Use up to three percents from 0 to 1000, such as 120,80,100."
+
+["imagemagick.hint.border"]
+description = "Hint for a refused value: border"
+other = "Use WIDTHxHEIGHT, such as 10x10."
+
+["imagemagick.hint.extent"]
+description = "Hint for a refused value: extent"
+other = "Use WIDTHxHEIGHT, such as 800x600, with sides from 1 to 32768."
+
+["imagemagick.hint.gravity"]
+description = "Hint for a refused value: gravity"
+other = "Use Center, North, NorthEast, East, SouthEast, South, SouthWest, West, or NorthWest."
+
+["imagemagick.hint.colors"]
+description = "Hint for a refused value: colors"
+other = "Use a number from 1 to 65536."
+
+["imagemagick.hint.depth"]
+description = "Hint for a refused value: depth"
+other = "Use 8 or 16."
+
+["imagemagick.hint.quality"]
+description = "Hint for a refused value: quality"
+other = "Use a number from 1 to 100."
+
+["imagemagick.hint.interlace"]
+description = "Hint for a refused value: interlace"
+other = "Use None, Line, or Plane."
+
+["imagemagick.hint.pair"]
+description = "Hint for a refused value: pair"
+other = "Add the flag that uses this setting, or leave the setting out."
+
+["imagemagick.hint.mode"]
+description = "Hint for a refused value: mode"
+other = "Use row, column, stack, flatten, mosaic, morph, sequence, or channels."
+
+["imagemagick.hint.several"]
+description = "Hint for a refused value: several"
+other = "Pass two images or more. For one image, use ncly imagemagick convert."
+
+["imagemagick.hint.channels"]
+description = "Hint for a refused value: channels"
+other = "Pass a red, a green, and a blue image of the same size, then an alpha image if there is one."
+
+["imagemagick.hint.operator"]
+description = "Hint for a refused value: operator"
+other = "Use Mean, Median, Max, Min, or Add, with --mode stack only."
+
+["imagemagick.hint.steps"]
+description = "Hint for a refused value: steps"
+other = "Pass --steps from 1 to 1000 with --mode morph, and only there."
+
+["imagemagick.hint.timing"]
+description = "Hint for a refused value: timing"
+other = "Use --delay and --loop from 0 to 65535 with the modes sequence and morph, for a .gif output."
+
+["imagemagick.hint.by"]
+description = "Hint for a refused value: by"
+other = "Use --by frames or --by channels."
+
+["imagemagick.hint.folder"]
+description = "Hint for a refused value: folder"
+other = "Pass an existing folder in --output-dir."
+
+["imagemagick.hint.compose"]
+description = "Hint for a refused value: compose"
+other = "Use a name that ncly describe imagemagick composite lists."
+
+["imagemagick.hint.offset"]
+description = "Hint for a refused value: offset"
+other = "Use +LEFT+TOP, such as +10+20."
+
+["imagemagick.hint.dissolve"]
+description = "Hint for a refused value: dissolve"
+other = "Use a percent from 0 to 100."
+
+["imagemagick.hint.tile"]
+description = "Hint for a refused value: tile"
+other = "Use COLUMNSxROWS, such as 3x2."
+
+["imagemagick.hint.geometry"]
+description = "Hint for a refused value: geometry"
+other = "Use WIDTHxHEIGHT or WIDTHxHEIGHT+X+Y, such as 200x150+5+5."
+
+["imagemagick.hint.arrangement"]
+description = "Hint for a refused value: arrangement"
+other = "Use Frame, Unframe, or Concatenate."
+
+["imagemagick.hint.place"]
+description = "Hint for a refused value: place"
+other = "Pass --output-dir, or --in-place without --format."
+
+["imagemagick.hint.map"]
+description = "Hint for a refused value: map"
+other = "Use rgb, rgba, bgr, bgra, or i."
+
+["imagemagick.hint.storage"]
+description = "Hint for a refused value: storage"
+other = "Use char, short, or float."
+
+["imagemagick.hint.raw"]
+description = "Hint for a refused value: raw"
+other = "Pass an output path that ends in .raw. For an image file, use ncly imagemagick convert."
+
+["imagemagick.hint.metric"]
+description = "Hint for a refused value: metric"
+other = "Use a name that ncly describe imagemagick compare lists."
+
+["imagemagick.hint.find"]
+description = "Hint for a refused value: find"
+other = "Use RMSE, MAE, or MSE."
+
+["imagemagick.hint.limit"]
+description = "Hint for a refused value: limit"
+other = "Use --fuzz from 0 to 100 with --metric AE, and only there."
+
+["imagemagick.hint.repeat"]
+description = "Hint for a refused value: repeat"
+other = "Pass --iterations from 1 to 10000."
+
+["imagemagick.hint.kind"]
+description = "Hint for a refused value: kind"
+other = "Use color, format, resource, font, colorspace, compose, filter, or metric."
+
+["imagemagick.hint.images"]
+description = "Hint for a refused value: images"
+other = "Read an image before each operation and before each -write."
+
+["imagemagick.hint.delegate"]
+description = "Hint for a refused value: delegate"
+other = "This installation of ImageMagick lacks that format. Run ncly imagemagick list format, or choose another format."
+
+["imagemagick.error.invalid"]
+description = "Error for a refused option or path. {{.Detail}} is a short technical reason"
+other = "ImageMagick cannot use this request: {{.Detail}}."
+
+["imagemagick.error.image"]
+description = "Error for a file that magick cannot decode whole. {{.Path}} is quoted"
+other = "{{.Path}} is no complete image of a supported format."
+
+["imagemagick.hint.image"]
+description = "Hint under error.image"
+other = "Use a complete PNG, JPEG, GIF, TIFF, BMP, WebP, AVIF, HEIC, JPEG XL, PBM, PGM, or PPM file."
+
+["imagemagick.error.size"]
+description = "Error when the sizes of the images do not fit"
+other = "The sizes of the images do not fit together."
+
+["imagemagick.hint.size"]
+description = "Hint under error.size. 800x600! is a value of a flag"
+other = "Give the images the same size first, such as with ncly imagemagick convert --resize 800x600!. For find, the part must fit in the image."
+
+["imagemagick.error.script"]
+description = "Error for a refused line of a script. {{.Line}} is a number and {{.Detail}} a short technical reason"
+other = "Line {{.Line}} of the script is not allowed: {{.Detail}}."
+
+["imagemagick.hint.script"]
+description = "Hint under error.script"
+other = "Fix that line. Run ncly skill view imagemagick for what a script can hold."
+
+["imagemagick.error.conflict"]
+description = "Error when an output changed after its replacement was allowed. {{.Path}} is quoted"
+other = "{{.Path}} changed while the command ran, so it was kept."
+
+["imagemagick.hint.conflict"]
+description = "Hint under error.conflict"
+other = "Look at the file, then run the command again."
+
+["imagemagick.error.runtime"]
+description = "Error for an unknown failure of magick"
+other = "ImageMagick failed."
+
+["imagemagick.hint.runtime"]
+description = "Hint under error.runtime"
+other = "Run ncly doctor imagemagick, then check the free disk space, the memory, and the limits of ncly imagemagick list resource."
+
+["imagemagick.text.done"]
+description = "Line for a written image. {{.Output}} is a quoted path and {{.Size}} a size with its unit"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Size}}."
+
+["imagemagick.text.plan"]
+description = "Line of a dry run for one image, with the values of text.done"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Size}}."
+
+["imagemagick.text.pixels"]
+description = "Line for a written file of bare pixels, with the values of text.done"
+other = "Wrote the pixels to {{.Output}}: {{.Width}} x {{.Height}} px, {{.Size}}."
+
+["imagemagick.text.pixels-plan"]
+description = "Line of a dry run for a file of bare pixels, with the values of text.done"
+other = "Would write the pixels to {{.Output}}: {{.Width}} x {{.Height}} px, {{.Size}}."
+
+["imagemagick.text.image"]
+description = "Line that describes an image. {{.Path}} is quoted"
+other = "{{.Path}}: {{.Format}}, {{.Width}} x {{.Height}} px, frames {{.Frames}}, {{.Depth}}-bit, colors {{.Colors}}, {{.Size}}."
+
+["imagemagick.text.identical"]
+description = "Result of compare for equal pixels. {{.Metric}} is a name such as RMSE"
+other = "The pixels are identical ({{.Metric}})."
+
+["imagemagick.text.different"]
+description = "Result of compare. {{.Metric}} is a name such as RMSE and the other values are numbers"
+other = "The images differ: {{.Metric}} {{.Total}}, normalized {{.Normalized}}."
+
+["imagemagick.text.found"]
+description = "Result of find for the same pixels. X and Y are the left and top offsets"
+other = "Found at {{.X}},{{.Y}}: {{.Width}} x {{.Height}} px."
+
+["imagemagick.text.closest"]
+description = "Result of find without the same pixels. X and Y are the left and top offsets"
+other = "No exact match. The closest place is {{.X}},{{.Y}}: {{.Metric}} {{.Normalized}}."
+
+["imagemagick.text.nowhere"]
+description = "Result of find when no place inside the image fits"
+other = "No place in the image fits."
+
+["imagemagick.text.benchmark"]
+description = "Line of benchmark for one number of threads"
+other = "Threads {{.Threads}}: {{.Iterations}} in {{.Seconds}} s, {{.PerSecond}} per second."
+
+["imagemagick.text.entry"]
+description = "Line of a list. {{.Name}} and {{.Detail}} come from magick"
+other = "{{.Name}}: {{.Detail}}"
+
+["imagemagick.text.name"]
+description = "Line of a list of names. {{.Name}} comes from magick"
+other = "{{.Name}}"

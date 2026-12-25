@@ -1,0 +1,293 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "291ef531da7764a16eaf2382bc0ecdeb2bdbd89c0571f0fcc756702ae2c89c72"
+
+[[jobs]]
+id = "convert"
+source = "magick"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-row"
+source = "magick"
+flags = ["+append"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-column"
+source = "magick"
+flags = ["-append"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-stack"
+source = "magick"
+flags = ["-evaluate-sequence"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-flatten"
+source = "magick"
+flags = ["-flatten"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-mosaic"
+source = "magick"
+flags = ["-mosaic"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-morph"
+source = "magick"
+flags = ["-morph"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-sequence"
+source = "magick"
+flags = ["-adjoin"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine-channels"
+source = "magick"
+flags = ["-combine"]
+class = "command"
+wave = 1
+command = "imagemagick combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-frames"
+source = "magick"
+flags = ["+adjoin"]
+class = "command"
+wave = 1
+command = "imagemagick split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-channels"
+source = "magick"
+flags = ["-separate"]
+class = "command"
+wave = 1
+command = "imagemagick split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "create"
+source = "magick"
+flags = ["-size"]
+class = "command"
+wave = 1
+command = "imagemagick create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "difference"
+source = "compare"
+flags = ["-highlight-color"]
+class = "command"
+wave = 1
+command = "imagemagick difference"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "composite"
+source = "composite"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick composite"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "montage"
+source = "montage"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick montage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mogrify"
+source = "mogrify"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick mogrify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "script"
+source = "magick"
+flags = ["-script"]
+class = "command"
+wave = 1
+command = "imagemagick script"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "conjure"
+source = "conjure"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick conjure"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stream"
+source = "stream"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick stream"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "identify"
+source = "identify"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick identify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "compare"
+flags = []
+class = "command"
+wave = 1
+command = "imagemagick compare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "find"
+source = "compare"
+flags = ["-subimage-search"]
+class = "command"
+wave = 1
+command = "imagemagick find"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "benchmark"
+source = "magick"
+flags = ["-bench"]
+class = "command"
+wave = 1
+command = "imagemagick benchmark"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "magick"
+flags = ["-list"]
+class = "command"
+wave = 1
+command = "imagemagick list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "animate"
+source = "animate"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "display"
+source = "display"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "convert-legacy"
+source = "convert"
+flags = []
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "show-help"
+source = "magick"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-usage"
+source = "magick"
+flags = ["-usage"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "magick"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

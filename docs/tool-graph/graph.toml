@@ -209,7 +209,9 @@ kind = "cli"
 executable = "magick"
 collections = ["image"]
 evidence = "brew 770,557 (#15)"
-status = "candidate"
+status = "distilled"
+provider = "imagemagick"
+access = "open"
 
 [tool.imagemagick.install.macos]
 with = "brew"

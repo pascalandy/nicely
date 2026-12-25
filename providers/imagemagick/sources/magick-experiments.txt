@@ -1,0 +1,183 @@
+# A cut file: a warning or an error on stderr
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n cut.jpg
+identify: Premature end of JPEG file `cut.jpg' @ warning/jpeg.c/JPEGWarningHandler/670.
+identify: Invalid JPEG file structure: missing SOS marker `cut.jpg' @ error/jpeg.c/JPEGErrorHandler/615.
+[exit 1]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n cut.png
+identify: Expected 8 bytes; found 5 bytes `cut.png' @ warning/png.c/MagickPNGWarningHandler/1534.
+identify: unexpected end-of-file `cut.png' @ error/png.c/MagickPNGError/1308.
+[exit 1]
+# A damaged color profile: a warning, and the whole image
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n icc.png
+identify: iCCP: too short `icc.png' @ warning/png.c/MagickPNGWarningHandler/1534.
+PNG|4|2|8|Undefined|Gray|1
+[exit 0]
+# An operation that fails with exit 0
+$ magick MIFF:A.miff -crop 2x2+50+50 MIFF:e.miff
+magick: geometry does not contain image ("2x2+50+50") `A.miff' @ warning/transform.c/CropImage/637.
+[exit 0]
+$ magick MIFF:r.miff -trim MIFF:e.miff
+magick: geometry does not contain image `r.miff' @ warning/attribute.c/GetImageBoundingBox/556.
+[exit 0]
+$ magick MIFF:A.miff -bordercolor nocolor -border 1x1 MIFF:e.miff
+magick: unrecognized color `nocolor' @ warning/color.c/GetColorCompliance/1066.
+magick: unrecognized color `nocolor' @ warning/color.c/GetColorCompliance/1066.
+magick: unrecognized color `nocolor' @ warning/color.c/GetColorCompliance/1066.
+[exit 0]
+$ magick MIFF:A.miff 3FR:e.3fr
+magick: no encode delegate for this image format `3FR' @ warning/constitute.c/WriteImage/1476.
+[exit 0]
+# An operation that fails with exit 1
+$ magick MIFF:A.miff -resize 1% MIFF:e.miff
+magick: negative or zero image size `A.miff' @ error/resize.c/ResizeImage/3893.
+[exit 1]
+# convert is an old name
+$ magick convert a.png e.png
+WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"
+
+[exit 0]
+# compare exits 1 for images that differ, and also for some metrics of identical images
+$ magick compare -metric RMSE MIFF:A.miff MIFF:B.miff null:
+27354.9 (0.417409)[exit 1]
+$ magick compare -metric RMSE MIFF:A.miff MIFF:A.miff null:
+0 (0)[exit 0]
+$ magick compare -metric SSIM MIFF:A.miff MIFF:A.miff null:
+0 (0)[exit 1]
+$ magick compare -metric NCC MIFF:A.miff MIFF:A.miff null:
+0 (0)[exit 1]
+$ magick compare -metric PSNR MIFF:A.miff MIFF:A.miff null:
+120 (1)[exit 0]
+# compare takes images of different sizes without a message
+$ magick compare -metric RMSE MIFF:A.miff MIFF:C.miff null:
+49814.3 (0.760117)[exit 1]
+# -subimage-search adds a place. It can lie outside the image when nothing fits
+$ magick compare -metric RMSE -dissimilarity-threshold 1 -subimage-search MIFF:B.miff MIFF:part.miff null:
+0 (0) @ 4,2 [0][exit 0]
+$ magick compare -metric RMSE -subimage-search MIFF:A.miff MIFF:part.miff null:
+20758.9 (0.316761) @ 0,1 [0.316761][exit 1]
+$ magick compare -metric RMSE -dissimilarity-threshold 1 -subimage-search ../b.png ../a.png null:
+33179.4 (0.506285) @ 0,2 [0.4231][exit 1]
+# stream writes an empty file for a region outside the image, with exit 0
+$ magick stream -map rgb -storage-type char -extract 2x2+100+1 MIFF:A.miff out.raw
+[exit 0]
+0 bytes
+# conjure exits 1 after a success, and ignores a damaged geometry
+$ magick conjure MSL:ok.msl
+[exit 1]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n m1.miff
+MIFF|4|3|16|Undefined|sRGB|1
+[exit 0]
+$ magick conjure MSL:junk.msl
+[exit 1]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n m2.miff
+MIFF|8|6|16|Undefined|sRGB|1
+[exit 0]
+$ magick conjure MSL:bogus.msl
+conjure: unrecognized element `bogus' @ error/msl.c/MSLStartElement/1088.
+[exit 1]
+# conjure runs each of these elements
+<scale geometry="50%"/>:  4 x 3, pixels a8cfa9d6311d070a50298698f3
+<sample geometry="50%"/>:  4 x 3, pixels a5b26236253873e4a078fea93c
+<crop geometry="2x2+1+1"/>:  2 x 2, pixels 4ba5cf159167e4e245f2ac4e7d
+<shave geometry="1x1"/>:  6 x 4, pixels 62630626fb678e5765a4ee3cf1
+<rotate degrees="90"/>:  6 x 8, pixels 4874242fd35ac94823dda1b25e
+<border geometry="2x2" fill="lime"/>:  12 x 10, pixels a05e8e40a253bd100d80165d
+<blur radius="0" sigma="1"/>:  8 x 6, pixels ce1f9fbac544f71d61f15772df
+<sharpen radius="0" sigma="1"/>:  8 x 6, pixels 624eefc23b35361e37c3005ca0
+<gamma red="2" green="2" blue="2"/>:  8 x 6, pixels 0b17176a43478d7a22b9d58210
+<solarize threshold="100"/>:  8 x 6, pixels bfd8c9fea5d09f6785005e8fa9
+<flip/>:  8 x 6, pixels c98e6d9756f8f8586630c87976
+<flop/>:  8 x 6, pixels 1a59b0ab863348c3b5f46dfb0a
+<trim/>:  8 x 6, pixels b9fff7b4d3527f84daa1899f5a
+<normalize/>:  8 x 6, pixels 91666fb2a137c7d7d1bcea7c4b
+<equalize/>:  8 x 6, pixels 808c5a8f2a72e5b744d8c153eb
+<enhance/>:  8 x 6, pixels 3b0d3bfcea459a54535ceb37a8
+<despeckle/>:  8 x 6, pixels 3a3877b95a5ac7fb04c93e1d31
+<minify/>:  4 x 3, pixels 46b5c85f7340e52dc6e7f61b62
+<magnify/>:  16 x 12, pixels bf57106e39cf436bc06bcb42
+<negate/>:  8 x 6, pixels 05908d83d39fe46196325d2f19
+<strip/>:  8 x 6, pixels b9fff7b4d3527f84daa1899f5a
+<modulate factor="50,50"/>:  8 x 6, pixels c906be6c25d46afbd7c844eed4
+<quantize colors="2"/>:  8 x 6, pixels 77d68ad51d8070a66ebf894ee1
+<edge radius="1"/>:  8 x 6, pixels 914d0711cd78a926e49294f774
+<swirl degrees="60"/>:  8 x 6, pixels d49974424bbb82b897211607ba
+<charcoal radius="0" sigma="1"/>:  8 x 6, pixels 754d41b7fdf8530ce5723c4039
+without an element: 8 x 6, pixels b9fff7b4d3527f84daa1899f5a
+# -script stops at the first failure
+$ magick -script s1
+magick: no images found for operation `-resize' in "s1" at line 1,column 1 @ error/operation.c/CLIOption/5488.
+[exit 1]
+$ magick -script s2
+magick: no images for write '-write' 'MIFF:e.miff' in "s2" at line 1,column 32 @ error/operation.c/CLINoImageOperator/4976.
+[exit 1]
+$ magick -script s3
+magick: unrecognized option `-bogus' in "s3" at line 1,column 19 @ fatal/magick-cli.c/ProcessScriptOptions/423.
+[exit 11]
+$ magick -script s4
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n s4.miff s5.miff
+MIFF|16|6|16|Undefined|sRGB|1
+MIFF|8|6|16|Undefined|sRGB|1
+[exit 0]
+# montage prints the label of an image, and +label does not stop it
+montage label.png label.png: 256 x 145
+montage +label label.png label.png: 256 x 145
+montage a.png a.png: 256 x 126
+# CMYK
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n ink.jpg
+JPEG|8|6|8|Undefined|CMYK|1
+[exit 0]
+# -bench prints one line for each number of threads
+  Performance[1]: 2i 3400.181ips 1.000000e 0.000000u 0:00.001
+  Performance[2]: 2i 8250.077ips 0.708145e 0.000000u 0:00.000
+# An empty limit is zero, so no image opens
+$ MAGICK_WIDTH_LIMIT= magick a.png MIFF:e.miff
+magick: Image width exceeds user limit in IHDR `a.png' @ warning/png.c/MagickPNGWarningHandler/1534.
+magick: Invalid IHDR data `a.png' @ error/png.c/MagickPNGError/1308.
+[exit 1]
+# HDRI: the exact result holds fractions, which 16-bit files round
+h.miff 1888147e992f557253b4f185291535485665b5f50b97da375281ca0e62a1e45a
+h.png f2f0af6559831afa9d616032f1611c80eda19af4b1b5913d87d0f8be391827ac
+h.pam f2f0af6559831afa9d616032f1611c80eda19af4b1b5913d87d0f8be391827ac
+# Animated WebP: magick writes and reads every frame
+$ magick an.gif an.webp
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n an.webp
+WEBP|8|6|8|Undefined|sRGB|2
+WEBP|8|6|8|Undefined|sRGB|2
+[exit 0]
+$ magick a.png a.avif
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n a.avif
+AVIF|8|6|12|Undefined|sRGB|1
+[exit 0]
+$ magick a.png a.heic
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n a.heic
+HEIC|8|6|12|Undefined|sRGB|1
+[exit 0]
+$ magick a.png a.jxl
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n a.jxl
+JXL|8|6|16|Undefined|sRGB|1
+[exit 0]
+# A number in brackets takes one frame, counted from 0
+$ magick an.gif[1] MIFF:f1.miff
+[exit 0]
+$ magick identify -format %w x %h, frames %n\n an.gif f1.miff
+8 x 6, frames 2
+8 x 6, frames 2
+8 x 6, frames 1
+[exit 0]
+# Channels: magick separates them into gray images, and combines three or four of them
+$ magick MIFF:B.miff -separate MIFF:ch.miff
+[exit 0]
+$ magick identify -format %m|%w|%h|%z|%A|%[colorspace]|%n\n ch.miff
+MIFF|8|6|16|Undefined|Gray|3
+MIFF|8|6|16|Undefined|Gray|3
+MIFF|8|6|16|Undefined|Gray|3
+[exit 0]
+$ magick MIFF:ch.miff -combine MIFF:back.miff
+[exit 0]
+B.miff b9fff7b4d3527f84daa1899f5a2fb75fdc56370fb8346e20eb0e96050a99b9b0
+back.miff b9fff7b4d3527f84daa1899f5a2fb75fdc56370fb8346e20eb0e96050a99b9b0

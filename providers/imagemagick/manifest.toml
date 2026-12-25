@@ -1,0 +1,1107 @@
+format_version = 1
+contract_version = 1
+domain = "imagemagick"
+
+[programs.magick]
+version = "7.1.2"
+probe = ["-version"]
+install = { brew = ["brew", "install", "imagemagick"], pacman = ["sudo", "pacman", "-S", "imagemagick"] }
+
+[[errors]]
+code = "IMAGEMAGICK_OUTPUT_CONFLICT"
+exit = 1
+commands = ["imagemagick convert", "imagemagick combine", "imagemagick split", "imagemagick create", "imagemagick difference", "imagemagick composite", "imagemagick montage", "imagemagick mogrify", "imagemagick script", "imagemagick conjure", "imagemagick stream"]
+modes = ["run"]
+
+[[errors]]
+code = "IMAGEMAGICK_IMAGE_INVALID"
+exit = 2
+commands = ["imagemagick convert", "imagemagick combine", "imagemagick split", "imagemagick difference", "imagemagick composite", "imagemagick montage", "imagemagick mogrify", "imagemagick script", "imagemagick conjure", "imagemagick stream", "imagemagick identify", "imagemagick compare", "imagemagick find", "imagemagick benchmark"]
+
+[[errors]]
+code = "IMAGEMAGICK_SIZE_MISMATCH"
+exit = 2
+commands = ["imagemagick combine", "imagemagick difference", "imagemagick composite", "imagemagick compare", "imagemagick find"]
+
+[[errors]]
+code = "IMAGEMAGICK_SCRIPT_INVALID"
+exit = 2
+commands = ["imagemagick script", "imagemagick conjure"]
+
+[[commands]]
+path = "imagemagick"
+summary = "imagemagick.summary"
+
+[[commands]]
+path = "imagemagick convert"
+summary = "imagemagick.convert"
+examples = [
+  "ncly imagemagick convert photo.heic small.avif --auto-orient --resize 1200x1200 --strip --dry-run",
+  "ncly imagemagick convert scan.png scan.jpg --deskew 40 --quality 85",
+  "ncly imagemagick convert clip.gif still.png --frame 3",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, summary = "imagemagick.arg.convert.input" },
+  { name = "output", required = true, summary = "imagemagick.arg.convert.output" },
+]
+flags = [
+  { name = "frame", value = "number", type = "integer", summary = "imagemagick.flag.frame" },
+  { name = "background", value = "color", summary = "imagemagick.flag.background" },
+  { name = "fuzz", value = "percent", type = "number", summary = "imagemagick.flag.fuzz" },
+  { name = "auto-orient", summary = "imagemagick.flag.auto-orient" },
+  { name = "deskew", value = "percent", type = "number", summary = "imagemagick.flag.deskew" },
+  { name = "trim", summary = "imagemagick.flag.trim" },
+  { name = "crop", value = "area", summary = "imagemagick.flag.crop" },
+  { name = "resize", value = "size", summary = "imagemagick.flag.resize" },
+  { name = "rotate", value = "degrees", type = "number", summary = "imagemagick.flag.rotate" },
+  { name = "flip", summary = "imagemagick.flag.flip" },
+  { name = "flop", summary = "imagemagick.flag.flop" },
+  { name = "transparent", value = "color", summary = "imagemagick.flag.transparent" },
+  { name = "despeckle", summary = "imagemagick.flag.despeckle" },
+  { name = "blur", value = "radiusxsigma", summary = "imagemagick.flag.blur" },
+  { name = "sharpen", value = "radiusxsigma", summary = "imagemagick.flag.sharpen" },
+  { name = "normalize", summary = "imagemagick.flag.normalize" },
+  { name = "auto-level", summary = "imagemagick.flag.auto-level" },
+  { name = "equalize", summary = "imagemagick.flag.equalize" },
+  { name = "level", value = "points", summary = "imagemagick.flag.level" },
+  { name = "brightness-contrast", value = "changes", summary = "imagemagick.flag.brightness-contrast" },
+  { name = "gamma", value = "value", type = "number", summary = "imagemagick.flag.gamma" },
+  { name = "modulate", value = "percents", summary = "imagemagick.flag.modulate" },
+  { name = "negate", summary = "imagemagick.flag.negate" },
+  { name = "sepia", value = "percent", type = "number", summary = "imagemagick.flag.sepia" },
+  { name = "grayscale", summary = "imagemagick.flag.grayscale" },
+  { name = "threshold", value = "percent", type = "number", summary = "imagemagick.flag.threshold" },
+  { name = "monochrome", summary = "imagemagick.flag.monochrome" },
+  { name = "posterize", value = "number", type = "integer", summary = "imagemagick.flag.posterize" },
+  { name = "colors", value = "number", type = "integer", summary = "imagemagick.flag.colors" },
+  { name = "vignette", value = "radiusxsigma", summary = "imagemagick.flag.vignette" },
+  { name = "border-color", value = "color", summary = "imagemagick.flag.border-color" },
+  { name = "border", value = "size", summary = "imagemagick.flag.border" },
+  { name = "gravity", value = "place", values = ["NorthWest", "North", "NorthEast", "West", "Center", "East", "SouthWest", "South", "SouthEast"], summary = "imagemagick.flag.gravity" },
+  { name = "extent", value = "size", summary = "imagemagick.flag.extent" },
+  { name = "opaque", summary = "imagemagick.flag.opaque" },
+  { name = "strip", summary = "imagemagick.flag.strip" },
+  { name = "depth", value = "bits", type = "integer", values = ["8", "16"], summary = "imagemagick.flag.depth" },
+  { name = "quality", value = "number", type = "integer", summary = "imagemagick.flag.quality" },
+  { name = "interlace", value = "type", values = ["None", "Line", "Plane"], summary = "imagemagick.flag.interlace" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick combine"
+summary = "imagemagick.combine"
+examples = [
+  "ncly imagemagick combine strip.png a.png b.png c.png --mode row --dry-run",
+  "ncly imagemagick combine clip.gif 1.png 2.png 3.png --mode sequence --delay 20 --loop 0",
+  "ncly imagemagick combine sharp.png 1.jpg 2.jpg 3.jpg --mode stack --operator Median",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "output", required = true, summary = "imagemagick.arg.combine.output" },
+  { name = "input", required = true, variadic = true, summary = "imagemagick.arg.combine.input" },
+]
+flags = [
+  { name = "mode", value = "mode", required = true, values = ["row", "column", "stack", "flatten", "mosaic", "morph", "sequence", "channels"], summary = "imagemagick.flag.mode" },
+  { name = "operator", value = "operator", values = ["Mean", "Median", "Max", "Min", "Add"], summary = "imagemagick.flag.operator" },
+  { name = "steps", value = "number", type = "integer", summary = "imagemagick.flag.steps" },
+  { name = "delay", value = "number", type = "integer", summary = "imagemagick.flag.delay" },
+  { name = "loop", value = "number", type = "integer", summary = "imagemagick.flag.loop" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick split"
+summary = "imagemagick.split"
+examples = [
+  "ncly imagemagick split clip.gif --by frames --output-dir frames --format png --dry-run",
+  "ncly imagemagick split photo.png --by channels --output-dir channels",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, summary = "imagemagick.arg.split.input" },
+]
+flags = [
+  { name = "by", value = "part", required = true, values = ["frames", "channels"], summary = "imagemagick.flag.by" },
+  { name = "output-dir", value = "folder", required = true, summary = "imagemagick.flag.split.output-dir" },
+  { name = "format", value = "extension", values = ["png", "jpg", "jpeg", "gif", "tif", "tiff", "bmp", "webp", "avif", "heic", "jxl", "pbm", "pgm", "ppm"], summary = "imagemagick.flag.format" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick create"
+summary = "imagemagick.create"
+examples = [
+  "ncly imagemagick create blank.png --size 800x600 --color white --dry-run",
+  "ncly imagemagick create sky.png --size 1920x1080 --color navy --to skyblue",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "output", required = true, summary = "imagemagick.arg.create.output" },
+]
+flags = [
+  { name = "size", value = "size", required = true, summary = "imagemagick.flag.size" },
+  { name = "color", value = "color", summary = "imagemagick.flag.color" },
+  { name = "to", value = "color", summary = "imagemagick.flag.to" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick difference"
+summary = "imagemagick.difference"
+examples = [
+  "ncly imagemagick difference before.png after.png changes.png --dry-run",
+  "ncly imagemagick difference before.png after.png changes.png --fuzz 5 --highlight-color red",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "reference", required = true, summary = "imagemagick.arg.difference.reference" },
+  { name = "compared", required = true, summary = "imagemagick.arg.difference.compared" },
+  { name = "output", required = true, summary = "imagemagick.arg.difference.output" },
+]
+flags = [
+  { name = "fuzz", value = "percent", type = "number", summary = "imagemagick.flag.difference.fuzz" },
+  { name = "highlight-color", value = "color", summary = "imagemagick.flag.highlight-color" },
+  { name = "lowlight-color", value = "color", summary = "imagemagick.flag.lowlight-color" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick composite"
+summary = "imagemagick.composite"
+examples = [
+  "ncly imagemagick composite logo.png photo.jpg marked.jpg --gravity SouthEast --offset +20+20 --dry-run",
+  "ncly imagemagick composite logo.png photo.jpg marked.jpg --dissolve 40 --tile",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "overlay", required = true, summary = "imagemagick.arg.composite.overlay" },
+  { name = "base", required = true, summary = "imagemagick.arg.composite.base" },
+  { name = "output", required = true, summary = "imagemagick.arg.composite.output" },
+]
+flags = [
+  { name = "compose", value = "operator", values = ["Over", "In", "Out", "Atop", "Xor", "Plus", "Multiply", "Screen", "Overlay", "Darken", "Lighten", "Difference", "Exclusion", "HardLight", "SoftLight", "ColorDodge", "ColorBurn", "Copy", "CopyAlpha"], summary = "imagemagick.flag.compose" },
+  { name = "gravity", value = "place", values = ["NorthWest", "North", "NorthEast", "West", "Center", "East", "SouthWest", "South", "SouthEast"], summary = "imagemagick.flag.composite.gravity" },
+  { name = "offset", value = "offset", summary = "imagemagick.flag.offset" },
+  { name = "dissolve", value = "percent", type = "integer", summary = "imagemagick.flag.dissolve" },
+  { name = "mask", value = "path", summary = "imagemagick.flag.mask" },
+  { name = "tile", summary = "imagemagick.flag.tile" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick montage"
+summary = "imagemagick.montage"
+examples = [
+  "ncly imagemagick montage sheet.jpg a.jpg b.jpg c.jpg d.jpg --tile 2x2 --geometry 400x300+10+10 --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "output", required = true, summary = "imagemagick.arg.montage.output" },
+  { name = "input", required = true, variadic = true, summary = "imagemagick.arg.montage.input" },
+]
+flags = [
+  { name = "tile", value = "grid", summary = "imagemagick.flag.montage.tile" },
+  { name = "geometry", value = "size", summary = "imagemagick.flag.geometry" },
+  { name = "background", value = "color", summary = "imagemagick.flag.montage.background" },
+  { name = "arrangement", value = "mode", values = ["Frame", "Unframe", "Concatenate"], summary = "imagemagick.flag.arrangement" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick mogrify"
+summary = "imagemagick.mogrify"
+examples = [
+  "ncly imagemagick mogrify a.heic b.heic --output-dir small --format jpg --resize 1200x1200 --dry-run",
+  "ncly imagemagick mogrify a.jpg b.jpg --in-place --auto-orient --strip --force",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "imagemagick.arg.mogrify.input" },
+]
+flags = [
+  { name = "output-dir", value = "folder", summary = "imagemagick.flag.output-dir" },
+  { name = "in-place", summary = "imagemagick.flag.in-place" },
+  { name = "format", value = "extension", values = ["png", "jpg", "jpeg", "gif", "tif", "tiff", "bmp", "webp", "avif", "heic", "jxl", "pbm", "pgm", "ppm"], summary = "imagemagick.flag.format" },
+  { name = "background", value = "color", summary = "imagemagick.flag.background" },
+  { name = "fuzz", value = "percent", type = "number", summary = "imagemagick.flag.fuzz" },
+  { name = "auto-orient", summary = "imagemagick.flag.auto-orient" },
+  { name = "deskew", value = "percent", type = "number", summary = "imagemagick.flag.deskew" },
+  { name = "trim", summary = "imagemagick.flag.trim" },
+  { name = "crop", value = "area", summary = "imagemagick.flag.crop" },
+  { name = "resize", value = "size", summary = "imagemagick.flag.resize" },
+  { name = "rotate", value = "degrees", type = "number", summary = "imagemagick.flag.rotate" },
+  { name = "flip", summary = "imagemagick.flag.flip" },
+  { name = "flop", summary = "imagemagick.flag.flop" },
+  { name = "transparent", value = "color", summary = "imagemagick.flag.transparent" },
+  { name = "despeckle", summary = "imagemagick.flag.despeckle" },
+  { name = "blur", value = "radiusxsigma", summary = "imagemagick.flag.blur" },
+  { name = "sharpen", value = "radiusxsigma", summary = "imagemagick.flag.sharpen" },
+  { name = "normalize", summary = "imagemagick.flag.normalize" },
+  { name = "auto-level", summary = "imagemagick.flag.auto-level" },
+  { name = "equalize", summary = "imagemagick.flag.equalize" },
+  { name = "level", value = "points", summary = "imagemagick.flag.level" },
+  { name = "brightness-contrast", value = "changes", summary = "imagemagick.flag.brightness-contrast" },
+  { name = "gamma", value = "value", type = "number", summary = "imagemagick.flag.gamma" },
+  { name = "modulate", value = "percents", summary = "imagemagick.flag.modulate" },
+  { name = "negate", summary = "imagemagick.flag.negate" },
+  { name = "sepia", value = "percent", type = "number", summary = "imagemagick.flag.sepia" },
+  { name = "grayscale", summary = "imagemagick.flag.grayscale" },
+  { name = "threshold", value = "percent", type = "number", summary = "imagemagick.flag.threshold" },
+  { name = "monochrome", summary = "imagemagick.flag.monochrome" },
+  { name = "posterize", value = "number", type = "integer", summary = "imagemagick.flag.posterize" },
+  { name = "colors", value = "number", type = "integer", summary = "imagemagick.flag.colors" },
+  { name = "vignette", value = "radiusxsigma", summary = "imagemagick.flag.vignette" },
+  { name = "border-color", value = "color", summary = "imagemagick.flag.border-color" },
+  { name = "border", value = "size", summary = "imagemagick.flag.border" },
+  { name = "gravity", value = "place", values = ["NorthWest", "North", "NorthEast", "West", "Center", "East", "SouthWest", "South", "SouthEast"], summary = "imagemagick.flag.gravity" },
+  { name = "extent", value = "size", summary = "imagemagick.flag.extent" },
+  { name = "opaque", summary = "imagemagick.flag.opaque" },
+  { name = "strip", summary = "imagemagick.flag.strip" },
+  { name = "depth", value = "bits", type = "integer", values = ["8", "16"], summary = "imagemagick.flag.depth" },
+  { name = "quality", value = "number", type = "integer", summary = "imagemagick.flag.quality" },
+  { name = "interlace", value = "type", values = ["None", "Line", "Plane"], summary = "imagemagick.flag.interlace" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick script"
+summary = "imagemagick.script"
+examples = [
+  "ncly imagemagick script jobs.mgk --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "script", required = true, summary = "imagemagick.arg.script.script" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick conjure"
+summary = "imagemagick.conjure"
+examples = [
+  "ncly imagemagick conjure poster.msl --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "script", required = true, summary = "imagemagick.arg.conjure.script" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "files", "outputs", "lossless", "delay", "loop"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+files = { type = "integer", minimum = 1 }
+outputs = { type = "array", items = { "$ref" = "#/$defs/output" } }
+lossless = { type = "boolean" }
+delay = { type = "integer", minimum = 0 }
+loop = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".output]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes", "lossless"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 }, lossless = { type = "boolean" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick stream"
+summary = "imagemagick.stream"
+examples = [
+  "ncly imagemagick stream photo.png pixels.raw --map rgb --storage char --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, summary = "imagemagick.arg.stream.input" },
+  { name = "output", required = true, summary = "imagemagick.arg.stream.output" },
+]
+flags = [
+  { name = "map", value = "channels", values = ["rgb", "rgba", "bgr", "bgra", "i"], summary = "imagemagick.flag.map" },
+  { name = "storage", value = "type", values = ["char", "short", "float"], summary = "imagemagick.flag.storage" },
+  { name = "region", value = "area", summary = "imagemagick.flag.region" },
+  { name = "force", shorthand = "f", summary = "imagemagick.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "path", "width", "height", "bytes"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+path = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "path", "width", "height", "bytes"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+path = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "imagemagick identify"
+summary = "imagemagick.identify"
+examples = [
+  "ncly imagemagick identify photo.jpg",
+  "ncly imagemagick identify a.png b.gif",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "imagemagick.arg.identify.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "bytes", "images", "format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 1 }
+bytes = { type = "integer", minimum = 1 }
+images = { type = "array", items = { "$ref" = "#/$defs/image" } }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+depth = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+colors = { type = "integer", minimum = 0 }
+alpha = { type = "boolean" }
+quality = { type = "integer", minimum = 0 }
+signature = { type = "string" }
+
+[commands.result.schema."$defs".image]
+type = "object"
+required = ["format", "width", "height", "depth", "frames", "colors", "alpha", "quality", "signature", "path", "bytes"]
+properties = { format = { type = "string" }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, depth = { type = "integer", minimum = 1 }, frames = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 0 }, alpha = { type = "boolean" }, quality = { type = "integer", minimum = 0 }, signature = { type = "string" }, path = { type = "string" }, bytes = { type = "integer", minimum = 1 } }
+
+[[commands]]
+path = "imagemagick compare"
+summary = "imagemagick.compare"
+examples = [
+  "ncly imagemagick compare before.png after.png",
+  "ncly imagemagick compare before.png after.png --metric AE --fuzz 5",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["magick"] }
+args = [
+  { name = "reference", required = true, summary = "imagemagick.arg.compare.reference" },
+  { name = "compared", required = true, summary = "imagemagick.arg.compare.compared" },
+]
+flags = [
+  { name = "metric", value = "metric", values = ["AE", "DSSIM", "MAE", "MSE", "NCC", "PAE", "PHASH", "PSNR", "RMSE", "SSIM"], default = "RMSE", summary = "imagemagick.flag.metric" },
+  { name = "fuzz", value = "percent", type = "number", summary = "imagemagick.flag.compare.fuzz" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["metric", "identical"]
+
+[commands.result.schema.properties]
+metric = { type = "string" }
+identical = { type = "boolean" }
+total = { type = "number" }
+normalized = { type = "number" }
+
+[[commands]]
+path = "imagemagick find"
+summary = "imagemagick.find"
+examples = [
+  "ncly imagemagick find screen.png button.png",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["magick"] }
+args = [
+  { name = "image", required = true, summary = "imagemagick.arg.find.image" },
+  { name = "part", required = true, summary = "imagemagick.arg.find.part" },
+]
+flags = [
+  { name = "metric", value = "metric", values = ["RMSE", "MAE", "MSE"], default = "RMSE", summary = "imagemagick.flag.find.metric" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["metric", "found", "exact", "width", "height"]
+
+[commands.result.schema.properties]
+metric = { type = "string" }
+found = { type = "boolean" }
+exact = { type = "boolean" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+x = { type = "integer", minimum = 0 }
+y = { type = "integer", minimum = 0 }
+total = { type = "number" }
+normalized = { type = "number" }
+
+[[commands]]
+path = "imagemagick benchmark"
+summary = "imagemagick.benchmark"
+examples = [
+  "ncly imagemagick benchmark photo.jpg --iterations 20 --resize 50%",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["magick"] }
+args = [
+  { name = "input", required = true, summary = "imagemagick.arg.benchmark.input" },
+]
+flags = [
+  { name = "iterations", value = "number", type = "integer", required = true, summary = "imagemagick.flag.iterations" },
+  { name = "resize", value = "size", summary = "imagemagick.flag.resize" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["iterations", "width", "height", "best_threads", "iterations_per_second", "speeds"]
+
+[commands.result.schema.properties]
+iterations = { type = "integer", minimum = 1 }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+best_threads = { type = "integer", minimum = 1 }
+iterations_per_second = { type = "number" }
+speeds = { type = "array", items = { "$ref" = "#/$defs/speed" } }
+
+[commands.result.schema."$defs".speed]
+type = "object"
+required = ["threads", "iterations_per_second", "elapsed_seconds"]
+properties = { threads = { type = "integer", minimum = 1 }, iterations_per_second = { type = "number" }, elapsed_seconds = { type = "number" } }
+
+[[commands]]
+path = "imagemagick list"
+summary = "imagemagick.list"
+examples = [
+  "ncly imagemagick list color",
+  "ncly imagemagick list format",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["magick"] }
+args = [
+  { name = "kind", required = true, values = ["color", "format", "resource", "font", "colorspace", "compose", "filter", "metric"], summary = "imagemagick.arg.list.kind" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "count", "entries"]
+
+[commands.result.schema.properties]
+kind = { type = "string" }
+count = { type = "integer", minimum = 1 }
+entries = { type = "array", items = { "$ref" = "#/$defs/entry" } }
+
+[commands.result.schema."$defs".entry]
+type = "object"
+required = ["name", "detail"]
+properties = { name = { type = "string" }, detail = { type = "string" } }

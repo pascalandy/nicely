@@ -1,0 +1,67 @@
+Excerpts of the web pages that ImageMagick 7.1.2-36 installs, as text without markup.
+
+== www/formats/index.html, the pseudo formats that need no file
+CANVASRCanvas image of specified colorSolid color generation via size and color parameters.
+GRADIENTRLinear or radial gradient imageGradual shade transitions.
+XCRCanvas image of specified colorBackward compatible alias for canvas:.
+
+== www/resources/index.html, from Environment Variables
+Environment Variables
+Environment variables recognized by ImageMagick include:
+Variable
+Description
+HOME
+Set path to search for configuration files in $HOME/.config/ImageMagick if the directory exists.
+LD_LIBRARY_PATH
+Set path to the ImageMagick shareable libraries and other dependent libraries.
+MAGICK_AREA_LIMIT
+Set maximum width * height of an image residing in pixel cache memory. Exceeding limits caches to disk.
+MAGICK_FILTER_MODULE_PATH
+Set search path when searching for filter process modules invoked via -process.
+MAGICK_CODER_MODULE_PATH
+Set path where ImageMagick locates coder modules to extend supported image formats.
+MAGICK_CONFIGURE_PATH
+Set path where ImageMagick locates configuration (.xml) files. Searched before defaults.
+MAGICK_DATE_PRECISION
+Set maximum number of characters printed for any timestamp.
+MAGICK_DEBUG
+Set debug options. See -debug for a description.
+MAGICK_DISK_LIMIT
+Set maximum amount of disk space in bytes permitted for use by the pixel cache.
+MAGICK_ERRORMODE
+Set process error mode (Windows only).
+MAGICK_FILE_LIMIT
+Set maximum number of open pixel cache files.
+MAGICK_FONT_PATH
+Set path searched for TrueType and Postscript Type1 font files.
+MAGICK_HEIGHT_LIMIT
+Set maximum height of an image.
+MAGICK_HOME
+Set top-level path of the ImageMagick installation directory for uninstalled builds.
+MAGICK_LIST_LENGTH_LIMIT
+Set maximum length of an image sequence.
+MAGICK_MAP_LIMIT
+Set maximum amount of memory map in bytes to allocate for the pixel cache.
+MAGICK_MEMORY_LIMIT
+Set maximum amount of heap memory in bytes to allocate for the pixel cache.
+MAGICK_OCL_DEVICE
+Set to off to disable hardware acceleration of accelerated algorithms.
+MAGICK_PRECISION
+Set maximum number of significant digits to be printed.
+MAGICK_SHRED_PASSES
+Overwrite temporary files with zeros or random data before removal.
+MAGICK_SYNCHRONIZE
+Set to "true" to ensure all image data is fully flushed and synchronized to disk.
+MAGICK_TEMPORARY_PATH
+Set path to store temporary files.
+MAGICK_THREAD_LIMIT
+Set maximum parallel threads for multi-processor systems.
+MAGICK_THROTTLE_LIMIT
+Periodically yield the CPU for at least the time specified in milliseconds.
+MAGICK_TIME_LIMIT
+Set maximum time in seconds before throwing an exception.
+MAGICK_WIDTH_LIMIT
+Set maximum width of an image.
+SOURCE_DATE_EPOCH
+UNIX timestamp defining seconds since 01 Jan 1970 00:00:00 UTC for pipeline builds.
+Define arguments for MAGICK_MEMORY_LIMIT, MAGICK_DISK_LIMIT, and MAGICK_MAP_LIMIT with SI prefixes (e.g. 100MB). MAGICK_WIDTH_LIMIT, MAGICK_HEIGHT_LIMIT, and MAGICK_AREA_LIMIT accept pixel suffixes such as MP for mega-pixels (e.g. 100MP). Limits can restrict security policies, but cannot relax them.
