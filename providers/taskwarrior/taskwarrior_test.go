@@ -54,7 +54,7 @@ var examples = []example{
 	{path: "config list", want: "weekstart | sunday"},
 	{path: "context list", want: "work"},
 	{path: "context show", want: "name | work"},
-	{path: "add", args: []string{"bread"}, opts: flags{"project": "Home", "due": "friday"}, lists: map[string][]string{"tag": {"shop"}, "set": {"status=waiting"}}, writes: true, want: "urgency | 1.5"},
+	{path: "add", args: []string{"bread"}, opts: flags{"project": "Home", "due": "friday"}, lists: map[string][]string{"tag": {"shop"}, "set": {"estimate=2h"}}, writes: true, want: "urgency | 1.5"},
 	{path: "log", args: []string{"bread"}, writes: true, want: "completed"},
 	{path: "duplicate", args: []string{"milk"}, opts: yes, writes: true, want: "added | 2"},
 	{path: "modify", args: []string{"milk"}, opts: flags{"description": "x", "force": "true"}, lists: map[string][]string{"untag": {"shop"}}, writes: true, want: "| x |"},

@@ -92,14 +92,8 @@ func compare(before, after map[string]Task) Diff {
 
 // apply runs work on a private copy of the data folder and checks what it changed there.
 // Only then, without a dry run, it runs work on the real folder and checks its own changes again.
+// The caller holds the lock, from before its first read.
 func (c Client) apply(ctx context.Context, call provider.Call, w Write, work func(Place) error, check func(Diff) error) (Diff, error) {
-	if !w.Dry {
-		free, err := c.hold(ctx, call, w.Place, w.Data)
-		if err != nil {
-			return Diff{}, err
-		}
-		defer free()
-	}
 	before, err := c.all(ctx, call, w.Place)
 	if err != nil {
 		return Diff{}, err
@@ -180,6 +174,11 @@ func (c Client) Change(ctx context.Context, call provider.Call, w Write, r Chang
 		return Diff{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, err
+	}
+	defer free()
 	targets, err := c.tasks(ctx, call, p, r.Filter, r.Scoped)
 	if err != nil {
 		return Diff{}, err
@@ -202,13 +201,16 @@ func (c Client) Change(ctx context.Context, call provider.Call, w Write, r Chang
 		}
 		return err
 	}, func(d Diff) error {
-		if !w.Force && (d.total() >= bulk || r.Recurrences && d.total() > len(ids)) {
+		if !w.Force && (d.dropped > 0 || d.Removed > 0 || d.total() >= bulk || r.Recurrences && d.total() > len(ids)) {
 			return &ConsentError{Reason: "tasks", Detail: r.Verb, Count: d.total()}
 		}
 		for _, t := range d.Tasks {
 			// Another instance of a recurring task keeps its own text until it changes too.
-			if (r.Verb == "duplicate" || slices.Contains(ids, t.text("uuid"))) && !r.Want.stored(r.Verb, t) {
-				return invalid("stored", "%s", r.Want.Text+r.Want.Values["project"])
+			if r.Verb != "duplicate" && !slices.Contains(ids, t.text("uuid")) {
+				continue
+			}
+			if err := r.Want.altered(r.Verb, t); err != nil {
+				return err
 			}
 		}
 		// task purge exits 0 and changes nothing for a task that is not deleted.
@@ -231,6 +233,11 @@ func (c Client) Create(ctx context.Context, call provider.Call, w Write, verb st
 		return Diff{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, err
+	}
+	defer free()
 	return c.apply(ctx, call, w, func(p Place) error {
 		_, err := c.text(ctx, call, p, append([]string{verb}, mods...)...)
 		return err
@@ -239,8 +246,8 @@ func (c Client) Create(ctx context.Context, call provider.Call, w Write, verb st
 			return errShape
 		}
 		for _, t := range d.Tasks {
-			if t.text("status") != "" && !want.stored(verb, t) {
-				return invalid("stored", "%s", want.Text+want.Values["project"])
+			if err := want.altered(verb, t); err != nil {
+				return err
 			}
 		}
 		return nil
@@ -254,6 +261,11 @@ func (c Client) Undo(ctx context.Context, call provider.Call, w Write) (Diff, er
 		return Diff{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, err
+	}
+	defer free()
 	if !w.Force {
 		return Diff{}, &ConsentError{Reason: "undo"}
 	}
@@ -277,6 +289,11 @@ func (c Client) Refresh(ctx context.Context, call provider.Call, w Write) (Diff,
 		return Diff{}, 0, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, 0, err
+	}
+	defer free()
 	d, err := c.apply(ctx, call, w, func(p Place) error {
 		_, err := c.text(ctx, call, p, "rc.gc=1", "rc.recurrence=1", "_ids")
 		return err

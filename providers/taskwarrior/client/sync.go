@@ -98,6 +98,11 @@ func (c Client) Sync(ctx context.Context, call provider.Call, w Write, folder st
 		return Sync{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Sync{}, err
+	}
+	defer free()
 	kind, args, err := c.backend(ctx, call, p, folder)
 	if err != nil {
 		return Sync{}, err
@@ -159,10 +164,5 @@ func (c Client) Sync(ctx context.Context, call provider.Call, w Write, folder st
 	if err != nil || w.Dry {
 		return s, err
 	}
-	free, err := c.hold(ctx, call, p, p.Data)
-	if err != nil {
-		return s, err
-	}
-	defer free()
 	return s, run(p, args)
 }

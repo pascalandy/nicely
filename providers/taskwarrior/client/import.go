@@ -83,6 +83,11 @@ func (c Client) Import(ctx context.Context, call provider.Call, w Write, input s
 		return Diff{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, err
+	}
+	defer free()
 	raw, err := os.ReadFile(input)
 	if err != nil {
 		return Diff{}, err
@@ -146,6 +151,11 @@ func (c Client) ImportV2(ctx context.Context, call provider.Call, w Write) (Diff
 		return Diff{}, err
 	}
 	w.Place = p
+	free, err := c.alone(ctx, call, w, p.Data)
+	if err != nil {
+		return Diff{}, err
+	}
+	defer free()
 	files := []string{filepath.Join(p.Data, pendingV2), filepath.Join(p.Data, completedV2)}
 	errs := []error{checkFile(files[0]), checkFile(files[1])}
 	if !slices.Contains(errs, nil) {

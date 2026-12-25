@@ -25,6 +25,9 @@ var (
 // order gives the attributes that have a flag of their own.
 var order = []string{"project", "priority", "due", "scheduled", "wait", "until", "recur", "depends"}
 
+// owned lists what --set leaves to a flag or a command.
+var owned = append([]string{"description", "tags", "status", "uuid", "id", "annotations"}, order...)
+
 // Words builds the arguments of a write. The text follows --, so task never reads it as an attribute or an override.
 func (c Client) Words(ctx context.Context, call provider.Call, p Place, m Mods) ([]string, error) {
 	var out []string
@@ -58,13 +61,17 @@ func (c Client) Words(ctx context.Context, call provider.Call, p Place, m Mods) 
 			if parts == nil || !slices.Contains(known, parts[1]) {
 				return nil, invalid("set", "%s", s)
 			}
-			out = append(out, parts[1]+":"+parts[2])
+			// These have a flag or a command of their own, with its own checks.
+			if slices.Contains(owned, parts[1]) {
+				return nil, invalid("set_owned", "%s", s)
+			}
+			out = append(out, parts[1]+":"+quoted(strings.TrimSpace(parts[2])))
 		}
 	}
 	for _, w := range out {
 		// task drops an attribute with a line break in silence.
 		if strings.ContainsAny(w, "\n\r\x00") {
-			return nil, invalid("text", "%q", w)
+			return nil, invalid("one_line", "%q", w)
 		}
 		if strings.HasSuffix(w, `\`) {
 			return nil, invalid("stored", "%s", w)

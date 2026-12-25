@@ -568,6 +568,14 @@ other = "Use letters, digits, - and _, and no word such as list, show, none, def
 description = "Hint of a bad value: color"
 other = "Use color words, such as red on blue."
 
+["taskwarrior.hint.set_owned"]
+description = "Hint of a --set for an attribute with a flag or a command of its own"
+other = "Use the flag of that attribute, such as --project or --description. Use done, delete, or log to change a status."
+
+["taskwarrior.hint.one_line"]
+description = "Hint of an attribute with a line break"
+other = "Give the attribute on one line."
+
 ["taskwarrior.hint.stored"]
 description = "Hint of a text that task would change"
 other = "Taskwarrior would store another text, because it reads quotes and backslashes itself. Write the task in a JSON file, then use ncly taskwarrior import."

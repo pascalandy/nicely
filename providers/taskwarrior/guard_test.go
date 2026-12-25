@@ -13,12 +13,17 @@ import (
 // TestWideChanges asks before a change reaches more tasks than the caller named.
 func TestWideChanges(t *testing.T) {
 	tool(t, `[ "$verb" = _ids ] && { sed -i 's/pending/deleted/' "$db"; log; exit; }
+[ "$verb" = start ] && { set_all pending deleted; exit; }
 [ "$verb$text" = modifywide ] && ids="$(sed 's/.*"uuid":"\([^"]*\)".*/\1/' "$db")"`)
 	for name, e := range map[string]example{
 		"expired":   {path: "refresh"},
+		"dropped":   {path: "start", args: []string{"1"}},
 		"instances": {path: "modify", args: []string{"1"}, opts: flags{"description": "wide", "recurrences": "true"}},
 	} {
 		dir := folder(t)
+		if name == "dropped" {
+			put(t, dir, "data/taskchampion.sqlite3", one)
+		}
 		if name == "instances" {
 			put(t, dir, "data/taskchampion.sqlite3", one+two+strings.ReplaceAll(two, "2", "3"))
 		}
@@ -60,6 +65,15 @@ func TestAlteredText(t *testing.T) {
 	} {
 		dir := folder(t)
 		refuses(t, e.call(t, dir), invalid, dir)
+	}
+}
+
+// TestOwnedSet leaves an attribute with a flag or a command of its own to that one.
+func TestOwnedSet(t *testing.T) {
+	tool(t, `[ "$verb" = _columns ] && { printf 'description\nproject\nstatus\nuuid\n'; exit; }`)
+	for _, set := range []string{"status=deleted", "description=", "description=x", "project=Home", "uuid=1"} {
+		dir := folder(t)
+		refuses(t, example{path: "modify", args: []string{"1"}, lists: map[string][]string{"set": {set}}}.call(t, dir), invalid, dir)
 	}
 }
 

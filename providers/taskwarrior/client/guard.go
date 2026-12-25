@@ -51,6 +51,15 @@ func (c Client) hold(ctx context.Context, call provider.Call, p Place, path stri
 	return free, err
 }
 
+// alone holds the lock of a real write. The caller takes it before its first read, so that no other write of Nicely
+// comes between a check and its change. A dry run leaves no lock file.
+func (c Client) alone(ctx context.Context, call provider.Call, w Write, path string) (func(), error) {
+	if w.Dry {
+		return func() {}, nil
+	}
+	return c.hold(ctx, call, w.Place, path)
+}
+
 // title recognizes a new task after a rehearsal, because task gives it another UUID each time.
 func title(t Task) string {
 	return fmt.Sprintf("%s\x00%s\x00%v", t.text("description"), t.text("parent"), t["imask"])
@@ -106,8 +115,19 @@ func quoted(text string) string {
 	return text
 }
 
-// stored tells whether a task holds the text and the project of the caller.
-func (m Mods) stored(verb string, t Task) bool {
+// altered refuses a text, a project, or a set value that task stored in another form.
+func (m Mods) altered(verb string, t Task) error {
+	// A broken attribute can spill into the text, so the attributes come first.
+	if project := strings.TrimSpace(m.Values["project"]); project != "" && t.text("project") != project {
+		return invalid("stored", "%s", project)
+	}
+	for _, s := range m.Set {
+		// A date or a number has another form in the answer, but holds no quote and no backslash.
+		name, value, _ := strings.Cut(s, "=")
+		if value = strings.TrimSpace(value); strings.ContainsAny(value, `"'\`) && t.text(name) != value {
+			return invalid("stored", "%s", value)
+		}
+	}
 	text, has := strings.TrimSpace(m.Text), t.text("description")
 	good := true
 	switch verb {
@@ -122,6 +142,8 @@ func (m Mods) stored(verb string, t Task) bool {
 	default:
 		good = text == "" || has == text
 	}
-	project := strings.TrimSpace(m.Values["project"])
-	return good && (project == "" || t.text("project") == project)
+	if !good {
+		return invalid("stored", "%s", text)
+	}
+	return nil
 }

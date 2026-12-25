@@ -143,6 +143,11 @@ func (c Client) Configure(ctx context.Context, call provider.Call, w Write, name
 	if err != nil {
 		return Edit{}, err
 	}
+	free, err := c.alone(ctx, call, w, file)
+	if err != nil {
+		return Edit{}, err
+	}
+	defer free()
 	// The probe of task comes before any answer.
 	if _, err := c.columns(ctx, call, w.Place); err != nil {
 		return Edit{}, err
@@ -168,11 +173,6 @@ func (c Client) Configure(ctx context.Context, call provider.Call, w Write, name
 	if w.Dry {
 		return e, writable(file)
 	}
-	free, err := c.hold(ctx, call, w.Place, file)
-	if err != nil {
-		return Edit{}, err
-	}
-	defer free()
 	args := []string{"config", name}
 	if value != nil {
 		args = append(args, *value)
@@ -235,6 +235,11 @@ func (c Client) EditContext(ctx context.Context, call provider.Call, w Write, ve
 	if err != nil {
 		return Context{}, false, err
 	}
+	free, err := c.alone(ctx, call, w, file)
+	if err != nil {
+		return Context{}, false, err
+	}
+	defer free()
 	list, err := c.Contexts(ctx, call, w.Place)
 	if err != nil {
 		return Context{}, false, err
@@ -281,11 +286,6 @@ func (c Client) EditContext(ctx context.Context, call provider.Call, w Write, ve
 		}
 		return plan, true, writable(file)
 	}
-	free, err := c.hold(ctx, call, w.Place, file)
-	if err != nil {
-		return Context{}, false, err
-	}
-	defer free()
 	if _, err := c.text(ctx, call, w.Place, args...); err != nil {
 		return Context{}, false, err
 	}

@@ -27,7 +27,7 @@ new() { echo "{\"id\":9,\"uuid\":\"99999999-0000-4000-8000-00000000000$(wc -l < 
 EXTRA
 case "$verb" in
 export) echo '['; sed '$!s/$/,/' "$db"; echo ']';;
-_columns) printf 'description\ndue\nid\npriority\nproject\nstatus\ntags\nuuid\n';;
+_columns) printf 'description\ndue\nestimate\nid\npriority\nproject\nstatus\ntags\nuuid\n';;
 _get) case "$mods" in *data.location*) echo "$d";; *columns*) echo id;; *.filter*) echo '+PENDING limit:page';; *1.due.year*) echo 2030;; *1.due*) echo 2030-01-02;; *) echo;; esac;;
 count) echo 2;; ids) echo '1-2 4';; uuids) echo 11111111-0000-4000-8000-000000000001;;
 _unique) printf 'Home\nWork\n';;

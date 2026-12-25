@@ -38,8 +38,8 @@ func TestMine(t *testing.T) {
 	}
 }
 
-func TestStored(t *testing.T) {
-	has := Task{"description": "milk now", "project": "Home", "annotations": []any{map[string]any{"description": "note"}}}
+func TestAltered(t *testing.T) {
+	has := Task{"note": `"q"`, "description": "milk now", "project": "Home", "annotations": []any{map[string]any{"description": "note"}}}
 	for name, tc := range map[string]struct {
 		verb string
 		want Mods
@@ -48,9 +48,10 @@ func TestStored(t *testing.T) {
 		"same": {"add", Mods{Text: " milk now "}, true}, "other": {"modify", Mods{Text: `"milk now"`}, false},
 		"end": {"append", Mods{Text: "now"}, true}, "start": {"prepend", Mods{Text: "now"}, false},
 		"note": {"annotate", Mods{Text: "note"}, true}, "no note": {"annotate", Mods{Text: "milk now"}, false},
-		"project": {"add", Mods{Values: map[string]string{"project": "Work"}}, false}, "removal": {"denotate", Mods{Text: "x"}, true},
+		"project": {"add", Mods{Values: map[string]string{"project": "Work"}}, false}, "set": {"add", Mods{Set: []string{`note="q"`}}, true}, "other set": {"add", Mods{Set: []string{`note="z"`}}, false},
+		"removal": {"denotate", Mods{Text: "x"}, true},
 	} {
-		if tc.want.stored(tc.verb, has) != tc.good {
+		if (tc.want.altered(tc.verb, has) == nil) != tc.good {
 			t.Errorf("%s: want %v", name, tc.good)
 		}
 	}
