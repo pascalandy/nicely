@@ -3,7 +3,7 @@
 
 [[facts]]
 kind = "sourced"
-statement = "Identity: the executable is qsv, its probe --version prints a first line that starts with 'qsv 30.0.0-jemalloc', and the local commands need no account."
+statement = "Identity: the executable is qsv, its probe --version prints a first line that starts with 'qsv 30.0.0-jemalloc', and the local commands need no account. No other probe answers. So the inventory names this exact build of the Arch package, up to its first space, as the live runner reads it."
 source = "sources/qsv-runs.txt"
 revision = "qsv 30.0.0"
 read = "qsv --version"
