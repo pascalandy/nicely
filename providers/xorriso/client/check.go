@@ -111,7 +111,7 @@ func (c Client) Check(ctx context.Context, call provider.Call, image string) (He
 	if err := c.ready(ctx, call); err != nil {
 		return Health{}, err
 	}
-	blocks, err := volumeBlocks(image)
+	blocks, err := claimedBlocks(image)
 	if err != nil {
 		return Health{}, err
 	}
@@ -171,7 +171,20 @@ func (c Client) Verify(ctx context.Context, call provider.Call, image, wanted st
 	if err != nil {
 		return Checksums{}, err
 	}
-	text, err := c.exec(ctx, call, image, root, []string{"-md5", "on"}, input(image), list("-check_md5_r", "ALL", root))
+	return c.checksums(ctx, call, image, 0, root)
+}
+
+// sound refuses stored content that differs from its recorded checksum. xorriso itself copies it, and exits 0.
+func (c Client) sound(ctx context.Context, call provider.Call, image string, session int64, roots ...string) error {
+	found, err := c.checksums(ctx, call, image, session, roots...)
+	if err == nil && len(found.Mismatched) > 0 {
+		return refuse(DamagedContent, found.Mismatched[0])
+	}
+	return err
+}
+
+func (c Client) checksums(ctx context.Context, call provider.Call, image string, session int64, roots ...string) (Checksums, error) {
+	text, err := c.exec(ctx, call, image, image, []string{"-md5", "on"}, load(session), input(image), list("-check_md5_r", append([]string{"ALL"}, roots...)...))
 	if err != nil {
 		return Checksums{}, err
 	}
@@ -273,6 +286,9 @@ func (c Client) MountCommand(ctx context.Context, call provider.Call, image, fol
 	}
 	if folder == "" || strings.ContainsAny(folder, "\x00\n") {
 		return "", refuse(BadFolder, folder)
+	}
+	if err := guard(folder); err != nil {
+		return "", err
 	}
 	text, err := c.exec(ctx, call, image, image, input(image), []string{"-mount_cmd", "indev", "auto", "", folder})
 	if err != nil {

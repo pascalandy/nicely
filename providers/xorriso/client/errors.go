@@ -64,6 +64,7 @@ const (
 	SamePath          Reason = "same_path"
 	NothingToSet      Reason = "nothing_to_set"
 	BootTooSmall      Reason = "boot_too_small"
+	DamagedContent    Reason = "damaged_content"
 )
 
 var codes = map[Reason]contract.Code{
@@ -72,7 +73,7 @@ var codes = map[Reason]contract.Code{
 	SessionNotFound: CodeSessionNotFound, UnsafeEntry: CodeUnsafeEntry, UnsupportedFile: CodeUnsupportedFile,
 	EmptyOutput: CodeEmptyOutput, OutputExists: CodeOutputExists, BootLayoutLost: CodeBootLayoutLost,
 	NoBootData: CodeNoBootData, InputChanged: CodeInputChanged, OutputConflict: CodeOutputConflict,
-	OverwriteRequired: contract.ConfirmationRequired,
+	OverwriteRequired: contract.ConfirmationRequired, DamagedContent: CodeInvalidImage,
 }
 
 // SubjectError is a refusal. Subject is the path, the entry, or the value that it names.
@@ -164,7 +165,7 @@ func publishError(ctx context.Context, err error, path string) error {
 	return outputError(err, path, "")
 }
 
-// diagnostics maps a part of a stderr line. sources/xorriso-experiments.txt and the intake show each one.
+// diagnostics maps a part of a stderr line. The files in sources show each one.
 var diagnostics = []struct {
 	text   string
 	reason Reason
@@ -175,7 +176,6 @@ var diagnostics = []struct {
 	{"Malformed ACL entries", BadValue},
 	{"Unrecognizable or faulty permission mode", BadValue},
 	{"Text too long", BadValue},
-	{"Permission denied", PermissionDenied},
 }
 
 // failure maps the first known line of stderr. subject is what the caller knows.

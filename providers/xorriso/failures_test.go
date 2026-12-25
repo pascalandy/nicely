@@ -56,6 +56,7 @@ func TestRefusals(t *testing.T) {
 		{"set one.iso out /a.txt --mode=999", contract.UsageInvalid},
 		{"set one.iso out /a.txt --acl=junk", contract.UsageInvalid},
 		{"set one.iso out /a.txt --xattr=junk", contract.UsageInvalid},
+		{"set one.iso out /a.txt --xattr=user.k=:end-of-list:", contract.UsageInvalid},
 		{"set one.iso out /a.txt --modified=today", contract.UsageInvalid},
 		{"mkisofs out src --boot-image=a.txt", contract.UsageInvalid},
 		{"set-boot one.iso out /a.txt", contract.UsageInvalid},
@@ -91,7 +92,7 @@ func TestReadRefusals(t *testing.T) {
 	for line, want := range map[string]contract.Code{
 		"info /dev/null": client.CodeDeviceRefused, "check drive": client.CodeDeviceRefused, "check junk.iso": client.CodeInvalidImage,
 		"list one.iso /absent": client.CodeEntryNotFound, "compare one.iso drive": client.CodeDeviceRefused, "compare one.iso absent": client.CodeFileNotFound,
-		"list one.iso / --session=0": contract.UsageInvalid,
+		"list one.iso / --session=0": contract.UsageInvalid, "mount-command one.iso /dev/shm": client.CodeDeviceRefused,
 	} {
 		if _, v, _ := run(t, line); v.Lead != want || v.Exit != contract.ExitUsage {
 			t.Errorf("%s: %+v", line, v)

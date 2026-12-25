@@ -112,6 +112,10 @@ func (c Client) rewrite(ctx context.Context, call provider.Call, image string, t
 		if err != nil {
 			return "", nil, edit{}, err
 		}
+		// The copy gets new checksums, which would hide the damage.
+		if err := c.sound(ctx, call, image, 0, "/"); err != nil {
+			return "", nil, edit{}, err
+		}
 		// The image stays unwritten, because the output is another file. A read-only access would also block the output.
 		before := append(slices.Clone(allAttributes), "-indev", address(image), "-outdev", address(stage))
 		if old.Joliet {

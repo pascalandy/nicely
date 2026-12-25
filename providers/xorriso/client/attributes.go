@@ -148,7 +148,7 @@ func (s Settings) commands(name string) ([]string, []func(Attributes) bool, erro
 	}
 	for _, pair := range s.Extended {
 		key, value, ok := strings.Cut(pair, "=")
-		if !ok || !strings.Contains(key, ".") || strings.HasPrefix(key, "-") || strings.ContainsRune(pair, 0) {
+		if !ok || !strings.Contains(key, ".") || strings.HasPrefix(key, "-") || value == endOfList || strings.ContainsRune(pair, 0) {
 			return nil, nil, refuse(BadValue, pair)
 		}
 		add("-setfattr", func(a Attributes) bool { return slices.Contains(a.Extended, Attribute{key, value}) }, key, value)

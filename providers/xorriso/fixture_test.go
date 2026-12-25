@@ -34,7 +34,7 @@ case "$1" in
 -print_size) if [ -n "$made" ]; then made=; exec >&2; fi; echo 'Image size   : 10s';;
 -blank) : > "$out"; echo blank > "$out";;
 -truncate_overwritable) /bin/cp "$FAKE/result.iso" "$out";;
--extract|-extract_boot_images) for last; do :; done; /bin/cp -R "$FAKE/tree" "$last"; exit 0;;
+-extract|-extract_boot_images) for last; do :; done; /bin/cp -R "$FAKE/tree" "$last"; for f in "$last"/*; do echo "$f : offset=34816 size=${PLACE:-5}"; done >&2; exit 0;;
 -extract_single) printf alpha > "$3"; exit 0;;
 -extract_cut) printf lph > "$5"; exit 0;;
 -concat) printf alphabeta > "$3"; exit 0;;

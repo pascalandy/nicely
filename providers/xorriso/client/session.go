@@ -73,7 +73,9 @@ func (c Client) AppendSession(ctx context.Context, call provider.Call, image, so
 	}
 	var change edit
 	return c.inPlace(ctx, call, image, target, func(old *Image) (args []string, err error) {
-		change, _, err = adding(ctx, old, source, wanted)
+		if change, _, err = adding(ctx, old, source, wanted); err != nil {
+			return nil, err
+		}
 		// Without these commands, the new session drops the Joliet tree and the boot images in silence.
 		if old.Joliet {
 			args = append(args, "-joliet", "on")
@@ -81,7 +83,7 @@ func (c Client) AppendSession(ctx context.Context, call provider.Call, image, so
 		if len(old.Boot) > 0 {
 			args = append(args, "-boot_image", "any", "keep")
 		}
-		return slices.Concat(args, change.args, []string{"-commit", "-end"}), err
+		return slices.Concat(args, change.args, []string{"-commit", "-end"}), c.sound(ctx, call, image, 0, "/")
 	}, func(stage string, old *Image, result *Written) error {
 		return c.inspect(ctx, call, image, stage, old, change, result)
 	}, append(slices.Clone(allAttributes), "-dev")...)
@@ -95,8 +97,10 @@ func (c Client) RevertSession(ctx context.Context, call provider.Call, image str
 		if index < 0 {
 			return nil, refuse(SessionNotFound, number(session))
 		}
-		want, err = c.readImage(ctx, call, image, image, session)
-		return []string{"-truncate_overwritable", "session", number(session), "new", "-end"}, err
+		if want, err = c.readImage(ctx, call, image, image, session); err != nil {
+			return nil, err
+		}
+		return []string{"-truncate_overwritable", "session", number(session), "new", "-end"}, c.sound(ctx, call, image, session, "/")
 	}, func(stage string, old *Image, result *Written) error {
 		now, err := c.readResult(ctx, call, stage, image)
 		if err != nil {

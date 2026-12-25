@@ -516,9 +516,17 @@ other = "The chosen content of {{.Subject}} is empty, so there is nothing to wri
 description = "Hint for stored files without content"
 other = "Choose another entry."
 
+["xorriso.error.damaged_content"]
+description = "Error for stored content that differs from its checksum"
+other = "The content of {{.Subject}} in the image differs from its recorded checksum."
+
+["xorriso.hint.damaged_content"]
+description = "Hint for stored content that differs from its checksum"
+other = "Get a sound copy of the image. ncly xorriso verify-files lists each damaged file."
+
 ["xorriso.error.output_exists"]
 description = "Error for an entry that the folder already holds"
-other = "{{.Subject}} already exists, and xorriso extract never replaces an entry."
+other = "{{.Subject}} already exists, and an extraction never replaces an entry."
 
 ["xorriso.hint.output_exists"]
 description = "Hint for an entry that the folder already holds"

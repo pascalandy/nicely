@@ -2,9 +2,12 @@ package client
 
 import (
 	"context"
+	"io"
 	"io/fs"
 	"os"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -94,6 +97,9 @@ func (c Client) Extract(ctx context.Context, call provider.Call, image, wanted, 
 	if err != nil {
 		return Extracted{}, err
 	}
+	if err := c.sound(ctx, call, image, session, root); err != nil {
+		return Extracted{}, err
+	}
 	result := Extracted{Folder: folder, Creates: creates, Entries: len(final), Names: top}
 	for _, node := range final {
 		result.Bytes += node.Size
@@ -123,12 +129,26 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 	if err != nil {
 		return Extracted{}, err
 	}
-	result := Extracted{Folder: folder, Creates: creates}
-	if dryRun {
-		return result, nil
+	if err := c.sound(ctx, call, image, 0, "/"); err != nil {
+		return Extracted{}, err
 	}
-	result.Names, err = extractInto(ctx, folder, creates, func(stage string) error {
-		_, err := c.exec(ctx, call, image, image, []string{"-osirrox", "on"}, input(image), []string{"-extract_boot_images", stage})
+	result := Extracted{Folder: folder, Creates: creates}
+	into := folder
+	if dryRun {
+		// Only an extraction tells the names of the files.
+		if into, err = os.MkdirTemp("", "ncly-xorriso-"); err != nil {
+			return Extracted{}, &RuntimeError{err}
+		}
+		defer func() { _ = os.RemoveAll(into) }()
+		creates = false
+	}
+	var report string
+	result.Names, err = extractInto(ctx, into, creates, func(stage string) error {
+		ended, err := c.start(ctx, call, image, "FAILURE", []string{"-osirrox", "on"}, input(image), []string{"-extract_boot_images", stage})
+		if err == nil && ended.Exit != 0 {
+			err = failure(image, ended.Stderr)
+		}
+		report = string(ended.Stdout) + string(ended.Stderr)
 		return err
 	}, func(tree *os.Root, stage string, allowed fs.FileMode) ([]string, error) {
 		entries, err := fs.ReadDir(tree.FS(), stage)
@@ -140,6 +160,9 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 			info, err := entry.Info()
 			if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 				return nil, broken("an empty boot file")
+			}
+			if err := sameBlocks(ctx, tree, stage+"/"+entry.Name(), image, report); err != nil {
+				return nil, err
 			}
 			if err := tree.Chmod(stage+"/"+entry.Name(), info.Mode().Perm()&allowed); err != nil {
 				return nil, &RuntimeError{err}
@@ -154,7 +177,41 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 			return nil, broken("a boot image is missing")
 		}
 		result.Entries = len(names)
-		return names, nil
+		_, err = checkFolder(folder, names)
+		return names, err
 	})
 	return result, err
+}
+
+// sameBlocks compares a boot file with its place in the image, as xorriso reports it.
+// Without padding behind the last partition, xorriso leaves out its last block, and exits 0.
+func sameBlocks(ctx context.Context, tree *os.Root, name, image, report string) error {
+	row := regexp.MustCompile(`(?m)/` + regexp.QuoteMeta(name) + ` : offset=(\d+) size=(\d+)$`).FindStringSubmatch(report)
+	if row == nil {
+		return broken("a boot file without its place")
+	}
+	offset, offsetErr := strconv.ParseInt(row[1], 10, 64)
+	size, sizeErr := strconv.ParseInt(row[2], 10, 64)
+	if offsetErr != nil || sizeErr != nil {
+		return broken("unknown place of a boot file")
+	}
+	from, err := os.Open(image)
+	if err != nil {
+		return fileError(err, image, "")
+	}
+	defer func() { _ = from.Close() }()
+	got, err := tree.Open(name)
+	if err != nil {
+		return &RuntimeError{err}
+	}
+	defer func() { _ = got.Close() }()
+	want, _, err := hash(contextReader{ctx, io.NewSectionReader(from, offset, size)})
+	if err != nil {
+		return err
+	}
+	sum, _, err := hash(contextReader{ctx, got})
+	if err == nil && sum != want {
+		return broken("a boot file differs from the image")
+	}
+	return err
 }

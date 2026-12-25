@@ -35,4 +35,5 @@ GNU xorriso 1.5.8 or newer is required. It is free, needs no account, and needs 
 - `check` and `verify-files` succeed on a damaged image. Read `healthy` or `matches`
 - `verify-files` needs recorded checksums. Images from these commands have them, and most others give `recorded: false`
 - In `compare`, `same_content` ignores differences of time, mode, and owner. The time of the last status change is never reported
+- Every other command refuses to copy or extract damaged content when the image records its checksums. Without them, only a cut is found
 - A volume name can come back in capital letters with underscores

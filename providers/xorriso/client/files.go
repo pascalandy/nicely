@@ -11,6 +11,7 @@ import (
 
 // piece is a part of a stored file that goes into a local file.
 type piece struct {
+	name string
 	node Node
 	part Range
 }
@@ -49,6 +50,13 @@ func (c Client) save(ctx context.Context, call provider.Call, image string, sess
 	}
 	if result.Estimate == 0 {
 		return Written{}, refuse(EmptyOutput, image)
+	}
+	names := make([]string, len(pieces))
+	for i, piece := range pieces {
+		names[i] = piece.name
+	}
+	if err := c.sound(ctx, call, image, session, names...); err != nil {
+		return Written{}, err
 	}
 	if target.DryRun {
 		return result, nil
@@ -136,7 +144,7 @@ func checkSize(stage string, pieces []piece, base string) error {
 func (c Client) ExtractFile(ctx context.Context, call provider.Call, image, wanted string, session int64, target Target) (Written, error) {
 	return c.save(ctx, call, image, session, target, func(im *Image) (func(string) []string, []piece, error) {
 		name, node, err := im.findFile(wanted)
-		return func(stage string) []string { return []string{"-extract_single", name, stage} }, []piece{{node, Range{0, node.Size}}}, err
+		return func(stage string) []string { return []string{"-extract_single", name, stage} }, []piece{{name, node, Range{0, node.Size}}}, err
 	}, "", 0)
 }
 
@@ -149,7 +157,7 @@ func (c Client) ExtractBytes(ctx context.Context, call provider.Call, image, wan
 		}
 		return func(stage string) []string {
 			return []string{"-extract_cut", name, number(part.Offset), number(part.Count), stage}
-		}, []piece{{node, part}}, err
+		}, []piece{{name, node, part}}, err
 	}, "", 0)
 }
 
@@ -163,7 +171,7 @@ func (c Client) Join(ctx context.Context, call provider.Call, image string, want
 			if err != nil {
 				return nil, nil, err
 			}
-			names, pieces = append(names, name), append(pieces, piece{node, Range{0, node.Size}})
+			names, pieces = append(names, name), append(pieces, piece{name, node, Range{0, node.Size}})
 		}
 		return func(stage string) []string { return list("-concat", append([]string{"overwrite", stage}, names...)...) }, pieces, nil
 	}, "", 0)
@@ -191,6 +199,6 @@ func (c Client) Paste(ctx context.Context, call provider.Call, image, wanted, ba
 		name, node, err := im.findFile(wanted)
 		return func(stage string) []string {
 			return []string{"-paste_in", name, stage, number(offset), number(node.Size)}
-		}, []piece{{node, Range{0, node.Size}}}, err
+		}, []piece{{name, node, Range{0, node.Size}}}, err
 	}, base, offset)
 }

@@ -47,7 +47,7 @@ commands = ["xorriso extract"]
 [[errors]]
 code = "XORRISO_UNSUPPORTED_FILE"
 exit = 2
-commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso update", "xorriso append-session", "xorriso append-partition", "xorriso compare"]
+commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso update", "xorriso append-session", "xorriso compare"]
 
 [[errors]]
 code = "XORRISO_EMPTY_OUTPUT"
@@ -57,7 +57,7 @@ commands = ["xorriso extract-file", "xorriso extract-bytes", "xorriso join", "xo
 [[errors]]
 code = "XORRISO_OUTPUT_EXISTS"
 exit = 2
-commands = ["xorriso extract"]
+commands = ["xorriso extract", "xorriso extract-boot"]
 
 [[errors]]
 code = "XORRISO_BOOT_LAYOUT_LOST"

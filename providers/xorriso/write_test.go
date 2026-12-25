@@ -166,6 +166,11 @@ func TestExtractBoot(t *testing.T) {
 		t.Errorf("a missing boot image passed: %+v", v)
 	}
 	write(t, fake+"/tree/eltorito_img1_bios.img", "alpha")
+	t.Setenv("PLACE", "6")
+	if _, v, _ := run(t, "extract-boot one.iso new"); v.Lead != contract.Runtime {
+		t.Errorf("a cut boot file passed: %+v", v)
+	}
+	t.Setenv("PLACE", "")
 	if out, _, _ := run(t, "extract-boot one.iso new"); data(out)["entries"] != 1 || data(out)["bytes_written"] != int64(5) {
 		t.Errorf("%+v", out)
 	}

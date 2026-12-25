@@ -146,9 +146,9 @@ func entryPath(name string) (string, error) {
 	return path.Clean("/" + name), nil
 }
 
-// volumeBlocks reads the size that an image claims in its primary volume descriptor.
+// claimedBlocks reads the size that an image claims in its primary volume descriptor and in its partition table.
 // xorriso takes a missing file or any other file for an empty image, and exits 0.
-func volumeBlocks(name string) (int64, error) {
+func claimedBlocks(name string) (int64, error) {
 	if err := guard(name); err != nil {
 		return 0, err
 	}
@@ -161,18 +161,26 @@ func volumeBlocks(name string) (int64, error) {
 	}
 	defer func() { _ = f.Close() }()
 	block := make([]byte, blockSize)
-	if _, err := f.ReadAt(block, 16*blockSize); err != nil && !errors.Is(err, io.EOF) {
+	if _, err := f.ReadAt(block, 16*blockSize); errors.Is(err, io.EOF) {
+		return 0, refuse(InvalidImage, name)
+	} else if err != nil {
 		return 0, fileError(err, name, "")
 	}
-	if string(block[:7]) != "\x01CD001\x01" {
+	// The descriptor stores its size in both byte orders. Some programs leave the second one empty.
+	blocks, second := binary.LittleEndian.Uint32(block[80:]), binary.BigEndian.Uint32(block[84:])
+	if string(block[:7]) != "\x01CD001\x01" || blocks < 17 || second != 0 && second != blocks {
 		return 0, refuse(InvalidImage, name)
 	}
-	return int64(binary.LittleEndian.Uint32(block[80:84])), nil
+	sectors, err := partitionEnd(f)
+	if err != nil {
+		return 0, fileError(err, name, "")
+	}
+	return max(int64(blocks), (sectors+3)/4), nil
 }
 
 // checkImage refuses a file that is not a complete ISO 9660 image.
 func checkImage(name string) error {
-	blocks, err := volumeBlocks(name)
+	blocks, err := claimedBlocks(name)
 	if err != nil {
 		return err
 	}
