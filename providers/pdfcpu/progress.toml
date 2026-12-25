@@ -10,8 +10,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "pdfcpu info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "validate"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu validate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "optimize"
@@ -30,8 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu optimize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "merge"
@@ -40,8 +46,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu merge"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "split"
@@ -50,8 +58,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "trim"
@@ -60,8 +70,10 @@ flags = ["--pages"]
 class = "command"
 wave = 1
 command = "pdfcpu trim"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "collect"
@@ -70,8 +82,10 @@ flags = ["--pages"]
 class = "command"
 wave = 1
 command = "pdfcpu collect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pages-insert"
@@ -80,8 +94,10 @@ flags = ["--pages"]
 class = "command"
 wave = 1
 command = "pdfcpu pages insert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pages-remove"
@@ -90,8 +106,10 @@ flags = ["--pages"]
 class = "command"
 wave = 1
 command = "pdfcpu pages remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "rotate"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu rotate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "resize"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu resize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "zoom"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu zoom"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "crop"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu crop"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "boxes-list"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu boxes list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "boxes-add"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu boxes add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "boxes-remove"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu boxes remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "nup"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu nup"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "grid"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "booklet"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu booklet"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "cut"
@@ -200,8 +238,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu cut"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "ndown"
@@ -210,8 +250,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu ndown"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "poster"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu poster"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "import"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "create"
@@ -240,8 +286,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "stamp-add"
@@ -250,8 +298,10 @@ flags = ["--mode", "text"]
 class = "command"
 wave = 1
 command = "pdfcpu stamp add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "stamp-update"
@@ -260,8 +310,10 @@ flags = ["--mode", "text"]
 class = "command"
 wave = 1
 command = "pdfcpu stamp update"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "stamp-remove"
@@ -270,8 +322,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu stamp remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "watermark-add"
@@ -280,8 +334,10 @@ flags = ["--mode", "text"]
 class = "command"
 wave = 1
 command = "pdfcpu watermark add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "watermark-update"
@@ -290,8 +346,10 @@ flags = ["--mode", "text"]
 class = "command"
 wave = 1
 command = "pdfcpu watermark update"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "watermark-remove"
@@ -300,8 +358,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu watermark remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "extract"
@@ -310,8 +370,10 @@ flags = ["--mode", "image"]
 class = "command"
 wave = 1
 command = "pdfcpu extract"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "images-list"
@@ -320,8 +382,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu images list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "images-update"
@@ -330,8 +394,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu images update"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "attachments-list"
@@ -340,8 +406,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu attachments list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "attachments-add"
@@ -350,8 +418,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu attachments add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "attachments-remove"
@@ -360,8 +430,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu attachments remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "attachments-extract"
@@ -370,8 +442,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu attachments extract"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "portfolio-list"
@@ -380,8 +454,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu portfolio list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "portfolio-add"
@@ -390,8 +466,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu portfolio add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "portfolio-remove"
@@ -400,8 +478,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu portfolio remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "portfolio-extract"
@@ -410,8 +490,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu portfolio extract"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "bookmarks-list"
@@ -420,8 +502,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu bookmarks list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "bookmarks-export"
@@ -430,8 +514,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu bookmarks export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "bookmarks-import"
@@ -440,8 +526,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu bookmarks import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "bookmarks-remove"
@@ -450,8 +538,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu bookmarks remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "annotations-list"
@@ -460,8 +550,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "pdfcpu annotations list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "annotations-remove"
@@ -470,8 +562,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu annotations remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "keywords-list"
@@ -480,8 +574,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu keywords list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "keywords-add"
@@ -490,8 +586,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu keywords add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "keywords-remove"
@@ -500,8 +598,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu keywords remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "properties-list"
@@ -510,8 +610,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu properties list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "properties-add"
@@ -520,8 +622,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu properties add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "properties-remove"
@@ -530,8 +634,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu properties remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-list"
@@ -540,8 +646,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "pdfcpu form list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-export"
@@ -550,8 +658,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-fill"
@@ -560,8 +670,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form fill"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-multifill"
@@ -570,8 +682,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form multifill"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-lock"
@@ -580,8 +694,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form lock"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-unlock"
@@ -590,8 +706,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form unlock"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-reset"
@@ -600,8 +718,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form reset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "form-remove"
@@ -610,8 +730,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu form remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagelayout-list"
@@ -620,8 +742,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagelayout list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagelayout-set"
@@ -630,8 +754,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagelayout set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagelayout-reset"
@@ -640,8 +766,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagelayout reset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagemode-list"
@@ -650,8 +778,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagemode list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagemode-set"
@@ -660,8 +790,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagemode set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "pagemode-reset"
@@ -670,8 +802,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu pagemode reset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "viewerpref-list"
@@ -680,8 +814,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "pdfcpu viewerpref list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "viewerpref-set"
@@ -690,8 +826,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu viewerpref set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "viewerpref-reset"
@@ -700,8 +838,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu viewerpref reset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "encrypt"
@@ -710,8 +850,10 @@ flags = ["--opw-file"]
 class = "command"
 wave = 1
 command = "pdfcpu encrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "decrypt"
@@ -720,8 +862,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu decrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "changeupw"
@@ -730,8 +874,10 @@ flags = ["--opw-file", "--upwold-file", "--upwnew-file"]
 class = "command"
 wave = 1
 command = "pdfcpu changeupw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "changeopw"
@@ -740,8 +886,10 @@ flags = ["--opwold-file", "--opwnew-file"]
 class = "command"
 wave = 1
 command = "pdfcpu changeopw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "permissions-list"
@@ -750,8 +898,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu permissions list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "permissions-set"
@@ -760,8 +910,10 @@ flags = ["--opw-file", "--perm"]
 class = "command"
 wave = 1
 command = "pdfcpu permissions set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "signatures-validate"
@@ -770,8 +922,10 @@ flags = ["--offline", "--all", "--full"]
 class = "command"
 wave = 1
 command = "pdfcpu signatures validate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "signatures-remove"
@@ -780,8 +934,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfcpu signatures remove"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.16.4"
+evidence = "providers/pdfcpu/live.json"
 
 [[jobs]]
 id = "images-extract"
