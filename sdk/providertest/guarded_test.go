@@ -11,6 +11,7 @@ var closedHost = strings.Replace(publicationHost, `mv -f "$stage" "$out"`, `mv -
 
 // TestWithout checks the fixture that refuses an operation for one call, and keeps, through the fixture of TestPredicts.
 func TestWithout(t *testing.T) {
+	t.Parallel()
 	if runtime.GOOS != "linux" {
 		t.Skip("only Linux refuses an operation for one call")
 	}
@@ -32,6 +33,7 @@ func TestWithout(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := publicationFixture(t, c.host, c.spec, c.script)
 			switch {
 			case c.problem == "" && err != nil:

@@ -63,6 +63,7 @@ func privacyScript(reads string) string {
 }
 
 func TestAcceptedPrivacyLimitKeepsIndependentProof(t *testing.T) {
+	t.Parallel()
 	reads := "reads -case 'Keeps private data of the input' -limit private-metadata privacy.txt privacy-reference.txt privacy-bad.txt go run read-privacy.go\n" +
 		"reads -case 'Keeps data that a reader needs' -limit private-metadata privacy.txt privacy-reference.txt privacy-bad.txt go run read-privacy.go\n"
 	if out, err := acceptanceFixture(t, privacyLimitSpec, map[string]string{"privacy": privacyScript(reads)}); err != nil {
@@ -71,6 +72,7 @@ func TestAcceptedPrivacyLimitKeepsIndependentProof(t *testing.T) {
 }
 
 func TestPrivacyLimitsRejectMissingOrUnrelatedApproval(t *testing.T) {
+	t.Parallel()
 	const declared = "Output: Keeps private data of the input; Retain author"
 	missingText := map[string]string{
 		"empty":              "",
@@ -135,11 +137,13 @@ func TestPrivacyLimitsRejectMissingOrUnrelatedApproval(t *testing.T) {
 }
 
 func TestPrivacyLimitsRequireEveryExactCaseBinding(t *testing.T) {
+	t.Parallel()
 	for name, spec := range map[string]string{
 		"another family": strings.Replace(privacyLimitSpec, "\n**Limits.**", "\n| Another family | Output: Keeps private data of the input | `unrelated` | None |\n\n**Limits.**", 1),
 		"case in prose":  strings.Replace(privacyLimitSpec, "Output: Keeps private data of the input; Output: Keeps data that a reader needs", "Output: Loses data that changes the meaning; note: Keeps private data of the input; note: Keeps data that a reader needs", 1),
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			reads := "reads -case 'Keeps private data of the input' -limit private-metadata privacy.txt privacy-reference.txt privacy-bad.txt go run read-privacy.go\n"
 			out, err := acceptanceFixture(t, spec, map[string]string{"privacy": privacyScript(reads)})
 			want := `reads: limit "private-metadata" is not accepted for every matrix row`

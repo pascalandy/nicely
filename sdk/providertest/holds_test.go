@@ -22,6 +22,7 @@ cat "$input" >> "$stage"`, 1)
 
 // TestHolds checks holds through the fixture of TestPredicts: the public path while the worker waits, then the commit.
 func TestHolds(t *testing.T) {
+	t.Parallel()
 	cases := []struct{ name, host, script, problem string }{
 		{"create", heldHost, "env HOLD=held\nholds held out/clip.txt ncly video convert clip.mov\nstdout '\"output\":\"out/clip.txt\"'\ngrep '^partfake media$' out/clip.txt\n", ""},
 		{"replace", heldHost, "cp clip.mov out/clip.txt\nenv HOLD=held\nholds held out/clip.txt ncly-video-convert clip.mov --force\ngrep '^partfake media$' out/clip.txt\n", ""},
@@ -34,6 +35,7 @@ func TestHolds(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := publicationFixture(t, c.host, declared, c.script)
 			switch {
 			case c.problem == "" && strings.Contains(out, "holds:"):
@@ -47,6 +49,7 @@ func TestHolds(t *testing.T) {
 
 // TestHoldsStopsDetachedWorkers proves that a failed holds stops a worker in its own session, as runner starts one.
 func TestHoldsStopsDetachedWorkers(t *testing.T) {
+	t.Parallel()
 	if runtime.GOOS != "linux" {
 		t.Skip("only the guard of Linux adopts a worker in its own session")
 	}

@@ -8,6 +8,7 @@ import (
 
 // TestCoverageRequiresCheckedCalls exercises the kit through an independent provider repository.
 func TestCoverageRequiresCheckedCalls(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name, script string
 		covered      bool
@@ -28,6 +29,7 @@ func TestCoverageRequiresCheckedCalls(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			script := edit{file: "testdata/script/convert.txtar", new: "grant example\n" + c.script + "\n"}
 			out, err := goTest(t, "standalone-named", os.Getenv("PATH"), script)
 			if c.covered {
@@ -43,6 +45,7 @@ func TestCoverageRequiresCheckedCalls(t *testing.T) {
 
 // TestTextResultsNeedNoJSON preserves coverage for the contract's text-only commands.
 func TestTextResultsNeedNoJSON(t *testing.T) {
+	t.Parallel()
 	edits := []edit{
 		{"manifest.toml", "[commands.result.schema]\ntype = \"object\"\nrequired = [\"file\", \"sha256\"]\nproperties = { file = { type = \"string\" }, sha256 = { type = \"string\" } }", "[commands.result]\nkind = \"text\""},
 		{file: "testdata/script/convert.txtar", new: "ncly-video-convert clip.mov --json\nstdout 'Checked clip.mov'\n"},
@@ -54,6 +57,7 @@ func TestTextResultsNeedNoJSON(t *testing.T) {
 
 // TestFailedReportsAreCompleteAnswers checks the full stdout object, not a matching line or field.
 func TestFailedReportsAreCompleteAnswers(t *testing.T) {
+	t.Parallel()
 	const report = `{"ok":false,"contract_version":1,"file":"clip.mov","sha256":"digest"}`
 	cases := []struct {
 		name, answer, problem string
@@ -68,6 +72,7 @@ func TestFailedReportsAreCompleteAnswers(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			edits := []edit{
 				{"manifest.toml", "[commands.result.schema]", "[commands.result]\nkind = \"report\"\n\n[commands.result.schema]"},
 				{file: "testdata/script/convert.txtar", new: "ncly skill view video-convert\nstdout 'ncly video convert clip.mov'\ncp report.sh $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\nchmod 755 $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\nexits 78 ncly-video-convert clip.mov --json\n\n-- report.sh --\n#!/bin/sh\ncat <<'ANSWER'\n" + c.answer + "\nANSWER\nexit 78\n"},

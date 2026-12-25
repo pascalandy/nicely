@@ -20,6 +20,7 @@ func TestInstallLifecycleIgnoresCallerSettings(t *testing.T) {
 
 // A sibling can keep a shared domain present after scenario cleanup.
 func TestScenarioCanLeaveSiblingProvider(t *testing.T) {
+	t.Parallel()
 	scenario := edit{file: "testdata/script/sibling.txtar", new: `
 env PROVIDERS=$XDG_DATA_HOME/nicely/extensions
 fake standalone-other

@@ -98,6 +98,7 @@ func publicationFixture(t *testing.T, host, spec, script string) (string, error)
 // TestPublicationRejectsIssue425 proves the past mistake of #425: a dry run passed, and the run failed on a destination with no hard link.
 // Before COR-104-T6, the scenario of ordinary calls passed. The declaration now asks for each obligation, and predicts rejects the run.
 func TestPublicationRejectsIssue425(t *testing.T) {
+	t.Parallel()
 	legacy := "cp clip.mov out/.no-hard-link\nncly video convert clip.mov --dry-run\nexits 1 ncly video convert clip.mov\nstderr '\"code\":\"RUNTIME\"'\n"
 	// Only Linux refuses an operation for one call. On another system, a case with a notice passes and prints that notice.
 	linuxOnly := "checks the obligations of the operations of ## Publication on Linux only"
@@ -111,6 +112,7 @@ func TestPublicationRejectsIssue425(t *testing.T) {
 	}
 	for _, s := range steps {
 		t.Run(s.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := publicationFixture(t, s.host, s.spec, s.script)
 			t.Logf("go test: %v\n%s", err, out)
 			if s.notice != "" && runtime.GOOS != "linux" {
@@ -125,6 +127,7 @@ func TestPublicationRejectsIssue425(t *testing.T) {
 		})
 	}
 	t.Run("repaired", func(t *testing.T) {
+		t.Parallel()
 		script := proved + "rm out/clip.txt\ncp clip.mov out/.no-hard-link\nprotect clip.mov out\nrefuses CAPABILITY_UNSUPPORTED ncly video convert clip.mov\n"
 		if out, err := publicationFixture(t, repairedHost, declared, script); err != nil {
 			t.Fatalf("repaired fixture failed: %v\n%s", err, out)

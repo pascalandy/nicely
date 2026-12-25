@@ -14,10 +14,12 @@ type edit struct{ file, old, new string }
 // TestEachCheckFailsAndNamesItsFix breaks a copy of a fixture repository
 // in one way per case, then runs its go test. That test must fail with the
 // fix of the check that the break trips. The fixture's own go test, which
-// just test runs, proves that the unbroken repository passes. The cases run
-// one at a time, because each go test builds and links. In parallel, they
-// slowed the pty scenarios of cmd/ncly past their limit on a 12-core Mac.
+// just test runs, proves that the unbroken repository passes. The cases of this
+// package run in parallel, and each go test builds and links. On a
+// 12-core Mac, that load slowed the pty scenarios of cmd/ncly past their limit.
+// So just test and just check never run the two packages at the same time.
 func TestEachCheckFailsAndNamesItsFix(t *testing.T) {
+	t.Parallel()
 	breakSchema := edit{"manifest.toml", `count = { type = "integer" }`, `count = { type = "string" }`}
 	cases := []struct {
 		name string
@@ -172,6 +174,7 @@ func TestEachCheckFailsAndNamesItsFix(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := goTest(t, cmp.Or(c.fixture, "standalone"), os.Getenv("PATH"), c.edits...)
 			t.Logf("fixture go test: %v\n%s", err, out)
 			if err == nil {

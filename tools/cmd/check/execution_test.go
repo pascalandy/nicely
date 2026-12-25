@@ -166,3 +166,22 @@ func TestDynamicHost(t *testing.T) {
 		})
 	}
 }
+
+// TestProviderTestKitRunsAlone proves that the parallel cases of sdk/providertest never load the
+// cores beside cmd/ncly, whose pty scenarios then time out.
+func TestProviderTestKitRunsAlone(t *testing.T) {
+	root := fixture(t)
+	for dir, pkg := range map[string]string{"cmd/ncly": "main", "sdk/providertest": "providertest"} {
+		put(t, root, dir+"/alone_test.go", "package "+pkg+`
+import ("os"; "testing"; "time")
+func TestAlone(t *testing.T) {
+    if err := os.Mkdir("../../busy", 0o755); err != nil { t.Fatal("ran beside the other package") }
+    time.Sleep(2 * time.Second)
+    if err := os.Remove("../../busy"); err != nil { t.Fatal(err) }
+}
+`)
+	}
+	if r := invoke(t, root, "--phase", "test"); r.err != nil || strings.Count(r.out, "ok ") < 2 {
+		t.Fatalf("sdk/providertest shared the cores with cmd/ncly: %+v", r)
+	}
+}

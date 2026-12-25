@@ -113,6 +113,7 @@ while :; do sleep 0.01; done
 // TestProtectSignal proves that a protect selection applies to the next signal call.
 // The interrupted run keeps the input, leaves an absent output absent, and keeps an old output.
 func TestProtectSignal(t *testing.T) {
+	t.Parallel()
 	clean := signalCopyHost(`rm -f "$tmp"`)
 	call := "signal TERM started ncly-standalone copy notes.md out/notes.txt\n"
 	again := "rm started\n" + call
@@ -143,6 +144,7 @@ input=$1 output=$2
 // TestProtectLink proves that protect and refuses catch a run that writes through a link.
 // The output is a symbolic link to the input, and the protection records the link without following it.
 func TestProtectLink(t *testing.T) {
+	t.Parallel()
 	ext := "$XDG_DATA_HOME/nicely/extensions/ncly-standalone"
 	refusal := "symlink out/notes.txt -> ../notes.md\nprotect notes.md out/notes.txt\nrefuses USAGE_INVALID ncly-standalone copy notes.md out/notes.txt\n"
 	runCopyCases(t, []copyCase{

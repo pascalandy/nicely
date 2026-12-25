@@ -15,6 +15,7 @@ import (
 
 // TestSignalRunnerCleanupBudget uses the real runner without shortening its cleanup.
 func TestSignalRunnerCleanupBudget(t *testing.T) {
+	t.Parallel()
 	out, err := goTest(t, "standalone-named", os.Getenv("PATH"),
 		edit{"provider.go", `"fmt"`, "\"fmt\"\n\"github.com/pascalandy/nicely/sdk/runner\""},
 		edit{"provider.go", "func convert(_ context.Context", "func convert(ctx context.Context"},

@@ -15,6 +15,7 @@ import (
 // of the caller's PATH, which discovery would find. A scenario that lists
 // the providers must see only the one under test.
 func TestTheScenariosIgnoreTheCallersProviders(t *testing.T) {
+	t.Parallel()
 	outside := t.TempDir()
 	for name, content := range map[string]string{
 		"ncly-outsider":                 "#!/bin/sh\nexit 0\n",

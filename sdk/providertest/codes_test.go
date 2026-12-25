@@ -8,6 +8,7 @@ import (
 
 // TestDeclaredCodesRequireObservations reproduces P-H4's comment-only and missing dry-run coverage gaps through the installed provider.
 func TestDeclaredCodesRequireObservations(t *testing.T) {
+	t.Parallel()
 	const warning = `{"code":"VIDEO_CONVERT_WARNING","message":"The input needs attention.","hint":"Check the input."}`
 	const success = `{"ok":true,"contract_version":1,"file":"clip.mov","sha256":"digest"}`
 	withWarning := strings.TrimSuffix(success, "}") + `,"warnings":[` + warning + `]}`
@@ -46,6 +47,7 @@ func TestDeclaredCodesRequireObservations(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			script := "# VIDEO_CONVERT_WARNING appears here even when no answer emits it.\n" +
 				"cp answer.sh $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\n" +
 				"chmod 755 $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\n" +
@@ -91,12 +93,14 @@ func inlineDeclaration(declaration string) string {
 
 // TestDeclaredCodeCommandScopes prevents an observation in one command from covering another command.
 func TestDeclaredCodeCommandScopes(t *testing.T) {
+	t.Parallel()
 	for _, scoped := range []bool{false, true} {
 		name, scope := "default", ""
 		if scoped {
 			name, scope = "explicit", `, commands = ["standalone tally"]`
 		}
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			edits := []edit{
 				{"manifest.toml", "format_version = 1", "warnings = [{ code = \"STANDALONE_WARNING\"" + scope + " }]\nformat_version = 1"},
 				{"handlers.go", `return contract.Outcome{Data: map[string]int{"count": count}}`, `return contract.Outcome{Data: map[string]int{"count": count}, Warnings: []contract.Problem{{Code: "STANDALONE_WARNING", Message: "The input needs attention.", Hint: "Check the input."}}}`},
@@ -118,6 +122,7 @@ func TestDeclaredCodeCommandScopes(t *testing.T) {
 
 // TestDeclaredErrorsObserveProblemArrays covers top-level errors and batch item errors through schema-valid failures.
 func TestDeclaredErrorsObserveProblemArrays(t *testing.T) {
+	t.Parallel()
 	const problem = `{"code":"VIDEO_CONVERT_FAILED","message":"The input failed.","hint":"Check the input."}`
 	for _, batch := range []bool{false, true} {
 		name := "top level"
@@ -136,6 +141,7 @@ func TestDeclaredErrorsObserveProblemArrays(t *testing.T) {
 			)
 		}
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			edits = append(edits,
 				edit{"manifest.toml", "format_version = 1", "errors = [{ code = \"VIDEO_CONVERT_FAILED\", exit = 1 }]\nformat_version = 1"},
 				edit{file: "testdata/script/convert.txtar", new: "cp failure.sh $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\nchmod 755 $XDG_DATA_HOME/nicely/extensions/ncly-video-convert\nexits 1 ncly-video-convert clip.mov --json\n\n-- failure.sh --\n#!/bin/sh\ncat >&2 <<'ANSWER'\n" + answer + "\nANSWER\nexit 1\n"},

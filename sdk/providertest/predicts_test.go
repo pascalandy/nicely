@@ -7,6 +7,7 @@ import (
 
 // TestPredicts checks each rule of predicts and of the form through the same fixture.
 func TestPredicts(t *testing.T) {
+	t.Parallel()
 	cases := []struct{ name, host, spec, script, problem string }{
 		{"each obligation proved", publicationHost, declared, proved, ""},
 		{"dry run fills the cache", strings.Replace(publicationHost, "# CHECK", `[ "$dry" = true ] && mkdir -p "$XDG_CACHE_HOME/fill" && echo cached > "$XDG_CACHE_HOME/fill/entry"`, 1), declared, proved, ""},
@@ -49,6 +50,7 @@ func TestPredicts(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := publicationFixture(t, c.host, c.spec, c.script)
 			switch {
 			case c.name == "form against the manifest":

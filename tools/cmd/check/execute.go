@@ -172,18 +172,26 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 		}
 		dir := repositoryPath(root, m.dir)
 		if phase == "test" {
-			for _, fresh := range []bool{false, true} {
-				var batch []string
-				for _, target := range p.Targets {
-					if target.Module == m.dir && target.Fresh == fresh {
-						batch = append(batch, target.Package)
-					}
+			// The parallel cases of sdk/providertest load every core, and the pty scenarios of
+			// cmd/ncly time out beside them. So that package runs alone, after the others.
+			batches := make([][]string, 3)
+			for _, target := range p.Targets {
+				switch {
+				case target.Module != m.dir:
+				case target.Dir == "sdk/providertest":
+					batches[2] = append(batches[2], target.Package)
+				case target.Fresh:
+					batches[1] = append(batches[1], target.Package)
+				default:
+					batches[0] = append(batches[0], target.Package)
 				}
+			}
+			for i, batch := range batches {
 				if len(batch) == 0 {
 					continue
 				}
 				args := []string{"go", "test"}
-				if fresh {
+				if i > 0 {
 					args = append(args, "-count=1")
 				}
 				if err := command(ctx, dir, nil, append(args, batch...)...); err != nil {

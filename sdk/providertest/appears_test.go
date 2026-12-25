@@ -29,6 +29,7 @@ rm -f "$tmp"
 
 // TestAppears proves that appears accepts a run that keeps a new file, and rejects each unsafe run.
 func TestAppears(t *testing.T) {
+	t.Parallel()
 	safe := appearsHost("", safeCommit)
 	call := "appears started out/notes.txt ncly-standalone copy notes.md out/notes.txt\n"
 	runCopyCases(t, []copyCase{

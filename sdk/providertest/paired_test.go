@@ -12,6 +12,7 @@ import (
 // TestPairedCommandsRejectPastMistakes proves that loose scenarios accepted each named defect.
 // The replacement scenarios must reject the same fixture with the command's specific diagnostic.
 func TestPairedCommandsRejectPastMistakes(t *testing.T) {
+	t.Parallel()
 	cases := []struct{ name, host, repaired, legacy, guarded, want string }{
 		{
 			name:     "TERM mapped to INTERRUPTED",
@@ -40,6 +41,7 @@ func TestPairedCommandsRejectPastMistakes(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			if out, err := pairedFixture(t, c.host, c.legacy); err != nil {
 				t.Fatalf("legacy scenario rejected the past mistake: %v\n%s", err, out)
 			}
@@ -115,6 +117,7 @@ func pairedFixture(t *testing.T, host, script string) (string, error) {
 // Under without link, the guard of the kit refuses the hard link for the run only, and predicts sees the rename.
 // The repaired stub fails closed, which keeps proves.
 func TestPublicationRejectsCheckedRename(t *testing.T) {
+	t.Parallel()
 	if runtime.GOOS != "linux" {
 		t.Skip("only Linux refuses an operation for the child only")
 	}

@@ -7,6 +7,7 @@ import (
 
 // TestKeeps checks keeps through the fixture of TestPredicts: the exact exit, the protected paths, and the children of the call.
 func TestKeeps(t *testing.T) {
+	t.Parallel()
 	child := strings.Replace(publicationHost, `echo "{\"ok\":true,\"contract_version\":1,\"input\"`, "sleep 30 >/dev/null 2>&1 &\necho \"{\\\"ok\\\":true,\\\"contract_version\\\":1,\\\"input\\\"", 1)
 	cases := []struct{ name, host, script, problem string }{
 		{"exact exit of a refusal", publicationHost, "protect out\nkeeps 2 ncly video convert missing.mov\n", ""},
@@ -22,6 +23,7 @@ func TestKeeps(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := publicationFixture(t, c.host, declared, c.script)
 			switch {
 			case c.problem == "" && strings.Contains(out, "keeps:"):

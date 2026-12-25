@@ -88,6 +88,7 @@ func acceptanceFixture(t *testing.T, spec string, scripts map[string]string) (st
 // private text in a block that a reader needs, and two builds kept it. The
 // check of that parent still passes on both outputs, and reads refuses them.
 func TestAcceptanceRejectsPastMistakes(t *testing.T) {
+	t.Parallel()
 	out, err := acceptanceFixture(t, matrix, map[string]string{
 		"prefix":  "env BUG=prefix\n" + "ncly video convert notes.md --json\nstdout '\"lines\":3'\ncp stdout answer.json\nreads answer.json reference bad.json answer lines\n",
 		"private": "env BUG=raw\n" + header,
@@ -114,6 +115,7 @@ func TestAcceptanceRejectsPastMistakes(t *testing.T) {
 //   - an Output case that the matrix does not name
 //   - an Output case of the matrix that no case reads
 func TestAcceptanceRefusesWeakCases(t *testing.T) {
+	t.Parallel()
 	spec := matrix + "| The output keeps the encoding | Output: Loses data that changes the meaning | `header` | None |\n"
 	out, err := acceptanceFixture(t, spec, map[string]string{
 		"weak":     "ncly video convert notes.md --json\ncp stdout answer.json\nreads answer.json reference good.json answer lines\n",
@@ -146,6 +148,7 @@ func TestAcceptanceRefusesWeakCases(t *testing.T) {
 // TestAcceptanceRepaired proves that a handler that keeps the count and
 // drops the private text passes both cases.
 func TestAcceptanceRepaired(t *testing.T) {
+	t.Parallel()
 	if out, err := acceptanceFixture(t, matrix, map[string]string{"counted": counted, "header": header}); err != nil {
 		t.Fatalf("repaired fixture failed: %v\n%s", err, out)
 	}

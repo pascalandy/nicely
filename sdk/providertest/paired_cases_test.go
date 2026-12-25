@@ -7,6 +7,7 @@ import (
 
 // TestPairedCommands checks the helpers through the same independent provider as the negative fixtures.
 func TestPairedCommands(t *testing.T) {
+	t.Parallel()
 	refusal := strings.Replace(refusalHost, "if [ \"$1\" = fake.mov ]; then", "if false; then", 1)
 	cases := []struct{ name, host, script, problem string }{
 		{"signal host without PATH", strings.ReplaceAll(signalHost("TERMINATED", "143", ""), "sleep 0.01", "/bin/sleep 0.01"), "env PATH=$WORK/bin\nsignal TERM started ncly video convert clip.mov\n", ""},
@@ -35,6 +36,7 @@ func TestPairedCommands(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := pairedFixture(t, c.host, c.script)
 			if c.problem == "" {
 				if err != nil {

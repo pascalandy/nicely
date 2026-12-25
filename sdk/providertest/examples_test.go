@@ -8,6 +8,7 @@ import (
 
 // TestManifestExamplesFailAndNameTheirFix rejects examples that never prepare or execute.
 func TestManifestExamplesFailAndNameTheirFix(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name  string
 		edits []edit
@@ -36,6 +37,7 @@ func TestManifestExamplesFailAndNameTheirFix(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := goTest(t, "standalone-named", os.Getenv("PATH"), c.edits...)
 			if err == nil {
 				t.Fatalf("go test passed on the broken example:\n%s", out)
@@ -51,6 +53,7 @@ func TestManifestExamplesFailAndNameTheirFix(t *testing.T) {
 
 // TestExamplesChooseSafeModes exercises mode selection through the independent fixture's kit.
 func TestExamplesChooseSafeModes(t *testing.T) {
+	t.Parallel()
 	const example = `examples = ["ncly video convert clip.mov --json"]`
 	cases := []struct {
 		name, want string
@@ -98,6 +101,7 @@ func TestExamplesChooseSafeModes(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			out, err := goTest(t, "standalone-named", os.Getenv("PATH"), c.edits...)
 			if err != nil || !strings.Contains(out, c.want) {
 				t.Fatalf("want %q, got %v\n%s", c.want, err, out)
