@@ -10,8 +10,10 @@ flags = ["-F", "png"]
 class = "command"
 wave = 1
 command = "mupdftools render-page"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:97"
 
 [[jobs]]
 id = "draw-svg"
@@ -20,8 +22,10 @@ flags = ["-F", "svg"]
 class = "command"
 wave = 1
 command = "mupdftools draw-svg"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:355"
 
 [[jobs]]
 id = "extract-text"
@@ -30,8 +34,10 @@ flags = ["-F", "txt"]
 class = "command"
 wave = 1
 command = "mupdftools extract-text"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:494"
 
 [[jobs]]
 id = "read-scan"
@@ -40,8 +46,10 @@ flags = ["-F", "ocr.txt"]
 class = "command"
 wave = 1
 command = "mupdftools read-scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:695"
 
 [[jobs]]
 id = "convert"
@@ -50,8 +58,10 @@ flags = ["-F", "pdf"]
 class = "command"
 wave = 1
 command = "mupdftools convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:876"
 
 [[jobs]]
 id = "trace-pages"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools trace-pages"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1219"
 
 [[jobs]]
 id = "audit-size"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools audit-size"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1320"
 
 [[jobs]]
 id = "clean"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools clean"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1390"
 
 [[jobs]]
 id = "merge"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools merge"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1800"
 
 [[jobs]]
 id = "bake"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools bake"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1873"
 
 [[jobs]]
 id = "split-poster"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools split-poster"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2017"
 
 [[jobs]]
 id = "recolor"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools recolor"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2162"
 
 [[jobs]]
 id = "trim"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools trim"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:1663"
 
 [[jobs]]
 id = "create"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2282"
 
 [[jobs]]
 id = "encrypt"
@@ -150,8 +178,10 @@ flags = ["-E"]
 class = "command"
 wave = 1
 command = "mupdftools encrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2375"
 
 [[jobs]]
 id = "decrypt"
@@ -160,8 +190,10 @@ flags = ["-D"]
 class = "command"
 wave = 1
 command = "mupdftools decrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2486"
 
 [[jobs]]
 id = "sign"
@@ -170,8 +202,10 @@ flags = ["-s"]
 class = "command"
 wave = 1
 command = "mupdftools sign"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2576"
 
 [[jobs]]
 id = "clear-signatures"
@@ -180,8 +214,10 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "mupdftools clear-signatures"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2674"
 
 [[jobs]]
 id = "extract-resource"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools extract-resource"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2743"
 
 [[jobs]]
 id = "extract-stream"
@@ -200,8 +238,10 @@ flags = ["-b"]
 class = "command"
 wave = 1
 command = "mupdftools extract-stream"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2858"
 
 [[jobs]]
 id = "run-script"
@@ -210,8 +250,10 @@ flags = ["script.js"]
 class = "command"
 wave = 1
 command = "mupdftools run-script"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:2933"
 
 [[jobs]]
 id = "list-pages"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools list-pages"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3019"
 
 [[jobs]]
 id = "list-resources"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools list-resources"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3123"
 
 [[jobs]]
 id = "list-layers"
@@ -240,8 +286,10 @@ flags = ["-Y"]
 class = "command"
 wave = 1
 command = "mupdftools list-layers"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3176"
 
 [[jobs]]
 id = "search"
@@ -250,8 +298,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mupdftools search"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3196"
 
 [[jobs]]
 id = "show-object"
@@ -260,8 +310,10 @@ flags = ["pages/1"]
 class = "command"
 wave = 1
 command = "mupdftools show-object"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3311"
 
 [[jobs]]
 id = "show-part"
@@ -270,8 +322,10 @@ flags = ["outline"]
 class = "command"
 wave = 1
 command = "mupdftools show-part"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3345"
 
 [[jobs]]
 id = "check-signatures"
@@ -280,8 +334,10 @@ flags = ["-v"]
 class = "command"
 wave = 1
 command = "mupdftools check-signatures"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3462"
 
 [[jobs]]
 id = "fingerprint-pages"
@@ -290,8 +346,10 @@ flags = ["-s", "f5"]
 class = "command"
 wave = 1
 command = "mupdftools fingerprint-pages"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.28.7"
+evidence = "providers/mupdftools/live.json:3512"
 
 [[jobs]]
 id = "show-usage"
