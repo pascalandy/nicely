@@ -1,0 +1,55 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "b2b5371e9193195e3f8f388a683e5d8db950758b56d448068139e6839a15bcab"
+
+[[jobs]]
+id = "trace"
+source = "potrace"
+flags = ["-s", "-o"]
+class = "command"
+wave = 1
+command = "potrace trace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pages"
+source = "potrace"
+flags = ["-b", "pdfpage", "-o"]
+class = "command"
+wave = 1
+command = "potrace pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "smooth"
+source = "potrace"
+flags = ["-g", "-o"]
+class = "command"
+wave = 1
+command = "potrace smooth"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "potrace"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "potrace"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+source = "potrace"
+flags = ["-l"]
+status = "out-of-scope"
+reason = "tool-upkeep"

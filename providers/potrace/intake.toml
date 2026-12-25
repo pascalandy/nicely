@@ -1,0 +1,95 @@
+# Intake record for potrace 1.16.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: one executable, potrace, without subcommands. It is local, free, and needs no account or key. Its version probe is --version. The package also holds mkbitmap, which is another tool."
+source = "sources/potrace-help.txt and sources/potrace-manual.txt"
+revision = "1.16"
+read = "the version lines, the usage, and SEE ALSO"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: trace one bitmap into one vector drawing, trace bitmaps onto the pages of one document, and render the trace as an antialiased PGM image. The backend selects the operation. The flags -h, -v, and -l are upkeep."
+source = "sources/potrace-help.txt and sources/potrace-manual.txt"
+revision = "1.16"
+read = "the backend selection and BACKEND TYPES"
+
+[[facts]]
+kind = "sourced"
+statement = "Inputs: PBM, PGM, PPM, and BMP. One file can hold several concatenated images. Only the PostScript, PDF, PDFPage, and PGM backends take several images."
+source = "sources/potrace-manual.txt"
+revision = "1.16"
+read = "DESCRIPTION, Input/output options, and BACKEND TYPES"
+
+[[facts]]
+kind = "sourced"
+statement = "Units: the SVG, PDF, EPS, PostScript, and XFig backends measure in physical units, whose default depends on the build. The other backends measure in pixels. The provider asks for a unit, and always passes the page size, because its default depends on the build too."
+source = "sources/potrace-manual.txt"
+revision = "1.16"
+read = "OPTIONS, BACKEND TYPES, and COMPILE TIME CONFIGURATION"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a bad command line exits 1, and any other error exits 2. The stderr texts are 'empty file', 'file format not recognized', and 'file format error' after the path."
+source = "sources/potrace-manual.txt and sources/potrace-experiments.txt"
+revision = "1.16"
+read = "EXIT STATUS, and the refused calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a truncated bitmap and data after the last image give only a warning, with exit 0. The provider refuses the input after any text on stderr."
+source = "sources/potrace-experiments.txt"
+revision = "1.16"
+read = "the calls on cut.pgm and trail.pbm"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a single-page backend drops every image of a file but the first, with exit 0. The provider first traces each file into a PDF, which shows each image, and refuses several images for one drawing."
+source = "sources/potrace-experiments.txt"
+revision = "1.16"
+read = "the shape counts of two.pbm"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a write to a full disk exits 0. The provider reads the drawing from stdout, decodes it whole, compares its pages, sizes, and shapes with the first trace, and writes the file itself."
+source = "sources/potrace-experiments.txt"
+revision = "1.16"
+read = "the call on /dev/full"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: potrace accepts a value that is no number, a negative width, and an option that the backend ignores, with exit 0. The provider checks each range, and refuses an option without effect on the format."
+source = "sources/potrace-experiments.txt"
+revision = "1.16"
+read = "the calls with abc and -1in, and the list of options that change nothing"
+
+[[facts]]
+kind = "sourced"
+statement = "Page sizes: the provider compares each page with the size in points that potrace gives to its name. An XFig file names the wrong paper for a custom size."
+source = "sources/potrace-experiments.txt"
+revision = "1.16"
+read = "each BoundingBox, and the call with 100x200pt"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these flags are not exposed. -2 is the default. -d draws the inner steps of the algorithm, and -q only changes how PostScript writes numbers. --progress and --tty draw a progress bar. -S repeats what --width and --height do together. -L, -R, -T, and -B place an image off center, and --margin sets all sides. A custom page size and separate horizontal and vertical resolutions or scales are left out too."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one call writes one file. potrace without -o writes one output beside each input, which a caller gets with one call per file. The smooth command takes one image, because many PGM readers show only the first."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps no-machine-output, prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. The provider reads the drawing itself. A single output file leaves no partial batch."
+
+[[experiments]]
+command = "the commands of sources/potrace-experiments.txt"
+result = "each command stands in the file with its output and its exit"
+
+[[experiments]]
+command = "ncly potrace trace on a gray plasma image of 6000 by 6000 pixels with --speckle 0"
+result = "114938 shapes in an SVG file of 11.6 MB, after about 2 seconds"
+
+[[experiments]]
+command = "qpdf --check and gs -sDEVICE=bbox on a PDF and a PostScript file of ncly potrace pages"
+result = "no syntax error, and a drawing on every page"

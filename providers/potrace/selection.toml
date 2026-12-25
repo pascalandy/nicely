@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "157cf66e60b856229385fa3e1dcf305c88c08012ee4774928c7d8bb676cd6076"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["trace", "pages", "smooth"]

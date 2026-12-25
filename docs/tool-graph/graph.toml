@@ -444,8 +444,10 @@ command = "sudo pacman -S librsvg"
 [tool.potrace]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 28,329 (#518)"
-status = "candidate"
+evidence = "brew 28,329 (#518); provider: `ncly potrace`"
+status = "distilled"
+provider = "potrace"
+access = "open"
 
 [tool.potrace.install.macos]
 with = "brew"

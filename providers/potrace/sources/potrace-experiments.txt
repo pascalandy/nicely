@@ -1,0 +1,131 @@
+Experiments with potrace 1.16 on Linux, in a folder with the fixtures of live.json.
+
+$ potrace -s -o /dev/full ring.pbm
+exit 0
+
+$ potrace -s -o out.svg cut.pgm
+potrace: warning: cut.pgm: premature end of file
+exit 0
+
+$ potrace -b pdf -o out.pdf trail.pbm
+potrace: trail.pbm: warning: junk at end of file
+exit 0
+
+$ potrace -s -o out.svg empty.pbm
+potrace: empty.pbm: empty file
+exit 2
+
+$ potrace -s -o out.svg note.txt
+potrace: note.txt: file format not recognized
+Possible input file formats are: pnm (pbm, pgm, ppm), bmp.
+exit 2
+
+$ printf 'P5\nabc\n' > bad.pgm; potrace -s -o out.svg bad.pgm
+potrace: bad.pgm: file format error: invalid pgm file
+exit 2
+
+$ potrace -b pdf -c -o - two.pbm | grep -c " m$"; potrace -s -o - two.pbm | grep -c "<path"
+4
+2
+exit 0
+
+$ potrace -s -o out.svg ring.pbm two.pbm
+potrace: cannot use multiple input files with -o in svg mode
+exit 1
+
+$ potrace -s -W 5cm -t abc -o out.svg ring.pbm
+exit 0
+
+$ potrace -s -W -1in -o - ring.pbm | grep width
+ width="72.000000pt" height="72.000000pt" viewBox="0 0 72.000000 72.000000"
+exit 0
+
+$ potrace -b ps -P a3 -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 842 1191
+exit 0
+
+$ potrace -b ps -P a4 -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 595 842
+exit 0
+
+$ potrace -b ps -P a5 -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 421 595
+exit 0
+
+$ potrace -b ps -P b5 -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 516 729
+exit 0
+
+$ potrace -b ps -P letter -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 612 792
+exit 0
+
+$ potrace -b ps -P legal -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 612 1008
+exit 0
+
+$ potrace -b ps -P tabloid -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 792 1224
+exit 0
+
+$ potrace -b ps -P statement -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 396 612
+exit 0
+
+$ potrace -b ps -P executive -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 540 720
+exit 0
+
+$ potrace -b ps -P folio -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 612 936
+exit 0
+
+$ potrace -b ps -P quarto -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 610 780
+exit 0
+
+$ potrace -b ps -P 10x14 -o - ring.pbm | grep BoundingBox
+%%BoundingBox: 0 0 720 1008
+exit 0
+
+$ potrace -b xfig -P 100x200pt -o - ring.pbm | sed -n 6p
+A8
+exit 0
+
+$ potrace -b eps -c --fillcolor "#00ff00" -o - ring.pbm | sed -n "/^.b{/,\$p"
+/b{0 setgray z fill}D
+/w{0.000 1.000 0.000 setrgbcolor z fill}D
+0.100000 0.100000 scale
+10 70 0 -60 i
+60 0 27 c
+0 60 27 c
+-60 0 27 c
+27 c
+b
+60 60 0 -40 i
+-40 0 13 c
+0 40 13 c
+40 0 13 c
+13 c
+w
+30 50 0 -20 i
+20 0 6 c
+0 20 6 c
+-20 0 6 c
+6 c
+b
+restore
+%%EOF
+exit 0
+
+Options that leave the output of each backend unchanged, against a run without them, on ring.pbm:
+svg: -c -3 -q -G -x -P
+gimppath: --fillcolor --opaque --group --flat -c -3 -q -G -r -P
+eps: --group --flat -G -x -P
+pdf: --group --flat -3 -q -G -x -P
+dxf: -C --fillcolor --opaque --group --flat -c -3 -q -G -r -P -u
+geojson: -C --fillcolor --opaque --group --flat -c -3 -q -G -r -P
+pdfpage: --group --flat -3 -q -G -x
+ps: --group --flat -G -x
+xfig: --opaque --group --flat -c -3 -q -G -x -u -n
+pgm: -C --fillcolor --opaque --group --flat -c -3 -q -r -P -u -n

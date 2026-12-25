@@ -1,0 +1,259 @@
+format_version = 1
+contract_version = 1
+domain = "potrace"
+
+[programs.potrace]
+version = "1.16"
+install = { brew = ["brew", "install", "potrace"], pacman = ["sudo", "pacman", "-S", "potrace"] }
+
+[[errors]]
+code = "POTRACE_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "POTRACE_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "POTRACE_MULTIPLE_IMAGES"
+exit = 2
+
+[[commands]]
+path = "potrace"
+summary = "potrace.summary"
+
+[[commands]]
+path = "potrace trace"
+summary = "potrace.trace"
+examples = [
+  "ncly potrace trace logo.pbm logo.svg --dry-run",
+  "ncly potrace trace scan.pgm scan.svg --threshold 0.4 --speckle 10",
+  "ncly potrace trace logo.bmp logo.eps --width 5cm --color 1A2B3C",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["potrace"] }
+args = [{ name = "input", required = true, summary = "potrace.arg.input" }, { name = "output", required = true, summary = "potrace.arg.output" }]
+flag_groups = [{ flags = ["resolution", "scale"], max = 1 }, { flags = ["group", "flat"], max = 1 }, { flags = ["no-curve-optimization", "curve-tolerance"], max = 1 }]
+flags = [
+  { name = "format", value = "format", values = ["svg", "eps", "pdf", "dxf", "geojson", "gimppath"], summary = "potrace.flag.format" },
+  { name = "turn-policy", value = "policy", values = ["black", "white", "left", "right", "minority", "majority", "random"], default = "minority", summary = "potrace.flag.turn-policy" },
+  { name = "speckle", value = "pixels", type = "integer", default = 2, summary = "potrace.flag.speckle" },
+  { name = "corner", value = "number", type = "number", default = 1.0, summary = "potrace.flag.corner" },
+  { name = "no-curve-optimization", summary = "potrace.flag.no-curve-optimization" },
+  { name = "curve-tolerance", value = "number", type = "number", default = 0.2, summary = "potrace.flag.curve-tolerance" },
+  { name = "precision", value = "number", type = "number", default = 10.0, summary = "potrace.flag.precision" },
+  { name = "threshold", value = "number", type = "number", default = 0.5, summary = "potrace.flag.threshold" },
+  { name = "invert", summary = "potrace.flag.invert" },
+  { name = "width", value = "length", summary = "potrace.flag.width" },
+  { name = "height", value = "length", summary = "potrace.flag.height" },
+  { name = "resolution", value = "dpi", type = "number", summary = "potrace.flag.resolution" },
+  { name = "scale", value = "factor", type = "number", default = 1.0, summary = "potrace.flag.scale" },
+  { name = "rotate", value = "degrees", type = "number", default = 0.0, summary = "potrace.flag.rotate" },
+  { name = "margin", value = "length", summary = "potrace.flag.margin" },
+  { name = "tight", summary = "potrace.flag.tight" },
+  { name = "color", value = "color", summary = "potrace.flag.color" },
+  { name = "fill-color", value = "color", summary = "potrace.flag.fill-color" },
+  { name = "opaque", summary = "potrace.flag.opaque" },
+  { name = "group", summary = "potrace.flag.group" },
+  { name = "flat", summary = "potrace.flag.flat" },
+  { name = "compression", value = "level", values = ["none", "level2", "level3"], default = "level2", summary = "potrace.flag.compression" },
+  { name = "force", shorthand = "f", summary = "potrace.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "shapes", "lines", "curves", "image_width", "image_height", "unit"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+unit = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+paths = { type = "integer", minimum = 0 }
+groups = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "shapes", "lines", "curves", "image_width", "image_height", "unit"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+unit = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+paths = { type = "integer", minimum = 0 }
+groups = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "potrace pages"
+summary = "potrace.pages"
+examples = [
+  "ncly potrace pages book.pdf page-1.pbm page-2.pbm --dry-run",
+  "ncly potrace pages book.pdf page-1.pbm page-2.pbm --page-size a4",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["potrace"] }
+args = [{ name = "output", required = true, summary = "potrace.arg.output" }, { name = "input", required = true, variadic = true, summary = "potrace.arg.inputs" }]
+flag_groups = [{ flags = ["no-curve-optimization", "curve-tolerance"], max = 1 }]
+flags = [
+  { name = "format", value = "format", values = ["pdf", "ps", "xfig"], summary = "potrace.flag.format" },
+  { name = "page-size", value = "size", values = ["letter", "a4", "a3", "a5", "b5", "legal", "tabloid", "statement", "executive", "folio", "quarto", "10x14", "image"], default = "letter", summary = "potrace.flag.page-size" },
+  { name = "turn-policy", value = "policy", values = ["black", "white", "left", "right", "minority", "majority", "random"], default = "minority", summary = "potrace.flag.turn-policy" },
+  { name = "speckle", value = "pixels", type = "integer", default = 2, summary = "potrace.flag.speckle" },
+  { name = "corner", value = "number", type = "number", default = 1.0, summary = "potrace.flag.corner" },
+  { name = "no-curve-optimization", summary = "potrace.flag.no-curve-optimization" },
+  { name = "curve-tolerance", value = "number", type = "number", default = 0.2, summary = "potrace.flag.curve-tolerance" },
+  { name = "precision", value = "number", type = "number", default = 10.0, summary = "potrace.flag.precision" },
+  { name = "threshold", value = "number", type = "number", default = 0.5, summary = "potrace.flag.threshold" },
+  { name = "invert", summary = "potrace.flag.invert" },
+  { name = "width", value = "length", summary = "potrace.flag.width" },
+  { name = "height", value = "length", summary = "potrace.flag.height" },
+  { name = "resolution", value = "dpi", type = "number", summary = "potrace.flag.resolution" },
+  { name = "rotate", value = "degrees", type = "number", default = 0.0, summary = "potrace.flag.rotate" },
+  { name = "margin", value = "length", summary = "potrace.flag.margin" },
+  { name = "tight", summary = "potrace.flag.tight" },
+  { name = "color", value = "color", summary = "potrace.flag.color" },
+  { name = "fill-color", value = "color", summary = "potrace.flag.fill-color" },
+  { name = "opaque", summary = "potrace.flag.opaque" },
+  { name = "compression", value = "level", values = ["none", "level2", "level3"], default = "level2", summary = "potrace.flag.compression" },
+  { name = "force", shorthand = "f", summary = "potrace.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "page_size", "pages", "shapes", "lines", "curves", "image_width", "image_height", "width", "height", "unit"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+page_size = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "page_size", "pages", "shapes", "lines", "curves", "image_width", "image_height", "width", "height", "unit"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+page_size = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "potrace smooth"
+summary = "potrace.smooth"
+examples = [
+  "ncly potrace smooth logo.pbm logo.pgm --scale 4 --dry-run",
+  "ncly potrace smooth logo.pbm logo.pgm --width 1200",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["potrace"] }
+args = [{ name = "input", required = true, summary = "potrace.arg.input" }, { name = "output", required = true, summary = "potrace.arg.output.pgm" }]
+flags = [
+  { name = "turn-policy", value = "policy", values = ["black", "white", "left", "right", "minority", "majority", "random"], default = "minority", summary = "potrace.flag.turn-policy" },
+  { name = "speckle", value = "pixels", type = "integer", default = 2, summary = "potrace.flag.speckle" },
+  { name = "corner", value = "number", type = "number", default = 1.0, summary = "potrace.flag.corner" },
+  { name = "threshold", value = "number", type = "number", default = 0.5, summary = "potrace.flag.threshold" },
+  { name = "invert", summary = "potrace.flag.invert" },
+  { name = "width", value = "pixels", type = "number", summary = "potrace.flag.width.pixels" },
+  { name = "height", value = "pixels", type = "number", summary = "potrace.flag.height.pixels" },
+  { name = "scale", value = "factor", type = "number", default = 1.0, summary = "potrace.flag.scale" },
+  { name = "rotate", value = "degrees", type = "number", default = 0.0, summary = "potrace.flag.rotate" },
+  { name = "margin", value = "pixels", type = "number", summary = "potrace.flag.margin.pixels" },
+  { name = "tight", summary = "potrace.flag.tight" },
+  { name = "gamma", value = "number", type = "number", default = 2.2, summary = "potrace.flag.gamma" },
+  { name = "force", shorthand = "f", summary = "potrace.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "shapes", "lines", "curves", "image_width", "image_height", "width", "height", "unit", "mean_gray"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+mean_gray = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "shapes", "lines", "curves", "image_width", "image_height", "width", "height", "unit", "mean_gray"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+shapes = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+curves = { type = "integer", minimum = 0 }
+image_width = { type = "integer", minimum = 1 }
+image_height = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+mean_gray = { type = "number", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

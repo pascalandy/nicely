@@ -1,0 +1,515 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "potrace"
+executable = "potrace"
+public_name = "potrace"
+version = "1.16"
+
+[[sources]]
+id = "potrace-help"
+kind = "help"
+revision = "1.16"
+location = "sources/potrace-help.txt"
+sha256 = "40049af7bd1a68eb955faf435637c49293792958884296d490235c5cce8ea98d"
+items = [
+  "trace",
+  "pages",
+  "smooth",
+  "backend-eps",
+  "backend-pdf",
+  "backend-dxf",
+  "backend-geojson",
+  "backend-gimppath",
+  "backend-ps",
+  "backend-xfig",
+  "turn-policy",
+  "speckle",
+  "corner",
+  "no-curve-optimization",
+  "curve-tolerance",
+  "precision",
+  "threshold",
+  "invert",
+  "width",
+  "height",
+  "resolution",
+  "scale",
+  "rotate",
+  "margin",
+  "tight",
+  "color",
+  "fill-color",
+  "opaque",
+  "group",
+  "flat",
+  "cleartext",
+  "level3",
+  "page-size",
+  "gamma",
+  "show-help",
+  "show-version",
+  "show-license",
+]
+
+[[sources]]
+id = "potrace-manual"
+kind = "manual"
+revision = "1.16"
+location = "sources/potrace-manual.txt"
+sha256 = "9ec9d2b891e7d03f8a0b9f69ea006ad70fb5e729ac93c9362a374049a67e32c2"
+items = [
+  "several-images-in-one-file",
+  "variable-page-size",
+]
+
+[[jobs]]
+id = "trace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "smooth"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-license"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "trace"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-s", "-o"]
+target = "result"
+job = "trace"
+
+[[coverage]]
+id = "pages"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "pdfpage", "-o"]
+target = "result"
+job = "pages"
+
+[[coverage]]
+id = "smooth"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-g", "-o"]
+target = "result"
+job = "smooth"
+
+[[coverage]]
+id = "backend-eps"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "eps"]
+target = "variant"
+job = "trace"
+name = "backend-eps"
+assertion = "trace-eps"
+
+[[coverage]]
+id = "backend-pdf"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "pdf"]
+target = "variant"
+job = "trace"
+name = "backend-pdf"
+assertion = "trace-pdf"
+
+[[coverage]]
+id = "backend-dxf"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "dxf"]
+target = "variant"
+job = "trace"
+name = "backend-dxf"
+assertion = "trace-dxf"
+
+[[coverage]]
+id = "backend-geojson"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "geojson"]
+target = "variant"
+job = "trace"
+name = "backend-geojson"
+assertion = "trace-geojson"
+
+[[coverage]]
+id = "backend-gimppath"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "gimppath"]
+target = "variant"
+job = "trace"
+name = "backend-gimppath"
+assertion = "trace-gimppath"
+
+[[coverage]]
+id = "backend-ps"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-p"]
+target = "variant"
+job = "pages"
+name = "backend-ps"
+assertion = "pages-ps"
+
+[[coverage]]
+id = "backend-xfig"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-b", "xfig"]
+target = "variant"
+job = "pages"
+name = "backend-xfig"
+assertion = "pages-xfig"
+
+[[coverage]]
+id = "turn-policy"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-z"]
+target = "parameter"
+job = "trace"
+name = "turn-policy"
+assertion = "trace-turn-policy"
+
+[[coverage]]
+id = "speckle"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-t"]
+target = "parameter"
+job = "trace"
+name = "speckle"
+assertion = "trace-speckle"
+
+[[coverage]]
+id = "corner"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-a"]
+target = "parameter"
+job = "trace"
+name = "corner"
+assertion = "trace-corner"
+
+[[coverage]]
+id = "no-curve-optimization"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-n"]
+target = "parameter"
+job = "trace"
+name = "no-curve-optimization"
+assertion = "trace-no-curve-optimization"
+
+[[coverage]]
+id = "curve-tolerance"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-O"]
+target = "parameter"
+job = "trace"
+name = "curve-tolerance"
+assertion = "trace-curve-tolerance"
+
+[[coverage]]
+id = "precision"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-u"]
+target = "parameter"
+job = "trace"
+name = "precision"
+assertion = "trace-precision"
+
+[[coverage]]
+id = "threshold"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-k"]
+target = "parameter"
+job = "trace"
+name = "threshold"
+assertion = "trace-threshold"
+
+[[coverage]]
+id = "invert"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-i"]
+target = "parameter"
+job = "trace"
+name = "invert"
+assertion = "trace-invert"
+
+[[coverage]]
+id = "width"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-W"]
+target = "parameter"
+job = "trace"
+name = "width"
+assertion = "trace-width"
+
+[[coverage]]
+id = "height"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-H"]
+target = "parameter"
+job = "trace"
+name = "height"
+assertion = "trace-height"
+
+[[coverage]]
+id = "resolution"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-r"]
+target = "parameter"
+job = "trace"
+name = "resolution"
+assertion = "trace-resolution"
+
+[[coverage]]
+id = "scale"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-x"]
+target = "parameter"
+job = "trace"
+name = "scale"
+assertion = "trace-scale"
+
+[[coverage]]
+id = "rotate"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-A"]
+target = "parameter"
+job = "trace"
+name = "rotate"
+assertion = "trace-rotate"
+
+[[coverage]]
+id = "margin"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-M"]
+target = "parameter"
+job = "trace"
+name = "margin"
+assertion = "trace-margin"
+
+[[coverage]]
+id = "tight"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["--tight"]
+target = "parameter"
+job = "trace"
+name = "tight"
+assertion = "trace-tight"
+
+[[coverage]]
+id = "color"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-C"]
+target = "parameter"
+job = "trace"
+name = "color"
+assertion = "trace-color"
+
+[[coverage]]
+id = "fill-color"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["--fillcolor"]
+target = "parameter"
+job = "trace"
+name = "fill-color"
+assertion = "trace-fill-color"
+
+[[coverage]]
+id = "opaque"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["--opaque"]
+target = "parameter"
+job = "trace"
+name = "opaque"
+assertion = "trace-opaque"
+
+[[coverage]]
+id = "group"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["--group"]
+target = "parameter"
+job = "trace"
+name = "group"
+assertion = "trace-group"
+
+[[coverage]]
+id = "flat"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["--flat"]
+target = "parameter"
+job = "trace"
+name = "flat"
+assertion = "trace-flat"
+
+[[coverage]]
+id = "cleartext"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-c"]
+target = "parameter"
+job = "trace"
+name = "compression-none"
+assertion = "trace-eps-plain"
+
+[[coverage]]
+id = "level3"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-3"]
+target = "parameter"
+job = "trace"
+name = "compression-level3"
+assertion = "trace-level3"
+
+[[coverage]]
+id = "page-size"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-P"]
+target = "parameter"
+job = "pages"
+name = "page-size"
+assertion = "pages-size"
+
+[[coverage]]
+id = "gamma"
+source_id = "potrace-help"
+kind = "flag"
+source = "potrace"
+flags = ["-G"]
+target = "parameter"
+job = "smooth"
+name = "gamma"
+assertion = "smooth-gamma"
+
+[[coverage]]
+id = "show-help"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-license"
+source_id = "potrace-help"
+kind = "operation"
+source = "potrace"
+flags = ["-l"]
+target = "exclusion"
+job = "show-license"
+
+[[coverage]]
+id = "several-images-in-one-file"
+source_id = "potrace-manual"
+kind = "example"
+source = "potrace"
+flags = ["-b", "pdfpage", "-o"]
+target = "variant"
+job = "pages"
+name = "several-images-in-one-file"
+assertion = "pages-one-file"
+
+[[coverage]]
+id = "variable-page-size"
+source_id = "potrace-manual"
+kind = "example"
+source = "potrace"
+flags = ["-b", "pdf", "-o"]
+target = "variant"
+job = "pages"
+name = "variable-page-size"
+assertion = "pages-image-size"

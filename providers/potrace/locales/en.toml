@@ -1,0 +1,269 @@
+# English catalog for ncly potrace.
+
+["potrace.summary"]
+description = "Summary of the potrace provider"
+other = "Trace black and white bitmaps into vector drawings"
+
+["potrace.trace"]
+description = "Summary of potrace trace"
+other = "Turn one bitmap into one scalable vector file"
+
+["potrace.pages"]
+description = "Summary of potrace pages"
+other = "Trace bitmaps onto the pages of one PDF, PostScript, or XFig file"
+
+["potrace.smooth"]
+description = "Summary of potrace smooth"
+other = "Redraw one bitmap as an antialiased gray image at any size"
+
+["potrace.arg.input"]
+description = "Summary of the input argument"
+other = "PBM, PGM, PPM, or BMP file that holds one image"
+
+["potrace.arg.inputs"]
+description = "Summary of the input arguments of pages"
+other = "PBM, PGM, PPM, or BMP files, in page order"
+
+["potrace.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the file to write"
+
+["potrace.arg.output.pgm"]
+description = "Summary of the output argument of smooth"
+other = "Path of the .pgm file to write"
+
+["potrace.flag.format"]
+description = "Summary of --format"
+other = "File format, which otherwise follows the output extension"
+
+["potrace.flag.page-size"]
+description = "Summary of --page-size"
+other = "Page of every image, or image to fit each PDF page to its image"
+
+["potrace.flag.turn-policy"]
+description = "Summary of --turn-policy"
+other = "How to join pixels that touch only at a corner"
+
+["potrace.flag.speckle"]
+description = "Summary of --speckle"
+other = "Drop spots of up to this many pixels"
+
+["potrace.flag.corner"]
+description = "Summary of --corner"
+other = "Corner threshold, from 0 (polygons) to 2 (no corner)"
+
+["potrace.flag.no-curve-optimization"]
+description = "Summary of --no-curve-optimization"
+other = "Keep every curve instead of joining neighbors"
+
+["potrace.flag.curve-tolerance"]
+description = "Summary of --curve-tolerance"
+other = "How far joined curves may move, from 0 to 100"
+
+["potrace.flag.precision"]
+description = "Summary of --precision"
+other = "Steps per pixel for the coordinates, from 1 to 1000"
+
+["potrace.flag.threshold"]
+description = "Summary of --threshold"
+other = "Brightness from 0 to 1 below which a pixel is black"
+
+["potrace.flag.invert"]
+description = "Summary of --invert"
+other = "Swap black and white before the trace"
+
+["potrace.flag.width"]
+description = "Summary of --width"
+other = "Width of the drawing, such as 5cm, 20mm, 2in, or 90pt. DXF, GeoJSON, and gimppath take plain pixels"
+
+["potrace.flag.width.pixels"]
+description = "Summary of --width of smooth"
+other = "Width of the drawing in pixels"
+
+["potrace.flag.height"]
+description = "Summary of --height"
+other = "Height of the drawing, written like --width"
+
+["potrace.flag.height.pixels"]
+description = "Summary of --height of smooth"
+other = "Height of the drawing in pixels"
+
+["potrace.flag.resolution"]
+description = "Summary of --resolution"
+other = "Image pixels per inch, for a format with physical units"
+
+["potrace.flag.scale"]
+description = "Summary of --scale"
+other = "Size factor, for a format in pixels"
+
+["potrace.flag.rotate"]
+description = "Summary of --rotate"
+other = "Counterclockwise angle in degrees"
+
+["potrace.flag.margin"]
+description = "Summary of --margin"
+other = "Space on each side, written like --width"
+
+["potrace.flag.margin.pixels"]
+description = "Summary of --margin of smooth"
+other = "Space on each side in pixels"
+
+["potrace.flag.tight"]
+description = "Summary of --tight"
+other = "Crop the white space around the image first"
+
+["potrace.flag.color"]
+description = "Summary of --color"
+other = "Color of the black parts, as RRGGBB"
+
+["potrace.flag.fill-color"]
+description = "Summary of --fill-color"
+other = "Color of the enclosed white parts, as RRGGBB"
+
+["potrace.flag.opaque"]
+description = "Summary of --opaque"
+other = "Paint the enclosed white parts instead of leaving holes"
+
+["potrace.flag.group"]
+description = "Summary of --group"
+other = "Group each SVG path with the paths inside it"
+
+["potrace.flag.flat"]
+description = "Summary of --flat"
+other = "Put the whole SVG drawing in one path"
+
+["potrace.flag.compression"]
+description = "Summary of --compression"
+other = "Compression of a PDF, EPS, or PostScript file"
+
+["potrace.flag.gamma"]
+description = "Summary of --gamma"
+other = "Gamma of the gray edges, from 0.1 to 10"
+
+["potrace.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["potrace.text.done"]
+description = "Result of one written file"
+other = "Wrote {{.Output}}: shapes {{.Shapes}}, images {{.Images}}."
+
+["potrace.text.plan"]
+description = "Plan of one file in a dry run"
+other = "Would write {{.Output}}: shapes {{.Shapes}}, images {{.Images}}."
+
+["potrace.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["potrace.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["potrace.error.bitmap"]
+description = "Error for a bitmap that cannot be read whole"
+other = "potrace cannot read {{.Path}} whole."
+
+["potrace.hint.bitmap.empty"]
+description = "Hint for an empty bitmap file"
+other = "The file is empty. Export the image again."
+
+["potrace.hint.bitmap.format"]
+description = "Hint for a file in another format"
+other = "Convert the image to PBM, PGM, PPM, or a 24-bit BMP first."
+
+["potrace.hint.bitmap.truncated"]
+description = "Hint for a truncated bitmap file"
+other = "The file ends too early. Export or download the image again."
+
+["potrace.hint.bitmap.trailing"]
+description = "Hint for data after the last image"
+other = "The file holds other data after its last image. Export the image again."
+
+["potrace.error.multiple"]
+description = "Error for a file of several images"
+other = "{{.Path}} holds {{.Total}} images, and this output takes one."
+
+["potrace.hint.multiple"]
+description = "Hint for a file of several images"
+other = "Use ncly potrace pages with a PDF or PostScript output, or split the file into one image each."
+
+["potrace.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["potrace.hint.range"]
+description = "Hint for a number out of range"
+other = "Pass a number in that range."
+
+["potrace.hint.unit"]
+description = "Hint for a length without a unit"
+other = "Add in, cm, mm, or pt, such as 5cm."
+
+["potrace.hint.color"]
+description = "Hint for a refused color"
+other = "Pass six hexadecimal digits, such as 1A2B3C."
+
+["potrace.hint.format.trace"]
+description = "Hint when no trace format fits"
+other = "Use the extension .svg, .eps, .pdf, .dxf, or .geojson, or pass --format."
+
+["potrace.hint.format.pages"]
+description = "Hint when no page format fits"
+other = "Use the extension .pdf, .ps, or .fig, or pass --format."
+
+["potrace.hint.format.smooth"]
+description = "Hint when the output of smooth is no PGM file"
+other = "Use the extension .pgm."
+
+["potrace.hint.unused"]
+description = "Hint for a flag that the format ignores"
+other = "Drop the flag, or choose another format."
+
+["potrace.hint.size"]
+description = "Hint for two ways to set the size"
+other = "Keep either --width and --height, or --resolution or --scale."
+
+["potrace.hint.flat"]
+description = "Hint for a conflict with --flat"
+other = "Drop --flat, or drop the group and fill flags."
+
+["potrace.hint.tolerance"]
+description = "Hint for a conflict with --curve-tolerance"
+other = "Drop --no-curve-optimization or --curve-tolerance."
+
+["potrace.hint.page"]
+description = "Hint for a refused page size"
+other = "Read the values of --page-size with ncly describe potrace pages."
+
+["potrace.hint.margin"]
+description = "Hint for margins that fill the page"
+other = "Lower --margin, or choose a larger --page-size."
+
+["potrace.hint.tight"]
+description = "Hint for a cropped image with one length"
+other = "Pass both --width and --height, or use --scale."
+
+["potrace.hint.pixels"]
+description = "Hint for an image that is too large"
+other = "Lower --scale, --width, or --height."
+
+["potrace.hint.xfig"]
+description = "Hint for several images in an XFig file"
+other = "Pass one image, or choose PDF or PostScript."
+
+["potrace.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["potrace.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the inputs."
+
+["potrace.error.runtime"]
+description = "Error for an unexpected failure"
+other = "potrace did not give the expected result, so nothing was saved."
+
+["potrace.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor potrace."
