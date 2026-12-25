@@ -78,6 +78,7 @@ func TestOptionsReachTheTool(t *testing.T) {
 		flags              flags
 	}{
 		{"convert", "x.jpg", "--quality=80 --decoder=aom --chroma-upsampling=nn --transparency-composition-mode=white -- ", flags{"quality": "80", "decoder": "aom", "chroma-upsampling": "nn", "background": "white"}},
+		{"convert", "x.webp", "--quality=100 -- ", flags{"quality": "100"}},
 		{"convert", "x.png", "--png-compression-level=9 -- ", flags{"png-compression-level": "9"}},
 		{"frames", "f.png", "--sequence --ignore-editlist -- ", nil},
 		{"tiles", "t.png", "--tiles -- ", nil},

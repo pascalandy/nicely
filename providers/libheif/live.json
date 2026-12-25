@@ -1999,12 +1999,13 @@
       "Fields": {
        "files": 1,
        "width": 64,
-       "height": 48
+       "height": 48,
+       "bytes_written": 176
       },
       "Files": {
        "x.webp": {
         "Exists": true,
-        "Prefix": "52494646"
+        "Prefix": "52494646a80000005745425056503820"
        }
       }
      }
@@ -2024,12 +2025,13 @@
       "Fields": {
        "files": 1,
        "width": 64,
-       "height": 48
+       "height": 48,
+       "bytes_written": 418
       },
       "Files": {
        "x.webp": {
         "Exists": true,
-        "Prefix": "52494646"
+        "Prefix": "524946469a010000574542505650384c"
        }
       }
      }
