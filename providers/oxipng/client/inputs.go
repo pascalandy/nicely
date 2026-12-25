@@ -32,17 +32,7 @@ func expand(paths []string, recursive bool) ([]string, error) {
 			return nil, invalid("folder", "%s is a folder", path)
 		}
 		found := len(files)
-		// A final slash makes the walk enter a folder that the caller names through a link.
-		err = filepath.WalkDir(strings.TrimRight(path, "/")+"/", func(name string, entry fs.DirEntry, err error) error {
-			if err != nil {
-				return mapInput(name, err)
-			}
-			if entry.Type().IsRegular() && slices.Contains([]string{".png", ".apng"}, strings.ToLower(filepath.Ext(name))) {
-				files = append(files, name)
-			}
-			return nil
-		})
-		if err != nil {
+		if err := walk(strings.TrimRight(path, "/")+"/", &files); err != nil {
 			return nil, err
 		}
 		if len(files) == found {
@@ -53,6 +43,27 @@ func expand(paths []string, recursive bool) ([]string, error) {
 		return nil, invalid("many", "the call names %d files, and the limit is %d", len(files), maxFiles)
 	}
 	return files, nil
+}
+
+// walk adds the images below a folder. It joins the names as text, because filepath.WalkDir
+// shortens "link/.." without following the link, and so enters another folder.
+func walk(folder string, files *[]string) error {
+	entries, err := os.ReadDir(folder)
+	if err != nil {
+		return mapInput(folder, err)
+	}
+	for _, entry := range entries {
+		name := folder + entry.Name()
+		switch {
+		case entry.IsDir():
+			if err := walk(name+"/", files); err != nil {
+				return err
+			}
+		case entry.Type().IsRegular() && slices.Contains([]string{".png", ".apng"}, strings.ToLower(filepath.Ext(name))):
+			*files = append(*files, name)
+		}
+	}
+	return nil
 }
 
 // source is one checked input. was is its state when the client read it.

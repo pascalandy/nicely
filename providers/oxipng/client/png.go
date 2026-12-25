@@ -34,45 +34,49 @@ type frame struct {
 type picture struct {
 	width, height, depth int
 	interlaced, animated bool
+	trailing             int // bytes after the end of the image
 	plays                []byte
 	metadata             []string
 	extra, shared        []chunk
 	frames               []frame
 }
 
-// chunks splits a file, up to its end chunk. With fix, it accepts a wrong checksum.
-func chunks(data []byte, fix bool) ([]chunk, error) {
+// chunks splits a file up to its end chunk, and counts the bytes after it. With fix, it accepts a wrong checksum.
+func chunks(data []byte, fix bool) ([]chunk, int, error) {
 	rest, ok := bytes.CutPrefix(data, []byte(signature))
 	if !ok {
-		return nil, errPNG
+		return nil, 0, errPNG
 	}
 	var list []chunk
 	wrong := false
 	for {
 		if len(rest) < 12 {
-			return nil, errPNG
+			return nil, 0, errPNG
 		}
 		size := uint64(binary.BigEndian.Uint32(rest))
 		if size > uint64(len(rest)-12) {
-			return nil, errPNG
+			return nil, 0, errPNG
 		}
 		body, sum := rest[4:8+size], binary.BigEndian.Uint32(rest[8+size:])
 		wrong = wrong || crc32.ChecksumIEEE(body) != sum
 		list = append(list, chunk{string(body[:4]), body[4:]})
 		rest = rest[12+size:]
 		if list[len(list)-1].name == "IEND" {
+			if size != 0 {
+				return nil, 0, errPNG
+			}
 			break
 		}
 	}
 	if wrong && !fix {
-		return nil, errChecksum
+		return nil, 0, errChecksum
 	}
-	return list, nil
+	return list, len(rest), nil
 }
 
 // read parses a file and checks its size before it decodes any pixel.
 func read(data []byte, fix bool, limit int64) (*picture, error) {
-	list, err := chunks(data, fix)
+	list, trailing, err := chunks(data, fix)
 	if err != nil {
 		return nil, err
 	}
@@ -82,13 +86,13 @@ func read(data []byte, fix bool, limit int64) (*picture, error) {
 	header := list[0].data
 	p := &picture{
 		width: int(binary.BigEndian.Uint32(header)), height: int(binary.BigEndian.Uint32(header[4:])),
-		depth: int(header[8]), interlaced: header[12] == 1, frames: []frame{{header: header}},
+		depth: int(header[8]), interlaced: header[12] == 1, trailing: trailing, frames: []frame{{header: header}},
 	}
 	channels := map[byte]int64{0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[header[9]]
 	if p.width < 1 || p.height < 1 || p.width > 1<<31-1 || p.height > 1<<31-1 || channels == 0 {
 		return nil, errPNG
 	}
-	if int64(p.width) > limit/int64(p.height)/channels/int64(max(p.depth/8, 1)) {
+	if row := (int64(p.width)*channels*int64(p.depth) + 7) / 8; row > limit/int64(p.height) {
 		return nil, errLarge
 	}
 	shown := false

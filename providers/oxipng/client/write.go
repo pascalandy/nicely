@@ -42,6 +42,7 @@ type File struct {
 	Width, Height, Depth int
 	Interlaced, Animated bool
 	Frames               int
+	Trailing             int // bytes after the end of the input that the result lacks
 	Metadata, Removed    []string
 	Changed, Lossless    bool
 	Replaces             bool
@@ -95,6 +96,9 @@ func (r Request) plan(inputs []source) ([]File, error) {
 	}
 	if r.Place == ToFolder && r.Output == "" {
 		return nil, invalid("output", "--output-dir is empty")
+	}
+	if ext := strings.ToLower(filepath.Ext(r.Output)); r.Place == ToFile && !slices.Contains([]string{"", ".png", ".apng"}, ext) {
+		return nil, invalid("type", "the output %s would hold a PNG image", r.Output)
 	}
 	files, names := make([]File, len(inputs)), map[string]bool{}
 	for i, in := range inputs {
@@ -225,6 +229,11 @@ func (s *session) verify(f *File, i int, size int64, o Options) error {
 	if err != nil || int64(len(result)) != size {
 		return drift("a damaged result")
 	}
+	// oxipng copies a file that it cannot improve, with the bytes after its end. It drops them otherwise.
+	if after.trailing != 0 && !bytes.Equal(source, result) {
+		return drift("bytes after the end of the image")
+	}
+	f.Trailing = before.trailing - after.trailing
 	if err := o.promised(before, after); err != nil {
 		return err
 	}

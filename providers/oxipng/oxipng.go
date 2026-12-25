@@ -95,7 +95,7 @@ func describe(f client.File) fields {
 		"bytes_before": f.Before, "bytes_after": f.After, "bytes_saved": f.Before - f.After,
 		"width": f.Width, "height": f.Height, "bit_depth": f.Depth, "interlaced": f.Interlaced,
 		"animated": f.Animated, "frames": f.Frames, "lossless": f.Lossless,
-		"metadata": names(f.Metadata), "metadata_count": len(f.Metadata), "removed": names(f.Removed),
+		"metadata": names(f.Metadata), "metadata_count": len(f.Metadata), "removed": names(f.Removed), "trailing_removed": f.Trailing,
 	}
 }
 

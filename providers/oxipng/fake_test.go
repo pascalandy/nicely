@@ -83,6 +83,10 @@ func fake(mode string, args []string) int {
 			switch mode {
 			case "truncated":
 				after = after[:len(after)-20]
+			case "trailing":
+				after = append(after, "more"...)
+			case "end":
+				after = append(after[:len(after)-12], piece("IEND", []byte("x"))...)
 			case "pixels":
 				after = still(200, piece("tEXt", []byte("Comment\x00hello")))
 			case "chunks":

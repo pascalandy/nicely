@@ -54,7 +54,7 @@ other = "Reduce 16 bits per channel to 8, which loses precision"
 
 ["oxipng.flag.interlace"]
 description = "Summary of --interlace"
-other = "Turn Adam7 interlacing on or off, or keep it. Without this flag, it is removed"
+other = "Turn Adam7 interlacing on or off, or keep it. Without this flag, it is removed unless the file would grow"
 
 ["oxipng.flag.fix"]
 description = "Summary of --fix"
@@ -247,6 +247,14 @@ other = "Pass a short text without a slash, such as --suffix=-min."
 ["oxipng.hint.input"]
 description = "Hint for an invalid input"
 other = "Pass a regular file."
+
+["oxipng.hint.type"]
+description = "Hint for an output with the extension of another format"
+other = "End the output in .png or .apng."
+
+["oxipng.hint.depth"]
+description = "Hint for --scale16 with a chunk that keeps the depth"
+other = "Leave out --scale16, or leave bKGD, sBIT and hIST out of --keep."
 
 ["oxipng.hint.output"]
 description = "Hint for an invalid output"

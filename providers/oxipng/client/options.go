@@ -139,6 +139,13 @@ func (o Options) args() []string {
 
 // fits refuses the settings that oxipng ignores, or that would drop an animation without a clear request.
 func (o Options) fits(path string, p *picture) error {
+	if o.Scale16 && p.depth == 16 {
+		for _, name := range []string{"bKGD", "sBIT", "hIST"} {
+			if slices.Contains(p.metadata, name) && o.Keep != "" && slices.Contains(o.kept(), name) {
+				return invalid("depth", "--keep %s of %s keeps the 16 bits that --scale16 removes", name, path)
+			}
+		}
+	}
 	if !p.animated || o.Strip == "all" {
 		return nil
 	}

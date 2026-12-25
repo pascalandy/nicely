@@ -1,6 +1,7 @@
 package oxipng
 
 import (
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -27,6 +28,12 @@ func TestRefusals(t *testing.T) {
 	tool(t, "work")
 	dir := folder(t)
 	a := []string{"a.png", "new.png"}
+	for i := range 1001 {
+		put(t, fmt.Sprintf("many/%d.png", i), nil)
+	}
+	deep := still(100, piece("bKGD", make([]byte, 6)))
+	copy(deep[8:], piece("IHDR", []byte{0, 0, 0, 4, 0, 0, 0, 8, 16, 2, 0, 0, 0}))
+	put(t, "deep.png", deep)
 	force := func(f flags) flags { f["force"] = "true"; return f }
 	for name, tc := range map[string]struct {
 		verb  string
@@ -48,6 +55,11 @@ func TestRefusals(t *testing.T) {
 		"same file":          {"optimize", force(flags{}), []string{"a.png", "./a.png"}, contract.UsageInvalid},
 		"output is a link":   {"optimize", force(flags{}), []string{"b.png", "link.png"}, contract.UsageInvalid},
 		"replace a link":     {"replace", force(flags{}), []string{"link.png"}, contract.UsageInvalid},
+		"other extension":    {"optimize", nil, []string{"a.png", "new.jpg"}, contract.UsageInvalid},
+		"kept depth":         {"optimize", flags{"scale16": "true", "keep": "bKGD"}, []string{"deep.png", "new.png"}, contract.UsageInvalid},
+		"dots after nothing": {"optimize", nil, []string{"none/../a.png", "new.png"}, client.CodeFileNotFound},
+		"output after dots":  {"optimize", nil, []string{"a.png", "none/../new.png"}, contract.UsageInvalid},
+		"too many":           {"estimate", flags{"recursive": "true"}, []string{"many"}, contract.UsageInvalid},
 		"no output folder":   {"optimize", nil, []string{"a.png", "none/new.png"}, contract.UsageInvalid},
 		"no export folder":   {"export", flags{"output-dir": "none"}, []string{"a.png"}, contract.UsageInvalid},
 		"empty folder name":  {"export", flags{"output-dir": ""}, []string{"a.png"}, contract.UsageInvalid},
@@ -85,8 +97,10 @@ func TestRefusals(t *testing.T) {
 		if err := os.Chmod("secret.png", 0); err != nil {
 			t.Fatal(err)
 		}
-		if v, _, _ := run(t, newCall(t, "optimize", nil, "secret.png", "new.png")); v != usage(client.CodePermissionDenied) {
-			t.Errorf("got %+v", v)
+		for _, dry := range []string{"true", "false"} {
+			if v, _, _ := run(t, newCall(t, "optimize", flags{"dry-run": dry}, "secret.png", "new.png")); v != usage(client.CodePermissionDenied) {
+				t.Errorf("dry run %s: got %+v", dry, v)
+			}
 		}
 	})
 }
@@ -107,7 +121,7 @@ func TestToolErrors(t *testing.T) {
 	for mode, want := range map[string]contract.Verdict{
 		"error-invalid": usage(client.CodeInvalidPNG), "error-cut": usage(client.CodeInvalidPNG), "error-data": usage(client.CodeInvalidPNG),
 		"error-crc": usage(client.CodeBadChecksum), "error-large": usage(client.CodeTooLarge), "error-fragile": usage(contract.UsageInvalid),
-		"error-new": runtime, "garbage": runtime, "missing": runtime, "exit": runtime, "truncated": runtime, "pixels": runtime, "chunks": runtime,
+		"error-new": runtime, "garbage": runtime, "missing": runtime, "exit": runtime, "truncated": runtime, "trailing": runtime, "end": runtime, "pixels": runtime, "chunks": runtime,
 	} {
 		t.Run(mode, func(t *testing.T) {
 			tool(t, mode)
