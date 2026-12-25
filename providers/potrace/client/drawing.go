@@ -62,7 +62,8 @@ func (l layout) parseSVG(raw []byte) (page, marks, error) {
 		case name == "path":
 			m.paths++
 			shapes := strings.Count(attr["d"], "M") + strings.Count(attr["d"], "m")
-			if shapes == 0 || strings.Count(attr["d"], "z") != shapes {
+			// A drawing without shapes keeps one empty path with --flat and in a GIMP path.
+			if shapes == 0 && attr["d"] != "" || strings.Count(attr["d"], "z") != shapes {
 				return p, m, bad
 			}
 			if fill := attr["fill"]; l.fill != "" && fill != l.color && fill != l.fill {

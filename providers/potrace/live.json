@@ -2,7 +2,9 @@
   "Fixtures": {
     "blob.pbm": "UDQKOTYgOTYKAH4AAAAAAAAAAAAAAHwAAAAAAAAAAAAAgPwAAAAAAAAAAAAAgPgAAAAAAAAAAAAAgfgAAAAAAAAAAAAAgfAAAAAAAAAAAAAAg/AAAAAAAAAAAAAAA/AAAAAAAAAAAAAAB+A4AAAAAAAAAAAAB+D+AAAAAAAAAAAAD8P/gAAAAAAAAAAAD8/+AAAAAAAAAAAAH//wAAAAAAAAAAAAH//AAAAAAAAAAAAAH/8AAAAAAAAAAAAAP/4AAAAAAAAAAAAAP/4AAAAAAAAAAAAAfz4AAAAAAAAAAAAAfj4AAAAAAAAAAAAA/D4AAAAAAAAAAAAA+D8AAAAAAAAAAAAA+D8AAAAAAAAAAAAA+D8AAAAAAAAAAAAAMD8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAGwAAAAAAAAAAAAAAc/wAAAAAAAAAAAAH8fwAAAAAAAAAAAAHgDgAAAAAAAAAAAADgHAAAAAAAAAAAAABwGAAAAAAAAAAAAAA4GAAAAAAAAAAAAAAYGAAAAAAAAAAAAAAZmAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAefAAAAAAAAAAAAAAcDAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAB/AAAAAAAAAAAAAAD/AAAAAAAAAAAAAAP/AAAAAAAAAAAAAAf/AAAAAAAAAAAAAA//AAAAAAAAAAAAAB/8AAAAAAAAAAAAAD/5AAAAAAAAAAAAAH/zAAAAAAAAAAAAAP/nAAAAAAAAAAAAAf/PAAAAAAAAAAAAA/+PAAAAAAAAAAAAB/8eAAAAAAAAAAAAD/4+AAAAAAAAAAAAH/x8AAAAAAAAAAAAP/j8AAAAAAAAAAAAf/H5AAAAAAAAAAAA//P5AAAAAAAAAAAB//75AAAAAAAAAAAD//D8AAAAAAAAAAAH/8H+AAAAAAAAAAAH/wH/AAAAAAAAAAAP/AP/AAAAAAAAAAAf+AP/AAAAAAAAAAA/8Af/AAAAAAAAAAB/4Af/AAAAAAAAAAD/wAf/AAAAAAAAAAD/wA//AAAAAAAAAAH/gA//AAAAAAAAAAP/gA//AAAAAAAAAAf/gB//AAAAAAAAAA//AB//AAAAAAAAAA//AB//",
     "check.pbm": "UDEKOCA4CjEwMTAxMDEwCjAxMDEwMTAxCjEwMTAxMDEwCjAxMDEwMTAxCjEwMTAxMDEwCjAxMDEwMTAxCjEwMTAxMDEwCjAxMDEwMTAxCg==",
+    "cut.bmp": "Qk02AwAAAAAAADYAAAAoAAAAEAAAABAAAAABABgAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
     "cut.pgm": "UDUKMjQgOAoyNTUK//////////////////////////////////////////////////////////////////88PDw8/////4KCgoL/////yMjIyP////88PDw8/////4KCgoL//w==",
+    "cut.ppm": "UDYKOCA4CjI1NQr///////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAA=",
     "disc.pbm": "UDQKNjQgNjQKAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfwAAAAAAAAf/8AAAAAAAP//+AAAAAAD///+AAAAAAf///8AAAAAH////8AAAAA/////4AAAAH/////wAAAA//////gAAAH//////AAAAf/////8AAAD//////4AAAf//wf//wAAB//4AP//AAAP/+AAP/+AAA//wAAf/4AAD/+AAA//gAAf/wAAB//AAB//AAAH/8AAH/4AAAP/wAAf/gAAA//AAD/+AAAD/+AAP/wAAAH/4AA//AAAAf/gAD/8AAAB/+AAP/wAAAH/4AA//AAAAf/gAD/+AAAD/+AAH/4AAAP/wAAf/gAAA//AAB//AAAH/8AAH/8AAAf/wAAP/4AAD/+AAA//wAAf/4AAD//gAD//gAAH//gA//8AAAf//wf//wAAA//////+AAAB//////wAAAH//////AAAAP/////4AAAAf/////AAAAA/////4AAAAB/////AAAAAB////wAAAAAD///+AAAAAAD///gAAAAAAB//wAAAAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
     "empty.pbm": "",
     "gray.pgm": "UDUKMjQgOAoyNTUK//////////////////////////////////////////////////////////////////88PDw8/////4KCgoL/////yMjIyP////88PDw8/////4KCgoL/////yMjIyP////88PDw8/////4KCgoL/////yMjIyP////88PDw8/////4KCgoL/////yMjIyP//////////////////////////////////////////////////////////////////",
@@ -12,8 +14,10 @@
     "note.txt": "bm90IGFuIGltYWdlCg==",
     "ring.pbm": "UDEKOCA4CjAwMDAwMDAwCjAxMTExMTEwCjAxMDAwMDEwCjAxMDExMDEwCjAxMDExMDEwCjAxMDAwMDEwCjAxMTExMTEwCjAwMDAwMDAwCg==",
     "square.bmp": "Qk02AwAAAAAAADYAAAAoAAAAEAAAABAAAAABABgAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////",
+    "square.ppm": "UDYKOCA4CjI1NQr///////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAD///////////////////////////////////////////////////////////////////////8=",
     "trail.pbm": "UDEKOCA4CjAwMDAwMDAwCjAxMTExMTEwCjAxMDAwMDEwCjAxMDExMDEwCjAxMDExMDEwCjAxMDAwMDEwCjAxMTExMTEwCjAwMDAwMDAwCmp1bmsK",
-    "two.pbm": "UDEKOCA4CjAwMDAwMDAwCjAxMTExMTEwCjAxMDAwMDEwCjAxMDExMDEwCjAxMDExMDEwCjAxMDAwMDEwCjAxMTExMTEwCjAwMDAwMDAwClAxCjggOAowMDAwMDAwMAowMDAwMDAwMAowMDExMTEwMAowMDExMTEwMAowMDExMTEwMAowMDExMTEwMAowMDAwMDAwMAowMDAwMDAwMAo="
+    "two.pbm": "UDEKOCA4CjAwMDAwMDAwCjAxMTExMTEwCjAxMDAwMDEwCjAxMDExMDEwCjAxMDExMDEwCjAxMDAwMDEwCjAxMTExMTEwCjAwMDAwMDAwClAxCjggOAowMDAwMDAwMAowMDAwMDAwMAowMDExMTEwMAowMDExMTEwMAowMDExMTEwMAowMDExMTEwMAowMDAwMDAwMAowMDAwMDAwMAo=",
+    "white.pbm": "UDEKOCA4CjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCjAwMDAwMDAwCg=="
   },
   "Cases": [
     {
@@ -75,6 +79,67 @@
               "out.svg": {
                 "Exists": true,
                 "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022207374616e64616c6f6e653d22"
+              }
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace-ppm",
+          "Args": [
+            "trace",
+            "square.ppm",
+            "out.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "shapes": 1,
+              "image_width": 8,
+              "image_height": 8
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace-refuses-cut-ppm",
+          "Args": [
+            "trace",
+            "cut.ppm",
+            "out.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POTRACE_INPUT_INVALID",
+            "Files": {
+              "out.svg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace-refuses-cut-bmp",
+          "Args": [
+            "trace",
+            "cut.bmp",
+            "out.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "POTRACE_INPUT_INVALID",
+            "Files": {
+              "out.svg": {
+                "Exists": false
               }
             }
           }
@@ -215,6 +280,30 @@
               "out.svg": {
                 "Exists": true,
                 "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022207374616e64616c6f6e653d22"
+              }
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace-empty-gimppath",
+          "Args": [
+            "trace",
+            "white.pbm",
+            "out.svg",
+            "--format",
+            "gimppath",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "shapes": 0,
+              "width": 8
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
               }
             }
           }
@@ -977,6 +1066,30 @@
         },
         {
           "Job": "trace",
+          "ID": "trace-empty-flat",
+          "Args": [
+            "trace",
+            "white.pbm",
+            "out.svg",
+            "--flat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "shapes": 0,
+              "paths": 1,
+              "width": 8
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "trace",
           "ID": "trace-level3",
           "Args": [
             "trace",
@@ -1445,6 +1558,52 @@
               "out.fig": {
                 "Exists": true,
                 "Prefix": "2346494720332e320a236372656174656420627920706f747261636520312e31"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pages",
+          "ID": "pages-xfig-tabloid",
+          "Args": [
+            "pages",
+            "out.fig",
+            "ring.pbm",
+            "--page-size",
+            "tabloid",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "shapes": 3,
+              "width": 792,
+              "height": 1224
+            },
+            "Files": {
+              "out.fig": {
+                "Exists": true,
+                "Prefix": "2346494720332e32"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pages",
+          "ID": "pages-refuses-xfig-paper",
+          "Args": [
+            "pages",
+            "out.fig",
+            "ring.pbm",
+            "--page-size",
+            "executive",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.fig": {
+                "Exists": false
               }
             }
           }

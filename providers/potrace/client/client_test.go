@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -45,6 +46,22 @@ func TestMeasure(t *testing.T) {
 	}
 }
 
+func TestXFigTakesThePapersThatItNames(t *testing.T) {
+	refused := 0
+	for size := range pageSizes {
+		_, err := Options{Format: "xfig", PageSize: size}.prepare("pages", "x")
+		var invalid *InvalidError
+		if errors.As(err, &invalid) && invalid.Hint == "paper" {
+			refused++
+		} else if err != nil || !slices.Contains(xfigPapers, size) {
+			t.Errorf("%s: %v", size, err)
+		}
+	}
+	if refused != 5 {
+		t.Errorf("refused %d sizes", refused)
+	}
+}
+
 // Each format passes whole. Each cut of it, and each other shape count or size, fails.
 func TestVerify(t *testing.T) {
 	for _, tc := range []struct {
@@ -58,6 +75,8 @@ func TestVerify(t *testing.T) {
 		{"trace", "ring", "ring.dxf", Options{Format: "dxf"}},
 		{"trace", "ring", "ring.geojson", Options{Format: "geojson"}},
 		{"trace", "ring", "ring.gimppath", Options{Format: "gimppath"}},
+		{"trace", "white", "white.gimppath", Options{Format: "gimppath"}},
+		{"trace", "white", "white.flat", Options{Format: "svg", Flat: true}},
 		{"trace", "blob", "blob.eps", Options{Format: "eps", Compression: "level2"}},
 		{"trace", "blob", "blob.eps3", Options{Format: "eps", Compression: "level3"}},
 		{"trace", "blob", "blob.epsc", Options{Format: "eps", Compression: "none"}},

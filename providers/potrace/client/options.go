@@ -54,6 +54,10 @@ var pageSizes = map[string][2]float64{
 	"tabloid": {792, 1224}, "statement": {396, 612}, "executive": {540, 720}, "folio": {612, 936}, "quarto": {610, 780}, "10x14": {720, 1008},
 }
 
+// xfigPapers lists the page sizes that potrace names in an XFig file. For any other size it writes the name
+// of another paper, as sources/potrace-papers.txt shows.
+var xfigPapers = []string{"a3", "a4", "a5", "b5", "letter", "legal", "tabloid"}
+
 // points gives the length of each unit of potrace in points.
 var points = map[string]float64{"in": 72, "cm": 72 / 2.54, "mm": 72 / 25.4, "pt": 1}
 

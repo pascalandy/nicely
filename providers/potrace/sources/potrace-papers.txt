@@ -1,0 +1,30 @@
+$ potrace -b xfig -P a3 -o - ring.pbm | sed -n 6p
+A3
+$ potrace -b xfig -P a4 -o - ring.pbm | sed -n 6p
+A4
+$ potrace -b xfig -P a5 -o - ring.pbm | sed -n 6p
+A5
+$ potrace -b xfig -P b5 -o - ring.pbm | sed -n 6p
+B5
+$ potrace -b xfig -P letter -o - ring.pbm | sed -n 6p
+Letter
+$ potrace -b xfig -P legal -o - ring.pbm | sed -n 6p
+Legal
+$ potrace -b xfig -P tabloid -o - ring.pbm | sed -n 6p
+Tabloid
+$ potrace -b xfig -P statement -o - ring.pbm | sed -n 6p
+B5
+$ potrace -b xfig -P executive -o - ring.pbm | sed -n 6p
+Letter
+$ potrace -b xfig -P folio -o - ring.pbm | sed -n 6p
+Legal
+$ potrace -b xfig -P quarto -o - ring.pbm | sed -n 6p
+Letter
+$ potrace -b xfig -P 10x14 -o - ring.pbm | sed -n 6p
+B4
+$ potrace -b svg --flat -o - white.pbm | grep '<path'; exit
+<path d=""/>
+0
+$ potrace -b gimppath -o - white.pbm | grep '<path'; exit
+<path d=""/>
+0

@@ -3,6 +3,7 @@ package client
 import (
 	"errors"
 	"math"
+	"slices"
 )
 
 // maxPixels bounds the memory of an antialiased image, and of its check.
@@ -64,6 +65,9 @@ func (l *layout) setPlacement(verb string) error {
 	var known bool
 	if l.page, known = pageSizes[l.PageSize]; !known {
 		return invalid("page", "unknown page size")
+	}
+	if l.backend == "xfig" && !slices.Contains(xfigPapers, l.PageSize) {
+		return invalid("paper", "an XFig file cannot name the page size %s", l.PageSize)
 	}
 	if 2*l.margin >= min(l.page[0], l.page[1]) {
 		return invalid("margin", "the margins leave no room on the page")

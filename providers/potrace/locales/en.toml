@@ -38,7 +38,7 @@ other = "File format, which otherwise follows the output extension"
 
 ["potrace.flag.page-size"]
 description = "Summary of --page-size"
-other = "Page of every image, or image to fit each PDF page to its image"
+other = "Page of every image, or image to fit each PDF page to its image. XFig takes a3, a4, a5, b5, letter, legal, and tabloid"
 
 ["potrace.flag.turn-policy"]
 description = "Summary of --turn-policy"
@@ -235,6 +235,14 @@ other = "Drop --no-curve-optimization or --curve-tolerance."
 ["potrace.hint.page"]
 description = "Hint for a refused page size"
 other = "Read the values of --page-size with ncly describe potrace pages."
+
+["potrace.hint.paper"]
+description = "Hint for a page size that an XFig file cannot name"
+other = "Choose a3, a4, a5, b5, letter, legal, or tabloid, or choose PDF or PostScript."
+
+["potrace.hint.compression"]
+description = "Hint for an unknown --compression"
+other = "Read the values of --compression with ncly describe potrace."
 
 ["potrace.hint.margin"]
 description = "Hint for margins that fill the page"
