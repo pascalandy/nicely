@@ -1,0 +1,142 @@
+.about                                      Show information about DuckDB
+.auto_format on|off                         Automatically format SQL before execution.  Default OFF
+.bail on|off                                Stop after hitting an error.  Default OFF
+.binary on|off                              Turn binary output on or off.  Default OFF
+.cd DIRECTORY                               Change the working directory to DIRECTORY
+.changes on|off                             Show number of rows changed by SQL
+.columns                                    Column-wise rendering of query results
+.connect_command COMMAND                    Set the command executed by -connect
+  Placeholders of the form {parameter|default} are replaced by the -host/-port/-token arguments
+.decimal_sep SEP                            Sets the decimal separator used when rendering numbers. Only for duckbox mode.
+.databases                                  List names and files of attached databases
+.dump ?TABLE?                               Render database content as SQL
+  Options:
+    --newlines                              Allow unescaped newline characters in output
+  TABLE is a LIKE pattern for the tables to dump
+  Additional LIKE patterns can be given in subsequent arguments
+.display_colors [bold|underline]            Display all terminal colors and their names
+.echo on|off                                Turn command echo on or off
+.edit                                       Opens an external text editor to edit a query.
+  Notes:
+    * The editor is read from the environment variables
+      DUCKDB_EDITOR, EDITOR, VISUAL in-order
+    * If none of these are set, the default editor is vi
+    * \e can be used as an alias for .edit
+.excel                                      Display the output of next command in spreadsheet
+  --bom                                     Put a UTF8 byte-order mark on intermediate file
+.exit ?CODE?                                Exit this program with return-code CODE
+.headers on|off                             Turn display of headers on or off
+.help ?-all? ?PATTERN?                      Show help text for PATTERN (.help agent: the agent mode)
+.highlight on|off                           Toggle syntax highlighting in the shell on/off
+.highlight_colors OPTIONS                   Configure highlighting colors
+.highlight_errors on|off                    Turn highlighting of errors on or off
+.highlight_mode mixed|dark|light            Toggle the highlight mode to dark or light mode
+.highlight_results on|off                   Turn highlighting of results on or off
+.history ?N?                                Show the command history with syntax highlighting
+  If N is given, only the last N entries are shown.
+  Use the shell_history() table function to query the history.
+.import FILE TABLE                          Import data from FILE into TABLE
+  Options:
+    --csv                                   Import data from CSV (read_csv)
+    --json                                  Import data from JSON (read_json)
+    --parquet                               Import data from Parquet (read_parquet)
+    --[parameter] [value]                   Provides a parameter to the reader function
+    Notes:
+    * If TABLE does not exist, it is created.
+    * If file type is not selected, the input mode is derived from the file extension
+    * Generic parameters are passed to the reader functions
+.indexes ?TABLE?                            Show names of indexes
+  Notes:
+    * If TABLE is specified, only show indexes for
+      tables matching TABLE using the LIKE operator.
+.last                                       Render the last result in full (after EXPLAIN ANALYZE: the full, expanded query tree)
+.large_number_rendering MODE                Toggle readable rendering of large numbers (duckbox only)
+  Mode: all|footer|off
+.log FILE|off                               Turn logging on or off.  FILE can be stderr/stdout
+.manual FUNCTION                            Show the manual page for a SQL function
+  Displays the signatures, descriptions and examples of all overloads of FUNCTION.
+  FUNCTION may be qualified: [database.][schema.]function.
+.maxbytes COUNT                             Sets the maximum number of bytes of rows for display (0 = all). Only for markdown mode in -agent mode.
+.maxcellwidth COUNT                         Sets the maximum number of characters per cell (0 = all). Only for markdown mode in -agent mode.
+.maxrows COUNT                              Sets the maximum number of rows for display (default: 40, -1 = all). Only for duckbox mode and for markdown mode in -agent mode.
+.maxwidth COUNT                             Sets the maximum width in characters. 0 defaults to terminal width. Only for duckbox mode.
+.mode MODE ?TABLE?                          Set output mode
+  MODE is one of:
+    ascii                                   Columns/rows delimited by 0x1F and 0x1E
+    box                                     Tables using unicode box-drawing characters
+    csv                                     Comma-separated values
+    column                                  Output in columns. (See .width)
+    duckbox                                 Tables with extensive features
+    html                                    HTML <table> code
+    insert                                  SQL insert statements for TABLE
+    json                                    Results in a JSON array
+    jsonlines                               Results in a NDJSON
+    latex                                   LaTeX tabular environment code
+    line                                    One value per line
+    list                                    Values delimited by "|"
+    markdown                                Markdown table format
+    quote                                   Escape answers as for SQL
+    table                                   ASCII-art table
+    tabs                                    Tab-separated values
+    tcl                                     TCL list elements
+    trash                                   No output
+.multiline                                  Sets the render mode to multi-line
+.nullvalue STRING                           Use STRING in place of NULL values
+.open ?OPTIONS? ?FILE?                      Close existing database and reopen FILE
+  Options:
+    --new                                   Initialize FILE to an empty database
+    --nofollow                              Do not follow symbolic links
+    --readonly                              Open FILE in read-only mode
+    --sql                                   Set FILE using SQL
+.once ?FILE?                                Output for the next SQL command only to FILE
+  If FILE begins with '|' then open as a pipe
+    --bom                                   Put a UTF8 byte-order mark at the beginning
+    -e                                      Send output to the system text editor
+    -x                                      Send output as CSV to a spreadsheet (same as ".excel")
+.output ?FILE?                              Send output to FILE or stdout if FILE is omitted
+  If FILE begins with '|' then open as a pipe
+    --bom                                   Put a UTF8 byte-order mark at the beginning
+    -e                                      Send output to the system text editor
+    -x                                      Send output as CSV to a spreadsheet (same as ".excel")
+.pager OPTIONS                              Control pager usage for output
+  Options:
+    [on|off|automatic]                      Toggle pager mode (default: automatic)
+    set_[row|column]_threshold THRESHOLD    In automatic mode, trigger the pager when the result has more rows/columns than this
+    [pager_command]                         Set the pager command to invoke
+  Note: Set DUCKDB_PAGER or PAGER environment variable or <cmd> to configure default pager
+.print STRING...                            Print literal STRING
+.progress_bar OPTIONS                       Configure the progress bar display
+  OPTIONS:
+    --add [COMPONENT]                       Add a component to the progress bar
+    --clear                                 Clear all components
+.prompt MAIN CONTINUE                       Replace the standard prompts
+.quit                                       Exit this program
+.read FILE                                  Read input from FILE
+.read_line_version linenoise|fallback       Sets the library used for processing interactive input
+.render_completion on|off                   Toggle displaying of completion prompts in the shell on/off
+.render_errors on|off                       Toggle rendering of errors in the shell on/off
+.rows                                       Row-wise rendering of query results (default)
+.safe_mode                                  Enable safe-mode
+.separator COL ?ROW?                        Change the column and row separators
+.serve_command COMMAND                      Set the command executed by -serve
+  Placeholders of the form {parameter|default} are replaced by the -host/-port/-token arguments
+.schema ?PATTERN?                           Show the CREATE statements matching PATTERN
+  By default the schema is pretty-printed using the SQL formatter.
+  Options:
+    --no-indent                             Print the schema as it is stored, without formatting
+    --no-format                             Alias for --no-indent
+    --indent                                Force pretty-printing (the default)
+    --format                                Alias for --indent
+.shell CMD ARGS...                          Run CMD ARGS... in a system shell
+.show                                       Show the current values for various settings
+.singleline                                 Sets the render mode to single-line
+.startup_text none|version|all              Start-up text to display. Set this as the first line in .duckdbrc
+.system CMD ARGS...                         Run CMD ARGS... in a system shell
+.tables ?TABLE?                             List names of tables matching LIKE pattern TABLE
+.thousand_sep SEP                           Sets the thousand separator used when rendering numbers. Only for duckbox mode.
+.timer on|off [DIGITS]                      Turn SQL timer on or off, DIGITS decimals for the real time (default 3)
+.ui_command [command]                       Set the UI command
+.version                                    Show the version
+.web                                        Open the last query profile (EXPLAIN ANALYZE) in a web browser
+.width NUM1 NUM2 ...                        Set minimum column widths for columnar output
+  Negative values right-justify

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "bd57b8489bb71f4128e4ad9b769fb77a5e3bbd3dc9ce08fe92c1bc834ac658cc"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["query", "export", "execute", "build", "import", "dump", "schema", "tables", "indexes", "manual", "format", "serve", "connect"]

@@ -1,0 +1,410 @@
+format_version = 1
+contract_version = 1
+domain = "duckdb"
+
+[programs.duckdb]
+version = "2.0.1"
+install = { brew = ["brew", "install", "duckdb"], pacman = ["sudo", "pacman", "-S", "duckdb"] }
+
+[[errors]]
+code = "DUCKDB_FILE_NOT_FOUND"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb build", "duckdb import", "duckdb dump", "duckdb execute", "duckdb schema", "duckdb tables", "duckdb indexes"]
+
+[[errors]]
+code = "DUCKDB_PERMISSION_DENIED"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb build", "duckdb import", "duckdb dump", "duckdb execute", "duckdb schema", "duckdb tables", "duckdb indexes"]
+
+[[errors]]
+code = "DUCKDB_DATABASE_INVALID"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb import", "duckdb dump", "duckdb execute", "duckdb schema", "duckdb tables", "duckdb indexes"]
+
+[[errors]]
+code = "DUCKDB_DATABASE_LOCKED"
+exit = 1
+commands = ["duckdb query", "duckdb export", "duckdb import", "duckdb dump", "duckdb execute", "duckdb schema", "duckdb tables", "duckdb indexes"]
+
+[[errors]]
+code = "DUCKDB_SQL_INVALID"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb build", "duckdb execute"]
+
+[[errors]]
+code = "DUCKDB_SQL_UNSAFE"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb build", "duckdb execute"]
+
+[[errors]]
+code = "DUCKDB_SQL_WRITES"
+exit = 2
+commands = ["duckdb query", "duckdb export"]
+
+[[errors]]
+code = "DUCKDB_EXTENSION_MISSING"
+exit = 2
+commands = ["duckdb query", "duckdb export", "duckdb build", "duckdb execute"]
+
+[[errors]]
+code = "DUCKDB_IMPORT_INVALID"
+exit = 2
+commands = ["duckdb import"]
+
+[[errors]]
+code = "DUCKDB_NOT_FOUND"
+exit = 2
+commands = ["duckdb schema", "duckdb dump", "duckdb manual"]
+
+[[errors]]
+code = "DUCKDB_NO_RESULT"
+exit = 2
+commands = ["duckdb export"]
+
+[[errors]]
+code = "DUCKDB_DUMP_INCOMPLETE"
+exit = 2
+commands = ["duckdb dump"]
+
+[[errors]]
+code = "DUCKDB_OUTPUT_IN_USE"
+exit = 2
+commands = ["duckdb export", "duckdb build", "duckdb dump", "duckdb import"]
+
+[[errors]]
+code = "DUCKDB_OUTPUT_CONFLICT"
+exit = 1
+commands = ["duckdb export", "duckdb build", "duckdb dump", "duckdb import"]
+modes = ["run"]
+
+[[commands]]
+path = "duckdb"
+summary = "duckdb.summary"
+examples = [
+  "ncly duckdb tables shop.duckdb",
+  "ncly duckdb query :memory: \"SELECT * FROM 'sales.csv' LIMIT 5\" --file sales.csv --json",
+  "ncly duckdb import shop.duckdb sales.csv sales --dry-run",
+]
+
+[[commands]]
+path = "duckdb query"
+summary = "duckdb.command.query"
+examples = [
+  'ncly duckdb query shop.duckdb "SELECT region, sum(total) AS total FROM sales GROUP BY region" --json',
+  "ncly duckdb query :memory: \"SELECT * FROM 'sales.csv' LIMIT 5\" --file sales.csv --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.source" },
+  { name = "sql", required = true, summary = "duckdb.arg.sql" },
+]
+flags = [
+  { name = "file", value = "path", variadic = true, summary = "duckdb.flag.file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "rows", "row_count"]
+
+[commands.result.schema.properties]
+columns = { type = "array", items = { type = "string" } }
+rows = { type = "array", items = { type = "object" } }
+row_count = { type = "integer" }
+
+[[commands]]
+path = "duckdb schema"
+summary = "duckdb.command.schema"
+examples = [
+  "ncly duckdb schema shop.duckdb",
+  "ncly duckdb schema shop.duckdb --like 'sales%' --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+]
+flags = [
+  { name = "like", value = "pattern", summary = "duckdb.flag.like" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["sql", "bytes"]
+
+[commands.result.schema.properties]
+sql = { type = "string" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "duckdb tables"
+summary = "duckdb.command.tables"
+examples = [
+  "ncly duckdb tables shop.duckdb --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["tables", "count"]
+
+[commands.result.schema.properties]
+tables = { type = "array", items = { type = "object", required = ["schema", "name", "type", "columns"], properties = { schema = { type = "string" }, name = { type = "string" }, type = { type = "string" }, columns = { type = "integer" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "duckdb indexes"
+summary = "duckdb.command.indexes"
+examples = [
+  "ncly duckdb indexes shop.duckdb --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+]
+flags = [
+  { name = "like", value = "pattern", summary = "duckdb.flag.like" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["indexes", "count"]
+
+[commands.result.schema.properties]
+indexes = { type = "array", items = { type = "object", required = ["schema", "name", "table", "unique", "sql"], properties = { schema = { type = "string" }, name = { type = "string" }, table = { type = "string" }, unique = { type = "boolean" }, sql = { type = "string" } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "duckdb manual"
+summary = "duckdb.command.manual"
+examples = [
+  "ncly duckdb manual date_trunc --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "function", required = true, summary = "duckdb.arg.function" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["functions", "count"]
+
+[commands.result.schema.properties]
+functions = { type = "array", items = { type = "object", required = ["signature", "type", "description", "examples"], properties = { signature = { type = "string" }, type = { type = "string" }, description = { type = "string" }, examples = { type = "array", items = { type = "string" } } } } }
+count = { type = "integer" }
+
+[[commands]]
+path = "duckdb export"
+summary = "duckdb.command.export"
+examples = [
+  'ncly duckdb export shop.duckdb "SELECT * FROM sales" sales.csv --dry-run',
+  "ncly duckdb export :memory: \"SELECT * FROM 'sales.csv'\" sales.parquet --file sales.csv --format parquet --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.source" },
+  { name = "sql", required = true, summary = "duckdb.arg.sql" },
+  { name = "output", required = true, summary = "duckdb.arg.output" },
+]
+flags = [
+  { name = "file", value = "path", variadic = true, summary = "duckdb.flag.file" },
+  { name = "format", value = "name", values = ["csv", "tabs", "json", "jsonlines", "markdown", "html", "parquet"], default = "csv", summary = "duckdb.flag.format" },
+  { name = "no-header", summary = "duckdb.flag.no_header" },
+  { name = "null", value = "text", summary = "duckdb.flag.null" },
+  { name = "force", shorthand = "f", summary = "duckdb.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "row_count", "format", "no_header"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+row_count = { type = "integer" }
+format = { type = "string" }
+no_header = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "row_count", "format", "no_header", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+row_count = { type = "integer" }
+format = { type = "string" }
+no_header = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "duckdb build"
+summary = "duckdb.command.build"
+examples = [
+  "ncly duckdb build shop.sql shop.duckdb --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "script", required = true, summary = "duckdb.arg.script" },
+  { name = "output", required = true, summary = "duckdb.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "duckdb.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "rows"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "rows", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "duckdb dump"
+summary = "duckdb.command.dump"
+examples = [
+  "ncly duckdb dump shop.duckdb shop.sql --json",
+  "ncly duckdb dump shop.duckdb sales.sql --like sales --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+  { name = "output", required = true, summary = "duckdb.arg.output" },
+]
+flags = [
+  { name = "like", value = "pattern", summary = "duckdb.flag.like" },
+  { name = "force", shorthand = "f", summary = "duckdb.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "rows"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "tables", "rows", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "duckdb execute"
+summary = "duckdb.command.execute"
+examples = [
+  'ncly duckdb execute shop.duckdb --sql "DELETE FROM sales WHERE total = 0" --force --dry-run',
+  "ncly duckdb execute shop.duckdb --script change.sql --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+]
+flags = [
+  { name = "sql", value = "text", summary = "duckdb.flag.sql" },
+  { name = "script", value = "path", summary = "duckdb.flag.script" },
+  { name = "force", shorthand = "f", summary = "duckdb.flag.force" },
+]
+flag_groups = [{ flags = ["sql", "script"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "tables", "rows"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "tables", "rows", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "duckdb import"
+summary = "duckdb.command.import"
+examples = [
+  "ncly duckdb import shop.duckdb sales.csv sales --dry-run",
+  "ncly duckdb import shop.duckdb sales.parquet sales --format parquet --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["duckdb"] }
+args = [
+  { name = "database", required = true, summary = "duckdb.arg.database" },
+  { name = "input", required = true, summary = "duckdb.arg.input" },
+  { name = "table", required = true, summary = "duckdb.arg.table" },
+]
+flags = [
+  { name = "format", value = "name", values = ["csv", "json", "parquet"], default = "csv", summary = "duckdb.flag.import_format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "table", "rows", "created_table", "created_database"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+table = { type = "string" }
+rows = { type = "integer" }
+created_table = { type = "boolean" }
+created_database = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "table", "rows", "created_table", "created_database", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+table = { type = "string" }
+rows = { type = "integer" }
+created_table = { type = "boolean" }
+created_database = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

@@ -1,0 +1,112 @@
+# Intake record for the DuckDB command-line shell 2.0.1.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the tool duckdb ships the executable duckdb. Arch installs it with sudo pacman -S duckdb, and macOS with brew install duckdb. The first word of --version is v2.0.1"
+source = "sources/duckdb-options.txt and sources/duckdb-runs.txt"
+revision = "2.0.1"
+read = "the usage line, and the run of --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the shell takes a database, then SQL and dot-commands. Each option or dot-command that gives a result, writes a file, or changes a database is one operation"
+source = "sources/duckdb-options.txt and sources/duckdb-commands.txt"
+revision = "2.0.1"
+read = "all of -help, and all of .help --all"
+
+[[facts]]
+kind = "sourced"
+statement = "Safe mode: .safe_mode refuses files, extensions, .shell and changes of the settings for the rest of the session. A path in allowed_paths stays readable when it is set first. The message starts with 'Permission Error', starts with 'Invalid Input Error: Cannot change configuration option', or ends with 'cannot be used in -safe mode'"
+source = "sources/duckdb-runs.txt"
+revision = "2.0.1"
+read = "the part Safe mode"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a failure exits 1, and stderr starts with the kind of the error, such as 'Parser Error: '. A file that is no database gives 'is not a valid DuckDB database file', a damaged one 'Could not read enough bytes' or 'Data Corruption Error', and a held one 'Could not set lock on file'"
+source = "sources/duckdb-runs.txt and sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the parts Reads and Lock, and each run with exit 1"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON answers: -json gives one array per statement, and [] for no row. It writes NaN and Infinity as bare words, which is no JSON, and it repeats a column name. The client reads the bare words as text, and refuses a repeated name"
+source = "sources/duckdb-runs.txt"
+revision = "2.0.1"
+read = "the first runs of the part Reads"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: .import sets ignore_errors, so it drops bad rows and exits 0. The client passes --ignore_errors false. .manual exits 0 for an unknown function, and .dump and .schema for an unknown name"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the runs of many.csv, -manual nope, .dump nope, and .schema --no-indent nope"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: .dump writes scripts that duckdb cannot load. It writes nan without quotes, puts a table before the table that it references, and leaves out sequences. The client loads each script again, compares the schema and a hash of the rows, and refuses a script that differs"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the run of .dump on d.db"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: .exit in a script skips the rest of the script, and duckdb exits 0. The client adds a last line to its copy of the script, and refuses a script that never reaches it"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the run of exit.sql"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: .tables, .indexes and .manual print text for humans only. The client reads the same facts as JSON from duckdb_tables(), duckdb_views(), duckdb_indexes() and duckdb_functions()"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the runs of .indexes, -manual list_sum, and duckdb_functions()"
+
+[[facts]]
+kind = "sourced"
+statement = "Missing extensions: the Arch package leaves out autocomplete, quack and ui. So -format, -format-file and the indented .schema fail without autocomplete, and -serve and -connect fail without quack. The client uses .schema --no-indent"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the last part, and the run of .schema"
+
+[[facts]]
+kind = "sourced"
+statement = "Init file and agent mode: the shell reads an init file unless -no-init is set, and changes its output for an agent unless -no-agent is set. The client always sets both"
+source = "sources/duckdb-options.txt"
+revision = "2.0.1"
+read = "the lines of -init, -no-init, -agent and -no-agent"
+
+[[facts]]
+kind = "sourced"
+statement = "Parquet: COPY writes a Parquet file, also in safe mode when allowed_paths names the file. No output mode of the shell writes Parquet, so export uses COPY for that format"
+source = "sources/duckdb-file-runs.txt"
+revision = "2.0.1"
+read = "the last run of the part Export modes"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: options and dot-commands that tune one session give no result of their own, so no item lists them. They include -bail, -batch, -cmd, -init, -newline, -separator, -storage-version, -unsigned, .bail, .cd, .changes, .log, .open, .output, .pager, .print, .prompt, .timer and .width"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the provider leaves out the other output modes, the reader parameters of .import, and .dump --newlines. SQL features such as EXPORT DATABASE and EXPLAIN ANALYZE are no operations of the shell"
+
+[[facts]]
+kind = "unknown"
+statement = "The result of -format and -format-file with the autocomplete extension"
+id = "format"
+
+[[facts]]
+kind = "unknown"
+statement = "The result of -serve with the quack extension"
+id = "serve"
+
+[[facts]]
+kind = "unknown"
+statement = "The result of -connect with the quack extension and a server"
+id = "connect"
+
+[[experiments]]
+command = "bash runs.sh, in a folder of disposable databases"
+result = "sources/duckdb-runs.txt and sources/duckdb-file-runs.txt hold each command, its output and its exit"

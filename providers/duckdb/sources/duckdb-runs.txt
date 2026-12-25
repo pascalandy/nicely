@@ -1,0 +1,147 @@
+$ duckdb --version
+v2.0.1 (Cyanoptera) 8d78114e90
+
+$ duckdb a.db -c CREATE\ TABLE\ t\(id\ INTEGER\ PRIMARY\ KEY\,\ name\ VARCHAR\,\ r\ DOUBLE\)\;\ INSERT\ INTO\ t\ VALUES\ \(1\,\'Ada\'\,0.5\)\,\(2\,\'b\'\|\|chr\(0\)\|\|\'c\'\,NULL\)\;\ CREATE\ VIEW\ v\ AS\ SELECT\ id\ FROM\ t\;\ CREATE\ INDEX\ i\ ON\ t\(name\)
+[exit 0]
+
+## Reads
+
+$ duckdb -readonly -json a.db -c SELECT\ \*\ FROM\ t
+[{"id":1,"name":"Ada","r":0.5},
+{"id":2,"name":"b\u0000c","r":null}]
+[exit 0]
+
+$ duckdb -readonly -json a.db -c SELECT\ 1\ a\ WHERE\ false
+[]
+[exit 0]
+
+$ duckdb -readonly -json a.db -c SELECT\ 1\ a\;\ SELECT\ 2\ b
+[{"a":1}]
+[{"b":2}]
+[exit 0]
+
+$ duckdb -json :memory: -c SELECT\ \{\'a\':\ \'nan\'::DOUBLE\}\ s\,\ \[\'inf\'::DOUBLE\,\ \'-inf\'::DOUBLE\]\ l\,\ 1\ d\,\ 2\ d\,\ 1.50\ m
+[{"s":{"a":NaN},"l":[Infinity,-Infinity],"d":1,"d":2,"m":"1.50"}]
+[exit 0]
+
+$ duckdb -json :memory: -c EXPLAIN\ SELECT\ 1
+╭─ Projection ───╮
+│ Projections: 1 │
+│ ~1 row         │
+╰────────┬───────╯
+╭─ Dummy Scan ───╮
+╰────────────────╯
+[exit 0]
+
+$ duckdb -json :memory: -c EXPLAIN\ \(FORMAT\ json\)\ SELECT\ 1\ a
+[
+    {
+        "name": "PROJECTION",
+        "children": [
+            {
+                "name": "DUMMY_SCAN",
+                "children": [],
+                "extra_info": {}
+            }
+        ],
+        "extra_info": {
+            "Projections": "a",
+            "Estimated Cardinality": "1"
+        }
+    }
+]
+[exit 0]
+
+$ duckdb -readonly -json a.db -c DELETE\ FROM\ t
+Invalid Input Error: Cannot execute statement of type "DELETE" on database "a" which is attached in read-only mode!
+[exit 1]
+
+$ duckdb -readonly -json a.db -c SELECT\ \*\ FROM\ nope
+Catalog Error: Table with name nope does not exist!
+Did you mean "pg_enum"?
+
+LINE 1: SELECT * FROM nope
+                      ^^^^
+[exit 1]
+
+$ duckdb -readonly -json a.db -c SELEC\ 1
+Parser Error: syntax error at or near "1"
+
+LINE 1: SELEC 1
+              ^
+[exit 1]
+
+$ duckdb -json :memory: -c SELECT\ cast\(\'x\'\ AS\ INT\)
+Conversion Error: Could not convert string 'x' to INT32
+
+LINE 1: SELECT cast('x' AS INT)
+               ^^^^^^^^^^^^^^^^
+[[exit 1]
+
+$ duckdb -readonly q.sql -c SELECT\ 1
+IO Error: The file "/tmp/duck/q.sql" exists, but it is not a valid DuckDB database file!
+[exit 1]
+
+$ duckdb -readonly p.csv -c SELECT\ 1
+Catalog Error: Cannot launch in-memory database in read-only mode!
+[exit 1]
+
+$ duckdb -readonly cut.db -c FROM\ t
+IO Error: Could not read enough bytes from file "/tmp/duck/cut.db": attempted to read 254432 bytes from location 20000
+[exit 1]
+
+$ duckdb -readonly bad.db -c FROM\ t
+Data Corruption Error: Corrupt database file: computed checksum 6599247552057350813 does not match stored checksum 6365935209750747224 in block at location 12288
+[exit 1]
+
+$ duckdb -readonly new.db -c FROM\ t
+Data Corruption Error: Corrupt database file: computed checksum 16449791372264239810 does not match stored checksum 3153910214103167682 in block at location 0
+[exit 1]
+
+## Lock, while another duckdb holds a.db open
+
+$ duckdb -readonly a.db -c SELECT\ 1
+IO Error: Could not set lock on file "/tmp/duck/a.db": Conflicting lock is held in /usr/bin/duckdb (PID 1234) by user me. See also https://duckdb.org/docs/current/connect/concurrency
+[exit 1]
+
+## Safe mode
+
+$ duckdb -json :memory: -c SET\ autoinstall_known_extensions=false\;\ SET\ autoload_known_extensions=false\;\ SET\ allowed_paths=\[\'./p.csv\'\] -c .safe_mode -c SELECT\ count\(\*\)\ c\ FROM\ \'p.csv\'
+[{"c":2}]
+[exit 0]
+
+$ duckdb -json :memory: -c .safe_mode -c SELECT\ \*\ FROM\ \'p.csv\'
+Permission Error: Cannot access file "p.csv" - file system operations are disabled by configuration
+[exit 1]
+
+$ duckdb -json :memory: -c .safe_mode -c SELECT\ \*\ FROM\ \'https://example.com/a.csv\'
+Permission Error: Cannot access file "https://example.com/a.csv" - file system operations are disabled by configuration
+[exit 1]
+
+$ duckdb -json :memory: -c .safe_mode -c ATTACH\ \'x.db\'
+Permission Error: Cannot access file "/tmp/duck/x.db" - file system operations are disabled by configuration
+[exit 1]
+
+$ duckdb -json :memory: -c .safe_mode -c SET\ enable_external_access=true
+Invalid Input Error: Cannot change configuration option "enable_external_access" - the configuration has been locked
+[exit 1]
+
+$ duckdb :memory: -c .safe_mode -c .shell\ ls
+.sh/.system cannot be used in -safe mode
+[exit 1]
+
+$ duckdb -json :memory: -c SET\ autoinstall_known_extensions=false\;\ SET\ autoload_known_extensions=false -c .safe_mode -c FROM\ read_xlsx\(\'p.xlsx\'\)
+Catalog Error: Table Function with name "read_xlsx" is not in the catalog, but it exists in the excel extension.
+
+Please try installing and loading the excel extension by running:
+INSTALL excel;
+LOAD excel;
+
+Alternatively, consider enabling auto-install and auto-load by running:
+SET autoinstall_known_extensions=1;
+SET autoload_known_extensions=1;
+[exit 1]
+
+$ duckdb -json :memory: -c .safe_mode -c INSTALL\ httpfs
+Permission Error: Cannot access directory "/tmp/duck/home/.duckdb/extensions/v2.0.1/linux_amd64" - file system operations are disabled by configuration
+[exit 1]

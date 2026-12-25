@@ -1474,7 +1474,9 @@ notes = [
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "brew 63,874 (#292)"
-status = "candidate"
+status = "distilled"
+provider = "duckdb"
+access = "open"
 
 [tool.duckdb.install.macos]
 with = "brew"

@@ -1,0 +1,52 @@
+Usage: duckdb [OPTIONS] FILENAME [SQL]
+
+FILENAME is the name of a DuckDB database. A new database is created
+if the file does not previously exist.
+
+OPTIONS:
+  -agent                      render output for an AI coding agent (compact markdown tables with a loud row/byte cap and a result hash, JSON errors, compact plans, cost estimates and progress on stderr). Default: on when an agent's environment variable is set, stdout is not a terminal and no output mode is given; DUCKDB_AGENT_MODE=1 / 0 forces it on / off
+  -ascii                      set output mode to 'ascii'
+  -bail                       stop after hitting an error
+  -batch                      force batch I/O'
+  -box                        set output mode to 'box'
+  -column                     set output mode to 'column'
+  -cmd COMMAND                run "COMMAND" before reading stdin
+  -connect [TYPE[:SECRET]]    connect to a database of the given type, optionally using a named secret. Default: 'quack' (configurable with .connect_command)
+  -csv                        set output mode to 'csv'
+  -c COMMAND                  run "COMMAND" and exit
+  -dark-mode                  use dark mode colors
+  -echo                       print commands before execution
+  -f FILENAME                 read/process named file and exit
+  -format                     format SQL from stdin, writing result to stdout
+  -format-file FILENAME       format SQL in file, writing result to stdout
+  -init FILENAME              read/process named file
+  -header                     turn headers on
+  -h                          show help message
+  -help                       show help message
+  -html                       set output mode to HTML
+  -interactive                force interactive I/O
+  -json                       set output mode to 'json'
+  -jsonlines                  set output mode to 'jsonlines'
+  -light-mode                 use light mode colors
+  -line                       set output mode to 'line'
+  -list                       set output mode to 'list'
+  -manual FUNCTION            show the manual page for a SQL function and exit
+  -markdown                   set output mode to 'markdown'
+  -newline SEP                set output row separator. Default: '\n'
+  -no-agent                   never render output for an AI coding agent
+  -no-init                    skip processing the init file
+  -no-stdin                   exit after processing options instead of reading stdin
+  -noheader                   turn headers off
+  -nullvalue TEXT             set text string for NULL values. Default 'NULL'
+  -quote                      set output mode to 'quote'
+  -readonly                   open the database read-only
+  -s COMMAND                  run "COMMAND" and exit
+  -safe                       enable safe-mode
+  -separator SEP              set output column separator. Default: '|'
+  -serve [quack[:SECRET]]     serve this database, optionally using a named secret (configurable with .serve_command)
+  -storage-version VER        database storage compatibility version to use. Default: 'v0.10.0'
+  -table                      set output mode to 'table'
+  -ui                         launches a web interface using the ui extension (configurable with .ui_command)
+  -unredacted                 allow printing unredacted secrets
+  -unsigned                   allow loading of unsigned extensions
+  -version                    show DuckDB version

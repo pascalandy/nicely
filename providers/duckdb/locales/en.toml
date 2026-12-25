@@ -1,0 +1,325 @@
+# English catalog for ncly duckdb.
+
+["duckdb.summary"]
+description = "One-line summary of the provider"
+other = "Query data files and DuckDB databases, and change, load, and export them"
+
+["duckdb.command.query"]
+description = "Summary of duckdb query"
+other = "Read the rows of one SELECT statement, from a database or from data files"
+
+["duckdb.command.schema"]
+description = "Summary of duckdb schema"
+other = "Show the CREATE statements of a database"
+
+["duckdb.command.tables"]
+description = "Summary of duckdb tables"
+other = "List the tables and views"
+
+["duckdb.command.indexes"]
+description = "Summary of duckdb indexes"
+other = "List the indexes with their tables"
+
+["duckdb.command.manual"]
+description = "Summary of duckdb manual"
+other = "Show the signatures and examples of a SQL function"
+
+["duckdb.command.export"]
+description = "Summary of duckdb export"
+other = "Write the rows of one SELECT statement to a file"
+
+["duckdb.command.build"]
+description = "Summary of duckdb build"
+other = "Make a new database from a SQL script"
+
+["duckdb.command.dump"]
+description = "Summary of duckdb dump"
+other = "Write a database as a SQL script that loads again"
+
+["duckdb.command.execute"]
+description = "Summary of duckdb execute"
+other = "Run SQL that changes a database"
+
+["duckdb.command.import"]
+description = "Summary of duckdb import"
+other = "Load a CSV, JSON, or Parquet file into a table"
+
+["duckdb.arg.database"]
+description = "Summary of the argument database"
+other = "Path of the database"
+
+["duckdb.arg.source"]
+description = "Summary of the argument source"
+other = "Path of the database, or :memory: for data files alone"
+
+["duckdb.arg.sql"]
+description = "Summary of the argument sql"
+other = "One SQL statement"
+
+["duckdb.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the new file"
+
+["duckdb.arg.script"]
+description = "Summary of the argument script"
+other = "Path of the SQL script"
+
+["duckdb.arg.function"]
+description = "Summary of the argument function"
+other = "Name of the function"
+
+["duckdb.arg.input"]
+description = "Summary of the argument input"
+other = "Path of the file to load"
+
+["duckdb.arg.table"]
+description = "Summary of the argument table"
+other = "Name of the table"
+
+["duckdb.flag.file"]
+description = "Summary of the flag for file"
+other = "Let the statement read this data file, once per file"
+
+["duckdb.flag.like"]
+description = "Summary of the flag for like"
+other = "Use only the tables whose name matches this LIKE pattern"
+
+["duckdb.flag.format"]
+description = "Summary of the flag for format"
+other = "Format of the output file"
+
+["duckdb.flag.import_format"]
+description = "Summary of the flag for import format"
+other = "Format of the input file"
+
+["duckdb.flag.no_header"]
+description = "Summary of the flag for no header"
+other = "Leave out the line of column names"
+
+["duckdb.flag.null"]
+description = "Summary of the flag for null"
+other = "Text for a missing value, empty by default"
+
+["duckdb.flag.force"]
+description = "Summary of the flag for force"
+other = "Replace or change the existing file without a question"
+
+["duckdb.flag.sql"]
+description = "Summary of the flag for sql"
+other = "SQL text to run"
+
+["duckdb.flag.script"]
+description = "Summary of the flag for script"
+other = "File with the SQL to run"
+
+["duckdb.text.wrote"]
+description = "After a new file is written"
+other = "Wrote {{.Path}}."
+
+["duckdb.text.wrote_plan"]
+description = "Dry run of a new file"
+other = "Would write {{.Path}}."
+
+["duckdb.text.changed"]
+description = "After a database changed"
+other = "Changed {{.Path}}."
+
+["duckdb.text.changed_plan"]
+description = "Dry run of a change"
+other = "Would change {{.Path}}. The change passed on a private copy."
+
+["duckdb.text.total"]
+description = "Number of listed items"
+other = "Total: {{.Total}}"
+
+["duckdb.text.line"]
+description = "One line of data, shown as it is"
+other = "{{.Line}}"
+
+["duckdb.pending.write"]
+description = "Pending check of a dry run that changes a database"
+other = "The write to the database itself can still fail, such as when another program opens it."
+
+["duckdb.error.file_not_found"]
+description = "Message of the error file not found"
+other = "File not found: {{.Detail}}."
+
+["duckdb.hint.file_not_found"]
+description = "Hint of the error file not found"
+other = "Check the path, and pass an existing file."
+
+["duckdb.error.permission_denied"]
+description = "Message of the error permission denied"
+other = "Permission denied: {{.Detail}}."
+
+["duckdb.hint.permission_denied"]
+description = "Hint of the error permission denied"
+other = "Check the permissions of the file and its folder."
+
+["duckdb.error.database_invalid"]
+description = "Message of the error database invalid"
+other = "Damaged, or not a DuckDB database: {{.Detail}}."
+
+["duckdb.hint.database_invalid"]
+description = "Hint of the error database invalid"
+other = "Pass a valid database. For a CSV, JSON, or Parquet file, query :memory: and name the file with --file."
+
+["duckdb.error.database_locked"]
+description = "Message of the error database locked"
+other = "Another program uses the database: {{.Detail}}."
+
+["duckdb.hint.database_locked"]
+description = "Hint of the error database locked"
+other = "Close the other program, then run the command again."
+
+["duckdb.error.sql_invalid"]
+description = "Message of the error sql invalid"
+other = "DuckDB refuses the SQL: {{.Detail}}."
+
+["duckdb.hint.sql_invalid"]
+description = "Hint of the error sql invalid"
+other = "Correct the SQL. ncly duckdb schema shows the tables and columns, and ncly duckdb manual shows a function."
+
+["duckdb.error.sql_unsafe"]
+description = "Message of the error sql unsafe"
+other = "The SQL reaches outside the database: {{.Detail}}."
+
+["duckdb.hint.sql_unsafe"]
+description = "Hint of the error sql unsafe"
+other = "Name each data file with --file in query or export. Remove any other file, setting, extension, or dot-command."
+
+["duckdb.error.sql_writes"]
+description = "Message of the error sql writes"
+other = "The SQL writes to a database opened for reading: {{.Detail}}."
+
+["duckdb.hint.sql_writes"]
+description = "Hint of the error sql writes"
+other = "Use ncly duckdb execute for SQL that changes a database."
+
+["duckdb.error.extension_missing"]
+description = "Message of the error extension missing"
+other = "The SQL needs a DuckDB extension: {{.Detail}}."
+
+["duckdb.hint.extension_missing"]
+description = "Hint of the error extension missing"
+other = "The provider loads no extension. Convert the data to CSV, JSON, or Parquet first."
+
+["duckdb.error.transaction"]
+description = "Message of the error transaction"
+other = "The transactions of the SQL do not fit: {{.Detail}}."
+
+["duckdb.hint.transaction"]
+description = "Hint of the error transaction"
+other = "End each BEGIN with COMMIT. For execute, remove both, because it runs the SQL in one transaction."
+
+["duckdb.error.script_stops"]
+description = "Message of the error script stops"
+other = "The SQL stops before its end for {{.Detail}}, so nothing changed."
+
+["duckdb.hint.script_stops"]
+description = "Hint of the error script stops"
+other = "Remove the dot-command .exit or .quit from the SQL."
+
+["duckdb.error.import_invalid"]
+description = "Message of the error import invalid"
+other = "The file does not fit the table: {{.Detail}}."
+
+["duckdb.hint.import_invalid"]
+description = "Hint of the error import invalid"
+other = "Correct the file, or import it into a new table. The columns load in their order."
+
+["duckdb.error.not_found"]
+description = "Message of the error not found"
+other = "Not found: {{.Detail}}."
+
+["duckdb.hint.not_found"]
+description = "Hint of the error not found"
+other = "List the names with ncly duckdb tables."
+
+["duckdb.error.no_function"]
+description = "Message of the error no function"
+other = "No SQL function has this name: {{.Detail}}."
+
+["duckdb.hint.no_function"]
+description = "Hint of the error no function"
+other = "Check the spelling. To search, query duckdb_functions() with ncly duckdb query."
+
+["duckdb.error.no_result"]
+description = "Message of the error no result"
+other = "There is no row to write to {{.Detail}}."
+
+["duckdb.hint.no_result"]
+description = "Hint of the error no result"
+other = "Check that the statement gives at least one row."
+
+["duckdb.error.dump_incomplete"]
+description = "Message of the error dump incomplete"
+other = "duckdb cannot write {{.Detail}} as a script that loads again."
+
+["duckdb.hint.dump_incomplete"]
+description = "Hint of the error dump incomplete"
+other = "Close each program that uses the database, and copy the file instead. Or export each table to Parquet."
+
+["duckdb.error.output_conflict"]
+description = "Message of the error output conflict"
+other = "Another program changed the output: {{.Detail}}."
+
+["duckdb.hint.output_conflict"]
+description = "Hint of the error output conflict"
+other = "Check the output, then run the command again."
+
+["duckdb.error.output_in_use"]
+description = "Message of the error output in use"
+other = "A log beside the output holds changes of a database: {{.Detail}}."
+
+["duckdb.hint.output_in_use"]
+description = "Hint of the error output in use"
+other = "Choose another output, or close the program that uses it."
+
+["duckdb.error.invalid"]
+description = "Message for a bad value of the caller"
+other = "Invalid value: {{.Detail}}."
+
+["duckdb.error.runtime"]
+description = "Message for a failure without a known cause"
+other = "duckdb failed, or gave an unexpected answer."
+
+["duckdb.hint.runtime"]
+description = "Hint about runtime"
+other = "Check the disk space and the database with ncly duckdb tables, then run the command again."
+
+["duckdb.hint.input"]
+description = "Hint about input"
+other = "Pass a regular local file."
+
+["duckdb.hint.output"]
+description = "Hint about output"
+other = "Pass a new path in an existing folder, different from the input."
+
+["duckdb.hint.sql"]
+description = "Hint about sql"
+other = "Pass one SQL statement that gives rows, without a dot-command. For a plan, use EXPLAIN (FORMAT json)."
+
+["duckdb.hint.columns"]
+description = "Hint about columns"
+other = "Give each column its own name with AS."
+
+["duckdb.hint.header"]
+description = "Hint about header"
+other = "Use --no-header with --format csv or --format tabs."
+
+["duckdb.hint.null"]
+description = "Hint about null"
+other = "Use --null with --format csv, tabs, markdown, or html."
+
+["duckdb.hint.nan"]
+description = "Hint about nan"
+other = "Cast the column to VARCHAR, or replace the value with NULL."
+
+["duckdb.hint.name"]
+description = "Hint about name"
+other = "Pass a name that is not empty and does not start with a hyphen."
+
+["duckdb.hint.glob"]
+description = "Hint about glob"
+other = "Rename the file without *, ?, [, or {."

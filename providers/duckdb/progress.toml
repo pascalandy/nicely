@@ -1,0 +1,253 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "e885002b2164c207d2a3151eefa0600c66845d9beeb15b4929ffcaf47e2eaf1a"
+
+[[jobs]]
+id = "query"
+source = "duckdb"
+flags = ["-readonly", "-json"]
+class = "command"
+wave = 1
+command = "duckdb query"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export"
+source = ".once"
+flags = []
+class = "command"
+wave = 1
+command = "duckdb export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "execute"
+source = "duckdb"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "duckdb execute"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "build"
+source = "duckdb"
+flags = ["-f"]
+class = "command"
+wave = 1
+command = "duckdb build"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import"
+source = ".import"
+flags = ["--csv"]
+class = "command"
+wave = 1
+command = "duckdb import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dump"
+source = ".dump"
+flags = []
+class = "command"
+wave = 1
+command = "duckdb dump"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "schema"
+source = ".schema"
+flags = ["--no-indent"]
+class = "command"
+wave = 1
+command = "duckdb schema"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tables"
+source = ".tables"
+flags = []
+class = "command"
+wave = 1
+command = "duckdb tables"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "indexes"
+source = ".indexes"
+flags = []
+class = "command"
+wave = 1
+command = "duckdb indexes"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "manual"
+source = "duckdb"
+flags = ["-manual"]
+class = "command"
+wave = 1
+command = "duckdb manual"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "format"
+source = "duckdb"
+flags = ["-format-file"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the human"
+last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete. The Arch package leaves it out, and the attempt has no dependencies grant"
+
+[[jobs]]
+id = "serve"
+source = "duckdb"
+flags = ["-serve"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the human"
+last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'quack. The Arch package leaves it out, and the attempt has no dependencies grant"
+
+[[jobs]]
+id = "connect"
+source = "duckdb"
+flags = ["-connect"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the human"
+last_failure = "IO Error: Extension \"quack.duckdb_extension\" not found. The Arch package leaves it out, and the attempt has no dependencies grant"
+
+[[jobs]]
+id = "show-help"
+source = "duckdb"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "duckdb"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-shell"
+source = "duckdb"
+flags = ["-interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "web-interface"
+source = "duckdb"
+flags = ["-ui"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "command-help"
+source = ".help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "about"
+source = ".about"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "library-version"
+source = ".version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-settings"
+source = ".show"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "display-colors"
+source = ".display_colors"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "databases"
+source = ".databases"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "run-shell"
+source = ".shell"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "run-system"
+source = ".system"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "edit-query"
+source = ".edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "open-spreadsheet"
+source = ".excel"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "open-browser"
+source = ".web"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "shell-history"
+source = ".history"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "last-result"
+source = ".last"
+flags = []
+status = "out-of-scope"
+reason = "interactive"

@@ -1,0 +1,277 @@
+## Scripts and transactions
+
+$ duckdb a.db -c .safe_mode -c BEGIN -f exit.sql -c COMMIT -c .print\ done
+done
+[exit 0]
+
+$ duckdb a.db -c .safe_mode -f open.sql -c BEGIN -c COMMIT
+Constraint Error: Duplicate key "id: 9" violates primary key constraint.
+[exit 1]
+
+$ duckdb a.db -c .safe_mode -c BEGIN -f commit.sql -c COMMIT
+TransactionContext Error: cannot commit - no transaction is active
+[exit 1]
+
+$ duckdb a.db -c INSERT\ INTO\ t\ VALUES\ \(1\,\'x\'\,1\)
+Constraint Error: Duplicate key "id: 1" violates primary key constraint.
+[exit 1]
+
+$ duckdb -readonly -json a.db -c SELECT\ count\(\*\)\ c\ FROM\ t
+[{"c":3}]
+[exit 0]
+
+## Export modes
+
+$ duckdb -readonly a.db -c .mode\ csv -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+id,r
+1,0.5
+2,
+9,1.0
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ tabs -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+id	r
+1	0.5
+2
+9	1.0
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ json -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+[{"id":1,"r":0.5},
+{"id":2,"r":null},
+{"id":9,"r":1.0}]
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ jsonlines -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+{"id":1,"r":0.5}
+{"id":2,"r":null}
+{"id":9,"r":1.0}
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ markdown -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+| id |  r  |
+|---:|----:|
+| 1  | 0.5 |
+| 2  |     |
+| 9  | 1.0 |
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ html -c .nullvalue\ \'\' -c SELECT\ id\,\ r\ FROM\ t
+<tr><th>id</th>
+<th>r</th>
+</tr>
+<tr><td>1</td>
+<td>0.5</td>
+</tr>
+<tr><td>2</td>
+<td></td>
+</tr>
+<tr><td>9</td>
+<td>1.0</td>
+</tr>
+[exit 0]
+
+$ duckdb -readonly a.db -c .mode\ csv -c .headers\ off -c .nullvalue\ NA -c SELECT\ id\,\ r\ FROM\ t
+1,0.5
+2,NA
+9,1.0
+[exit 0]
+
+$ duckdb :memory: -c SET\ allowed_paths=\[\'./p.csv\'\,\ \'./o.parquet\'\] -c .safe_mode -c COPY\ \(FROM\ \'p.csv\'\)\ TO\ \'./o.parquet\'\ \(FORMAT\ parquet\,\ USE_TMP_FILE\ false\)
+[exit 0]
+
+## Import
+
+$ duckdb -json i.db -c .import\ --csv\ --ignore_errors\ false\ \"./p.csv\"\ \"a\ b\" -c FROM\ \"a\ b\"
+[{"id":1,"name":"Ada"},
+{"id":2,"name":"Bob, x"}]
+[exit 0]
+
+$ duckdb -json i.db -c .import\ --parquet\ \"./o.parquet\"\ pq -c FROM\ pq
+[{"id":1,"name":"Ada"},
+{"id":2,"name":"Bob, x"}]
+[exit 0]
+
+$ duckdb -json i.db -c .import\ --json\ --ignore_errors\ false\ \"./j.json\"\ js -c FROM\ js
+[{"a":1},
+{"a":2}]
+[exit 0]
+
+$ duckdb -json i.db -c .import\ --csv\ \"./zero.csv\"\ z -c FROM\ z
+[{"code":"007"}]
+[exit 0]
+
+$ duckdb -json i.db -c .import\ --csv\ --ignore_errors\ false\ --all_varchar\ true\ \"./zero.csv\"\ z2 -c FROM\ z2
+[{"code":"007"}]
+[exit 0]
+
+$ duckdb -json i.db -c CREATE\ TABLE\ n\(id\ INT\,\ name\ VARCHAR\) -c .import\ --csv\ \"./p.csv\"\ n -c .import\ --csv\ --ignore_errors\ false\ \"./type.csv\"\ n
+Failed To Import Error: Failed to import from file './type.csv'
+
+Conversion Error: CSV Error on Line: 2
+Original Line: x,Ada
+Error when converting column "id". Could not convert string "x" to 'INTEGER'
+
+Column id is being converted as type INTEGER
+This type was auto-detected from the CSV file.
+Possible solutions:
+* Override the type for this column manually by setting the type explicitly, e.g., types={'id': 'VARCHAR'}
+* Set the sample size to a larger value to enable the auto-detection to scan more values, e.g., sample_size=-1
+* Use a COPY statement to automatically derive types from an existing table.
+* Check whether the null string value is set correctly (e.g., nullstr = 'N/A')
+
+  file = ./type.csv
+  delimiter = , (Auto-Detected)
+  quote = (empty) (Auto-Detected)
+  escape = (empty) (Auto-Detected)
+  new_line = \n (Auto-Detected)
+  header = true (Auto-Detected)
+  skip_rows = 0 (Auto-Detected)
+  comment = (empty) (Auto-Detected)
+  strict_mode = true (Auto-Detected)
+  date_format =  (Auto-Detected)
+  timestamp_format =  (Auto-Detected)
+  null_padding = 0
+  sample_size = 20480
+  ignore_errors = false
+  all_varchar = 0
+
+
+[exit 1]
+
+$ duckdb -json i.db -c .import\ --csv\ \"./many.csv\"\ lost -c SELECT\ count\(\*\)\ c\ FROM\ lost
+[{"c":30000}]
+[exit 0]
+
+$ duckdb -json i.db -c .import\ --csv\ --ignore_errors\ false\ \"./many.csv\"\ kept
+Failed To Import Error: Failed to import from file './many.csv'
+
+Conversion Error: CSV Error on Line: 30002
+Original Line: oops
+Error when converting column "id". Could not convert string "oops" to 'BIGINT'
+
+
+$ duckdb -json i.db -c .import\ --csv\ --ignore_errors\ false\ \"./p.csv\"\ js
+Failed To Import Error: Failed to import from file './p.csv'
+
+Binder Error: table "js" has 1 columns but 2 values were supplied
+[exit 1]
+
+$ duckdb -json i.db -c .import\ --parquet\ \"./p.csv\"\ k
+Failed To Import Error: Failed to import from file './p.csv'
+
+Invalid Input Error: No magic bytes found at end of file './p.csv'
+
+LINE 1: CREATE TABLE k AS SELECT * FROM read_parquet('./p.csv')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+[exit 1]
+
+$ duckdb -json i.db -c .import\ --json\ --ignore_errors\ false\ \"./q.sql\"\ k
+Failed To Import Error: Failed to import from file './q.sql'
+
+Invalid Input Error: Malformed JSON in file "./q.sql", at byte 1 in record/value 2: unexpected character.
+
+LINE 1: CREATE TABLE k AS SELECT * FROM read_json('./q.sql', ignore_errors='false')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[exit 1]
+
+## Schema and dump
+
+$ duckdb a.db -c .schema
+Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete:
+Failed to install local extension "autocomplete", no access to the file at PATH "/build/duckdb/src/build/repository/v2.0.1/linux_amd64/autocomplete.duckdb_extension"
+
+Error: querying schema information
+[exit 1]
+
+$ duckdb a.db -c .schema\ --no-indent
+CREATE INDEX i ON t("name");
+CREATE TABLE t(id INTEGER PRIMARY KEY, "name" VARCHAR, r DOUBLE);
+CREATE VIEW v AS SELECT id FROM t;
+[exit 0]
+
+$ duckdb a.db -c .schema\ --no-indent\ nope
+[exit 0]
+
+$ duckdb a.db -c .indexes
+i
+[exit 0]
+
+$ duckdb a.db -c .dump
+BEGIN TRANSACTION;
+CREATE TABLE t(id INTEGER PRIMARY KEY, "name" VARCHAR, r DOUBLE);;
+INSERT INTO main.t VALUES(1,'Ada',0.5);
+INSERT INTO main.t VALUES(2,concat('b', chr(0), 'c'),NULL);
+INSERT INTO main.t VALUES(9,'1',1.0);
+CREATE VIEW v AS SELECT id FROM t;;
+CREATE INDEX i ON t("name");;
+COMMIT;
+[exit 0]
+
+$ duckdb a.db -c .dump\ nope
+BEGIN TRANSACTION;
+COMMIT;
+[exit 0]
+
+$ duckdb d.db -c CREATE\ SEQUENCE\ s\;\ CREATE\ TABLE\ f\(x\ DOUBLE\)\;\ INSERT\ INTO\ f\ VALUES\ \(0.1::DOUBLE\ +\ 0.2::DOUBLE\)\,\ \(\'nan\'\)\;\ CREATE\ TABLE\ b\(p\ INT\ PRIMARY\ KEY\)\;\ CREATE\ TABLE\ a\(p\ INT\ REFERENCES\ b\(p\)\) -c .dump
+BEGIN TRANSACTION;
+CREATE TABLE a(p INTEGER, FOREIGN KEY (p) REFERENCES b(p));;
+CREATE TABLE b(p INTEGER PRIMARY KEY);;
+CREATE TABLE f(x DOUBLE);;
+INSERT INTO main.f VALUES(0.30000000000000004);
+INSERT INTO main.f VALUES(nan);
+COMMIT;
+[exit 0]
+
+## Functions
+
+$ duckdb -manual list_sum
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  system.main                                 list_sum                              macro function
+
+  SIGNATURE
+
+        list_sum(l)
+
+[exit 0]
+
+$ duckdb -manual nope
+No function matches 'nope'
+
+Did you mean:
+	now
+	encode
+	invoke
+	json_pretty
+[exit 0]
+
+$ duckdb -json :memory: -c SELECT\ function_name\,\ function_type\,\ parameters\,\ parameter_types\,\ return_type\ FROM\ duckdb_functions\(\)\ WHERE\ function_name\ =\ \'list_sum\'
+[{"function_name":"list_sum","function_type":"macro","parameters":["l"],"parameter_types":[null],"return_type":null}]
+[exit 0]
+
+## Extensions that the Arch package leaves out
+
+$ duckdb -format-file q.sql
+duckdb: Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete:
+Failed to install local extension "autocomplete", no access to the file at PATH "/build/duckdb/src/build/repository/v2.0.1/linux_amd64/autocomplete.duckdb_extension"
+
+[exit 1]
+
+$ duckdb :memory: -serve quack
+Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'quack:
+Failed to install local extension "quack", no access to the file at PATH "/build/duckdb/src/build/repository/v2.0.1/linux_amd64/quack.duckdb_extension"
+
+[exit 1]
+
+$ duckdb -connect quack
+IO Error: Extension "/tmp/duck/home/.duckdb/extensions/v2.0.1/linux_amd64/quack.duckdb_extension" not found.
+Extension "quack" is an existing extension.
+
+Install it first using "INSTALL quack".
+[exit 1]
+
+$ duckdb -ui
+Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'ui:
+Failed to install local extension "ui", no access to the file at PATH "/build/duckdb/src/build/repository/v2.0.1/linux_amd64/ui.duckdb_extension"
+
+[exit 1]

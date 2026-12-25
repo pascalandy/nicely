@@ -1,0 +1,667 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "duckdb"
+executable = "duckdb"
+public_name = "duckdb"
+version = "2.0.1"
+
+[[sources]]
+id = "duckdb-options"
+kind = "help"
+revision = "2.0.1"
+location = "sources/duckdb-options.txt"
+sha256 = "19801e5c939b1a3822745fbc734079c3c5c6454663d6eb65752d3cfee964efdb"
+items = [
+  "query",
+  "execute",
+  "build",
+  "format",
+  "format-stdin",
+  "serve",
+  "connect",
+  "manual-option",
+  "export-no-header",
+  "export-null",
+  "show-help",
+  "show-version",
+  "interactive-shell",
+  "web-interface",
+]
+
+[[sources]]
+id = "duckdb-commands"
+kind = "help"
+revision = "2.0.1"
+location = "sources/duckdb-commands.txt"
+sha256 = "f42e35eabe2bae54f3357f860707e1445c46adc3c5d28c11c6e8547457e26d64"
+items = [
+  "export",
+  "import",
+  "dump",
+  "schema",
+  "tables",
+  "indexes",
+  "manual",
+  "read-script",
+  "export-json",
+  "export-jsonlines",
+  "export-tabs",
+  "export-markdown",
+  "export-html",
+  "import-json",
+  "import-parquet",
+  "dump-like",
+  "schema-like",
+  "indexes-like",
+  "command-help",
+  "about",
+  "library-version",
+  "show-settings",
+  "display-colors",
+  "databases",
+  "run-shell",
+  "run-system",
+  "edit-query",
+  "open-spreadsheet",
+  "open-browser",
+  "shell-history",
+  "last-result",
+]
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "execute"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "indexes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "manual"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "serve"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "connect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive-shell"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "web-interface"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "command-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "about"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "library-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-settings"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "display-colors"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "databases"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "run-shell"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "run-system"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "edit-query"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "open-spreadsheet"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "open-browser"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "shell-history"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "last-result"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "query"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-readonly", "-json"]
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "execute"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-c"]
+target = "result"
+job = "execute"
+
+[[coverage]]
+id = "build"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-f"]
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "format"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-format-file"]
+target = "result"
+job = "format"
+
+[[coverage]]
+id = "format-stdin"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-format"]
+target = "result"
+job = "format"
+
+[[coverage]]
+id = "serve"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-serve"]
+target = "result"
+job = "serve"
+
+[[coverage]]
+id = "connect"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-connect"]
+target = "result"
+job = "connect"
+
+[[coverage]]
+id = "manual-option"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-manual"]
+target = "result"
+job = "manual"
+
+[[coverage]]
+id = "export-no-header"
+source_id = "duckdb-options"
+kind = "flag"
+source = "duckdb"
+flags = ["-noheader"]
+target = "parameter"
+job = "export"
+name = "no-header"
+assertion = "export-no-header"
+
+[[coverage]]
+id = "export-null"
+source_id = "duckdb-options"
+kind = "flag"
+source = "duckdb"
+flags = ["-nullvalue"]
+target = "parameter"
+job = "export"
+name = "null"
+assertion = "export-null"
+
+[[coverage]]
+id = "show-help"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "interactive-shell"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-interactive"]
+target = "exclusion"
+job = "interactive-shell"
+
+[[coverage]]
+id = "web-interface"
+source_id = "duckdb-options"
+kind = "operation"
+source = "duckdb"
+flags = ["-ui"]
+target = "exclusion"
+job = "web-interface"
+
+[[coverage]]
+id = "export"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".once"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "import"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".import"
+flags = ["--csv"]
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "dump"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".dump"
+flags = []
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "schema"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".schema"
+flags = ["--no-indent"]
+target = "result"
+job = "schema"
+
+[[coverage]]
+id = "tables"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".tables"
+flags = []
+target = "result"
+job = "tables"
+
+[[coverage]]
+id = "indexes"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".indexes"
+flags = []
+target = "result"
+job = "indexes"
+
+[[coverage]]
+id = "manual"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".manual"
+flags = []
+target = "result"
+job = "manual"
+
+[[coverage]]
+id = "read-script"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".read"
+flags = []
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "export-json"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".mode"
+flags = ["json"]
+target = "parameter"
+job = "export"
+name = "format-json"
+assertion = "export-json"
+
+[[coverage]]
+id = "export-jsonlines"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".mode"
+flags = ["jsonlines"]
+target = "parameter"
+job = "export"
+name = "format-jsonlines"
+assertion = "export-jsonlines"
+
+[[coverage]]
+id = "export-tabs"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".mode"
+flags = ["tabs"]
+target = "parameter"
+job = "export"
+name = "format-tabs"
+assertion = "export-tabs"
+
+[[coverage]]
+id = "export-markdown"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".mode"
+flags = ["markdown"]
+target = "parameter"
+job = "export"
+name = "format-markdown"
+assertion = "export-markdown"
+
+[[coverage]]
+id = "export-html"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".mode"
+flags = ["html"]
+target = "parameter"
+job = "export"
+name = "format-html"
+assertion = "export-html"
+
+[[coverage]]
+id = "import-json"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".import"
+flags = ["--json"]
+target = "parameter"
+job = "import"
+name = "format-json"
+assertion = "import-json"
+
+[[coverage]]
+id = "import-parquet"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".import"
+flags = ["--parquet"]
+target = "parameter"
+job = "import"
+name = "format-parquet"
+assertion = "import-parquet"
+
+[[coverage]]
+id = "dump-like"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".dump"
+flags = ["TABLE"]
+target = "parameter"
+job = "dump"
+name = "like"
+assertion = "dump-like"
+
+[[coverage]]
+id = "schema-like"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".schema"
+flags = ["PATTERN"]
+target = "parameter"
+job = "schema"
+name = "like"
+assertion = "schema-like"
+
+[[coverage]]
+id = "indexes-like"
+source_id = "duckdb-commands"
+kind = "flag"
+source = ".indexes"
+flags = ["TABLE"]
+target = "parameter"
+job = "indexes"
+name = "like"
+assertion = "indexes-like"
+
+[[coverage]]
+id = "command-help"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".help"
+flags = []
+target = "exclusion"
+job = "command-help"
+
+[[coverage]]
+id = "about"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".about"
+flags = []
+target = "exclusion"
+job = "about"
+
+[[coverage]]
+id = "library-version"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".version"
+flags = []
+target = "exclusion"
+job = "library-version"
+
+[[coverage]]
+id = "show-settings"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".show"
+flags = []
+target = "exclusion"
+job = "show-settings"
+
+[[coverage]]
+id = "display-colors"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".display_colors"
+flags = []
+target = "exclusion"
+job = "display-colors"
+
+[[coverage]]
+id = "databases"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".databases"
+flags = []
+target = "exclusion"
+job = "databases"
+
+[[coverage]]
+id = "run-shell"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".shell"
+flags = []
+target = "exclusion"
+job = "run-shell"
+
+[[coverage]]
+id = "run-system"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".system"
+flags = []
+target = "exclusion"
+job = "run-system"
+
+[[coverage]]
+id = "edit-query"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".edit"
+flags = []
+target = "exclusion"
+job = "edit-query"
+
+[[coverage]]
+id = "open-spreadsheet"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".excel"
+flags = []
+target = "exclusion"
+job = "open-spreadsheet"
+
+[[coverage]]
+id = "open-browser"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".web"
+flags = []
+target = "exclusion"
+job = "open-browser"
+
+[[coverage]]
+id = "shell-history"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".history"
+flags = []
+target = "exclusion"
+job = "shell-history"
+
+[[coverage]]
+id = "last-result"
+source_id = "duckdb-commands"
+kind = "operation"
+source = ".last"
+flags = []
+target = "exclusion"
+job = "last-result"
