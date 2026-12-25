@@ -1,7 +1,9 @@
 package client
 
 import (
+	"bufio"
 	"bytes"
+	"errors"
 	"io"
 	"os"
 	"slices"
@@ -35,7 +37,34 @@ func (s Scan) checkInputs() error {
 	if s.PatternFile == "" {
 		return nil
 	}
-	return inputError(platform.CheckRegularInput(s.PatternFile), s.PatternFile, "not_a_file")
+	if err := platform.CheckRegularInput(s.PatternFile); err != nil {
+		return inputError(err, s.PatternFile, "not_a_file")
+	}
+	return checkPatterns(s.PatternFile)
+}
+
+// patternBuffer is what ncdu keeps for one line of a pattern file, with its line end.
+const patternBuffer = 4096
+
+// checkPatterns refuses the long line that would stop ncdu.
+func checkPatterns(path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return inputError(err, path, "not_a_file")
+	}
+	defer func() { _ = f.Close() }()
+	lines := bufio.NewReaderSize(f, patternBuffer)
+	for {
+		_, err := lines.ReadSlice('\n')
+		switch {
+		case errors.Is(err, io.EOF):
+			return nil
+		case errors.Is(err, bufio.ErrBufferFull):
+			return Usage("bad_patterns", path)
+		case err != nil:
+			return inputError(err, path, "not_a_file")
+		}
+	}
 }
 
 // checkSource refuses what ncdu would wait for, and a binary export.

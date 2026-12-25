@@ -30,12 +30,14 @@ type Totals struct {
 }
 
 type entry struct {
-	name           string
-	asize, dsize   int64
-	dev            *uint64
-	ino, links     uint64
-	excluded       string
-	readError      bool
+	name         string
+	asize, dsize int64
+	dev          *uint64
+	ino, links   uint64
+	excluded     string
+	readError    bool
+	// linked marks a hard link in an export of ncdu before 1.16, which has no nlink.
+	linked         bool
 	hasName, owned bool
 }
 
@@ -134,6 +136,8 @@ func (d *reader) entry() (entry, error) {
 			target = &e.ino
 		case "nlink":
 			target = &e.links
+		case "hlnkc":
+			target = &e.linked
 		case "excluded":
 			target = &e.excluded
 		case "read_error":
@@ -185,7 +189,7 @@ func (d *reader) add(e entry, folder bool) uint64 {
 		return dev
 	}
 	t.Files++
-	if e.links > 1 {
+	if e.links > 1 || e.linked {
 		id := inode{dev, e.ino}
 		if d.seen[id] {
 			return dev

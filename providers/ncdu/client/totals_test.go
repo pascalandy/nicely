@@ -24,6 +24,10 @@ func TestReadTotals(t *testing.T) {
 			Totals{Root: "/x", Files: 3, Folders: 3, DiskBytes: 16, FileBytes: 10},
 		},
 		{
+			"hard links of ncdu 1.15", head + `[{"name":"/x","dev":1},{"name":"a","asize":5,"dsize":8,"ino":7,"hlnkc":true},{"name":"b","asize":5,"dsize":8,"ino":7,"hlnkc":true,"nlink":0},{"name":"c","asize":5,"dsize":8,"ino":7,"hlnkc":false}]]`,
+			Totals{Root: "/x", Files: 3, Folders: 1, DiskBytes: 16, FileBytes: 10},
+		},
+		{
 			"left out and unreadable", head + `[{"name":"/x"},{"name":"p","excluded":"pattern"},{"name":"o","excluded":"otherfs"},[{"name":"o2","excluded":"othfs"}],[{"name":"k","excluded":"kernfs"}],[{"name":"r","read_error":true}],{"name":"caf` + "\xe9" + `"}]]`,
 			Totals{Root: "/x", Files: 1, Folders: 2, Excluded: 2, OtherFilesystems: 2, ReadErrors: 1, NonUTF8: 1},
 		},

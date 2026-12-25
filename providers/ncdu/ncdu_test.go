@@ -4,6 +4,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -106,6 +107,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 	source := write(t, in("in.json"), plain)
 	write(t, in("kept.json"), "kept")
 	write(t, in("list"), "a")
+	write(t, in("long"), "a\n"+strings.Repeat("b", 4096)+"\n")
 	write(t, in("old.bin"), "\xbfncduEX1rest")
 	if err := os.Mkdir(in("folder"), 0o700); err != nil {
 		t.Fatal(err)
@@ -140,6 +142,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"empty pattern file name", unused, call("export", dir, in("out"), "exclude-from", ""), usage()},
 		{"missing pattern file", unused, call("export", dir, in("out"), "exclude-from", in("nope")), own(client.CodePathNotFound)},
 		{"pipe as pattern file", unused, call("export", dir, in("out"), "exclude-from", pipe), usage()},
+		{"long pattern", unused, call("export", dir, in("out"), "exclude-from", in("long")), usage()},
 		{"pattern file as output", unused, call("export", dir, in("list"), "exclude-from", in("list"), "force", "true"), usage()},
 		{"occupied export", unused, call("export", dir, in("kept.json")), own(contract.ConfirmationRequired)},
 		{"folder as output", unused, call("export", dir, in("folder"), "force", "true"), usage()},
@@ -157,6 +160,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"output is the export", unused, call("convert", source, source, "force", "true"), usage()},
 		{"output is a link to the export", unused, call("convert", source, in("alias.json"), "force", "true"), usage()},
 		{"damaged export", fails("Error importing file on line 4:10: invalid character in string."), call("convert", source, in("out")), own(client.CodeInvalidExport)},
+		{"export cut in a number", "kill -ABRT $$", call("convert", source, in("out")), own(client.CodeInvalidExport)},
 		{"empty export", fails("Error reading file x: Unexpected end of file."), call("convert", source, in("out")), own(client.CodeInvalidExport)},
 		{"unknown failure", fails("boom"), call("convert", source, in("out")), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},
 		{"truncated output with exit 0", prints(plain[:40]), call("convert", source, in("out")), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}},

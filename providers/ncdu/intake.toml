@@ -38,7 +38,7 @@ read = "CONFIGURATION"
 
 [[facts]]
 kind = "sourced"
-statement = "Format: an export is the array [major, minor, metadata, directory]. A directory is an array whose first element describes it. Sizes are asize and dsize, 0 when absent. dev is inherited from the parent. Entries with the same dev and ino and an nlink over 1 are one hard linked file. excluded and read_error mark what the sizes leave out. Only an extended export has uid, gid, mode, and mtime."
+statement = "Format: an export is the array [major, minor, metadata, directory]. A directory is an array whose first element describes it. Sizes are asize and dsize, 0 when absent. dev is inherited from the parent. Entries with the same dev and ino and an nlink over 1 are one hard linked file. An export of ncdu before 1.16 has hlnkc = true instead of nlink. excluded and read_error mark what the sizes leave out. Only an extended export has uid, gid, mode, and mtime."
 source = "sources/ncdu-jsonfmt.txt"
 revision = "read on 2026-12-25"
 read = "Top-level object to Extended information"
@@ -100,3 +100,10 @@ result = "exit 0; an empty pattern excludes nothing, so the client refuses it"
 [[experiments]]
 command = "ncdu --ignore-config -0 -x --exclude-caches -o - -- cache, where cache holds CACHEDIR.TAG"
 result = "exit 0; the scanned folder itself is never excluded"
+
+[[facts]]
+kind = "sourced"
+statement = "A JSON export that ends inside a number makes ncdu abort, with exit 134 and a stack trace. The client answers NCDU_INVALID_EXPORT. A pattern line of 4096 bytes stops a scan, and one of 4095 bytes does not. ncdu writes hlnkc with nlink 0 again when the export has no nlink."
+source = "sources/ncdu-more-runs.txt"
+revision = "ncdu 2.9.2"
+read = "each run"

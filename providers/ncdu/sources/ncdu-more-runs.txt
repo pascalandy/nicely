@@ -1,0 +1,31 @@
+ncdu 2.9.2, throwaway files. The stack trace of the abort is cut to its first line
+
+$ cat number.json
+[1,2,{"progname":"ncdu"},[{"name":"/x","asize":4
+
+$ ncdu --ignore-config -0 -f number.json -o -
+[Jthread 145670 panic: integer overflow
+[exit 134]
+
+p4095 holds one line of 4095 bytes
+
+$ ncdu --ignore-config -0 -X p4095 -o out4095 d
+[J
+[exit 0]
+
+p4096 holds one line of 4096 bytes
+
+$ ncdu --ignore-config -0 -X p4096 -o out4096 d
+[JError reading excludes from p4096: StreamTooLong.
+[exit 1]
+
+$ cat links.json
+[1,1,{"progname":"ncdu","progver":"1.15"},[{"name":"/x","dev":1},{"name":"a","asize":5,"ino":7,"hlnkc":true},{"name":"b","asize":5,"ino":7,"hlnkc":true}]]
+
+$ ncdu --ignore-config -0 -f links.json -o -
+[1,2,{"progname":"ncdu","progver":"2.9.2","timestamp":1798230263},
+[{"name":"/x","dev":1},
+{"name":"a","asize":5,"ino":7,"hlnkc":true,"nlink":0},
+{"name":"b","asize":5,"ino":7,"hlnkc":true,"nlink":0}]]
+[J
+[exit 0]

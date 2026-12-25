@@ -4,8 +4,11 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"errors"
 	"io"
+	"io/fs"
 	"os"
+	"slices"
 	"strconv"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -79,6 +82,9 @@ func (c Client) check(ctx context.Context, call provider.Call) error {
 	return nil
 }
 
+// exitAborted is how the runner reports SIGABRT. ncdu 2.9.2 aborts on an export that ends inside a number.
+const exitAborted = 134
+
 // capture runs ncdu into a file without a name, so a scan never lists its own
 // output. The caller closes the file. Input names what a failure refuses.
 func (c Client) capture(ctx context.Context, call provider.Call, input string, args ...string) (*os.File, error) {
@@ -96,6 +102,8 @@ func (c Client) capture(ctx context.Context, call provider.Call, input string, a
 	switch {
 	case problem != nil:
 		err = &WrapOutcomeError{Outcome: *problem}
+	case ended.Exit == exitAborted && slices.Contains(args, "-f"):
+		err = &Error{Code: CodeInvalidExport, Reason: "invalid_export", Value: input}
 	case ended.Exit != 0:
 		err = mapStderr(ended.Stderr, input)
 	default:
@@ -124,27 +132,50 @@ func (c Client) read(ctx context.Context, call provider.Call, path string) (Tota
 	return totals, nil
 }
 
-// checkOutput refuses an output that is an input or is occupied. It reports an overwrite.
-func (o Output) checkOutput(inputs ...string) (platform.FileOutput, bool, error) {
+// destination is a checked output. found is the file that stood there at the check, or nil.
+type destination struct {
+	platform.FileOutput
+	found os.FileInfo
+}
+
+// unchanged tells whether the output is still what the check found. A scan can take
+// minutes before Publish starts to watch the output.
+func (d destination) unchanged() bool {
+	now, err := os.Lstat(d.Path)
+	if err != nil || d.found == nil {
+		return errors.Is(err, fs.ErrNotExist) && d.found == nil
+	}
+	return os.SameFile(d.found, now) && now.Size() == d.found.Size() && now.ModTime().Equal(d.found.ModTime())
+}
+
+// checkOutput refuses an output that is an input or is occupied.
+func (o Output) checkOutput(inputs ...string) (destination, error) {
 	for _, input := range inputs {
 		if platform.CheckDistinctPaths(input, o.Path) != nil {
-			return platform.FileOutput{}, false, Usage("same_path", o.Path)
+			return destination{}, Usage("same_path", o.Path)
 		}
 	}
-	out := platform.FileOutput{Path: o.Path, Replace: o.Replace}
+	out := destination{FileOutput: platform.FileOutput{Path: o.Path, Replace: o.Replace}}
 	if err := out.Check(); err != nil {
-		return out, false, outputError(err, o.Path)
+		return out, outputError(err, o.Path)
 	}
-	_, err := os.Lstat(o.Path)
-	return out, err == nil, nil
+	found, err := os.Lstat(o.Path)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return out, outputError(err, o.Path)
+	}
+	out.found = found
+	return out, nil
 }
 
 // publish saves a captured export after it read the staged copy back. With
 // want, the copy must have these totals.
-func (c Client) publish(ctx context.Context, call provider.Call, out platform.FileOutput, captured io.Reader, want *Totals) (Totals, int64, error) {
+func (c Client) publish(ctx context.Context, call provider.Call, out destination, captured io.Reader, want *Totals) (Totals, int64, error) {
 	var totals Totals
 	var staged []byte
 	size, err := out.Publish(func(stage string) error {
+		if !out.unchanged() {
+			return platform.ErrOutputChanged
+		}
 		f, err := os.OpenFile(stage, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
 		if err != nil {
 			return err
@@ -183,7 +214,8 @@ func (c Client) Export(ctx context.Context, call provider.Call, scan Scan, to Ou
 	if err := scan.checkInputs(); err != nil {
 		return Result{}, err
 	}
-	out, overwrite, err := to.checkOutput(scan.PatternFile)
+	out, err := to.checkOutput(scan.PatternFile)
+	overwrite := out.found != nil
 	if err != nil || to.DryRun {
 		return Result{Overwrite: overwrite}, err
 	}
@@ -211,7 +243,7 @@ func (c Client) Convert(ctx context.Context, call provider.Call, source string, 
 	if err := checkSource(source); err != nil {
 		return Result{}, err
 	}
-	out, overwrite, err := to.checkOutput(source)
+	out, err := to.checkOutput(source)
 	if err != nil {
 		return Result{}, err
 	}
@@ -219,7 +251,7 @@ func (c Client) Convert(ctx context.Context, call provider.Call, source string, 
 	if err != nil {
 		return Result{}, err
 	}
-	result := Result{Totals: before, Overwrite: overwrite, DetailsDropped: before.Extended && !to.Extended}
+	result := Result{Totals: before, Overwrite: out.found != nil, DetailsDropped: before.Extended && !to.Extended}
 	result.Extended = before.Extended && to.Extended
 	if to.DryRun {
 		return result, nil

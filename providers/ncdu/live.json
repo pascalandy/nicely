@@ -9,40 +9,715 @@
     "cut.json.zst": "KLUv/QBoLAMA0kUUGHCtDqjxsfmUAD63qlpASA8LLRCfVZ/bhMULBnhl/BglTl/fSqf3bAhcMpROAuHarnuN8RnZ04kymdfvemvPbyKkf+ChnB9lK8jSMJd0lRkBBQCF/0hlogVXt8h4lZpqJx5EAAAAAQD9/yhX",
     "extra.json": "WzEsMix7InByb2duYW1lIjoibmNkdSIsInByb2d2ZXIiOiIyLjkuMiIsInRpbWVzdGFtcCI6MTcwMDAwMDAwMH0sClt7Im5hbWUiOiIvZGF0YSIsImFzaXplIjo2MCwiZHNpemUiOjQwOTYsImRldiI6NSwidWlkIjoxMDAwLCJnaWQiOjEwMDAsIm1vZGUiOjE2ODc3LCJtdGltZSI6MTcwMDAwMDAwMH0sClt7Im5hbWUiOiJzdWIiLCJhc2l6ZSI6MjAsImRzaXplIjo0MDk2LCJ1aWQiOjEwMDAsImdpZCI6MTAwMCwibW9kZSI6MTY4NzcsIm10aW1lIjoxNzAwMDAwMDAwfSwKeyJuYW1lIjoiYi5iaW4iLCJhc2l6ZSI6MTAwMDAsImRzaXplIjoxMjI4OCwidWlkIjoxMDAwLCJnaWQiOjEwMDAsIm1vZGUiOjMzMTg4LCJtdGltZSI6MTcwMDAwMDAwMH1dLApbeyJuYW1lIjoiY2xvc2VkIiwicmVhZF9lcnJvciI6dHJ1ZX1dLAp7Im5hbWUiOiJhLnR4dCIsImFzaXplIjo1LCJkc2l6ZSI6NDA5NiwiaW5vIjo3LCJobG5rYyI6dHJ1ZSwibmxpbmsiOjIsInVpZCI6MTAwMCwiZ2lkIjoxMDAwLCJtb2RlIjozMzE4OCwibXRpbWUiOjE3MDAwMDAwMDB9LAp7Im5hbWUiOiJoYXJkIiwiYXNpemUiOjUsImRzaXplIjo0MDk2LCJpbm8iOjcsImhsbmtjIjp0cnVlLCJubGluayI6MiwidWlkIjoxMDAwLCJnaWQiOjEwMDAsIm1vZGUiOjMzMTg4LCJtdGltZSI6MTcwMDAwMDAwMH0sCnsibmFtZSI6ImRpc2siLCJleGNsdWRlZCI6Im90aGVyZnMifSwKeyJuYW1lIjoiYy5sb2ciLCJleGNsdWRlZCI6InBhdHRlcm4ifV1deA==",
     "old.bin": "v25jZHVFWDEAAADlAAAAACi1L/0g7oUGABLMLjCAt22rpozIHMitjKKop8VbLwW1YCMiKkWeBBA0vgcmZ/azk8WA5GfDwP/pJpPdOwWXx4J5OiKdiCQbCMaCEh0JILh5fc2zyvvEVuwOB2XKFJsarq8X+1f89lJ+mgyU561+AqZlfs2aZ+a/gEm8AEEB38tyb6B6VpsS6wU8OLhABNAMGRMwqt5W2agJcfBpp5sIpmNDqHr2M3bVg8fCPd2QTiTJpqMC0kk2cN2WSzdkZEgS4kspCnGuLQEGAGgQIKvC+Jy8nzJeFXd8TT0AAADlEAAAGAAAAAAIAADlAAAAAAAAAJEQAAAY",
-    "kept.json": "a2VwdA=="
+    "kept.json": "a2VwdA==",
+    "links.json": "WzEsMSx7InByb2duYW1lIjoibmNkdSIsInByb2d2ZXIiOiIxLjE1In0sW3sibmFtZSI6Ii94IiwiZGV2IjoxfSx7Im5hbWUiOiJhIiwiYXNpemUiOjUsImRzaXplIjo0MDk2LCJpbm8iOjcsImhsbmtjIjp0cnVlfSx7Im5hbWUiOiJiIiwiYXNpemUiOjUsImRzaXplIjo0MDk2LCJpbm8iOjcsImhsbmtjIjp0cnVlfV1dCg==",
+    "number.json": "WzEsMix7InByb2duYW1lIjoibmNkdSJ9LFt7Im5hbWUiOiIveCIsImFzaXplIjo0",
+    "long.list": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQo="
   },
   "Cases": [
     {
       "ID": "exports",
       "Assertions": [
-        {"Job": "export", "ID": "export", "Args": ["export", ".", "out.json", "--json"], "Expected": {"Fields": {"files": 10, "folders": 1, "file_bytes": 2580, "excluded": 0, "complete": true, "extended": false, "compressed": false}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "export", "ID": "export-extended", "Args": ["export", ".", "out.json", "--extended", "--json"], "Expected": {"Fields": {"files": 10, "extended": true}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "export", "ID": "export-compress", "Args": ["export", ".", "out.json", "--compress", "--json"], "Expected": {"Fields": {"files": 10, "file_bytes": 2580, "compressed": true}, "Files": {"out.json": {"Exists": true, "Prefix": "28b52ffd"}}}},
-        {"Job": "export", "ID": "export-exclude", "Args": ["export", ".", "out.json", "--exclude", "*.log", "--json"], "Expected": {"Fields": {"files": 9, "file_bytes": 2530, "excluded": 1}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "export", "ID": "export-exclude-from", "Args": ["export", ".", "out.json", "--exclude-from", "patterns.list", "--json"], "Expected": {"Fields": {"files": 9, "file_bytes": 2530, "excluded": 1}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "export", "ID": "export-replaces", "Args": ["export", ".", "kept.json", "--force", "--json"], "Expected": {"Fields": {"files": 10}, "Files": {"kept.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "export", "ID": "export-dry-run", "Args": ["export", ".", "out.json", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "export", "ID": "export-occupied", "Args": ["export", ".", "kept.json", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.json": {"Exists": true, "Same": true}}}},
-        {"Job": "export", "ID": "export-missing-folder", "Args": ["export", "nope", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_PATH_NOT_FOUND", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "export", "ID": "export-file-as-folder", "Args": ["export", "a.txt", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "export", "ID": "export-level-alone", "Args": ["export", ".", "out.json", "--compress-level", "3", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert", "Args": ["convert", "usage.json", "out.json", "--json"], "Expected": {"Fields": {"files": 3, "folders": 3, "disk_bytes": 24576, "file_bytes": 10005, "excluded": 1, "other_filesystems": 1, "read_errors": 1, "complete": false, "extended": false, "details_dropped": true}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "convert", "ID": "convert-extended", "Args": ["convert", "usage.json", "out.json", "--extended", "--json"], "Expected": {"Fields": {"files": 3, "folders": 3, "disk_bytes": 24576, "file_bytes": 10005, "excluded": 1, "other_filesystems": 1, "read_errors": 1, "complete": false, "extended": true, "details_dropped": false}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "convert", "ID": "convert-compress", "Args": ["convert", "usage.json", "out.json", "--compress", "--json"], "Expected": {"Fields": {"files": 3, "folders": 3, "disk_bytes": 24576, "file_bytes": 10005, "excluded": 1, "other_filesystems": 1, "read_errors": 1, "complete": false, "compressed": true}, "Files": {"out.json": {"Exists": true, "Prefix": "28b52ffd"}}}},
-        {"Job": "convert", "ID": "convert-compress-default", "Args": ["convert", "large.json.zst", "out.json", "--compress", "--json"], "Expected": {"Fields": {"files": 20000, "disk_bytes": 81920000}, "Files": {"out.json": {"Exists": true, "Prefix": "28b52ffd0058"}}}},
-        {"Job": "convert", "ID": "convert-compress-level", "Args": ["convert", "large.json.zst", "out.json", "--compress", "--compress-level", "19", "--json"], "Expected": {"Fields": {"files": 20000, "disk_bytes": 81920000}, "Files": {"out.json": {"Exists": true, "Prefix": "28b52ffd0068"}}}},
-        {"Job": "convert", "ID": "convert-decompress", "Args": ["convert", "large.json.zst", "out.json", "--json"], "Expected": {"Fields": {"files": 20000, "file_bytes": 20000, "compressed": false}, "Files": {"out.json": {"Exists": true, "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"}}}},
-        {"Job": "convert", "ID": "convert-dry-run", "Args": ["convert", "usage.json", "out.json", "--dry-run", "--json"], "Expected": {"Fields": {"files": 3, "folders": 3, "disk_bytes": 24576, "file_bytes": 10005, "excluded": 1, "other_filesystems": 1, "read_errors": 1, "complete": false, "dry_run": true, "details_dropped": true}, "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-occupied", "Args": ["convert", "usage.json", "kept.json", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.json": {"Exists": true, "Same": true}}}},
-        {"Job": "convert", "ID": "convert-itself", "Args": ["convert", "usage.json", "usage.json", "--force", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID", "Files": {"usage.json": {"Exists": true, "Same": true}}}},
-        {"Job": "convert", "ID": "convert-missing", "Args": ["convert", "nope", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_PATH_NOT_FOUND", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-cut", "Args": ["convert", "cut.json", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-cut-compressed", "Args": ["convert", "cut.json.zst", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-trailing-data", "Args": ["convert", "extra.json", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-text", "Args": ["convert", "a.txt", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-binary", "Args": ["convert", "old.bin", "out.json", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-cut-dry-run", "Args": ["convert", "cut.json", "out.json", "--dry-run", "--json"], "Expected": {"Exit": 2, "Code": "NCDU_INVALID_EXPORT", "Files": {"out.json": {"Exists": false}}}},
-        {"Job": "convert", "ID": "convert-invalid-level", "Args": ["convert", "usage.json", "out.json", "--compress", "--compress-level", "20", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID", "Files": {"out.json": {"Exists": false}}}}
+        {
+          "Job": "export",
+          "ID": "export",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 13,
+              "folders": 1,
+              "file_bytes": 6906,
+              "excluded": 0,
+              "complete": true,
+              "extended": false,
+              "compressed": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-extended",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--extended",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 13,
+              "extended": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-compress",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--compress",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 13,
+              "file_bytes": 6906,
+              "compressed": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "28b52ffd"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-exclude",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--exclude",
+            "*.log",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 12,
+              "file_bytes": 6856,
+              "excluded": 1
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-exclude-from",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--exclude-from",
+            "patterns.list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 12,
+              "file_bytes": 6856,
+              "excluded": 1
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-replaces",
+          "Args": [
+            "export",
+            ".",
+            "kept.json",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 13
+            },
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-dry-run",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-occupied",
+          "Args": [
+            "export",
+            ".",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-missing-folder",
+          "Args": [
+            "export",
+            "nope",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_PATH_NOT_FOUND",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-file-as-folder",
+          "Args": [
+            "export",
+            "a.txt",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-level-alone",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--compress-level",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert",
+          "Args": [
+            "convert",
+            "usage.json",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "folders": 3,
+              "disk_bytes": 24576,
+              "file_bytes": 10005,
+              "excluded": 1,
+              "other_filesystems": 1,
+              "read_errors": 1,
+              "complete": false,
+              "extended": false,
+              "details_dropped": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-extended",
+          "Args": [
+            "convert",
+            "usage.json",
+            "out.json",
+            "--extended",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "folders": 3,
+              "disk_bytes": 24576,
+              "file_bytes": 10005,
+              "excluded": 1,
+              "other_filesystems": 1,
+              "read_errors": 1,
+              "complete": false,
+              "extended": true,
+              "details_dropped": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-compress",
+          "Args": [
+            "convert",
+            "usage.json",
+            "out.json",
+            "--compress",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "folders": 3,
+              "disk_bytes": 24576,
+              "file_bytes": 10005,
+              "excluded": 1,
+              "other_filesystems": 1,
+              "read_errors": 1,
+              "complete": false,
+              "compressed": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "28b52ffd"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-compress-default",
+          "Args": [
+            "convert",
+            "large.json.zst",
+            "out.json",
+            "--compress",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 20000,
+              "disk_bytes": 81920000
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "28b52ffd0058"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-compress-level",
+          "Args": [
+            "convert",
+            "large.json.zst",
+            "out.json",
+            "--compress",
+            "--compress-level",
+            "19",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 20000,
+              "disk_bytes": 81920000
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "28b52ffd0068"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-decompress",
+          "Args": [
+            "convert",
+            "large.json.zst",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 20000,
+              "file_bytes": 20000,
+              "compressed": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-dry-run",
+          "Args": [
+            "convert",
+            "usage.json",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "folders": 3,
+              "disk_bytes": 24576,
+              "file_bytes": 10005,
+              "excluded": 1,
+              "other_filesystems": 1,
+              "read_errors": 1,
+              "complete": false,
+              "dry_run": true,
+              "details_dropped": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-occupied",
+          "Args": [
+            "convert",
+            "usage.json",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-itself",
+          "Args": [
+            "convert",
+            "usage.json",
+            "usage.json",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "usage.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-missing",
+          "Args": [
+            "convert",
+            "nope",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_PATH_NOT_FOUND",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-cut",
+          "Args": [
+            "convert",
+            "cut.json",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-cut-compressed",
+          "Args": [
+            "convert",
+            "cut.json.zst",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-trailing-data",
+          "Args": [
+            "convert",
+            "extra.json",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-text",
+          "Args": [
+            "convert",
+            "a.txt",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-binary",
+          "Args": [
+            "convert",
+            "old.bin",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-cut-dry-run",
+          "Args": [
+            "convert",
+            "cut.json",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-invalid-level",
+          "Args": [
+            "convert",
+            "usage.json",
+            "out.json",
+            "--compress",
+            "--compress-level",
+            "20",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-old-links",
+          "Args": [
+            "convert",
+            "links.json",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "disk_bytes": 4096,
+              "file_bytes": 5
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b312c322c7b2270726f676e616d65223a226e63647522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-cut-number",
+          "Args": [
+            "convert",
+            "number.json",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NCDU_INVALID_EXPORT",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-long-pattern",
+          "Args": [
+            "export",
+            ".",
+            "out.json",
+            "--exclude-from",
+            "long.list",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        }
       ]
     }
   ]

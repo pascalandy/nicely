@@ -22,6 +22,7 @@ func TestScanFailures(t *testing.T) {
 		{"folder closed", fails("Error opening directory: Access denied."), own(client.CodePermissionDenied)},
 		{"long pattern", fails("Error reading excludes from x: StreamTooLong."), usage()},
 		{"unknown failure", fails("boom"), failed},
+		{"abort of a scan", "kill -ABRT $$", failed},
 		{"no output with exit 0", "exit 0", failed},
 		{"truncated output with exit 0", reads(prints(strings.TrimSuffix(plain, "]"))), failed},
 		{"stage refused", `case "$*" in *" -f "*) ` + fails("Error importing file on line 1:1: x") + `;; esac` + "\n" + prints(plain), failed},
@@ -36,6 +37,33 @@ func TestScanFailures(t *testing.T) {
 			}
 			onlyFile(t, kept, "kept")
 		})
+	}
+}
+
+// TestOtherWriter proves that a file of another program stays, when it appears during the work.
+func TestOtherWriter(t *testing.T) {
+	want := contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}
+	for _, verb := range []string{"export", "convert"} {
+		for _, writes := range []string{`printf other > "$OUT.new"; /bin/mv "$OUT.new" "$OUT"`, `printf other > "$OUT"`} {
+			for _, occupied := range []bool{true, false} {
+				dir := t.TempDir()
+				out := filepath.Join(dir, "out.json")
+				t.Setenv("OUT", out)
+				fake(t, writes+"\n"+prints(plain))
+				if occupied {
+					write(t, out, "kept before")
+				}
+				input := t.TempDir()
+				if verb == "convert" {
+					input = write(t, filepath.Join(input, "in.json"), plain)
+				}
+				call := provider.Call{Path: "ncdu " + verb, Args: []string{input, out}, Flags: map[string]string{"force": "true"}, Printer: testPrinter(t), JSON: true}
+				if got := registry(t).Decide(Provider.Handlers[call.Path](t.Context(), call)); got != want {
+					t.Fatalf("%s %s: got %+v, want %+v", verb, writes, got, want)
+				}
+				onlyFile(t, out, "other")
+			}
+		}
 	}
 }
 
