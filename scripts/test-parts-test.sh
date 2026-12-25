@@ -5,7 +5,8 @@ set -Eeuo pipefail
 trap 'printf "%s: line %s failed: %s\n" "${BASH_SOURCE[0]##*/}" "${LINENO}" "${BASH_COMMAND}" >&2' ERR
 
 fct_main() {
-	local root test_root part
+	local root test_root part line
+	local -a parts=() checks=()
 	root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 	test_root="$(mktemp -d "${TMPDIR:-/tmp}/ncly-test-parts-test.XXXXXXXX")"
 	readonly NCLY_TEST_PARTS_ROOT="${test_root}"
@@ -34,7 +35,21 @@ found="$("${NCLY_REAL_GO}" list "${patterns[@]}")"
 sed "s|^|${race} |" <<<"${found}" >>"${NCLY_TEST_PARTS_ROOT}/ran"
 SCRIPT
 	chmod 755 "${test_root}/bin/go"
-	for part in go race tools; do PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/test.sh" "${part}"; done
+	# The parts and the checks come from the scripts themselves, so a part that either one drops fails here.
+	line="$(grep '^parts=(' "${root}/scripts/test.sh")"
+	eval "${line}"
+	# shellcheck disable=SC2034 # the checks assignment expands base
+	local base=""
+	line="$(grep '^checks=(' "${root}/scripts/check.sh")"
+	eval "${line}"
+	for part in "${parts[@]}"; do
+		if [[ " ${checks[*]} " != *" test-${part} "* && " ${checks[*]} " != *" ${part} "* ]]; then
+			printf 'just check-full runs no check for the part %s of just test\n' "${part}" >&2
+			exit 1
+		fi
+		[[ "${part}" == shell ]] || PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/test.sh" "${part}"
+	done
+	[[ " ${parts[*]} " == *" shell "* ]]
 	(
 		cd "${root}"
 		go list ./... ./testdata/providers/...

@@ -8,7 +8,11 @@
 #   test.sh all [go test flags]     every part above
 #
 # It runs on macOS and Linux, with bash 3.2.
+# shellcheck disable=SC2329 # fct_main calls each part by its name
 set -Eeuo pipefail
+
+# test-parts-test.sh requires each part here, and its recipe in check.sh.
+parts=(go race tools shell)
 
 # ./... skips testdata/, so the Go fixture providers are named.
 root_all=(./... ./testdata/providers/...)
@@ -76,10 +80,7 @@ fct_main() {
 		;;
 	all)
 		shift
-		fct_go "$@"
-		fct_race "$@"
-		fct_tools "$@"
-		fct_shell
+		for part in "${parts[@]}"; do "fct_${part}" "$@"; done
 		;;
 	*)
 		echo "usage: test.sh go|race|tools|shell|all [go test flags]" >&2

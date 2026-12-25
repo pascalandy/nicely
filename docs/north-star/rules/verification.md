@@ -78,7 +78,7 @@ Signoff and stack checks ignore a caller's measurement base override.
 `just check-full` runs every original check and nested suite, including documentation changes.
 It runs each Go package once, through the parts of `just test`: `test-go`, `race`, `test-tools`, and `test-shell`.
 `race` holds `sdk`, `internal`, and the packages whose code starts goroutines, and the race detector is their only run.
-[test-parts-test.sh](../../../scripts/test-parts-test.sh) fails when a package runs twice or never.
+[test-parts-test.sh](../../../scripts/test-parts-test.sh) fails when a package runs twice or never, or when `just check-full` drops a part.
 Main, release rehearsal, and macOS release verification select this tier explicitly.
 Ordinary PR CI selects the affected tier, with full fallback when ownership is uncertain.
 CI reuses the proof of a commit as [D016](../decisions/D016-local-ci.md#reuse-the-proof-of-a-commit) says, so `main` skips a commit that a pull request proved in the full tier.
