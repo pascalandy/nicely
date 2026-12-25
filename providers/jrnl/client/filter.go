@@ -66,7 +66,7 @@ func (f Filter) arguments(symbols string) ([]string, error) {
 		args = append(args, "-contains="+text)
 	}
 	for _, tag := range append(append([]string{}, f.ExcludeTags...), f.Tags...) {
-		if len(tag) < 2 || tag[0] == '-' || !strings.ContainsRune(symbols, []rune(tag)[0]) || strings.ContainsFunc(tag, unicode.IsSpace) || strings.ContainsRune(tag, 0) || strings.Contains(tag, "-not-") {
+		if utf8.RuneCountInString(tag) < 2 || tag[0] == '-' || !strings.ContainsRune(symbols, []rune(tag)[0]) || strings.ContainsFunc(tag, unicode.IsSpace) || strings.ContainsRune(tag, 0) || strings.Contains(tag, "-not-") {
 			return nil, &UsageError{Field: "tag", Detail: "a tag starts with one of the characters " + symbols}
 		}
 	}

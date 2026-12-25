@@ -3,6 +3,7 @@ package client
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -20,10 +21,15 @@ func TestHolds(t *testing.T) {
 		{"yaml", "one-yaml", "---\ntitle: A\ntags: x\nbody: |\n\t## Head\n\t## Part\n\tlast @x\n...", true},
 		{"yaml without the line before the tags", "one-yaml", "---\ntitle: A\ntags: x\nbody: |\n\t## Head\n\t## Part\n...", false},
 		{"xml", "xml", xml, true},
+		{"xml with a tag first in the title", "xml", strings.Replace(xml, "\nA #", "\n#A #", 1), true},
 		{"xml cut", "xml", xml[:len(xml)-12], false},
 		{"xml with a tail", "xml", xml + "<more/>", false},
 		{"json cut", "one-json", `{"title":"A"`, false},
 	} {
+		entry := entry
+		if strings.Contains(tc.name, "first in the title") {
+			entry.Title = "#A"
+		}
 		if got := holds(tc.format, []byte(tc.content), []Entry{entry}); got != tc.want {
 			t.Errorf("%s: got %v", tc.name, got)
 		}
@@ -60,6 +66,17 @@ func TestReadConfig(t *testing.T) {
 		}
 		if err != nil || len(found) != 1 || found[0].Path != tc.path || found[0].Encrypted != tc.encrypted {
 			t.Errorf("%s: got %+v, %v", tc.name, found, err)
+		}
+	}
+}
+
+func TestMidnight(t *testing.T) {
+	for date, want := range map[string]bool{
+		"2026-01-07 00:00": true, "2026-01-07 0:00": true, "2026-01-07 12am": true, "2026-01-07 12:00 AM": true, "2026-01-07 12:00:00 a.m.": true,
+		"2026-01-07 10:00": false, "2026-01-07 12pm": false, "2026-01-07 12:30am": false, "2026-12-12": false, "": false,
+	} {
+		if got := midnight.MatchString(date); got != want {
+			t.Errorf("%q: %v", date, got)
 		}
 	}
 }

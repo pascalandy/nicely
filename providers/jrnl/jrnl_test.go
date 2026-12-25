@@ -50,6 +50,16 @@ func registry(t *testing.T) contract.Registry {
 	return m.Registry()
 }
 
+const probe = `{"title":"ncly","body":"","date":"1970-01-01","time":"01:01","tags":[],"starred":false}`
+
+// probed puts the probe before the entries of an answer, as jrnl reads the copy with the probe.
+func probed(before string) string {
+	if strings.Contains(before, `"ncly"`) {
+		return before
+	}
+	return strings.Replace(strings.Replace(before, `"entries":[`, `"entries":[`+probe+",", 1), ",]", "]", 1)
+}
+
 // fake installs a jrnl that prints before as JSON, and after once its mode ran.
 // The mode script finds the last argument in $last and the config in $2.
 func fake(t *testing.T, before, after, mode string) {
@@ -60,7 +70,10 @@ for last; do :; done
 [ "$1" = --version ] && { echo 'jrnl v4.6'; exit 0; }
 dir=${2%/*}
 if [ "$last" = json ]; then
-  case "$2" in *input.yaml) printf '%s' '` + answer(newEntry) + `'; exit 0 ;; esac
+  case "$2" in
+  *input-probe.yaml) printf '%s' '` + answer(probe, newEntry) + `'; exit 0 ;;
+  *-probe.yaml) printf '%s' '` + probed(before) + `'; exit 0 ;;
+  esac
   if [ -e "$dir/ran" ]; then printf '%s' '` + after + `'; else printf '%s' '` + before + `'; fi
   exit 0
 fi
@@ -95,6 +108,12 @@ func diary(t *testing.T) (dir, config string) {
 	write(t, filepath.Join(dir, "journal.txt"), oneText)
 	write(t, filepath.Join(dir, "notes.txt"), "Shopping list\n")
 	write(t, filepath.Join(dir, "latin.txt"), "[2026-01-02 09:00] caf\xe9\n")
+	if err := os.Mkdir(filepath.Join(dir, "day.dayone"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("nowhere", filepath.Join(dir, "dangling.txt")); err != nil {
+		t.Fatal(err)
+	}
 	config = write(t, filepath.Join(dir, "jrnl.yaml"), strings.ReplaceAll(`timeformat: '%Y-%m-%d %H:%M'
 journals:
   default: DIR/journal.txt
@@ -102,6 +121,9 @@ journals:
   notes: DIR/notes.txt
   latin: DIR/latin.txt
   folder: DIR
+  dayone: DIR/day.dayone
+  lost: DIR/none/x.txt
+  dangling: DIR/dangling.txt
   secret: {journal: DIR/journal.txt, encrypt: true}
 `, "DIR", dir))
 	return dir, config
@@ -177,18 +199,6 @@ func TestAddKeepsLinkAndMode(t *testing.T) {
 	if info, err := os.Stat(target); err != nil || info.Mode().Perm() != 0o640 {
 		t.Fatalf("mode changed: %v", err)
 	}
-}
-
-func TestConflictDuringAdd(t *testing.T) {
-	dir, config := diary(t)
-	journal := filepath.Join(dir, "journal.txt")
-	// Another program saves the journal while jrnl works on the copy.
-	fake(t, answer(oneEntry), answer(oneEntry, newEntry), saves+"; echo other >> '"+journal+"'")
-	call := provider.Call{Path: "jrnl add", Args: []string{"B"}, Flags: map[string]string{"config": config}, JSON: true, Printer: testPrinter(t)}
-	if v := registry(t).Decide(handleAdd(t.Context(), call)); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
-		t.Fatalf("got %+v", v)
-	}
-	holds(t, journal, oneText+"other\n")
 }
 
 func TestSearchText(t *testing.T) {

@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -61,6 +61,8 @@ type session struct {
 	client Client
 	dir    string
 	input  string
+	// zone replaces the time zone of the user when it is not empty.
+	zone string
 }
 
 // session makes the private folder. The caller checked the program before it read any file.
@@ -108,14 +110,18 @@ type answer struct{ stdout, stderr string }
 
 // run starts jrnl with a private config. Every exit other than 0 is a failure.
 func (s *session) run(ctx context.Context, config string, args ...string) (answer, error) {
+	env := map[string]string{
+		"HOME": s.dir, "XDG_CONFIG_HOME": s.dir + "/config", "XDG_DATA_HOME": s.dir + "/data",
+		"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONHASHSEED": "0", "PYTHONPATH": "",
+		"COLUMNS": "200", "NO_COLOR": "1", "FORCE_COLOR": "",
+	}
+	if s.zone != "" {
+		env["TZ"] = s.zone
+	}
 	stdout, stderr := runner.Capture{Limit: sizeLimit}, runner.Capture{Limit: sizeLimit}
 	result, err := runner.Run(ctx, runner.Program{
 		Path: s.client.path, Args: append([]string{"--config-file", config}, args...), Stdout: &stdout, Stderr: &stderr,
-		Env: runner.Environ(os.Environ(), map[string]string{
-			"HOME": s.dir, "XDG_CONFIG_HOME": s.dir + "/config", "XDG_DATA_HOME": s.dir + "/data",
-			"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONHASHSEED": "0", "PYTHONPATH": "",
-			"COLUMNS": "200", "NO_COLOR": "1", "FORCE_COLOR": "",
-		}),
+		Env: runner.Environ(os.Environ(), env),
 	})
 	switch {
 	case ctx.Err() != nil:
@@ -138,7 +144,22 @@ type book struct {
 	entries      []Entry
 }
 
-var firstDate = regexp.MustCompile(`^\[[^\]]+\] ([^\n]*)`)
+// probe is an entry that stands before the text of a journal in a second private copy.
+// jrnl drops the text before the first date that it can read. Here that text lands in the body of the probe.
+const (
+	probeText  = "[1970-01-01 01:01] ncly\n"
+	probeTitle = "ncly"
+	probeDate  = "1970-01-01"
+)
+
+// splitProbe takes the probe out of the entries. It reports false when the probe holds a part of the journal.
+func splitProbe(entries []Entry) ([]Entry, bool) {
+	at := slices.IndexFunc(entries, func(e Entry) bool { return e.Date == probeDate && e.Title == probeTitle })
+	if at < 0 || entries[at].Body != "" {
+		return nil, false
+	}
+	return slices.Delete(entries, at, at+1), true
+}
 
 // open copies the text of a journal and reads all its entries.
 func (s *session) open(ctx context.Context, name, subject string, set settings, text []byte) (*book, error) {
@@ -151,8 +172,7 @@ func (s *session) open(ctx context.Context, name, subject string, set settings, 
 		// jrnl makes an entry of a blank line.
 		text = nil
 	}
-	first := firstDate.FindSubmatch(text)
-	if !blank && first == nil {
+	if !blank && !strings.HasPrefix(strings.TrimSpace(string(text)), "[") {
 		return nil, invalid
 	}
 	b := &book{session: s, set: set, file: filepath.Join(s.dir, name+".txt"), entries: []Entry{}}
@@ -166,16 +186,65 @@ func (s *session) open(ctx context.Context, name, subject string, set settings, 
 	if blank {
 		return b, nil
 	}
-	if b.entries, err = b.read(ctx); err != nil {
+	if err := b.readAll(ctx, name, text); err != nil {
 		return nil, err
 	}
-	// jrnl drops the text before the first date that it can read, so that date must be the first one.
-	if !slices.ContainsFunc(b.entries, func(e Entry) bool {
-		return strings.HasPrefix(strings.Trim(string(first[1]), " \t\r*"), strings.Trim(e.Title, " \t\r*"))
-	}) {
+	if b.entries == nil {
+		return nil, invalid
+	}
+	fixed, err := b.fixed(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if !fixed {
 		return nil, invalid
 	}
 	return b, nil
+}
+
+// readAll reads every entry behind the probe. It leaves no entries when jrnl would drop a part of the text.
+func (b *book) readAll(ctx context.Context, name string, text []byte) error {
+	file := filepath.Join(b.dir, name+"-probe.txt")
+	if err := os.WriteFile(file, append([]byte(probeText), text...), 0o600); err != nil {
+		return &RuntimeError{Err: err}
+	}
+	config, err := b.session.config(name+"-probe", b.set, map[string]any{"default": file})
+	if err != nil {
+		return err
+	}
+	front := *b
+	front.config = config
+	found, err := front.read(ctx)
+	if err != nil {
+		return err
+	}
+	if rest, whole := splitProbe(found); whole {
+		b.entries = rest
+	} else {
+		b.entries = nil
+	}
+	return nil
+}
+
+// fixed tells whether every date is written in the journal. jrnl gives today to an entry whose date it cannot read,
+// and the next change of the journal would save that wrong date. See sources/jrnl-unread-dates.txt.
+func (b *book) fixed(ctx context.Context) (bool, error) {
+	now := time.Now()
+	near := func(e Entry) bool {
+		return e.Date >= now.AddDate(0, 0, -1).Format(time.DateOnly) && e.Date <= now.AddDate(0, 0, 1).Format(time.DateOnly)
+	}
+	if !slices.ContainsFunc(b.entries, near) {
+		return true, nil
+	}
+	// The two zones are 26 hours apart, so at least one of them has another date than the user. Only an unread date moves with it.
+	b.zone = "UTC12"
+	if now.UTC().Add(-12*time.Hour).Format(time.DateOnly) == now.Format(time.DateOnly) {
+		b.zone = "UTC-14"
+	}
+	defer func() { b.zone = "" }()
+	moved, err := b.read(ctx)
+	lost, _ := compare(b.entries, moved)
+	return len(lost) == 0, err
 }
 
 // read returns the entries that the filters of jrnl select.

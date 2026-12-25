@@ -1,0 +1,38 @@
+jrnl 4.6 with dates that it cannot read, and with text before the first entry. Run on 2026-12-25 in an empty folder.
+The config has timeformat '%Y-%m-%d %H:%M' and default_hour 9. Each list shows date, time, title, and body from --format json.
+
+== an unread date in the middle: the entry takes the date of the day
+[2026-01-02 09:00] A
+
+[2026-13-45 09:00] B
+$ TZ=UTC12 jrnl --config-file c.yaml --format json
+2026-01-02 09:00 'A' ''
+2026-12-25 09:00 'B' ''
+$ TZ=UTC-14 jrnl --config-file c.yaml --format json
+2026-01-02 09:00 'A' ''
+2026-12-26 09:00 'B' ''
+
+== text before the first entry: jrnl drops it
+[bad date] A note
+[2026-01-02 09:00] A
+Body
+$ TZ=UTC12 jrnl --config-file c.yaml --format json
+2026-01-02 09:00 'A' 'Body'
+$ TZ=UTC-14 jrnl --config-file c.yaml --format json
+2026-01-02 09:00 'A' 'Body'
+
+== the same text behind a probe entry: it lands in the body of the probe
+[1970-01-01 01:01] ncly
+[bad date] A note
+[2026-01-02 09:00] A
+Body
+$ TZ=UTC12 jrnl --config-file c.yaml --format json
+1970-01-01 01:01 'ncly' '[bad date] A note'
+2026-01-02 09:00 'A' 'Body'
+$ TZ=UTC-14 jrnl --config-file c.yaml --format json
+1970-01-01 01:01 'ncly' '[bad date] A note'
+2026-01-02 09:00 'A' 'Body'
+
+== 12am: jrnl uses the default time
+$ jrnl --config-file c.yaml '2026-01-07 12am: Mid'
+[2026-01-07 09:00] Mid

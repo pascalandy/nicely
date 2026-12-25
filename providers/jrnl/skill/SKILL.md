@@ -13,6 +13,7 @@ Without a config, the human runs `jrnl` once in a terminal, because jrnl then as
 
 - Use `ncly jrnl list` first, to see the journals of a config. Pass another one than `default` with `--journal`
 - Use `ncly jrnl add` for a new entry. Test with `--dry-run` first: it shows the date that jrnl understood
+- Write `--date` in English or as `YYYY-MM-DD HH:MM`. jrnl guesses at other languages, and `hier à 15h` gives tomorrow. Check `entry.date` in the answer
 - Use `ncly jrnl search` to read entries. Its filters also work with `tags`, `dates`, `export`, and `split`
 - Use `ncly jrnl tags` to see which tags exist before you invent one, and `dates` for the days with entries
 - Use `ncly jrnl export` for one file with many entries, and `split` for one file per entry

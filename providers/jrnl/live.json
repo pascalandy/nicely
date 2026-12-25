@@ -1,6 +1,6 @@
 {
   "Fixtures": {
-    "jrnl.yaml": "dmVyc2lvbjogJzQuNicKdGltZWZvcm1hdDogJyVZLSVtLSVkICVIOiVNJwp0YWdzeW1ib2xzOiAnQCcKZW5jcnlwdDogZmFsc2UKam91cm5hbHM6CiAgZGVmYXVsdDogam91cm5hbC50eHQKICB3b3JrOiB3b3JrLnR4dAogIG5ldzogbmV3LnR4dAogIGVtcHR5OiBlbXB0eS50eHQKICBkb3VibGU6IGRvdWJsZS50eHQKICB0d2luczogdHdpbnMudHh0CiAgdGFnbGluZTogdGFnbGluZS50eHQKICBub3Rlczogbm90ZXMudHh0CiAgcHJlYW1ibGU6IHByZWFtYmxlLnR4dAogIGRhdGVvbmx5OgogICAgam91cm5hbDogam91cm5hbC50eHQKICAgIHRpbWVmb3JtYXQ6ICclWS0lbS0lZCcKICBzZWNyZXQ6CiAgICBqb3VybmFsOiBqb3VybmFsLnR4dAogICAgZW5jcnlwdDogdHJ1ZQogIGZvbGRlcjogLgo=",
+    "jrnl.yaml": "dmVyc2lvbjogJzQuNicKdGltZWZvcm1hdDogJyVZLSVtLSVkICVIOiVNJwp0YWdzeW1ib2xzOiAnQCcKZW5jcnlwdDogZmFsc2UKam91cm5hbHM6CiAgZGVmYXVsdDogam91cm5hbC50eHQKICB3b3JrOiB3b3JrLnR4dAogIG5ldzogbmV3LnR4dAogIGVtcHR5OiBlbXB0eS50eHQKICBkb3VibGU6IGRvdWJsZS50eHQKICB0d2luczogdHdpbnMudHh0CiAgdGFnbGluZTogdGFnbGluZS50eHQKICBub3Rlczogbm90ZXMudHh0CiAgcHJlYW1ibGU6IHByZWFtYmxlLnR4dAogIHVuZGF0ZWQ6IHVuZGF0ZWQudHh0CiAgdW5yZWFkOiB1bnJlYWQudHh0CiAgaGFzaDogaGFzaC50eHQKICBkYXRlb25seToKICAgIGpvdXJuYWw6IGpvdXJuYWwudHh0CiAgICB0aW1lZm9ybWF0OiAnJVktJW0tJWQnCiAgc2VjcmV0OgogICAgam91cm5hbDogam91cm5hbC50eHQKICAgIGVuY3J5cHQ6IHRydWUKICBmb2xkZXI6IC4K",
     "other.yaml": "dGltZWZvcm1hdDogJyVZLSVtLSVkICVIOiVNJwpqb3VybmFsczoKICBkZWZhdWx0OiB3b3JrLnR4dAo=",
     "old.yaml": "eyJqb3VybmFscyI6IHsiZGVmYXVsdCI6ICJqb3VybmFsLnR4dCJ9fQo=",
     "journal.txt": "WzIwMjUtMTItMzEgMjI6MTVdIFllYXIgcmV2aWV3ICoKR29vZCB5ZWFyIEBob21lCgpbMjAyNi0wMS0wMiAwOTowMF0gRml4dHVyZSBlbnRyeS4KQm9keSBAdGFnCgpbMjAyNi0wMi0yOCAwOTowMF0gUGxhbgphbHBoYSBAdGFnIEBob21lCgpbMjAyNi0wMi0yOCAxMDozMF0gTm8gbGFiZWwgaGVyZQpiZXRhIHBsYWluCg==",
@@ -13,7 +13,10 @@
     "notes.txt": "U2hvcHBpbmcgbGlzdAo=",
     "preamble.txt": "UmVhZCBtZSBmaXJzdApbMjAyNi0wMS0wMiAwOTowMF0gQQo=",
     "kept.md": "a2VwdAo=",
-    "2026-01-02_a.txt": "a2VwdAo="
+    "2026-01-02_a.txt": "a2VwdAo=",
+    "undated.txt": "W2JhZCBkYXRlXSBBIHByZWFtYmxlIG5vdGUKWzIwMjYtMDEtMDIgMDk6MDBdIEEKQm9keQo=",
+    "unread.txt": "WzIwMjYtMDEtMDIgMDk6MDBdIEEKClsyMDI2LTEzLTQ1IDA5OjAwXSBCCg==",
+    "hash.txt": "WzIwMjYtMDEtMDIgMDk6MDBdICNnYXJkZW4gbm90ZQojIEhlYWRpbmcKbGluZSAjZ2FyZGVuCg=="
   },
   "Cases": [
     {
@@ -157,6 +160,33 @@
             "Hello",
             "--date",
             "2026-03-04 00:00",
+            "--starred",
+            "--journal",
+            "new",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
+            },
+            "Files": {
+              "new.txt": {
+                "Exists": true,
+                "Prefix": "5b323032362d30332d30342030303a30305d2048656c6c6f202a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-midnight-12am",
+          "Args": [
+            "add",
+            "Hello",
+            "--date",
+            "2026-03-04 12am",
             "--starred",
             "--journal",
             "new",
@@ -477,6 +507,52 @@
             "Code": "JRNL_INVALID_JOURNAL",
             "Files": {
               "preamble.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-undated-start",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "undated",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL",
+            "Files": {
+              "undated.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-entry",
+          "ID": "add-unread-date",
+          "Args": [
+            "add",
+            "Hello world. @garden",
+            "--journal",
+            "unread",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL",
+            "Files": {
+              "unread.txt": {
                 "Exists": true,
                 "Same": true
               }
@@ -1058,6 +1134,22 @@
         },
         {
           "Job": "search-entries",
+          "ID": "search-unread-date",
+          "Args": [
+            "search",
+            "--journal",
+            "unread",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "JRNL_INVALID_JOURNAL"
+          }
+        },
+        {
+          "Job": "search-entries",
           "ID": "search-bad-date",
           "Args": [
             "search",
@@ -1197,6 +1289,33 @@
           "Expected": {
             "Fields": {
               "entry_count": 3
+            },
+            "Files": {
+              "out.xml": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022203f3e0a3c6a6f75726e616c3e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export-journal",
+          "ID": "export-xml-hash",
+          "Args": [
+            "export",
+            "out.xml",
+            "--format",
+            "xml",
+            "--not-starred",
+            "--journal",
+            "hash",
+            "--config",
+            "jrnl.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "entry_count": 1
             },
             "Files": {
               "out.xml": {
@@ -2004,7 +2123,7 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 12
+              "count": 15
             }
           }
         },

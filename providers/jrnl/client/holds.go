@@ -25,7 +25,7 @@ func holds(format string, content []byte, entries []Entry) bool {
 	case "xml":
 		return holdsXML(content, entries)
 	}
-	rest := plain(string(content))
+	rest := plain(string(content), format)
 	for _, e := range entries {
 		var ok bool
 		if rest, ok = after(rest, e, strings.TrimPrefix(format, "one-")); !ok {
@@ -47,11 +47,15 @@ func same(a, b []Entry) bool {
 	return true
 }
 
-// plain removes what jrnl changes in an export: the indent, and the level of a Markdown heading.
-func plain(text string) string {
+// plain removes what jrnl changes in an export: the indent, and in Markdown and YAML the level of a heading.
+func plain(text, format string) string {
+	marks := "#"
+	if format == "text" || format == "xml" {
+		marks = ""
+	}
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
-		lines[i] = strings.TrimSpace(strings.TrimLeft(strings.TrimSpace(line), "#"))
+		lines[i] = strings.TrimSpace(strings.TrimLeft(strings.TrimSpace(line), marks))
 	}
 	return strings.Join(lines, "\n")
 }
@@ -69,7 +73,7 @@ func after(text string, e Entry, format string) (string, bool) {
 			// YAML keeps such a line in its own field for tags.
 			continue
 		}
-		wanted = append(wanted, plain(line))
+		wanted = append(wanted, plain(line, format))
 	}
 	for _, line := range wanted {
 		at := strings.Index(text, line)
@@ -120,7 +124,7 @@ func holdsXML(content []byte, entries []Entry) bool {
 		}
 	}
 	for i, got := range root.Entries {
-		_, ok := after(plain(got.Text), entries[i], "xml")
+		_, ok := after(plain(got.Text, "xml"), entries[i], "xml")
 		if !ok || !strings.HasPrefix(got.Date, entries[i].Date+"T"+entries[i].Time) || len(got.Tags) != len(entries[i].Tags) {
 			return false
 		}

@@ -2,6 +2,8 @@ package client
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -56,7 +58,8 @@ func (t Text) argument() (string, error) {
 	return date + ": " + body, nil
 }
 
-var midnight = regexp.MustCompile(`^[^:]*\b0?0:00(:[0-9]{2})?( \*)?: `)
+// midnight finds the forms of 00:00 in --date.
+var midnight = regexp.MustCompile(`(?i)\b(?:0?0:00(?::[0-9]{2})?|12(?::00){0,2} ?a\.?m\b)`)
 
 // squeeze removes white space, because jrnl moves the line end between the title and the body.
 func squeeze(text string) string {
@@ -94,9 +97,22 @@ func (c Client) ledger(ctx context.Context, call provider.Call, from Source) (*l
 		}
 	}
 	if l.place, err = target(path, !l.made); err != nil {
+		var exists *OverwriteRequiredError
+		if errors.As(err, &exists) {
+			return nil, &SubjectError{Code: CodeOutputConflict, Subject: path}
+		}
+		var usage *UsageError
+		if errors.As(err, &usage) {
+			usage.Field = "place"
+		}
 		return nil, err
 	}
+	// A journal that another program makes first is a conflict, and no output to replace.
+	l.place.force = true
 	if !l.made {
+		if err := writable(path); err != nil {
+			return nil, err
+		}
 		if text, err = readText("journal", path); err != nil {
 			return nil, err
 		}
@@ -110,6 +126,18 @@ func (c Client) ledger(ctx context.Context, call provider.Call, from Source) (*l
 		return nil, err
 	}
 	return l, nil
+}
+
+// writable refuses a journal that jrnl itself could not change. A replacement would ignore its mode.
+func writable(path string) error {
+	file, err := os.OpenFile(path, os.O_WRONLY, 0)
+	if err == nil {
+		return file.Close()
+	}
+	if errors.Is(err, fs.ErrPermission) {
+		return &SubjectError{Code: CodePermissionDenied, Subject: path}
+	}
+	return &RuntimeError{Err: err}
 }
 
 // save replaces the journal with the private copy that jrnl changed.
@@ -137,7 +165,7 @@ func (c Client) Add(ctx context.Context, call provider.Call, from Source, t Text
 		return Changed{}, err
 	}
 	defer l.close()
-	if midnight.MatchString(argument) {
+	if midnight.MatchString(t.Date) {
 		// jrnl takes midnight for a missing time, and then uses the default time.
 		set := l.set
 		set.hour, set.minute = 0, 0
@@ -161,6 +189,10 @@ func (c Client) Add(ctx context.Context, call provider.Call, from Source, t Text
 	}
 	got, want := squeeze(added[0].Title+added[0].Body), squeeze(t.Body)
 	if t.Date != "" && (got == squeeze(t.Date+":")+want || got == squeeze(t.Date+"*:")+want) {
+		return Changed{}, &SubjectError{Code: CodeDateNotRead, Subject: t.Date}
+	}
+	if added[0].Date < "1000" {
+		// jrnl reads a bare number as a year, so 12 gives the year 12.
 		return Changed{}, &SubjectError{Code: CodeDateNotRead, Subject: t.Date}
 	}
 	if got != want || added[0].Starred != t.Starred {

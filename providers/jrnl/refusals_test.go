@@ -3,6 +3,7 @@ package jrnl
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/jrnl/client"
@@ -25,6 +26,15 @@ func TestRefusals(t *testing.T) {
 	if err := os.Chmod(locked, 0); err != nil {
 		t.Fatal(err)
 	}
+	readOnly := write(t, filepath.Join(t.TempDir(), "readonly.txt"), oneText)
+	if err := os.Chmod(readOnly, 0o444); err != nil { //nolint:gosec // The test needs a file that nobody can change.
+		t.Fatal(err)
+	}
+	huge := write(t, filepath.Join(t.TempDir(), "huge.txt"), "")
+	if err := os.Truncate(huge, 64_000_001); err != nil {
+		t.Fatal(err)
+	}
+	far := write(t, filepath.Join(t.TempDir(), "far.yaml"), "journals: {huge: "+huge+", readonly: "+readOnly+"}\n")
 	one := answer(oneEntry)
 	both := answer(oneEntry, newEntry)
 	usage, failed := contract.ExitUsage, contract.ExitRuntime
@@ -47,7 +57,18 @@ func TestRefusals(t *testing.T) {
 		{"other text", "jrnl add", one, both, saves, []string{"B"}, flags{"journal": "notes"}, nil, client.CodeInvalidJournal, usage},
 		{"not utf-8", "jrnl tags", one, both, saves, nil, flags{"journal": "latin"}, nil, client.CodeInvalidJournal, usage},
 		{"missing journal", "jrnl search", one, both, saves, nil, flags{"journal": "new"}, nil, client.CodeFileNotFound, usage},
-		{"text before the first entry", "jrnl search", answer(newEntry), both, saves, nil, nil, nil, client.CodeInvalidJournal, usage},
+		{"text before the first entry", "jrnl search", answer(strings.Replace(probe, `"body":""`, `"body":"[bad] A"`, 1), oneEntry), both, saves, nil, nil, nil, client.CodeInvalidJournal, usage},
+		{"add below text before the first entry", "jrnl add", answer(strings.Replace(probe, `"body":""`, `"body":"[bad] A"`, 1), oneEntry), both, saves, []string{"B"}, nil, nil, client.CodeInvalidJournal, usage},
+		{"Day One journal", "jrnl search", one, both, saves, nil, flags{"journal": "dayone"}, nil, client.CodeUnsupportedJournal, usage},
+		{"journal in no folder", "jrnl add", one, both, saves, []string{"B"}, flags{"journal": "lost"}, nil, contract.UsageInvalid, usage},
+		{"journal behind a dead link", "jrnl add", one, both, saves, []string{"B"}, flags{"journal": "dangling"}, nil, contract.UsageInvalid, usage},
+		{"read-only journal", "jrnl add", one, both, saves, []string{"B"}, flags{"config": far, "journal": "readonly"}, nil, client.CodePermissionDenied, usage},
+		{"import to a read-only journal", "jrnl import", one, both, saves, []string{other}, flags{"config": far, "journal": "readonly"}, nil, client.CodePermissionDenied, usage},
+		{"huge journal", "jrnl search", one, both, saves, nil, flags{"config": far, "journal": "huge"}, nil, contract.UsageInvalid, usage},
+		{"huge input", "jrnl import", one, both, saves, []string{huge}, nil, nil, contract.UsageInvalid, usage},
+		{"huge text", "jrnl add", one, both, saves, []string{strings.Repeat("x", 100_001)}, nil, nil, contract.UsageInvalid, usage},
+		{"date read as a year", "jrnl add", one, answer(oneEntry, strings.Replace(newEntry, "2026-01-03", "0012-01-01", 1)), saves, []string{"B"}, flags{"date": "12"}, nil, client.CodeDateNotRead, usage},
+		{"split nothing", "jrnl split", answer(), one, "exit 9", []string{dir}, flags{"config": config, "journal": "empty"}, nil, client.CodeNoEntries, usage},
 		{"blank text", "jrnl add", one, both, saves, []string{" "}, nil, nil, contract.UsageInvalid, usage},
 		{"date with a colon", "jrnl add", one, both, saves, []string{"B"}, flags{"date": "a: b"}, nil, contract.UsageInvalid, usage},
 		{"date not read", "jrnl add", one, answer(oneEntry, `{"title":"someday: B","body":"","date":"2026-01-03","time":"09:00","tags":[],"starred":false}`), saves, []string{"B"}, flags{"date": "someday"}, nil, client.CodeDateNotRead, usage},

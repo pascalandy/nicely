@@ -208,6 +208,10 @@ other = "Pass a regular jrnl text file of at most 64 MB."
 description = "Hint for an invalid output"
 other = "Pass a file path in an existing folder, other than the journal, the input, and the config."
 
+["jrnl.hint.place"]
+description = "Hint for a journal path that no file can take"
+other = "The config must name a file in an existing folder. A link must lead to a file."
+
 ["jrnl.hint.folder"]
 description = "Hint for an invalid folder"
 other = "Create the folder first, then pass its path."
@@ -286,7 +290,7 @@ other = "{{.Subject}} is not a jrnl text file."
 
 ["jrnl.hint.invalid_journal"]
 description = "Hint: invalid journal"
-other = "The file must be UTF-8 text that starts with a date in brackets, such as [2026-01-02 09:00]."
+other = "The file must be UTF-8 text that starts with a date in brackets, such as [2026-01-02 09:00]. Correct each date that jrnl cannot read, such as month 13."
 
 ["jrnl.error.date_not_read"]
 description = "Error: date not read"
