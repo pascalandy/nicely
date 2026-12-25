@@ -61,12 +61,18 @@ type job struct {
 	Written
 	out    platform.FileOutput
 	before os.FileInfo
+	// target is the file at another output when the command starts, or nil.
+	target os.FileInfo
 	old    media
 	stage  string
 	digest [sha256.Size]byte
 }
 
 func (c Client) change(ctx context.Context, call provider.Call, r Request, mode string) (Change, error) {
+	var target os.FileInfo
+	if r.Output != "" {
+		target, _ = os.Lstat(r.Output)
+	}
 	read, err := c.prepare(ctx, call, r.Inputs, r.Options)
 	if err != nil {
 		return Change{}, err
@@ -77,6 +83,7 @@ func (c Client) change(ctx context.Context, call provider.Call, r Request, mode 
 		if err != nil {
 			return Change{}, err
 		}
+		j.target = target
 		jobs = append(jobs, j)
 	}
 	change := Change{}
@@ -225,7 +232,16 @@ func (j *job) check(want map[string]string) error {
 	return nil
 }
 
-// publish puts the checked copy at its destination, unless the user changed the input meanwhile.
+// unchanged reports that a path still holds the same file with the same content.
+func unchanged(path string, before os.FileInfo) bool {
+	now, err := os.Lstat(path)
+	if err != nil || before == nil {
+		return before == nil && errors.Is(err, os.ErrNotExist)
+	}
+	return os.SameFile(now, before) && now.Size() == before.Size() && now.ModTime().Equal(before.ModTime()) && now.Mode() == before.Mode()
+}
+
+// publish puts the checked copy at its destination, unless another program changed the input or the output meanwhile.
 func (j *job) publish() (int64, error) {
 	return j.out.Publish(func(path string) error { return copyFile(j.stage, path) }, func(r io.Reader) error {
 		h := sha256.New()
@@ -237,6 +253,9 @@ func (j *job) publish() (int64, error) {
 		}
 		now, err := os.Stat(j.Input)
 		if err != nil || !os.SameFile(now, j.before) || now.Size() != j.before.Size() || !now.ModTime().Equal(j.before.ModTime()) {
+			return platform.ErrOutputChanged
+		}
+		if j.Output != j.Input && !unchanged(j.Output, j.target) {
 			return platform.ErrOutputChanged
 		}
 		return nil

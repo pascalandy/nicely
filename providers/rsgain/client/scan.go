@@ -139,16 +139,18 @@ func (c Client) measure(ctx context.Context, call provider.Call, mode string, pa
 		if len(paths) == 1 {
 			return Scan{}, &FileError{CodeInvalidAudio, names[0]}
 		}
-		// rsgain does not name the file that it cannot read, so ask for each file alone.
-		for i := range paths {
-			if _, err := c.measure(ctx, call, "s", paths[i:i+1], names[i:i+1], Options{Loudness: o.Loudness}); err != nil {
-				return Scan{}, err
-			}
+		if err := c.blame(ctx, call, paths, names, o); err != nil {
+			return Scan{}, err
 		}
 		return Scan{}, &OutcomeError{ended.Failed()}
 	}
 	scan, missing, ok := parseScan(string(ended.Stdout), paths, o.Album)
 	switch {
+	case missing >= 0 && len(paths) > 1:
+		if err := c.blame(ctx, call, paths, names, o); err != nil {
+			return Scan{}, err
+		}
+		return Scan{}, &OutcomeError{ended.Malformed()}
 	case missing >= 0:
 		return Scan{}, &FileError{CodeInvalidAudio, names[missing]}
 	case !ok:
@@ -157,6 +159,17 @@ func (c Client) measure(ctx context.Context, call provider.Call, mode string, pa
 		return Scan{}, &FileError{CodeSilentAlbum, input}
 	}
 	return scan, nil
+}
+
+// blame measures each file alone and returns the first error. rsgain does not name the file that it cannot
+// read, and two files of a call can have one name.
+func (c Client) blame(ctx context.Context, call provider.Call, paths, names []string, o Options) error {
+	for i := range paths {
+		if _, err := c.measure(ctx, call, "s", paths[i:i+1], names[i:i+1], Options{Loudness: o.Loudness}); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 const scanHeader = "Filename\tLoudness (LUFS)\tGain (dB)\tPeak\t Peak (dB)\tPeak Type\tClipping Adjustment?\n"

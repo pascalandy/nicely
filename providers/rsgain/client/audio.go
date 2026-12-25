@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/binary"
 	"hash"
@@ -113,8 +114,11 @@ func keep(tags map[string][]string, name, value string) {
 	}
 }
 
-// readComments reads a Vorbis comment, which FLAC, Ogg Vorbis, and Opus share.
-func readComments(b []byte, tags map[string][]string) error {
+// blank reports that only padding is left.
+func blank(b []byte) bool { return len(bytes.TrimLeft(b, "\x00")) == 0 }
+
+// readComments reads a Vorbis comment, which FLAC, Ogg Vorbis, and Opus share. It returns the bytes after the comments.
+func readComments(b []byte, tags map[string][]string) ([]byte, error) {
 	next := func() ([]byte, bool) {
 		n, ok := cut(b, 0, 4)
 		if !ok {
@@ -127,20 +131,20 @@ func readComments(b []byte, tags map[string][]string) error {
 		return text, ok
 	}
 	if _, ok := next(); !ok {
-		return errDamaged
+		return nil, errDamaged
 	}
 	n, ok := cut(b, 0, 4)
 	if !ok {
-		return errDamaged
+		return nil, errDamaged
 	}
 	b = b[4:]
 	for range binary.LittleEndian.Uint32(n) {
 		text, ok := next()
 		if !ok {
-			return errDamaged
+			return nil, errDamaged
 		}
 		name, value, _ := strings.Cut(string(text), "=")
 		keep(tags, name, value)
 	}
-	return nil
+	return b, nil
 }

@@ -10,11 +10,13 @@ type chunked struct {
 	outer, format, data string
 	forms               []string
 	order               binary.ByteOrder
+	// minFormat and minData are the smallest sizes of the two chunks.
+	minFormat, minData int
 }
 
 var (
-	wav  = chunked{"RIFF", "fmt ", "data", []string{"WAVE"}, binary.LittleEndian}
-	aiff = chunked{"FORM", "COMM", "SSND", []string{"AIFF", "AIFC"}, binary.BigEndian}
+	wav  = chunked{"RIFF", "fmt ", "data", []string{"WAVE"}, binary.LittleEndian, 16, 1}
+	aiff = chunked{"FORM", "COMM", "SSND", []string{"AIFF", "AIFC"}, binary.BigEndian, 18, 9}
 )
 
 // readChunks checks that each chunk ends inside the file, and keeps the format and the samples.
@@ -43,11 +45,13 @@ func readChunks(b []byte, c chunked) (media, error) {
 			return m, errDamaged
 		}
 		switch {
-		case name == c.format, name == c.data && size > 0:
+		case name == c.format && size >= c.minFormat, name == c.data && size >= c.minData:
 			found[name]++
 			sound.part(body)
 		case strings.EqualFold(name, "ID3 "):
-			readID3(body, m.tags)
+			if err := readID3(body, m.tags); err != nil {
+				return m, err
+			}
 		}
 		// An odd chunk has a pad byte, which some writers leave out at the end.
 		b = b[min(8+size+size%2, len(b)):]

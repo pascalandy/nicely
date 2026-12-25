@@ -112,6 +112,24 @@ func TestScanRefusals(t *testing.T) {
 	}
 }
 
+// TestSameName passes two files with one name. rsgain leaves out the first one and exits 0.
+func TestSameName(t *testing.T) {
+	fake(t, `case "$*" in *a/dup.mp3*) shift 9; [ $# -gt 0 ] || exit 0; set -- custom -s s "$@";; esac`+"\n"+answer)
+	dir := fixtures(t)
+	for _, name := range []string{"a", "b"} {
+		if err := os.Mkdir(dir+"/"+name, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(dir+"/"+name+"/dup.mp3", read(t, dir+"/song.mp3"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	out := run(t, call(t, dir, "rsgain scan", nil, "a/dup.mp3", "b/dup.mp3"))
+	if len(out.Errors) != 1 || out.Errors[0].Code != client.CodeInvalidAudio || !strings.Contains(out.Errors[0].Message, "a/dup.mp3") {
+		t.Fatalf("got %+v", out)
+	}
+}
+
 func TestLockedFile(t *testing.T) {
 	fake(t, answer)
 	dir := fixtures(t)

@@ -27,6 +27,7 @@ func TestChanges(t *testing.T) {
 	}{
 		{"tag a copy", "rsgain tag", flags{"output": "new.mp3"}, []string{"song.mp3"}, "new.mp3", tagged},
 		{"tag in place", "rsgain tag", flags{"force": "true"}, []string{"song.mp3"}, "song.mp3", tagged},
+		{"tag drops the album gain", "rsgain tag", flags{"force": "true"}, []string{"album.mp3"}, "album.mp3", tagged},
 		{"tag through a link and a parent", "rsgain tag", flags{"output": "link/../new.mp3"}, []string{"song.mp3"}, "deep/new.mp3", tagged},
 		{"replace another file", "rsgain untag", flags{"output": "ape.mp3", "force": "true"}, []string{"tagged.mp3"}, "ape.mp3", song},
 		{"untag in place", "rsgain untag", flags{"force": "true"}, []string{"tagged.mp3"}, "tagged.mp3", song},
@@ -106,6 +107,27 @@ func TestInputChangedDuringRun(t *testing.T) {
 	}
 	if !bytes.HasSuffix(read(t, dir+"/song.mp3"), []byte("more\n")) {
 		t.Fatal("the change of the other program is lost")
+	}
+}
+
+// TestOutputChangedDuringRun writes the other output before rsgain measures, when the command only read the input.
+func TestOutputChangedDuringRun(t *testing.T) {
+	for _, old := range []string{"", "old"} {
+		dir := fixtures(t)
+		output := dir + "/new.mp3"
+		if old != "" {
+			if err := os.WriteFile(output, []byte(old), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		fake(t, "echo other > '"+output+"'\n"+answer)
+		out := run(t, call(t, dir, "rsgain tag", flags{"force": "true", "output": "new.mp3"}, "song.mp3"))
+		if v := registry(t).Decide(out); v != (contract.Verdict{Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}) {
+			t.Fatalf("got %+v", out)
+		}
+		if string(read(t, output)) != "other\n" {
+			t.Fatal("the file of the other program is lost")
+		}
 	}
 }
 

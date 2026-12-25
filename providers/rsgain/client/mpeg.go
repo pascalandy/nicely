@@ -22,7 +22,9 @@ func readMPEG(b []byte, layer byte) (media, error) {
 	if start > len(b) {
 		return m, errDamaged
 	}
-	readID3(b[:start], m.tags)
+	if err := readID3(b[:start], m.tags); err != nil {
+		return m, err
+	}
 	audio := bytes.TrimLeft(b[start:], "\x00")
 	// The tags after the audio stay in the digest: rsgain writes only ID3v2 tags.
 	sound := newDigest()
@@ -54,18 +56,19 @@ func readMPEG(b []byte, layer byte) (media, error) {
 		}
 		audio = audio[size:]
 	}
-	if frames == 0 || frames < declared {
+	// The frame that holds the count is not part of it.
+	if frames == 0 || declared >= 0 && frames != declared+1 {
 		return m, errDamaged
 	}
 	return m, nil
 }
 
-// declaredFrames returns the number of frames that the Xing or Info header of a file gives, or 0.
-// The header sits in the first frame, after the side information.
+// declaredFrames returns the number of frames that the Xing or Info header of a file gives, or -1.
+// The header sits in the first frame, after the CRC and the side information.
 func declaredFrames(b []byte, layer byte) int {
 	first, ok := cut(b, 0, mpegFrame(b, layer))
-	if !ok || len(first) < 48 || layer != 1 {
-		return 0
+	if !ok || len(first) < 50 || layer != 1 {
+		return -1
 	}
 	offset := 36
 	switch mono := first[3]>>6 == 3; {
@@ -74,9 +77,12 @@ func declaredFrames(b []byte, layer byte) int {
 	case mono:
 		offset = 13
 	}
+	if first[1]&1 == 0 {
+		offset += 2
+	}
 	name := string(first[offset : offset+4])
 	if name != "Xing" && name != "Info" || first[offset+7]&1 == 0 {
-		return 0
+		return -1
 	}
 	return int(binary.BigEndian.Uint32(first[offset+8:]))
 }
@@ -118,11 +124,23 @@ func synchsafe(b []byte) int {
 	return int(b[0]&0x7f)<<21 | int(b[1]&0x7f)<<14 | int(b[2]&0x7f)<<7 | int(b[3]&0x7f)
 }
 
-// readID3 reads the user text frames of an ID3v2 tag. It stops at a frame that it cannot read.
-func readID3(b []byte, tags map[string][]string) {
+// frameAt reports that a frame, the padding, or the end of an ID3v2 tag starts at a position.
+func frameAt(b []byte, at, letters int) bool {
+	if at >= len(b) || b[at] == 0 {
+		return at <= len(b)
+	}
+	name, ok := cut(b, at, letters)
+	return ok && len(bytes.Trim(name, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")) == 0
+}
+
+// readID3 reads the user text frames of an ID3v2 tag, and refuses a tag whose frames do not fill it.
+func readID3(b []byte, tags map[string][]string) error {
 	size := id3Size(b)
-	if size == 0 || size > len(b) {
-		return
+	if size == 0 {
+		return nil
+	}
+	if size > len(b) || (b[6]|b[7]|b[8]|b[9])&0x80 != 0 {
+		return errDamaged
 	}
 	version, flags := b[3], b[5]
 	b = b[10:size]
@@ -149,10 +167,14 @@ func readID3(b []byte, tags map[string][]string) {
 			n = int(binary.BigEndian.Uint32(b[4:]))
 		default:
 			n = synchsafe(b[4:])
+			// Old versions of iTunes write a plain size here.
+			if plain := int(binary.BigEndian.Uint32(b[4:])); !frameAt(b, head+n, 4) && frameAt(b, head+plain, 4) {
+				n = plain
+			}
 		}
 		text, ok := cut(b, head, n)
-		if !ok {
-			return
+		if !ok || !frameAt(b, 0, len(name)) || !frameAt(b, head+n, len(name)) {
+			return errDamaged
 		}
 		if string(b[:len(name)]) == name && n > 1 {
 			if version == 4 && b[9]&1 != 0 && n > 4 {
@@ -163,6 +185,10 @@ func readID3(b []byte, tags map[string][]string) {
 		}
 		b = b[head+n:]
 	}
+	if len(b) > 0 && b[0] != 0 {
+		return errDamaged
+	}
+	return nil
 }
 
 // id3Text decodes a text of a frame: Latin-1, UTF-16 with or without a byte order mark, or UTF-8.

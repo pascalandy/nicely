@@ -57,7 +57,12 @@ func readOgg(b []byte, head, comment string) (media, error) {
 		}
 		b = b[27+len(sizes)+size:]
 	}
-	if open || flags&4 == 0 || count < 3 {
+	// Opus has two packets before its sound, and Vorbis three.
+	headers := 3
+	if head == "OpusHead" {
+		headers = 2
+	}
+	if open || flags&4 == 0 || count <= headers {
 		return m, errDamaged
 	}
 	sound.part(granule)
@@ -82,7 +87,17 @@ func (m *media) packet(packet []byte, index int, head, comment string, sound dig
 		if !strings.HasPrefix(string(packet), comment) {
 			return errDamaged
 		}
-		return readComments(packet[len(comment):], m.tags)
+		rest, err := readComments(packet[len(comment):], m.tags)
+		// Vorbis ends with a set bit. Opus encoders leave room for later tags.
+		marked := len(rest) > 0 && rest[0]&1 == 1
+		if err != nil || !marked && (head != "OpusHead" || !blank(rest)) || marked && head != "OpusHead" && !blank(rest[1:]) {
+			return errDamaged
+		}
+		return nil
+	case 2:
+		if head != "OpusHead" && !strings.HasPrefix(string(packet), "\x05vorbis") {
+			return errDamaged
+		}
 	}
 	sound.part(packet)
 	return nil

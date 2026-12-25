@@ -52,8 +52,8 @@ func readFLAC(b []byte) (media, error) {
 			sound.part(block)
 			samples = binary.BigEndian.Uint64(block[10:]) & (1<<36 - 1)
 		case 4:
-			if err := readComments(block, m.tags); err != nil {
-				return m, err
+			if rest, err := readComments(block, m.tags); err != nil || len(rest) > 0 {
+				return m, errDamaged
 			}
 		}
 		pos += 4 + size

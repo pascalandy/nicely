@@ -7,6 +7,7 @@ func readMP4(b []byte) (media, error) {
 	m := media{tags: map[string][]string{}}
 	sound, found := newDigest(), map[string]bool{}
 	var movie []byte
+	var stored, needed uint64
 	err := atoms(b, func(name string, body []byte) error {
 		if len(found) == 0 && name != "ftyp" {
 			return errDamaged
@@ -17,6 +18,7 @@ func readMP4(b []byte) (media, error) {
 			return errUnsupported
 		case "mdat":
 			sound.part(body)
+			stored += uint64(len(body))
 		case "moov":
 			movie = body
 		}
@@ -25,7 +27,7 @@ func readMP4(b []byte) (media, error) {
 	if err != nil {
 		return m, err
 	}
-	audio := false
+	audio, chunks := false, 0
 	var walk func(string, []byte) error
 	walk = func(name string, body []byte) error {
 		switch name {
@@ -38,10 +40,14 @@ func readMP4(b []byte) (media, error) {
 			return atoms(body[4:], walk)
 		case "hdlr":
 			audio = audio || len(body) >= 12 && string(body[8:12]) == "soun"
-		case "stco":
-			return chunkOffsets(b, body, 4, sound)
-		case "co64":
-			return chunkOffsets(b, body, 8, sound)
+		case "stco", "co64":
+			chunks++
+			width := map[string]int{"stco": 4, "co64": 8}[name]
+			return chunkOffsets(b, body, width, sound)
+		case "stsz":
+			n, err := sampleBytes(body)
+			needed += n
+			return err
 		case "----":
 			return freeform(body, m.tags)
 		}
@@ -50,7 +56,7 @@ func readMP4(b []byte) (media, error) {
 	if err := atoms(movie, walk); err != nil {
 		return m, err
 	}
-	if !found["mdat"] || !audio {
+	if !audio || chunks == 0 || stored == 0 || needed > stored {
 		return m, errDamaged
 	}
 	m.sound = sound.sum()
@@ -98,7 +104,7 @@ func chunkOffsets(file, table []byte, width int, sound digest) error {
 	}
 	n := int(binary.BigEndian.Uint32(count))
 	offsets, ok := cut(table, 8, n*width)
-	if !ok {
+	if !ok || n == 0 || 8+n*width != len(table) {
 		return errDamaged
 	}
 	for ; len(offsets) > 0; offsets = offsets[width:] {
@@ -112,6 +118,25 @@ func chunkOffsets(file, table []byte, width int, sound digest) error {
 		sound.part(file[off:min(off+16, uint64(len(file)))])
 	}
 	return nil
+}
+
+// sampleBytes adds the sizes of the samples of a track, which the media data must hold.
+func sampleBytes(table []byte) (uint64, error) {
+	head, ok := cut(table, 4, 8)
+	if !ok {
+		return 0, errDamaged
+	}
+	size, count := uint64(binary.BigEndian.Uint32(head)), uint64(binary.BigEndian.Uint32(head[4:]))
+	if size > 0 {
+		return size * count, nil
+	}
+	if uint64(len(table)) != 12+4*count {
+		return 0, errDamaged
+	}
+	for table = table[12:]; len(table) > 0; table = table[4:] {
+		size += uint64(binary.BigEndian.Uint32(table))
+	}
+	return size, nil
 }
 
 // freeform reads one custom tag of iTunes: its name and its value.

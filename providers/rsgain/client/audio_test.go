@@ -146,8 +146,8 @@ func TestID3Text(t *testing.T) {
 		"UTF-16 without mark": frame(4, 2, wide(name+"\x001 dB", false)),
 	} {
 		tags := map[string][]string{}
-		readID3(tag, tags)
-		if got := tags["REPLAYGAIN_TRACK_GAIN"]; len(got) != 1 || got[0] != "1 dB" {
+		err := readID3(tag, tags)
+		if got := tags["REPLAYGAIN_TRACK_GAIN"]; err != nil || len(got) != 1 || got[0] != "1 dB" {
 			t.Errorf("%s: %v", label, tags)
 		}
 	}
