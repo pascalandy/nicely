@@ -1,0 +1,116 @@
+# Intake record for pngquant 3.0.3.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: one executable, pngquant, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/pngquant-version.txt and sources/pngquant-help.txt"
+revision = "3.0.3"
+read = "the version line and the usage"
+
+[[facts]]
+kind = "sourced"
+statement = "Operation: pngquant reduces a PNG to a palette of 2 to 256 colors. --output takes the path of the result for a single input. The help and version flags are upkeep."
+source = "sources/pngquant-help.txt and sources/pngquant-manual.txt"
+revision = "3.0.3"
+read = "the whole option list, DESCRIPTION, and EXAMPLE"
+
+[[facts]]
+kind = "sourced"
+statement = "Duplicate calls: a suffix (--ext), several files, a stream (-), and a replacement of the input (-f --ext .png) run the same conversion with another way to name its files. One call per image with an explicit output gives the same result. The manual calls the replacement of the input unsafe."
+source = "sources/pngquant-manual.txt"
+revision = "3.0.3"
+read = "DESCRIPTION, --ext, --force, and EXAMPLE"
+
+[[facts]]
+kind = "sourced"
+statement = "Quality: --quality min-max takes 0 to 100. pngquant uses the fewest colors that meet max. Below min it saves nothing and exits 99."
+source = "sources/pngquant-manual.txt and sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "--quality, and the section Refusals of a result"
+
+[[facts]]
+kind = "sourced"
+statement = "A single quality of 90 sets the minimum to 81, which no page says. The provider always passes both bounds."
+source = "sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "the call with --quality 90"
+
+[[facts]]
+kind = "sourced"
+statement = "Size: with --skip-if-larger, a result that is too large is not saved, and the exit is 98. The size reduction must also be greater than the quality loss."
+source = "sources/pngquant-manual.txt and sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "--skip-if-larger, and the section Refusals of a result"
+
+[[facts]]
+kind = "sourced"
+statement = "Speed: 1 is the slowest and 11 the fastest. The help gives 4 as the default and the manual gives 3. The default output has the bytes of speed 4."
+source = "sources/pngquant-help.txt, sources/pngquant-manual.txt, and sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "--speed, and the four digests"
+
+[[facts]]
+kind = "sourced"
+statement = "Ranges: 2 to 256 colors, speed 1 to 11, posterize 0 to 4, and dithering 0 to 1. pngquant accepts 0 colors and a dithering level outside its range with exit 0. The provider checks each range before the call."
+source = "sources/pngquant-experiments.txt and sources/pngquant-manual.txt"
+revision = "3.0.3"
+read = "the section Ranges, and --floyd"
+
+[[facts]]
+kind = "sourced"
+statement = "Damaged input: a truncated PNG, a wrong checksum, a text file, and an empty file each exit 25 and save nothing."
+source = "sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "the section Damaged input"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an animated PNG loses all frames but the first, and the exit is 0. The provider refuses an input with an acTL chunk."
+source = "sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "the chunks of apng.png and x-apng.png"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a write to a full disk exits 0. The provider decodes each staged image to its end, and compares its size, palette, and metadata with the request before publication."
+source = "sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "the call on /dev/full"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: --verbose prints 'MSE=30.867 (Q=22)' for the result on stdout, and errors go to stderr. It prints no quality at speeds 10 and 11 without a quality bound. When the image goes to stdout too, the messages come before it and damage it. The provider reads that line only when the image goes to a file, and leaves the quality out when pngquant does not print it."
+source = "sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "the section Reported quality"
+
+[[facts]]
+kind = "sourced"
+statement = "Metadata: --strip removes the optional chunks and is the default on macOS. Without it, pngquant still drops some chunks, such as eXIf and tIME, with exit 0. The provider counts the metadata chunks that stay and those that are lost."
+source = "sources/pngquant-help.txt and sources/pngquant-experiments.txt"
+revision = "3.0.3"
+read = "--strip, and the chunks of chunks.png, x-chunks.png, and x-strip.png"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these flags are not exposed. --transbug moves the transparent color for old readers. --verbose and --quiet select messages. --ordered is another name of --nofs, which equals a dithering level of 0. --output is the output argument. No gap of prompt, self-update, create-repeats, no-finish-check, late-job, rate-limit, out-of-credit, or partial-batch applies to one local conversion."
+
+[[experiments]]
+command = "pngquant --verbose --output x-v.png -- rgba.png"
+result = "exit 0; 'mapped image to new colors...MSE=30.867 (Q=22)' and 'writing 256-color image as x-v.png' on stdout, and nothing on stderr"
+
+[[experiments]]
+command = "pngquant --verbose --quality 90-100 --output x-q.png 4 -- rgba.png"
+result = "exit 99; no output file"
+
+[[experiments]]
+command = "pngquant --verbose --skip-if-larger --output x-s.png -- tiny.png"
+result = "exit 98; no output file"
+
+[[experiments]]
+command = "pngquant --output - -- rgba.png > /dev/full"
+result = "exit 0, although nothing was written"
+
+[[experiments]]
+command = "pngquant --output x-apng.png -- apng.png"
+result = "exit 0; the output holds no acTL, fcTL, or fdAT chunk"

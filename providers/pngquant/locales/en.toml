@@ -1,0 +1,87 @@
+["pngquant.summary"]
+description = "Summary of PNG compression"
+other = "Make local PNG images smaller with pngquant"
+["pngquant.compress"]
+description = "Summary of pngquant compress"
+other = "Write one local PNG as a smaller PNG with at most 256 colors, with some loss"
+["pngquant.input"]
+description = "Input path"
+other = "Path to a local PNG image"
+["pngquant.output"]
+description = "Output path"
+other = "Path for the new PNG file"
+["pngquant.colors"]
+description = "Color limit"
+other = "Largest number of colors, from 2 to 256"
+["pngquant.min-quality"]
+description = "Lowest accepted quality"
+other = "Refuse a result below this quality, from 0 to 100"
+["pngquant.max-quality"]
+description = "Target quality"
+other = "Use the fewest colors that reach this quality, from 0 to 100"
+["pngquant.speed"]
+description = "Speed"
+other = "Speed from 1 (slowest, best) to 11 (fastest, rough)"
+["pngquant.dither"]
+description = "Dithering level"
+other = "Dithering level from 0 (none) to 1 (full)"
+["pngquant.posterize"]
+description = "Dropped color bits"
+other = "Bits to drop from each color channel, from 0 to 4"
+["pngquant.strip"]
+description = "Remove metadata"
+other = "Remove the optional metadata"
+["pngquant.only-if-smaller"]
+description = "Refuse a weak gain"
+other = "Refuse a result whose size gain is not worth its loss of quality"
+["pngquant.force"]
+description = "Replace output"
+other = "Replace an existing regular output file"
+["pngquant.error.conflict"]
+description = "Output changed during the run"
+other = "The output changed while pngquant ran: {{.Path}}"
+["pngquant.hint.conflict"]
+description = "Inspect the output or choose another"
+other = "Inspect the file at the output path, or choose another output path"
+["pngquant.error.image"]
+description = "Input is no complete PNG"
+other = "The file is damaged or is not a PNG image: {{.Path}}"
+["pngquant.hint.image"]
+description = "Provide a PNG"
+other = "Choose a complete PNG file, or convert the image to PNG first"
+["pngquant.error.animated"]
+description = "Input is animated"
+other = "The PNG is animated, and pngquant would keep only its first frame: {{.Path}}"
+["pngquant.hint.animated"]
+description = "Provide a still image"
+other = "Choose a PNG with a single frame"
+["pngquant.error.quality"]
+description = "Result below the minimum quality"
+other = "The result would be below the minimum quality: {{.Path}}"
+["pngquant.hint.quality"]
+description = "Loosen the request"
+other = "Lower --min-quality, or allow more colors with --colors"
+["pngquant.error.size"]
+description = "Result not small enough"
+other = "The result would not be small enough to be worth its loss: {{.Path}}"
+["pngquant.hint.size"]
+description = "Keep the input or loosen the request"
+other = "Keep the original image, lower --max-quality or --colors, or leave out --only-if-smaller"
+["pngquant.error.invalid"]
+description = "Invalid request"
+other = "The input, output, or compression parameters are invalid"
+["pngquant.hint.invalid"]
+description = "Correct the request"
+other = "Use distinct regular files in existing folders, --colors from 2 to 256, --min-quality and --max-quality from 0 to 100 in that order, --speed from 1 to 11, --dither from 0 to 1, and --posterize from 0 to 4"
+["pngquant.error.runtime"]
+description = "PNG compression failed"
+other = "pngquant could not complete the operation"
+["pngquant.hint.runtime"]
+description = "Inspect the input and output folder"
+other = "Check that the input opens in another program and that the output folder is writable"
+["pngquant.text.done"]
+description = "Successful compression output"
+other = "Wrote {{.Output}} with {{.Colors}} colors ({{.Before}} to {{.After}})"
+["pngquant.text.plan"]
+description = "Dry run output"
+other = "Would write {{.Output}} with {{.Colors}} colors ({{.Before}} to {{.After}})"

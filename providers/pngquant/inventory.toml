@@ -1,0 +1,249 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pngquant"
+executable = "pngquant"
+public_name = "pngquant"
+version = "3.0.3"
+
+[[sources]]
+id = "pngquant-help"
+kind = "help"
+revision = "3.0.3"
+sha256 = "20c829cfe023b0509e58d3522974ac16ef125a35f58d8b3dee153f209edd16d0"
+location = "sources/pngquant-help.txt"
+items = ["compress", "colors", "quality-min", "quality-max", "skip-if-larger", "speed", "nofs", "posterize", "strip", "force", "suffix", "stream"]
+
+[[sources]]
+id = "pngquant-manual"
+kind = "manual"
+revision = "3.0.3"
+sha256 = "05b30d1ea58b95bef2d7df8ad2a2ee24f2f7449a5faa71eee34c8ac58b15fe1b"
+location = "sources/pngquant-manual.txt"
+items = ["floyd", "example-colors", "in-place", "batch", "show-help", "show-version"]
+
+[[jobs]]
+id = "compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "suffix"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "stream"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "in-place"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "compress"
+source_id = "pngquant-help"
+kind = "operation"
+source = "pngquant"
+flags = []
+target = "result"
+job = "compress"
+
+[[coverage]]
+id = "colors"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["16"]
+target = "parameter"
+job = "compress"
+name = "colors"
+assertion = "compress-colors"
+
+[[coverage]]
+id = "quality-min"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--quality", "20-100"]
+target = "parameter"
+job = "compress"
+name = "min-quality"
+assertion = "compress-min-quality"
+
+[[coverage]]
+id = "quality-max"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--quality", "0-10"]
+target = "parameter"
+job = "compress"
+name = "max-quality"
+assertion = "compress-max-quality"
+
+[[coverage]]
+id = "skip-if-larger"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--skip-if-larger"]
+target = "parameter"
+job = "compress"
+name = "only-if-smaller"
+assertion = "compress-only-if-smaller"
+
+[[coverage]]
+id = "speed"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--speed", "1"]
+target = "parameter"
+job = "compress"
+name = "speed"
+assertion = "compress-speed"
+
+[[coverage]]
+id = "nofs"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--nofs"]
+target = "parameter"
+job = "compress"
+name = "dither"
+assertion = "compress-dither-off"
+
+[[coverage]]
+id = "posterize"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--posterize", "4"]
+target = "parameter"
+job = "compress"
+name = "posterize"
+assertion = "compress-posterize"
+
+[[coverage]]
+id = "strip"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--strip"]
+target = "parameter"
+job = "compress"
+name = "strip"
+assertion = "compress-strip"
+
+[[coverage]]
+id = "force"
+source_id = "pngquant-help"
+kind = "flag"
+source = "pngquant"
+flags = ["--force"]
+target = "parameter"
+job = "compress"
+name = "force"
+assertion = "compress-force"
+
+[[coverage]]
+id = "suffix"
+source_id = "pngquant-help"
+kind = "operation"
+source = "pngquant"
+flags = ["--ext"]
+target = "exclusion"
+job = "suffix"
+
+[[coverage]]
+id = "stream"
+source_id = "pngquant-help"
+kind = "operation"
+source = "pngquant"
+flags = ["-"]
+target = "exclusion"
+job = "stream"
+
+[[coverage]]
+id = "floyd"
+source_id = "pngquant-manual"
+kind = "flag"
+source = "pngquant"
+flags = ["--floyd=0.5"]
+target = "parameter"
+job = "compress"
+name = "dither"
+assertion = "compress-dither"
+
+[[coverage]]
+id = "example-colors"
+source_id = "pngquant-manual"
+kind = "example"
+source = "pngquant"
+flags = ["64"]
+target = "variant"
+job = "compress"
+name = "colors-64"
+assertion = "compress-64-colors"
+
+[[coverage]]
+id = "in-place"
+source_id = "pngquant-manual"
+kind = "example"
+source = "pngquant"
+flags = ["-f", "--ext", ".png", "--quality", "70-95"]
+target = "exclusion"
+job = "in-place"
+
+[[coverage]]
+id = "batch"
+source_id = "pngquant-manual"
+kind = "operation"
+source = "pngquant"
+flags = ["file", "file"]
+target = "exclusion"
+job = "batch"
+
+[[coverage]]
+id = "show-help"
+source_id = "pngquant-manual"
+kind = "operation"
+source = "pngquant"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "pngquant-manual"
+kind = "operation"
+source = "pngquant"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

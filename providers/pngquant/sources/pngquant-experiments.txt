@@ -1,0 +1,160 @@
+# pngquant 3.0.3. rgba.png is a 48x32 RGBA gradient of 5070 bytes. The 'selecting colors' progress lines are removed. Each call shows stdout and stderr together, except in the section Streams.
+
+## Damaged input
+$ pngquant --verbose --output x-noiend.png -- noiend.png
+noiend.png:
+  error: Read error (libpng failed)
+  error: cannot decode image noiend.png
+There were errors quantizing 1 file out of a total of 1 file.
+exit 25
+$ pngquant --verbose --output x-cut.png -- cut.png
+cut.png:
+  error: bad adaptive filter value (libpng failed)
+  error: cannot decode image cut.png
+There were errors quantizing 1 file out of a total of 1 file.
+exit 25
+$ pngquant --verbose --output x-crc.png -- crc.png
+crc.png:
+  error: IDAT: incorrect data check (libpng failed)
+  error: cannot decode image crc.png
+There were errors quantizing 1 file out of a total of 1 file.
+exit 25
+$ pngquant --verbose --output x-text.png -- text.png
+text.png:
+  error: Not a PNG file (libpng failed)
+  error: cannot decode image text.png
+There were errors quantizing 1 file out of a total of 1 file.
+exit 25
+$ pngquant --verbose --output x-empty.png -- empty.png
+empty.png:
+  error: Read error (libpng failed)
+  error: cannot decode image empty.png
+There were errors quantizing 1 file out of a total of 1 file.
+exit 25
+$ pngquant --output x-none.png -- nope.png
+  error: cannot open nope.png for reading
+exit 2
+
+## Refusals of a result
+$ pngquant --verbose --quality 90-100 --output x-q.png 4 -- rgba.png
+rgba.png:
+  read 5KB file
+  made histogram...1505 colors found
+  moving colormap towards local minimum
+  image degradation MSE=1052.394 (Q=0) exceeded limit of 2.938 (90)
+Skipped 1 file out of a total of 1 file.
+exit 99
+$ pngquant --verbose --skip-if-larger --output x-s.png -- tiny.png
+tiny.png:
+  read 1KB file
+  made histogram...2 colors found
+  mapped image to new colors...MSE=0.000 (Q=100)
+  writing 2-color image as x-s.png
+  file exceeded expected size of 0KB
+Skipped 1 file out of a total of 1 file.
+exit 98
+ls: cannot access 'x-*.png': No such file or directory
+
+## Ranges
+$ pngquant --output x-1.png 1 -- rgba.png
+Number of colors must be between 2 and 256.
+exit 4
+$ pngquant --output x-257.png 257 -- rgba.png
+Number of colors must be between 2 and 256.
+exit 4
+$ pngquant --output x-0.png 0 -- rgba.png
+exit 0
+$ pngquant --speed 0 --output x-sp.png -- rgba.png
+Speed should be between 1 (slow) and 11 (fast).
+exit 4
+$ pngquant --speed 12 --output x-sp.png -- rgba.png
+Speed should be between 1 (slow) and 11 (fast).
+exit 4
+$ pngquant --posterize 5 --output x-po.png -- rgba.png
+Posterization should be number of bits in range 0-4.
+exit 4
+$ pngquant --quality 90-30 --output x-qu.png -- rgba.png
+Quality value(s) must be numbers in range 0-100.
+exit 4
+$ pngquant --quality 101 --output x-qu.png -- rgba.png
+Quality value(s) must be numbers in range 0-100.
+exit 4
+$ pngquant --floyd=2 --output x-fl2.png -- rgba.png
+exit 0
+$ pngquant --floyd=-1 --output x-fl1.png -- rgba.png
+exit 0
+
+## Reported quality
+$ pngquant --verbose --output x-v.png -- rgba.png
+rgba.png:
+  read 5KB file
+  made histogram...1505 colors found
+  moving colormap towards local minimum
+  eliminated opaque tRNS-chunk entries...79 entries transparent
+  mapped image to new colors...MSE=30.867 (Q=22)
+  writing 256-color image as x-v.png
+Quantized 1 image.
+exit 0
+$ pngquant --verbose --speed 10 --output x-v10.png 16 -- rgba.png
+rgba.png:
+  read 5KB file
+  made histogram...1505 colors found
+  eliminated opaque tRNS-chunk entries...5 entries transparent
+  writing 16-color image as x-v10.png
+Quantized 1 image.
+exit 0
+$ pngquant --verbose --quality 90 --output x-v90.png -- rgba.png
+rgba.png:
+  read 5KB file
+  made histogram...1505 colors found
+  moving colormap towards local minimum
+  image degradation MSE=30.867 (Q=22) exceeded limit of 5.763 (81)
+Skipped 1 file out of a total of 1 file.
+exit 99
+
+## Default speed, and repeated runs
+$ pngquant --speed 3 --output x-d3.png 16 -- rgba.png
+exit 0
+$ pngquant --speed 4 --output x-d4.png 16 -- rgba.png
+exit 0
+$ pngquant --output x-d.png 16 -- rgba.png
+exit 0
+$ pngquant --output x-d2.png 16 -- rgba.png
+exit 0
+61947bc3a8245e4e4664a14448af1c5d25712303551532a0c8872aaa0a26bd6f  x-d3.png
+c6a36f6a6bf2c1210cc26da70c980f326543077c3a23eb6249019db77846d485  x-d4.png
+c6a36f6a6bf2c1210cc26da70c980f326543077c3a23eb6249019db77846d485  x-d.png
+c6a36f6a6bf2c1210cc26da70c980f326543077c3a23eb6249019db77846d485  x-d2.png
+
+## An animated PNG of two frames, and metadata
+$ pngquant --output x-apng.png -- apng.png
+exit 0
+$ pngquant --output x-chunks.png -- chunks.png
+exit 0
+$ pngquant --strip --output x-strip.png -- chunks.png
+exit 0
+apng.png IHDR:13 acTL:8 fcTL:26 IDAT:5013 fcTL:26 fdAT:5017 IEND:0 rest=0
+x-apng.png IHDR:13 PLTE:768 tRNS:79 IDAT:1079 IEND:0 rest=0
+chunks.png IHDR:13 gAMA:4 sRGB:1 pHYs:9 tIME:7 eXIf:14 IDAT:5013 tEXt:9 IEND:0 rest=0
+x-chunks.png IHDR:13 pHYs:9 sRGB:1 gAMA:4 PLTE:768 tRNS:79 IDAT:1079 IEND:0 rest=0
+x-strip.png IHDR:13 sRGB:1 gAMA:4 PLTE:768 tRNS:79 IDAT:1079 IEND:0 rest=0
+
+## Exit 0 on a full disk
+$ pngquant --output - -- rgba.png > /dev/full
+exit 0
+
+## Occupied output
+$ pngquant --output x-v.png -- rgba.png
+  error: 'x-v.png' exists; not overwriting
+exit 15
+
+## Streams
+$ pngquant --verbose --output y.png -- rgba.png >y.out 2>y.err; wc -c y.out y.err
+369 y.out
+  0 y.err
+369 total
+$ pngquant --verbose --output - -- rgba.png 2>/dev/null | head -2
+rgba.png:
+  read 5KB file
+$ pngquant --output - -- rgba.png | cmp - y.png
+exit 0

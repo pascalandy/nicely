@@ -1,0 +1,4 @@
+$ pngquant --version
+3.0.3
+$ pacman -Q pngquant
+pngquant 3.0.3-3

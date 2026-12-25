@@ -1,0 +1,70 @@
+format_version = 1
+contract_version = 1
+domain = "pngquant"
+
+[programs.pngquant]
+version = "3.0.3"
+probe = ["--version"]
+install = { brew = ["brew", "install", "pngquant"], pacman = ["sudo", "pacman", "-S", "pngquant"] }
+
+[[errors]]
+code = "PNGQUANT_OUTPUT_CONFLICT"
+exit = 1
+commands = ["pngquant compress"]
+modes = ["run"]
+
+[[errors]]
+code = "PNGQUANT_INVALID_IMAGE"
+exit = 2
+commands = ["pngquant compress"]
+
+[[errors]]
+code = "PNGQUANT_ANIMATED"
+exit = 2
+commands = ["pngquant compress"]
+
+[[errors]]
+code = "PNGQUANT_QUALITY_TOO_LOW"
+exit = 2
+commands = ["pngquant compress"]
+
+[[errors]]
+code = "PNGQUANT_NOT_SMALLER"
+exit = 2
+commands = ["pngquant compress"]
+
+[[commands]]
+path = "pngquant"
+summary = "pngquant.summary"
+
+[[commands]]
+path = "pngquant compress"
+summary = "pngquant.compress"
+examples = ["ncly pngquant compress logo.png logo-small.png --dry-run", "ncly pngquant compress logo.png logo-small.png --min-quality 70 --max-quality 95 --only-if-smaller", "ncly pngquant compress icon.png icon-small.png --colors 64 --strip"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pngquant"] }
+args = [{ name = "input", required = true, summary = "pngquant.input" }, { name = "output", required = true, summary = "pngquant.output" }]
+flags = [
+  { name = "colors", shorthand = "c", value = "count", type = "integer", default = 256, summary = "pngquant.colors" },
+  { name = "min-quality", value = "number", type = "integer", summary = "pngquant.min-quality" },
+  { name = "max-quality", value = "number", type = "integer", summary = "pngquant.max-quality" },
+  { name = "speed", shorthand = "s", value = "number", type = "integer", default = 4, summary = "pngquant.speed" },
+  { name = "dither", value = "number", type = "number", default = 1, summary = "pngquant.dither" },
+  { name = "posterize", value = "bits", type = "integer", default = 0, summary = "pngquant.posterize" },
+  { name = "strip", summary = "pngquant.strip" },
+  { name = "only-if-smaller", summary = "pngquant.only-if-smaller" },
+  { name = "force", summary = "pngquant.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "input_bytes", "width", "height", "colors", "metadata_chunks", "metadata_dropped", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, input_bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 1, maximum = 256 }, metadata_chunks = { type = "integer", minimum = 0 }, metadata_dropped = { type = "integer", minimum = 0 }, bytes_written = { type = "integer", minimum = 1 }, quality = { type = "integer", minimum = 0, maximum = 100 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "input_bytes", "width", "height", "colors", "metadata_chunks", "metadata_dropped", "expected_bytes", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, input_bytes = { type = "integer", minimum = 1 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, colors = { type = "integer", minimum = 1, maximum = 256 }, metadata_chunks = { type = "integer", minimum = 0 }, metadata_dropped = { type = "integer", minimum = 0 }, expected_bytes = { type = "integer", minimum = 1 }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

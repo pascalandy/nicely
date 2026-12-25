@@ -344,8 +344,10 @@ command = "sudo pacman -S gifski"
 [tool.pngquant]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 18,734"
-status = "candidate"
+evidence = "brew 18,734; provider: `ncly pngquant`"
+status = "distilled"
+provider = "pngquant"
+access = "open"
 
 [tool.pngquant.install.macos]
 with = "brew"
