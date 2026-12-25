@@ -73,6 +73,7 @@ Each part has one owner: one package and one spec section.
 | 2 | Interactive parts | The shared styles, forms, and screens | `sdk/tui/` | [dev-preferences.md](dev-preferences.md#decide-the-look-with-a-published-mockup) |
 | 1 | Contract | Answer, answer check, error registry, exit codes, modes, declarations, manifests, and streams | `sdk/contract/` | [contract.md](contract.md) |
 | 0 | Platform | Durable writes, verified file publication, locks and process tree. [COR-629](../ideas.md#core-ideas) would add the OS trash | `sdk/platform/` | [Publication](contract/publication.md#one-local-file), [Record format](contract/record-format.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
+| 0 | PDF check | The structure of a PDF that a provider wrote, before its publication | `sdk/pdf/` | [Publication](contract/publication.md#one-local-file) |
 | 0 | Keychain | Keys in the OS keychain, which reach a provider only through grants, and the time limit of each keychain call | `internal/keychain/` | [Keys](contract/keys.md), [Programs that ncly runs](contract/programs-that-ncly-runs.md) |
 
 A later shared service starts in `sdk/`. Core keeps in `internal/` only what a provider never runs: the host, core's commands and catalog, and the keychain. [The rolling-wave plan](../../plan/01-project.md) records when each implementation arrives.

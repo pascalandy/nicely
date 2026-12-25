@@ -39,6 +39,7 @@ return saved(destination, size)
 ```
 
 Supply `produce(path string) error` and `verify(r io.Reader) error` for the format.
+For a PDF, call `pdf.Verify` of `sdk/pdf` in `verify`. Never write another PDF check.
 Consume every byte. Decode the whole file and check any trailing bytes against the format. Compare the promised values with the source, including lengths and counts.
 Reject a truncated payload even when the header matches and the tool exits zero.
 Handle `errors.Is(err, fs.ErrExist)` after publication attempts just as in the initial check.

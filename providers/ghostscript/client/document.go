@@ -7,6 +7,7 @@ import (
 	"slices"
 	"unicode/utf8"
 
+	"github.com/pascalandy/nicely/sdk/pdf"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -82,7 +83,7 @@ func (c Client) Rewrite(ctx context.Context, call provider.Call, req RewriteRequ
 			if err != nil {
 				return err
 			}
-			if err := verifyPDF(data); err != nil {
+			if err := pdf.Verify(data); err != nil {
 				return &OutputInvalidError{Path: req.Output, Detail: err.Error()}
 			}
 			return nil

@@ -1,4 +1,4 @@
-package client
+package pdf
 
 import (
 	"bytes"
@@ -11,14 +11,14 @@ import (
 )
 
 var (
-	pdfRefLengthInd = regexp.MustCompile(`/Length\s+(\d+)\s+(\d+)\s+R`)
-	pdfRefLengthDir = regexp.MustCompile(`/Length\s+(\d+)(?:\s|/|>|$)`)
-	pdfFilterFlate  = regexp.MustCompile(`/Filter\s*/FlateDecode(?:\s|/|>|$)`)
-	pdfRefObjStmN   = regexp.MustCompile(`/N\s+(\d+)`)
-	pdfRefObjStmFst = regexp.MustCompile(`/First\s+(\d+)`)
+	refLengthInd = regexp.MustCompile(`/Length\s+(\d+)\s+(\d+)\s+R`)
+	refLengthDir = regexp.MustCompile(`/Length\s+(\d+)(?:\s|/|>|$)`)
+	filterFlate  = regexp.MustCompile(`/Filter\s*/FlateDecode(?:\s|/|>|$)`)
+	refObjStmN   = regexp.MustCompile(`/N\s+(\d+)`)
+	refObjStmFst = regexp.MustCompile(`/First\s+(\d+)`)
 )
 
-func readPDFObjectBody(data []byte, stop int, key pdfObjKey, off int) ([]byte, error) {
+func readObjectBody(data []byte, stop int, key objKey, off int) ([]byte, error) {
 	prefix := fmt.Sprintf("%d %d obj", key.num, key.gen)
 	chunk := data[off:stop]
 	if !bytes.HasPrefix(chunk, []byte(prefix)) {
@@ -35,7 +35,7 @@ func readPDFObjectBody(data []byte, stop int, key pdfObjKey, off int) ([]byte, e
 	return afterHdr[:endIdx], nil
 }
 
-func findPDFStreamStart(body []byte) (int, int, bool) {
+func findStreamStart(body []byte) (int, int, bool) {
 	search := body
 	base := 0
 	for {
@@ -59,13 +59,13 @@ func findPDFStreamStart(body []byte) (int, int, bool) {
 	}
 }
 
-type pdfStmEntry struct {
+type stmEntry struct {
 	num  int
 	body []byte
 }
 
-func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []byte) ([]pdfStmEntry, error) {
-	dictEnd, payloadStart, hasStream := findPDFStreamStart(body)
+func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byte) ([]stmEntry, error) {
+	dictEnd, payloadStart, hasStream := findStreamStart(body)
 	if !hasStream {
 		return nil, fmt.Errorf("PDF ObjStm missing stream")
 	}
@@ -76,7 +76,7 @@ func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []
 	}
 	dict := string(body[:dictEnd])
 	raw := afterStream[:endStream]
-	wantLen, err := resolvePDFLength(data, stop, objs, nil, dict)
+	wantLen, err := resolveLength(data, stop, objs, nil, dict)
 	if err != nil {
 		return nil, err
 	}
@@ -84,7 +84,7 @@ func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []
 		return nil, fmt.Errorf("PDF ObjStm length mismatch")
 	}
 	payload := raw[:wantLen]
-	if pdfFilterFlate.MatchString(dict) {
+	if filterFlate.MatchString(dict) {
 		zr, err := zlib.NewReader(bytes.NewReader(payload))
 		if err != nil {
 			return nil, fmt.Errorf("PDF ObjStm flate invalid: %w", err)
@@ -96,8 +96,8 @@ func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []
 		}
 		payload = decoded
 	}
-	nm := pdfRefObjStmN.FindStringSubmatch(dict)
-	fm := pdfRefObjStmFst.FindStringSubmatch(dict)
+	nm := refObjStmN.FindStringSubmatch(dict)
+	fm := refObjStmFst.FindStringSubmatch(dict)
 	if len(nm) != 2 || len(fm) != 2 {
 		return nil, fmt.Errorf("PDF ObjStm missing /N or /First")
 	}
@@ -121,7 +121,7 @@ func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []
 		}
 		nums[i], offs[i] = num, off
 	}
-	out := make([]pdfStmEntry, nObjs)
+	out := make([]stmEntry, nObjs)
 	for i := range nObjs {
 		start := first + offs[i]
 		end := len(payload)
@@ -131,13 +131,13 @@ func extractObjStmObjects(data []byte, stop int, objs map[pdfObjKey]int, body []
 		if end < start {
 			return nil, fmt.Errorf("PDF ObjStm offsets out of order")
 		}
-		out[i] = pdfStmEntry{num: nums[i], body: payload[start:end]}
+		out[i] = stmEntry{num: nums[i], body: payload[start:end]}
 	}
 	return out, nil
 }
 
-func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, compressed map[int][]byte, key pdfObjKey, body []byte) error {
-	dictEnd, payloadStart, hasStream := findPDFStreamStart(body)
+func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int][]byte, key objKey, body []byte) error {
+	dictEnd, payloadStart, hasStream := findStreamStart(body)
 	if !hasStream {
 		return nil
 	}
@@ -148,7 +148,7 @@ func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, compre
 	}
 	raw := afterStream[:endStream]
 	dict := string(body[:dictEnd])
-	declaredLen, err := resolvePDFLength(data, stop, objs, compressed, dict)
+	declaredLen, err := resolveLength(data, stop, objs, compressed, dict)
 	if err != nil {
 		return err
 	}
@@ -156,7 +156,7 @@ func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, compre
 		return fmt.Errorf("PDF object %d stream length %d does not match /Length %d", key.num, len(raw), declaredLen)
 	}
 	payload := raw[:declaredLen]
-	if pdfFilterFlate.MatchString(dict) && !strings.Contains(dict, "/DecodeParms") {
+	if filterFlate.MatchString(dict) && !strings.Contains(dict, "/DecodeParms") {
 		zr, err := zlib.NewReader(bytes.NewReader(payload))
 		if err != nil {
 			return fmt.Errorf("PDF object %d flate stream invalid: %w", key.num, err)
@@ -170,11 +170,11 @@ func verifyPDFObjectStream(data []byte, stop int, objs map[pdfObjKey]int, compre
 	return nil
 }
 
-func resolvePDFLength(data []byte, stop int, objs map[pdfObjKey]int, compressed map[int][]byte, dict string) (int, error) {
-	if ind, err := parsePDFRef(pdfRefLengthInd, dict, "/Length"); err == nil {
+func resolveLength(data []byte, stop int, objs map[objKey]int, compressed map[int][]byte, dict string) (int, error) {
+	if ind, err := parseRef(refLengthInd, dict, "/Length"); err == nil {
 		var lenBody []byte
 		if off, ok := objs[ind]; ok {
-			b, err := readPDFObjectBody(data, stop, ind, off)
+			b, err := readObjectBody(data, stop, ind, off)
 			if err != nil {
 				return 0, err
 			}
@@ -194,7 +194,7 @@ func resolvePDFLength(data []byte, stop int, objs map[pdfObjKey]int, compressed 
 		}
 		return n, nil
 	}
-	if m := pdfRefLengthDir.FindStringSubmatch(dict); len(m) == 2 {
+	if m := refLengthDir.FindStringSubmatch(dict); len(m) == 2 {
 		n, err := strconv.Atoi(m[1])
 		if err != nil || n < 0 {
 			return 0, fmt.Errorf("PDF direct /Length invalid")

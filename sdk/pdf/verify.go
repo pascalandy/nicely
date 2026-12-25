@@ -1,4 +1,10 @@
-package client
+// Package pdf verifies the structure of a PDF that a provider wrote, before
+// the provider publishes it. Every provider that writes a PDF calls Verify, so
+// a defect that one provider taught this check is refused for all of them.
+//
+// Verify reads the bytes alone. It runs no other tool, renders no page, and
+// does not judge the text or the image of a page.
+package pdf
 
 import (
 	"bytes"
@@ -9,24 +15,33 @@ import (
 )
 
 var (
-	pdfTypeCatalog = regexp.MustCompile(`/Type\s*/Catalog(?:\s|/|<|>|\[|\]|$)`)
-	pdfTypePages   = regexp.MustCompile(`/Type\s*/Pages(?:\s|/|<|>|\[|\]|$)`)
-	pdfTypePage    = regexp.MustCompile(`/Type\s*/Page(?:\s|/|<|>|\[|\]|$)`)
-	pdfTypeObjStm  = regexp.MustCompile(`/Type\s*/ObjStm(?:\s|/|<|>|\[|\]|$)`)
-	pdfMediaBox    = regexp.MustCompile(`/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]`)
-	pdfRefSize     = regexp.MustCompile(`/Size\s+(\d+)`)
-	pdfRefRoot     = regexp.MustCompile(`/Root\s+(\d+)\s+(\d+)\s+R`)
-	pdfRefPages    = regexp.MustCompile(`/Pages\s+(\d+)\s+(\d+)\s+R`)
-	pdfRefCount    = regexp.MustCompile(`/Count\s+(\d+)`)
-	pdfRefKids     = regexp.MustCompile(`/Kids\s*\[([^\]]+)\]`)
-	pdfRefContents = regexp.MustCompile(`/Contents\s+(\d+)\s+(\d+)\s+R`)
-	pdfRefAny      = regexp.MustCompile(`(\d+)\s+(\d+)\s+R`)
+	typeCatalog = regexp.MustCompile(`/Type\s*/Catalog(?:\s|/|<|>|\[|\]|$)`)
+	typePages   = regexp.MustCompile(`/Type\s*/Pages(?:\s|/|<|>|\[|\]|$)`)
+	typePage    = regexp.MustCompile(`/Type\s*/Page(?:\s|/|<|>|\[|\]|$)`)
+	typeObjStm  = regexp.MustCompile(`/Type\s*/ObjStm(?:\s|/|<|>|\[|\]|$)`)
+	mediaBox    = regexp.MustCompile(`/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]`)
+	refSize     = regexp.MustCompile(`/Size\s+(\d+)`)
+	refRoot     = regexp.MustCompile(`/Root\s+(\d+)\s+(\d+)\s+R`)
+	refPages    = regexp.MustCompile(`/Pages\s+(\d+)\s+(\d+)\s+R`)
+	refCount    = regexp.MustCompile(`/Count\s+(\d+)`)
+	refKids     = regexp.MustCompile(`/Kids\s*\[([^\]]+)\]`)
+	refContents = regexp.MustCompile(`/Contents\s+(\d+)\s+(\d+)\s+R`)
+	refAny      = regexp.MustCompile(`(\d+)\s+(\d+)\s+R`)
 )
 
-type pdfObjKey struct{ num, gen int }
+type objKey struct{ num, gen int }
 
-// verifyPDF validates classic xref tables or PDF 1.5+ XRef streams and the reachable page tree.
-func verifyPDF(data []byte) error {
+// Verify returns an error when data is no complete PDF. It checks these parts:
+//
+//   - the header, the end marker, and the cross-reference table or stream
+//   - each object of that table, with the length of its stream
+//   - the bytes of a Flate stream, unless the stream declares decode parameters
+//   - the page tree, from the root to at least one page with a media box
+//
+// It also refuses a complete PDF whose catalog or pages lie in an object
+// stream. Ghostscript and Tesseract never write one. A provider whose tool
+// does needs this check to read them there first.
+func Verify(data []byte) error {
 	trimmed := bytes.TrimRight(data, " \r\n\t")
 	if !bytes.HasPrefix(data, []byte("%PDF-")) || !bytes.HasSuffix(trimmed, []byte("%%EOF")) {
 		return fmt.Errorf("PDF lacks header or EOF trailer")
@@ -41,9 +56,9 @@ func verifyPDF(data []byte) error {
 		return fmt.Errorf("PDF startxref offset is out of bounds")
 	}
 	var (
-		objs     map[pdfObjKey]int
-		objStms  map[int]pdfCompRef
-		rootKey  pdfObjKey
+		objs     map[objKey]int
+		objStms  map[int]compRef
+		rootKey  objKey
 		bodyStop = xrefOff
 	)
 	if bytes.HasPrefix(data[xrefOff:], []byte("xref")) {
@@ -59,18 +74,18 @@ func verifyPDF(data []byte) error {
 		bodyStop = sxIdx
 	}
 	compressed := make(map[int][]byte)
-	stmEntries := make(map[int][]pdfStmEntry)
+	stmEntries := make(map[int][]stmEntry)
 	for _, ref := range objStms {
 		if _, done := stmEntries[ref.stmNum]; done {
 			continue
 		}
-		stmKey := pdfObjKey{num: ref.stmNum, gen: 0}
+		stmKey := objKey{num: ref.stmNum, gen: 0}
 		off, ok := objs[stmKey]
 		if !ok {
 			return fmt.Errorf("PDF object stream %d missing from xref", ref.stmNum)
 		}
-		body, err := readPDFObjectBody(data, bodyStop, stmKey, off)
-		if err != nil || !pdfTypeObjStm.Match(body) {
+		body, err := readObjectBody(data, bodyStop, stmKey, off)
+		if err != nil || !typeObjStm.Match(body) {
 			return fmt.Errorf("PDF object %d is not a valid ObjStm", ref.stmNum)
 		}
 		entries, err := extractObjStmObjects(data, bodyStop, objs, body)
@@ -87,19 +102,19 @@ func verifyPDF(data []byte) error {
 		compressed[objNum] = entries[ref.idx].body
 	}
 	for key, off := range objs {
-		body, err := readPDFObjectBody(data, bodyStop, key, off)
+		body, err := readObjectBody(data, bodyStop, key, off)
 		if err != nil {
 			return err
 		}
-		if err := verifyPDFObjectStream(data, bodyStop, objs, compressed, key, body); err != nil {
+		if err := verifyStream(data, bodyStop, objs, compressed, key, body); err != nil {
 			return err
 		}
 	}
-	return verifyPDFPageTree(data, bodyStop, objs, rootKey)
+	return verifyPageTree(data, bodyStop, objs, rootKey)
 }
 
-func checkPDFSize(dict string, totalEntries int) error {
-	m := pdfRefSize.FindStringSubmatch(dict)
+func checkSize(dict string, totalEntries int) error {
+	m := refSize.FindStringSubmatch(dict)
 	if len(m) != 2 {
 		return fmt.Errorf("PDF trailer missing /Size")
 	}
@@ -110,21 +125,21 @@ func checkPDFSize(dict string, totalEntries int) error {
 	return nil
 }
 
-func parsePDFRef(re *regexp.Regexp, src, label string) (pdfObjKey, error) {
+func parseRef(re *regexp.Regexp, src, label string) (objKey, error) {
 	m := re.FindStringSubmatch(src)
 	if len(m) != 3 {
-		return pdfObjKey{}, fmt.Errorf("PDF missing %s reference", label)
+		return objKey{}, fmt.Errorf("PDF missing %s reference", label)
 	}
 	num, err1 := strconv.Atoi(m[1])
 	gen, err2 := strconv.Atoi(m[2])
 	if err1 != nil || err2 != nil {
-		return pdfObjKey{}, fmt.Errorf("PDF invalid %s reference", label)
+		return objKey{}, fmt.Errorf("PDF invalid %s reference", label)
 	}
-	return pdfObjKey{num: num, gen: gen}, nil
+	return objKey{num: num, gen: gen}, nil
 }
 
 func hasValidMediaBox(objStr string) bool {
-	m := pdfMediaBox.FindStringSubmatch(objStr)
+	m := mediaBox.FindStringSubmatch(objStr)
 	if len(m) != 5 {
 		return false
 	}
@@ -135,25 +150,25 @@ func hasValidMediaBox(objStr string) bool {
 	return e0 == nil && e1 == nil && e2 == nil && e3 == nil && x1 > x0 && y1 > y0
 }
 
-func verifyPDFPageTree(data []byte, stop int, objs map[pdfObjKey]int, rootKey pdfObjKey) error {
+func verifyPageTree(data []byte, stop int, objs map[objKey]int, rootKey objKey) error {
 	rootOff, ok := objs[rootKey]
 	if !ok {
 		return fmt.Errorf("PDF /Root missing from xref")
 	}
-	rootBody, err := readPDFObjectBody(data, stop, rootKey, rootOff)
+	rootBody, err := readObjectBody(data, stop, rootKey, rootOff)
 	if err != nil {
 		return err
 	}
 	rootStr := string(rootBody)
-	if !pdfTypeCatalog.MatchString(rootStr) {
+	if !typeCatalog.MatchString(rootStr) {
 		return fmt.Errorf("PDF /Root missing /Type /Catalog")
 	}
-	pagesKey, err := parsePDFRef(pdfRefPages, rootStr, "/Pages")
+	pagesKey, err := parseRef(refPages, rootStr, "/Pages")
 	if err != nil {
 		return err
 	}
-	visited := make(map[pdfObjKey]bool)
-	leafCount, err := walkPDFPages(data, stop, objs, pagesKey, false, visited)
+	visited := make(map[objKey]bool)
+	leafCount, err := walkPages(data, stop, objs, pagesKey, false, visited)
 	if err != nil {
 		return err
 	}
@@ -163,7 +178,7 @@ func verifyPDFPageTree(data []byte, stop int, objs map[pdfObjKey]int, rootKey pd
 	return nil
 }
 
-func walkPDFPages(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, inheritedBox bool, visited map[pdfObjKey]bool) (int, error) {
+func walkPages(data []byte, stop int, objs map[objKey]int, key objKey, inheritedBox bool, visited map[objKey]bool) (int, error) {
 	if visited[key] {
 		return 0, fmt.Errorf("PDF page tree contains a cycle")
 	}
@@ -172,15 +187,15 @@ func walkPDFPages(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, 
 	if !ok {
 		return 0, fmt.Errorf("PDF page-tree object %d missing from xref", key.num)
 	}
-	body, err := readPDFObjectBody(data, stop, key, off)
+	body, err := readObjectBody(data, stop, key, off)
 	if err != nil {
 		return 0, err
 	}
 	s := string(body)
 	hasBox := inheritedBox || hasValidMediaBox(s)
 	switch {
-	case pdfTypePages.MatchString(s):
-		cntMatch := pdfRefCount.FindStringSubmatch(s)
+	case typePages.MatchString(s):
+		cntMatch := refCount.FindStringSubmatch(s)
 		if len(cntMatch) != 2 {
 			return 0, fmt.Errorf("PDF /Pages missing /Count")
 		}
@@ -188,11 +203,11 @@ func walkPDFPages(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, 
 		if err != nil || declared < 1 {
 			return 0, fmt.Errorf("PDF /Pages has invalid /Count")
 		}
-		kidsMatch := pdfRefKids.FindStringSubmatch(s)
+		kidsMatch := refKids.FindStringSubmatch(s)
 		if len(kidsMatch) != 2 {
 			return 0, fmt.Errorf("PDF /Pages missing /Kids")
 		}
-		kidRefs := pdfRefAny.FindAllStringSubmatch(kidsMatch[1], -1)
+		kidRefs := refAny.FindAllStringSubmatch(kidsMatch[1], -1)
 		if len(kidRefs) < 1 {
 			return 0, fmt.Errorf("PDF /Pages has empty /Kids")
 		}
@@ -200,7 +215,7 @@ func walkPDFPages(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, 
 		for _, ref := range kidRefs {
 			num, _ := strconv.Atoi(ref[1])
 			gen, _ := strconv.Atoi(ref[2])
-			n, err := walkPDFPages(data, stop, objs, pdfObjKey{num: num, gen: gen}, hasBox, visited)
+			n, err := walkPages(data, stop, objs, objKey{num: num, gen: gen}, hasBox, visited)
 			if err != nil {
 				return 0, err
 			}
@@ -210,11 +225,11 @@ func walkPDFPages(data []byte, stop int, objs map[pdfObjKey]int, key pdfObjKey, 
 			return 0, fmt.Errorf("PDF /Pages /Count mismatch")
 		}
 		return total, nil
-	case pdfTypePage.MatchString(s):
+	case typePage.MatchString(s):
 		if !hasBox {
 			return 0, fmt.Errorf("PDF /Page missing valid /MediaBox")
 		}
-		if cKey, err := parsePDFRef(pdfRefContents, s, "/Contents"); err == nil {
+		if cKey, err := parseRef(refContents, s, "/Contents"); err == nil {
 			if _, ok := objs[cKey]; !ok {
 				return 0, fmt.Errorf("PDF /Page /Contents missing from xref")
 			}

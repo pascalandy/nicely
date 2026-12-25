@@ -177,6 +177,29 @@ func makeEmptyPagesKidPDF() string {
 	return b.String()
 }
 
+// makeStreamPDF returns a PDF of one page whose content is the given stream object.
+func makeStreamPDF(stream string) string {
+	var b strings.Builder
+	b.WriteString("%PDF-1.5\n")
+	var offsets []int
+	for i, object := range []string{
+		"<< /Type /Catalog /Pages 2 0 R >>",
+		"<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>",
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents 4 0 R >>",
+		stream,
+	} {
+		offsets = append(offsets, b.Len())
+		fmt.Fprintf(&b, "%d 0 obj\n%s\nendobj\n", i+1, object)
+	}
+	xrefOff := b.Len()
+	b.WriteString("xref\n0 5\n0000000000 65535 f \n")
+	for _, offset := range offsets {
+		fmt.Fprintf(&b, "%010d 00000 n \n", offset)
+	}
+	fmt.Fprintf(&b, "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xrefOff)
+	return b.String()
+}
+
 func TestVerifyOutputValidatesStructuredFormats(t *testing.T) {
 	validPDF := makeValidMinimalPDF()
 	emptyPagesKidPDF := makeEmptyPagesKidPDF()
@@ -205,6 +228,9 @@ func TestVerifyOutputValidatesStructuredFormats(t *testing.T) {
 		{"shell PDF", FormatPDF, "%PDF-1.5\n%%EOF\n", false},
 		{"incomplete xref PDF", FormatPDF, brokenXrefPDF, false},
 		{"empty /Pages kid PDF", FormatPDF, emptyPagesKidPDF, false},
+		{"PDF with a stream", FormatPDF, makeStreamPDF("<< /Length 5 >>\nstream\nBT ET\nendstream"), true},
+		{"PDF with an unreadable Flate stream", FormatPDF, makeStreamPDF("<< /Length 5 /Filter /FlateDecode >>\nstream\nabcde\nendstream"), false},
+		{"PDF with a stream shorter than its length", FormatPDF, makeStreamPDF("<< /Length 500 >>\nstream\nBT ET\nendstream"), false},
 		{"bad startxref PDF", FormatPDF, "%PDF-1.5\n/Type /Catalog /Type /Page\nxref\ntrailer\nstartxref\n99999\n%%EOF\n", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

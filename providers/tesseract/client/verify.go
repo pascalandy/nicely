@@ -9,6 +9,8 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/pdf"
 )
 
 const tsvHeader = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext"
@@ -108,7 +110,10 @@ func verifyOutput(format Format, r io.Reader) error {
 	case FormatTSV:
 		return verifyTSV(data)
 	case FormatPDF:
-		return verifyPDF(data)
+		if err := pdf.Verify(data); err != nil {
+			return &RuntimeError{Err: err}
+		}
+		return nil
 	default:
 		return &RuntimeError{Err: fmt.Errorf("unknown format %s", format)}
 	}
