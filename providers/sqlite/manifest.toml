@@ -17,7 +17,6 @@ exit = 2
 [[errors]]
 code = "SQLITE_DATABASE_INVALID"
 exit = 2
-commands = ["sqlite query", "sqlite explain", "sqlite advise", "sqlite schema", "sqlite tables", "sqlite indexes", "sqlite info", "sqlite usage", "sqlite check", "sqlite lint", "sqlite hash", "sqlite export", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite execute", "sqlite restore", "sqlite import", "sqlite archive create", "sqlite archive list", "sqlite archive extract", "sqlite archive add", "sqlite archive remove"]
 
 [[errors]]
 code = "SQLITE_DATABASE_LOCKED"
@@ -61,7 +60,7 @@ commands = ["sqlite schema", "sqlite hash", "sqlite dump", "sqlite archive extra
 [[errors]]
 code = "SQLITE_NO_RESULT"
 exit = 2
-commands = ["sqlite hash", "sqlite export", "sqlite build", "sqlite recover", "sqlite changeset", "sqlite archive extract"]
+commands = ["sqlite hash", "sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract"]
 
 [[errors]]
 code = "SQLITE_COPY_INCOMPLETE"

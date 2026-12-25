@@ -59,6 +59,10 @@ func (c Client) change(ctx context.Context, call provider.Call, r Change, dir st
 	}
 	for _, file := range targets {
 		out, err := c.run(ctx, call, session{db: file, input: r.DB, write: true, steps: steps})
+		var refused *CodeError
+		if errors.As(err, &refused) && refused.Code == CodeSQLWrites {
+			err = fail(CodePermissionDenied, "permission_denied", r.DB)
+		}
 		if err != nil {
 			return res, err
 		}
@@ -200,6 +204,10 @@ func (c Client) Import(ctx context.Context, call provider.Call, r Import) (Impor
 
 // importFailure names the line of the file that sqlite3 cannot load.
 func importFailure(err error) error {
+	var refused *CodeError
+	if errors.As(err, &refused) && refused.Code == CodeSQLInvalid {
+		return fail(CodeImportInvalid, "import_invalid", refused.Detail)
+	}
 	var shape *shapeError
 	if !errors.As(err, &shape) {
 		return err

@@ -86,7 +86,6 @@ var exact = map[string]struct {
 	"database is locked":                              {CodeDatabaseLocked, "database_locked"},
 	"attempt to write a readonly database":            {CodeSQLWrites, "sql_writes"},
 	"database does not contain an 'sqlar' table":      {CodeNotArchive, "not_archive"},
-	"no such table: sqlar":                            {CodeNotArchive, "not_archive"},
 	"cannot start a transaction within a transaction": {CodeSQLInvalid, "transaction"},
 	"cannot commit - no transaction is active":        {CodeSQLInvalid, "transaction"},
 }

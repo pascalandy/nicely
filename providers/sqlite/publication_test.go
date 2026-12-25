@@ -35,6 +35,15 @@ func TestCompetingWriter(t *testing.T) {
 	refuses(t, call, broken(client.CodeOutputConflict), dir)
 }
 
+func TestReadOnlyDatabase(t *testing.T) {
+	dir := folder(t)
+	call := find(t, "execute").call(t, dir)
+	tool(t, `case "$all" in *-readonly*) ;; *" $PWD/a.db "*) echo 'Error in 9th command line argument: attempt to write a readonly database' >&2; exit 1;; esac`)
+	if v, _ := run(t, call); v != refusal(client.CodePermissionDenied) {
+		t.Errorf("%+v", v)
+	}
+}
+
 func TestCancel(t *testing.T) {
 	for signal, want := range map[os.Signal]contract.Verdict{
 		syscall.SIGINT:  {Lead: contract.Interrupted, Exit: contract.ExitInterrupted},

@@ -64,6 +64,10 @@ func (c Client) members(ctx context.Context, call provider.Call, file, input str
 	sql := "SELECT name, mode, mtime AS modified, max(sz, 0) AS size FROM sqlar ORDER BY name"
 	// The caller gave no SQL, but a missing table sqlar has its own code.
 	err := c.objects(ctx, call, file, input, sql, &res.Members)
+	var shape *shapeError
+	if errors.As(err, &shape) && shape.line == "no such table: sqlar" {
+		err = fail(CodeNotArchive, "not_archive", input)
+	}
 	res.Count = len(res.Members)
 	return res, err
 }
