@@ -117,6 +117,27 @@ source = "sources/qalc-result-experiments.txt"
 revision = "5.13.1"
 read = "all runs"
 
+[[facts]]
+kind = "sourced"
+statement = "Decimals: the full mode prints 24.486 as 24 + 243/500. The setting fractions off keeps the decimal, so the client applies it unless the caller asks for exact results or fractions."
+source = "sources/qalc-result-experiments.txt"
+revision = "5.13.1"
+read = "the part Rounding, forms, and refused functions"
+
+[[facts]]
+kind = "sourced"
+statement = "Long whole numbers: -p rounds the decimal form past the precision, without a word. The client sets a precision of 100 digits, and calls a longer number approximate."
+source = "sources/qalc-result-experiments.txt"
+revision = "5.13.1"
+read = "the part Rounding, forms, and refused functions"
+
+[[facts]]
+kind = "sourced"
+statement = "Questions: qalc asks how to read a comma, a percentage, an implicit multiplication, a temperature, and sinc. An empty stdin takes the default. The client removes the question and warns about the choice."
+source = "sources/qalc-result-experiments.txt"
+revision = "5.13.1"
+read = "the part Questions of an expression with two readings"
+
 [[experiments]]
 command = "qalc +u8 -t 'command(\"touch\"; \"made.txt\")'"
 result = "exit 0, and the file made.txt exists"

@@ -27,6 +27,9 @@ const (
 	maxPrecision     = 10_000
 )
 
+// decimals keeps 24.486 from the form 24 + 243/500.
+const decimals = "fractions off"
+
 // Client runs qalc through sdk/wrap.
 type Client struct{ Manifest []byte }
 
@@ -92,6 +95,9 @@ func (o Options) settings() ([]string, error) {
 		if choice.value != "auto" {
 			args = append(args, "-s", choice.setting+" "+choice.value)
 		}
+	}
+	if o.Approximation != "exact" {
+		args = append(args, "-s", decimals)
 	}
 	return args, nil
 }

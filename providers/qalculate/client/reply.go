@@ -3,6 +3,7 @@ package client
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -20,11 +21,36 @@ type reply struct {
 
 var oldRates = regexp.MustCompile(`^It has been ([0-9]+) days? since the exchange rates last were updated\.$`)
 
+// question starts the choices that qalc offers for an expression with two readings.
+// answered ends them. The answer follows on its line, or on the next one.
+var (
+	question = regexp.MustCompile(`^(?:The expression is ambiguous\. )?Please select (.*)`)
+	answered = regexp.MustCompile(`^(?:Comma interpretation|Dot interpretation|Percentage interpretation|Temperature calculation mode|Sinc function|Parsing mode): `)
+)
+
+// settled questions have one usual answer, or their own notice.
+var settled = regexp.MustCompile(`^interpretation of (?:comma|percentage)`)
+
 func parseReply(output string) reply {
 	var r reply
 	var text []string
+	asking := false
 	for _, line := range lines(output) {
+		if asking {
+			prompt := answered.FindString(line)
+			if prompt == "" {
+				continue
+			}
+			asking, line = false, strings.TrimPrefix(line, prompt)
+		}
 		line = strings.TrimPrefix(line, ratesQuestion)
+		if match := question.FindStringSubmatch(line); match != nil {
+			asking = true
+			if !settled.MatchString(match[1]) {
+				r.warnings = append(r.warnings, ambiguous)
+			}
+			continue
+		}
 		message, isWarning := strings.CutPrefix(line, warningPrefix)
 		if match := oldRates.FindStringSubmatch(message); match != nil {
 			r.ratesAge, _ = strconv.Atoi(match[1])
@@ -57,8 +83,14 @@ type Answer struct {
 	RatesAge int
 }
 
+func (a *Answer) noteComma(expression string) {
+	if digitComma.MatchString(expression) {
+		a.Warnings = append(a.Warnings, commaNotice)
+	}
+}
+
 const (
-	latexStart   = `$\displaystyle `
+	latexStart   = `\displaystyle `
 	equals       = " = "
 	approximates = " = approx. "
 )
@@ -70,12 +102,6 @@ func combine(full, terse reply, base int) Answer {
 	a := Answer{Result: terse.text, Warnings: full.warnings, RatesAge: full.ratesAge}
 	first, solution, equation := strings.Cut(full.text, "\n")
 	switch {
-	case strings.HasPrefix(full.text, latexStart):
-		a.Approximate = strings.Contains(full.text, `\approx `)
-		if !strings.HasSuffix(full.text, strings.TrimPrefix(terse.text, latexStart)) {
-			inner := strings.TrimSuffix(strings.TrimPrefix(full.text, latexStart), "$")
-			a.Result = latexStart + lastPart(inner, equals, ` \approx `) + "$"
-		}
 	case !strings.HasSuffix(full.text, terse.text) || terse.text == "" && full.text != "":
 		a.Result = solution
 		if !equation {
@@ -92,6 +118,36 @@ func combine(full, terse reply, base int) Answer {
 	}
 	a.Approximate = a.Approximate || strings.Contains(full.text, "approx. ")
 	a.Number = parseNumber(a.Result, base)
+	return a
+}
+
+// latexBody returns the formula between the dollar signs, or an empty text for another shape.
+func latexBody(text string) string {
+	body, starts := strings.CutPrefix(text, "$")
+	body, ends := strings.CutSuffix(body, "$")
+	if !starts || !ends {
+		return ""
+	}
+	return strings.TrimPrefix(body, latexStart)
+}
+
+// combineLatex joins the replies of the LaTeX mode by the same rule. The full reply puts the solution of an equation in brackets.
+func combineLatex(full, terse reply, _ int) Answer {
+	a := Answer{Warnings: full.warnings, RatesAge: full.ratesAge}
+	whole, bare := latexBody(full.text), latexBody(terse.text)
+	if whole == "" || bare == "" {
+		return a
+	}
+	a.Result, a.Reading = terse.text, full.text
+	a.Approximate = strings.Contains(whole, `\approx `) || strings.Contains(whole, "approx. ")
+	if strings.HasSuffix(whole, bare) || strings.HasSuffix(whole, `\left(`+bare+`\right)`) {
+		return a
+	}
+	part := lastPart(whole, equals, ` \approx `)
+	if strings.Contains(bare, equals) {
+		part = strings.TrimSuffix(strings.TrimPrefix(part, `\left(`), `\right)`)
+	}
+	a.Result = "$" + latexStart + part + "$"
 	return a
 }
 
@@ -157,6 +213,8 @@ func parseNumber(text string, base int) *float64 {
 // check refuses what a reply reports. qalc prints a result even after an error.
 func (r reply) check(subject string, line int) error {
 	switch {
+	case slices.Contains(r.errors, refusal):
+		return refuse(CodeFunctionRefused, subject, line)
 	case len(r.errors) > 0:
 		return &SubjectError{Code: CodeInvalidExpression, Subject: subject, Detail: strings.TrimSuffix(strings.Join(r.errors, " "), "."), Line: line}
 	case r.aborted:

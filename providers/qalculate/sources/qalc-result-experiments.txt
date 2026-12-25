@@ -77,3 +77,120 @@ stack
 $ qalc '+u8' '-f' 'script'
 out: The RPN stack is empty.
 
+
+## Rounding, forms, and refused functions
+$ qalc '+u8' '24.486'
+out: 24.486 = 24 + 243/500
+
+$ qalc '+u8' '-s' 'fractions off' '24.486'
+out: 24.486 = 24.486
+
+$ qalc '+u8' '-p' '10' '281474976710655'
+out: 281474976710655 = 0000 0000 0000 0000 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 = 07777777777777777 = 2.814749767E14 = 0xFFFFFFFFFFFF
+
+$ qalc '+u8' '-s' 'precision 100' '-p' '10' '281474976710655'
+out: 281474976710655 = 0000 0000 0000 0000 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 = 07777777777777777 = 281474976710655 = 0xFFFFFFFFFFFF
+
+shadows holds:
+function command error("ncly refuses this function")
+$ qalc '+u8' '-f' 'shadows' '2command("id")'
+out: error: ncly refuses this function
+out: 2 * command() * "id" = 0
+
+## Questions of an expression with two readings
+$ qalc '+u8' '3,14 * 2'
+out: Please select interpretation of comma (",").
+out:
+out: 0 = Comma as separator for function arguments and matrix/vector elements (default)
+out: (1.2 + root(16, 4) = 3.2)
+out:
+out: 1 = Comma as thousands separator
+out: (1,000,000 = 1000000)
+out:
+out: 2 = Both dot and comma as decimal separators
+out: (1.2 = 1,2)
+out:
+out: Comma interpretation: [3  (14 * 2)] = [3  28]
+
+$ qalc '+u8' '100 + 20%'
+out: Please select interpretation of percentage addition.
+out:
+out: 0 = Add percentage multiplied by 1/100
+out: (100 + 10% = 100 + (10 * 0.01) = 100.1)
+out:
+out: 1 = Add percentage of original value (default)
+out: (100 + 10% = 100 * 110% = 110)
+out:
+out: Percentage interpretation: 100 * (120 * percent) = 120
+
+$ qalc '+u8' '1/2x'
+out: Please select interpretation of expressions with implicit multiplication.
+out:
+out: 0 = Adaptive
+out: 1/2x = 1/(2x); 1/2 x = (1/2)x; 5 m/2 s = (5 m)/(2 s)
+out:
+out: 1 = Implicit multiplication first
+out: 1/2x = 1/(2x); 5 m/2 s = (5 m)/(2 s)
+out:
+out: 2 = Conventional
+out: 1/2x = (1/2)x; 5 m/2 s = (5 m/2)s
+out:
+out: Parsing mode:
+out: 1 / (2 * x) = 1 / (2x)
+
+$ qalc '+u8' '20 °C + 5 °C'
+out: The expression is ambiguous. Please select temperature calculation mode (the mode can later be changed using "set temp" command).
+out:
+out: 0 = hybrid (default)
+out: (1 oC + 1 oC = 2 oC, 1 oC + 5 oF = 274 K + 258 K = 532 K, 2 oC − 1 oC = 1 oC, 1 oC − 5 oF = 16 K, 1 oC + 1 K = 2 oC)
+out:
+out: 1 = absolute
+out: (1 oC + 1 oC = 274 K + 274 K = 548 K, 1 oC + 5 oF = 274 K + 258 K = 532 K, 2 oC − 1 oC = 1 K, 1 oC − 5 oF = 16 K, 1 oC + 1 K = 2 oC)
+out:
+out: 2 = relative
+out: (1 oC + 1 oC = 2 oC, 1 oC + 5 oF = 1 oC + 5 oR = 4 oC = 277 K, 2 oC − 1 oC = 1 oC, 1 oC − 5 oF = 1 oC - 5 oR = −2 oC, 1 oC + 1 K = 2 oC
+out:
+out: Temperature calculation mode: (20 °C) + (5 °C) = 25 oC
+
+$ qalc '+u8' 'sinc(1)'
+out: Please select desired variant of the sinc function.
+out:
+out: 0 = unnormalized (default)
+out: sinc(x) = sin(x)/x
+out:
+out: 1 = normalized
+out: sinc(x) = sinc(pi * x)/(pi * x)
+out:
+out: Sinc function: sinc(1) = sin(1) = approx. 0.8414709848
+
+## LaTeX of a short result and of an equation
+$ qalc '+u8' '--latex' '2 + 2'
+out: $2 + 2 = 4$
+
+$ qalc '+u8' '-t' '--latex' '2 + 2'
+out: $4$
+
+$ qalc '+u8' '--latex' 'x^2 = 2'
+out: warning: Unknown variables (e.g. x, y, z) are by default assumed real. Assumptions can be changed using the "assume" command.
+out: $\displaystyle \left(x^{2} = 2\right)\left(x \approx  \num[parse-numbers=true]{1.414213562}\text{ or }x \approx  -\num[parse-numbers=true]{1.414213562}\right)$
+
+$ qalc '+u8' '-t' '--latex' 'x^2 = 2'
+out: $\displaystyle x \approx  \num[parse-numbers=true]{1.414213562}\text{ or }x \approx  -\num[parse-numbers=true]{1.414213562}$
+
+## More failed commands of a script
+script holds:
+rpn on
+1
+2
+swap 1 9
+$ qalc '+u8' '-f' 'script'
+out: 1 = 1
+out: 2 = 2
+out: The specified RPN stack index does not exist.
+
+script holds:
+set vertical_space off
+1
+$ qalc '+u8' '-f' 'script'
+out: 1 = 1
+

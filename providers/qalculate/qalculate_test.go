@@ -125,8 +125,8 @@ func TestPrivateFolder(t *testing.T) {
 	got := strings.Split(strings.TrimSpace(string(data)), "\n")
 	private := got[0]
 	want := []string{
-		private, "+u8 -f " + private + "/shadows -m 10000 -b 16 -s twos off -- -1 + 5",
-		`function command "refused"`, `function export "refused"`, `function plot "refused"`, "new rates",
+		private, "+u8 -f " + private + "/shadows -m 10000 -b 16 -s twos off -s fractions off -- -1 + 5",
+		`function command error("ncly refuses this function")`, `function export error("ncly refuses this function")`, `function plot error("ncly refuses this function")`, "new rates",
 	}
 	if private == user || !slices.Equal(got, want) {
 		t.Fatalf("got %q", got)
@@ -150,6 +150,49 @@ func TestWarnings(t *testing.T) {
 	}
 }
 
+func TestCommaNotice(t *testing.T) {
+	fake(t, "5.13.1", "echo '3,14 = [3  14]'", "echo '[3  14]'")
+	if out := run(t, "calculate", []string{"3,14"}, nil); len(out.Warnings) != 1 || out.Warnings[0].Code != client.CodeNotice {
+		t.Fatalf("%+v", out)
+	}
+}
+
+// TestLongBases proves that a number past the precision is never called exact.
+func TestLongBases(t *testing.T) {
+	for digits, want := range map[int]bool{100: false, 101: true} {
+		fake(t, "5.13.1", "echo 'x = 0 = 0 = -"+strings.Repeat("9", digits)+" = 0'", "echo '0 = 0 = -"+strings.Repeat("9", digits)+" = 0'")
+		if out := run(t, "bases", []string{"x"}, nil); len(out.Errors) != 0 || out.Data.(fields)["approximate"] != want {
+			t.Fatalf("%d digits: %+v", digits, out)
+		}
+	}
+}
+
+// TestScriptPaths proves that run opens the same file as the system, and not a path cleaned as text.
+func TestScriptPaths(t *testing.T) {
+	base := t.TempDir()
+	t.Chdir(base)
+	if err := os.MkdirAll("far/inner", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("far/inner", "link"); err != nil {
+		t.Fatal(err)
+	}
+	for path, text := range map[string]string{"far/a.qalc": "1 + 3\n", "a.qalc": "command\n", "-a.qalc": "1 + 3\n"} {
+		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	fake(t, "5.13.1", four+"; echo '"+marker+"'", plain+"; echo '"+marker+"'")
+	for _, path := range []string{"link/../a.qalc", "-a.qalc"} {
+		if out := run(t, "run", []string{path}, nil); len(out.Errors) != 0 {
+			t.Fatalf("%s: %+v", path, out)
+		}
+	}
+	if out := run(t, "run", []string{"missing/../a.qalc"}, nil); len(out.Errors) != 1 || out.Errors[0].Code != client.CodeFileNotFound {
+		t.Fatalf("%+v", out)
+	}
+}
+
 func TestRunLines(t *testing.T) {
 	script := write(t, "a.qalc", "# start\nv := 4\n\nv + 1\n")
 	fake(t, "5.13.1", "echo '"+marker+"'; echo 'v + 1 = 5'; echo '"+marker+"'", "echo '"+marker+"'; echo 5; echo '"+marker+"'")
@@ -166,6 +209,7 @@ func TestText(t *testing.T) {
 	for _, tc := range []struct{ path, arg, full, terse, want string }{
 		{"calculate", "1 + 3", four, plain, "4\n"},
 		{"bases", "4", "echo '4 = 0100 = 04 = 4 = 0x4'", "echo '0100 = 04 = 4 = 0x4'", "Binary: 0100\nOctal: 04\nDecimal: 4\nHexadecimal: 0x4\n"},
+		{"bases", "0-5", "echo '0 - 5 = 1111 1011 = -05 = -5 = -0x5'", "echo '1111 1011 = -05 = -5 = -0x5'", "Binary: 1111 1011\nOctal: -05\nDecimal: -5\nHexadecimal: -0x5\n"},
 		{"functions", "sin", "printf 'sin / sine (Sine (x))\\tabs\\n'" + end, "", "sin / sine: Sine (x)\nabs\n"},
 		{"units", "zorg", "echo 'No matching item found.'", "", "Nothing matches.\n"},
 		{"info", "m", "printf '\\nUnit:\\t\\tMeter\\nNames:\\tm\\n\\nPrefix\\nNames:\\tm / milli\\n'", "", "unit: Meter\nNames:\tm\nprefix\nNames:\tm / milli\n"},

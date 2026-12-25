@@ -30,7 +30,10 @@
     "run-refused.qalc": "MQpleHJhdGVzCg==",
     "run-unsafe.qalc": "Y29tbWFuZCgiaWQiKQo=",
     "latin.qalc": "Y2Fm6Qo=",
-    "slow.qalc": "c3VtKHg7IDE7IDFlOSkKMQo="
+    "slow.qalc": "c3VtKHg7IDE7IDFlOSkKMQo=",
+    "run-missing-index.qalc": "cnBuIG9uCjEKMgpzd2FwIDEgOQo=",
+    "run-decimal.qalc": "MTkuOTkgKiAzCg==",
+    "run-setting-refused.qalc": "c2V0IHZlcnRpY2FsX3NwYWNlIG9mZgo="
   },
   "Cases": [
     {
@@ -164,6 +167,49 @@
             "Fields": {
               "number": 1.885618083,
               "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-decimal",
+          "Args": [
+            "calculate",
+            "24.486",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 24.486,
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-percent",
+          "Args": [
+            "calculate",
+            "100 + 20%",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 120
+            }
+          }
+        },
+        {
+          "Job": "calculate",
+          "ID": "calculate-variant",
+          "Args": [
+            "calculate",
+            "sinc(0) + 1/2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 1.5
             }
           }
         },
@@ -306,6 +352,19 @@
         },
         {
           "Job": "calculate",
+          "ID": "calculate-product-command",
+          "Args": [
+            "calculate",
+            "2command(\"touch\"; \"made.txt\")",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_FUNCTION_REFUSED"
+          }
+        },
+        {
+          "Job": "calculate",
           "ID": "calculate-export",
           "Args": [
             "calculate",
@@ -336,6 +395,34 @@
           "Args": [
             "latex",
             "1/3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": true
+            }
+          }
+        },
+        {
+          "Job": "latex",
+          "ID": "latex-plain",
+          "Args": [
+            "latex",
+            "2 + 2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "approximate": false
+            }
+          }
+        },
+        {
+          "Job": "latex",
+          "ID": "latex-equation",
+          "Args": [
+            "latex",
+            "x^2 = 2",
             "--json"
           ],
           "Expected": {
@@ -384,6 +471,21 @@
           "Expected": {
             "Fields": {
               "number": 256
+            }
+          }
+        },
+        {
+          "Job": "bases",
+          "ID": "bases-large",
+          "Args": [
+            "bases",
+            "281474976710655",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 281474976710655,
+              "approximate": false
             }
           }
         },
@@ -795,6 +897,46 @@
           "Expected": {
             "Exit": 2,
             "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-missing-index",
+          "Args": [
+            "run",
+            "run-missing-index.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-decimal",
+          "Args": [
+            "run",
+            "run-decimal.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "last_number": 59.97
+            }
+          }
+        },
+        {
+          "Job": "run-script",
+          "ID": "run-setting-refused",
+          "Args": [
+            "run",
+            "run-setting-refused.qalc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "QALCULATE_COMMAND_REFUSED"
           }
         },
         {

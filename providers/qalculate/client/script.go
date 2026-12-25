@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -29,6 +30,9 @@ type Step struct {
 	Answer
 }
 
+// wantsFractions finds a script that sets exact results or fractions itself.
+var wantsFractions = regexp.MustCompile(`(?i)\b(exact|fractions?)\b`)
+
 // refusedCommands serve only an interactive session or its saved state, or need the network.
 var refusedCommands = []string{"clear", "delete", "exit", "exrates", "help", "history", "keep", "mode", "quit", "unkeep"}
 
@@ -45,7 +49,8 @@ func refusedCommand(line string) string {
 	if len(words) == 0 {
 		return ""
 	}
-	rest := strings.Join(words[1:], " ")
+	// qalc reads set vertical_space as set vertical space.
+	rest := strings.Join(strings.FieldsFunc(strings.Join(words[1:], " "), func(r rune) bool { return r == ' ' || r == '_' }), " ")
 	switch first := words[0]; first {
 	case "clear":
 		if rest == "stack" {
@@ -53,8 +58,8 @@ func refusedCommand(line string) string {
 		}
 		return first
 	case "save", "store":
-		if rest == "mode" || rest == "definitions" {
-			return first + " " + rest
+		if len(words) > 1 && (words[1] == "mode" || words[1] == "definitions") {
+			return first + " " + words[1]
 		}
 	case "set":
 		for _, setting := range refusedSettings {
@@ -142,16 +147,21 @@ func (c Client) Run(ctx context.Context, call provider.Call, path string, o Opti
 	if err != nil {
 		return nil, err
 	}
-	full, err := s.replies(ctx, steps, path, "-m", strconv.Itoa(limit), "-f", script)
+	args := []string{"-m", strconv.Itoa(limit), "-f", script}
+	if !wantsFractions.MatchString(text) {
+		args = append(args, "-s", decimals)
+	}
+	full, err := s.replies(ctx, steps, path, args...)
 	if err != nil {
 		return nil, err
 	}
-	terse, err := s.replies(ctx, steps, path, "-t", "-m", strconv.Itoa(limit), "-f", script)
+	terse, err := s.replies(ctx, steps, path, append([]string{"-t"}, args...)...)
 	if err != nil {
 		return nil, err
 	}
 	for i := range steps {
 		steps[i].Answer = combine(full[i], terse[i], 10)
+		steps[i].noteComma(steps[i].Input)
 	}
 	return steps, nil
 }

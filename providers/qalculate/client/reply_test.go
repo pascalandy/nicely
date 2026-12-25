@@ -20,7 +20,6 @@ func TestCombine(t *testing.T) {
 		{"rounded equation", "(1 / 3) = x\nx = 1/3\n", "x = approx. 0.3333\n", 10, "x = 1/3", "(1 / 3) = x\nx = 1/3", false, false},
 		{"four forms", "52 = 0011 0100 = 064 = 52 = 0x34\n", "0011 0100 = 064 = 52 = 0x34\n", 10, "0011 0100 = 064 = 52 = 0x34", "52 = 0011 0100 = 064 = 52 = 0x34", false, false},
 		{"brackets", "f(x) = (a = b)\n", "other\n", 10, "(a = b)", "f(x) = (a = b)", false, false},
-		{"latex", "$\\displaystyle \\frac{1}{3} = \\frac{1}{3}$\n", "$\\displaystyle \\num{0.3}$\n", 10, `$\displaystyle \frac{1}{3}$`, `$\displaystyle \frac{1}{3} = \frac{1}{3}$`, false, false},
 		{"no reading", "a\tb\nc\n", "a\tb\nc\n", 10, "a\tb\nc", "", false, false},
 		{"base 16", "-300 = -0x12C\n", "-0x12C\n", 16, "-0x12C", "-300 = -0x12C", false, true},
 		{"base 36 with a unit", "5 meters = 5 m\n", "5 m\n", 36, "5 m", "5 meters = 5 m", false, false},
@@ -31,6 +30,44 @@ func TestCombine(t *testing.T) {
 				t.Fatalf("got %+v", a)
 			}
 		})
+	}
+}
+
+func TestCombineLatex(t *testing.T) {
+	for _, tc := range []struct {
+		name, full, terse, result string
+		approximate               bool
+	}{
+		{"plain", `$2 + 2 = 4$`, `$4$`, `$4$`, false},
+		{"display", `$\displaystyle \frac{1}{3} \approx \num{0.3}$`, `$\displaystyle \num{0.3}$`, `$\displaystyle \num{0.3}$`, true},
+		{"rounded by the terse mode", `$\displaystyle \frac{1}{3} = \frac{1}{3}$`, `$\displaystyle \num{0.3}$`, `$\displaystyle \frac{1}{3}$`, false},
+		{"equation", `$\displaystyle \left(x^{2} = 2\right)\left(x \approx  1.4\right)$`, `$x \approx  1.4$`, `$x \approx  1.4$`, true},
+		{"rounded equation", `$\displaystyle \left(\frac{1}{3} = x\right) = \left(x = \frac{1}{3}\right)$`, `$x = approx. 0.3$`, `$\displaystyle x = \frac{1}{3}$`, false},
+		{"no LaTeX", `1 / 3 = 0.3`, `0.3`, "", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			a := combineLatex(parseReply(tc.full), parseReply(tc.terse), 10)
+			if a.Result != tc.result || a.Approximate != tc.approximate {
+				t.Fatalf("got %+v", a)
+			}
+		})
+	}
+}
+
+func TestQuestions(t *testing.T) {
+	comma := "Please select interpretation of comma (\",\").\n\n0 = Comma as separator (default)\n(1.2 + 3 = 4.2)\n\nComma interpretation: "
+	product := "Please select interpretation of expressions with implicit multiplication.\n\n0 = Adaptive\n\nParsing mode: \n"
+	heat := "The expression is ambiguous. Please select temperature calculation mode (the mode can later be changed).\n\n0 = hybrid (default)\n\nTemperature calculation mode: "
+	for _, tc := range []struct {
+		output   string
+		warnings int
+	}{{comma, 0}, {product, 1}, {heat, 1}, {comma + product, 1}} {
+		if r := parseReply(tc.output + "a = b\n"); r.text != "a = b" || len(r.warnings) != tc.warnings {
+			t.Fatalf("%q: got %+v", tc.output, r)
+		}
+	}
+	if r := parseReply(comma[:40] + "\n1 = 1\n"); r.text != "" {
+		t.Fatalf("a question without an end gives %+v", r)
 	}
 }
 
@@ -65,7 +102,8 @@ func TestRefusedCommand(t *testing.T) {
 	for line, want := range map[string]string{
 		"exrates": "exrates", "/EXRATES": "exrates", "save mode": "save mode", "store Definitions": "store definitions",
 		"set upxrates 1": "set upxrates", "set  save   config on": "set save config", "clear history": "clear", "delete v": "delete",
-		"quit": "quit", "clear stack": "", "store six": "", "set precision 20": "", "set unit": "", "2+2": "", "/": "",
+		"quit": "quit", "set vertical_space off": "set vertical space", "set update_exchange_rates 1": "set update exchange rates",
+		"save mode extra": "save mode", "exit_code := 3": "", "clear stack": "", "store six": "", "set precision 20": "", "set unit": "", "2+2": "", "/": "",
 	} {
 		if got := refusedCommand(line); got != want {
 			t.Fatalf("%q: got %q", line, got)

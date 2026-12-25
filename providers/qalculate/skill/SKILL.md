@@ -24,6 +24,7 @@ Quote each expression, because a shell reads `*`, `(`, and `$` itself.
 - `result` is the text of the answer. `number` is present only for a plain number
 - `approximate` is true when the result was rounded. Use an exact approximation to keep fractions and roots
 - `reading` shows how qalc read the expression. Compare it with your intent, because qalc reads an unknown word as a product of units
+- Write a decimal with a point and no thousands separator. qalc reads `3,14 * 2` as the two values 3 and 28
 - `QALCULATE_NOTICE` carries a warning of qalc, such as an ignored operator. The result can then answer another question
 
 ## Know the limits
@@ -33,4 +34,5 @@ Quote each expression, because a shell reads `*`, `(`, and `$` itself.
 - `load(table.csv)` reads a local CSV file. The path is relative to the current folder
 - Saved variables, functions, and settings of the user are never read or changed. Define them in the file for `run`
 - In `bases`, `^` is an exclusive or, and a negative binary number is in two's complement
+- In `run`, a decimal keeps its form. A file that names `exact` or `fraction` gets fractions, such as `24 + 243/500`
 - `run` stops at the first line that fails, and then gives no result

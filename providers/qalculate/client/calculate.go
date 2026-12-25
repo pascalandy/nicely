@@ -11,11 +11,20 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// shadows replaces the functions that start a program or write a file, before any expression runs.
-const shadows = "function command \"refused\"\nfunction export \"refused\"\nfunction plot \"refused\"\n"
+// refusal is the error of a shadow. It keeps an expression such as 2command("id") from a result.
+const refusal = "ncly refuses this function"
 
-// unsafeNames gives a clear refusal. The shadows still hold for a name that it misses.
-var unsafeNames = regexp.MustCompile(`(?i)\b(command|export|plot)\b`)
+// shadows replaces the functions that start a program or write a file, before any expression runs.
+const shadows = "function command error(\"" + refusal + "\")\nfunction export error(\"" + refusal + "\")\nfunction plot error(\"" + refusal + "\")\n"
+
+// unsafeNames refuses before the run, also inside a longer word, because qalc reads 2command as a product.
+// The shadows still hold for a name that it misses.
+var unsafeNames = regexp.MustCompile(`(?i)command|export|plot`)
+
+// digitComma finds 3,14 and 1,234. qalc reads both as two values.
+var digitComma = regexp.MustCompile(`[0-9],[0-9]`)
+
+const commaNotice = "a comma between two digits separates two values"
 
 // expressionLimit stays below the size that Linux accepts for one argument.
 const expressionLimit = 100_000
@@ -35,7 +44,9 @@ func checkExpression(text string, line int) error {
 	return nil
 }
 
-func (c Client) evaluate(ctx context.Context, call provider.Call, expression string, o Options, mode ...string) (Answer, error) {
+type joiner func(full, terse reply, base int) Answer
+
+func (c Client) evaluate(ctx context.Context, call provider.Call, expression string, o Options, join joiner, mode ...string) (Answer, error) {
 	if err := checkExpression(expression, 0); err != nil {
 		return Answer{}, err
 	}
@@ -75,7 +86,8 @@ func (c Client) evaluate(ctx context.Context, call provider.Call, expression str
 	if o.Base != "" {
 		base, _ = strconv.Atoi(o.Base)
 	}
-	answer := combine(replies[0], replies[1], base)
+	answer := join(replies[0], replies[1], base)
+	answer.noteComma(expression)
 	switch {
 	case answer.Result != "":
 		return answer, nil
@@ -87,19 +99,12 @@ func (c Client) evaluate(ctx context.Context, call provider.Call, expression str
 
 // Calculate evaluates one expression.
 func (c Client) Calculate(ctx context.Context, call provider.Call, expression string, o Options) (Answer, error) {
-	return c.evaluate(ctx, call, expression, o)
+	return c.evaluate(ctx, call, expression, o, combine)
 }
 
 // Latex evaluates one expression and gives its result as LaTeX.
 func (c Client) Latex(ctx context.Context, call provider.Call, expression string, o Options) (Answer, error) {
-	answer, err := c.evaluate(ctx, call, expression, o, "--latex")
-	if err != nil {
-		return answer, err
-	}
-	if !strings.HasPrefix(answer.Result, latexStart) || !strings.HasSuffix(answer.Result, "$") {
-		return answer, drift("no LaTeX in the result")
-	}
-	return answer, nil
+	return c.evaluate(ctx, call, expression, o, combineLatex, "--latex")
 }
 
 // Forms is one number in the four bases of the programming mode.
@@ -107,6 +112,9 @@ type Forms struct {
 	Answer
 	Binary, Octal, Decimal, Hexadecimal string
 }
+
+// wholeDigits keeps each whole number below 2^332 exact in the programming mode.
+const wholeDigits = 100
 
 // Bases evaluates one expression in the programming mode, where ^ is an exclusive or.
 func (c Client) Bases(ctx context.Context, call provider.Call, expression string, o Options) (Forms, error) {
@@ -117,7 +125,7 @@ func (c Client) Bases(ctx context.Context, call provider.Call, expression string
 		}
 		input = o.InputBase
 	}
-	answer, err := c.evaluate(ctx, call, expression, Options{TimeLimit: o.TimeLimit}, "-p", input)
+	answer, err := c.evaluate(ctx, call, expression, Options{TimeLimit: o.TimeLimit, Precision: strconv.Itoa(wholeDigits)}, combine, "-p", input)
 	if err != nil {
 		return Forms{}, err
 	}
@@ -129,5 +137,7 @@ func (c Client) Bases(ctx context.Context, call provider.Call, expression string
 	if forms.Number = parseNumber(forms.Decimal, 10); forms.Number == nil {
 		return Forms{}, refuse(CodeNotANumber, expression, 0)
 	}
+	// qalc rounds a longer number without a word.
+	forms.Approximate = forms.Approximate || len(strings.TrimPrefix(forms.Decimal, "-")) > wholeDigits
 	return forms, nil
 }

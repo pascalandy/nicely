@@ -55,6 +55,8 @@ const (
 	errorPrefix   = "error: "
 	warningPrefix = "warning: "
 	aborted       = "aborted"
+	// ambiguous opens the warning that qalc gives in a script, where it asks no question.
+	ambiguous     = "The expression is ambiguous"
 	unknownName   = "No function, variable, unit, or prefix with specified name exist."
 	nothingListed = "No matching item found."
 	listEnd       = "For more information about a specific function"
