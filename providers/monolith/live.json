@@ -1,0 +1,972 @@
+{
+ "Fixtures": {
+  "a.mp3": "SUQzYXVkaW8=",
+  "about.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9ImFib3V0OmJsYW5rIj48L2lmcmFtZT48L2JvZHk+PC9odG1sPgo=",
+  "app.js": "dmFyIGFwcD0ianMtbWFyayI7Cg==",
+  "end.html": "PGh0bWw+PGhlYWQ+PHNjcmlwdCBzcmM9ImVuZC5qcyI+PC9zY3JpcHQ+PC9oZWFkPjwvaHRtbD4K",
+  "end.js": "dmFyIGE9Ijwvc2NyaXB0PiI7Cg==",
+  "f.woff2": "d09GMmZvbnRkYXRh",
+  "frame.html": "PCFET0NUWVBFIGh0bWw+PGh0bWw+PGJvZHk+PHA+ZnJhbWUtbWFyazwvcD48aW1nIHNyYz0icmVkLnBuZyI+PC9ib2R5PjwvaHRtbD4K",
+  "host.html": "PGh0bWw+PGhlYWQ+PHNjcmlwdCBzcmM9Ii8vY2RuLmV4YW1wbGUuY29tL3guanMiPjwvc2NyaXB0PjwvaGVhZD48L2h0bWw+Cg==",
+  "kept.html": "a2VwdAo=",
+  "latin.html": "PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0iaXNvLTg4NTktMSI+PC9oZWFkPjxib2R5PmNhZuk8L2JvZHk+PC9odG1sPgo=",
+  "missing.html": "PGh0bWw+PGJvZHk+PHA+dGV4dDwvcD48aW1nIHNyYz0iZ29uZS5wbmciPjwvYm9keT48L2h0bWw+Cg==",
+  "more.css": "aDF7Y29sb3I6Ymx1ZX0K",
+  "nocharset.html": "PGh0bWw+PGJvZHk+Y2Fm6TwvYm9keT48L2h0bWw+Cg==",
+  "note.txt": "aGVsbG8K",
+  "object.html": "PGh0bWw+PGJvZHk+PG9iamVjdCBkYXRhPSJyZWQucG5nIj48L29iamVjdD48L2JvZHk+PC9odG1sPgo=",
+  "outside.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9Ii91c3Ivc2hhcmUvbGljZW5zZXMvbW9ub2xpdGgvTElDRU5TRSI+PC9pZnJhbWU+PC9ib2R5PjwvaHRtbD4K",
+  "page.html": "PCFET0NUWVBFIGh0bWw+CjxodG1sPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+VDwvdGl0bGU+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJzdHlsZS5jc3MiPjxzY3JpcHQgc3JjPSJhcHAuanMiPjwvc2NyaXB0PjwvaGVhZD4KPGJvZHk+PGgxPkhpPC9oMT48aW1nIHNyYz0icmVkLnBuZyI+PGF1ZGlvIHNyYz0iYS5tcDMiPjwvYXVkaW8+PHZpZGVvIHNyYz0idi5tcDQiIHBvc3Rlcj0icmVkLnBuZyI+PC92aWRlbz48aWZyYW1lIHNyYz0iZnJhbWUuaHRtbCI+PC9pZnJhbWU+PC9ib2R5PjwvaHRtbD4K",
+  "red.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC",
+  "says16.html": "PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTE2Ij48L2hlYWQ+PGJvZHk+aGk8L2JvZHk+PC9odG1sPgo=",
+  "self.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9InNlbGYuaHRtbCI+PC9pZnJhbWU+PC9ib2R5PjwvaHRtbD4K",
+  "star.html": "PGh0bWw+PGhlYWQ+PHN0eWxlPkBmb250LWZhY2V7Zm9udC1mYW1pbHk6RjtzcmM6dXJsKGYud29mZjIpfSAqe2NvbG9yOnJlZH0gLmF7Y29sb3I6Ymx1ZX08L3N0eWxlPjwvaGVhZD48L2h0bWw+Cg==",
+  "style.css": "QGltcG9ydCAibW9yZS5jc3MiOwpAZm9udC1mYWNle2ZvbnQtZmFtaWx5OkY7c3JjOnVybChmLndvZmYyKX0KYm9keXtiYWNrZ3JvdW5kOnVybCgicmVkLnBuZyIpO2NvbG9yOnJlZH0K",
+  "svg.html": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4K",
+  "utf16.html": "//48AGgAdABtAGwAPgA8AGIAbwBkAHkAPgBoAGkAPAAvAGIAbwBkAHkAPgA8AC8AaAB0AG0AbAA+AA==",
+  "v.mp4": "AAAAGGZ0eXBtcDQydmlkZW8=",
+  "web.html": "PGh0bWw+PGJvZHk+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vYS5wbmciPjxhIGhyZWY9InBhZ2UuaHRtbCI+cGFnZTwvYT48YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tLyI+d2ViPC9hPjwvYm9keT48L2h0bWw+Cg=="
+ },
+ "Cases": [
+  {
+   "ID": "monolith",
+   "Assertions": [
+    {
+     "Job": "save-page",
+     "ID": "save-page",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-dry-run",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-web-assets",
+     "Args": [
+      "save",
+      "web.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "remote_assets": 1,
+       "local_links": 1,
+       "embedded_files": 0,
+       "images": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-allow-missing",
+     "Args": [
+      "save",
+      "missing.html",
+      "out.html",
+      "--allow-missing",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "missing_assets": 1,
+       "images": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-outside-file",
+     "Args": [
+      "save",
+      "outside.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 1,
+       "outside_files": 1,
+       "frames": 1
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-latin",
+     "Args": [
+      "save",
+      "latin.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "replaced_characters": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-force",
+     "Args": [
+      "save",
+      "page.html",
+      "kept.html",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "kept.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-occupied",
+     "Args": [
+      "save",
+      "page.html",
+      "kept.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.html": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-occupied-dry-run",
+     "Args": [
+      "save",
+      "page.html",
+      "kept.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.html": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-over-asset",
+     "Args": [
+      "save",
+      "page.html",
+      "frame.html",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "frame.html": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-text-input",
+     "Args": [
+      "save",
+      "note.txt",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-missing-asset",
+     "Args": [
+      "save",
+      "missing.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_ASSET_MISSING",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-object",
+     "Args": [
+      "save",
+      "object.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_ASSET_MISSING",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-nocharset",
+     "Args": [
+      "save",
+      "nocharset.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-utf16",
+     "Args": [
+      "save",
+      "utf16.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-says16",
+     "Args": [
+      "save",
+      "says16.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-svg",
+     "Args": [
+      "save",
+      "svg.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-host",
+     "Args": [
+      "save",
+      "host.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-about",
+     "Args": [
+      "save",
+      "about.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-self",
+     "Args": [
+      "save",
+      "self.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-end",
+     "Args": [
+      "save",
+      "end.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-dry-run",
+     "Args": [
+      "save",
+      "host.html",
+      "out.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "save-without-assets",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-audio",
+      "--no-css",
+      "--no-frames",
+      "--no-fonts",
+      "--no-images",
+      "--no-js",
+      "--no-video",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "audio": 0,
+       "styles": 0,
+       "frames": 0,
+       "fonts": 0,
+       "images": 0,
+       "scripts": 0,
+       "videos": 0,
+       "embedded_files": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-audio",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-audio",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 0,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-css",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-css",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 5,
+       "images": 3,
+       "styles": 0,
+       "scripts": 1,
+       "fonts": 0,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-frames",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-frames",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 3,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 0,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-fonts",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-fonts",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 0,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-images",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-images",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 0,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-js",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-js",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 4,
+       "styles": 2,
+       "scripts": 0,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-video",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--no-video",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 7,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 0,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-fonts-lost-rule",
+     "Args": [
+      "save",
+      "star.html",
+      "out.html",
+      "--no-fonts",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-js-early-end",
+     "Args": [
+      "save",
+      "end.html",
+      "out.html",
+      "--no-js",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "scripts": 0,
+       "embedded_files": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-without-assets",
+     "ID": "no-frames-blank",
+     "Args": [
+      "save",
+      "about.html",
+      "out.html",
+      "--no-frames",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "frames": 0,
+       "embedded_files": 0
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-isolated",
+     "ID": "save-isolated",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--isolate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": true
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-isolated",
+     "ID": "isolated-web-assets",
+     "Args": [
+      "save",
+      "web.html",
+      "out.html",
+      "--isolate",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "isolated": true,
+       "remote_assets": 1
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-isolated",
+     "ID": "isolated-dry-run",
+     "Args": [
+      "save",
+      "page.html",
+      "out.html",
+      "--isolate",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": true,
+       "dry_run": true
+      },
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+Experiments with monolith 2.10.1 on Linux. Every call is local and free.
+Base64 data longer than 40 characters is cut to ... A line that repeats many times is shown twice. A byte that is not UTF-8 is shown as \xNN.
+
+missing.html: <html><body><img src="gone.png"><img src="."><img src="http://127.0.0.1:9/a.png"><a href="x.html">x</a></body></html>
+
+$ monolith -d blocked.invalid -o - missing.html
+file:///tmp/work/missing.html
+file:///tmp/work/gone.png (file not found)
+file:///tmp/work/ (is a directory)
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><img><img><img src="http://127.0.0.1:9/a.png"><a href="file:///tmp/work/x.html">x</a>
+</body></html>
+exit 0
+
+host.html: <script src="//cdn.example.com/x.js"></script>
+
+$ monolith -d blocked.invalid -o - host.html
+file:///tmp/work/host.html
+
+thread 'main' panicked at src/core.rs:605:52:
+called `Result::unwrap()` on an `Err` value: ()
+exit 101
+
+about.html: <iframe src="about:blank"></iframe>
+
+$ monolith -d blocked.invalid -o - about.html
+file:///tmp/work/about.html
+
+thread 'main' panicked at src/core.rs:648:69:
+called `Option::unwrap()` on a `None` value
+exit 101
+
+self.html: <iframe src="self.html"></iframe>
+
+$ monolith -d blocked.invalid -o - self.html
+file:///tmp/work/self.html
+file:///tmp/work/self.html
+
+thread 'main' has overflowed its stack
+fatal runtime error: stack overflow, aborting
+exit 134
+
+srcset.html: <img srcset="red.png 1x,red.png 2x">
+
+$ monolith -d blocked.invalid -o - srcset.html
+file:///tmp/work/srcset.html
+file:///tmp/work/red.png
+file:///tmp/work/1x,red.png (file not found)
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><img srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL... 1x, data:image/png,%89PNG%0D%0A%1A%0A%00%00%00%0DIHDR%00%00%00%0D%00%00%00%0D%08%04%00%00%00%D8%E2%2C%F7%00%00%00%11IDATx%DAcd%C0%09%18G%A5%28%96%02%00%0A%F8%00%0E%CB%8A%EB%16%00%00%00%00IEND%AEB%60%82 2x" src="">
+</body></html>
+exit 0
+
+srcset-loop.html: <img srcset="red.png foo,red.png">
+
+$ monolith -d blocked.invalid -o - srcset-loop.html
+file:///tmp/work/srcset-loop.html
+exit 124
+
+hash.html: <script src="app.js" integrity="sha256-AAAA"></script>
+
+$ monolith -d blocked.invalid -o - hash.html
+file:///tmp/work/hash.html
+file:///tmp/work/app.js
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><script src="app.js"></script>
+<meta name="robots" content="none"></meta></head><body></body></html>
+exit 0
+
+object.html: <object data="red.png"></object><embed src="red.png"><video><track src="t.vtt"></video>
+
+$ monolith -d blocked.invalid -o - object.html
+file:///tmp/work/object.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><object data="red.png"></object><embed src="red.png"><video><track src="t.vtt"></video>
+</body></html>
+exit 0

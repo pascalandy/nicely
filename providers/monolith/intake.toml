@@ -1,0 +1,88 @@
+# Intake record for monolith 2.10.1.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package monolith installs one executable, monolith, without subcommands. It is free, and needs no account or key. Its version probe is --version."
+source = "sources/monolith-help.txt"
+revision = "2.10.1"
+read = "the usage and the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: a local page becomes one HTML file whose assets are data URLs or inline scripts. One flag leaves out each kind of asset: --no-audio, --no-css, --no-frames, --no-fonts, --no-images, --no-js, and --no-video. --isolate adds a policy that forbids loads from the internet. All of them except audio and video add a policy too, which the provider compares with the request."
+source = "sources/monolith-help.txt and sources/monolith-assets.txt, continued in sources/monolith-assets-more.txt"
+revision = "2.10.1"
+read = "the options, and the calls on page.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: with --domain and a domain that no page names, a remote asset stays a web address, with no request. A URL input, a real domain, and --blacklist-domains with a false domain each sent a request, so those functions need a download or a server. The provider always passes blocked.invalid, a reserved name that never resolves, and takes only local files."
+source = "sources/monolith-network.txt"
+revision = "2.10.1"
+read = "network, with a loopback server on port 8765"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on assets: monolith drops a local file that is missing or is a folder with exit 0, and names it on stderr. It never embeds object, embed, and track files, nor a script whose integrity value is wrong, and says nothing. The provider reads stderr and the output page, and refuses the loss unless --allow-missing is given."
+source = "sources/monolith-lost-files.txt"
+revision = "2.10.1"
+read = "missing.html, srcset.html, hash.html, and object.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on inputs: monolith copies a file that is no HTML without a change, damages a UTF-16 page and a page in an unnamed encoding, and exits 0. The first line of a saved page, 'Saved from local source', proves that monolith read it as HTML. The provider refuses each other case."
+source = "sources/monolith-inputs.txt"
+revision = "2.10.1"
+read = "svg.html, page.php, utf16.html, bom.html, and latin.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on fonts: --no-fonts empties a rule such as *{color:red} that follows a font rule. The provider first runs without the flag, looks for such a rule, and refuses the page."
+source = "sources/monolith-inputs.txt"
+revision = "2.10.1"
+read = "star.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures: monolith panics with exit 101 on an address such as //cdn.example.com/x.js or about:blank, and on a file without read permission. A page that includes itself overflows the stack with exit 134. A damaged srcset never ends, so the provider stops a run after two minutes."
+source = "sources/monolith-lost-files.txt and sources/monolith-inputs.txt"
+revision = "2.10.1"
+read = "host.html, about.html, noperm.html, self.html, and srcset-loop.html"
+
+[[facts]]
+kind = "sourced"
+statement = "Output: monolith replaces an existing file without a question, and changes characters such as : and ? in an output path. The provider reads the page from stdout, and publishes its own checked copy."
+source = "sources/monolith-inputs.txt"
+revision = "2.10.1"
+read = "kept.html, and the files after the run to x:y?.html"
+
+[[facts]]
+kind = "sourced"
+statement = "A page can name any file that the caller can read, such as one in /usr/share, and monolith embeds it. A relative link becomes a file:// address with the folder of the page. The provider counts both."
+source = "sources/monolith-inputs.txt and sources/monolith-lost-files.txt"
+revision = "2.10.1"
+read = "outside.html and missing.html"
+
+[[facts]]
+kind = "inference"
+statement = "A script that holds the text </script ends its own element early, because monolith writes a script inline without a change. The provider refuses such a script."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --ignore-errors only concerns downloads. A page from standard input cannot use local assets, and the provider writes one named file, so - is no input or output."
+
+[[facts]]
+kind = "inference"
+statement = "Known limits: a file that a script loads by itself, or that an SVG image names, is neither embedded nor counted. A page that names a device file that never ends can fill the memory until the time limit."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply. For no-machine-output, the provider reads the output page itself."
+
+[[experiments]]
+command = "the commands of the five other files in sources/"
+result = "each command stands in its file with its output and its exit"
+
+[[experiments]]
+command = "monolith -d blocked.invalid on a page whose script file holds var a=\"</script>\";"
+result = "exit 0, and the text </script stands unchanged inside the inline script, so a browser ends the script there"

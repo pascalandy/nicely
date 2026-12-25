@@ -1,0 +1,328 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "monolith"
+executable = "monolith"
+public_name = "monolith"
+version = "2.10.1"
+
+[[sources]]
+id = "monolith-help"
+kind = "help"
+revision = "2.10.1"
+location = "sources/monolith-help.txt"
+sha256 = "9d8445f2b7e77728fe3265ecdeb3352a324ded71bfcb666df94f386927a5e490"
+items = [
+  "save-page",
+  "save-without-assets",
+  "no-audio",
+  "no-css",
+  "no-frames",
+  "no-fonts",
+  "no-images",
+  "no-js",
+  "no-video",
+  "save-isolated",
+  "rebase-page",
+  "unwrap-noscript",
+  "save-url",
+  "allow-real-domain",
+  "block-real-domain",
+  "cookie-file",
+  "insecure",
+  "user-agent",
+  "encoding",
+  "timeout",
+  "quiet",
+  "no-metadata",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "save-page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save-without-assets"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save-isolated"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rebase-page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unwrap-noscript"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save-url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "allow-real-domain"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tune-run"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "save-page"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-d", "-o"]
+target = "result"
+job = "save-page"
+
+[[coverage]]
+id = "save-without-assets"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-d", "-o", "-a", "-c", "-f", "-F", "-i", "-j", "-v"]
+target = "result"
+job = "save-without-assets"
+
+[[coverage]]
+id = "no-audio"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-a"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-audio"
+assertion = "no-audio"
+
+[[coverage]]
+id = "no-css"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-c"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-css"
+assertion = "no-css"
+
+[[coverage]]
+id = "no-frames"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-f"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-frames"
+assertion = "no-frames"
+
+[[coverage]]
+id = "no-fonts"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-F"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-fonts"
+assertion = "no-fonts"
+
+[[coverage]]
+id = "no-images"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-i"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-images"
+assertion = "no-images"
+
+[[coverage]]
+id = "no-js"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-j"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-js"
+assertion = "no-js"
+
+[[coverage]]
+id = "no-video"
+source_id = "monolith-help"
+kind = "flag"
+source = "monolith"
+flags = ["-v"]
+target = "parameter"
+job = "save-without-assets"
+name = "no-video"
+assertion = "no-video"
+
+[[coverage]]
+id = "save-isolated"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-d", "-o", "-I"]
+target = "result"
+job = "save-isolated"
+
+[[coverage]]
+id = "rebase-page"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-b"]
+target = "result"
+job = "rebase-page"
+
+[[coverage]]
+id = "unwrap-noscript"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-n"]
+target = "result"
+job = "unwrap-noscript"
+
+[[coverage]]
+id = "save-url"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = []
+target = "exclusion"
+job = "save-url"
+
+[[coverage]]
+id = "allow-real-domain"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-d"]
+target = "exclusion"
+job = "allow-real-domain"
+
+[[coverage]]
+id = "block-real-domain"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-B", "-d"]
+target = "exclusion"
+job = "allow-real-domain"
+
+[[coverage]]
+id = "cookie-file"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-C"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "insecure"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-k"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "user-agent"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-u"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "encoding"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-E"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "timeout"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-t"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "quiet"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-q"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "no-metadata"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-M"]
+target = "exclusion"
+job = "tune-run"
+
+[[coverage]]
+id = "show-help"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "monolith-help"
+kind = "operation"
+source = "monolith"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"

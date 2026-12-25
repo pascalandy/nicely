@@ -1,0 +1,153 @@
+# English catalog for ncly monolith.
+
+["monolith.summary"]
+description = "Summary of the monolith provider"
+other = "Save a local web page and its local files as one HTML file"
+
+["monolith.save"]
+description = "Summary of monolith save"
+other = "Save a local HTML page, with its images, styles, scripts, fonts, and media, as one HTML file"
+
+["monolith.arg.input"]
+description = "Summary of the input argument"
+other = "HTML page to read, as .html, .htm, or .xhtml"
+
+["monolith.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the .html file to write"
+
+["monolith.flag.no-audio"]
+description = "Summary of --no-audio"
+other = "Leave out the audio files"
+
+["monolith.flag.no-css"]
+description = "Summary of --no-css"
+other = "Leave out the styles"
+
+["monolith.flag.no-fonts"]
+description = "Summary of --no-fonts"
+other = "Leave out the web fonts"
+
+["monolith.flag.no-frames"]
+description = "Summary of --no-frames"
+other = "Leave out the pages inside frames"
+
+["monolith.flag.no-images"]
+description = "Summary of --no-images"
+other = "Leave out the images"
+
+["monolith.flag.no-js"]
+description = "Summary of --no-js"
+other = "Leave out the scripts"
+
+["monolith.flag.no-video"]
+description = "Summary of --no-video"
+other = "Leave out the video files, but keep their preview images"
+
+["monolith.flag.isolate"]
+description = "Summary of --isolate"
+other = "Forbid the saved page to load anything from the internet"
+
+["monolith.flag.allow-missing"]
+description = "Summary of --allow-missing"
+other = "Save a page whose local files are partly missing, without them"
+
+["monolith.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["monolith.text.done"]
+description = "Result of one saved page"
+other = "Wrote {{.Output}} with {{.Files}} embedded files."
+
+["monolith.text.plan"]
+description = "Plan of one page in a dry run"
+other = "Would write {{.Output}} with {{.Files}} embedded files."
+
+["monolith.text.limits"]
+description = "Line on what the saved page does not hold, or should not hold"
+other = "Missing files {{.Missing}}, web files left out {{.Remote}}, links to this computer {{.Links}}, unreadable characters {{.Replaced}}, files from outside the page folder {{.Outside}}."
+
+["monolith.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["monolith.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["monolith.error.page"]
+description = "Error for a file that monolith cannot save well"
+other = "monolith cannot save {{.Path}}."
+
+["monolith.hint.page.html"]
+description = "Hint for a file that is no HTML page"
+other = "The file holds something other than HTML. Open it in an editor, or save the page again."
+
+["monolith.hint.page.charset"]
+description = "Hint for a page in an unreadable encoding"
+other = "Save the page as UTF-8, or name its real encoding in a meta charset tag."
+
+["monolith.hint.page.loop"]
+description = "Hint for a page that includes itself"
+other = "A frame or a stylesheet includes itself, or the page is nested too deeply. Remove the loop, or pass --no-frames or --no-css."
+
+["monolith.hint.page.host"]
+description = "Hint for an address without a protocol"
+other = "An address starts with // or file://. Write https: before //, or use a path of this computer."
+
+["monolith.hint.page.address"]
+description = "Hint for an address that names no file"
+other = "A frame or an asset has an address such as about:blank. Remove it, or pass --no-frames for a frame."
+
+["monolith.hint.page.script"]
+description = "Hint for a script that would break the page"
+other = "The script holds the text </script, which would end it too early. Write <\\/script instead, or pass --no-js."
+
+["monolith.error.unreadable"]
+description = "Error for an asset without read permission"
+other = "The page uses {{.Path}}, which cannot be read."
+
+["monolith.hint.unreadable"]
+description = "Hint for an asset without read permission"
+other = "Give yourself read permission on the file, or remove it from the page."
+
+["monolith.error.missing"]
+description = "Error for local files that the saved page would lose"
+other = "Local files that the saved page would lose: {{.Total}}. One of them is {{.First}}."
+
+["monolith.hint.missing"]
+description = "Hint for local files that the saved page would lose"
+other = "Put each file where the page names it, or pass --allow-missing. monolith never embeds object, embed, or track files."
+
+["monolith.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["monolith.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read. A web address is no input."
+
+["monolith.hint.page"]
+description = "Hint for an input without a page extension"
+other = "Pass a file that ends in .html, .htm, or .xhtml."
+
+["monolith.hint.extension"]
+description = "Hint for an output without an HTML extension"
+other = "Use the extension .html or .htm."
+
+["monolith.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the page and its files."
+
+["monolith.hint.fonts"]
+description = "Hint for a page that --no-fonts would damage"
+other = "A rule such as *{...} follows a @font-face rule. Move it before the fonts, or leave out --no-fonts."
+
+["monolith.error.runtime"]
+description = "Error for an unexpected failure"
+other = "monolith did not give the expected result, so nothing was saved."
+
+["monolith.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor monolith."

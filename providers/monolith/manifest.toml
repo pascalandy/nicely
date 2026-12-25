@@ -1,0 +1,103 @@
+format_version = 1
+contract_version = 1
+domain = "monolith"
+
+[programs.monolith]
+version = "2.10.1"
+install = { brew = ["brew", "install", "monolith"], pacman = ["sudo", "pacman", "-S", "monolith"] }
+
+[[errors]]
+code = "MONOLITH_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "MONOLITH_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "MONOLITH_ASSET_MISSING"
+exit = 2
+
+[[errors]]
+code = "MONOLITH_ASSET_UNREADABLE"
+exit = 2
+
+[[commands]]
+path = "monolith"
+summary = "monolith.summary"
+
+[[commands]]
+path = "monolith save"
+summary = "monolith.save"
+examples = [
+  "ncly monolith save page.html page-single.html --dry-run",
+  "ncly monolith save report.html report-mail.html --no-js --isolate",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["monolith"] }
+args = [{ name = "input", required = true, summary = "monolith.arg.input" }, { name = "output", required = true, summary = "monolith.arg.output" }]
+flags = [
+  { name = "no-audio", summary = "monolith.flag.no-audio" },
+  { name = "no-css", summary = "monolith.flag.no-css" },
+  { name = "no-fonts", summary = "monolith.flag.no-fonts" },
+  { name = "no-frames", summary = "monolith.flag.no-frames" },
+  { name = "no-images", summary = "monolith.flag.no-images" },
+  { name = "no-js", summary = "monolith.flag.no-js" },
+  { name = "no-video", summary = "monolith.flag.no-video" },
+  { name = "isolate", summary = "monolith.flag.isolate" },
+  { name = "allow-missing", summary = "monolith.flag.allow-missing" },
+  { name = "force", shorthand = "f", summary = "monolith.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "isolated", "embedded_files", "outside_files", "images", "styles", "scripts", "fonts", "frames", "audio", "videos", "missing_assets", "remote_assets", "local_links", "replaced_characters"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+isolated = { type = "boolean" }
+embedded_files = { type = "integer", minimum = 0 }
+outside_files = { type = "integer", minimum = 0 }
+images = { type = "integer", minimum = 0 }
+styles = { type = "integer", minimum = 0 }
+scripts = { type = "integer", minimum = 0 }
+fonts = { type = "integer", minimum = 0 }
+frames = { type = "integer", minimum = 0 }
+audio = { type = "integer", minimum = 0 }
+videos = { type = "integer", minimum = 0 }
+missing_assets = { type = "integer", minimum = 0 }
+remote_assets = { type = "integer", minimum = 0 }
+local_links = { type = "integer", minimum = 0 }
+replaced_characters = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "isolated", "embedded_files", "outside_files", "images", "styles", "scripts", "fonts", "frames", "audio", "videos", "missing_assets", "remote_assets", "local_links", "replaced_characters"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+isolated = { type = "boolean" }
+embedded_files = { type = "integer", minimum = 0 }
+outside_files = { type = "integer", minimum = 0 }
+images = { type = "integer", minimum = 0 }
+styles = { type = "integer", minimum = 0 }
+scripts = { type = "integer", minimum = 0 }
+fonts = { type = "integer", minimum = 0 }
+frames = { type = "integer", minimum = 0 }
+audio = { type = "integer", minimum = 0 }
+videos = { type = "integer", minimum = 0 }
+missing_assets = { type = "integer", minimum = 0 }
+remote_assets = { type = "integer", minimum = 0 }
+local_links = { type = "integer", minimum = 0 }
+replaced_characters = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

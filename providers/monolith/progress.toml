@@ -1,0 +1,85 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "b407a01d046562c556f50e241b3f3e6a01aa2964f51016c8f3be02623ad05e43"
+
+[[jobs]]
+id = "save-page"
+source = "monolith"
+flags = ["-d", "-o"]
+class = "command"
+wave = 1
+command = "monolith save"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "save-without-assets"
+source = "monolith"
+flags = ["-d", "-o", "-a", "-c", "-f", "-F", "-i", "-j", "-v"]
+class = "command"
+wave = 1
+command = "monolith save"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "save-isolated"
+source = "monolith"
+flags = ["-d", "-o", "-I"]
+class = "command"
+wave = 1
+command = "monolith save"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rebase-page"
+source = "monolith"
+flags = ["-b"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "unwrap-noscript"
+source = "monolith"
+flags = ["-n"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "save-url"
+source = "monolith"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "allow-real-domain"
+source = "monolith"
+flags = ["-d"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tune-run"
+source = "monolith"
+flags = ["-C"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "monolith"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "monolith"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

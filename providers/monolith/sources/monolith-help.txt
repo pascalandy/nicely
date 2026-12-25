@@ -1,0 +1,41 @@
+ _____    _____________   __________     ___________________    ___
+|     \  /             \ |          |   |                   |  |   |
+|      \/       __      \|    __    |   |    ___     ___    |__|   |
+|              |  |          |  |   |   |   |   |   |   |          |
+|   |\    /|   |__|          |__|   |___|   |   |   |   |    __    |
+|   | \__/ |          |\                    |   |   |   |   |  |   |
+|___|      |__________| \___________________|   |___|   |___|  |___|
+
+monolith 2.10.1
+
+CLI tool and library for saving web pages as a single HTML file
+
+Usage: monolith [OPTIONS] <TARGET>
+
+Arguments:
+  <TARGET>  URL or file path, use - for STDIN
+
+Options:
+  -a, --no-audio                      Remove audio sources
+  -b, --base-url <http://localhost/>  Set custom base URL
+  -B, --blacklist-domains             Treat specified domains as blacklist
+  -c, --no-css                        Remove CSS
+  -C, --cookie-file <cookies.txt>     Specify cookie file
+  -d, --domain <example.com>          Specify domains to use for white/black-listing
+  -e, --ignore-errors                 Ignore network errors
+  -E, --encoding <UTF-8>              Enforce custom charset
+  -f, --no-frames                     Remove frames and iframes
+  -F, --no-fonts                      Remove fonts
+  -i, --no-images                     Remove images
+  -I, --isolate                       Cut off document from the Internet
+  -j, --no-js                         Remove JavaScript
+  -k, --insecure                      Allow invalid X.509 (TLS) certificates
+  -M, --no-metadata                   Exclude timestamp and source information
+  -n, --unwrap-noscript               Replace NOSCRIPT elements with their contents
+  -o, --output <result.html>          File to write to, use - for STDOUT
+  -q, --quiet                         Suppress verbosity
+  -t, --timeout <60>                  Adjust network request timeout
+  -u, --user-agent <Firefox>          Set custom User-Agent string
+  -v, --no-video                      Remove video sources
+  -h, --help                          Print help
+  -V, --version                       Print version

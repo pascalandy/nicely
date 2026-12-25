@@ -2663,8 +2663,9 @@ command = "sudo pacman -S httrack"
 [tool.monolith]
 kind = "cli"
 collections = ["web"]
-evidence = "brew 2,622"
-status = "candidate"
+evidence = "brew 2,622; provider: `ncly monolith`"
+status = "distilled"
+provider = "monolith"
 access = "open"
 
 [tool.monolith.install.macos]

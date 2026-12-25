@@ -1,0 +1,109 @@
+package monolith
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/pascalandy/nicely/providers/monolith/client"
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/providertest"
+)
+
+func usage(code contract.Code) contract.Verdict {
+	return contract.Verdict{Lead: code, Exit: contract.ExitUsage}
+}
+
+func TestRefusals(t *testing.T) {
+	tool(t, "")
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
+	for name, text := range map[string]string{
+		"old.html": "old", "a.txt": "a", "bad\xff.html": "a", "bom.html": "\xff\xfe<\x00p\x00>\x00",
+		"utf16.html": `<META http-equiv="content-type" content="text/html; charset=utf-16">`, "jp.html": `<meta charset='ISO-2022-JP'>`,
+	} {
+		writeFile(t, filepath.Join(dir, name), text)
+	}
+	if err := os.Symlink(input, filepath.Join(dir, "alias.html")); err != nil {
+		t.Fatal(err)
+	}
+	force := flags{"force": "true"}
+	for name, tc := range map[string]struct {
+		input, output string
+		flags         flags
+		code          contract.Code
+	}{
+		"missing input":   {"none.html", "x.html", nil, contract.UsageInvalid},
+		"folder input":    {".", "x.html", nil, contract.UsageInvalid},
+		"text input":      {"a.txt", "x.html", nil, contract.UsageInvalid},
+		"input path":      {"bad\xff.html", "x.html", nil, contract.UsageInvalid},
+		"extension":       {"a.html", "x.pdf", nil, contract.UsageInvalid},
+		"no folder":       {"a.html", "none/x.html", nil, contract.UsageInvalid},
+		"input as output": {"a.html", "a.html", force, contract.UsageInvalid},
+		"link to input":   {"a.html", "alias.html", force, contract.UsageInvalid},
+		"occupied":        {"a.html", "old.html", nil, contract.ConfirmationRequired},
+		"UTF-16":          {"bom.html", "x.html", nil, client.CodeInputInvalid},
+		"named UTF-16":    {"utf16.html", "x.html", nil, client.CodeInputInvalid},
+		"ISO-2022-JP":     {"jp.html", "x.html", nil, client.CodeInputInvalid},
+	} {
+		t.Run(name, func(t *testing.T) {
+			call := newCall(t, tc.flags, dir+"/"+tc.input, dir+"/"+tc.output)
+			providertest.Refuses(t, Provider, call, usage(tc.code), dir)
+		})
+	}
+}
+
+func TestToolRefusals(t *testing.T) {
+	bad, lost := usage(client.CodeInputInvalid), usage(client.CodeAssetMissing)
+	failed := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	star := `<style>@font-face{src:url("data:font/woff2;base64,AA==")} *{color:red}</style>`
+	for name, tc := range map[string]struct {
+		script string
+		flags  flags
+		want   contract.Verdict
+	}{
+		"loop":           {`printf "\nthread 'main' (7) has overflowed its stack\n" >&2; exit 134`, nil, bad},
+		"host":           {`printf "\nthread 'main' (7) panicked at src/core.rs:605:52:\ncalled \140Result::unwrap()\140 on an \140Err\140 value: ()\n" >&2; exit 101`, nil, bad},
+		"address":        {`printf "\nthread 'main' (7) panicked at src/core.rs:648:69:\ncalled \140Option::unwrap()\140 on a \140None\140 value\n" >&2; exit 101`, nil, bad},
+		"no HTML":        {`exec /bin/cat "$page"`, nil, bad},
+		"encoding":       {answer("caf�"), nil, bad},
+		"script end":     {answer("", "file://DIR/end.js"), nil, bad},
+		"unreadable":     {`printf "file:///a.html\nfile:///b%%20c.png\n\nthread 'main' (7) panicked at src/core.rs:616:57:\nunable to read file: Os { code: 13 }\n" >&2; exit 101`, nil, usage(client.CodeAssetUnreadable)},
+		"missing":        {answer("", "file:///gone.png (file not found)"), nil, lost},
+		"folder asset":   {answer("", "file:///usr/ (is a directory)"), nil, lost},
+		"refused asset":  {answer("", "file:///usr/a.png (security error)"), nil, lost},
+		"left asset":     {answer(`<embed src="b.swf">`), nil, lost},
+		"output asset":   {answer("", "file://DIR/old.html"), nil, usage(contract.UsageInvalid)},
+		"lost rule":      {answer(star), flags{"no-fonts": "true"}, usage(contract.UsageInvalid)},
+		"other failure":  {`echo other >&2; exit 1`, nil, failed},
+		"no output":      {`exit 0`, nil, failed},
+		"drift":          {`echo other`, nil, failed},
+		"cut":            {`/usr/bin/head -c 700 "$DATA/page.real"; exit 0`, nil, failed},
+		"another policy": {`exec /bin/cat "$DATA/page.real"`, flags{"isolate": "true"}, failed},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			tool(t, strings.ReplaceAll(tc.script, "DIR", dir))
+			writeFile(t, filepath.Join(dir, "end.js"), `a="</SCRIPT>"`)
+			input, old := writeFile(t, filepath.Join(dir, "a.html"), "caf\xe9"), writeFile(t, filepath.Join(dir, "old.html"), "old")
+			f := flags{"force": "true"}
+			for k, v := range tc.flags {
+				f[k] = v
+			}
+			providertest.Refuses(t, Provider, newCall(t, f, input, old), tc.want, dir)
+			f["dry-run"] = "true"
+			if v, _ := run(t, newCall(t, f, input, old)); v != tc.want {
+				t.Errorf("dry run: %+v", v)
+			}
+		})
+	}
+}
+
+func TestMissingProgram(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
+	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
+	providertest.Refuses(t, Provider, newCall(t, nil, input, filepath.Join(dir, "x.html")), want, dir)
+}
