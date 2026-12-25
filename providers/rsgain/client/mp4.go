@@ -56,7 +56,7 @@ func readMP4(b []byte) (media, error) {
 	if err := atoms(movie, walk); err != nil {
 		return m, err
 	}
-	if !audio || chunks == 0 || stored == 0 || needed > stored {
+	if !audio || chunks == 0 || needed == 0 || needed > stored {
 		return m, errDamaged
 	}
 	m.sound = sound.sum()
@@ -128,6 +128,9 @@ func sampleBytes(table []byte) (uint64, error) {
 	}
 	size, count := uint64(binary.BigEndian.Uint32(head)), uint64(binary.BigEndian.Uint32(head[4:]))
 	if size > 0 {
+		if len(table) != 12 {
+			return 0, errDamaged
+		}
 		return size * count, nil
 	}
 	if uint64(len(table)) != 12+4*count {

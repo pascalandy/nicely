@@ -57,7 +57,7 @@ func readMPEG(b []byte, layer byte) (media, error) {
 		audio = audio[size:]
 	}
 	// The frame that holds the count is not part of it.
-	if frames == 0 || declared >= 0 && frames != declared+1 {
+	if frames == 0 || declared == 0 || declared > 0 && frames != declared+1 {
 		return m, errDamaged
 	}
 	return m, nil
@@ -114,7 +114,7 @@ func id3Size(b []byte) int {
 		return 0
 	}
 	size := 10 + synchsafe(b[6:])
-	if b[5]&0x10 != 0 {
+	if b[3] == 4 && b[5]&0x10 != 0 {
 		size += 10
 	}
 	return size
@@ -143,7 +143,14 @@ func readID3(b []byte, tags map[string][]string) error {
 		return errDamaged
 	}
 	version, flags := b[3], b[5]
-	b = b[10:size]
+	end := size
+	if version == 4 && flags&0x10 != 0 {
+		// The footer repeats the header.
+		if end -= 10; end < 10 || string(b[end:end+3]) != "3DI" || !bytes.Equal(b[end+3:size], b[3:10]) {
+			return errDamaged
+		}
+	}
+	b = b[10:end]
 	if flags&0x80 != 0 && version < 4 {
 		b = bytes.ReplaceAll(b, []byte{0xff, 0}, []byte{0xff})
 	}

@@ -43,6 +43,11 @@ func TestDamagedStructure(t *testing.T) {
 	vendor := bytes.Index(flac, []byte("reference libFLAC"))
 	binary.LittleEndian.PutUint32(flac[vendor+int(binary.LittleEndian.Uint32(flac[vendor-4:])):], 0)
 	m4a, zeros := files["song.m4a"], string(make([]byte, 20))
+	// An empty table of sizes and a free atom fill the place of the real table.
+	at := bytes.Index(m4a, []byte("stsz")) - 4
+	stsz := m4a[at : at+int(binary.BigEndian.Uint32(m4a[at:]))]
+	free := binary.BigEndian.AppendUint32(nil, uint32(len(stsz)-20))
+	free = append(append(free, "free"...), make([]byte, len(stsz)-28)...)
 	for name, tc := range map[string]struct {
 		path string
 		b    []byte
@@ -61,6 +66,9 @@ func TestDamagedStructure(t *testing.T) {
 		"two Ogg streams":       {"a.ogg", append(bytes.Clone(ogg), ogg...), errUnsupported},
 		"MP4 without chunk":     {"a.m4a", patch(t, m4a, "stco", 8, 0), errDamaged},
 		"MP4 without table":     {"a.m4a", bytes.Replace(m4a, []byte("stco"), []byte("free"), 1), errDamaged},
+		"MP4 without sizes":     {"a.m4a", bytes.Replace(m4a, []byte("stsz"), []byte("free"), 1), errDamaged},
+		"MP4 with no sample":    {"a.m4a", bytes.Replace(m4a, stsz, append([]byte("\x00\x00\x00\x14stsz"+zeros[:12]), free...), 1), errDamaged},
+		"MP4 with extra sizes":  {"a.m4a", patch(t, m4a, "stsz", 8, 1), errDamaged},
 		"MP4 with missing data": {"a.m4a", patch(t, m4a, "stsz", 16, 1<<24), errDamaged},
 		"MP4 without sound":     {"a.mp4", bytes.Replace(m4a, []byte("soun"), []byte("vide"), 1), errDamaged},
 		"whole MP4":             {"a.mp4", m4a, nil},
@@ -100,10 +108,28 @@ func TestListedFrames(t *testing.T) {
 		frame := append([]byte{0xff, tc.second, 0x90, 0}, make([]byte, 413)...)
 		head := bytes.Clone(frame)
 		copy(head[tc.at:], "Xing\x00\x00\x00\x01\x00\x00\x00\x03")
+		if _, err := parse("a.mp3", append(bytes.Clone(head[:tc.at+8]), make([]byte, 409-tc.at)...)); !errors.Is(err, errDamaged) {
+			t.Errorf("header %x alone: %v", tc.second, err)
+		}
 		for sound, want := range map[int]error{2: errDamaged, 3: nil, 4: errDamaged} {
 			if _, err := parse("a.mp3", append(bytes.Clone(head), bytes.Repeat(frame, sound)...)); !errors.Is(err, want) {
 				t.Errorf("header %x with %d frames: %v", tc.second, sound, err)
 			}
+		}
+	}
+}
+
+// TestFooter reads an ID3v2.4 tag whose last ten bytes repeat its header.
+func TestFooter(t *testing.T) {
+	const text = "\x00replaygain_track_gain\x001 dB"
+	const rest = "\x04\x00\x10\x00\x00\x00"
+	body := "TXXX\x00\x00\x00" + string(rune(len(text))) + "\x00\x00" + text
+	head := rest + string(rune(len(body)))
+	song := string(fixtures(t)["song.mp3"])
+	for footer, want := range map[string]error{"3DI" + head: nil, "3DX" + head: errDamaged, "3DI" + rest + "\x01": errDamaged} {
+		m, err := parse("a.mp3", []byte("ID3"+head+body+footer+song))
+		if !errors.Is(err, want) || err == nil && len(m.tags["REPLAYGAIN_TRACK_GAIN"]) != 1 {
+			t.Errorf("%q: %v, %v", footer, m.tags, err)
 		}
 	}
 }
