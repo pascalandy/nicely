@@ -68,7 +68,7 @@ func TestSharedCodeSelectsRaceAndTemplate(t *testing.T) {
 		{"providers/leaf/leaf.go", "package leaf\nconst Value = 2\n", "affected", nil, false, false},
 		{"sdk/lone/words.toml", "word = 2\n", "affected", []string{"sdk/lone"}, true, false},
 		{"sdk/lone/loose.toml", "word = 2\n", "full", nil, false, false},
-		{"sdk/lone/lone_" + other + ".go", "package lone\nconst System = 2\n", "affected", []string{"sdk/lone"}, true, true},
+		{"sdk/lone/lone_" + other + ".go", "package lone\nconst System = 2\n", "affected", []string{"sdk/lone"}, false, true},
 		{"sdk/lone/never_" + other + ".go", "//go:build never\n\npackage lone\nvar A = 1\n", "full", nil, false, false},
 		{"sdk/lone/other_windows.go", "package lone\nvar A = 1\n", "full", nil, false, false},
 		{"providers/skill/nicely-providers/SKILL.md", "text\n", "affected", []string{}, true, false},
@@ -107,7 +107,8 @@ func stubLint(t *testing.T) {
 	put(t, bin, "go", `#!/usr/bin/env bash
 case "$*" in
 "tool -n nicelyvet") echo /fixture/nicelyvet; exit 0 ;;
-tool*golangci-lint* | "vet -vettool="*) exit 0 ;;
+tool*golangci-lint*) exit 0 ;;
+"vet -vettool="*) exit "${NCLY_SHARED_VET:-0}" ;;
 esac
 exec "${NCLY_SHARED_GO}" "$@"
 `)
@@ -152,18 +153,29 @@ func TestLone(t *testing.T) {
 	}
 }
 
-// On GitHub, shared code takes the parts of the full tier, which run at the same time.
+// On GitHub, shared code takes the parts of the full tier, which run at the same time. A file for the
+// other system alone does not, and the full tier vets that system too.
 func TestSharedCodeAsksGitHubForEveryPart(t *testing.T) {
 	root := sharedFixture(t)
-	for name, want := range map[string]string{"sdk/lone/lone.go": "full=true\n", "sdk/lone/lone_test.go": "full=false\n"} {
-		put(t, root, name, "package lone\n")
+	foreign := "sdk/lone/lone_" + map[string]string{"linux": "darwin", "darwin": "linux"}[runtime.GOOS] + ".go"
+	for want, names := range map[string][]string{
+		"full=true\n":                  {"sdk/lone/lone.go", foreign},
+		"full=false\nintegration=":     {"sdk/lone/lone_test.go"},
+		"full=false\nintegration=true": {foreign},
+	} {
+		for _, name := range names {
+			put(t, root, name, "package lone\n\nconst System = 2\n")
+		}
+		if names[0] == "sdk/lone/lone.go" {
+			put(t, root, names[0], "package lone\n\nvar Words string\n")
+		}
 		out := filepath.Join(t.TempDir(), "output")
 		put(t, filepath.Dir(out), "output", "")
 		if p := planned(t, root, "--github-output", out); p.Tier != "affected" {
-			t.Fatalf("%s: the plan itself must stay affected: %+v", name, p)
+			t.Fatalf("%v: the plan itself must stay affected: %+v", names, p)
 		}
 		if data, err := os.ReadFile(out); err != nil || !strings.HasPrefix(string(data), want) {
-			t.Errorf("%s: GitHub got %q, %v, want %q", name, data, err, want)
+			t.Errorf("%v: GitHub got %q, %v, want %q", names, data, err, want)
 		}
 		testGit(t, root, "checkout", "-q", ".")
 	}
@@ -179,15 +191,22 @@ func TestDeletedEmbeddedFileSelectsFull(t *testing.T) {
 	}
 }
 
-// Without the list of the race packages, a plan would drop the detector in silence.
-func TestMissingRaceListFails(t *testing.T) {
-	root := sharedFixture(t)
-	put(t, root, "scripts/test.sh", "exit 0\n")
-	testGit(t, root, "add", ".")
-	testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "no list")
-	testGit(t, root, "tag", "-f", "base")
-	put(t, root, "sdk/lone/lone_test.go", "package lone\n")
-	if r := invoke(t, root, "--plan"); r.err == nil || !strings.Contains(r.stderr, "names no package for the race detector") {
-		t.Fatalf("a plan without the race list passed: %+v", r)
+// Without a true list of the race packages, a plan would drop the detector in silence.
+func TestWrongRaceListFails(t *testing.T) {
+	for script, want := range map[string]string{
+		"exit 0\n":                "names no package for the race detector",
+		"echo ./sdk/lone\n":       "names an unknown package",
+		"echo old.com/sdk/lone\n": "names an unknown package",
+		"exit 3\n":                "exit status 3",
+	} {
+		root := sharedFixture(t)
+		put(t, root, "scripts/test.sh", script)
+		testGit(t, root, "add", ".")
+		testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "wrong list")
+		testGit(t, root, "tag", "-f", "base")
+		put(t, root, "sdk/lone/lone_test.go", "package lone\n")
+		if r := invoke(t, root, "--plan"); r.err == nil || !strings.Contains(r.stderr, want) {
+			t.Errorf("%q: a plan with a wrong race list passed: %+v", script, r)
+		}
 	}
 }

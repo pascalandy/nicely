@@ -205,7 +205,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	}
 	raced := map[string]bool{}
 	if len(selected) > 0 {
-		names, err := raceTests(ctx, root)
+		names, err := raceTests(ctx, root, all)
 		if err != nil {
 			return p, err
 		}

@@ -44,7 +44,7 @@ exec "$NCLY_SIGNOFF_CANCEL_BIN/checker" "$@"
 `)
 	cancelWrite(t, filepath.Join(caller, "scripts/signoff.sh"), string(cancelRead(t, filepath.Join(source, "scripts/signoff.sh"))))
 	// The checker reads the packages of the race detector from this script.
-	cancelWrite(t, filepath.Join(caller, "scripts/test.sh"), "echo example.com/raced\n")
+	cancelWrite(t, filepath.Join(caller, "scripts/test.sh"), "echo example.com/cancel\n")
 	cancelWrite(t, filepath.Join(caller, "justfile"), `signoff:
     @echo "$$" >"$NCLY_SIGNOFF_CANCEL_ROOT/events/owner.pid"; exec bash scripts/signoff.sh
 

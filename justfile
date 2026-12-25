@@ -166,6 +166,11 @@ lint:
     go vet -vettool="$(go tool -n nicelyvet)" ./... ./testdata/providers/...
     vettool="$(go tool -n nicelyvet)"; for dir in {{ standalone }}; do (cd "$dir" && go vet -vettool="$vettool" ./...); done
 
+# Vet the Go files of the other system
+[group('checks')]
+vet-other:
+    GOOS="$([ "$(uname)" = Darwin ] && echo linux || echo darwin)" CGO_ENABLED=0 go vet ./... ./testdata/providers/...
+
 # Fail when a Go file needs formatting
 [group('checks')]
 fmt-check:

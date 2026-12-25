@@ -12,7 +12,9 @@ func TestForeignFileCompiles(t *testing.T) {
 	root := sharedFixture(t)
 	other := map[string]string{"linux": "darwin", "darwin": "linux"}[runtime.GOOS]
 	put(t, root, "sdk/lone/lone_"+other+".go", "package lone\n\nconst System string = 1\n")
-	if r := invoke(t, root, "--keep-going"); r.err == nil || !strings.Contains(r.stderr, "the files for "+other) || !strings.Contains(r.stderr, "cannot use 1") {
+	// A red vet of this system never hides the other one.
+	t.Setenv("NCLY_SHARED_VET", "7")
+	if r := invoke(t, root, "--keep-going"); r.err == nil || !strings.Contains(r.stderr, "exit status 7") || !strings.Contains(r.stderr, "the files for "+other) || !strings.Contains(r.stderr, "cannot use 1") {
 		t.Fatalf("a file that does not compile for %s passed: %+v", other, r)
 	}
 }

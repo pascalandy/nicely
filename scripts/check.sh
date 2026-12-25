@@ -59,7 +59,7 @@ while (($# > 0)); do
 		;;
 	esac
 done
-checks=(fmt-check lint tidy-check test-go race test-kit test-tools test-shell "template named" "template whole" "template upgrade" python release-lint gitleaks-rules gitleaks "limits --base ${base}")
+checks=(fmt-check lint vet-other tidy-check test-go race test-kit test-tools test-shell "template named" "template whole" "template upgrade" python release-lint gitleaks-rules gitleaks "limits --base ${base}")
 if [[ -n "${list}" ]]; then
 	for check in "${checks[@]}"; do fct_part "${check}"; done | sort -u
 	exit 0

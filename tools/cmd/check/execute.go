@@ -152,6 +152,10 @@ func execute(ctx context.Context, o options, p plan) error {
 	}
 	wg.Wait()
 	for _, phase := range last {
+		if ctx.Err() != nil {
+			results = append(results, fmt.Errorf("%s: %w", phase, ctx.Err()))
+			break
+		}
 		results = append(results, runPhase(phase))
 	}
 	return errors.Join(results...)
@@ -159,6 +163,12 @@ func execute(ctx context.Context, o options, p plan) error {
 
 func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vettool string) error {
 	root := o.root
+	var failures []error
+	// fail keeps an error, and says whether the phase must stop.
+	fail := func(err error) bool {
+		failures = append(failures, err)
+		return !o.keep || ctx.Err() != nil
+	}
 	for _, m := range modules() {
 		var selected []string
 		var formatFiles []string
@@ -213,19 +223,18 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 		default:
 			return fmt.Errorf("unknown phase %q", phase)
 		}
-		err := command(ctx, dir, env, append(args, selected...)...)
-		if err != nil {
-			return err
+		if err := command(ctx, dir, env, append(args, selected...)...); err != nil && fail(err) {
+			return errors.Join(failures...)
 		}
 	}
 	if phase == "vet" {
 		for goos, names := range p.Foreign {
-			if err := command(ctx, root, []string{"GOOS=" + goos, "CGO_ENABLED=0"}, append([]string{"go", "vet"}, names...)...); err != nil {
-				return fmt.Errorf("the files for %s: %w", goos, err)
+			if err := command(ctx, root, []string{"GOOS=" + goos, "CGO_ENABLED=0"}, append([]string{"go", "vet"}, names...)...); err != nil && fail(fmt.Errorf("the files for %s: %w", goos, err)) {
+				return errors.Join(failures...)
 			}
 		}
 	}
-	return nil
+	return errors.Join(failures...)
 }
 
 // testPhase runs the selected tests in batches. race runs the marked packages under the race detector.

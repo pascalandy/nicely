@@ -19,6 +19,10 @@ func shared(name string) bool {
 			!strings.HasSuffix(name, "_test.go") && path.Ext(name) == ".go" && !strings.Contains(name, "/testdata/") ||
 			name == "providers/skill/manifest.toml" || strings.HasPrefix(name, "providers/skill/locales/")
 	}
+	// Neither test compiles a file for the other system. go vet reads it instead.
+	if systemName(path.Base(name)) != "" {
+		return false
+	}
 	return !strings.HasSuffix(name, "_test.go") && !strings.Contains(name, "/testdata/") &&
 		(strings.HasPrefix(name, "sdk/") || strings.HasPrefix(name, "internal/") || strings.HasPrefix(name, "cmd/ncly/"))
 }
@@ -81,14 +85,17 @@ func otherSystem(ctx context.Context, root string, owner pkg, base string) (stri
 }
 
 // raceTests returns the packages whose only run in the full tier is under the race detector.
-// scripts/test.sh owns that list.
-func raceTests(ctx context.Context, root string) (map[string]bool, error) {
+// scripts/test.sh owns that list. A name of no known package fails, because it would drop the detector.
+func raceTests(ctx context.Context, root string, all []pkg) (map[string]bool, error) {
 	data, err := output(ctx, root, "bash", filepath.Join(root, "scripts/test.sh"), "packages", "race")
 	if err != nil {
 		return nil, err
 	}
 	names := map[string]bool{}
 	for _, name := range strings.Fields(string(data)) {
+		if !slices.ContainsFunc(all, func(pkg pkg) bool { return pkg.name == name }) {
+			return nil, fmt.Errorf("scripts/test.sh names an unknown package for the race detector: %q", name)
+		}
 		names[name] = true
 	}
 	if len(names) == 0 {

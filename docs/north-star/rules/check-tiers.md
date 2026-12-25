@@ -40,7 +40,7 @@ A provider file without that Go package selects full checks.
 A scenario of core and a Markdown, TOML, or scenario file of the bundled skill select every Go package and the tools tests.
 A Markdown file of `.agents/skills/` selects the tests of `providers/skill` and the tools tests, which read it.
 A file that a package of `sdk/` or `internal/` embeds selects that package, as its Go files do.
-A Go file for the other system, Linux or macOS, selects its package. `go vet` for that system then reads the package and its importers.
+A Go file for the other system, Linux or macOS, selects its package. `go vet` for that system then reads the package and its importers. The full tier does this for every package, with `just vet-other`.
 Other unknown inputs, scripts, template files, configuration, and checker edits select full checks.
 Missing required owners select full checks.
 Discovery errors and modules outside full-tier coverage fail the command.
@@ -54,7 +54,7 @@ The checker keeps standard Go and golangci caches. It stores no passing-result c
 `just signoff` uses the affected tier, so that tier runs the same tests of shared code as the full tier.
 A package that changed, or that imports what changed, runs under the race detector when the full tier races it.
 A change of `sdk/`, `internal/`, `cmd/ncly/`, or the code of `providers/skill` also runs `just test-shell`, then `just template`, after the other phases.
-The `nicely-providers` skill does too, because the template test reads it. A test file or test data does not.
+The `nicely-providers` skill does too, because the template test reads it. A test file, test data, or a Go file for the other system does not.
 Only the whole check does this. `just test-fast` and the hooks do not.
 On GitHub, such a change takes the full tier instead, because its parts run at the same time there.
 
