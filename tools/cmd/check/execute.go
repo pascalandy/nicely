@@ -98,7 +98,7 @@ func execute(ctx context.Context, o options, p plan) error {
 		case "limits":
 			err = recipe(ctx, o.root, "limits", "--base", p.Base)
 		default:
-			err = packagePhase(ctx, o.root, p, phase, toolchain, vettool)
+			err = packagePhase(ctx, o, p, phase, toolchain, vettool)
 		}
 		timing(phase, start, err)
 		return err
@@ -135,7 +135,9 @@ func execute(ctx context.Context, o options, p plan) error {
 	return errors.Join(results...)
 }
 
-func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, vettool string) error {
+func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vettool string) error {
+	root := o.root
+	var failures []error
 	for _, m := range modules() {
 		var selected []string
 		var formatFiles []string
@@ -195,7 +197,11 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 					args = append(args, "-count=1")
 				}
 				if err := command(ctx, dir, nil, append(args, batch...)...); err != nil {
-					return err
+					// A red batch never hides the result of the next one.
+					failures = append(failures, err)
+					if !o.keep || ctx.Err() != nil {
+						return errors.Join(failures...)
+					}
 				}
 			}
 			continue
@@ -224,5 +230,5 @@ func packagePhase(ctx context.Context, root string, p plan, phase, toolchain, ve
 			return err
 		}
 	}
-	return nil
+	return errors.Join(failures...)
 }

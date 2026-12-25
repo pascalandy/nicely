@@ -185,3 +185,20 @@ func TestAlone(t *testing.T) {
 		t.Fatalf("sdk/providertest shared the cores with cmd/ncly: %+v", r)
 	}
 }
+
+// TestKeepGoingRunsEachTestBatch proves that a red core test never hides a red test kit.
+func TestKeepGoingRunsEachTestBatch(t *testing.T) {
+	root := fixture(t)
+	for dir, pkg := range map[string]string{"cmd/ncly": "main", "sdk/providertest": "providertest"} {
+		put(t, root, dir+"/red_test.go", "package "+pkg+"\nimport \"testing\"\nfunc TestRed(t *testing.T) { t.Fatal(\"red in "+dir+"\") }\n")
+	}
+	for _, tc := range []struct {
+		args []string
+		kit  bool
+	}{{[]string{"--phase", "test"}, false}, {[]string{"--phase", "test", "--keep-going"}, true}} {
+		r := invoke(t, root, tc.args...)
+		if r.err == nil || !strings.Contains(r.out, "red in cmd/ncly") || strings.Contains(r.out, "red in sdk/providertest") != tc.kit {
+			t.Errorf("%v: want the red kit reported %t: %+v", tc.args, tc.kit, r)
+		}
+	}
+}

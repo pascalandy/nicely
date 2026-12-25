@@ -24,7 +24,7 @@ func fullCode(ctx context.Context, o options, p plan) error {
 		var err error
 		switch phase {
 		case "build":
-			err = packagePhase(ctx, o.root, builds, "build", "", "")
+			err = packagePhase(ctx, o, builds, "build", "", "")
 		case "security":
 			err = security(ctx, o.root, p)
 		case "limits":

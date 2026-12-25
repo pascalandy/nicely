@@ -101,6 +101,12 @@ test-go *args:
 test-tools *args:
     @exec bash scripts/test.sh tools "$@"
 
+# Run the part of just test for sdk/providertest, alone, under the race detector
+[group('checks')]
+[positional-arguments]
+test-kit *args:
+    @exec bash scripts/test.sh kit "$@"
+
 # Run the part of just test for the scripts
 [group('checks')]
 test-shell:

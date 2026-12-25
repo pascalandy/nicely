@@ -45,7 +45,7 @@ printf '%s\n' "$PWD" >>"${NCLY_LINT_CALLS}"
 		}
 		p.Targets = append(p.Targets, target{Module: pkg.module, Package: pkg.name, Dir: filepath.ToSlash(rel)})
 	}
-	if err := packagePhase(context.Background(), root, p, "lint", "auto", ""); err != nil {
+	if err := packagePhase(context.Background(), options{root: root}, p, "lint", "auto", ""); err != nil {
 		t.Fatalf("lint received an import path or a path outside its module: %v", err)
 	}
 	data, err := os.ReadFile(log)

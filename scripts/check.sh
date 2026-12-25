@@ -26,7 +26,7 @@ while (($# > 0)); do
 		;;
 	esac
 done
-checks=(fmt-check lint tidy-check test-go race test-tools test-shell template python release-lint gitleaks-rules gitleaks "limits --base ${base}")
+checks=(fmt-check lint tidy-check test-go race test-kit test-tools test-shell template python release-lint gitleaks-rules gitleaks "limits --base ${base}")
 
 root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 

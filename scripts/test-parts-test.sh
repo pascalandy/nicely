@@ -64,9 +64,13 @@ SCRIPT
 	sed 's/^[a-z]* //' "${test_root}/ran" | sort >"${test_root}/got"
 	diff -u "${test_root}/want" "${test_root}/got"
 	# These packages start goroutines in their code. The race detector is their only run.
-	for part in sdk/runner internal/cli providers/mpv/client providers/transcript tools/cmd/check; do
+	for part in sdk/runner sdk/providertest internal/cli providers/mpv/client providers/transcript tools/cmd/check; do
 		grep -qx "race github.com/pascalandy/nicely/${part}" "${test_root}/ran"
 	done
+	# No other package runs beside the kit.
+	: >"${test_root}/ran"
+	PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/test.sh" kit
+	diff -u <(echo "race github.com/pascalandy/nicely/sdk/providertest") "${test_root}/ran"
 	printf 'the parts of just test run each of %s Go packages once\n' "$(wc -l <"${test_root}/got" | tr -d ' ')"
 }
 
