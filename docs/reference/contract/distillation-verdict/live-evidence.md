@@ -19,6 +19,7 @@ The following example shows the required facts for one result. Letters stand for
 | Provider binary SHA-256 | B | The verified executable that ran |
 | Sidecar fingerprints | Manifest M, catalog C, skill K | The exact set of files and each file's SHA-256 |
 | Tool and version | `qpdf`, `12.4.2` | The actual upstream program |
+| Second programs | `gs`, `10.07.0`, G | The version and SHA-256 of each other program that the inventory names |
 | Job ID | `inspect-page-count` | The selected result |
 | Test ID | `TestLivePages` | The executed test, including any subtest |
 | Assertion ID | `page-count` | The stable identity of the checked effect |

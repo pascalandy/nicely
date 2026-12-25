@@ -30,6 +30,8 @@ type Receipt struct {
 	Passed, Clean                              bool
 	Cause, AuditSHA256, SemanticsSHA256        string
 	Audit                                      string
+	Programs                                   map[string]Companion `json:",omitempty"`
+	Undeclared                                 []string             `json:",omitempty"`
 }
 
 func hash(data []byte) string { return fmt.Sprintf("%x", sha256.Sum256(data)) }
@@ -118,6 +120,9 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	}
 	toolHash, err := fileHash(program)
 	if err != nil || r.Tool != b.Tool || r.ToolVersion != b.Version || r.ToolSHA256 != toolHash {
+		return refuse("tool")
+	}
+	if current, err := companions(b, p); err != nil || !maps.Equal(r.Programs, current) {
 		return refuse("tool")
 	}
 	matched := false

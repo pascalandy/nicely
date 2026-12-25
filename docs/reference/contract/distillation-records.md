@@ -51,6 +51,9 @@ Resolution uses an explicit tool-graph identity, before writing files.
 ImageMagick resolves to executable `magick` and public name `imagemagick`.
 An ambiguous alias reports its candidates and writes nothing. `rg` and `ripgrep-all` identify distinct tools.
 
+Each optional `programs` table names a second program that the tool or its provider calls. It has string `executable` and `version`.
+A second program without a table is not on the `PATH` of a live proof.
+
 Each `sources` table has string `id`, `kind`, `revision`, `sha256`, and `location`, plus string-array `items`.
 `kind` is `help`, `manual`, `openapi`, `graphql`, or `docs`.
 `location` identifies the saved source. `sha256` hashes its bytes. `revision` names the upstream version or revision.

@@ -51,6 +51,21 @@ assertion='encrypt-accessibility'
 ` + example
 }
 
+func TestSecondPrograms(t *testing.T) {
+	program := func(lines string) string {
+		return strings.Replace(fixture(), "[[sources]]", "[[programs]]\n"+lines+"\n[[sources]]", 1)
+	}
+	got, ds := Decode("inventory.toml", []byte(program("executable='gs'\nversion='10.1'")))
+	if len(ds) != 0 || len(got.ProgramVersions()) != 1 || got.ProgramVersions()["gs"] != "10.1" {
+		t.Fatalf("valid second program: %+v, %+v", got.Programs, ds)
+	}
+	for _, bad := range []string{"executable='gs'", "version='1'", "executable='qpdf'\nversion='1'", "executable='gs'\nversion='1'\npath='/tmp/gs'", "executable='gs'\nversion='1'\n[[programs]]\nexecutable='gs'\nversion='2'"} {
+		if _, ds := Decode("inventory.toml", []byte(program(bad))); len(ds) == 0 {
+			t.Errorf("accepted %q", bad)
+		}
+	}
+}
+
 func TestSourceCoverage(t *testing.T) {
 	got, diagnostics := Decode("inventory.toml", []byte(fixture()))
 	if len(diagnostics) != 0 || len(got.Coverage) != 3 || got.Coverage[1].Target != "parameter" {

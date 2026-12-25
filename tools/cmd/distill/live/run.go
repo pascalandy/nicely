@@ -31,7 +31,8 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := validate(w, b, p); err != nil {
 		return report, err
 	}
-	if err := safeLocal(b, p); err != nil {
+	list, err := programsOf(b, p)
+	if err != nil {
 		return report, err
 	}
 	if err := sandboxReady(ctx); err != nil {
@@ -43,17 +44,6 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		return report, fmt.Errorf("untrusted Go toolchain")
 	}
 	p.Go, p.Build.Go = goPath, goPath
-	program, err := filepath.EvalSymlinks(p.Program)
-	if err != nil || !filepath.IsAbs(program) {
-		return report, fmt.Errorf("supply the resolved upstream executable")
-	}
-	if err := confined(program); err != nil {
-		return report, err
-	}
-	toolHash, err := fileHash(program)
-	if err != nil {
-		return report, err
-	}
 	root, err := os.OpenRoot(w.Dir())
 	if err != nil {
 		return report, err
@@ -87,7 +77,17 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := prepare(ctx, w, b, p, stage); err != nil {
 		return report, err
 	}
-	if err := checkVersion(ctx, w, b, stage, program); err != nil {
+	for _, one := range list {
+		if err := checkVersion(ctx, w, Binding{Tool: b.Tool, Executable: one.name, Version: one.version}, stage, one.path); err != nil {
+			return report, fmt.Errorf("%s: %w", one.name, err)
+		}
+	}
+	manifest, err := os.ReadFile(filepath.Join(stage, "providers", b.Tool, "manifest.toml"))
+	if err != nil {
+		return report, err
+	}
+	unnamed, err := undeclared(manifest, b)
+	if err != nil {
 		return report, err
 	}
 	commands, err := jobCommands(stage, b)
@@ -122,15 +122,15 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		}
 	}
 	programs := filepath.Join(stage, "programs")
-	if err := os.Mkdir(programs, 0o700); err != nil {
-		return report, err
-	}
-	if err := os.Symlink(program, filepath.Join(programs, b.Executable)); err != nil {
+	if err := link(programs, list); err != nil {
 		return report, err
 	}
 	env := append(w.Environment(), "PATH="+programs, "NCLY_NO_INPUT=1", "NCLY_JSON=1")
 	hashes := maps.Clone(build.Sidecars)
-	hashes[build.Executable], hashes[program] = build.SHA256, toolHash
+	hashes[build.Executable] = build.SHA256
+	for _, one := range list {
+		hashes[one.path] = one.hash
+	}
 	if build.Core != "" {
 		hashes[build.Core] = build.CoreSHA256
 	}
@@ -166,9 +166,8 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if verifyErr != nil || !reflect.DeepEqual(build, current) {
 		return report, fmt.Errorf("provider artifacts changed during execution")
 	}
-	after, err := fileHash(program)
-	if err != nil || after != toolHash {
-		return report, fmt.Errorf("upstream executable changed during execution")
+	if err := unchanged(list); err != nil {
+		return report, err
 	}
 	if revision, err := sourceRevision(ctx, b.Repository); err != nil || revision != build.Revision {
 		return report, fmt.Errorf("source HEAD changed before credit")
@@ -176,7 +175,8 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if runErr != nil || eventErr != nil {
 		return report, fmt.Errorf("uncached live tests failed or required tests did not execute: %w", errors.Join(runErr, eventErr))
 	}
-	report = compare(b, p, build, inputs, toolHash, observed)
+	report = compare(b, p, build, inputs, list[0].hash, observed)
+	report.identify(list, unnamed)
 	if len(report.Missing) != 0 {
 		resultErr = errors.Join(resultErr, fmt.Errorf("missing or failed assertions: %s", strings.Join(report.Missing, ", ")))
 	}

@@ -82,12 +82,16 @@ func TestDefaultLivePlanResolvesHeadAndProgram(t *testing.T) {
 		Repository: repo,
 		Tool:       "demo",
 		Executable: "demo-tool",
+		Programs:   map[string]string{"sh": "1"},
 	})
 	if err != nil {
 		t.Fatalf("defaultLivePlan: %v", err)
 	}
-	if plan.Build.Revision != head || plan.Build.Package != "./providers/demo/cmd/ncly-demo" || plan.Build.Name != "ncly-demo" || plan.Program != fakeBin {
+	if plan.Build.Revision != head || plan.Build.Package != "./providers/demo/cmd/ncly-demo" || plan.Build.Name != "ncly-demo" || plan.Program != fakeBin || len(plan.Programs) != 1 || !filepath.IsAbs(plan.Programs["sh"]) {
 		t.Fatalf("unexpected default plan: %+v", plan)
+	}
+	if _, err := defaultLivePlan(live.Binding{Repository: repo, Tool: "demo", Executable: "demo-tool", Programs: map[string]string{"absent-program": "1"}}); err == nil {
+		t.Fatal("accepted a second program that is absent")
 	}
 }
 

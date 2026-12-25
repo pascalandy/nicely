@@ -16,6 +16,8 @@ type Report struct {
 	Receipts []Receipt
 	Missing  []string
 	Clean    bool
+	// Undeclared names the programs of the manifest that the approved inventory does not name.
+	Undeclared []string `json:",omitempty"`
 }
 
 type observation struct {

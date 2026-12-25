@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"fmt"
 	"io/fs"
+	"maps"
 	"reflect"
 	"slices"
 
@@ -100,6 +101,10 @@ func load(r Request) (scope, error) {
 	if old.Tool.PublicName != next.Tool.PublicName || old.Tool.Executable != next.Tool.Executable || old.Tool.Requested != next.Tool.Requested {
 		return scope{}, fmt.Errorf("inventory.toml: restore original tool identity")
 	}
+	versions := next.ProgramVersions()
+	if !maps.EqualFunc(old.ProgramVersions(), versions, func(string, string) bool { return true }) {
+		return scope{}, fmt.Errorf("inventory.toml: restore the original second programs")
+	}
 	data, err = fs.ReadFile(r.Old, "progress.toml")
 	if err != nil {
 		return scope{}, fmt.Errorf("progress.toml: restore original record")
@@ -128,7 +133,7 @@ func load(r Request) (scope, error) {
 	}
 	b := live.Binding{
 		Attempt: r.Evidence.Attempt, SelectionSHA256: r.SelectionSHA256, Tool: old.Tool.PublicName,
-		Executable: old.Tool.Executable, Version: next.Tool.Version, Coverage: old.Coverage, Required: required,
+		Executable: old.Tool.Executable, Version: next.Tool.Version, Coverage: old.Coverage, Required: required, Programs: versions,
 	}
 	return scope{old, next, selected, p, b}, nil
 }

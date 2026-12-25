@@ -64,6 +64,12 @@ func proof(t *testing.T, request Request) Evidence {
 		len(binding.Required) != 2 || binding.Coverage[0].Source != "page-count" || binding.SelectionSHA256 != request.SelectionSHA256 {
 		t.Fatalf("candidate lost the approved scope: %+v", binding)
 	}
+	programs := map[string]live.Companion{}
+	plan.Programs = map[string]string{}
+	for name, version := range binding.Programs {
+		plan.Programs[name] = write(name, data)
+		programs[name] = live.Companion{Version: version, SHA256: hash(data)}
+	}
 	for _, a := range []live.Assertion{
 		{Job: "invalid-pdf", ID: "invalid-pdf", Args: []string{"check", "in", "--json"}, Expected: live.Outcome{Code: "QPDF_INVALID_PDF", Exit: 2}},
 		{Job: "page-count", ID: "page-count", Args: []string{"inspect", "page-count", "in", "--json"}, Expected: live.Outcome{Fields: map[string]any{"pages": float64(2)}}},
@@ -74,7 +80,7 @@ func proof(t *testing.T, request Request) Evidence {
 			Tool: "qpdf", ToolVersion: binding.Version, ToolSHA256: hash(data), Revision: build.Revision, BinarySHA256: hash(data),
 			Sidecars: map[string]string{"ncly-qpdf.toml": hash(data)}, Scope: binding.Required,
 			Inputs: map[string]string{"in": hash(data)}, Job: a.Job, Assertion: a.ID, Test: "TestDistill/" + a.ID, Expected: a.Expected, Observed: a.Expected,
-			Passed: true, Clean: true, AuditSHA256: hash(data), SemanticsSHA256: hash(encode(a)),
+			Programs: programs, Passed: true, Clean: true, AuditSHA256: hash(data), SemanticsSHA256: hash(encode(a)),
 		}
 		raw := encode(r)
 		r.Audit = "evidence/live/observations/" + hash(raw) + ".json"

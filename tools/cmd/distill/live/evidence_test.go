@@ -71,6 +71,10 @@ func TestSavedEvidence(t *testing.T) {
 	must(t, os.Chmod(p.Program, 0o700))
 	tool, err := fileHash(p.Program)
 	must(t, err)
+	helper := filepath.Join(w.Dir(), "helper")
+	put(t, helper, "second program")
+	must(t, os.Chmod(helper, 0o700))
+	b.Programs, p.Programs = map[string]string{"helper": "2"}, map[string]string{"helper": helper}
 	o := observation{a.Job, a.ID, a.Expected, hash([]byte("private stderr"))}
 	makeReport := func() Report {
 		return compare(b, p, verified, map[string]string{"bad.pdf": hash(p.Fixtures["bad.pdf"])}, tool, map[string][]observation{"TestDistill/original": {o}})
@@ -81,6 +85,7 @@ func TestSavedEvidence(t *testing.T) {
 	}
 	o.Observed = a.Expected
 	report := makeReport()
+	report.identify([]installed{{}, {name: "helper", version: "2", hash: hash([]byte("second program"))}}, nil)
 	if len(report.Receipts) != 1 || len(report.Missing) != 0 {
 		t.Fatalf("invalid result: %+v", report)
 	}
@@ -104,6 +109,24 @@ func TestSavedEvidence(t *testing.T) {
 		t.Error("accepted a tool without execution permission")
 	}
 	must(t, os.Chmod(p.Program, 0o700))
+	// The receipt names the bytes and the version of each second program.
+	other := b
+	for _, programs := range []map[string]string{nil, {"helper": "3"}, {"helper": "2", "more": "1"}} {
+		if other.Programs = programs; Resolve(w, other, p, a, r) == nil {
+			t.Errorf("accepted the second programs %v", programs)
+		}
+	}
+	put(t, helper, "another program")
+	if Resolve(w, b, p, a, r) == nil {
+		t.Error("accepted a changed second program")
+	}
+	put(t, helper, "second program")
+	must(t, os.Chmod(helper, 0o600))
+	if Resolve(w, b, p, a, r) == nil {
+		t.Error("accepted a second program without execution permission")
+	}
+	must(t, os.Chmod(helper, 0o700))
+	must(t, Resolve(w, b, p, a, r))
 	changed := a
 	changed.ID = "different"
 	if Resolve(w, b, p, changed, r) == nil {

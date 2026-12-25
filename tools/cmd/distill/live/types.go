@@ -19,14 +19,17 @@ type Binding struct {
 	Required                                            map[string][]string
 	Coverage                                            []inventory.Coverage
 	Repository                                          string
+	// Programs maps each second program of the approved inventory to its version.
+	Programs map[string]string
 }
 
 // Plan describes work to execute. It cannot declare an observed result or successful test.
 // Public runs derive source and sidecars from the local checkout HEAD. Caller-prepared source is rejected.
-// The workspace gives Build, Go, Program and Filter. PinnedPlan reads Fixtures and Cases from the tested revision.
+// The workspace gives Build, Go, Program, Programs and Filter. Programs maps a second program to its path. PinnedPlan reads Fixtures and Cases from the tested revision.
 type Plan struct {
 	Build               workspace.Build
 	Go, Program, Filter string
+	Programs            map[string]string
 	Fixtures            map[string][]byte
 	Cases               []Case
 }

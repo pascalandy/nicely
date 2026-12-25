@@ -12,6 +12,9 @@ type Tool struct {
 	Requested, Executable, PublicName, Version string
 }
 
+// Program is a second program that the tool or its provider calls.
+type Program struct{ Executable, Version string }
+
 type Source struct {
 	ID, Kind, Revision, SHA256, Location string
 	Items                                []string
@@ -30,9 +33,19 @@ type Coverage struct {
 type Inventory struct {
 	records.Versions
 	Tool     Tool
+	Programs []Program
 	Sources  []Source
 	Jobs     []Job
 	Coverage []Coverage
+}
+
+// ProgramVersions maps each second program to its approved version.
+func (inv Inventory) ProgramVersions() map[string]string {
+	versions := map[string]string{}
+	for _, p := range inv.Programs {
+		versions[p.Executable] = p.Version
+	}
+	return versions
 }
 
 func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
@@ -47,6 +60,16 @@ func Decode(file string, data []byte) (Inventory, []records.Diagnostic) {
 		t.Issue("public_name", "expected one or two lowercase provider words joined by a hyphen")
 	}
 	t.Finish()
+	programs := map[string]bool{inv.Tool.Executable: true}
+	for _, table := range r.Tables("programs", false) {
+		p := Program{table.String("executable", true), table.String("version", true)}
+		if programs[p.Executable] {
+			table.Issue("executable", "name each second program once, and not the tool itself")
+		}
+		programs[p.Executable] = true
+		table.Finish()
+		inv.Programs = append(inv.Programs, p)
+	}
 	items, sourceIDs := map[string]string{}, map[string]bool{}
 	for _, table := range r.Tables("sources", true) {
 		table = table.WithJob("")

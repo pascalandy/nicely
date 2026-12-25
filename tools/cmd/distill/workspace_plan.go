@@ -24,7 +24,7 @@ func loadWorkspace(tool, dir string, optionalPlan bool) (*Attempt, live.Binding,
 	b := live.Binding{
 		Attempt: a.Record.ID, SelectionSHA256: a.Record.SelectionSHA256,
 		Tool: a.Record.Tool, Executable: a.Record.Executable, Version: a.Inventory.Tool.Version,
-		Coverage: a.Inventory.Coverage,
+		Coverage: a.Inventory.Coverage, Programs: a.Inventory.ProgramVersions(),
 	}
 	b.Repository, err = filepath.Abs("..")
 	if err == nil {
@@ -74,7 +74,14 @@ func defaultLivePlan(b live.Binding) (live.Plan, error) {
 	if err != nil {
 		return live.Plan{}, fmt.Errorf("locate %q on PATH for default live plan (or provide workspace live.json): %w", b.Executable, err)
 	}
+	programs := map[string]string{}
+	for name := range b.Programs {
+		if programs[name], err = exec.LookPath(name); err != nil {
+			return live.Plan{}, fmt.Errorf("locate the second program %q on PATH for default live plan (or provide workspace live.json): %w", name, err)
+		}
+	}
 	return live.Plan{
+		Programs: programs,
 		Build: workspace.Build{
 			Revision: rev,
 			Package:  "./providers/" + b.Tool + "/cmd/ncly-" + b.Tool,

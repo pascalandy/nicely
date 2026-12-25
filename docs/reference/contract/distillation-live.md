@@ -9,11 +9,12 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 
 | File | Fields | Content |
 |---|---|---|
-| `live.json` in the workspace | `Build`, `Program` | The run settings |
+| `live.json` in the workspace | `Build`, `Program`, `Programs` | The run settings |
 | `providers/<tool>/live.json` in the candidate | `Fixtures`, `Cases` | What each assertion proves |
 
 `Build` gives the `Revision` of the clean checkout, the `Package` `./providers/<tool>/cmd/ncly-<tool>` and the `Name` `ncly-<tool>`.
 `Program` is the absolute path of the upstream program.
+`Programs` maps each second program of the [inventory](distillation-records.md#inventory) to its absolute path.
 `Fixtures` holds small input files by name, with their bytes in base64.
 A name can start with one dot, such as `.ignore`. It can be in folders, such as `notes/a.md`.
 A name that ends with a slash, such as `inbox/`, is an empty folder with no bytes.
@@ -32,13 +33,17 @@ An added assertion must pass like the others. The runner ignores an assertion of
 - The system installed the program as `<executable>` in `/usr/bin`, `/usr/local/bin` or `/usr/bin/vendor_perl`, and it resolves inside `/usr`
 - The name of the program has lowercase letters and digits. One `.`, `_` or `-` can join two parts, as in `todo.sh`
 - The pinned manifest declares the program. Its probe is `--version`, `-version`, `-V`, `-v`, `-ver` or `version`. Only `7z`, which refuses all six, may use `i`
-- The first word of the probe output that starts with numbers joined by a dot equals the approved version. A `v`, a `V`, or the program name and a hyphen may come before the numbers, as in `jq-1.8.2`. One final dot is no part of the version. In a line such as `Ispell Version 3.2.06 (but really Hunspell 1.7.6)`, only the text after `but really` and the name of the program counts
+- The first word of the probe output that starts with numbers joined by a dot equals the approved version. A `v`, a `V`, or the program name and a hyphen may come before the numbers, as in `jq-1.8.2`. For the programs of FFmpeg, an `n` may come before the numbers, as in `n9.1`. One final dot is no part of the version. In a line such as `Ispell Version 3.2.06 (but really Hunspell 1.7.6)`, only the text after `but really` and the name of the program counts
 - The arguments start with a command that the manifest declares and runs. They end with `--json`
 - For a command job, that command is the one that its row names in the pinned `progress.toml`
 - The command declares its effects, with no network use, no billing and no key
 - No argument is an absolute path, starts with `~` or has a `..` path element
 
-A provider that needs two programs, a key, the network or a system file outside `/usr` has no live proof yet.
+Each second program passes the same checks as the first one. The receipt names its version and its SHA-256.
+The report lists in `Undeclared` each program that the manifest declares and the inventory does not name.
+The provider does not find it on its `PATH`, but could find it beside another program.
+
+A provider that needs a key, the network or a system file outside `/usr` has no live proof yet.
 Report that as a blocker.
 
 ## Folder of an assertion
@@ -82,6 +87,6 @@ Its refusal on an occupied output expects that fixture with `Same` true.
 
 ## Limits of the proof
 
-The runner proves that the command of the job gave the expected outcome, with the trusted program on its path.
-It does not see whether the provider called that program. The [review checklist](../../../.agents/skills/distill-a-provider/review.md) checks that the client makes every call.
+The runner proves that the command of the job gave the expected outcome, with only the trusted programs on its path.
+It does not see which program the provider called. The [review checklist](../../../.agents/skills/distill-a-provider/review.md) checks that the client makes every call.
 It cannot prove that an outcome shows its job. The independent reviewer checks each assertion against its job.
