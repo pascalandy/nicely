@@ -17,9 +17,9 @@ import (
 )
 
 type options struct {
-	root, base, head, phase, githubOutput string
-	planOnly, full, keep                  bool
-	jobs                                  int
+	root, base, head, phase, part, githubOutput string
+	planOnly, full, keep                        bool
+	jobs                                        int
 }
 
 type usageError struct{ error }
@@ -57,6 +57,7 @@ func run(ctx context.Context, args []string) error {
 	flags.StringVar(&o.githubOutput, "github-output", "", "append tier and integration prerequisites for GitHub Actions")
 	flags.BoolVar(&o.planOnly, "plan", false, "print the fresh selection as JSON without executing checks")
 	flags.BoolVar(&o.full, "full", false, "select the exhaustive tier")
+	flags.StringVar(&o.part, "part", "", "one part of the exhaustive tier, as scripts/check.sh --parts lists them; requires --full")
 	flags.BoolVar(&o.keep, "keep-going", false, "run each selected check after failures")
 	flags.IntVar(&o.jobs, "jobs", 1, "maximum parallel check phases; more than one requires --keep-going")
 	if err := flags.Parse(args); err != nil {
@@ -67,6 +68,9 @@ func run(ctx context.Context, args []string) error {
 	}
 	if flags.NArg() != 0 || !slices.Contains([]string{"all", "code", "test"}, o.phase) || o.jobs < 1 || (o.jobs > 1 && !o.keep) {
 		return usageError{errors.New("use --phase all|code|test and --jobs N with --keep-going for parallel phases")}
+	}
+	if o.part != "" && !o.full {
+		return usageError{errors.New("--part requires --full")}
 	}
 	root, err := filepath.Abs(o.root)
 	if err != nil {

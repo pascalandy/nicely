@@ -171,12 +171,11 @@ fct_workflow() {
 	grep -qE '^  check:$' "${workflow}"
 	[[ "$(grep -c 'cancel-in-progress' "${workflow}")" == 1 ]]
 	grep -qxF -- "  cancel-in-progress: \${{ github.event_name == 'pull_request' && !(github.event.action == 'edited' && !github.event.changes.base || contains(fromJSON('[\"labeled\", \"unlabeled\"]'), github.event.action) && github.event.label.name != 'epic-close') }}" "${workflow}"
-	proved="Proved \${{ steps.scope.outputs.full == 'true' && 'full' || 'affected' }} on \${{ github.event.pull_request.base.ref || github.ref_name }}"
-	[[ "$(fct_step "${proved}" | sed -n 2p)" == "        if: steps.proof.outputs.reuse != 'true'" ]]
-	# The proof comes last, so every check before it passed.
+	proved="Proved \${{ needs.plan.outputs.full == 'true' && 'full' || 'affected' }} on \${{ github.event.pull_request.base.ref || github.ref_name }}"
+	[[ "$(fct_step "${proved}" | sed -n 2p)" == "        if: needs.plan.outputs.reuse != 'true'" ]]
+	# The proof comes last, after the verdict on every job. check-jobs-test.sh pins the jobs.
 	[[ "$(grep -E '^      - name: ' "${workflow}" | tail -1)" == "      - name: ${proved}" ]]
-	if grep -E 'always\(\)|continue-on-error|failure\(\)' "${workflow}" >&2; then return 1; fi
-	for name in 'Run affected checks' 'Run full checks' 'Select scope'; do
+	for name in 'Run affected checks' 'Run the part' 'Require each job of the plan'; do
 		[[ -n "$(fct_step "${name}")" ]]
 	done
 }

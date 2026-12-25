@@ -78,7 +78,7 @@ fct_tools() {
 fct_shell() {
 	local name
 	bash scripts/test-hook-env.sh
-	for name in test-parts release-check release-verify check-layers signoff check check-proof preflight scenario install fleet-apply; do
+	for name in test-parts release-check release-verify check-layers signoff check check-proof check-jobs preflight scenario install fleet-apply; do
 		bash "scripts/${name}-test.sh"
 	done
 }

@@ -1,6 +1,6 @@
 # D016 Run checks locally and on GitHub, and release by hand
 
-Decided 2026-10-05. Changed 2026-10-29 by [#373](https://github.com/pascalandy/nicely/issues/373), and confirmed by Pascal in [#381](https://github.com/pascalandy/nicely/issues/381). Changed 2026-10-30 by [#413](https://github.com/pascalandy/nicely/issues/413). Changed by Pascal on 2026-12-24: GitHub reuses the proof of a commit. Checks run through `just`, Lefthook, and `just signoff`, whose `signoff` status the ruleset of `main` requires. GitHub Actions runs `just check` again for each pull request, and `just check-full` for each push to `main`. The ruleset does not require that check. `just merge` does: it waits for the check of the pull request, and refuses a red one. External pull requests go through the maintainer's agent and `just signoff`. A release runs only when an agent starts the release workflow.
+Decided 2026-10-05. Changed 2026-10-29 by [#373](https://github.com/pascalandy/nicely/issues/373), and confirmed by Pascal in [#381](https://github.com/pascalandy/nicely/issues/381). Changed 2026-10-30 by [#413](https://github.com/pascalandy/nicely/issues/413). Changed by Pascal on 2026-12-24: GitHub reuses the proof of a commit, and splits the full tier into jobs. Checks run through `just`, Lefthook, and `just signoff`, whose `signoff` status the ruleset of `main` requires. GitHub Actions runs `just check` again for each pull request, and `just check-full` for each push to `main`. The ruleset does not require that check. `just merge` does: it waits for the check of the pull request, and refuses a red one. External pull requests go through the maintainer's agent and `just signoff`. A release runs only when an agent starts the release workflow.
 
 **Why.** Local checks are faster, and `just signoff` proves the exact commit that reaches `main`. A push can skip the pre-push hook of Lefthook, so a second run on a clean runner shows a broken `main`. Nicely is public, so standard GitHub runners run that check for free.
 
@@ -17,6 +17,14 @@ A green check never says which tier it ran. The workflow therefore ends with a s
 These answers prove nothing: a run in the affected tier for `main`, a run of a fork, a later red run, and an API error. The checks then run.
 The step names the base branch, not its commit. After a force push of a parent branch, a text edit of the child keeps the older proof.
 This reuse never replaces `just signoff`, which repeats its checks on each call.
+
+## Split the full tier into jobs
+
+The job `plan` chooses the jobs. Then `affected` runs the affected tier, or one job per part runs the full tier.
+[check.sh](../../../scripts/check.sh) owns the parts, and a check that names no part belongs to `code`.
+The job `check` comes last and always runs. GitHub counts a skipped job as green, so [check-verdict.sh](../../../scripts/check-verdict.sh) compares each result with the plan.
+A job that failed, was cancelled, or was skipped without a reason of the plan makes `check` red.
+Each job starts on its own runner, so the parts share no load. Locally, `just check-full` runs them in order.
 
 ## Sign off a commit
 

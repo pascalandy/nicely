@@ -10,6 +10,7 @@ This part of the [core rule index](README.md) holds the verification rules for c
 | V05 | Epic closure requires full local and CI proof on its closing PR head | [Close an epic](verification.md#close-an-epic) | [CI](../../../.github/workflows/check.yml). Partial: PO checks local evidence and existing SDLC closure conditions |
 | V06 | `distill verify` requires regular candidate records and sources, validates progress against the selection and tool version, and compares statuses | [Distillation verdict](../contract/distillation-verdict.md#final-result) | [Finish](../../../tools/cmd/distill/finish/progress.go), [finish test](../../../tools/cmd/distill/finish/finish_test.go), [check](../../../tools/cmd/distill/check.go), [check test](../../../tools/cmd/distill/check_test.go) |
 | V07 | CI skips the checks of a commit only on a positive proof that names the needed tier and base. `main` never accepts the affected tier | [D016](../decisions/D016-local-ci.md) | [check-proof.sh](../../../scripts/check-proof.sh), [its test](../../../scripts/check-proof-test.sh) |
+| V08 | The CI job `check` passes only when each job that the plan chose passed, and each other job was skipped. The parts of the full tier hold each check once | [D016](../decisions/D016-local-ci.md#split-the-full-tier-into-jobs) | [check-verdict.sh](../../../scripts/check-verdict.sh), [its test](../../../scripts/check-jobs-test.sh) |
 
 [verify]: ../../../.agents/skills/verify-nicely/SKILL.md
 [test]: ../../../cmd/ncly/keyring_linux_test.go
@@ -78,6 +79,7 @@ Signoff and stack checks ignore a caller's measurement base override.
 `just check-full` runs every original check and nested suite, including documentation changes.
 It runs each Go package once, through the parts of `just test`: `test-go`, `race`, `test-kit`, `test-tools`, and `test-shell`.
 `race` holds `sdk`, `internal`, and the packages whose code starts goroutines. `test-kit` holds `sdk/providertest` alone, because its parallel cases load every core. The race detector is their only run.
+`--part <name>` runs one part, as a job of CI does, and `bash scripts/check.sh --parts` lists them.
 [test-parts-test.sh](../../../scripts/test-parts-test.sh) fails when a package runs twice or never, or when `just check-full` drops a part.
 Main, release rehearsal, and macOS release verification select this tier explicitly.
 Ordinary PR CI selects the affected tier, with full fallback when ownership is uncertain.

@@ -47,15 +47,22 @@ func execute(ctx context.Context, o options, p plan) error {
 		} else if o.phase == "test" && !o.full {
 			err = recipe(ctx, o.root, "test")
 		} else {
-			securityStart := time.Now()
-			securityErr := security(ctx, o.root, p)
-			timing("security", securityStart, securityErr)
-			if securityErr != nil && !o.keep {
-				return securityErr
+			var securityErr error
+			// The part code holds the security scan, so the parts together run it once.
+			if o.part == "" || o.part == "code" {
+				securityStart := time.Now()
+				securityErr = security(ctx, o.root, p)
+				timing("security", securityStart, securityErr)
+				if securityErr != nil && !o.keep {
+					return securityErr
+				}
 			}
 			args := []string{"bash", filepath.Join(o.root, "scripts/check.sh"), "--base", p.Base}
 			if o.keep {
 				args = append(args, "--keep-going")
+			}
+			if o.part != "" {
+				args = append(args, "--part", o.part)
 			}
 			err = errors.Join(securityErr, command(ctx, o.root, nil, args...))
 		}

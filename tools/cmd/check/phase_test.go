@@ -133,6 +133,7 @@ func TestCheckPhaseUsageErrors(t *testing.T) {
 		{"--phase", "code", "extra"},
 		{"--phase", "code", "--jobs", "0"},
 		{"--phase", "code", "--jobs", "2"},
+		{"--part", "code"},
 	} {
 		if err := run(context.Background(), args); err == nil {
 			t.Fatalf("invalid arguments accepted: %v", args)

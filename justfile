@@ -126,10 +126,11 @@ test-docs:
 verify-models jar="":
     go run ./sdk/providerrepo/cmd/providerrepo verify-models {{ if jar == "" { "" } else { quote(join(invocation_directory(), jar)) } }}
 
-# Render the provider template and check the rendered repository
+# Render the provider template and check the rendered repository, or only one group: named, whole, or upgrade
 [group('checks')]
-template:
-    bash scripts/template-test.sh
+[positional-arguments]
+template *group:
+    @exec bash scripts/template-test.sh "$@"
 
 # Run the part of just test for the packages that start goroutines, under the race detector
 [group('checks')]

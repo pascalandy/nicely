@@ -9,6 +9,10 @@
 # just finish, updates and passes just signoff after its first build. The test runs on macOS and Linux,
 # with the bash 3.2 of macOS, and uses no network once uv holds the pinned
 # Copier.
+#
+#   template-test.sh [named|whole|upgrade]
+#
+# Without a group, it runs every group in one scratch folder. CI runs each group in a job of its own.
 set -Eeuo pipefail
 trap 'printf "%s: line %s failed: %s\n" "${BASH_SOURCE[0]##*/}" "${LINENO}" "${BASH_COMMAND}" >&2' ERR
 
@@ -32,7 +36,11 @@ fct_commit() {
 }
 
 fct_main() {
-	local root pin scratch copier template_src proxy cache_proxy
+	local group="${1:-all}" root pin scratch copier template_src proxy cache_proxy
+	case "${group}" in
+	all | named | whole | upgrade) ;;
+	*) fct_fail "unknown group ${group}: use named, whole, or upgrade" ;;
+	esac
 	root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 	# shellcheck source=scripts/template-test-helpers.sh
 	source "${root}/scripts/template-test-helpers.sh"
@@ -88,16 +96,24 @@ fct_main() {
 	# Go normally makes cached module folders read-only, which prevents scratch cleanup.
 	export GOFLAGS="${GOFLAGS:-} -modcacherw"
 	read -r -a copier <<<"${pin}"
-	fct_repository "${scratch}/named" video convert video-convert 'video convert' --data name=convert
-	fct_repository "${scratch}/whole" probe '' probe 'probe inspect'
-	fct_test_bootstrap "${scratch}/bootstrap" "${copier[@]}"
-	fct_test_adoption "${scratch}/adoption" "${copier[@]}"
-	template_src="${scratch}/whole/source"
-	fct_test_import_domains "${template_src}" "${scratch}" "${root}" "${copier[@]}"
-	fct_test_release_url "${template_src}" "${scratch}" "${copier[@]}"
-	fct_test_refused_inputs "${template_src}" "${scratch}" "${copier[@]}"
-	fct_test_development_build "${template_src}" "${scratch}" "${copier[@]}"
+	if [[ "${group}" == all || "${group}" == named ]]; then
+		fct_repository "${scratch}/named" video convert video-convert 'video convert' --data name=convert
+	fi
+	if [[ "${group}" == all || "${group}" == whole ]]; then
+		fct_repository "${scratch}/whole" probe '' probe 'probe inspect'
+	fi
+	if [[ "${group}" == all || "${group}" == upgrade ]]; then
+		fct_test_bootstrap "${scratch}/bootstrap" "${copier[@]}"
+		fct_test_adoption "${scratch}/adoption" "${copier[@]}"
+	fi
+	if [[ "${group}" == all || "${group}" == whole ]]; then
+		template_src="${scratch}/whole/source"
+		fct_test_import_domains "${template_src}" "${scratch}" "${root}" "${copier[@]}"
+		fct_test_release_url "${template_src}" "${scratch}" "${copier[@]}"
+		fct_test_refused_inputs "${template_src}" "${scratch}" "${copier[@]}"
+		fct_test_development_build "${template_src}" "${scratch}" "${copier[@]}"
+	fi
 }
 
-fct_main
+fct_main "$@"
 exit 0

@@ -1,11 +1,27 @@
 #!/usr/bin/env bash
 # Run the exhaustive tier for just check-full. Preserve order and failure exits.
 # --keep-going runs every check and reports each exit. Full checks include docs.
+# --part runs the checks of one part, as each job of CI does. --parts lists the parts.
 set -Eeuo pipefail
 
 keep_going=""
 check_flags="$*"
 base=origin/main
+part=""
+
+# fct_part prints the part of a check. A check without a line here belongs to code, so no check is lost.
+fct_part() {
+	case "${1}" in
+	test-go) echo go ;;
+	race) echo race ;;
+	test-kit) echo kit ;;
+	test-tools) echo tools ;;
+	test-shell) echo shell ;;
+	template\ *) echo "${1/ /-}" ;;
+	*) echo code ;;
+	esac
+}
+
 while (($# > 0)); do
 	case "$1" in
 	--keep-going)
@@ -20,13 +36,40 @@ while (($# > 0)); do
 		base="$2"
 		shift 2
 		;;
+	--part)
+		if (($# < 2)); then
+			echo "usage: just check-full --part <name>" >&2
+			exit 2
+		fi
+		part="$2"
+		shift 2
+		;;
+	--parts)
+		part=list
+		shift
+		;;
 	*)
-		echo "usage: just check-full [--keep-going] [--base <ref>]" >&2
+		echo "usage: just check-full [--keep-going] [--base <ref>] [--part <name>]" >&2
 		exit 2
 		;;
 	esac
 done
-checks=(fmt-check lint tidy-check test-go race test-kit test-tools test-shell template python release-lint gitleaks-rules gitleaks "limits --base ${base}")
+checks=(fmt-check lint tidy-check test-go race test-kit test-tools test-shell "template named" "template whole" "template upgrade" python release-lint gitleaks-rules gitleaks "limits --base ${base}")
+if [[ "${part}" == list ]]; then
+	for check in "${checks[@]}"; do fct_part "${check}"; done | sort -u
+	exit 0
+fi
+if [[ -n "${part}" ]]; then
+	selected=()
+	for check in "${checks[@]}"; do
+		if [[ "$(fct_part "${check}")" == "${part}" ]]; then selected+=("${check}"); fi
+	done
+	if [[ "${#selected[@]}" == 0 ]]; then
+		echo "just check-full: no check belongs to the part \"${part}\"" >&2
+		exit 2
+	fi
+	checks=("${selected[@]}")
+fi
 
 root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 
@@ -48,15 +91,16 @@ failed=0
 summary=""
 for check in "${checks[@]}"; do
 	read -r -a words <<<"$check"
+	label="${check%% --*}"
 	code=0
 	started="${SECONDS}"
 	just --justfile "$root/justfile" --working-directory "$root" "${words[@]}" || code=$?
-	printf 'check phase=%s seconds=%s exit=%s\n' "${words[0]}" "$((SECONDS - started))" "${code}" >&2
+	printf 'check phase=%s seconds=%s exit=%s\n' "${label// /-}" "$((SECONDS - started))" "${code}" >&2
 	if [[ -z "$keep_going" && "$code" != 0 ]]; then
 		exit "$code"
 	fi
 	[[ "$code" == 0 ]] || failed=$((failed + 1))
-	summary+="$(printf '%-16s exit %s' "${words[0]}" "$code")"$'\n'
+	summary+="$(printf '%-16s exit %s' "${label}" "$code")"$'\n'
 done
 if [[ -n "$keep_going" ]]; then
 	printf '\njust check-full --keep-going:\n%s' "$summary"
