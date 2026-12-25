@@ -1,0 +1,467 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "hunspell"
+executable = "hunspell"
+public_name = "hunspell"
+version = "1.7.6"
+
+[[sources]]
+id = "hunspell-manual"
+kind = "manual"
+revision = "1.7.6"
+location = "sources/hunspell-manual.txt"
+sha256 = "3c4e0893d8dd1e50b5dc71aafd05cdd4974a07a3abd3f059607aa00f2e3477c1"
+items = [
+  "check",
+  "list-misspelled",
+  "list-accepted",
+  "list-lines",
+  "check-entries",
+  "locate",
+  "fix",
+  "sed-script",
+  "stem",
+  "analyze",
+  "suffixes",
+  "trace",
+  "dictionaries",
+  "learn",
+  "param-dictionary",
+  "param-personal",
+  "param-rare",
+  "param-check-url",
+  "param-check-apostrophe",
+  "param-first-field",
+  "param-format-html",
+  "param-format-xml",
+  "param-format-tex",
+  "param-format-nroff",
+  "param-format-odf",
+  "param-correct-lines",
+  "interactive-editor",
+  "first-suggestions",
+  "show-help",
+  "show-version",
+  "show-ispell-version",
+]
+
+[[sources]]
+id = "hunspell-help"
+kind = "help"
+revision = "1.7.6"
+location = "sources/hunspell-help.txt"
+sha256 = "904ed9ee498f3826db3f898da18a33179f0306c12bff3272e1685a3afe7fac49"
+items = []
+
+[[sources]]
+id = "hunspell-experiments"
+kind = "docs"
+revision = "1.7.6"
+location = "sources/hunspell-experiments.txt"
+sha256 = "7a58d76450fa0ebdf318e0f0a97c0af97dd801ceaeecc8c8c86e762bbd00b933"
+items = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-misspelled"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-accepted"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-lines"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check-entries"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "locate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sed-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stem"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "analyze"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "suffixes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dictionaries"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "learn"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interactive-editor"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "first-suggestions"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-ispell-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "check"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-a"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "list-misspelled"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-l"]
+target = "result"
+job = "list-misspelled"
+
+[[coverage]]
+id = "list-accepted"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-G"]
+target = "result"
+job = "list-accepted"
+
+[[coverage]]
+id = "list-lines"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-L"]
+target = "result"
+job = "list-lines"
+
+[[coverage]]
+id = "check-entries"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-w"]
+target = "result"
+job = "check-entries"
+
+[[coverage]]
+id = "locate"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-u3"]
+target = "result"
+job = "locate"
+
+[[coverage]]
+id = "fix"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-U"]
+target = "result"
+job = "fix"
+
+[[coverage]]
+id = "sed-script"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-u2"]
+target = "result"
+job = "sed-script"
+
+[[coverage]]
+id = "stem"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-s"]
+target = "result"
+job = "stem"
+
+[[coverage]]
+id = "analyze"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-m"]
+target = "result"
+job = "analyze"
+
+[[coverage]]
+id = "suffixes"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-S"]
+target = "result"
+job = "suffixes"
+
+[[coverage]]
+id = "trace"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["--trace"]
+target = "result"
+job = "trace"
+
+[[coverage]]
+id = "dictionaries"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-D"]
+target = "result"
+job = "dictionaries"
+
+[[coverage]]
+id = "learn"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-a", "-p"]
+target = "result"
+job = "learn"
+
+[[coverage]]
+id = "param-dictionary"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-d"]
+target = "parameter"
+job = "dictionaries"
+name = "dictionary"
+assertion = "dictionary"
+
+[[coverage]]
+id = "param-personal"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-p"]
+target = "parameter"
+job = "list-misspelled"
+name = "personal"
+assertion = "personal"
+
+[[coverage]]
+id = "param-rare"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-r"]
+target = "parameter"
+job = "list-misspelled"
+name = "rare"
+assertion = "rare"
+
+[[coverage]]
+id = "param-check-url"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["--check-url"]
+target = "parameter"
+job = "list-misspelled"
+name = "check-url"
+assertion = "check-url"
+
+[[coverage]]
+id = "param-check-apostrophe"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["--check-apostrophe"]
+target = "parameter"
+job = "list-misspelled"
+name = "check-apostrophe"
+assertion = "check-apostrophe"
+
+[[coverage]]
+id = "param-first-field"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-1"]
+target = "parameter"
+job = "list-misspelled"
+name = "first-field"
+assertion = "first-field"
+
+[[coverage]]
+id = "param-format-html"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-H"]
+target = "parameter"
+job = "list-misspelled"
+name = "format"
+assertion = "format-html"
+
+[[coverage]]
+id = "param-format-xml"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-X"]
+target = "parameter"
+job = "list-misspelled"
+name = "format"
+assertion = "format-xml"
+
+[[coverage]]
+id = "param-format-tex"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-t"]
+target = "parameter"
+job = "list-misspelled"
+name = "format"
+assertion = "format-tex"
+
+[[coverage]]
+id = "param-format-nroff"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-n"]
+target = "parameter"
+job = "list-misspelled"
+name = "format"
+assertion = "format-nroff"
+
+[[coverage]]
+id = "param-format-odf"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-O"]
+target = "parameter"
+job = "list-misspelled"
+name = "format"
+assertion = "format-odf"
+
+[[coverage]]
+id = "param-correct-lines"
+source_id = "hunspell-manual"
+kind = "flag"
+source = "hunspell"
+flags = ["-L", "-G"]
+target = "parameter"
+job = "list-lines"
+name = "correct"
+assertion = "correct-lines"
+
+[[coverage]]
+id = "interactive-editor"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = []
+target = "exclusion"
+job = "interactive-editor"
+
+[[coverage]]
+id = "first-suggestions"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-u"]
+target = "exclusion"
+job = "first-suggestions"
+
+[[coverage]]
+id = "show-help"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-ispell-version"
+source_id = "hunspell-manual"
+kind = "operation"
+source = "hunspell"
+flags = ["-vv"]
+target = "exclusion"
+job = "show-ispell-version"

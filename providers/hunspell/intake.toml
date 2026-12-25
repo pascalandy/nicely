@@ -1,0 +1,110 @@
+# Intake record for Hunspell 1.7.6.
+# Facts come from hunspell --help, its manual page, and isolated runs with a small test dictionary.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package hunspell ships the executable hunspell. The other programs of the package, such as hzip, munch, unmunch, and affixcompress, are other tools under the progress record rule. Install with sudo pacman -S hunspell or brew install hunspell. No account, key, or payment."
+source = "pacman -Ql hunspell and docs/tool-graph/graph.toml"
+revision = "hunspell 1.7.6-1"
+read = "the list of /usr/bin files and the install commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Version: hunspell --version, -v, and -vv print one line, @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6). The first dotted number is the Ispell version that the pipe interface follows. The real version comes last. So a probe that reads the first number finds 3.2.06 for every release, and the client reads the number after the word Hunspell."
+source = "sources/hunspell-experiments.txt and sources/hunspell-help.txt"
+revision = "1.7.6"
+read = "the --version and -vv runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: hunspell has no subcommand. The flags -a, -l, -G, -L, -w, -u, -u2, -u3, -U, -s, -m, -S, --trace, and -D each select another result. Without one of them, hunspell opens an interactive editor, which is out of scope. -u gives the line, the word, and the first suggestion, and leaves out a word without one. -u3 gives all of that and more, so -u is a duplicate. --help, --version, and -vv are upkeep."
+source = "sources/hunspell-manual.txt"
+revision = "1.7.6"
+read = "OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Exposed parameters: -d names the dictionaries, -p adds a personal dictionary, -r reports rare words, --check-url and --check-apostrophe widen the check, -1 reads the first tab-separated field, and -H, -X, -t, -n, and -O select the parser. -L with -G lists the lines without a mistake."
+source = "sources/hunspell-manual.txt"
+revision = "1.7.6"
+read = "OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: -i stays unexposed, because the client accepts UTF-8 only and always passes -i UTF-8. -P stays unexposed, because hunspell takes that password only as an argument, which other users of the machine can read. --no-default-personal is always set, so a result never depends on the home folder. The pipe commands &, @, +, -, ~, !, and % change only the pipe session, so they give no result of their own."
+source = "sources/hunspell-manual.txt"
+revision = "1.7.6"
+read = "OPTIONS, the part on -a, and ENVIRONMENT"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: DICTIONARY acts as -d, and WORDLIST acts as -p. The client clears both. DICPATH, XDG_DATA_HOME, and XDG_DATA_DIRS name folders with dictionaries, so they stay."
+source = "sources/hunspell-manual.txt"
+revision = "1.7.6"
+read = "ENVIRONMENT and FILES"
+
+[[facts]]
+kind = "sourced"
+statement = "Dictionary failures: a missing base dictionary gives exit 1 with Can't open affix or dictionary files. A damaged word list gives exit 0 with Hash Manager Error, missing or bad word count, or empty dic file. An unknown encoding gives exit 0 with error - iconv_open. A missing extension dictionary after a comma gives exit 0 without any message."
+source = "sources/hunspell-experiments.txt"
+revision = "1.7.6"
+read = "the part Dictionaries"
+
+[[facts]]
+kind = "sourced"
+statement = "Hidden text failures: with a dictionary in another encoding, a word with a character outside that encoding counts as correct, with only error - iconv on stderr. A folder as input and a missing personal dictionary give exit 0 without a message."
+source = "sources/hunspell-experiments.txt"
+revision = "1.7.6"
+read = "the parts on the dictionary encoding and on other hidden failures"
+
+[[facts]]
+kind = "sourced"
+statement = "Mode limits: -w judges a line by its first word, so hello wrld passes. -1 with -U writes a damaged line. So the client refuses several words on a line of a word list, and offers -1 only for commands that read."
+source = "sources/hunspell-experiments.txt"
+revision = "1.7.6"
+read = "the parts One word per line and First field"
+
+[[facts]]
+kind = "sourced"
+statement = "Pipe mode: a line that starts with a command character is a command, not text. With the prefix ^ each line is text. Each line of text gives one block that a blank line ends. An offset counts characters and includes the prefix."
+source = "sources/hunspell-experiments.txt"
+revision = "1.7.6"
+read = "the part Pipe commands in a text, and the -a run"
+
+[[facts]]
+kind = "sourced"
+statement = "Personal dictionary: *word adds a word and # saves the list, but only to a file that exists. Without a line end on the last line, hunspell joins the new word to the old one. In the list, a slash gives a word the affixes of a model word, and a leading asterisk forbids a word."
+source = "sources/hunspell-experiments.txt, sources/hunspell-manual.txt, and hunspell(5)"
+revision = "1.7.6"
+read = "the part Personal dictionary, and the part on -a"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: no-machine-output applies, so the client parses each text mode into typed values and answers RUNTIME on another shape. exit-lies applies to the dictionary and text failures above, so the client loads and checks the dictionary first, checks stderr of each run, and proves a corrected text against the reported replacements. prompt applies only to the interactive editor. The other gaps do not apply to a local program that works on one file."
+source = "sources/hunspell-experiments.txt"
+revision = "1.7.6"
+read = "all runs"
+
+[[facts]]
+kind = "inference"
+statement = "hunspell starts the program unzip for a zipped OpenDocument file. The client unpacks content.xml itself and passes flat text, so no second program is needed."
+
+[[facts]]
+kind = "inference"
+statement = "No older release was tested, so the client asks for 1.7.6 or newer."
+
+[[experiments]]
+command = "hunspell --version"
+result = "exit 0. The first dotted number is 3.2.06, and the Hunspell version is 1.7.6"
+
+[[experiments]]
+command = "hunspell -d ./toy,./none -l in.txt"
+result = "exit 0 without a message, although the second dictionary does not exist"
+
+[[experiments]]
+command = "hunspell -d ./bad -l w.txt"
+result = "exit 0 with Hash Manager Error on stderr, and every word reported as wrong"
+
+[[experiments]]
+command = "hunspell -d ./toy -1 -U t.tsv"
+result = "exit 0 with the damaged first field wrldworldwrld"

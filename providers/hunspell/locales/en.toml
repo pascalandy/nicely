@@ -1,0 +1,285 @@
+# English catalog for ncly hunspell.
+
+["hunspell.summary"]
+description = "One-line summary of the hunspell provider"
+other = "Check, correct, and analyze the spelling of local text files"
+
+["hunspell.command.accepted"]
+description = "Summary of hunspell accepted"
+other = "List the correctly spelled words of a text"
+
+["hunspell.command.analyze"]
+description = "Summary of hunspell analyze"
+other = "Show the morphological data of each word of a text"
+
+["hunspell.command.check"]
+description = "Summary of hunspell check"
+other = "Show each misspelled word with its place and all suggestions"
+
+["hunspell.command.dictionaries"]
+description = "Summary of hunspell dictionaries"
+other = "List the installed dictionaries and where hunspell looks for them"
+
+["hunspell.command.entries"]
+description = "Summary of hunspell entries"
+other = "List the misspelled words of a list with one word per line"
+
+["hunspell.command.fix"]
+description = "Summary of hunspell fix"
+other = "Write a copy of a text with the first suggestion for each misspelled word"
+
+["hunspell.command.learn"]
+description = "Summary of hunspell learn"
+other = "Add words to a personal dictionary"
+
+["hunspell.command.lines"]
+description = "Summary of hunspell lines"
+other = "List the lines of a text that hold a misspelled word"
+
+["hunspell.command.list"]
+description = "Summary of hunspell list"
+other = "List the misspelled words of a text"
+
+["hunspell.command.locate"]
+description = "Summary of hunspell locate"
+other = "Show the line and the first suggestion of each misspelled word"
+
+["hunspell.command.sed_script"]
+description = "Summary of hunspell sed-script"
+other = "Show the corrections of a text as a sed script"
+
+["hunspell.command.stem"]
+description = "Summary of hunspell stem"
+other = "Show the stems of each word of a text"
+
+["hunspell.command.suffixes"]
+description = "Summary of hunspell suffixes"
+other = "List the forms that a dictionary builds from one word"
+
+["hunspell.command.trace"]
+description = "Summary of hunspell trace"
+other = "Show how the dictionary decided each word of a text"
+
+["hunspell.arg.input"]
+description = "Summary of the input argument"
+other = "Path of the local UTF-8 text or OpenDocument file to read"
+
+["hunspell.arg.entries"]
+description = "Summary of the entries argument"
+other = "Path of the local UTF-8 list with one word per line"
+
+["hunspell.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced corrected file"
+
+["hunspell.arg.personal"]
+description = "Summary of the personal argument"
+other = "Path of the personal dictionary to create or extend"
+
+["hunspell.arg.words"]
+description = "Summary of the words argument"
+other = "Words to add"
+
+["hunspell.arg.word"]
+description = "Summary of the word argument"
+other = "Word to extend with suffixes"
+
+["hunspell.flag.dictionary"]
+description = "Summary of --dictionary"
+other = "Dictionary names or paths without extension, joined by commas"
+
+["hunspell.flag.load"]
+description = "Summary of --load"
+other = "Dictionary to load, to see its files"
+
+["hunspell.flag.personal"]
+description = "Summary of --personal"
+other = "Personal dictionary with more accepted words"
+
+["hunspell.flag.format"]
+description = "Summary of --format"
+other = "Format of the text. The value auto follows the file extension"
+
+["hunspell.flag.rare"]
+description = "Summary of --rare"
+other = "Also report rare words that are often mistakes"
+
+["hunspell.flag.check_url"]
+description = "Summary of --check-url"
+other = "Also check web addresses, e-mail addresses, and paths"
+
+["hunspell.flag.check_apostrophe"]
+description = "Summary of --check-apostrophe"
+other = "Require the typographic apostrophe"
+
+["hunspell.flag.first_field"]
+description = "Summary of --first-field"
+other = "Check only the first tab-separated field of each line"
+
+["hunspell.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without a question"
+
+["hunspell.flag.correct"]
+description = "Summary of --correct"
+other = "List the lines without a misspelled word instead"
+
+["hunspell.text.miss"]
+description = "One misspelled word with suggestions"
+other = "Line {{.Line}}: {{.Word}} -> {{.Suggestions}}"
+
+["hunspell.text.miss_alone"]
+description = "One misspelled word without a suggestion"
+other = "Line {{.Line}}: {{.Word}}"
+
+["hunspell.text.checked"]
+description = "Totals after a check"
+other = "Words checked: {{.Words}}. Misspelled: {{.Misspelled}}."
+
+["hunspell.text.no_dictionary"]
+description = "Shown when no dictionary is installed"
+other = "No dictionary found."
+
+["hunspell.text.fixed"]
+description = "After writing a corrected copy"
+other = "Wrote {{.Output}} with corrections: {{.Total}}."
+
+["hunspell.text.fix_planned"]
+description = "Dry run of fix"
+other = "Planned a corrected copy of {{.Input}} in {{.Output}}."
+
+["hunspell.text.learned"]
+description = "After adding words"
+other = "Words added to {{.Personal}}: {{.Total}}."
+
+["hunspell.text.learn_planned"]
+description = "Dry run of learn"
+other = "Words planned for {{.Personal}}: {{.Total}}."
+
+["hunspell.error.file_not_found"]
+description = "Error: file not found"
+other = "File not found: {{.Subject}}."
+
+["hunspell.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Check the path and pass an existing file."
+
+["hunspell.error.permission_denied"]
+description = "Error: permission denied"
+other = "Permission denied for {{.Subject}}."
+
+["hunspell.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Check the permissions of the file and its folder."
+
+["hunspell.error.invalid_text"]
+description = "Error: invalid text"
+other = "{{.Subject}} is not UTF-8 text."
+
+["hunspell.hint.invalid_text"]
+description = "Hint: invalid text"
+other = "Convert the file to UTF-8 text first."
+
+["hunspell.error.invalid_document"]
+description = "Error: invalid document"
+other = "{{.Subject}} is not a complete OpenDocument file."
+
+["hunspell.hint.invalid_document"]
+description = "Hint: invalid document"
+other = "Pass a complete OpenDocument file, or set --format."
+
+["hunspell.error.unsupported_format"]
+description = "Error: unsupported format"
+other = "hunspell cannot write the zipped document {{.Subject}}."
+
+["hunspell.hint.unsupported_format"]
+description = "Hint: unsupported format"
+other = "Save the document in a flat format, such as .fodt, and pass that file."
+
+["hunspell.error.empty_input"]
+description = "Error: empty input"
+other = "{{.Subject}} is empty, so there is nothing to correct."
+
+["hunspell.hint.empty_input"]
+description = "Hint: empty input"
+other = "Pass a file that holds text."
+
+["hunspell.error.not_one_word"]
+description = "Error: not one word"
+other = "Line {{.Line}} of {{.Subject}} holds more than one word."
+
+["hunspell.hint.not_one_word"]
+description = "Hint: not one word"
+other = "Write one word per line, or use ncly hunspell list for running text."
+
+["hunspell.error.dictionary_not_found"]
+description = "Error: dictionary not found"
+other = "No readable dictionary {{.Subject}}."
+
+["hunspell.hint.dictionary_not_found"]
+description = "Hint: dictionary not found"
+other = "Run ncly hunspell dictionaries, then pass an installed name or install the dictionary."
+
+["hunspell.error.invalid_dictionary"]
+description = "Error: invalid dictionary"
+other = "The dictionary {{.Subject}} is damaged."
+
+["hunspell.hint.invalid_dictionary"]
+description = "Hint: invalid dictionary"
+other = "Install the dictionary again, or pass another one."
+
+["hunspell.error.output_conflict"]
+description = "Error: output conflict"
+other = "{{.Subject}} changed during the write."
+
+["hunspell.hint.output_conflict"]
+description = "Hint: output conflict"
+other = "Read the file, then try again when no other program writes it."
+
+["hunspell.error.old_version"]
+description = "Error: old version"
+other = "hunspell {{.Version}} is too old."
+
+["hunspell.hint.old_version"]
+description = "Hint: old version"
+other = "Update hunspell to 1.7.6 or newer with your package manager."
+
+["hunspell.error.runtime"]
+description = "Error: runtime"
+other = "hunspell failed to complete the operation."
+
+["hunspell.hint.runtime"]
+description = "Hint: runtime"
+other = "Check the input, the dictionary, and the free disk space."
+
+["hunspell.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["hunspell.hint.input"]
+description = "Hint for an invalid input"
+other = "Pass an existing regular file of at most 64 MB."
+
+["hunspell.hint.output"]
+description = "Hint for an invalid output"
+other = "Pass a file path that differs from the input, in an existing folder."
+
+["hunspell.hint.format"]
+description = "Hint for an invalid format"
+other = "Use one of these formats: {{.Formats}}."
+
+["hunspell.hint.dictionary"]
+description = "Hint for an invalid dictionary"
+other = "Pass names joined by commas, such as en_US,en_med."
+
+["hunspell.hint.word"]
+description = "Hint for an invalid word"
+other = "Pass one word without spaces or a slash, that does not start with an asterisk."
+
+["hunspell.warning.unsupported_characters"]
+description = "Warning about characters outside the dictionary encoding"
+other = "The dictionary encoding lacks some characters of the text, so their words got no check."
+
+["hunspell.hint.unsupported_characters"]
+description = "Hint for the warning about characters"
+other = "Use a UTF-8 dictionary for this text."

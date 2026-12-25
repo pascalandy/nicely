@@ -1,0 +1,476 @@
+format_version = 1
+contract_version = 1
+domain = "hunspell"
+
+[programs.hunspell]
+version = "1.7.6"
+probe = ["--version"]
+install = { brew = ["brew", "install", "hunspell"], pacman = ["sudo", "pacman", "-S", "hunspell"] }
+
+[[errors]]
+code = "HUNSPELL_FILE_NOT_FOUND"
+exit = 2
+commands = ["hunspell accepted", "hunspell analyze", "hunspell check", "hunspell entries", "hunspell fix", "hunspell lines", "hunspell list", "hunspell locate", "hunspell sed-script", "hunspell stem", "hunspell trace", "hunspell learn"]
+
+[[errors]]
+code = "HUNSPELL_PERMISSION_DENIED"
+exit = 2
+commands = ["hunspell accepted", "hunspell analyze", "hunspell check", "hunspell entries", "hunspell fix", "hunspell lines", "hunspell list", "hunspell locate", "hunspell sed-script", "hunspell stem", "hunspell trace", "hunspell learn"]
+
+[[errors]]
+code = "HUNSPELL_INVALID_TEXT"
+exit = 2
+commands = ["hunspell accepted", "hunspell analyze", "hunspell check", "hunspell entries", "hunspell fix", "hunspell lines", "hunspell list", "hunspell locate", "hunspell sed-script", "hunspell stem", "hunspell trace", "hunspell learn"]
+
+[[errors]]
+code = "HUNSPELL_INVALID_DOCUMENT"
+exit = 2
+commands = ["hunspell accepted", "hunspell analyze", "hunspell check", "hunspell fix", "hunspell lines", "hunspell list", "hunspell locate", "hunspell sed-script", "hunspell stem", "hunspell trace"]
+
+[[errors]]
+code = "HUNSPELL_UNSUPPORTED_FORMAT"
+exit = 2
+commands = ["hunspell fix"]
+
+[[errors]]
+code = "HUNSPELL_EMPTY_INPUT"
+exit = 2
+commands = ["hunspell fix"]
+
+[[errors]]
+code = "HUNSPELL_NOT_ONE_WORD"
+exit = 2
+commands = ["hunspell entries"]
+
+[[errors]]
+code = "HUNSPELL_DICTIONARY_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "HUNSPELL_INVALID_DICTIONARY"
+exit = 2
+
+[[errors]]
+code = "HUNSPELL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["hunspell fix", "hunspell learn"]
+modes = ["run"]
+
+[[warnings]]
+code = "HUNSPELL_UNSUPPORTED_CHARACTERS"
+commands = ["hunspell accepted", "hunspell analyze", "hunspell check", "hunspell entries", "hunspell fix", "hunspell lines", "hunspell list", "hunspell locate", "hunspell sed-script", "hunspell stem", "hunspell trace"]
+modes = ["run"]
+
+[[commands]]
+path = "hunspell"
+summary = "hunspell.summary"
+examples = [
+  "ncly hunspell dictionaries",
+  "ncly hunspell check notes.txt --json",
+  "ncly hunspell fix notes.txt fixed.txt --dry-run",
+]
+
+[[commands]]
+path = "hunspell accepted"
+summary = "hunspell.command.accepted"
+examples = ["ncly hunspell accepted notes.txt", "ncly hunspell accepted notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+  { name = "first-field", summary = "hunspell.flag.first_field" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell analyze"
+summary = "hunspell.command.analyze"
+examples = ["ncly hunspell analyze notes.txt", "ncly hunspell analyze notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "word_count", "known_count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+word_count = { type = "integer", minimum = 0 }
+known_count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "object", required = ["word", "analyses"], properties = { word = { type = "string" }, analyses = { type = "array", items = { type = "string" } } } } }
+
+[[commands]]
+path = "hunspell check"
+summary = "hunspell.command.check"
+examples = ["ncly hunspell check notes.txt", "ncly hunspell check notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "word_count", "correct_count", "misspelled_count", "misspellings"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+word_count = { type = "integer", minimum = 0 }
+correct_count = { type = "integer", minimum = 0 }
+misspelled_count = { type = "integer", minimum = 0 }
+misspellings = { type = "array", items = { type = "object", required = ["line", "word", "suggestions"], properties = { line = { type = "integer", minimum = 1 }, word = { type = "string" }, suggestions = { type = "array", items = { type = "string" } }, column = { type = "integer", minimum = 1 } } } }
+
+[[commands]]
+path = "hunspell dictionaries"
+summary = "hunspell.command.dictionaries"
+examples = ["ncly hunspell dictionaries", "ncly hunspell dictionaries --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", summary = "hunspell.flag.load" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "dictionaries", "search_path", "loaded_count", "loaded_files"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+dictionaries = { type = "array", items = { type = "string" } }
+search_path = { type = "array", items = { type = "string" } }
+loaded_count = { type = "integer", minimum = 0 }
+loaded_files = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell entries"
+summary = "hunspell.command.entries"
+examples = ["ncly hunspell entries words.txt", "ncly hunspell entries words.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.entries" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell fix"
+summary = "hunspell.command.fix"
+examples = ["ncly hunspell fix notes.txt fixed.txt --dry-run", "ncly hunspell fix notes.txt fixed.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+  { name = "output", required = true, summary = "hunspell.arg.output" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+  { name = "force", shorthand = "f", summary = "hunspell.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "replacement_count", "replacements"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+replacement_count = { type = "integer", minimum = 0 }
+replacements = { type = "array", items = { type = "object", required = ["line", "from", "to"], properties = { line = { type = "integer", minimum = 1 }, from = { type = "string" }, to = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "hunspell learn"
+summary = "hunspell.command.learn"
+examples = ["ncly hunspell learn names.txt Nicely Pascal --dry-run", "ncly hunspell learn names.txt Nicely Pascal --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "personal", required = true, summary = "hunspell.arg.personal" },
+  { name = "words", required = true, variadic = true, summary = "hunspell.arg.words" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "force", shorthand = "f", summary = "hunspell.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["personal", "added", "added_count", "already_known", "already_known_count", "bytes_written"]
+
+[commands.result.schema.properties]
+personal = { type = "string" }
+added = { type = "array", items = { type = "string" } }
+added_count = { type = "integer", minimum = 0 }
+already_known = { type = "array", items = { type = "string" } }
+already_known_count = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "personal", "added", "added_count", "already_known", "already_known_count", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+personal = { type = "string" }
+added = { type = "array", items = { type = "string" } }
+added_count = { type = "integer", minimum = 0 }
+already_known = { type = "array", items = { type = "string" } }
+already_known_count = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "hunspell lines"
+summary = "hunspell.command.lines"
+examples = ["ncly hunspell lines notes.txt", "ncly hunspell lines notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+  { name = "first-field", summary = "hunspell.flag.first_field" },
+  { name = "correct", summary = "hunspell.flag.correct" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "lines"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell list"
+summary = "hunspell.command.list"
+examples = ["ncly hunspell list notes.txt", "ncly hunspell list notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+  { name = "first-field", summary = "hunspell.flag.first_field" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell locate"
+summary = "hunspell.command.locate"
+examples = ["ncly hunspell locate notes.txt", "ncly hunspell locate notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+  { name = "first-field", summary = "hunspell.flag.first_field" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "suggested_count", "locations"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+suggested_count = { type = "integer", minimum = 0 }
+locations = { type = "array", items = { type = "object", required = ["line", "word"], properties = { line = { type = "integer", minimum = 1 }, word = { type = "string" }, suggestion = { type = "string" } } } }
+
+[[commands]]
+path = "hunspell sed-script"
+summary = "hunspell.command.sed_script"
+examples = ["ncly hunspell sed-script notes.txt", "ncly hunspell sed-script notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "count", "script"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+count = { type = "integer", minimum = 0 }
+script = { type = "string" }
+
+[[commands]]
+path = "hunspell stem"
+summary = "hunspell.command.stem"
+examples = ["ncly hunspell stem notes.txt", "ncly hunspell stem notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "word_count", "known_count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+word_count = { type = "integer", minimum = 0 }
+known_count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "object", required = ["word", "stems"], properties = { word = { type = "string" }, stems = { type = "array", items = { type = "string" } } } } }
+
+[[commands]]
+path = "hunspell suffixes"
+summary = "hunspell.command.suffixes"
+examples = ["ncly hunspell suffixes walk", "ncly hunspell suffixes walk --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "word", required = true, summary = "hunspell.arg.word" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["word", "count", "forms"]
+
+[commands.result.schema.properties]
+word = { type = "string" }
+count = { type = "integer", minimum = 0 }
+forms = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "hunspell trace"
+summary = "hunspell.command.trace"
+examples = ["ncly hunspell trace notes.txt", "ncly hunspell trace notes.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hunspell"] }
+args = [
+  { name = "input", required = true, summary = "hunspell.arg.input" },
+]
+flags = [
+  { name = "dictionary", shorthand = "d", value = "name", default = "en_US", summary = "hunspell.flag.dictionary" },
+  { name = "personal", shorthand = "p", value = "file", summary = "hunspell.flag.personal" },
+  { name = "format", value = "name", values = ["auto", "text", "html", "xml", "tex", "nroff", "odf"], default = "auto", summary = "hunspell.flag.format" },
+  { name = "rare", summary = "hunspell.flag.rare" },
+  { name = "check-url", summary = "hunspell.flag.check_url" },
+  { name = "check-apostrophe", summary = "hunspell.flag.check_apostrophe" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "word_count", "correct_count", "words"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+word_count = { type = "integer", minimum = 0 }
+correct_count = { type = "integer", minimum = 0 }
+words = { type = "array", items = { type = "object", required = ["word", "correct", "records"], properties = { word = { type = "string" }, correct = { type = "boolean" }, records = { type = "array", items = { type = "string" } } } } }

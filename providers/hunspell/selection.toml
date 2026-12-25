@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6fd217e568342d466c5a841081b2e5575220c0665e4951d6ded6d2923fa659bb"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["check", "list-misspelled", "list-accepted", "list-lines", "check-entries", "locate", "fix", "sed-script", "stem", "analyze", "suffixes", "trace", "dictionaries", "learn"]

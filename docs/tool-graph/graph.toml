@@ -1140,7 +1140,9 @@ command = "brew install marp-cli"
 kind = "cli"
 collections = ["document"]
 evidence = "brew 7,769"
-status = "candidate"
+status = "distilled"
+provider = "hunspell"
+access = "open"
 
 [tool.hunspell.install.macos]
 with = "brew"

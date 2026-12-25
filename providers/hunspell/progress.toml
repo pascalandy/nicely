@@ -1,0 +1,179 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "1ff12ece7a482b2bd7d58788923ee8f9002d224d2199db84c18df0bad39e8bdd"
+
+[[jobs]]
+id = "check"
+source = "hunspell"
+flags = ["-a"]
+class = "command"
+wave = 1
+command = "hunspell check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-misspelled"
+source = "hunspell"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "hunspell list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-accepted"
+source = "hunspell"
+flags = ["-G"]
+class = "command"
+wave = 1
+command = "hunspell accepted"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-lines"
+source = "hunspell"
+flags = ["-L"]
+class = "command"
+wave = 1
+command = "hunspell lines"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check-entries"
+source = "hunspell"
+flags = ["-w"]
+class = "command"
+wave = 1
+command = "hunspell entries"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "locate"
+source = "hunspell"
+flags = ["-u3"]
+class = "command"
+wave = 1
+command = "hunspell locate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fix"
+source = "hunspell"
+flags = ["-U"]
+class = "command"
+wave = 1
+command = "hunspell fix"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sed-script"
+source = "hunspell"
+flags = ["-u2"]
+class = "command"
+wave = 1
+command = "hunspell sed-script"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stem"
+source = "hunspell"
+flags = ["-s"]
+class = "command"
+wave = 1
+command = "hunspell stem"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "analyze"
+source = "hunspell"
+flags = ["-m"]
+class = "command"
+wave = 1
+command = "hunspell analyze"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "suffixes"
+source = "hunspell"
+flags = ["-S"]
+class = "command"
+wave = 1
+command = "hunspell suffixes"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "trace"
+source = "hunspell"
+flags = ["--trace"]
+class = "command"
+wave = 1
+command = "hunspell trace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dictionaries"
+source = "hunspell"
+flags = ["-D"]
+class = "command"
+wave = 1
+command = "hunspell dictionaries"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "learn"
+source = "hunspell"
+flags = ["-a", "-p"]
+class = "command"
+wave = 1
+command = "hunspell learn"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "interactive-editor"
+source = "hunspell"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "first-suggestions"
+source = "hunspell"
+flags = ["-u"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "hunspell"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "hunspell"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-ispell-version"
+source = "hunspell"
+flags = ["-vv"]
+status = "out-of-scope"
+reason = "tool-upkeep"

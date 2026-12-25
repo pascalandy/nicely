@@ -1,0 +1,362 @@
+hunspell 1.7.6 with a small test dictionary. Each run has an empty stdin.
+
+toy.aff:
+SET UTF-8
+TRY esianrtolcdugmphbyfvkwz
+WORDCHARS '
+REP 1
+REP f ph
+WARN !
+SFX S Y 1
+SFX S 0 s [^s]
+SFX D Y 1
+SFX D 0 ed [^e]
+COMPOUNDFLAG C
+COMPOUNDMIN 3
+
+toy.dic:
+9
+hello
+cat/S po:noun
+walk/SD po:verb
+world
+the
+rare/!
+foot/C
+ball/C
+café
+
+in.txt:
+hello wrld cats
+the zzzzqqq rare football walked café
+hello world
+
+$ hunspell --version
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: 
+out: 
+out: Copyright (C) 2002-2022 László Németh. License: MPL/GPL/LGPL.
+out: 
+out: Based on OpenOffice.org's Myspell library.
+out: Myspell's copyright (C) Kevin Hendricks, 2001-2002, License: BSD.
+out: 
+out: This is free software; see the source for copying conditions.  There is NO
+out: warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,
+out: to the extent permitted by law.
+exit 0
+
+$ hunspell -vv
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -l in.txt
+out: wrld
+out: zzzzqqq
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -G in.txt
+out: hello
+out: cats
+out: the
+out: rare
+out: football
+out: walked
+out: café
+out: hello
+out: world
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -L in.txt
+out: hello wrld cats
+out: the zzzzqqq rare football walked café
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -L -G in.txt
+out: hello world
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -u in.txt
+out: Line 1: wrld -> world
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -u2 in.txt
+out: 1s/wrld/world/g; # hello wrld cats
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -u3 in.txt
+out: in.txt:1: Locate: wrld | Try: world
+out: in.txt:2: Locate: zzzzqqq
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -U in.txt
+out: hello world cats
+out: the zzzzqqq rare football walked café
+out: hello world
+err: Line 1: wrld -> world
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -s in.txt
+out: hello hello
+out: 
+out: wrld
+out: 
+out: cats cat
+out: 
+out: the the
+out: 
+out: zzzzqqq
+out: 
+out: rare rare
+out: 
+out: football foot
+out: 
+out: walked walk
+out: 
+out: café café
+out: 
+out: hello hello
+out: 
+out: world world
+out: 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -m in.txt
+out: hello  st:hello
+out: 
+out: wrld
+out: 
+out: cats  st:cat po:noun fl:S
+out: 
+out: the  st:the
+out: 
+out: zzzzqqq
+out: 
+out: rare  st:rare
+out: 
+out: football  pa:foot st:foot pa:ball
+out: 
+out: walked  st:walk po:verb fl:D
+out: 
+out: café  st:café
+out: 
+out: hello  st:hello
+out: 
+out: world  st:world
+out: 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -a in.txt
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: *
+out: & wrld 1 6: world
+out: *
+out: 
+out: *
+out: # zzzzqqq 4
+out: *
+out: *
+out: *
+out: *
+out: 
+out: *
+out: *
+out: 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -r -l in.txt
+out: wrld
+out: zzzzqqq
+out: rare
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -S s.txt
+out: Suffix Suggestions are cats 
+out: Suffix Suggestions are walked 
+out: Suffix Suggestions are walks 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal --trace w.txt
+out: word "wrld"
+out:   lookup "wrld" -> miss
+out:   pfx "wrld" candidates=0
+out:   sfx "wrld" candidates=0
+out:   compound words=2
+out:   compound words=3+
+out:   result incorrect
+exit 0
+
+## One word per line
+$ cat e.txt
+out: hello
+out: wrld
+out: hello-wrld
+out: hello wrld
+out: wrld world
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -w e.txt
+out: wrld
+out: wrld world
+exit 0
+
+## First field: -U damages the line
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -1 -l t.tsv
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -1 -U t.tsv
+out: wrldworldwrld	zzq
+out: hello	zzq
+err: Line 1: wrld -> world
+exit 0
+
+## Dictionaries
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -D -l
+err: SEARCH PATH:
+err: .::/work/home/.local/share/hunspell:/usr/local/share/hunspell:/usr/share/hunspell:/var/lib/snapd/desktop/hunspell:/usr/share/myspell:/usr/share/myspell/dicts
+err: AVAILABLE DICTIONARIES (path is not mandatory for -d option):
+err: ./extra
+err: ./toy
+err: LOADED DICTIONARY:
+err: ././toy.aff
+err: ././toy.dic
+exit 0
+
+$ hunspell -d ./none -D -l
+err: SEARCH PATH:
+err: .::/work/home/.local/share/hunspell:/usr/local/share/hunspell:/usr/share/hunspell:/var/lib/snapd/desktop/hunspell:/usr/share/myspell:/usr/share/myspell/dicts
+err: AVAILABLE DICTIONARIES (path is not mandatory for -d option):
+err: ./extra
+err: ./toy
+err: Can't open affix or dictionary files for dictionary named "./none".
+exit 1
+
+$ hunspell -d ./toy,./extra -l in.txt
+out: zzzzqqq
+exit 0
+
+$ hunspell -d ./toy,./none -l in.txt
+out: wrld
+out: zzzzqqq
+exit 0
+
+$ hunspell -d ./bad -l w.txt
+out: wrld
+err: error: ././bad.dic: line 1: missing or bad word count in the dic file
+err: Hash Manager Error : 4
+exit 0
+
+$ hunspell -d ./empty -l w.txt
+out: wrld
+err: error: empty dic file ././empty.dic
+err: Hash Manager Error : 2
+exit 0
+
+$ hunspell -d ./enc -i UTF-8 -l w.txt
+out: wrld
+err: error - iconv_open: NOPE -> UTF-8
+err: error - iconv_open: UTF-8 -> NOPE
+exit 0
+
+## A dictionary encoding without a character of the text
+$ hunspell -d ./lat -i UTF-8 --no-default-personal -a uni.txt
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: *
+out: *
+out: & helo 1 9: hello
+out: 
+err: error - iconv: UTF-8 -> ISO8859-1
+exit 0
+
+## Other hidden failures
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -l .
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -l missing.txt
+err: Can't open missing.txt.
+exit 1
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -p ./missing -l in.txt
+out: wrld
+out: zzzzqqq
+exit 0
+
+$ hunspell -d ./toy -i nope -l w.txt
+err: error - iconv_open: nope -> UTF-8
+err: error - iconv_open: UTF-8 -> nope
+exit 0
+
+## Formats
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -l page
+out: p
+out: class
+out: zzclass
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -H -l page
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -X -l page
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -t -l tex
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -n -l roff
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -O -l flat
+out: wrld
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -O -l flat.fodt
+out: wrld
+exit 0
+
+## Personal dictionary
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -p ./new -a c
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+exit 0
+
+$ ls new
+err: ls: cannot access 'new': No such file or directory
+exit 2
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -p /work/p -a c
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+exit 0
+
+$ cat p
+out: oldZork
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -p /work/p -a c
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+exit 0
+
+$ cat p
+out: old
+out: Zork
+exit 0
+
+## Pipe commands in a text
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -a pc
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: *
+out: 
+exit 0
+
+$ hunspell -d ./toy -i UTF-8 --no-default-personal -a pc
+out: @(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)
+out: & wrld 1 2: world
+out: 
+out: & wrld 1 1: world
+out: 
+exit 0
+
