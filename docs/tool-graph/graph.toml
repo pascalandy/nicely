@@ -125,6 +125,11 @@ kind = "cli"
 collections = ["video"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.streamlink.install.macos]
+with = "brew"
+command = "brew install streamlink"
 
 [tool.streamlink.install.linux]
 with = "pacman"
@@ -151,6 +156,15 @@ kind = "cli"
 collections = ["video"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.ffsubsync.install.macos]
+with = "uv"
+command = "uv tool install ffsubsync"
+
+[tool.ffsubsync.install.linux]
+with = "uv"
+command = "uv tool install ffsubsync"
 
 [tool.subliminal]
 kind = "cli"
@@ -189,6 +203,11 @@ kind = "cli"
 collections = ["video"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.vlc.install.macos]
+with = "brew"
+command = "brew install --cask vlc"
 
 [tool.vlc.install.linux]
 with = "pacman"
@@ -285,6 +304,15 @@ kind = "cli"
 collections = ["image"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.darktable-cli.install.macos]
+with = "brew"
+command = "brew install --cask darktable"
+
+[tool.darktable-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S darktable"
 
 [tool.gifsicle]
 kind = "cli"
@@ -358,9 +386,11 @@ command = "sudo pacman -S jpegoptim"
 
 [tool.mozjpeg]
 kind = "cli"
+executable = "cjpeg"
 collections = ["image"]
 evidence = "brew 1,674"
 status = "candidate"
+access = "open"
 
 [tool.mozjpeg.install.macos]
 with = "brew"
@@ -474,6 +504,11 @@ kind = "cli"
 collections = ["image"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.inkscape.install.macos]
+with = "brew"
+command = "brew install --cask inkscape"
 
 [tool.inkscape.install.linux]
 with = "pacman"
@@ -484,18 +519,38 @@ kind = "cli"
 collections = ["image"]
 evidence = "unverified; menu: remove background (iLoveIMG, TinyPNG); raycast 17,873 (Remove Background)"
 status = "candidate"
+access = "open"
+
+[tool.rembg.install.macos]
+with = "uv"
+command = "uv tool install \"rembg[cpu,cli]\""
+
+[tool.rembg.install.linux]
+with = "uv"
+command = "uv tool install \"rembg[cpu,cli]\""
 
 [tool.realesrgan]
 kind = "cli"
+executable = "realesrgan-ncnn-vulkan"
 collections = ["image"]
 evidence = "unverified; menu: upscale (iLoveIMG)"
 status = "candidate"
+access = "open"
 
 [tool.deface]
 kind = "cli"
 collections = ["image"]
 evidence = "unverified; menu: blur face (iLoveIMG)"
 status = "candidate"
+access = "open"
+
+[tool.deface.install.macos]
+with = "uv"
+command = "uv tool install deface"
+
+[tool.deface.install.linux]
+with = "uv"
+command = "uv tool install deface"
 
 [tool.qrencode]
 kind = "cli"
@@ -561,6 +616,15 @@ kind = "cli"
 collections = ["image"]
 evidence = "brew 80,608 (#231); raycast 117,704 (GIF Search)"
 status = "candidate"
+access = "account"
+
+[tool.gifgrep.install.macos]
+with = "brew"
+command = "brew install steipete/tap/gifgrep"
+
+[tool.gifgrep.install.linux]
+with = "go"
+command = "go install github.com/steipete/gifgrep/cmd/gifgrep@latest"
 
 [tool."GPT Image"]
 kind = "api"
@@ -590,28 +654,53 @@ kind = "cli"
 collections = ["photo"]
 evidence = "brew 1,331"
 status = "candidate"
+access = "account"
 
 [tool.icloudpd.install.macos]
 with = "brew"
 command = "brew install icloudpd"
+
+[tool.icloudpd.install.linux]
+with = "uv"
+command = "uv tool install icloudpd"
 
 [tool.osxphotos]
 kind = "cli"
 collections = ["photo"]
 evidence = "unverified (not a Homebrew formula)"
 status = "candidate"
+access = "open"
+
+[tool.osxphotos.install.macos]
+with = "uv"
+command = "uv tool install --python 3.13 osxphotos"
+
+[tool.osxphotos.install.linux]
+with = "uv"
+command = "uv tool install --python 3.13 osxphotos"
 
 [tool.immich-cli]
 kind = "cli"
+executable = "immich"
 collections = ["photo"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
+
+[tool.immich-cli.install.macos]
+with = "brew"
+command = "brew install immich-cli"
+
+[tool.immich-cli.install.linux]
+with = "npm"
+command = "npm i -g @immich/cli"
 
 [tool.gphoto2]
 kind = "cli"
 collections = ["photo"]
 evidence = "brew 4,397"
 status = "candidate"
+access = "open"
 
 [tool.gphoto2.install.macos]
 with = "brew"
@@ -626,6 +715,11 @@ kind = "cli"
 collections = ["photo"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.phockup.install.macos]
+with = "brew"
+command = "brew install ivandokov/contrib/phockup"
 
 [collection.pdf]
 label = "PDF"
@@ -889,12 +983,22 @@ kind = "cli"
 collections = ["audio"]
 evidence = "unverified (not a Homebrew formula)"
 status = "candidate"
+access = "open"
+
+[tool.ffmpeg-normalize.install.macos]
+with = "uv"
+command = "uv tool install ffmpeg-normalize"
+
+[tool.ffmpeg-normalize.install.linux]
+with = "uv"
+command = "uv tool install ffmpeg-normalize"
 
 [tool.rsgain]
 kind = "cli"
 collections = ["audio"]
 evidence = "brew 775"
 status = "candidate"
+access = "open"
 
 [tool.rsgain.install.macos]
 with = "brew"
@@ -902,23 +1006,35 @@ command = "brew install rsgain"
 
 [tool."whisper.cpp"]
 kind = "cli"
+executable = "whisper-cli"
 collections = ["audio"]
 evidence = "brew 144,922 (#138)"
 status = "candidate"
+access = "open"
 
 [tool."whisper.cpp".install.macos]
 with = "brew"
 command = "brew install whisper.cpp"
 
+[tool."whisper.cpp".install.linux]
+with = "pacman"
+command = "sudo pacman -S whisper-cpp"
+
 [tool.openai-whisper]
 kind = "cli"
+executable = "whisper"
 collections = ["audio"]
 evidence = "brew 117,030 (#161)"
 status = "candidate"
+access = "open"
 
 [tool.openai-whisper.install.macos]
 with = "brew"
 command = "brew install openai-whisper"
+
+[tool.openai-whisper.install.linux]
+with = "pacman"
+command = "sudo pacman -S python-openai-whisper"
 
 [tool.Deepgram]
 kind = "api"
@@ -953,12 +1069,30 @@ kind = "cli"
 collections = ["audio"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.demucs.install.macos]
+with = "uv"
+command = "uv tool install demucs"
+
+[tool.demucs.install.linux]
+with = "uv"
+command = "uv tool install demucs"
 
 [tool.songsee]
 kind = "cli"
 collections = ["audio"]
 evidence = "brew 57,083 (#324)"
 status = "candidate"
+access = "open"
+
+[tool.songsee.install.macos]
+with = "brew"
+command = "brew install steipete/tap/songsee"
+
+[tool.songsee.install.linux]
+with = "go"
+command = "go install github.com/steipete/songsee/cmd/songsee@latest"
 
 [collection.music]
 label = "Music"
@@ -1002,24 +1136,56 @@ kind = "cli"
 collections = ["music"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.spotdl.install.macos]
+with = "uv"
+command = "uv tool install spotdl"
+
+[tool.spotdl.install.linux]
+with = "uv"
+command = "uv tool install spotdl"
 
 [tool.qobuz-dl]
 kind = "cli"
 collections = ["music"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
+
+[tool.qobuz-dl.install.macos]
+with = "uv"
+command = "uv tool install git+https://github.com/pascalandy/qobuz-dl.git"
+
+[tool.qobuz-dl.install.linux]
+with = "uv"
+command = "uv tool install git+https://github.com/pascalandy/qobuz-dl.git"
 
 [tool.ytmdl]
 kind = "cli"
 collections = ["music"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.ytmdl.install.macos]
+with = "uv"
+command = "uv tool install ytmdl"
+
+[tool.ytmdl.install.linux]
+with = "uv"
+command = "uv tool install ytmdl"
 
 [tool.mpc]
 kind = "cli"
 collections = ["music"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.mpc.install.macos]
+with = "brew"
+command = "brew install mpc"
 
 [tool.mpc.install.linux]
 with = "pacman"
@@ -1030,6 +1196,11 @@ kind = "cli"
 collections = ["music"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.songrec.install.macos]
+with = "brew"
+command = "brew install songrec"
 
 [tool.songrec.install.linux]
 with = "pacman"
@@ -1054,6 +1225,7 @@ kind = "os"
 collections = ["music"]
 evidence = "raycast 106,787 (Music Control)"
 status = "candidate"
+access = "open"
 
 [collection.movie]
 label = "Movies and series"
@@ -1070,6 +1242,11 @@ kind = "cli"
 collections = ["movie"]
 evidence = "unverified"
 status = "candidate"
+access = "paid"
+
+[tool.filebot.install.macos]
+with = "brew"
+command = "brew install --cask filebot"
 
 [tool.media-library-cleaner]
 kind = "cli"
