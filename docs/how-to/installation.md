@@ -3,7 +3,7 @@
 How do you install `ncly` on macOS or Linux, with shell completion and providers?
 
 Releases on Homebrew and GitHub ship `ncly` with its bundled `skill` provider.
-To install the forty-five external first-party providers in this repository, build from a checkout with `just install`.
+To install the forty-six external first-party providers in this repository, build from a checkout with `just install`.
 See [First-party providers](../reference/providers.md) for the full list of in-repo providers.
 
 ## Install

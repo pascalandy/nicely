@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all forty-five external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all forty-six external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `oathtool` | external | `oathtool` | none | none | Generate and check HOTP and TOTP one-time passwords from a key file | Distilled; verified with `just distill verify` |
 | `ouch` | external | `ouch` | none | none | Pack, unpack, and list local archives of many formats | Distilled; verified with `just distill verify` |
+| `pngquant` | external | `pngquant` | none | none | Make local PNG images smaller with a palette and a limit on the loss of quality | Distilled; verified with `just distill verify` |
 | `poppler` | external | `pdftotext` | none | none | Extract the text of PDF files, with its layout or the position of each word | Distilled; verified with `just distill verify` |
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |
 | `qalculate` | external | `qalc` | none | none | Calculate, convert units and number bases, solve equations, and look up functions, units, and constants | Distilled; verified with `just distill verify` |

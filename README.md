@@ -14,7 +14,7 @@ brew install pascalandy/tap/ncly
 
 On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
 Releases ship `ncly` and its bundled `skill` provider.
-From a checkout, `just install` builds `ncly` and all forty-five external first-party providers.
+From a checkout, `just install` builds `ncly` and all forty-six external first-party providers.
 See [Install Nicely](docs/how-to/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent
@@ -55,7 +55,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
 - Distilled audio providers in `providers/`: `flac`, `lame`, `rsgain`, and `songsee`
 - Distilled video providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `handbrake`, `mediainfo`, `mkvtoolnix`, `mpv`, and `subliminal`
-- Distilled image providers in `providers/`: `avifenc`, `cjxl`, `graphicsmagick`, `imagemagick`, and `libheif`
+- Distilled image providers in `providers/`: `avifenc`, `cjxl`, `graphicsmagick`, `imagemagick`, `libheif`, and `pngquant`
 - Distilled drawing and barcode providers in `providers/`: `librsvg`, `potrace`, `qrencode`, and `zbar`
 - Distilled PDF providers in `providers/`: `ghostscript`, `poppler`, and `qpdf`
 - Distilled document and language providers in `providers/`: `hunspell` and `tesseract`
@@ -65,7 +65,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled password, encryption, and privacy provider in `providers/`: `oathtool`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The forty-three distilled CLI providers build with `just install` and pass offline Go tests.
+The forty-four distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/reference/providers.md) for prerequisites, keys, and verification details.
 
@@ -89,7 +89,7 @@ Start with the [documentation map](docs/INDEX.md) or jump straight to a guide:
 - [Install Nicely](docs/how-to/installation.md): Homebrew, Linux archives, completions, and checkout builds
 - [Manage keys and grants](docs/how-to/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/reference/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/reference/providers.md): all forty-six in-repo providers and live discovery commands
+- [First-party providers](docs/reference/providers.md): all forty-seven in-repo providers and live discovery commands
 - [How Nicely works](docs/explanation/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/how-to/official-provider.md): propose or distill a new CLI or HTTP API provider
 
