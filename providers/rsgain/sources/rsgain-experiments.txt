@@ -1,0 +1,166 @@
+rsgain 3.8, static release build of 2026-09-02, LC_ALL=C. The files are the fixtures of live.json. Escape codes are removed.
+$ rsgain --version
+rsgain 3.8 - using:
+   libebur128     1.2.6
+   libavformat    63.1.101
+   libavcodec     63.1.101
+   libavutil      61.1.101
+   libswresample  7.1.101
+   TagLib         2.3.1
+
+Compiler:         GCC 10.2
+Build Date:       2026-09-02
+[exit 0]
+$ rsgain custom -s s -O quiet.flac loud.flac click.flac silent.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+loud.flac	-15.71	-2.29	0.244141	-12.25	Sample	N
+click.flac	-30.88	12.88	0.915527	-0.77	Sample	N
+silent.flac	-∞	0.00	0.000000	-∞	Sample	N
+[exit 0]
+$ rsgain custom -s s -O song.mp3 song.mp2 song.ogg song.opus song.m4a song.aiff song.wav
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+song.mp3	-34.13	16.13	0.030457	-30.33	Sample	N
+song.mp2	-43.80	25.80	0.009644	-40.32	Sample	N
+song.ogg	-33.45	15.45	0.032562	-29.75	Sample	N
+song.opus	-33.89	15.89	0.032043	-29.89	Sample	N
+song.m4a	-34.68	16.68	0.032623	-29.73	Sample	N
+song.aiff	-33.30	15.30	0.030518	-30.31	Sample	N
+song.wav	-33.30	15.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -l -14 quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	19.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -l -14 -a quiet.flac loud.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	19.30	0.030518	-30.31	Sample	N
+loud.flac	-15.71	1.71	0.244141	-12.25	Sample	N
+Album	-15.71	1.71	0.244141	-12.25	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -c n click.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+click.flac	-30.88	12.88	0.915527	-0.77	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -c p click.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+click.flac	-30.88	0.77	0.915527	-0.77	Sample	Y
+[exit 0]
+$ rsgain custom -s s -O -c n -a click.flac quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+click.flac	-30.88	12.88	0.915527	-0.77	Sample	N
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+Album	-31.92	13.92	0.915527	-0.77	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -c p -a click.flac quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+click.flac	-30.88	0.77	0.915527	-0.77	Sample	Y
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+Album	-31.92	0.77	0.915527	-0.77	Sample	Y
+[exit 0]
+$ rsgain custom -s s -O -a quiet.flac loud.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+loud.flac	-15.71	-2.29	0.244141	-12.25	Sample	N
+Album	-15.71	-2.29	0.244141	-12.25	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -a silent.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+silent.flac	-∞	0.00	0.000000	-∞	Sample	N
+Album	-∞	inf	0.000000	-∞	Sample	N
+[exit 0]
+$ rsgain custom -s s -O gain.opus
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+gain.opus	-38.89	20.89	0.018005	-34.89	Sample	N
+[exit 0]
+$ rsgain custom -s i -O gain.opus
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+gain.opus	-33.89	15.89	0.032043	-29.89	Sample	N
+[exit 0]
+# Exits: a missing file, another extension, no audio, a cut file, a broken frame
+$ rsgain custom -s s -O none.flac
+[✘] File 'none.flac' does not exist
+[✘] File list is not valid
+[exit 1]
+$ rsgain custom -s s -O noise.wma
+[✘] Could not open input: Invalid data found when processing input
+[exit 1]
+$ rsgain custom -s s -O noise.flac
+[exit 0]
+$ rsgain custom -s s -O tiny.flac
+[✘] Could not open input: Invalid data found when processing input
+[exit 1]
+$ rsgain custom -s s -O cut.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+cut.flac	-∞	0.00	0.000000	-∞	Sample	N
+[exit 0]
+$ rsgain custom -s s -O broken.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+broken.flac	-33.32	15.32	0.030609	-30.28	Sample	N
+[exit 0]
+$ rsgain custom -s i -O cut.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+cut.flac	-∞	0.00	0.000000	-∞	Sample	N
+[exit 0]
+$ rsgain custom -s s -O quiet.flac noise.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ rsgain custom -s s -O eight-bit.wav
+[exit 0]
+$ rsgain custom -s s -O mute.mp4 quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ rsgain custom -s s -O -l -31 quiet.flac
+[✘] Invalid target loudness value '-31'
+[exit 1]
+$ rsgain custom -s s -O -l -4 quiet.flac
+[✘] Invalid target loudness value '-4'
+[exit 1]
+# Tags
+$ rsgain custom -s i -O quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ strings quiet.flac, only the ReplayGain lines
+REPLAYGAIN_TRACK_GAIN=15.30 dB
+REPLAYGAIN_TRACK_PEAK=0.030518
+TITLE=Song
+$ rsgain custom -a -s i -O quiet.flac loud.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+loud.flac	-15.71	-2.29	0.244141	-12.25	Sample	N
+Album	-15.71	-2.29	0.244141	-12.25	Sample	N
+[exit 0]
+$ strings quiet.flac, only the ReplayGain lines
+REPLAYGAIN_ALBUM_GAIN=-2.29 dB
+REPLAYGAIN_ALBUM_PEAK=0.244141
+REPLAYGAIN_TRACK_GAIN=15.30 dB
+REPLAYGAIN_TRACK_PEAK=0.030518
+TITLE=Song
+$ rsgain custom -s i -O quiet.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+quiet.flac	-33.30	15.30	0.030518	-30.31	Sample	N
+[exit 0]
+$ strings quiet.flac, only the ReplayGain lines
+REPLAYGAIN_TRACK_GAIN=15.30 dB
+REPLAYGAIN_TRACK_PEAK=0.030518
+TITLE=Song
+$ rsgain custom -s d quiet.flac
+[exit 0]
+$ strings quiet.flac, only the ReplayGain lines
+$ rsgain custom -s i -O ape.mp3
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+ape.mp3	-34.13	16.13	0.030457	-30.33	Sample	N
+[exit 0]
+$ rsgain custom -s d ape.mp3
+[exit 0]
+$ strings ape.mp3, only the ReplayGain lines
+REPLAYGAIN_TRACK_GAIN
+-3.21 dBAPETAGEX
+$ rsgain custom -s i -O loud.flac
+[✘] Couldn't write tags to: loud.flac
+Filename	Loudness (LUFS)	Gain (dB)	Peak	 Peak (dB)	Peak Type	Clipping Adjustment?
+loud.flac	-15.71	-2.29	0.244141	-12.25	Sample	N
+[exit 1]

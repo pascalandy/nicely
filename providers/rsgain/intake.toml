@@ -1,0 +1,108 @@
+# Intake record for rsgain 3.8. The experiments use only generated sounds.
+
+[[facts]]
+kind = "sourced"
+statement = "rsgain has two modes. Easy mode takes a folder. Custom mode takes files, and -s selects a scan (s), a write of tags (i), or a removal of tags (d). -a adds the album gain"
+source = "sources/rsgain-help.txt"
+revision = "3.8"
+read = "the whole help of rsgain and of custom mode"
+
+[[facts]]
+kind = "sourced"
+statement = "The target loudness goes from -30 to -5 LUFS. Another value exits 1. The parser of rsgain reads text with atoi, so the provider accepts whole numbers only"
+source = "sources/rsgain-help.txt and sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the option -l, and the calls with -31 and -4"
+
+[[facts]]
+kind = "sourced"
+statement = "rsgain changes files in place and has no output option. The provider works on a private copy, checks it, then publishes it at the new path, or over the original file with --force"
+source = "sources/rsgain-help.txt and sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the options of custom mode, and the calls under Tags"
+
+[[facts]]
+kind = "sourced"
+statement = "Each scan gives one row per file in the order of the call, then a row named Album with -a. Silence, or audio under 400 ms, gives a loudness of -∞ and a gain of 0. An album of silence gives an infinite gain, which the provider refuses"
+source = "sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the calls with silent.flac"
+
+[[facts]]
+kind = "sourced"
+statement = "-c p lowers a positive gain so that the peak stays at 0 dB or less, for the track and for the album. The row then ends with Y. The gain never goes under 0"
+source = "sources/rsgain-source.txt and sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "ScanJob::calculate_loudness, and the calls with click.flac"
+
+[[facts]]
+kind = "sourced"
+statement = "A write first removes every loudness tag, so a write without -a drops the album gain. A removal takes the same tags out"
+source = "sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the tags of quiet.flac after each call"
+
+[[facts]]
+kind = "sourced"
+statement = "For an MP3 file, rsgain changes the ID3v2 tag only. The ReplayGain values of an APE tag stay, and the provider reports them"
+source = "sources/rsgain-source.txt and sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "tag_mp3, and the calls with ape.mp3"
+
+[[facts]]
+kind = "sourced"
+statement = "For an Opus file, a write sets the output gain of the header to 0 before the measure. A scan and a removal keep it, and a scan includes it"
+source = "sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the calls with gain.opus, whose header holds -5 dB"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: rsgain exits 0 for a file without readable audio and leaves it out of the table, also when a write was asked. It also exits 0 for a cut file and for a broken frame, and writes tags from the part that it could read. The provider checks the structure of every input first, and the row of every file after the run"
+source = "sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the calls with noise.flac, cut.flac, broken.flac, eight-bit.wav, and mute.mp4"
+
+[[facts]]
+kind = "sourced"
+statement = "A file that FFmpeg cannot open exits 1 with 'Could not open input', which never names the file. The messages 'Could not find stream info', 'Could not find audio stream', and 'Could not open codec' have the same meaning"
+source = "sources/rsgain-experiments.txt, and src/scan.cpp of https://github.com/complexlogic/rsgain at v3.8"
+revision = "3.8"
+read = "the call with tiny.flac, and ScanJob::Track::scan"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: -O prints a table with tabs, for humans and Excel. The provider sets LC_ALL=C, checks the header and every cell, and answers RUNTIME for another shape"
+source = "sources/rsgain-experiments.txt"
+revision = "3.8"
+read = "the output of every scan"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap partial-batch: in one album call, rsgain can tag some files and fail on another. The provider lets it work on private copies only. A failure during the publication gives one result per file with its own errors"
+source = "sources/rsgain-experiments.txt and sources/rsgain-source.txt"
+revision = "3.8"
+read = "the call on a read-only file, and ScanJob::scan"
+
+[[facts]]
+kind = "sourced"
+statement = "rsgain is free and needs no account. Homebrew has the formula rsgain 3.8. Arch Linux has it only in the AUR, as rsgain 3.8-2, and doctor knows no AUR helper"
+source = "https://formulae.brew.sh/formula/rsgain and https://aur.archlinux.org/packages/rsgain"
+revision = "3.8"
+read = "both package pages on 2026-12-25"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the options: album-aes77, skip-existing, clip-mode a, max-peak, true-peak, dual-mono, lowercase, id3v2-version, opus-mode, preserve-mtimes, and the variants of output are not exposed. The provider always passes -O to read the numbers"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope of the formats: the provider accepts only the formats whose audio data it can check before and after a change. WMA, WavPack, APE, TAK, Musepack, DSF, Matroska, WebM, Speex, fragmented MP4, Ogg files with several streams, and Opus in a file named .ogg are refused"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: rsgain opens no network connection, bills nothing, asks no question, does not update itself, and has no later job"
+
+[[experiments]]
+command = "The calls and answers are in sources/rsgain-experiments.txt"
+result = "A tone at -33.30 LUFS gets a gain of 15.30 dB for the target of -18, and 19.30 dB for -14"

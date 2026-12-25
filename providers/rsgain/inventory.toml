@@ -1,0 +1,252 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "rsgain"
+executable = "rsgain"
+public_name = "rsgain"
+version = "3.8"
+
+[[sources]]
+id = "rsgain-help"
+kind = "help"
+revision = "3.8"
+location = "sources/rsgain-help.txt"
+sha256 = "ff0bef133e7aaff21934a4687e2cbb8f3199fb307b5bd58f5be6cc4a2288de54"
+items = [
+  "scan",
+  "write-tags",
+  "delete-tags",
+  "album-scan",
+  "album-tags",
+  "scan-loudness",
+  "scan-clip-mode",
+  "write-tags-loudness",
+  "write-tags-clip-mode",
+  "album-scan-loudness",
+  "album-scan-clip-mode",
+  "album-tags-loudness",
+  "album-tags-clip-mode",
+  "easy-mode",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "rsgain-experiments"
+kind = "docs"
+revision = "3.8"
+location = "sources/rsgain-experiments.txt"
+sha256 = "133d6f0f059b641832d263c0d1650fbb6babb1de457f5ea44e9cd2221f05d67d"
+items = []
+
+[[sources]]
+id = "rsgain-source"
+kind = "docs"
+revision = "3.8"
+location = "sources/rsgain-source.txt"
+sha256 = "a7581b9e61e3d224546b3585247fea46ea5c5d261b676d147e649dd5d3c4218d"
+items = []
+
+[[jobs]]
+id = "scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "write-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "album-scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "album-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "easy-mode"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "scan"
+source_id = "rsgain-help"
+kind = "operation"
+source = "custom"
+flags = ["-s", "s"]
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "write-tags"
+source_id = "rsgain-help"
+kind = "operation"
+source = "custom"
+flags = ["-s", "i"]
+target = "result"
+job = "write-tags"
+
+[[coverage]]
+id = "delete-tags"
+source_id = "rsgain-help"
+kind = "operation"
+source = "custom"
+flags = ["-s", "d"]
+target = "result"
+job = "delete-tags"
+
+[[coverage]]
+id = "album-scan"
+source_id = "rsgain-help"
+kind = "operation"
+source = "custom"
+flags = ["-a", "-s", "s"]
+target = "result"
+job = "album-scan"
+
+[[coverage]]
+id = "album-tags"
+source_id = "rsgain-help"
+kind = "operation"
+source = "custom"
+flags = ["-a", "-s", "i"]
+target = "result"
+job = "album-tags"
+
+[[coverage]]
+id = "scan-loudness"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-s", "s", "-l", "n"]
+target = "parameter"
+job = "scan"
+name = "loudness"
+assertion = "scan-loudness"
+
+[[coverage]]
+id = "scan-clip-mode"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-s", "s", "-c", "p"]
+target = "parameter"
+job = "scan"
+name = "clip-mode"
+assertion = "scan-clip-mode"
+
+[[coverage]]
+id = "write-tags-loudness"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-s", "i", "-l", "n"]
+target = "parameter"
+job = "write-tags"
+name = "loudness"
+assertion = "write-tags-loudness"
+
+[[coverage]]
+id = "write-tags-clip-mode"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-s", "i", "-c", "p"]
+target = "parameter"
+job = "write-tags"
+name = "clip-mode"
+assertion = "write-tags-clip-mode"
+
+[[coverage]]
+id = "album-scan-loudness"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-a", "-s", "s", "-l", "n"]
+target = "parameter"
+job = "album-scan"
+name = "loudness"
+assertion = "album-scan-loudness"
+
+[[coverage]]
+id = "album-scan-clip-mode"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-a", "-s", "s", "-c", "p"]
+target = "parameter"
+job = "album-scan"
+name = "clip-mode"
+assertion = "album-scan-clip-mode"
+
+[[coverage]]
+id = "album-tags-loudness"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-a", "-s", "i", "-l", "n"]
+target = "parameter"
+job = "album-tags"
+name = "loudness"
+assertion = "album-tags-loudness"
+
+[[coverage]]
+id = "album-tags-clip-mode"
+source_id = "rsgain-help"
+kind = "flag"
+source = "custom"
+flags = ["-a", "-s", "i", "-c", "p"]
+target = "parameter"
+job = "album-tags"
+name = "clip-mode"
+assertion = "album-tags-clip-mode"
+
+[[coverage]]
+id = "easy-mode"
+source_id = "rsgain-help"
+kind = "operation"
+source = "easy"
+flags = []
+target = "exclusion"
+job = "easy-mode"
+
+[[coverage]]
+id = "show-help"
+source_id = "rsgain-help"
+kind = "operation"
+source = "rsgain"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "rsgain-help"
+kind = "operation"
+source = "rsgain"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

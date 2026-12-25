@@ -1,0 +1,193 @@
+# English catalog for ncly rsgain.
+
+["rsgain.summary"]
+description = "Summary of the provider"
+other = "Measure the loudness of music, and write or remove ReplayGain tags"
+
+["rsgain.command.album"]
+description = "Summary of the album group"
+other = "Work with the common gain of the songs of one album"
+
+["rsgain.command.scan"]
+description = "Summary of scan"
+other = "Measure the loudness, gain, and peak of each file, without a change"
+
+["rsgain.command.tag"]
+description = "Summary of tag"
+other = "Measure one file and write its ReplayGain track tags"
+
+["rsgain.command.untag"]
+description = "Summary of untag"
+other = "Remove the ReplayGain tags of one file"
+
+["rsgain.command.album_scan"]
+description = "Summary of album scan"
+other = "Measure the gain of each song and the common gain of the album, without a change"
+
+["rsgain.command.album_tag"]
+description = "Summary of album tag"
+other = "Write the track and album tags in every song of one album, in place"
+
+["rsgain.arg.file"]
+description = "Summary of the file argument"
+other = "Audio file: FLAC, MP3, MP2, Ogg Vorbis, Opus, M4A, MP4, WAV, or AIFF"
+
+["rsgain.arg.files"]
+description = "Summary of the files argument of scan"
+other = "Audio files to measure, each on its own"
+
+["rsgain.arg.album_files"]
+description = "Summary of the files argument of the album commands"
+other = "All the songs of one album"
+
+["rsgain.flag.loudness"]
+description = "Summary of --loudness"
+other = "Target loudness in LUFS, from -30 to -5"
+
+["rsgain.flag.prevent_clipping"]
+description = "Summary of --prevent-clipping"
+other = "Lower a positive gain when it would clip the loudest sample"
+
+["rsgain.flag.output"]
+description = "Summary of --output"
+other = "Write a new copy here, and keep the original file"
+
+["rsgain.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing file, such as the original one, without a question"
+
+["rsgain.text.track"]
+description = "One measured file. The numbers are text with a point"
+other = "{{.Input}}: loudness {{.Loudness}} LUFS, gain {{.Gain}} dB, peak {{.Peak}}"
+
+["rsgain.text.silent"]
+description = "One file that is silent or too short to measure"
+other = "{{.Input}}: silent, or too short to measure (under 0.4 seconds). Gain 0 dB"
+
+["rsgain.text.adjusted"]
+description = "Follows a measure whose gain was lowered to prevent clipping"
+other = "The gain is lower than the target asks for, to prevent clipping."
+
+["rsgain.text.album"]
+description = "The measure of an album. The numbers are text with a point"
+other = "Album: loudness {{.Loudness}} LUFS, gain {{.Gain}} dB, peak {{.Peak}}"
+
+["rsgain.text.tagged"]
+description = "A file whose tags were written"
+other = "Tags written: {{.Output}}"
+
+["rsgain.text.untagged"]
+description = "A file whose tags were removed. Total is a number"
+other = "Loudness tags removed: {{.Total}}. File: {{.Output}}"
+
+["rsgain.text.ape_left"]
+description = "A note after a change of tags of an MP3 file"
+other = "{{.Output}} still has ReplayGain values in an APE tag, which rsgain does not remove."
+
+["rsgain.text.header_cleared"]
+description = "A note after tags were written in an Opus file. Gain is a number of dB"
+other = "The Opus header had an output gain of {{.Gain}} dB. It is now 0, so a player without ReplayGain plays the file at another volume."
+
+["rsgain.text.header_left"]
+description = "A note after tags were removed from an Opus file. Gain is a number of dB"
+other = "The Opus header still has an output gain of {{.Gain}} dB."
+
+["rsgain.text.planned_tag"]
+description = "Dry run of a write of tags"
+other = "Planned tags: {{.Input}} -> {{.Output}}"
+
+["rsgain.text.planned_untag"]
+description = "Dry run of a removal of tags. Total is a number"
+other = "Planned removal of loudness tags: {{.Total}}. {{.Input}} -> {{.Output}}"
+
+["rsgain.error.file_not_found"]
+description = "Error for a missing file or folder"
+other = "File or folder not found: {{.Path}}."
+
+["rsgain.hint.file_not_found"]
+description = "Hint for a missing file or folder"
+other = "Check the path, and create the output folder first."
+
+["rsgain.error.permission_denied"]
+description = "Error for a path that the user cannot read or write"
+other = "Permission denied: {{.Path}}."
+
+["rsgain.hint.permission_denied"]
+description = "Hint for a path that the user cannot read or write"
+other = "Give your user the right to read the file and to write in the output folder."
+
+["rsgain.error.invalid_audio"]
+description = "Error for a file without usable audio"
+other = "No complete audio in {{.Path}}."
+
+["rsgain.hint.invalid_audio"]
+description = "Hint for a file without usable audio"
+other = "The file is damaged, cut, without sound, in another format than its extension says, or in a codec that this build of rsgain cannot decode. Get a complete copy."
+
+["rsgain.error.unsupported_format"]
+description = "Error for a format that the provider does not handle"
+other = "Unsupported audio format: {{.Path}}."
+
+["rsgain.hint.unsupported_format"]
+description = "Hint for a format that the provider does not handle"
+other = "Use a FLAC, MP3, MP2, Ogg Vorbis, Opus, M4A, MP4, WAV, or AIFF file under 2 GB. An Opus file needs the extension .opus. Fragmented MP4 files and Ogg files with several streams are not supported."
+
+["rsgain.error.silent_album"]
+description = "Error for an album that has no measurable song"
+other = "Nothing to measure in this album: {{.Path}}."
+
+["rsgain.hint.silent_album"]
+description = "Hint for an album that has no measurable song"
+other = "Pass at least one song with sound that lasts 0.4 seconds or more."
+
+["rsgain.error.output_conflict"]
+description = "Error for a file that changed during the run"
+other = "{{.Path}} was not replaced, because a file changed during the run."
+
+["rsgain.hint.output_conflict"]
+description = "Hint for a file that changed during the run"
+other = "Close the other program that writes the file, check the file, then start again."
+
+["rsgain.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["rsgain.hint.loudness"]
+description = "Hint for an invalid target loudness"
+other = "Pass a whole number of LUFS from -30 to -5. The ReplayGain standard is -18."
+
+["rsgain.hint.input"]
+description = "Hint for an input that is no regular file"
+other = "Pass the path of a regular audio file."
+
+["rsgain.hint.repeated"]
+description = "Hint for a file that appears twice"
+other = "Pass each file once."
+
+["rsgain.hint.extension"]
+description = "Hint for a copy with another extension"
+other = "Give the copy the same extension as the original file, because no command converts audio."
+
+["rsgain.hint.same"]
+description = "Hint for a copy whose path is the original file"
+other = "Leave out --output to change the original file, or pass another path."
+
+["rsgain.hint.output"]
+description = "Hint for a destination that is no regular file"
+other = "Pass the path of a regular file, and not a link or a folder."
+
+["rsgain.error.runtime"]
+description = "Error for an unexpected failure"
+other = "rsgain did not give a usable result, so the file was not changed."
+
+["rsgain.error.album_partial"]
+description = "Error for an album whose songs are only partly tagged. Done and Total are numbers"
+other = "Only {{.Done}} of {{.Total}} songs have the new tags."
+
+["rsgain.hint.album_partial"]
+description = "Hint for an album whose songs are only partly tagged"
+other = "Fix the problem of the last song in the results, then run the same command on the whole album again."
+
+["rsgain.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free disk space and run ncly doctor rsgain, then try again."

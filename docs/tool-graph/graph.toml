@@ -996,7 +996,8 @@ command = "uv tool install ffmpeg-normalize"
 kind = "cli"
 collections = ["audio"]
 evidence = "brew 775"
-status = "candidate"
+status = "distilled"
+provider = "rsgain"
 access = "open"
 
 [tool.rsgain.install.macos]

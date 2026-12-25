@@ -1,0 +1,212 @@
+Excerpts of rsgain 3.8 (tag v3.8), from https://github.com/complexlogic/rsgain
+Copyright (c) 2014, Alessandro Ghedini. rsgain by complexlogic, 2022. All rights reserved.
+rsgain is under the two-clause BSD license, whose full text is in the LICENSE file of that repository.
+
+// src/scan.cpp, lines 71 to 103
+static FileType determine_filetype(const std::string &extension)
+{
+    static const std::unordered_map<std::string, FileType> map =  {
+        {".mp2",  FileType::MP2},
+        {".mp3",  FileType::MP3},
+        {".flac", FileType::FLAC},
+        {".ogg",  FileType::OGG},
+        {".oga",  FileType::OGG},
+        {".spx",  FileType::OGG},
+        {".opus", FileType::OPUS},
+        {".m4a",  FileType::M4A},
+        {".mp4",  FileType::M4A},
+        {".wma",  FileType::WMA},
+        {".wav",  FileType::WAV},
+        {".aiff", FileType::AIFF},
+        {".aif",  FileType::AIFF},
+        {".snd",  FileType::AIFF},
+        {".wv",   FileType::WAVPACK},
+        {".ape",  FileType::APE},
+        {".tak",  FileType::TAK},
+        {".mpc",  FileType::MPC},
+        {".dsf",  FileType::DSF},
+#ifdef HAS_MATROSKA
+        {".mka",  FileType::MATROSKA},
+        {".mkv",  FileType::MATROSKA},
+        {".webm", FileType::WEBM}
+#endif
+    };
+	std::string extensionlower = extension;
+	std::transform(extensionlower.begin(), extensionlower.end(), extensionlower.begin(), ::tolower);
+    auto it = map.find(extensionlower);
+    return it == map.end() ? FileType::INVALID : it->second;
+}
+
+// src/scan.cpp, lines 161 to 206
+bool ScanJob::scan(std::mutex *ffmpeg_mutex)
+{
+    if (config.tag_mode != 'd') {
+        if (config.skip_existing) {
+            std::vector<int> existing;
+            for (auto track = tracks.rbegin(); track != tracks.rend(); ++track) {
+                if (tag_exists(*track))
+                    existing.push_back((int) (tracks.rend() - track - 1));
+            }
+            size_t nb_exists = existing.size();
+            if (nb_exists) {
+                if (nb_exists == tracks.size()) {
+                    nb_files = 0;
+                    skipped = nb_exists;
+                    return true;
+                }
+                else if (!config.do_album) {
+                    for (int i : existing) {
+                        tracks.erase(tracks.begin() + i);
+                        skipped++;
+                        nb_files--;
+                    }
+                }
+            }
+        }
+        ScanReturn ret;
+        std::vector<size_t> remove;
+        for (Track &track : tracks) {
+            ret = track.scan(config, ffmpeg_mutex);
+            if (ret == ScanReturn::ERR) {
+                error = true;
+                return false;
+            }
+            else if (ret == ScanReturn::NO_STREAM)
+                remove.push_back(&track - &tracks[0]);
+        }
+        for (auto it = remove.rbegin(); it != remove.rend(); ++it) {
+            tracks.erase(tracks.begin() + *it);
+            nb_files--;
+        }
+        calculate_loudness();
+    }
+
+    tag_tracks();
+    return true;
+}
+
+// src/scan.cpp, lines 492 to 541
+void ScanJob::calculate_loudness()
+{
+    if (tracks.empty())
+        return;
+
+    // Track loudness calculations
+    for (Track &track : tracks)
+        track.calculate_loudness(config);
+
+    // Album loudness calculations
+    if (config.do_album)
+        calculate_album_loudness();
+
+    // Check clipping conditions
+    if (config.clip_mode != 'n') {
+        double t_new_peak; // Track peak after application of gain
+        double a_new_peak; // Album peak after application of gain
+        double max_peak = pow(10.0, config.max_peak_level / 20.0);
+
+        // Track clipping
+        for (Track &track : tracks) {
+            if (config.clip_mode == 'a' || (config.clip_mode == 'p' && (track.result.track_gain > 0.0))) {
+                t_new_peak = pow(10.0, track.result.track_gain / 20.0) * track.result.track_peak;
+                if (t_new_peak > max_peak) {
+                    double adjustment = 20.0 * log10(t_new_peak / max_peak);
+                    if (config.clip_mode == 'p' && adjustment > track.result.track_gain)
+                        adjustment = track.result.track_gain;
+                    track.result.track_gain -= adjustment;
+                    track.tclip = true;
+                }
+            }
+        }
+
+        // Album clipping
+        double album_gain = tracks[0].result.album_gain;
+        double album_peak = tracks[0].result.album_peak;
+        if (config.do_album && (config.clip_mode == 'a' || (config.clip_mode == 'p' && album_gain > 0.0))) {
+            a_new_peak = pow(10.0, album_gain / 20.0) * album_peak;
+            if (a_new_peak > max_peak) {
+                double adjustment = 20.0 * log10(a_new_peak / max_peak);
+                if (config.clip_mode == 'p' && adjustment > album_gain)
+                    adjustment = album_gain;
+                for (Track &track : tracks) {
+                    track.result.album_gain -= adjustment;
+                    track.aclip = true;
+                }
+            }
+        }
+    }
+}
+
+// src/tag.cpp, lines 152 to 160
+static const RGTagsArray RG_STRING_UPPER = {{
+    "REPLAYGAIN_TRACK_GAIN",
+    "REPLAYGAIN_TRACK_PEAK",
+    "REPLAYGAIN_TRACK_RANGE",
+    "REPLAYGAIN_ALBUM_GAIN",
+    "REPLAYGAIN_ALBUM_PEAK",
+    "REPLAYGAIN_ALBUM_RANGE",
+    "REPLAYGAIN_REFERENCE_LOUDNESS"
+}};
+
+// src/tag.cpp, lines 181 to 184
+static const std::array<TagLib::String, 2> R128_STRING = {{
+    "R128_TRACK_GAIN",
+    "R128_ALBUM_GAIN"
+}};
+
+// src/tag.cpp, lines 96 to 150
+static bool tag_mp3(ScanJob::Track &track, const Config &config);
+static bool tag_flac(ScanJob::Track &track, const Config &config);
+template<typename T>
+static bool tag_ogg(ScanJob::Track &track, const Config &config);
+static bool tag_mp4(ScanJob::Track &track, const Config &config);
+template <typename T>
+static bool tag_apev2(ScanJob::Track &track, const Config &config);
+static bool tag_wma(ScanJob::Track &track, const Config &config);
+#ifdef HAS_MATROSKA
+static bool tag_matroska(ScanJob::Track &track, const Config &config);
+static void tag_write(TagLib::Matroska::Tag *tag, const ScanResult &result, const Config &config);
+static void tag_clear(TagLib::Matroska::Tag *tag);
+#endif
+template<typename T>
+static bool tag_riff(ScanJob::Track &track, const Config &config);
+template<typename T>
+static void write_rg_tags(const ScanResult &result, const Config &config, T&& write_tag);
+template<int flags, typename T>
+static void tag_clear_map(T&& clear);
+static void tag_clear(TagLib::ID3v2::Tag *tag);
+static void tag_write(TagLib::ID3v2::Tag *tag, const ScanResult &result, const Config &config);
+template<typename T>
+static void tag_clear(TagLib::Ogg::XiphComment *tag);
+template<typename T>
+static void tag_write(TagLib::Ogg::XiphComment *tag, const ScanResult &result, const Config &config);
+static void tag_clear(TagLib::MP4::Tag *tag);
+static void tag_write(TagLib::MP4::Tag *tag, const ScanResult &result, const Config &config);
+static void tag_clear(TagLib::APE::Tag *tag);
+static void tag_write(TagLib::APE::Tag *tag, const ScanResult &result, const Config &config);
+static void tag_clear(TagLib::ASF::Tag *tag);
+static void tag_write(TagLib::ASF::Tag *tag, const ScanResult &result, const Config &config);
+
+template<typename T>
+static bool tag_exists_id3(const ScanJob::Track &track);
+template<typename T>
+static bool tag_exists_xiph(const ScanJob::Track &track);
+static bool tag_exists_mp4(const ScanJob::Track &track);
+template<typename T>
+static bool tag_exists_ape(const ScanJob::Track &track);
+static bool tag_exists_asf(const ScanJob::Track &track);
+#ifdef HAS_MATROSKA
+static bool tag_exists_matroska(const ScanJob::Track &track);
+#endif
+static int16_t get_opus_header_gain(const char* path);
+
+enum class RGTag {
+    TRACK_GAIN,
+    TRACK_PEAK,
+    TRACK_RANGE,
+    ALBUM_GAIN,
+    ALBUM_PEAK,
+    ALBUM_RANGE,
+    REFERENCE_LOUDNESS,
+    MAX_VAL
+};

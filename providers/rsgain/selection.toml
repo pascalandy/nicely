@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "dc3005fe8d18cb5cc0b8b86953a921380b5211fff17fc76327e1194ca4353d48"
+request = "custom mode: scan, write tags, delete tags, album gain"
+
+[[waves]]
+id = 1
+chosen = "custom mode: scan, write tags, delete tags, album gain"
+selected = ["scan", "write-tags", "delete-tags", "album-scan", "album-tags"]
