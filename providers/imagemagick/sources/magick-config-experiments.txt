@@ -1,0 +1,19 @@
+Runs of ImageMagick 7.1.2-36 without its folder /etc/ImageMagick-7, as in a sandbox or a minimal container.
+# A color name: a warning, and the right color from the built-in list
+$ magick -size 1x1 xc:lime MIFF:c.miff
+magick: unable to access configure file `colors.xml' @ warning/configure.c/GetConfigureOptions/722.
+[exit 0]
+$ magick MIFF:c.miff txt:
+# ImageMagick pixel enumeration: 1,1,0,65535,srgb
+0,0: (0,65535,0)  #0000FFFF0000  lime
+magick: unable to access configure file `colors.xml' @ warning/configure.c/GetConfigureOptions/722.
+[exit 0]
+# An unknown color: one more message
+$ magick -size 1x1 xc:nocolor MIFF:n.miff
+magick: unable to access configure file `colors.xml' @ warning/configure.c/GetConfigureOptions/722.
+magick: unrecognized color `nocolor' @ warning/color.c/GetColorCompliance/1066.
+magick: no images for write '-write' 'MIFF:n.miff' at CLI arg 4 @ error/operation.c/CLINoImageOperator/4976.
+[exit 1]
+# A color in hexadecimal digits: no message
+$ magick -size 1x1 xc:#0f0 MIFF:h.miff
+[exit 0]

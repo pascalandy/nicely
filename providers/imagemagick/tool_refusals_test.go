@@ -87,10 +87,22 @@ func TestToolRefusals(t *testing.T) {
 }
 
 func TestHarmlessWarning(t *testing.T) {
-	tool(t, "echo 'magick: iCCP: too short `x @ warning/png.c/MagickPNGWarningHandler/1534.' >&2")
+	const missing = "unable to access configure file `colors.xml' @ warning/configure.c/GetConfigureOptions/722."
 	inputs(t)
-	if v, _ := run(t, newCall(t, "convert", nil, "a.pgm", "x.png")); v.Exit != 0 {
-		t.Errorf("%+v", v)
+	t.Setenv("CONFIG", "magick: "+missing)
+	for _, script := range []string{"echo 'magick: iCCP: too short `x @ warning/png.c/MagickPNGWarningHandler/1534.' >&2", `echo "$CONFIG" >&2`} {
+		tool(t, script)
+		if v, _ := run(t, newCall(t, "convert", flags{"force": "true"}, "a.pgm", "x.png")); v.Exit != 0 {
+			t.Errorf("%s: %+v", script, v)
+		}
+	}
+	tool(t, `[ "$1" != compare ] || { for last; do :; done; echo 'P2 image' > "${last#*:}"; echo "16384 (0.25)$CONFIG" >&2; exit 1; }`)
+	if v, _ := run(t, newCall(t, "difference", nil, "a.pgm", "b.pgm", "z.png")); v.Exit != 0 {
+		t.Errorf("a number before the text: %+v", v)
+	}
+	tool(t, `[ "$1" = identify ] || { echo "$CONFIG" >&2; echo 'magick: unrecognized color `+"`"+`x @ warning/color.c' >&2; }`)
+	if v, _ := run(t, newCall(t, "convert", nil, "a.pgm", "y.png")); v.Lead != contract.UsageInvalid {
+		t.Errorf("an unknown color passed: %+v", v)
 	}
 }
 

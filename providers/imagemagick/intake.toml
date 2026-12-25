@@ -93,6 +93,13 @@ read = "the run on icc.png"
 
 [[facts]]
 kind = "sourced"
+statement = "A second text on stderr is harmless: without its folder in /etc, magick names the missing colors.xml and takes the color from its built-in list. An unknown color still gives its own message."
+source = "sources/magick-config-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
 statement = "Refusals of a request: unrecognized color, geometry does not contain image, negative or zero image size, no encode delegate, no images found for operation, and no images for write."
 source = "sources/magick-experiments.txt"
 revision = "ImageMagick 7.1.2-36"

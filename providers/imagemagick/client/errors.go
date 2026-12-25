@@ -70,8 +70,9 @@ var stderrRules = []struct{ text, hint string }{
 	{"no decode delegate for this image format", "delegate"},
 }
 
-// harmless holds the text that magick prints for a whole image: libpng ignores a damaged color profile.
-var harmless = regexp.MustCompile("(?m)^[a-z]+: iCCP: [^\n]* @ warning/png\\.c/[^\n]*\n?")
+// harmless holds the texts that magick prints although its result is right. libpng ignores a damaged color profile.
+// compare prints its number before such a text on the same line. Without colors.xml, magick takes the color from its built-in list, as sources/magick-config-experiments.txt shows.
+var harmless = regexp.MustCompile("[a-z]+: (iCCP: [^\n]* @ warning/png\\.c/|unable to access configure file `colors\\.xml' @ warning/)[^\n]*\n?")
 
 // complaints gives what magick printed about a failure.
 func complaints(stderr []byte) string {
