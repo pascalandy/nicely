@@ -332,3 +332,10 @@ exit 0
 $ pdftk a.pdf output z.pdf
 Picked up JAVA_TOOL_OPTIONS: -Dx=y
 exit 0
+
+$ pdftk aes.pdf dump_data
+Error: Invalid PDF: unknown.encryption.type.r
+Error: Failed to open input PDF file: 
+   aes.pdf
+Done.  Input errors, so no output created.
+exit 1

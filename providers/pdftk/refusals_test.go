@@ -33,6 +33,12 @@ func TestRefusals(t *testing.T) {
 		"occupied":            {"rewrite", "a.pdf old", nil, contract.ConfirmationRequired},
 		"not a PDF":           {"rewrite", "junk.pdf x", nil, client.CodeInputInvalid},
 		"layer not a PDF":     {"background", "a.pdf junk.pdf x", nil, client.CodeInputInvalid},
+		"AES-256":             {"rewrite", "aes.pdf x", nil, client.CodeEncryptionUnknown},
+		"accent in password":  {"encrypt", "a.pdf x", flags{"owner-password-file": "accent.txt"}, usage},
+		"tab in password":     {"encrypt", "a.pdf x", flags{"owner-password-file": "tab.txt"}, usage},
+		"two page numbers":    {"burst", "a.pdf folder", flags{"pattern": "p%d-%d.pdf"}, usage},
+		"zero width":          {"burst", "a.pdf folder", flags{"pattern": "%00d.pdf"}, usage},
+		"text as page number": {"burst", "a.pdf folder", flags{"pattern": "%s.pdf"}, usage},
 		"locked":              {"cat", "x a.pdf locked.pdf", nil, client.CodePasswordRequired},
 		"locked report":       {"fields", "locked.pdf", nil, client.CodePasswordRequired},
 		"wrong password":      {"decrypt", "locked.pdf x", flags{"password-file": "bad.txt"}, client.CodePasswordWrong},
@@ -127,5 +133,15 @@ func TestToolRefusals(t *testing.T) {
 			}
 			providertest.Refuses(t, Provider, newCall(t, tc.verb, f, strings.Fields(tc.args)...), tc.want, dir)
 		})
+	}
+}
+
+// TestIncompleteForm gives a data file without fields, or without the value of a field.
+func TestIncompleteForm(t *testing.T) {
+	for _, body := range []string{"", "/Fields [ ]", "/Fields [ /T (name) ]"} {
+		tool(t, "fdf='"+body+"'")
+		dir := folderOf(t)
+		want := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+		providertest.Refuses(t, Provider, newCall(t, "generate-fdf", nil, "form.pdf", "x"), want, dir)
 	}
 }

@@ -20,6 +20,8 @@ pdftk is free and local. It needs no account or key. Version 3.3.3 or newer is r
 - Use `ncly pdftk rewrite` to repair a damaged cross-reference table, or to change the compression
 - Use `ncly pdftk attach` and `unpack` for files inside a PDF. `lost_files` above 0 means that a file was not saved
 - `PDFTK_PASSWORD_REQUIRED` means a locked file. Save an open copy with `ncly pdftk decrypt` first
+- `PDFTK_ENCRYPTION_UNKNOWN` means AES-256, which most new tools use. Save an open copy with `qpdf` first
+- pdftk copies images and drawings without reading them. A damaged image of the input stays in the output
 - Passwords come only from files. Never put one in a command. Ask the user to write the file
 - `restricted_input` is true when the author limited the document with an owner password. The output drops those limits, so ask the user whether they have the right to do this
 - An existing output needs `--force`. `burst` and `unpack` never replace a file. A dry run does the work in a private folder, and saves nothing

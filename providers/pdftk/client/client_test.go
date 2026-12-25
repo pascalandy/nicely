@@ -41,6 +41,8 @@ func TestParseReport(t *testing.T) {
 	for _, text := range []string{
 		"", "NumberOfPages: 1\n", "NumberOfPages: 2\n" + page, page, "NumberOfPages: 1\n" + strings.Replace(page, "Number: 1", "Number: 2", 1),
 		"NumberOfPages: 1\n" + strings.Replace(page, "2,000 10\n", "wide\n", 2), "NumberOfPages: 1\nBookmarkBegin\nBookmarkTitle: x\n" + page,
+		"NumberOfPages: 1\n" + page + "PageLabelBegin\nPageLabelNewIndex: x\nPageLabelStart: 1\nPageLabelNumStyle: NoNumber\n",
+		"NumberOfPages: 1\n" + page + "PageLabelBegin\nPageLabelNewIndex: 1\nPageLabelStart: x\nPageLabelNumStyle: NoNumber\n",
 	} {
 		var bad *BrokenError
 		if _, err := parseReport(text); !errors.As(err, &bad) {
@@ -58,7 +60,7 @@ func TestParseFields(t *testing.T) {
 	if err != nil || len(list) != 1 || list[0].Name != "n" || list[0].Value != "one\nFieldName: fake\n---\nend" {
 		t.Errorf("%+v %v", list, err)
 	}
-	for _, text := range []string{"words\n", "---\nFieldName: n\n", "---\nFieldType: Text\nFieldName: n\n"} {
+	for _, text := range []string{"words\n", "---\nFieldName: n\n", "---\nFieldType: Text\nFieldName: n\n", "---\nFieldType: Text\nFieldName: n\nFieldFlags: 0\nFieldMaxLength: x\n"} {
 		if list, err := parseFields(text); err == nil {
 			t.Errorf("%q: %+v", text, list)
 		}

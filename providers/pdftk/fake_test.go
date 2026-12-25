@@ -36,6 +36,7 @@ EXTRA
 say() { printf '%s\n' "$*" >&2; }
 open() {
 	read -r head <"$1"
+	[ "$head" != %PDF-2.0 ] || say 'Error: Invalid PDF: unknown.encryption.type.r'
 	[ "$head" = %PDF-1.4 ] || { say 'Error: Failed to open input PDF file: '; exit 1; }
 	while read -r word a b; do
 		[ "$word" = lock ] || continue
@@ -95,7 +96,7 @@ case "$op" in
 dump_data | dump_data_utf8) [ -n "$out" ] && report >"$out" || report ;;
 dump_data_fields_utf8) while read -r word a b; do [ "$word" != field ] || printf -- '---\nFieldType: Text\nFieldName: %s\nFieldFlags: 0\nFieldValue: %s\n' "$a" "$b"; done <"$in" ;;
 dump_data_annots) printf 'NumberOfPages: 1\n---\nAnnotSubtype: Link\nAnnotRect: 1 2 3.5 4\nAnnotPageNumber: 1\nAnnotActionSubtype: URI\nAnnotActionURI: https://example.com/\n' ;;
-generate_fdf) printf '%%FDF-1.2\n%%%%EOF\n' >"$out" ;;
+generate_fdf) printf '%%FDF-1.2\n%s\n%%%%EOF\n' "${fdf-/Fields [ /T (name) /V (old) ]}" >"$out" ;;
 unpack_files) while read -r word a b; do [ "$word" != attach ] || echo "$b" >"$out/$a"; done <"$in" ;;
 burst) n=0; while read -r word a b; do [ "$word" = page ] || continue; n=$((n + 1)); printf '%%PDF-1.4\npage %s\n%%%%EOF\n' "$a" >"${out%/*}/$n.pdf"; done <"$in" ;;
 *) write >"$out" ;;
@@ -123,9 +124,12 @@ var documents = map[string]string{
 	"locked.pdf": "%PDF-1.4\npage 0\nlock own usr\n%%EOF\n",
 	"owned.pdf":  "%PDF-1.4\npage 0\nlock own none\n%%EOF\n",
 	"junk.pdf":   "junk\n",
+	"aes.pdf":    "%PDF-2.0\n",
 	"own.txt":    "own\n",
 	"usr.txt":    "usr\n",
 	"bad.txt":    "bad\n",
+	"accent.txt": "é\n",
+	"tab.txt":    "a\tb\n",
 	"blank.txt":  "\n",
 	"long.txt":   strings.Repeat("x", 33) + "\n",
 	"one.txt":    "first\n",

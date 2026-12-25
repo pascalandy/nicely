@@ -11,6 +11,10 @@ code = "PDFTK_INPUT_INVALID"
 exit = 2
 
 [[errors]]
+code = "PDFTK_ENCRYPTION_UNKNOWN"
+exit = 2
+
+[[errors]]
 code = "PDFTK_PASSWORD_REQUIRED"
 exit = 2
 

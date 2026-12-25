@@ -12,6 +12,7 @@ import (
 // Own codes of the provider.
 const (
 	CodeInputInvalid       contract.Code = "PDFTK_INPUT_INVALID"
+	CodeEncryptionUnknown  contract.Code = "PDFTK_ENCRYPTION_UNKNOWN"
 	CodePasswordRequired   contract.Code = "PDFTK_PASSWORD_REQUIRED"
 	CodePasswordWrong      contract.Code = "PDFTK_PASSWORD_WRONG"
 	CodeNoForm             contract.Code = "PDFTK_NO_FORM"
@@ -68,6 +69,7 @@ var failures = []struct {
 }{
 	{"OWNER OR USER PASSWORD REQUIRED, but not given", CodePasswordRequired},
 	{"OWNER OR USER PASSWORD REQUIRED, but incorrect", CodePasswordWrong},
+	{"unknown.encryption.type", CodeEncryptionUnknown},
 	{"Error: Failed to open input PDF file:", CodeInputInvalid},
 	{"Error: Failed to open form data file:", CodeDataInvalid},
 	{"Warning: input PDF is not an acroform", CodeNoForm},

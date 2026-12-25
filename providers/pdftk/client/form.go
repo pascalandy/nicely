@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"os"
 	"slices"
 )
@@ -145,9 +146,27 @@ func (c *Client) ExportForm(t Target, input string) (Saved, Form, error) {
 	}
 	form.Pages = len(before.Pages)
 	saved, err := t.publish(fdfFormat, func(stage string) error {
-		return c.produce(stage, append(inputs(input), "generate_fdf")...)
+		if err := c.produce(stage, append(inputs(input), "generate_fdf")...); err != nil {
+			return err
+		}
+		data, err := os.ReadFile(stage)
+		if err != nil || !holds(data, form.Fields) {
+			return broken("the data file lacks a field")
+		}
+		return nil
 	})
 	return saved, form, err
+}
+
+// holds reports an FDF file with its field list, a name, and a value for each field that has one.
+func holds(data []byte, fields []Field) bool {
+	filled := 0
+	for _, f := range fields {
+		if f.Value != "" {
+			filled++
+		}
+	}
+	return bytes.Contains(data, []byte("/Fields [")) && bytes.Contains(data, []byte("/T (")) && bytes.Count(data, []byte("/V ")) >= filled
 }
 
 // Fill holds the options of fill_form.

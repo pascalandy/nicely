@@ -208,6 +208,14 @@ other = "pdftk cannot read {{.Path}} as a PDF"
 description = "Hint of PDFTK_INPUT_INVALID"
 other = "Give a complete PDF file. pdftk repairs only a file that still has its trailer"
 
+["pdftk.error.PDFTK_ENCRYPTION_UNKNOWN"]
+description = "Message of PDFTK_ENCRYPTION_UNKNOWN. Path is a quoted file"
+other = "pdftk cannot read the encryption of {{.Path}}"
+
+["pdftk.hint.PDFTK_ENCRYPTION_UNKNOWN"]
+description = "Hint of PDFTK_ENCRYPTION_UNKNOWN"
+other = "pdftk does not know AES-256. Save an open copy with ncly qpdf first"
+
 ["pdftk.error.PDFTK_PASSWORD_REQUIRED"]
 description = "Message of PDFTK_PASSWORD_REQUIRED. Path is a quoted file"
 other = "{{.Path}} needs a password"

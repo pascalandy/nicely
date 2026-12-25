@@ -166,7 +166,11 @@ func parseReport(text string) (Report, error) {
 			}
 			out.Bookmarks = append(out.Bookmarks, b)
 		case "PageLabel":
-			out.Labels = append(out.Labels, Label{r.number("PageLabelNewIndex"), r.number("PageLabelStart"), r.text("PageLabelPrefix"), r.text("PageLabelNumStyle")})
+			l := Label{r.number("PageLabelNewIndex"), r.number("PageLabelStart"), r.text("PageLabelPrefix"), r.text("PageLabelNumStyle")}
+			if l.Page < 1 || l.Start < 0 {
+				return Report{}, broken("a page label of the report is malformed")
+			}
+			out.Labels = append(out.Labels, l)
 		case "PageMedia":
 			p, err := parsePage(r)
 			if err != nil || p.Number != len(out.Pages)+1 {
@@ -224,7 +228,7 @@ func parseFields(text string) ([]Field, error) {
 			Name: r.text("FieldName"), Type: r.text("FieldType"), Value: r.text("FieldValue"), Label: r.text("FieldNameAlt"),
 			Flags: r.number("FieldFlags"), MaxLength: max(0, r.number("FieldMaxLength")), Options: r.fields["FieldStateOption"],
 		}
-		if f.Type == "" || f.Flags < 0 {
+		if f.Type == "" || f.Flags < 0 || len(r.fields["FieldMaxLength"]) > 0 && r.number("FieldMaxLength") < 0 {
 			return nil, broken("a form field of the report is malformed")
 		}
 		if f.Options == nil {
