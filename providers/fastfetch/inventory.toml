@@ -1,0 +1,1653 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "fastfetch"
+executable = "fastfetch"
+public_name = "fastfetch"
+version = "2.72.0"
+
+[[sources]]
+id = "fastfetch-help"
+kind = "help"
+revision = "2.72.0"
+location = "sources/fastfetch-help.txt"
+sha256 = "c2fa4ed891b389a8ed76556fb5725ad505f74e8d8792b8f36abde6218401bb94"
+items = [
+  "show",
+  "render",
+  "watch",
+  "run",
+  "modules",
+  "logos-list",
+  "logos-show",
+  "presets",
+  "features",
+  "config-paths",
+  "data-paths",
+  "structure",
+  "config-create",
+  "logo-chafa",
+  "logo-kitty-icat",
+  "watch-seconds",
+  "format-json",
+  "show-help",
+  "show-version",
+  "show-version-raw",
+  "show-config",
+  "show-preset",
+  "render-config",
+  "render-preset",
+  "watch-config",
+  "watch-preset",
+  "run-preset",
+  "run-text",
+  "show-timings",
+  "render-color",
+  "render-show-errors",
+  "render-logo",
+  "render-logo-width",
+  "render-logo-height",
+  "logo-builtin",
+  "logo-small",
+  "logo-spin",
+  "logo-file",
+  "logo-file-raw",
+  "logo-data",
+  "logo-data-raw",
+  "logo-raw",
+  "logo-sixel",
+  "logo-kitty",
+  "logo-kitty-direct",
+  "logo-iterm",
+  "logo-none",
+  "logo-command-raw",
+  "watch-interval",
+  "watch-logo",
+  "watch-spin",
+  "watch-color",
+  "config-create-modules",
+]
+
+[[sources]]
+id = "fastfetch-modules"
+kind = "help"
+revision = "2.72.0"
+location = "sources/fastfetch-modules.txt"
+sha256 = "f81dbff52c8c897a4f57daab84a0c966980340595f40e59c9139e867dfdf1cbb"
+items = [
+  "public-ip",
+  "weather",
+  "module-battery",
+  "module-bios",
+  "module-bluetooth",
+  "module-bluetoothradio",
+  "module-board",
+  "module-bootmgr",
+  "module-break",
+  "module-brightness",
+  "module-btrfs",
+  "module-camera",
+  "module-chassis",
+  "module-codec",
+  "module-command",
+  "module-colors",
+  "module-cpu",
+  "module-cpucache",
+  "module-cpuusage",
+  "module-cursor",
+  "module-custom",
+  "module-datetime",
+  "module-de",
+  "module-display",
+  "module-disk",
+  "module-diskio",
+  "module-dns",
+  "module-editor",
+  "module-font",
+  "module-gamepad",
+  "module-gpu",
+  "module-host",
+  "module-icons",
+  "module-initsystem",
+  "module-kernel",
+  "module-keyboard",
+  "module-lm",
+  "module-loadavg",
+  "module-locale",
+  "module-localip",
+  "module-logo",
+  "module-media",
+  "module-memory",
+  "module-monitor",
+  "module-mouse",
+  "module-netio",
+  "module-opencl",
+  "module-opengl",
+  "module-os",
+  "module-packages",
+  "module-physicaldisk",
+  "module-physicalmemory",
+  "module-player",
+  "module-poweradapter",
+  "module-processes",
+  "module-separator",
+  "module-shell",
+  "module-sound",
+  "module-swap",
+  "module-terminal",
+  "module-terminalfont",
+  "module-terminalsize",
+  "module-terminaltheme",
+  "module-title",
+  "module-top",
+  "module-theme",
+  "module-tpm",
+  "module-uptime",
+  "module-users",
+  "module-version",
+  "module-vulkan",
+  "module-wallpaper",
+  "module-wm",
+  "module-wifi",
+  "module-wmtheme",
+  "module-zpool",
+]
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modules"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "logos-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "logos-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "presets"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "features"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config-paths"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "data-paths"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "structure"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "public-ip"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "weather"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "logo-chafa"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "logo-kitty-icat"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "watch-seconds"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "format-json"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version-raw"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "show"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json"]
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "render"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = []
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "watch"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--dynamic-interval"]
+target = "result"
+job = "watch"
+
+[[coverage]]
+id = "run"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--config"]
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "modules"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-modules"]
+target = "result"
+job = "modules"
+
+[[coverage]]
+id = "logos-list"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-logos"]
+target = "result"
+job = "logos-list"
+
+[[coverage]]
+id = "logos-show"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--print-logos"]
+target = "result"
+job = "logos-show"
+
+[[coverage]]
+id = "presets"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-presets"]
+target = "result"
+job = "presets"
+
+[[coverage]]
+id = "features"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-features"]
+target = "result"
+job = "features"
+
+[[coverage]]
+id = "config-paths"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-config-paths"]
+target = "result"
+job = "config-paths"
+
+[[coverage]]
+id = "data-paths"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--list-data-paths"]
+target = "result"
+job = "data-paths"
+
+[[coverage]]
+id = "structure"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--print-structure"]
+target = "result"
+job = "structure"
+
+[[coverage]]
+id = "config-create"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--gen-config"]
+target = "result"
+job = "config-create"
+
+[[coverage]]
+id = "public-ip"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--structure", "publicip"]
+target = "exclusion"
+job = "public-ip"
+
+[[coverage]]
+id = "weather"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--structure", "weather"]
+target = "exclusion"
+job = "weather"
+
+[[coverage]]
+id = "logo-chafa"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--chafa"]
+target = "exclusion"
+job = "logo-chafa"
+
+[[coverage]]
+id = "logo-kitty-icat"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--kitty-icat"]
+target = "exclusion"
+job = "logo-kitty-icat"
+
+[[coverage]]
+id = "watch-seconds"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--watch"]
+target = "exclusion"
+job = "watch-seconds"
+
+[[coverage]]
+id = "format-json"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--format"]
+target = "exclusion"
+job = "format-json"
+
+[[coverage]]
+id = "show-help"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-version-raw"
+source_id = "fastfetch-help"
+kind = "operation"
+source = "fastfetch"
+flags = ["--version-raw"]
+target = "exclusion"
+job = "show-version-raw"
+
+[[coverage]]
+id = "show-config"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--json", "--config"]
+target = "parameter"
+job = "show"
+name = "config"
+assertion = "show-config"
+
+[[coverage]]
+id = "show-preset"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--json", "--config"]
+target = "parameter"
+job = "show"
+name = "preset"
+assertion = "show-preset"
+
+[[coverage]]
+id = "render-config"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--pipe", "--config"]
+target = "parameter"
+job = "render"
+name = "config"
+assertion = "render-config"
+
+[[coverage]]
+id = "render-preset"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--pipe", "--config"]
+target = "parameter"
+job = "render"
+name = "preset"
+assertion = "render-preset"
+
+[[coverage]]
+id = "watch-config"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval", "--config"]
+target = "parameter"
+job = "watch"
+name = "config"
+assertion = "watch-config"
+
+[[coverage]]
+id = "watch-preset"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval", "--config"]
+target = "parameter"
+job = "watch"
+name = "preset"
+assertion = "watch-preset"
+
+[[coverage]]
+id = "run-preset"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--config"]
+target = "parameter"
+job = "run"
+name = "preset"
+assertion = "run-preset"
+
+[[coverage]]
+id = "run-text"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--config"]
+target = "variant"
+job = "run"
+name = "text"
+assertion = "run-text"
+
+[[coverage]]
+id = "show-timings"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--json", "--stat"]
+target = "parameter"
+job = "show"
+name = "timings"
+assertion = "show-timings"
+
+[[coverage]]
+id = "render-color"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--pipe"]
+target = "parameter"
+job = "render"
+name = "color"
+assertion = "render-color"
+
+[[coverage]]
+id = "render-show-errors"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--show-errors"]
+target = "parameter"
+job = "render"
+name = "show-errors"
+assertion = "render-show-errors"
+
+[[coverage]]
+id = "render-logo"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo"]
+target = "parameter"
+job = "render"
+name = "logo"
+assertion = "render-logo"
+
+[[coverage]]
+id = "render-logo-width"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-width"]
+target = "parameter"
+job = "render"
+name = "logo-width"
+assertion = "render-logo-width"
+
+[[coverage]]
+id = "render-logo-height"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-height"]
+target = "parameter"
+job = "render"
+name = "logo-height"
+assertion = "render-logo-height"
+
+[[coverage]]
+id = "logo-builtin"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "builtin"]
+target = "variant"
+job = "render"
+name = "logo-builtin"
+assertion = "logo-builtin"
+
+[[coverage]]
+id = "logo-small"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "small"]
+target = "variant"
+job = "render"
+name = "logo-small"
+assertion = "logo-small"
+
+[[coverage]]
+id = "logo-spin"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "spin"]
+target = "variant"
+job = "render"
+name = "logo-spin"
+assertion = "logo-spin"
+
+[[coverage]]
+id = "logo-file"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "file"]
+target = "variant"
+job = "render"
+name = "logo-file"
+assertion = "logo-file"
+
+[[coverage]]
+id = "logo-file-raw"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "file-raw"]
+target = "variant"
+job = "render"
+name = "logo-file-raw"
+assertion = "logo-file-raw"
+
+[[coverage]]
+id = "logo-data"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "data"]
+target = "variant"
+job = "render"
+name = "logo-data"
+assertion = "logo-data"
+
+[[coverage]]
+id = "logo-data-raw"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "data-raw"]
+target = "variant"
+job = "render"
+name = "logo-data-raw"
+assertion = "logo-data-raw"
+
+[[coverage]]
+id = "logo-raw"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "raw"]
+target = "variant"
+job = "render"
+name = "logo-raw"
+assertion = "logo-raw"
+
+[[coverage]]
+id = "logo-sixel"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "sixel"]
+target = "variant"
+job = "render"
+name = "logo-sixel"
+assertion = "logo-sixel"
+
+[[coverage]]
+id = "logo-kitty"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "kitty"]
+target = "variant"
+job = "render"
+name = "logo-kitty"
+assertion = "logo-kitty"
+
+[[coverage]]
+id = "logo-kitty-direct"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "kitty-direct"]
+target = "variant"
+job = "render"
+name = "logo-kitty-direct"
+assertion = "logo-kitty-direct"
+
+[[coverage]]
+id = "logo-iterm"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "iterm"]
+target = "variant"
+job = "render"
+name = "logo-iterm"
+assertion = "logo-iterm"
+
+[[coverage]]
+id = "logo-none"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "none"]
+target = "variant"
+job = "render"
+name = "logo-none"
+assertion = "logo-none"
+
+[[coverage]]
+id = "logo-command-raw"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--logo-type", "command-raw"]
+target = "variant"
+job = "run"
+name = "logo-command-raw"
+assertion = "logo-command-raw"
+
+[[coverage]]
+id = "watch-interval"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval"]
+target = "parameter"
+job = "watch"
+name = "interval"
+assertion = "watch-interval"
+
+[[coverage]]
+id = "watch-logo"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval", "--logo"]
+target = "parameter"
+job = "watch"
+name = "logo"
+assertion = "watch-logo"
+
+[[coverage]]
+id = "watch-spin"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval", "--logo-type", "spin"]
+target = "variant"
+job = "watch"
+name = "logo-spin"
+assertion = "watch-spin"
+
+[[coverage]]
+id = "watch-color"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--dynamic-interval", "--pipe"]
+target = "parameter"
+job = "watch"
+name = "color"
+assertion = "watch-color"
+
+[[coverage]]
+id = "config-create-modules"
+source_id = "fastfetch-help"
+kind = "flag"
+source = "fastfetch"
+flags = ["--structure"]
+target = "parameter"
+job = "config-create"
+name = "modules"
+assertion = "config-create-modules"
+
+[[coverage]]
+id = "module-battery"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "battery"]
+target = "variant"
+job = "show"
+name = "module-battery"
+assertion = "module-battery"
+
+[[coverage]]
+id = "module-bios"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "bios"]
+target = "variant"
+job = "show"
+name = "module-bios"
+assertion = "module-bios"
+
+[[coverage]]
+id = "module-bluetooth"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "bluetooth"]
+target = "variant"
+job = "show"
+name = "module-bluetooth"
+assertion = "module-bluetooth"
+
+[[coverage]]
+id = "module-bluetoothradio"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "bluetoothradio"]
+target = "variant"
+job = "show"
+name = "module-bluetoothradio"
+assertion = "module-bluetoothradio"
+
+[[coverage]]
+id = "module-board"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "board"]
+target = "variant"
+job = "show"
+name = "module-board"
+assertion = "module-board"
+
+[[coverage]]
+id = "module-bootmgr"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "bootmgr"]
+target = "variant"
+job = "show"
+name = "module-bootmgr"
+assertion = "module-bootmgr"
+
+[[coverage]]
+id = "module-break"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--structure", "break"]
+target = "variant"
+job = "render"
+name = "module-break"
+assertion = "module-break"
+
+[[coverage]]
+id = "module-brightness"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "brightness"]
+target = "variant"
+job = "show"
+name = "module-brightness"
+assertion = "module-brightness"
+
+[[coverage]]
+id = "module-btrfs"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "btrfs"]
+target = "variant"
+job = "show"
+name = "module-btrfs"
+assertion = "module-btrfs"
+
+[[coverage]]
+id = "module-camera"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "camera"]
+target = "variant"
+job = "show"
+name = "module-camera"
+assertion = "module-camera"
+
+[[coverage]]
+id = "module-chassis"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "chassis"]
+target = "variant"
+job = "show"
+name = "module-chassis"
+assertion = "module-chassis"
+
+[[coverage]]
+id = "module-codec"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "codec"]
+target = "variant"
+job = "show"
+name = "module-codec"
+assertion = "module-codec"
+
+[[coverage]]
+id = "module-command"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--config"]
+target = "variant"
+job = "run"
+name = "module-command"
+assertion = "module-command"
+
+[[coverage]]
+id = "module-colors"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--structure", "colors"]
+target = "variant"
+job = "render"
+name = "module-colors"
+assertion = "module-colors"
+
+[[coverage]]
+id = "module-cpu"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "cpu"]
+target = "variant"
+job = "show"
+name = "module-cpu"
+assertion = "module-cpu"
+
+[[coverage]]
+id = "module-cpucache"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "cpucache"]
+target = "variant"
+job = "show"
+name = "module-cpucache"
+assertion = "module-cpucache"
+
+[[coverage]]
+id = "module-cpuusage"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "cpuusage"]
+target = "variant"
+job = "show"
+name = "module-cpuusage"
+assertion = "module-cpuusage"
+
+[[coverage]]
+id = "module-cursor"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "cursor"]
+target = "variant"
+job = "show"
+name = "module-cursor"
+assertion = "module-cursor"
+
+[[coverage]]
+id = "module-custom"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "custom"]
+target = "variant"
+job = "show"
+name = "module-custom"
+assertion = "module-custom"
+
+[[coverage]]
+id = "module-datetime"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "datetime"]
+target = "variant"
+job = "show"
+name = "module-datetime"
+assertion = "module-datetime"
+
+[[coverage]]
+id = "module-de"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "de"]
+target = "variant"
+job = "show"
+name = "module-de"
+assertion = "module-de"
+
+[[coverage]]
+id = "module-display"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "display"]
+target = "variant"
+job = "show"
+name = "module-display"
+assertion = "module-display"
+
+[[coverage]]
+id = "module-disk"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "disk"]
+target = "variant"
+job = "show"
+name = "module-disk"
+assertion = "module-disk"
+
+[[coverage]]
+id = "module-diskio"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "diskio"]
+target = "variant"
+job = "show"
+name = "module-diskio"
+assertion = "module-diskio"
+
+[[coverage]]
+id = "module-dns"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "dns"]
+target = "variant"
+job = "show"
+name = "module-dns"
+assertion = "module-dns"
+
+[[coverage]]
+id = "module-editor"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "editor"]
+target = "variant"
+job = "show"
+name = "module-editor"
+assertion = "module-editor"
+
+[[coverage]]
+id = "module-font"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "font"]
+target = "variant"
+job = "show"
+name = "module-font"
+assertion = "module-font"
+
+[[coverage]]
+id = "module-gamepad"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "gamepad"]
+target = "variant"
+job = "show"
+name = "module-gamepad"
+assertion = "module-gamepad"
+
+[[coverage]]
+id = "module-gpu"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "gpu"]
+target = "variant"
+job = "show"
+name = "module-gpu"
+assertion = "module-gpu"
+
+[[coverage]]
+id = "module-host"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "host"]
+target = "variant"
+job = "show"
+name = "module-host"
+assertion = "module-host"
+
+[[coverage]]
+id = "module-icons"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "icons"]
+target = "variant"
+job = "show"
+name = "module-icons"
+assertion = "module-icons"
+
+[[coverage]]
+id = "module-initsystem"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "initsystem"]
+target = "variant"
+job = "show"
+name = "module-initsystem"
+assertion = "module-initsystem"
+
+[[coverage]]
+id = "module-kernel"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "kernel"]
+target = "variant"
+job = "show"
+name = "module-kernel"
+assertion = "module-kernel"
+
+[[coverage]]
+id = "module-keyboard"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "keyboard"]
+target = "variant"
+job = "show"
+name = "module-keyboard"
+assertion = "module-keyboard"
+
+[[coverage]]
+id = "module-lm"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "lm"]
+target = "variant"
+job = "show"
+name = "module-lm"
+assertion = "module-lm"
+
+[[coverage]]
+id = "module-loadavg"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "loadavg"]
+target = "variant"
+job = "show"
+name = "module-loadavg"
+assertion = "module-loadavg"
+
+[[coverage]]
+id = "module-locale"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "locale"]
+target = "variant"
+job = "show"
+name = "module-locale"
+assertion = "module-locale"
+
+[[coverage]]
+id = "module-localip"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "localip"]
+target = "variant"
+job = "show"
+name = "module-localip"
+assertion = "module-localip"
+
+[[coverage]]
+id = "module-logo"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "logo"]
+target = "variant"
+job = "show"
+name = "module-logo"
+assertion = "module-logo"
+
+[[coverage]]
+id = "module-media"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "media"]
+target = "variant"
+job = "show"
+name = "module-media"
+assertion = "module-media"
+
+[[coverage]]
+id = "module-memory"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "memory"]
+target = "variant"
+job = "show"
+name = "module-memory"
+assertion = "module-memory"
+
+[[coverage]]
+id = "module-monitor"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "monitor"]
+target = "variant"
+job = "show"
+name = "module-monitor"
+assertion = "module-monitor"
+
+[[coverage]]
+id = "module-mouse"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "mouse"]
+target = "variant"
+job = "show"
+name = "module-mouse"
+assertion = "module-mouse"
+
+[[coverage]]
+id = "module-netio"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "netio"]
+target = "variant"
+job = "show"
+name = "module-netio"
+assertion = "module-netio"
+
+[[coverage]]
+id = "module-opencl"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "opencl"]
+target = "variant"
+job = "show"
+name = "module-opencl"
+assertion = "module-opencl"
+
+[[coverage]]
+id = "module-opengl"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "opengl"]
+target = "variant"
+job = "show"
+name = "module-opengl"
+assertion = "module-opengl"
+
+[[coverage]]
+id = "module-os"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "os"]
+target = "variant"
+job = "show"
+name = "module-os"
+assertion = "module-os"
+
+[[coverage]]
+id = "module-packages"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "packages"]
+target = "variant"
+job = "show"
+name = "module-packages"
+assertion = "module-packages"
+
+[[coverage]]
+id = "module-physicaldisk"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "physicaldisk"]
+target = "variant"
+job = "show"
+name = "module-physicaldisk"
+assertion = "module-physicaldisk"
+
+[[coverage]]
+id = "module-physicalmemory"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "physicalmemory"]
+target = "variant"
+job = "show"
+name = "module-physicalmemory"
+assertion = "module-physicalmemory"
+
+[[coverage]]
+id = "module-player"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "player"]
+target = "variant"
+job = "show"
+name = "module-player"
+assertion = "module-player"
+
+[[coverage]]
+id = "module-poweradapter"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "poweradapter"]
+target = "variant"
+job = "show"
+name = "module-poweradapter"
+assertion = "module-poweradapter"
+
+[[coverage]]
+id = "module-processes"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "processes"]
+target = "variant"
+job = "show"
+name = "module-processes"
+assertion = "module-processes"
+
+[[coverage]]
+id = "module-separator"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--structure", "separator"]
+target = "variant"
+job = "render"
+name = "module-separator"
+assertion = "module-separator"
+
+[[coverage]]
+id = "module-shell"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "shell"]
+target = "variant"
+job = "show"
+name = "module-shell"
+assertion = "module-shell"
+
+[[coverage]]
+id = "module-sound"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "sound"]
+target = "variant"
+job = "show"
+name = "module-sound"
+assertion = "module-sound"
+
+[[coverage]]
+id = "module-swap"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "swap"]
+target = "variant"
+job = "show"
+name = "module-swap"
+assertion = "module-swap"
+
+[[coverage]]
+id = "module-terminal"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "terminal"]
+target = "variant"
+job = "show"
+name = "module-terminal"
+assertion = "module-terminal"
+
+[[coverage]]
+id = "module-terminalfont"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "terminalfont"]
+target = "variant"
+job = "show"
+name = "module-terminalfont"
+assertion = "module-terminalfont"
+
+[[coverage]]
+id = "module-terminalsize"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "terminalsize"]
+target = "variant"
+job = "show"
+name = "module-terminalsize"
+assertion = "module-terminalsize"
+
+[[coverage]]
+id = "module-terminaltheme"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "terminaltheme"]
+target = "variant"
+job = "show"
+name = "module-terminaltheme"
+assertion = "module-terminaltheme"
+
+[[coverage]]
+id = "module-title"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "title"]
+target = "variant"
+job = "show"
+name = "module-title"
+assertion = "module-title"
+
+[[coverage]]
+id = "module-top"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "top"]
+target = "variant"
+job = "show"
+name = "module-top"
+assertion = "module-top"
+
+[[coverage]]
+id = "module-theme"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "theme"]
+target = "variant"
+job = "show"
+name = "module-theme"
+assertion = "module-theme"
+
+[[coverage]]
+id = "module-tpm"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "tpm"]
+target = "variant"
+job = "show"
+name = "module-tpm"
+assertion = "module-tpm"
+
+[[coverage]]
+id = "module-uptime"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "uptime"]
+target = "variant"
+job = "show"
+name = "module-uptime"
+assertion = "module-uptime"
+
+[[coverage]]
+id = "module-users"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "users"]
+target = "variant"
+job = "show"
+name = "module-users"
+assertion = "module-users"
+
+[[coverage]]
+id = "module-version"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "version"]
+target = "variant"
+job = "show"
+name = "module-version"
+assertion = "module-version"
+
+[[coverage]]
+id = "module-vulkan"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "vulkan"]
+target = "variant"
+job = "show"
+name = "module-vulkan"
+assertion = "module-vulkan"
+
+[[coverage]]
+id = "module-wallpaper"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "wallpaper"]
+target = "variant"
+job = "show"
+name = "module-wallpaper"
+assertion = "module-wallpaper"
+
+[[coverage]]
+id = "module-wm"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "wm"]
+target = "variant"
+job = "show"
+name = "module-wm"
+assertion = "module-wm"
+
+[[coverage]]
+id = "module-wifi"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "wifi"]
+target = "variant"
+job = "show"
+name = "module-wifi"
+assertion = "module-wifi"
+
+[[coverage]]
+id = "module-wmtheme"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "wmtheme"]
+target = "variant"
+job = "show"
+name = "module-wmtheme"
+assertion = "module-wmtheme"
+
+[[coverage]]
+id = "module-zpool"
+source_id = "fastfetch-modules"
+kind = "operation"
+source = "fastfetch"
+flags = ["--json", "--structure", "zpool"]
+target = "variant"
+job = "show"
+name = "module-zpool"
+assertion = "module-zpool"

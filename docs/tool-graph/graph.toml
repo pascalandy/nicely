@@ -3640,7 +3640,9 @@ command = "cargo install killport"
 kind = "cli"
 collections = ["computer"]
 evidence = "brew 217,195 (#96)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "fastfetch"
 
 [tool.fastfetch.install.macos]
 with = "brew"
