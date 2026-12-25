@@ -15,6 +15,10 @@ revision = "0.39.0"
 read = "the path_ options, and the runs under missing"
 
 [[facts]]
+kind = "inference"
+statement = "Search of the helpers: the client adds the folder of the installed atool to the end of its PATH, because the package manager puts the helpers there too. The live runner offers only atool on PATH, and its contract says that a provider with two programs has no live proof yet. So the live proof depends on this added folder, as the proofs of cjxl and avifenc depend on the folder of their decoder. The runner checks the hash of atool and not of its helpers."
+
+[[facts]]
 kind = "sourced"
 statement = "Configuration: atool reads /usr/etc/atool.conf and ~/.atoolrc, which can replace each helper and turn off keep_compressed, so that it deletes its input. --config=FILE replaces both. The client always passes --config=/dev/null, and turns off use_file so that the format never depends on file(1)."
 source = "sources/atool-manual.txt"

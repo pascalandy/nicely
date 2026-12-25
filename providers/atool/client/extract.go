@@ -131,7 +131,7 @@ type unpacked struct {
 // unpack extracts one archive into an empty private folder, and compares the result with the listing.
 func (c *Client) unpack(ctx context.Context, call provider.Call, a archive, r ExtractRequest, out string) (unpacked, error) {
 	var res unpacked
-	pick, err := selection{files: 1, names: map[string]bool{}}, error(nil)
+	pick, err := selection{files: 1}, error(nil)
 	if a.f.stream() {
 		if len(r.Members) > 0 {
 			return res, fail(CodeUnsupported, "no_members", a.path)
@@ -175,13 +175,13 @@ type selection struct {
 	args []string
 	// files counts the files and links that must come out.
 	files int
-	// names holds each listed name and its folders. roots holds the chosen names at the root.
-	names, roots map[string]bool
+	// roots holds the chosen names at the root.
+	roots map[string]bool
 }
 
 // choose lists the archive, checks it, and finds the chosen members. A chosen folder brings its files.
 func (c *Client) choose(ctx context.Context, call provider.Call, a archive, members []string) (selection, error) {
-	pick := selection{names: map[string]bool{}, roots: map[string]bool{}}
+	pick := selection{roots: map[string]bool{}}
 	for _, m := range members {
 		if err := a.f.checkMember(m); err != nil {
 			return pick, err
@@ -199,9 +199,6 @@ func (c *Client) choose(ctx context.Context, call provider.Call, a archive, memb
 		name := path.Clean(e.Name)
 		if name == "." {
 			continue
-		}
-		for up := name; up != "."; up = path.Dir(up) {
-			pick.names[up] = true
 		}
 		chosen := len(members) == 0
 		for _, m := range members {
@@ -242,7 +239,7 @@ func (c *Client) choose(ctx context.Context, call provider.Call, a archive, memb
 	return pick, nil
 }
 
-// modes applies the umask of the caller, which three helpers ignore. A folder that no entry names gets the default mode.
+// modes applies the umask of the caller, which three helpers ignore. A folder that atool made gets the default mode.
 func (t *unpacked) modes(out string) error {
 	probe := out + "/.umask"
 	if err := os.Mkdir(probe, 0o777); err != nil {
