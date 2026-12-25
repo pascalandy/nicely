@@ -33,8 +33,10 @@ func installFake(t *testing.T, script string) {
 	bin := t.TempDir()
 	text := `#!/bin/sh
 [ "$3" = -ver ] || [ "$1" = -ver ] && { echo 13.68; exit 0; }
-case " $* " in *" -All:ImageDataHash "*)
-  echo '[{"SourceFile":"x","File:FileType":"'"${FAKE_KIND:-JPEG}"'","File:ImageDataHash":"h"}]'; exit 0;;
+case " $* " in *" -ImageDataHash "*)
+  printf 'FileType: %s\nImageDataHash: h\n' "${FAKE_KIND:-JPEG}"
+  case "$*" in *-validate*) [ -z "$FAKE_WARNING" ] || printf "$FAKE_WARNING\n" ;; esac; exit 0;;
+*" -All:*GPS* "*) echo '[{"SourceFile":"x"'"$FAKE_POSITION"'}]'; exit 0;;
 esac
 prev=; out=
 for word in "$@"; do [ "$prev" = -o ] && out=$word; prev=$word; done
@@ -89,6 +91,7 @@ func TestLocalizedText(t *testing.T) {
 		t.Fatalf("got %+v %q", out, stdout.String())
 	}
 	stdout.Reset()
+	installFake(t, `echo new > "$out"; echo "    1 image files created"`)
 	call.Path, call.Args, call.Flags = "exiftool strip", []string{photo, photo + ".jpg"}, flags("dry-run", "true")
 	if out := Provider.Handlers[call.Path](t.Context(), call); len(out.Errors) != 0 || !strings.Contains(stdout.String(), "Planned output") {
 		t.Fatalf("got %+v %q", out, stdout.String())

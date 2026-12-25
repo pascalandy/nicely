@@ -26,6 +26,7 @@ func TestToolResults(t *testing.T) {
 		{"no file on exit 0", created, "set", contract.Runtime, 1},
 		{"no count on exit 0", `echo new > "$out"`, "set", contract.Runtime, 1},
 		{"damaged file", `echo "Error: Corrupted JPEG image - x" >&2; exit 1`, "set", client.CodeInvalidFile, 2},
+		{"damaged file in a warning", `echo "Warning: Corrupted PNG image - /tmp/x/in.jpg" >&2; echo "Error: Error writing output file - x" >&2; exit 1`, "set", client.CodeInvalidFile, 2},
 		{"read-only format", `echo "Can't write TXT files" >&2; exit 1`, "set", client.CodeUnsupportedFormat, 2},
 		{"unreadable file", `echo "Error: Error opening file - x" >&2; exit 1`, "set", client.CodePermissionDenied, 2},
 		{"unknown failure", `echo boom >&2; exit 75`, "set", contract.Runtime, 1},
@@ -42,7 +43,17 @@ func TestToolResults(t *testing.T) {
 			case "geotag":
 				args = []string{photo, write(t, filepath.Join(dir, "[walk].gpx"), "track"), out}
 			}
-			got := verdict(t, provider.Call{Path: "exiftool " + tc.path, Args: args, Lists: lists, JSON: true, Printer: testPrinter(t)})
+			call := provider.Call{Path: "exiftool " + tc.path, Args: args, Lists: lists, JSON: true, Printer: testPrinter(t)}
+			// A dry run answers like the run, and leaves no output.
+			call.Flags = flags("dry-run", "true")
+			if got := verdict(t, call); got.Lead != tc.want || int(got.Exit) != tc.exit {
+				t.Fatalf("dry run: got %+v, want %s with exit %d", got, tc.want, tc.exit)
+			}
+			if _, err := os.Lstat(out); err == nil {
+				t.Fatal("a dry run wrote the output")
+			}
+			call.Flags = nil
+			got := verdict(t, call)
 			if got.Lead != tc.want || int(got.Exit) != tc.exit {
 				t.Fatalf("got %+v, want %s with exit %d", got, tc.want, tc.exit)
 			}

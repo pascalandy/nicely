@@ -3,6 +3,8 @@ package exiftool
 import (
 	"context"
 	"errors"
+	"path/filepath"
+	"strings"
 
 	"github.com/pascalandy/nicely/providers/exiftool/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -33,8 +35,7 @@ func writes(run writer) provider.Handler {
 		}
 		if t.DryRun {
 			provider.PrintLine(call, call.Printer.T("exiftool.text.planned", fields{"Path": provider.Display(result.Output)}))
-			pending := append(provider.PendingWrite(call.Printer, result.Overwrite), provider.PendingCheck{ID: "exiftool.result", Message: call.Printer.T("exiftool.pending.result")})
-			return contract.Outcome{Data: fields{"dry_run": true, "output": result.Output, "overwrite": result.Overwrite, "pending_checks": pending}}
+			return contract.Outcome{Data: fields{"dry_run": true, "output": result.Output, "overwrite": result.Overwrite, "pending_checks": provider.PendingWrite(call.Printer, result.Overwrite)}}
 		}
 		provider.PrintLine(call, call.Printer.T("exiftool.text.saved", fields{"Path": provider.Display(result.Output), "Size": call.Printer.Size(result.Bytes)}))
 		return contract.Outcome{Data: fields{
@@ -48,8 +49,17 @@ func to(t client.Target, output string) client.Target {
 	return t
 }
 
+// formatOf reads the format of a report or a table from the extension of its file.
+func formatOf(path, fallback string) string {
+	switch ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(path), ".")); ext {
+	case "csv", "json", "xml", "html", "php", "args":
+		return ext
+	}
+	return fallback
+}
+
 func export(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
-	return c.Export(ctx, call, option(call, "format", "csv"), query(call, call.Args), to(t, call.Flags["output"]))
+	return c.Export(ctx, call, option(call, "format", formatOf(call.Flags["output"], "csv")), query(call, call.Args), to(t, call.Flags["output"]))
 }
 
 func plot(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
@@ -86,7 +96,7 @@ func geotag(ctx context.Context, c client.Client, call provider.Call, t client.T
 }
 
 func importTags(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {
-	return c.Import(ctx, call, arg(call, 0), arg(call, 1), option(call, "format", "json"), to(t, arg(call, 2)))
+	return c.Import(ctx, call, arg(call, 0), arg(call, 1), option(call, "format", formatOf(arg(call, 1), "json")), to(t, arg(call, 2)))
 }
 
 func sidecar(ctx context.Context, c client.Client, call provider.Call, t client.Target) (client.Written, error) {

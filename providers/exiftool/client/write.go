@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
@@ -26,6 +27,10 @@ type job struct {
 	refusePDF bool
 	// verbose is set for an import, which hides its warnings without -v1.
 	verbose bool
+	// noPosition requires an output without any GPS position.
+	noPosition bool
+	// wrapJXL accepts the container that ExifTool adds to a bare JPEG XL codestream.
+	wrapJXL bool
 }
 
 // write runs one job on a private link of the input, checks the result, and publishes it.
@@ -46,17 +51,15 @@ func (c Client) write(ctx context.Context, call provider.Call, j job, t Target) 
 	if err != nil {
 		return Written{}, err
 	}
-	before, err := c.sign(ctx, call, j.input, j.input)
+	before, err := c.whole(ctx, call, j.input)
 	if err != nil {
 		return Written{}, err
 	}
+	j.wrapJXL = before.codestream
 	if j.refusePDF && before.kind == "PDF" {
 		return Written{}, &Error{Code: CodeUnsupportedFormat, Reason: "pdf_strip", Value: j.input}
 	}
 	result := Written{Output: t.Output, Overwrite: overwrite}
-	if t.DryRun {
-		return result, nil
-	}
 	result.Bytes, err = publish(t, out, j.input, func(stage string) error {
 		ended, err := c.stage(ctx, call, j, stage, extension(j.input))
 		if err != nil {
@@ -66,8 +69,13 @@ func (c Client) write(ctx context.Context, call provider.Call, j job, t Target) 
 			return err
 		}
 		after, err := c.sign(ctx, call, j.input, stage)
-		if err != nil || after != before {
+		if err != nil || after.kind != before.kind || after.hash != before.hash {
 			return runtimeError(j.input)
+		}
+		if j.noPosition {
+			if err := c.checkPosition(ctx, call, j.input, stage); err != nil {
+				return err
+			}
 		}
 		result.Verified = before.hash != ""
 		return nil
@@ -89,6 +97,10 @@ func (c Client) stage(ctx context.Context, call provider.Call, j job, stage, ext
 	args, err := j.args(s)
 	if err != nil {
 		return wrap.Ended{}, err
+	}
+	if j.wrapJXL {
+		// Without -m, the notice about the container is an error.
+		args = append([]string{"-m"}, args...)
 	}
 	args = append(args, "-o", folder+"/edited"+ext)
 	if j.input != "" {
@@ -184,20 +196,71 @@ func sameKind(input, output string) bool {
 }
 
 // signature identifies the content that a write must keep.
-type signature struct{ kind, hash string }
+type signature struct {
+	kind, hash string
+	codestream bool
+}
 
-func (c Client) sign(ctx context.Context, call provider.Call, input, path string) (signature, error) {
-	files, err := c.Read(ctx, call, Query{Inputs: []string{path}, Tags: []string{"FileType", "ImageDataHash", "ExifTool:Error"}})
+// damage finds the warnings about a file that is cut or broken. A minor one never counts,
+// because cameras write small faults into complete files.
+var damage = regexp.MustCompile(`(?i)format error|corrupted|truncated|past end of file|invalid xref|^error reading|^bad ifd0 directory`)
+
+// positionTags select each GPS position, also in XMP and in a video. Composite repeats the others.
+var positionTags = []string{"*GPS*", "*LocationInformation*"}
+
+// checkPosition refuses a result that still holds a position. ExifTool cannot remove the
+// GPS track inside the data of a video.
+func (c Client) checkPosition(ctx context.Context, call provider.Call, input, stage string) error {
+	files, err := c.Read(ctx, call, Query{Inputs: []string{stage}, Tags: positionTags, Embedded: true})
+	if err != nil {
+		return err
+	}
+	for _, file := range files {
+		for key := range file.Tags {
+			if !strings.HasPrefix(key, "Composite:") {
+				return &Error{Code: CodePositionLeft, Reason: "position_left", Value: input}
+			}
+		}
+	}
+	return nil
+}
+
+// whole signs an input and refuses a damaged one. ExifTool copies a cut JPEG without a
+// word, and only -validate reports it.
+func (c Client) whole(ctx context.Context, call provider.Call, input string) (signature, error) {
+	return c.sign(ctx, call, input, input, "-validate", "-Warning")
+}
+
+// sign reads "Name: value" lines. A tag can come twice, which JSON would hide.
+func (c Client) sign(ctx context.Context, call provider.Call, input, path string, more ...string) (signature, error) {
+	args := append([]string{"-a", "-S", "-FileType", "-ImageDataHash", "-Error"}, more...)
+	ended, err := c.exec(ctx, call, input, append(args, "--", platform.FileArg(path))...)
 	if err != nil {
 		return signature{}, err
 	}
-	if len(files) != 1 {
-		return signature{}, runtimeError(input)
+	found := map[string]string{}
+	for line := range strings.Lines(string(ended.Stdout)) {
+		name, value, _ := strings.Cut(strings.TrimSpace(line), ": ")
+		switch {
+		case name == "Error":
+			if err := matchMessage(value, input); err != nil {
+				return signature{}, err
+			}
+			return signature{}, runtimeError(input)
+		case name == "Warning" && !strings.HasPrefix(value, "[minor]") && damage.MatchString(value):
+			return signature{}, invalidFile(input)
+		}
+		found[name] = value
 	}
-	kind, _ := files[0].Tags["File:FileType"].(string)
-	hash, _ := files[0].Tags["File:ImageDataHash"].(string)
-	if kind == "" {
+	kind := found["FileType"]
+	switch {
+	case ended.Exit != 0:
+		return signature{}, mapFailure(input, ended.Stderr)
+	case kind == "":
 		return signature{}, invalidFile(input)
 	}
-	return signature{kind, hash}, nil
+	// The first write of tags turns "WEBP (lossless)" into "Extended WEBP (lossless)", and
+	// "JXL Codestream" into "JXL". The image stays the same.
+	plain, _, _ := strings.Cut(strings.TrimPrefix(kind, "Extended "), " ")
+	return signature{plain, found["ImageDataHash"], kind == "JXL Codestream"}, nil
 }

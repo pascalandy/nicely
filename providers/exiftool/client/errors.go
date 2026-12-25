@@ -21,6 +21,7 @@ const (
 	CodeTrackInvalid      contract.Code = "EXIFTOOL_TRACK_INVALID"
 	CodeImportInvalid     contract.Code = "EXIFTOOL_IMPORT_INVALID"
 	CodeOutputConflict    contract.Code = "EXIFTOOL_OUTPUT_CONFLICT"
+	CodePositionLeft      contract.Code = "EXIFTOOL_POSITION_LEFT"
 )
 
 // WrapOutcomeError carries a prebuilt SDK outcome, such as PREREQ_MISSING or a signal.
@@ -64,11 +65,9 @@ var messageRules = []struct {
 	code            contract.Code
 }{
 	{"can't write ", "unsupported_format", CodeUnsupportedFormat},
-	{"is not yet supported", "unsupported_format", CodeUnsupportedFormat},
 	{"nothing to write", "tag_not_found", CodeTagNotFound},
 	{"nothing to plot", "tag_not_found", CodeTagNotFound},
 	{"no track points found", "track_invalid", CodeTrackInvalid},
-	{"gps track is empty", "track_invalid", CodeTrackInvalid},
 	{"too far beyond track", "track_invalid", CodeTrackInvalid},
 	{"too far before track", "track_invalid", CodeTrackInvalid},
 	{"file is empty", "invalid_file", CodeInvalidFile},
@@ -91,15 +90,17 @@ func matchMessage(message, input string) error {
 	return nil
 }
 
-// mapFailure maps the stderr of a call that exited with a failure. Only its error
-// lines count, because a warning can name another cause.
+// mapFailure maps the stderr of a call that exited with a failure. The error lines come
+// first, because a warning can name another cause.
 func mapFailure(input string, stderr []byte) error {
-	for line := range strings.Lines(string(stderr)) {
-		if strings.HasPrefix(line, "Warning:") {
-			continue
-		}
-		if err := matchMessage(line, input); err != nil {
-			return err
+	for _, warnings := range []bool{false, true} {
+		for line := range strings.Lines(string(stderr)) {
+			if strings.HasPrefix(line, "Warning:") != warnings {
+				continue
+			}
+			if err := matchMessage(line, input); err != nil {
+				return err
+			}
 		}
 	}
 	return runtimeError(input)

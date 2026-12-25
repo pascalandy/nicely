@@ -11,7 +11,7 @@ Each writing command saves a new file and keeps its input. It refuses an existin
 - Use `ncly exiftool read` first, to learn which group holds a tag, such as `IFD0:Artist`
 - Use `ncly exiftool export` for a report on many files, `format` for one line per file, and `plot` for a chart of numbers
 - Use `ncly exiftool strip` before sharing a photo. It keeps the orientation and the color profile, unless `--everything` is set
-- Use `ncly exiftool strip --group GPS` to remove only the location
+- Use `ncly exiftool strip --group GPS` to remove only the GPS position. The names of places, such as `City`, stay
 - Use `ncly exiftool set` to write, add to, or remove from tags. An empty value deletes the tag
 - Use `ncly exiftool copy` to bring back the metadata that an editor lost
 - Use `ncly exiftool shift` for a camera whose clock was wrong, and `geotag` for a position from a GPS track. Give `--utc-offset`, because most photos hold no time zone
@@ -23,5 +23,7 @@ Each writing command saves a new file and keeps its input. It refuses an existin
 - Use `ncly exiftool restore` to save the original that another run of ExifTool kept as `FILE_original`
 
 A change to a PDF keeps the old values inside the file, so `strip` refuses a PDF.
-ExifTool can drop a value that a format cannot hold. Then the command fails and writes no file.
+ExifTool can drop a value that a format cannot hold. Then `set`, `strip`, `shift`, `geotag` and `create` fail and write no file.
+`copy`, `import` and `sidecar` save the other tags. When `warning_count` is not 0, read the result to see what is missing.
+A writing command refuses a damaged photo or video. A read does not check that a file is complete.
 No command deletes the `_original` backups of ExifTool.

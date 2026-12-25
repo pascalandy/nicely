@@ -40,13 +40,16 @@ commands = ["exiftool format", "exiftool list", "exiftool plot", "exiftool dump"
 code = "EXIFTOOL_NO_CHANGE"
 exit = 2
 commands = ["exiftool set", "exiftool strip", "exiftool copy", "exiftool shift", "exiftool geotag", "exiftool import"]
-modes = ["run"]
+
+[[errors]]
+code = "EXIFTOOL_POSITION_LEFT"
+exit = 2
+commands = ["exiftool strip"]
 
 [[errors]]
 code = "EXIFTOOL_TRACK_INVALID"
 exit = 2
 commands = ["exiftool geotag"]
-modes = ["run"]
 
 [[errors]]
 code = "EXIFTOOL_IMPORT_INVALID"
@@ -174,7 +177,7 @@ args = [
   { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
 ]
 flags = [
-  { name = "format", value = "format", values = ["csv", "json", "xml", "html", "php", "args", "tab", "text"], default = "csv", summary = "exiftool.flag.export_format" },
+  { name = "format", value = "format", values = ["csv", "json", "xml", "html", "php", "args", "tab", "text"], summary = "exiftool.flag.export_format" },
   { name = "output", shorthand = "o", value = "path", required = true, summary = "exiftool.flag.output" },
   { name = "tag", shorthand = "t", value = "tag", variadic = true, summary = "exiftool.flag.tag" },
   { name = "numeric", summary = "exiftool.flag.numeric" },
@@ -517,7 +520,7 @@ args = [
   { name = "output", required = true, summary = "exiftool.arg.output" },
 ]
 flags = [
-  { name = "format", value = "format", values = ["json", "csv"], default = "json", summary = "exiftool.flag.import_format" },
+  { name = "format", value = "format", values = ["json", "csv"], summary = "exiftool.flag.import_format" },
   { name = "force", shorthand = "f", summary = "exiftool.flag.force" },
 ]
 

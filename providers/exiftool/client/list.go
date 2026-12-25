@@ -30,7 +30,7 @@ func (c Client) List(ctx context.Context, call provider.Call, kind, group, famil
 		return nil, usage("kind", kind)
 	case group != "" && (!strings.HasSuffix(kind, "tags") || !groupForm.MatchString(group) || strings.EqualFold(group, "progress")):
 		return nil, usage("group", group)
-	case family != "" && (kind != "groups" || len(family) != 1 || family > "8"):
+	case family != "" && (kind != "groups" || len(family) != 1 || family < "0" || family > "8"):
 		return nil, usage("family", family)
 	}
 	args := []string{option + family}
@@ -95,7 +95,7 @@ func (c Client) Database(ctx context.Context, call provider.Call, kind string, t
 // report streams the stdout of one call into a published file.
 func (c Client) report(ctx context.Context, call provider.Call, input string, t Target, inputs, args []string, verify func([]byte) error) (Written, error) {
 	out, overwrite, err := checkOutput(t, inputs...)
-	if err != nil || t.DryRun {
+	if err != nil {
 		return Written{Output: t.Output, Overwrite: overwrite}, err
 	}
 	size, err := publish(t, out, input, func(stage string) error {

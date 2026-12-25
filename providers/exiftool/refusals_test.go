@@ -74,6 +74,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"sidecar extension", "sidecar", []string{photo, out}, nil, nil, use},
 		{"create without tags", "create", []string{filepath.Join(dir, "new.xmp")}, nil, nil, use},
 		{"name with a slash", "rename", []string{photo, dir}, flags("name-format", "%Y/%m"), nil, use},
+		{"name without a code", "rename", []string{photo, dir}, flags("name-format", "photo"), nil, use},
 		{"no backup", "restore", []string{photo, out}, nil, nil, own(client.CodeFileNotFound)},
 		{"extension without recurse", "export", []string{photo}, flags("output", out), list("extension", "jpg"), use},
 		{"ambiguous export output", "export", []string{photo}, flags("output", photo, "force", "true"), nil, use},
@@ -82,6 +83,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"same files", "compare", []string{photo, link}, nil, nil, use},
 		{"group of the wrong kind", "list", nil, flags("kind", "languages", "group", "XMP"), nil, use},
 		{"family of the wrong kind", "list", nil, flags("family", "2"), nil, use},
+		{"family below 0", "list", nil, flags("kind", "groups", "family", "/"), nil, use},
+		{"family over 8", "list", nil, flags("kind", "groups", "family", "9"), nil, use},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			call := provider.Call{Path: "exiftool " + tc.path, Args: tc.args, Flags: tc.flags, Lists: tc.lists, Printer: testPrinter(t)}

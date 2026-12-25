@@ -154,7 +154,7 @@ other = "Format of each date, such as %Y-%m-%d"
 
 ["exiftool.flag.export_format"]
 description = "Summary of the flag text export_format"
-other = "Format of the report"
+other = "Format of the report. Without it, the extension of the output decides, or csv"
 
 ["exiftool.flag.dump_format"]
 description = "Summary of the flag text dump_format"
@@ -182,7 +182,7 @@ other = "TAG=PATH to write the content of a file, such as a thumbnail"
 
 ["exiftool.flag.group_remove"]
 description = "Summary of the flag text group_remove"
-other = "Remove only this group, such as GPS or XMP"
+other = "Remove only this group, such as XMP. GPS removes each position, also in XMP and in a video"
 
 ["exiftool.flag.keep"]
 description = "Summary of the flag text keep"
@@ -210,7 +210,7 @@ other = "Correction to add to the time of the photo, such as '+1:20'"
 
 ["exiftool.flag.import_format"]
 description = "Summary of the flag text import_format"
-other = "Format of the table"
+other = "Format of the table. Without it, the extension of the table decides, or json"
 
 ["exiftool.flag.list_kind"]
 description = "Summary of the flag text list_kind"
@@ -311,6 +311,14 @@ other = "Nothing to change in {{.Value}}, so no file was written."
 ["exiftool.hint.no_change"]
 description = "Hint for the reason no_change"
 other = "Check that the file holds the tags to change, with ncly exiftool read."
+
+["exiftool.error.position_left"]
+description = "Error for the reason position_left"
+other = "ExifTool cannot remove each GPS position from {{.Value}}, so no file was written."
+
+["exiftool.hint.position_left"]
+description = "Hint for the reason position_left"
+other = "See what is left with ncly exiftool read --embedded --tag '*GPS*'. A video can hold a GPS track in its data, which only a new encoding removes."
 
 ["exiftool.error.track_invalid"]
 description = "Error for the reason track_invalid"
@@ -498,6 +506,3 @@ other = "Planned output: {{.Path}}"
 description = "Human output after a file is saved"
 other = "Saved {{.Path}} ({{.Size}})."
 
-["exiftool.pending.result"]
-description = "Dry-run check that only a run can make"
-other = "ExifTool accepts the tags and values, and the result passes its checks."

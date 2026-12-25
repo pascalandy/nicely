@@ -42,7 +42,7 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 	var inputs []string
 	if j.input != "" {
 		inputs = []string{j.input}
-		if _, err := c.sign(ctx, call, j.input, j.input); err != nil {
+		if _, err := c.whole(ctx, call, j.input); err != nil {
 			return Written{}, err
 		}
 	}
@@ -53,7 +53,7 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 	}
 	out, overwrite, err := checkOutput(t, inputs...)
 	result := Written{Output: t.Output, Overwrite: overwrite}
-	if err != nil || t.DryRun {
+	if err != nil {
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, t.Output, func(stage string) error {
@@ -87,6 +87,9 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 	if err := checkInput(input); err != nil {
 		return Written{}, err
 	}
+	if _, err := c.whole(ctx, call, input); err != nil {
+		return Written{}, err
+	}
 	name, err := c.text(ctx, call, input, "-d", layout, "-p", "${"+tag+"}\n", "--", platform.FileArg(input))
 	if err != nil {
 		return Written{}, err
@@ -101,7 +104,7 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 	t.Output = strings.TrimSuffix(folder, "/") + "/" + base + strings.ToLower(filepath.Ext(input))
 	out, overwrite, err := checkOutput(t, input)
 	result := Written{Output: t.Output, Overwrite: overwrite}
-	if err != nil || t.DryRun {
+	if err != nil {
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, input, func(stage string) error {
@@ -144,7 +147,7 @@ func (c Client) Restore(ctx context.Context, call provider.Call, input string, t
 	}
 	out, overwrite, err := checkOutput(t, input, backup)
 	result := Written{Output: t.Output, Overwrite: overwrite}
-	if err != nil || t.DryRun {
+	if err != nil {
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, input, func(stage string) error {

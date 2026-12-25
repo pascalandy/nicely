@@ -109,8 +109,17 @@ func checkOutput(t Target, inputs ...string) (platform.FileOutput, bool, error) 
 	return out, err == nil, nil
 }
 
-// publish stages one file, then publishes a copy with the same bytes.
+// publish stages one file, then publishes a copy with the same bytes. A dry run makes the
+// same file in a private folder and drops it, so it refuses what a run refuses.
 func publish(t Target, out platform.FileOutput, input string, produce func(stage string) error) (int64, error) {
+	if t.DryRun {
+		s, done, err := newScratch()
+		if err != nil {
+			return 0, err
+		}
+		defer done()
+		return 0, produce(filepath.Join(s.dir, "result"))
+	}
 	var want [sha256.Size]byte
 	size, err := out.Publish(func(stage string) error {
 		if err := produce(stage); err != nil {

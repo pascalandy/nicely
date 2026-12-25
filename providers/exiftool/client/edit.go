@@ -73,7 +73,7 @@ func (c Client) Set(ctx context.Context, call provider.Call, input string, ch Ch
 // Strip removes all metadata, or only some groups, and keeps the tags of keep.
 // Unless everything is set, it also keeps what a reader needs to show the image.
 func (c Client) Strip(ctx context.Context, call provider.Call, input string, groups, keep []string, everything bool, t Target) (Written, error) {
-	args := []string{"-all="}
+	args, position := []string{"-all="}, len(groups) == 0
 	if len(groups) > 0 {
 		args = nil
 	}
@@ -82,12 +82,22 @@ func (c Client) Strip(ctx context.Context, call provider.Call, input string, gro
 			return Written{}, usage("group", group)
 		}
 		args = append(args, "-"+group+":all=")
+		if strings.EqualFold(group, "GPS") {
+			// The group GPS is only a part of Exif. XMP and videos hold positions too.
+			for _, tag := range positionTags {
+				args = append(args, "-"+tag+"=")
+			}
+			position = true
+		}
 	}
 	var kept []string
 	if !everything && len(groups) == 0 {
 		kept = []string{"-ColorSpaceTags", "-Orientation"}
 	}
 	for _, tag := range keep {
+		if name := strings.ToLower(tag); strings.ContainsAny(name, "*?") || strings.Contains(name, "gps") || strings.Contains(name, "location") || strings.HasSuffix(name, "all") {
+			position = false
+		}
 		if err := checkSourceTag(tag); err != nil {
 			return Written{}, err
 		}
@@ -100,7 +110,7 @@ func (c Client) Strip(ctx context.Context, call provider.Call, input string, gro
 	if len(kept) > 0 {
 		args = append(append(args, "-tagsFromFile", "@"), kept...)
 	}
-	return c.write(ctx, call, job{input: input, args: fixed(args...), strict: true, unchanged: true, refusePDF: true}, t)
+	return c.write(ctx, call, job{input: input, args: fixed(args...), strict: true, unchanged: true, refusePDF: true, noPosition: position}, t)
 }
 
 // Copy takes tags from another file. Without tags, it takes every writable one.

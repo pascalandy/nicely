@@ -64,6 +64,34 @@ revision = "13.68"
 read = "-diff, -list, -k, -delete_original"
 
 [[facts]]
+kind = "sourced"
+statement = "exit-lies: ExifTool copies a cut JPEG with exit 0 and no message. With -validate, it warns 'JPEG format error', also when one byte is missing. A cut PNG warns 'Corrupted PNG image' on a line of its own, and its error line only says 'Error writing output file'. A cut TIFF warns 'Bad IFD0 directory' or 'runs past end of file', HEIC and MP4 'Truncated', WebP 'Error reading RIFF file (corrupted?)', and PDF 'Invalid xref table'. Complete files give none of these. The client refuses such a file before each write."
+source = "isolated experiments"
+revision = "13.68"
+read = "stdout and stderr of each case"
+
+[[facts]]
+kind = "sourced"
+statement = "The group GPS is a part of Exif. -GPS:all= keeps XMP-exif:GPSLatitude, and in a video ItemList, UserData and Keys:GPSCoordinates. '-*GPS*=' and '-*LocationInformation*=' remove them. ExifTool cannot remove a GPS track from the data of a video, which -ee reads. So the client reads the result again and refuses one that still holds a position."
+source = "sources/exiftool-manual.txt and isolated experiments"
+revision = "13.68"
+read = "-TAG=, -ee, and the tags of each result"
+
+[[facts]]
+kind = "sourced"
+statement = "The first tag written into 'WEBP (lossless)' gives 'Extended WEBP (lossless)', and 'JXL Codestream' gives 'JXL', with the same ImageDataHash. The notice 'Will wrap JXL codestream in ISO BMFF container' is a minor error, so only -m lets this write pass."
+source = "isolated experiments"
+revision = "13.68"
+read = "FileType, ImageDataHash, and stderr of each case"
+
+[[facts]]
+kind = "sourced"
+statement = "A geotag exits 0 with an unchanged copy and these warnings: 'No track points found' for a track without points or a file that is no track, 'Time is too far before track', and 'Time is too far beyond track'. A file without read permission gives 'Error opening file' with exit 1."
+source = "isolated experiments"
+revision = "13.68"
+read = "stderr and exit of each case"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope: these flags tune other jobs and have no command: -a, -api, -c, -charset for values, -common_args, -config, -csvDelim, -D, -e, -E, -echo, -efile, -F, -f, -fast, -fileNUM, -fileOrder, -globalTimeShift, -H, -i, -if, -L, -l, -lang for values, -listItem, -list_dir, -m, -overwrite_original, -P, -password, -progress, -q, -scanForXMP, -sep, -sort, -srcfile, -struct, -u, -U, -use, -userParam, -w, -wm, -z. The password of a PDF would appear in the process list. An in-place write gives way to a separate output with --force."
 
