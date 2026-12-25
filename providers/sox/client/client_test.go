@@ -82,10 +82,11 @@ func TestCAF(t *testing.T) {
 		data string
 		want state
 	}{
-		"whole": {"caff\x00\x01\x00\x00" + chunk("desc", 2, "ab") + chunk("data", 3, "abc"), whole},
-		"cut":   {"caff\x00\x01\x00\x00" + chunk("data", 9, "abc"), damaged},
-		"open":  {"caff\x00\x01\x00\x00" + chunk("data", -1, "abc"), unknown},
-		"tail":  {"caff\x00\x01\x00\x00" + chunk("data", 3, "abc") + "free", damaged},
+		"whole":    {"caff\x00\x01\x00\x00" + chunk("desc", 2, "ab") + chunk("data", 3, "abc"), whole},
+		"cut":      {"caff\x00\x01\x00\x00" + chunk("data", 9, "abc"), damaged},
+		"open":     {"caff\x00\x01\x00\x00" + chunk("data", -1, "abc"), unknown},
+		"tail":     {"caff\x00\x01\x00\x00" + chunk("data", 3, "abc") + "free", whole},
+		"no sound": {"caff\x00\x01\x00\x00" + "desc", damaged},
 	} {
 		if got := checkCAF(bufio.NewReader(strings.NewReader(tc.data)), int64(len(tc.data))); got != tc.want {
 			t.Errorf("%s: got %d", name, got)

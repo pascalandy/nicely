@@ -67,3 +67,17 @@ o.pcm
 s.wav
 two.wav
 exit 0
+
+$ sox high.wav o.sndr
+exit 0
+
+$ soxi -r o.sndr
+65535
+exit 0
+
+$ sox high.wav o.8svx
+exit 0
+
+$ soxi -r o.8svx
+65535
+exit 0

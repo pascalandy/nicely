@@ -81,10 +81,14 @@ type report struct {
 	exit         int
 	fails, warns []message
 	clipped      int64
+	// rate and channels are what sox says that it writes, or 0. An old type can store other values without a word.
+	rate     float64
+	channels int
 }
 
 var (
 	messageLine = regexp.MustCompile(`^\S+ (FAIL|WARN) ([^\s:]+): (.*)$`)
+	madeText    = regexp.MustCompile(`\nOutput File +: .*\nChannels +: (\d+)\nSample Rate +: (\S+)\n`)
 	clippedText = regexp.MustCompile(`clipped (\d+) samples`)
 )
 
@@ -93,6 +97,10 @@ var harmless = []string{"data length is unspecified; taking it from the file len
 
 func (s *session) report(ended wrap.Ended) report {
 	r := report{exit: ended.Exit}
+	if made := madeText.FindSubmatch(ended.Stderr); made != nil {
+		r.channels, _ = strconv.Atoi(string(made[1]))
+		r.rate, _ = strconv.ParseFloat(string(made[2]), 64)
+	}
 	for line := range strings.Lines(s.show(string(ended.Stderr))) {
 		parts := messageLine.FindStringSubmatch(strings.TrimRight(line, "\r\n"))
 		if parts == nil {

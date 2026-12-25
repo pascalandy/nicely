@@ -33,7 +33,7 @@ func TestToolRefusals(t *testing.T) {
 	}
 	for name, script := range map[string]string{
 		"cut result":  `case "$all" in *'/f2.wav -t s32'*) printf '\0\0\0\100'; exit 0;; esac`,
-		"half length": `case "$all" in *'/f2.wav -t s32'*) printf '\0\0\0\100'; exit 0;; --i*f2.wav) printf 'Channels: 1\nSample Rate: 8000\nDuration: 0 = 1 samples ~\nSample Encoding: x\n'; exit 0;; esac`,
+		"half length": `case "$all" in *'/f2.wav -t s32'*) printf '\0\0\0\100'; exit 0;; --i*f2.wav) printf 'Channels: 1\nSample Rate: 8000\nDuration: 0 = 1 samples ~\nSample Encoding: PCM\n'; exit 0;; esac`,
 		"odd header":  `case "$all" in --i*f2.wav) echo odd; exit 0;; esac`,
 		"odd count":   `case "$all" in --i*f2.wav) printf 'Channels: 1\nSample Rate: 8000\nDuration: odd\nSample Encoding: x\n'; exit 0;; esac`,
 		"bad results": `case "$all" in *'/f2.wav -t s32'*) echo 'sox FAIL wav: odd' >&2; printf '\0\0\0\100'; exit 0;; esac`,
@@ -57,6 +57,16 @@ func withPlot(t *testing.T, dir string) string {
 	t.Helper()
 	tool(t, `case "$all" in *--plot*) exit 0;; esac`)
 	return dir
+}
+
+// TestOtherLayout gives a result whose rate or channels are not those that sox announced.
+func TestOtherLayout(t *testing.T) {
+	for _, result := range []string{"fast", "stereo"} {
+		tool(t, "")
+		dir := inputs(t)
+		t.Setenv("RESULT", result)
+		refuses(t, newCall(t, "convert", nil, nil, "tone.wav", "x.wav"), usage(contract.UsageInvalid), dir)
+	}
 }
 
 func TestDevice(t *testing.T) {

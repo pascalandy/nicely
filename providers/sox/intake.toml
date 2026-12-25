@@ -155,6 +155,20 @@ revision = "SoX_ng 14.8.0.1"
 read = "the runs on o.sd2"
 
 [[facts]]
+kind = "sourced"
+statement = "8svx, sndr, sndt, and mpc2k files have no room for a high rate. sox stores another one with exit 0. -V3 prints the rate and the channels that sox meant to write, and the client compares them with the file."
+source = "sources/sox-length-runs.txt and sources/sox-manual.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the last four runs, and the option -V"
+
+[[facts]]
+kind = "sourced"
+statement = "sox drops the last samples of a voc file that it writes, and warns about a short file when it reads some of them back. The provider only reads the type."
+source = "sources/sox-length-runs.txt"
+revision = "SoX_ng 14.8.0.1"
+read = "the runs on o.voc"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope of the types: the provider leaves out the types that sox reads through ffmpeg, such as M4A, WMA, and video. ffmpeg can open other files and addresses that a media file names, and ncly ffmpeg extracts such audio. It also leaves out mul, which sox writes but cannot read back."
 
@@ -191,5 +205,9 @@ command = "sox http://127.0.0.1:8765/a.wav o.wav"
 result = "exit 2, and the local server received GET /a.wav from curl"
 
 [[experiments]]
-command = "random damage of 13 types, about 80 files"
-result = "each cut file was refused. A changed byte in bare PCM stays unseen, because the types hold no checksum"
+command = "random damage of 13 types, about 80 files per round"
+result = "each cut file was refused. A few MP2 and MP3 files whose last frames became zeros stay unseen, with length_verified false. A changed byte in bare PCM stays unseen, because the types hold no checksum"
+
+[[experiments]]
+command = "ncly sox with about 700 random calls of convert, combine, split, and generate over 33 types"
+result = "after the corrections, no RUNTIME and no result with another length"

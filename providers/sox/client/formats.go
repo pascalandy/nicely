@@ -18,13 +18,14 @@ type format struct {
 	counted bool
 }
 
+// A voc file is for reading only, because sox drops the last samples of those that it writes.
 // sd2 is left out, because it keeps its rate in a second file that sox names itself.
 // The types come from sources/sox-help-format.txt, and the runs of sources/sox-cut-runs.txt sort them.
 // Types that sox reads through ffmpeg are left out, because ffmpeg can open other files and addresses.
 const (
 	countedTypes  = "wav amb wavpcm flac aif aiff aifc aiffc au snd avr 8svx svx dff dsf htk sndt sox sph nist wv wve prc amr-nb anb"
-	looseTypes    = "caf fap ircam sf mat mat4 mat5 maud mpc mpc2k paf pvf sndr smp txw voc hcom dat w64 mp2 mp3 ogg vorbis gsm lpc lpc10 sln cvs cvsd dvms vms cdda cda cdr pcm gsrt"
-	readOnlyTypes = "opus mp1 m1a amr-wb awb xa nsp wsd mod xi sds"
+	looseTypes    = "caf fap ircam sf mat mat4 mat5 maud mpc mpc2k paf pvf sndr smp txw hcom dat w64 mp2 mp3 ogg vorbis gsm lpc lpc10 sln cvs cvsd dvms vms cdda cda cdr pcm gsrt"
+	readOnlyTypes = "opus voc mp1 m1a amr-wb awb xa nsp wsd mod xi sds"
 	bareTypes     = "raw s8 s16 s24 s32 u8 u16 u24 u32 f32 f64 al la ul lu ima vox cvu"
 )
 

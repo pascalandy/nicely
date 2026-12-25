@@ -37,9 +37,9 @@ func TestCalls(t *testing.T) {
 		data  fields
 		files string
 	}{
-		"convert": {"convert", flags{"rate": "8000", "bits": "16", "guard": "true", "volume": "-1", "compression": "5"}, lists{"comment": {"A=1", "B=2"}}, []string{"tone.wav", "x.flac"}, "-R --temp @ -G -v -1 -t wav @/f1.wav -r 8000 -b 16 -C 5 --comment A=1", fields{"samples": int64(4), "peak": 0.5, "rms": 0.5, "same_audio": true, "comments_kept": true}, "x.flac"},
+		"convert": {"convert", flags{"rate": "8000", "bits": "16", "guard": "true", "volume": "-1", "compression": "5"}, lists{"comment": {"A=1", "B=2"}}, []string{"tone.wav", "x.flac"}, "-R --temp @ -V3 -G -v -1 -t wav @/f1.wav -r 8000 -b 16 -C 5 --comment A=1", fields{"samples": int64(4), "peak": 0.5, "rms": 0.5, "same_audio": true, "comments_kept": true}, "x.flac"},
 		"bare":    {"convert", flags{"input-rate": "8000", "input-bits": "16", "input-encoding": "signed-integer", "input-endian": "big"}, nil, []string{"tone.raw", "x.wav"}, "-r 8000 -c 1 -b 16 -e signed-integer --endian big -t raw @/f1.raw -t wav @/f2.wav", fields{"samples": int64(4)}, "x.wav"},
-		"damaged": {"convert", flags{"allow-damaged": "true"}, nil, []string{"cut.wav", "x.wav"}, "-R --temp @ -t wav @/f2.wav -t wav @/f3.wav", fields{"samples": int64(2)}, "x.wav"},
+		"damaged": {"convert", flags{"allow-damaged": "true"}, nil, []string{"cut.wav", "x.wav"}, "-R --temp @ -V3 -t wav @/f2.wav -t wav @/f3.wav", fields{"samples": int64(2)}, "x.wav"},
 		"combine": {"combine", flags{"mode": "mix"}, lists{"volume": {"0.5", "2"}}, []string{"x.wav", "tone.wav", "tone.wav"}, "--combine mix -v 0.5 -t wav @/f1.wav -v 2 -t wav @/f2.wav -t wav @/f3.wav", fields{"samples": int64(4)}, "x.wav"},
 		"effect":  {"effect", nil, lists{"effect": {`mcompand "0.1,0.1 -60,-20"`, "fir points.txt", "ladspa -r points.txt half"}}, []string{"tone.wav", "x.wav"}, "-t wav @/f2.wav mcompand 0.1,0.1 -60,-20 fir @/f3.txt ladspa -r f4.so half", fields{"samples": int64(4)}, "x.wav"},
 		"silence": {"split", flags{"silence": "2", "threshold": "3"}, nil, []string{"tone.wav", "p%2n.wav"}, "-t wav @/part%4n.wav silence 1 0.01 3% 1 2 3% : newfile : restart", fields{"files": 2}, "p01.wav p02.wav"},

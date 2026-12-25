@@ -74,7 +74,8 @@ func pad(n, width int) string {
 func (s *session) makeParts(r Request, t task, list []loaded, want float64, res *Result) error {
 	s.count++
 	stem := filepath.Join(s.dir, "part")
-	if err := s.render(t, list, stem+"%4n."+t.out.name, res); err != nil {
+	rep, err := s.render(t, list, stem+"%4n."+t.out.name, res)
+	if err != nil {
 		return err
 	}
 	made, err := filepath.Glob(stem + "*")
@@ -86,7 +87,7 @@ func (s *session) makeParts(r Request, t task, list []loaded, want float64, res 
 	total := 0.0
 	for _, private := range made {
 		f := File{Path: partPath(r.Output, len(res.Files)+1), private: private}
-		err := s.finish(t, &f)
+		err := s.finish(t, rep, &f)
 		if _, empty := err.(*NoAudioError); empty { //nolint:errorlint // finish returns it bare.
 			// A silent end gives a last part without audio.
 			if err := os.Remove(private); err != nil {
@@ -105,7 +106,7 @@ func (s *session) makeParts(r Request, t task, list []loaded, want float64, res 
 		return &NoAudioError{}
 	case len(res.Files) > maxParts:
 		return invalid("split", "more than %d parts", maxParts)
-	case want >= 0 && !t.sameLength(want, total, res.Files[0].Rate):
+	case want >= 0 && !t.sameLength(want, total, res.Files[0].Sound, len(res.Files)):
 		return drift("the parts do not add up to the input")
 	}
 	expected := list[0].commentText

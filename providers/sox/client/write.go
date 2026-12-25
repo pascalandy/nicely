@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"errors"
+	"fmt"
 	"math"
 	"os"
 	"slices"
@@ -150,14 +151,15 @@ func (s *session) produce(r Request, t task, res *Result) error {
 		return s.makeParts(r, t, list, want, res)
 	}
 	f.private = s.path("." + t.out.name)
-	if err := s.render(t, list, f.private, res); err != nil {
+	rep, err := s.render(t, list, f.private, res)
+	if err != nil {
 		return err
 	}
-	if err := s.finish(t, f); err != nil {
+	if err := s.finish(t, rep, f); err != nil {
 		return err
 	}
-	if want >= 0 && !t.sameLength(want, float64(f.Samples)/f.Rate, f.Rate) {
-		return drift("another length")
+	if want >= 0 && !t.sameLength(want, float64(f.Samples)/f.Rate, f.Sound, 1) {
+		return drift(fmt.Sprintf("%g s instead of %g s", f.Seconds(), want))
 	}
 	res.SameAudio = len(list) == 1 && f.fingerprint == list[0].fingerprint && f.Rate == list[0].Rate && f.Channels == list[0].Channels
 	expected := ""
@@ -174,19 +176,24 @@ func (s *session) produce(r Request, t task, res *Result) error {
 	return nil
 }
 
-// sameLength compares the length of the result with the expected one. A type that counts its samples keeps each one.
-// Other types work in blocks, and an MP3 file starts with a silent one.
-func (t task) sameLength(want, got, rate float64) bool {
+// exact tells whether an encoding keeps each sample. ADPCM and GSM work in blocks, also inside a WAV file.
+func exact(encoding string) bool {
+	return !strings.Contains(encoding, "ADPCM") && slices.ContainsFunc([]string{"PCM", "-law", "FLAC", "WavPack"}, func(name string) bool { return strings.Contains(encoding, name) })
+}
+
+// sameLength compares the length of the result with the expected one. Types that work in blocks fill the last one, and an MP3 file starts with a silent one.
+func (t task) sameLength(want, got float64, first Sound, files int) bool {
 	const block, rounding = 0.25, 0.002
-	if t.out.counted {
-		return math.Abs(want-got)*rate <= 1+want*rate*rounding
+	each := float64(files)
+	if t.out.counted && exact(first.Encoding) {
+		return math.Abs(want-got)*first.Rate <= each+want*first.Rate*rounding
 	}
-	return math.Abs(want-got) <= block+want*rounding
+	return math.Abs(want-got) <= each*block+want*rounding
 }
 
 // render runs the chain into one private file, or into the parts of a pattern.
-func (s *session) render(t task, list []loaded, private string, res *Result) error {
-	args := slices.Clone(t.globals)
+func (s *session) render(t task, list []loaded, private string, res *Result) (report, error) {
+	args := append([]string{"-V3"}, t.globals...)
 	s.names = append(s.names, private, "the output")
 	for _, in := range list {
 		args = append(args, in.args(in.name)...)
@@ -201,7 +208,7 @@ func (s *session) render(t task, list []loaded, private string, res *Result) err
 	}
 	effects, err := s.chain(t.effects)
 	if err != nil {
-		return err
+		return report{}, err
 	}
 	args = append(append(append(args, "-t", t.out.name, private), effects...), t.after...)
 	if t.tail != nil {
@@ -209,14 +216,14 @@ func (s *session) render(t task, list []loaded, private string, res *Result) err
 	}
 	rep, err := s.sox(args...)
 	if err != nil {
-		return err
+		return report{}, err
 	}
 	if t.live != "" && (rep.exit != 0 || len(rep.fails) > 0) {
 		detail := "sox stopped"
 		if len(rep.fails) > 0 {
 			detail = rep.fails[0].text
 		}
-		return &DeviceError{t.live, detail}
+		return report{}, &DeviceError{t.live, detail}
 	}
 	if t.parts {
 		// The last part ends with the audio, before its full length.
@@ -229,10 +236,10 @@ func (s *session) render(t task, list []loaded, private string, res *Result) err
 		rep.warns = slices.DeleteFunc(rep.warns, func(m message) bool { return m.source == "pad" })
 	}
 	if err := mapRun(rep); err != nil {
-		return err
+		return report{}, err
 	}
 	if text := t.layout.refused(rep); text != "" {
-		return invalid("encoding", "%s", text)
+		return report{}, invalid("encoding", "%s", text)
 	}
 	res.Clipped = rep.clipped
 	for _, text := range rep.warnings() {
@@ -240,7 +247,7 @@ func (s *session) render(t task, list []loaded, private string, res *Result) err
 			res.Warnings = append(res.Warnings, text)
 		}
 	}
-	return nil
+	return rep, nil
 }
 
 // refused finds the warning that sox gives when it replaces what the caller asked for with another value.
@@ -257,7 +264,7 @@ func (l layout) refused(r report) string {
 }
 
 // finish decodes the private file, and compares it with the request.
-func (s *session) finish(t task, f *File) error {
+func (s *session) finish(t task, rep report, f *File) error {
 	in := source{path: f.Path, format: t.out}
 	if t.out.bare {
 		in.layout = t.layout
@@ -275,6 +282,13 @@ func (s *session) finish(t task, f *File) error {
 	}
 	if got.Samples == 0 {
 		return &NoAudioError{}
+	}
+	if rep.rate == 0 {
+		return drift("no description of the output")
+	}
+	const rounding = 0.002
+	if math.Abs(got.Rate-rep.rate) > rep.rate*rounding || got.Channels != rep.channels {
+		return invalid("encoding", "the %s type cannot hold %g Hz and %d channels", t.out.name, rep.rate, rep.channels)
 	}
 	l := t.layout
 	if l.rate > 0 && math.Abs(got.Rate-l.rate) > max(1, l.rate/1000) || l.channels > 0 && got.Channels != l.channels || l.bits > 0 && got.Bits > 0 && got.Bits != l.bits {

@@ -52,6 +52,7 @@ case "$all" in
 *' noiseprof '*) echo 'Channel 0: 1.5, 2.5' > "$last"; exit 0;;
 *' spectrogram '*) for a; do [ "$last" = -o ] && /bin/cp "$PICTURE" "$a"; last=$a; done; exit 0;;
 esac
+case "$all" in *-V3*) printf "\nOutput File    : 'x'\nChannels       : %s\nSample Rate    : 8000\n" ${MADE:-1} >&2;; esac
 for a; do case "$a" in
 *%4n*) echo tone > "${a%%%4n*}0001${a##*%4n}"; echo tone > "${a%%%4n*}0002${a##*%4n}"; echo empty > "${a%%%4n*}0003${a##*%4n}";;
 "$dir"/*) [ -e "$a" ] || echo "$RESULT" > "$a";;

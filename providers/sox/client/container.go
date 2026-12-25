@@ -87,6 +87,10 @@ func checkCAF(r *bufio.Reader, size int64) state {
 		if length > size-at {
 			return damaged
 		}
+		if string(head[:4]) == "data" {
+			// Nothing after the sound changes it, and some writers leave a few odd bytes there.
+			return whole
+		}
 		at += length
 		if _, err := io.CopyN(io.Discard, r, length); err != nil {
 			return damaged
