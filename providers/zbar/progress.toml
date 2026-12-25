@@ -10,8 +10,10 @@ flags = ["--xml"]
 class = "command"
 wave = 1
 command = "zbar scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.23.95"
+evidence = "providers/zbar/live.json:29"
 
 [[jobs]]
 id = "extract"
@@ -20,8 +22,10 @@ flags = ["--raw"]
 class = "command"
 wave = 1
 command = "zbar extract"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.23.95"
+evidence = "providers/zbar/live.json:203"
 
 [[jobs]]
 id = "display"
