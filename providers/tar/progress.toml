@@ -9,9 +9,11 @@ source = "tar"
 flags = ["-c"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar create"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "list"
@@ -19,9 +21,11 @@ source = "tar"
 flags = ["-t", "-v"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar list"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "extract"
@@ -29,9 +33,11 @@ source = "tar"
 flags = ["-x"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar extract"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "extract-file"
@@ -39,9 +45,11 @@ source = "tar"
 flags = ["-x", "-O"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar extract-file"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "append"
@@ -49,9 +57,11 @@ source = "tar"
 flags = ["-r"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar append"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "update"
@@ -59,9 +69,11 @@ source = "tar"
 flags = ["-u"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar update"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "concatenate"
@@ -69,9 +81,11 @@ source = "tar"
 flags = ["-A"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar concatenate"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "delete"
@@ -79,9 +93,11 @@ source = "tar"
 flags = ["--delete"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar delete"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "compare"
@@ -89,9 +105,11 @@ source = "tar"
 flags = ["-d"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "tar compare"
 owner = "claude-opus-5-6"
+tool_version = "1.35"
+evidence = "providers/tar/live.json"
 
 [[jobs]]
 id = "compressed-forms"
