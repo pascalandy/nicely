@@ -20,6 +20,10 @@ import (
 
 func parseYAML(data []byte) ([]*yaml.Node, error) {
 	var nodes []*yaml.Node
+	// yq keeps this line, and the YAML reader of Go refuses the version that it names.
+	if line, rest, found := bytes.Cut(data, []byte("\n")); found && bytes.HasPrefix(line, []byte("%YAML 1.")) {
+		data = rest
+	}
 	dec := yaml.NewDecoder(bytes.NewReader(data))
 	for {
 		var doc yaml.Node
@@ -117,6 +121,9 @@ func (s *session) verify(data []byte, want []*yaml.Node) (bool, error) {
 	case "json":
 		got, err = parseJSON(data)
 	case "shell":
+		if !shellWhole(data) {
+			return false, drift("yq gave damaged shell")
+		}
 		return shellHolds(data, want[0]), nil
 	case "toml":
 		var table map[string]any
@@ -164,6 +171,11 @@ func (s *session) readAgain(data []byte) ([]*yaml.Node, error) {
 }
 
 var assignment = regexp.MustCompile(`(?m)^([A-Za-z_][A-Za-z0-9_]*)=`)
+
+// assignments is the whole text that yq writes for shell: one name and one value per line. Quotes hold any other character.
+var assignments = regexp.MustCompile(`^(?:[A-Za-z_][A-Za-z0-9_]*=(?:'[^']*'|"'"|[^\s'"$` + "`" + `\\;&|<>()])*\n)+$`)
+
+func shellWhole(data []byte) bool { return assignments.Match(data) }
 
 // shellHolds compares the number of variables with the number of values, because yq reads no shell file.
 // Two values with one name, such as a_b and a.b, count once.

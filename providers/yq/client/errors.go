@@ -85,6 +85,11 @@ func badSyntax(_, detail string) error  { return &InvalidExpressionError{Detail:
 func badOutput(_, detail string) error  { return &UnsupportedOutputError{Detail: detail} }
 func badRun(_, detail string) error     { return &ExpressionFailedError{Detail: detail} }
 
+// NoMatchError reports that -e found no true result.
+type NoMatchError struct{}
+
+func (e *NoMatchError) Error() string { return "no result is true" }
+
 // noMatch is the stderr of -e when no result is true (sources/yq-experiments.txt, "exit status").
 const noMatch = "Error: no matches found"
 
@@ -94,6 +99,7 @@ var stderrRules = []struct {
 	text  string
 	build func(path, detail string) error
 }{
+	{noMatch, func(_, _ string) error { return &NoMatchError{} }},
 	{"Error: bad file '", badFile},
 	{"Error: hcl parse error", badFile},
 	{"Error: bad expression", badSyntax},

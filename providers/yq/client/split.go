@@ -106,7 +106,7 @@ func (s *session) split() ([]SplitFile, error) {
 	}
 	target := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(dir)
 	naming := fmt.Sprintf(`"%s/" + ($index | tostring) + "=" + ((%s`+"\n"+`) | tostring | sub("/", "%s")) + "%s"`, target, name, slash, suffix)
-	if _, err := s.run(s.req.Expression, s.req.Inputs, append(s.quoted(), "-N", "--split-exp="+naming)...); err != nil {
+	if _, err := s.run(s.written(), s.req.Inputs, append(s.quoted(), "-N", "--split-exp="+naming)...); err != nil {
 		return nil, err
 	}
 	entries, err := os.ReadDir(dir)

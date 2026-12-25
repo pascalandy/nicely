@@ -93,6 +93,41 @@ revision = "yq 4.54.1"
 read = "Flags, and the examples of eval-all"
 
 [[facts]]
+kind = "sourced"
+statement = "CSV numbers: yq reads 01234, 1e5, 0x1F, 1_000 and long numbers of CSV as numbers, and changes them in JSON. The option --csv-auto-parse=false changes nothing. A string tag keeps the text"
+source = "sources/yq-review-runs.txt"
+revision = "4.54.1"
+read = "the part CSV values that become numbers"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeated names: yq keeps only the last value of a repeated CSV column or map key in JSON, with exit 0"
+source = "sources/yq-review-runs.txt"
+revision = "4.54.1"
+read = "the parts CSV values that become numbers, and Keys that one map holds twice"
+
+[[facts]]
+kind = "sourced"
+statement = "Lost comments: yq drops each comment of INI and Lua, a comment at the end of an HCL line, and a comment beside a TOML table name. It exits 0"
+source = "sources/yq-review-runs.txt"
+revision = "4.54.1"
+read = "the part Comments that disappear"
+
+[[facts]]
+kind = "sourced"
+statement = "Mixed XML: yq drops text beside an element when it writes XML"
+source = "sources/yq-review-runs.txt"
+revision = "4.54.1"
+read = "the part Text beside an element in XML"
+
+[[facts]]
+kind = "sourced"
+statement = "HCL texts: yq writes a text of another format without quotes, which HCL reads as a reference"
+source = "sources/yq-review-runs.txt"
+revision = "4.54.1"
+read = "the part HCL texts of a split"
+
+[[facts]]
 kind = "inference"
 statement = "A YAML file that was cut at the end of a line is still valid YAML, so neither yq nor the provider can detect it. The skill states this limit."
 

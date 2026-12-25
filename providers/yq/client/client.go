@@ -41,6 +41,8 @@ type Request struct {
 	Force  bool
 	// Allowed holds the paths that a human agreed to replace.
 	Allowed map[string]bool
+	// front is true when only the front matter of the input is data.
+	front bool
 }
 
 // session holds one checked call: its private folder, the content of its inputs, and its formats.
@@ -83,7 +85,13 @@ func (c Client) open(ctx context.Context, call provider.Call, req Request, to st
 		if err != nil {
 			return nil, nil, err
 		}
+		if err := structured(path, data, req, s.from); err != nil {
+			return nil, nil, err
+		}
 		s.contents = append(s.contents, data)
+	}
+	if s.from == "csv" || s.from == "tsv" {
+		s.req.Expression = keepCodes + " | (" + req.Expression + "\n)"
 	}
 	if s.dir, err = os.MkdirTemp("", "ncly-yq-"); err != nil {
 		return nil, nil, &RuntimeError{Err: err}
@@ -126,6 +134,11 @@ func (s *session) run(expression string, inputs []string, flags ...string) ([]by
 	}
 	return ended.Stdout, nil
 }
+
+// keepCodes makes a text of each CSV value that yq would change as a number (sources/yq-review-runs.txt).
+// Examples are the code 01234, 1e5, and a number with more than 15 digits.
+const keepCodes = `with(.[][] | select((tag == "!!int" or tag == "!!float") and ` +
+	`((tostring | test("^-?(0|[1-9][0-9]*)([.][0-9]+)?$") | not) or (tostring | length) > 16)); . tag = "!!str" | . style = "double")`
 
 // formats gives the flags that select both formats. yq takes no input format without an input.
 func (s *session) formats(to string) []string {

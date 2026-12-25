@@ -11,6 +11,8 @@ A command that writes refuses an existing file without `--force` or a confirmati
 - Use `ncly yq query` to read values from data files into the answer. The answer is JSON, so use `ncly yq transform` for a large result
 - Use `ncly yq transform` to convert a file, such as YAML to JSON or XML to YAML, or to write a changed copy
 - Use `ncly yq edit` to change a configuration file in place and keep its comments. yq can move blank lines and spaces
+- `edit` refuses a file when yq would lose a comment or a value. This is usual for INI and Lua, and for some comments of HCL and TOML
+- In CSV and TSV, a code such as `01234` or `1e5` stays a text. Compare it with a text: `.zip == "01234"`
 - Use `ncly yq combine` to merge several files, such as a base configuration and its overrides
 - Use `ncly yq split` to write each document or list item to its own file
 - Use `ncly yq build` to create a configuration file from an expression alone

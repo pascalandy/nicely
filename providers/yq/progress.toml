@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "yq query"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:30"
 
 [[jobs]]
 id = "combine"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "yq combine"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:909"
 
 [[jobs]]
 id = "transform"
@@ -34,10 +30,8 @@ flags = ["--output-format"]
 class = "command"
 wave = 1
 command = "yq transform"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:218"
 
 [[jobs]]
 id = "edit"
@@ -46,10 +40,8 @@ flags = ["--inplace"]
 class = "command"
 wave = 1
 command = "yq edit"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1049"
 
 [[jobs]]
 id = "build"
@@ -58,10 +50,8 @@ flags = ["--null-input"]
 class = "command"
 wave = 1
 command = "yq build"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1229"
 
 [[jobs]]
 id = "text"
@@ -70,10 +60,8 @@ flags = ["--unwrapScalar"]
 class = "command"
 wave = 1
 command = "yq text"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1315"
 
 [[jobs]]
 id = "split"
@@ -82,10 +70,8 @@ flags = ["--split-exp"]
 class = "command"
 wave = 1
 command = "yq split"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1449"
 
 [[jobs]]
 id = "check"
@@ -94,10 +80,8 @@ flags = ["--exit-status"]
 class = "command"
 wave = 1
 command = "yq check"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1649"
 
 [[jobs]]
 id = "inspect"
@@ -106,10 +90,8 @@ flags = ["--debug-node-info"]
 class = "command"
 wave = 1
 command = "yq inspect"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1728"
 
 [[jobs]]
 id = "front-matter-query"
@@ -118,10 +100,8 @@ flags = ["--front-matter=extract"]
 class = "command"
 wave = 1
 command = "yq front-matter query"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1776"
 
 [[jobs]]
 id = "front-matter-transform"
@@ -130,10 +110,8 @@ flags = ["--front-matter=process"]
 class = "command"
 wave = 1
 command = "yq front-matter transform"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "4.54.1"
-evidence = "providers/yq/live.json:1807"
 
 [[jobs]]
 id = "show-completion"

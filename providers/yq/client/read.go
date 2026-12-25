@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"strconv"
 	"strings"
 
@@ -41,7 +42,7 @@ func (c Client) Query(ctx context.Context, call provider.Call, req Request) ([]j
 
 // FrontMatterQuery returns each result of the expression for the front matter of a text file.
 func (c Client) FrontMatterQuery(ctx context.Context, call provider.Call, req Request) ([]json.RawMessage, error) {
-	req.From = "yaml"
+	req.From, req.front = "yaml", true
 	return c.values(ctx, call, req, "--front-matter=extract")
 }
 
@@ -80,8 +81,11 @@ func (c Client) Check(ctx context.Context, call provider.Call, req Request) (Che
 	if err != nil {
 		return CheckResult{}, err
 	}
-	if ended.Exit != 0 && !strings.HasPrefix(string(ended.Stderr), noMatch) {
-		return CheckResult{}, mapFailure(req.Inputs, ended.Exit, ended.Stderr)
+	if ended.Exit != 0 {
+		var none *NoMatchError
+		if err := mapFailure(req.Inputs, ended.Exit, ended.Stderr); !errors.As(err, &none) {
+			return CheckResult{}, err
+		}
 	}
 	values, err := jsonValues(ended.Stdout)
 	if err != nil {

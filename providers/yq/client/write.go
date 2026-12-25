@@ -7,7 +7,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -100,6 +99,9 @@ func (c Client) write(ctx context.Context, call provider.Call, req Request, to s
 		return WriteResult{}, err
 	}
 	for _, path := range req.Inputs {
+		if err := platform.CheckRegularInput(path); err != nil {
+			return WriteResult{}, pathError(path, err)
+		}
 		if platform.CheckDistinctPaths(path, req.Output) != nil {
 			return WriteResult{}, &UsageError{Hint: "output", Detail: req.Output}
 		}
@@ -118,6 +120,11 @@ func (c Client) finish(ctx context.Context, call provider.Call, req Request, to 
 	}
 	defer done()
 	data, res, err := make(s)
+	var odd *RuntimeError
+	if errors.As(err, &odd) && !dest.unchanged() {
+		// The two runs of yq read two versions of the file.
+		return WriteResult{}, &OutputConflictError{Path: dest.path}
+	}
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -141,17 +148,20 @@ func (s *session) document(produce func(expression string, flags []string) ([]by
 	if err := admit(s.to, want); err != nil {
 		return nil, WriteResult{}, err
 	}
-	expression := s.req.Expression
-	if s.to == "hcl" && s.from != "hcl" {
-		// Without quotes, HCL reads a string of another format as a reference.
-		expression = then(expression, `(.. | select(tag == "!!str")) style="double"`)
-	}
-	data, err := produce(expression, s.quoted())
+	data, err := produce(s.written(), s.quoted())
 	if err != nil {
 		return nil, WriteResult{}, err
 	}
 	complete, err := s.verify(data, want)
 	return data, WriteResult{Count: len(want), Complete: complete}, err
+}
+
+// written gives the expression of an output. Without quotes, HCL reads a string of another format as a reference.
+func (s *session) written() string {
+	if s.to == "hcl" && s.from != "hcl" {
+		return then(s.req.Expression, `(.. | select(tag == "!!str")) style="double"`)
+	}
+	return s.req.Expression
 }
 
 // quoted gives the flags of an output that keeps the quotes of a lone text.
@@ -184,50 +194,16 @@ func (c Client) Build(ctx context.Context, call provider.Call, req Request) (Wri
 }
 
 func (c Client) convert(ctx context.Context, call provider.Call, req Request, verb string) (WriteResult, error) {
-	to, targetErr := req.target(formatOf(req.Output))
-	return c.write(ctx, call, req, to, func(s *session) ([]byte, WriteResult, error) {
-		if targetErr != nil {
-			return nil, WriteResult{}, targetErr
-		}
-		s.verb = verb
-		return s.document(s.print)
-	})
-}
-
-// Edit changes a file in place. yq edits a private copy, which then replaces the file.
-func (c Client) Edit(ctx context.Context, call provider.Call, req Request) (WriteResult, error) {
 	if err := c.check(ctx, call); err != nil {
 		return WriteResult{}, err
 	}
-	path := first(req.Inputs)
-	if err := platform.CheckRegularInput(path); err != nil {
-		return WriteResult{}, pathError(path, err)
-	}
-	dest, err := req.reserve(path)
+	to, err := req.target(formatOf(req.Output))
 	if err != nil {
 		return WriteResult{}, err
 	}
-	from, err := req.source()
-	if err != nil {
-		return WriteResult{}, err
-	}
-	return c.finish(ctx, call, req, from, dest, func(s *session) ([]byte, WriteResult, error) {
-		data, res, err := s.document(func(expression string, flags []string) ([]byte, error) {
-			stage := filepath.Join(s.dir, "edit")
-			if err := os.WriteFile(stage, s.contents[0], 0o600); err != nil {
-				return nil, &RuntimeError{Err: err}
-			}
-			if _, err := s.run(expression, []string{stage}, append(flags, "-i")...); err != nil {
-				return nil, err
-			}
-			data, err := os.ReadFile(stage)
-			if err != nil {
-				return nil, &RuntimeError{Err: err}
-			}
-			return data, nil
-		})
-		res.Changed = err == nil && !bytes.Equal(data, s.contents[0])
-		return data, res, err
+	return c.write(ctx, call, req, to, func(s *session) ([]byte, WriteResult, error) {
+		s.verb = verb
+		return s.document(s.print)
 	})
 }
 
@@ -259,7 +235,7 @@ func (c Client) Text(ctx context.Context, call provider.Call, req Request) (Writ
 
 // FrontMatterTransform changes the front matter of a text file, and keeps every byte after it.
 func (c Client) FrontMatterTransform(ctx context.Context, call provider.Call, req Request) (WriteResult, error) {
-	req.From = "yaml"
+	req.From, req.front = "yaml", true
 	return c.write(ctx, call, req, "yaml", func(s *session) ([]byte, WriteResult, error) {
 		offset, err := frontMatter(req.Inputs[0], s.contents[0])
 		if err != nil {
@@ -287,6 +263,7 @@ func (c Client) FrontMatterTransform(ctx context.Context, call provider.Call, re
 		if !kept || err != nil || len(got) != 1 || !holds(want[0], got[0], false) {
 			return nil, WriteResult{}, drift("yq gave a damaged front matter")
 		}
+		data = append(likeLines(head, s.contents[0][:offset]), body...)
 		return data, WriteResult{Count: 1, Complete: true}, nil
 	})
 }

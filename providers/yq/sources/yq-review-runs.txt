@@ -1,0 +1,154 @@
+# Runs of yq 4.54.1 (Arch package go-yq 4.54.1-1) after the first review, in a folder of disposable files. Each block has the command, its output and its exit.
+
+## CSV values that become numbers
+
+$ cat z.csv
+zip,n
+01234,1e5
+00077,1_000
+0x1F,12345678901234567890123
+
+$ yq -p csv -o json -I0 . z.csv
+[{"zip":1234,"n":1e5},{"zip":77,"n":1000},{"zip":31,"n":12345678901234568000000.0}]
+[exit 0]
+
+$ yq -p csv -o json -I0 --csv-auto-parse=false . z.csv
+[{"zip":1234,"n":1e5},{"zip":77,"n":1000},{"zip":31,"n":12345678901234568000000.0}]
+[exit 0]
+
+$ yq -p csv -o json -I0 with\(.\[\]\[\]\ \|\ select\(tag\ ==\ \"\!\!int\"\ or\ tag\ ==\ \"\!\!float\"\)\;\ .\ tag\ =\ \"\!\!str\"\ \|\ .\ style\ =\ \"double\"\) z.csv
+[{"zip":"01234","n":"1e5"},{"zip":"00077","n":"1_000"},{"zip":"0x1F","n":"12345678901234567890123"}]
+[exit 0]
+
+$ cat d.csv
+a,a
+1,2
+
+$ yq -p csv -o json -I0 . d.csv
+[{"a":1,"a":2}]
+[exit 0]
+
+## Keys that one map holds twice
+
+$ cat d.yaml
+a: 1
+a: 2
+
+$ yq -o json -I0 .a d.yaml
+2
+[exit 0]
+
+$ yq . d.yaml
+a: 1
+a: 2
+[exit 0]
+
+## Comments that disappear
+
+$ cat i.ini
+; c
+[s]
+a = 1
+# d
+b = 2
+
+$ yq -p ini -o ini . i.ini
+[s]
+a = 1
+b = 2
+[exit 0]
+
+$ cat h.hcl
+x = 1 # f
+// g
+y = "a#b"
+
+$ yq -p hcl -o hcl . h.hcl
+x = 1
+y = "a#b"
+[exit 0]
+
+$ cat l.lua
+-- c
+return {
+	["a"] = 1; -- d
+}
+
+$ yq -p lua -o lua . l.lua
+return {
+	["a"] = 1;
+};
+[exit 0]
+
+$ cat t.toml
+# c
+a = 1 # d
+
+[b] # e
+c = 2
+
+$ yq -p toml -o toml . t.toml
+# c
+a = 1  # d
+
+[b]
+c = 2
+[exit 0]
+
+$ cat p.properties
+! c
+a=1
+
+$ yq -p props -o props . p.properties
+# c
+a = 1
+[exit 0]
+
+## Text beside an element in XML
+
+$ cat x.xml
+<r><t>x <i>y</i> z</t></r>
+
+$ yq -p xml -o xml . x.xml
+<r>
+  <t>
+    <i>y</i>
+  </t>
+</r>
+[exit 0]
+
+## HCL texts of a split
+
+$ cat n.yaml
+name: Ada
+
+$ yq -o hcl . n.yaml
+name = Ada
+[exit 0]
+
+## Directive
+
+$ cat v.yaml
+%YAML 1.2
+---
+a: 1
+
+$ yq . v.yaml
+%YAML 1.2
+---
+a: 1
+[exit 0]
+
+## Shell quotes
+
+$ cat s.json
+{"a":"it's","b":"x\ny","c":"","d":"a b","e":3}
+
+$ yq -o shell . s.json
+a='it'"'"'s'
+b='x
+y'
+c=
+d='a b'
+e=3
+[exit 0]

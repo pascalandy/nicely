@@ -108,7 +108,7 @@ func (o Options) args(from, to string) ([]string, error) {
 			return nil, &UsageError{Hint: "csv_separator", Detail: o.CSVSeparator}
 		}
 	}
-	if strings.Trim(o.PropertiesSeparator, " \t:=") != "" || o.PropertiesSeparator != "" && !strings.ContainsAny(o.PropertiesSeparator, ":=") {
+	if sign := strings.Trim(o.PropertiesSeparator, " \t"); o.PropertiesSeparator != "" && sign != ":" && sign != "=" {
 		return nil, &UsageError{Hint: "properties_separator", Detail: o.PropertiesSeparator}
 	}
 	if strings.ContainsFunc(o.ShellSeparator, func(c rune) bool {

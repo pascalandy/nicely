@@ -19,7 +19,15 @@
     "page.md": "LS0tCnRpdGxlOiBUCmRyYWZ0OiB0cnVlCi0tLQojIEJvZHkKLS0tCmVuZA==",
     "body.md": "IyBCb2R5IG9ubHkK",
     "kept.yaml": "a2VwdDogMQo=",
-    "one.yaml": "a2VwdDogMgo="
+    "one.yaml": "a2VwdDogMgo=",
+    "codes.csv": "emlwLG4KMDEyMzQsMWU1Cg==",
+    "twice.csv": "YSxhCjEsMgo=",
+    "twice.yaml": "YTogMQphOiAyCg==",
+    "note.ini": "OyBub3RlCltzXQphID0gMQo=",
+    "mixed.xml": "PHI+PHQ+eCA8aT55PC9pPiB6PC90Pjwvcj4K",
+    "crlf.yaml": "YTogMQ0KYjogMg0K",
+    "version.yaml": "JVlBTUwgMS4yCi0tLQphOiAxCg==",
+    "null.yaml": "YTogMQpiOiB+Cg=="
   },
   "Cases": [
     {
@@ -1909,6 +1917,232 @@
               "kept.yaml": {
                 "Exists": true,
                 "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-codes",
+          "Args": [
+            "check",
+            ".[0].zip == \"01234\" and .[0].n == \"1e5\"",
+            "codes.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-twice",
+          "Args": [
+            "query",
+            ".",
+            "twice.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-key-twice",
+          "Args": [
+            "query",
+            ".a",
+            "twice.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-codes",
+          "Args": [
+            "transform",
+            ".",
+            "codes.csv",
+            "out.json",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b7b227a6970223a223031323334222c226e223a22316535227d5d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-incomplete-toml",
+          "Args": [
+            "transform",
+            ".",
+            "null.yaml",
+            "out.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": false
+            },
+            "Files": {
+              "out.toml": {
+                "Exists": true,
+                "Prefix": "61203d20310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-two-signs",
+          "Args": [
+            "transform",
+            ".",
+            "local.yaml",
+            "out.properties",
+            "--properties-separator",
+            ":=",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.properties": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-comment",
+          "Args": [
+            "edit",
+            ".s.a = \"2\"",
+            "note.ini",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "note.ini": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-mixed-xml",
+          "Args": [
+            "edit",
+            ".r.x = 1",
+            "mixed.xml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "mixed.xml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-line-ends",
+          "Args": [
+            "edit",
+            ".a = 3",
+            "crlf.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "crlf.yaml": {
+                "Exists": true,
+                "Prefix": "613a20330d0a623a20320d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-version-line",
+          "Args": [
+            "edit",
+            ".a = 3",
+            "version.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "version.yaml": {
+                "Exists": true,
+                "Prefix": "2559414d4c20312e320a2d2d2d0a613a20330a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-hcl",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--to",
+            "hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "complete": true
+            },
+            "Files": {
+              "0.hcl": {
+                "Exists": true,
+                "Prefix": "6964203d20226f6e65220a"
+              },
+              "1.hcl": {
+                "Exists": true,
+                "Prefix": "6964203d202274776f220a"
               }
             }
           }
