@@ -30,8 +30,11 @@ type Written struct {
 	// Repaired tells that mutool rebuilt a damaged input.
 	Repaired bool
 	// Printed is the text of a user script. Kind is the kind of an extracted resource.
-	// Encryption is what MuPDF reads back from an encrypted file.
-	Printed, Kind, Encryption string
+	Printed, Kind string
+	// KeyBits and AES are what MuPDF reads back from an encrypted file.
+	KeyBits    int
+	AES        bool
+	encryption string
 }
 
 // job is one writing command, as write runs it.

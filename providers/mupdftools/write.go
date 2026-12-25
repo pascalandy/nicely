@@ -41,7 +41,7 @@ func writing(run writer) provider.Handler {
 			data["pages"] = result.Pages
 		}
 		if call.Path == "mupdftools encrypt" {
-			data["encryption"] = result.Encryption
+			data["key_bits"], data["aes"] = result.KeyBits, result.AES
 		}
 		if call.Path == "mupdftools clean" {
 			data["repaired"] = result.Repaired
