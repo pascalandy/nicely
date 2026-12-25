@@ -43,5 +43,5 @@ Run it with `--dry-run` first. The dry run makes and checks the whole result, bu
 
 `run-script` runs MuPDF JavaScript. Such a script can read and write any file of the user, so run only a script that the user trusts.
 `MUPDFTOOLS_DAMAGED` means a cut PDF: ask for a complete copy, because MuPDF can give wrong text after a silent repair.
-Commands that change a PDF copy its pages without reading each image, so broken image data stays in the result.
+Commands that change a PDF copy its pages without reading each image, so broken image data stays in the result. A few changed bytes in an image can also pass when it still decodes.
 `MUPDFTOOLS_PASSWORD_REQUIRED` means a locked PDF: use `decrypt` first.

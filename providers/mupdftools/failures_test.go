@@ -39,6 +39,7 @@ func TestRunFailures(t *testing.T) {
 		{"script without output", ``, "run-script", []string{"word", "out"}, nil, client.CodeOutputInvalid, 1},
 		{"damaged input", `echo 'format error: no objects found' >&2; exit 1`, "clean", []string{"doc.pdf", "out"}, nil, client.CodeInputInvalid, 2},
 		{"no text", `echo > "$out"`, "extract-text", []string{"doc.pdf", "out"}, nil, client.CodeEmptyOutput, 2},
+		{"full disk", `echo 'system error: No space left on device' >&2; exit 1`, "clean", []string{"doc.pdf", "out"}, nil, contract.Runtime, 1},
 		{"unmatched failure", `echo 'something new' >&2; exit 1`, "clean", []string{"doc.pdf", "out"}, nil, contract.Runtime, 1},
 		{"crash", `kill -9 $$`, "clean", []string{"doc.pdf", "out"}, nil, contract.Runtime, 1},
 		{"truncated PDF after exit 0", `echo '%PDF-1.7' > "$out"; echo '%PDF-1.7' > "$3"`, "merge", []string{"out", "doc.pdf"}, nil, client.CodeOutputInvalid, 1},

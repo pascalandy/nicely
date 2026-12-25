@@ -23,6 +23,7 @@ func TestRefusesInBothModes(t *testing.T) {
 	doc, taken := write(t, dir, "doc.pdf", "%PDF-1.7"), write(t, dir, "taken.pdf", "kept")
 	long, empty, lines := write(t, dir, "long.txt", strings.Repeat("x", 128)), write(t, dir, "empty.txt", "\n"), write(t, dir, "lines.txt", "a\nb\n")
 	comma, word := write(t, dir, "comma.txt", "a,b\n"), write(t, dir, "word.txt", "word\n")
+	photo := write(t, dir, "photo.jpg", "\xff\xd8\xff\xd9")
 	dash := write(t, dir, "-dash.pdf", "%PDF-1.7")
 	if err := os.Symlink(doc, filepath.Join(dir, "alias.pdf")); err != nil {
 		t.Fatal(err)
@@ -56,6 +57,9 @@ func TestRefusesInBothModes(t *testing.T) {
 		{"damaged input", probeCut, "", "merge", []string{out, doc}, nil, own(client.CodeDamaged)},
 		{"damaged encrypted input", `{"locked":true,"pdf":true,"encrypted":true,"repaired":true}`, "", "decrypt", []string{doc, out}, map[string]string{"password-file": word}, own(client.CodeDamaged)},
 		{"broken data after exit 0", probeOK, `echo 'warning: ignoring zlib error: incorrect data check' >&2; echo x > "$out"`, "extract-text", []string{doc, out}, nil, own(client.CodeInputInvalid)},
+		{"failed run on a bad image", probeImage, `echo 'format error: unknown image file format' >&2; exit 1`, "render-page", []string{doc, out}, nil, own(client.CodeInputInvalid)},
+		{"cut JPEG after exit 0", probeImage, `echo 'warning: premature end of file in jpeg' >&2; echo x > "$out"`, "render-page", []string{doc, out}, nil, own(client.CodeInputInvalid)},
+		{"damaged JPEG", probeImage, "", "render-page", []string{photo, out}, nil, own(client.CodeInputInvalid)},
 		{"late repair", probeOK, `echo 'warning: repairing PDF document' >&2; echo x > "$out"`, "extract-text", []string{doc, out}, nil, own(client.CodeDamaged)},
 		{"resolution zero", probeOK, "", "render-page", []string{doc, out}, map[string]string{"resolution": "0"}, usage},
 		{"low scan resolution", probeOK, "", "read-scan", []string{doc, out}, map[string]string{"resolution": "71"}, usage},

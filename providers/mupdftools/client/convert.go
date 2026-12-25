@@ -97,6 +97,10 @@ func (c Client) Convert(ctx context.Context, call provider.Call, input string, t
 			if _, err := s.run(input, append(args, pageArgs(pages)...)...); err != nil || format != "pdf" {
 				return err
 			}
+			// mutool copies an image into a PDF without reading it. A small render in memory finds a cut one.
+			if _, err := s.run(input, "draw", "-a", "-s", "5", "-r", "10", stage); err != nil {
+				return err
+			}
 			return s.reopen(stage, w)
 		},
 	})
