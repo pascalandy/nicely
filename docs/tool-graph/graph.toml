@@ -3523,6 +3523,15 @@ kind = "cli"
 collections = ["computer"]
 evidence = "list; raycast 68,567 (Port Manager)"
 status = "candidate"
+access = "open"
+
+[tool.killport.install.macos]
+with = "brew"
+command = "brew install killport"
+
+[tool.killport.install.linux]
+with = "cargo"
+command = "cargo install killport"
 
 [tool.fastfetch]
 kind = "cli"
@@ -3553,6 +3562,7 @@ kind = "cli"
 collections = ["computer"]
 evidence = "brew 47,496 (#366); raycast 131,217 (System Monitor)"
 status = "candidate"
+access = "open"
 
 [tool.glances.install.macos]
 with = "brew"
@@ -3564,9 +3574,11 @@ command = "sudo pacman -S glances"
 
 [tool.mole]
 kind = "cli"
+executable = "mo"
 collections = ["computer"]
 evidence = "brew 425,769 (#42); raycast 26,442 (Mole) and 39,921 (App Cleaner)"
 status = "candidate"
+access = "open"
 
 [tool.mole.install.macos]
 with = "brew"
@@ -3577,6 +3589,7 @@ kind = "cli"
 collections = ["computer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.bleachbit.install.linux]
 with = "pacman"
@@ -3587,12 +3600,22 @@ kind = "cli"
 collections = ["computer"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.mackup.install.macos]
+with = "brew"
+command = "brew install mackup"
+
+[tool.mackup.install.linux]
+with = "uv"
+command = "uv tool install mackup"
 
 [tool.terminal-notifier]
 kind = "cli"
 collections = ["computer"]
 evidence = "brew 33,461 (#468)"
 status = "candidate"
+access = "open"
 
 [tool.terminal-notifier.install.macos]
 with = "brew"
@@ -3609,12 +3632,18 @@ kind = "cli"
 collections = ["computer"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.ntfy.install.macos]
+with = "brew"
+command = "brew install ntfy"
 
 [tool.cliclick]
 kind = "cli"
 collections = ["computer"]
 evidence = "brew 86,055 (#219)"
 status = "candidate"
+access = "open"
 
 [tool.cliclick.install.macos]
 with = "brew"
@@ -3625,6 +3654,11 @@ kind = "cli"
 collections = ["computer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.xdotool.install.macos]
+with = "brew"
+command = "brew install xdotool"
 
 [tool.xdotool.install.linux]
 with = "pacman"
@@ -3635,6 +3669,7 @@ kind = "cli"
 collections = ["computer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.ydotool.install.linux]
 with = "pacman"
@@ -3642,27 +3677,41 @@ command = "sudo pacman -S ydotool"
 
 [tool."pbcopy and wl-clipboard"]
 kind = "cli"
+executable = "wl-copy"
 collections = ["computer"]
 evidence = "unverified; raycast 29,074 (Paste as Plain Text)"
 status = "candidate"
+access = "open"
+
+[tool."pbcopy and wl-clipboard".install.linux]
+with = "pacman"
+command = "sudo pacman -S wl-clipboard"
 
 [tool.fnt]
 kind = "cli"
 collections = ["computer"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.fnt.install.macos]
+with = "brew"
+command = "brew install fnt"
 
 [tool.timer]
 kind = "cli"
 collections = ["computer"]
 evidence = "unverified; raycast 133,823 (Timers) and 121,400 (Pomodoro)"
 status = "candidate"
+access = "open"
 
 [tool.switchaudio-osx]
 kind = "cli"
+executable = "SwitchAudioSource"
 collections = ["computer"]
 evidence = "brew 14,839 (#779); raycast 81,864 (Set Audio Device)"
 status = "candidate"
+access = "open"
 
 [tool.switchaudio-osx.install.macos]
 with = "brew"
@@ -3679,6 +3728,7 @@ kind = "cli"
 collections = ["computer"]
 evidence = "brew 20,232; raycast 63,866 (Toothpick)"
 status = "candidate"
+access = "open"
 
 [tool.blueutil.install.macos]
 with = "brew"
@@ -3692,9 +3742,11 @@ status = "candidate"
 
 [tool.freerdp]
 kind = "cli"
+executable = "xfreerdp3"
 collections = ["computer"]
 evidence = "brew 38,609 (#422)"
 status = "candidate"
+access = "open"
 
 [tool.freerdp.install.macos]
 with = "brew"
@@ -3709,30 +3761,35 @@ kind = "os"
 collections = ["computer"]
 evidence = "raycast 859,000 (Kill Process, the most downloaded extension)"
 status = "candidate"
+access = "open"
 
 [tool."pmset and upower"]
 kind = "os"
 collections = ["computer"]
 evidence = "raycast 24,028 (Battery Health)"
 status = "candidate"
+access = "open"
 
 [tool."caffeinate and systemd-inhibit"]
 kind = "os"
 collections = ["computer"]
 evidence = "raycast 168,508 (Coffee) and 36,122 (Amphetamine)"
 status = "candidate"
+access = "open"
 
 [tool."shortcuts and osascript"]
 kind = "os"
 collections = ["computer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool."at and cron"]
 kind = "os"
 collections = ["computer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.screen]
 label = "Screen"
@@ -3768,6 +3825,7 @@ kind = "cli"
 collections = ["screen"]
 evidence = "brew 63,336 (#297)"
 status = "candidate"
+access = "open"
 
 [tool.peekaboo.install.macos]
 with = "brew"
@@ -3778,6 +3836,7 @@ kind = "cli"
 collections = ["screen"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.wf-recorder.install.linux]
 with = "pacman"
@@ -3818,18 +3877,29 @@ kind = "cli"
 collections = ["screen"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.dark-mode.install.macos]
+with = "brew"
+command = "brew install dark-mode"
 
 [tool.wallpaper]
 kind = "cli"
 collections = ["screen"]
 evidence = "unverified; raycast 25,078 (Raycast Wallpaper)"
 status = "candidate"
+access = "open"
+
+[tool.wallpaper.install.macos]
+with = "brew"
+command = "brew install wallpaper"
 
 [tool.screencapture]
 kind = "os"
 collections = ["screen"]
 evidence = "raycast 129,694 (CleanShot X), 34,422 (Screenshot) and 17,704 (QuickTime Recording)"
 status = "candidate"
+access = "open"
 
 [collection.printer]
 label = "Printer"
@@ -3845,12 +3915,22 @@ kind = "cli"
 collections = ["printer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.scanimage.install.macos]
+with = "brew"
+command = "brew install sane-backends"
+
+[tool.scanimage.install.linux]
+with = "pacman"
+command = "sudo pacman -S sane"
 
 [tool.lp]
 kind = "os"
 collections = ["printer"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.phone]
 label = "Phone"
@@ -3864,6 +3944,7 @@ kind = "cli"
 collections = ["phone"]
 evidence = "brew 100,144 (#189)"
 status = "candidate"
+access = "open"
 
 [tool.scrcpy.install.macos]
 with = "brew"
@@ -3878,6 +3959,15 @@ kind = "cli"
 collections = ["phone"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.adb.install.macos]
+with = "brew"
+command = "brew install --cask android-platform-tools"
+
+[tool.adb.install.linux]
+with = "pacman"
+command = "sudo pacman -S android-tools"
 
 [tool.libimobiledevice]
 kind = "cli"
@@ -3898,12 +3988,26 @@ kind = "cli"
 collections = ["phone"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.pymobiledevice3.install.macos]
+with = "uv"
+command = "uv tool install --managed-python pymobiledevice3"
+
+[tool.pymobiledevice3.install.linux]
+with = "uv"
+command = "uv tool install --managed-python pymobiledevice3"
 
 [tool.kdeconnect-cli]
 kind = "cli"
 collections = ["phone"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.kdeconnect-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S kdeconnect"
 
 [collection.home]
 label = "Home"
@@ -3919,42 +4023,101 @@ kind = "cli"
 collections = ["home"]
 evidence = "unverified; raycast 32,736 (Home Assistant)"
 status = "candidate"
+access = "account"
+
+[tool.hass-cli.install.macos]
+with = "brew"
+command = "brew install homeassistant-cli"
+
+[tool.hass-cli.install.linux]
+with = "uv"
+command = "uv tool install homeassistant-cli"
 
 [tool.openhue-cli]
 kind = "cli"
+executable = "openhue"
 collections = ["home"]
 evidence = "brew 50,752 (#347)"
 status = "candidate"
+access = "open"
+
+[tool.openhue-cli.install.macos]
+with = "brew"
+command = "brew tap openhue/cli && brew install openhue-cli"
 
 [tool.camsnap]
 kind = "cli"
 collections = ["home"]
 evidence = "brew 26,811 (#539)"
 status = "candidate"
+access = "open"
+
+[tool.camsnap.install.macos]
+with = "brew"
+command = "brew install steipete/tap/camsnap"
 
 [tool.soco-cli]
 kind = "cli"
+executable = "sonos"
 collections = ["home"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.soco-cli.install.macos]
+with = "uv"
+command = "uv tool install soco-cli"
+
+[tool.soco-cli.install.linux]
+with = "uv"
+command = "uv tool install soco-cli"
 
 [tool.catt]
 kind = "cli"
 collections = ["home"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.catt.install.macos]
+with = "uv"
+command = "uv tool install catt"
+
+[tool.catt.install.linux]
+with = "uv"
+command = "uv tool install catt"
 
 [tool.pyatv]
 kind = "cli"
+executable = "atvremote"
 collections = ["home"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.pyatv.install.macos]
+with = "uv"
+command = "uv tool install pyatv"
+
+[tool.pyatv.install.linux]
+with = "uv"
+command = "uv tool install pyatv"
 
 [tool.python-kasa]
 kind = "cli"
+executable = "kasa"
 collections = ["home"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.python-kasa.install.macos]
+with = "uv"
+command = "uv tool install python-kasa"
+
+[tool.python-kasa.install.linux]
+with = "uv"
+command = "uv tool install python-kasa"
 
 [collection.mail]
 label = "Mail"
