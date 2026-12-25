@@ -1,0 +1,146 @@
+MUTOOL(1)                             General Commands Manual                             MUTOOL(1)
+NAME
+     mutool - all purpose tool for dealing with PDF files
+SYNOPSIS
+     mutool sub-command [options]
+DESCRIPTION
+     mutool  is a tool based on MuPDF for dealing with document files in various manners. There are
+     several sub commands available, as described below.
+VERSION
+     mutool -v
+     Shows the MuPDF version used to build mutool.
+AUDIT
+     mutool audit [options] file1.pdf [file2.pdf ...]
+     Outputs a report of operator and space usage for each given PDF file.
+     -o filename
+            The output filename for the report.
+BAKE
+     mutool bake [options] input.pdf [output.pdf]
+     Normally annotations and form field widgets are separate content streams that get drawn on top
+     of the page contents. This command bakes annotations and/or widgets into  the  page  contents,
+     making  them inseparable.  After baking in annotations and widgets they are just visual repre‐
+     sentaitons of what the original annotation/widget looked like, their properties can no  longer
+     be edited since they no longer exist as proper annotation/widgets.
+     -A     Do not bake in annotations.
+     -F     Do not bake in form field widgets.
+     -O options
+            A comma-separated list of PDF options. See PDF OUTPUT OPTIONS below.
+BARCODE
+     mutool barcode -d [options] file1.pdf [pages1] [file2.pdf] [pages2]
+     Decodes a barcode from an image or a document.
+     -p password
+            Use the specified password if the file is encrypted.
+     -o output
+            The output filename.  If no output is specified, any text from decoded barcodes will go
+            to stdout.
+     -r angle
+            Hwo much to rotate the input pages in degrees (0-360), before trying to decode any bar‐
+            codes.
+     pages  Comma-separated  list  of  page numbers and ranges (for example: 1,5,10-15,20-N), where
+            the character N denotes the last page. If no pages are specified, then all  pages  will
+            be processed.  mutool barcode -c [options] text
+     Creates a new barcode containing text argument and formatted according to options specified.
+     -o output
+            The  output format is inferred from the output filename, either PNG or PDF.  If no out‐
+            put is specified, the default is out.png
+     -F format
+            The desired output barcode format:
+                aztec
+                codabar
+                code39
+                code93
+                code128
+                databar
+                databarexpanded
+                datamatrix
+                ean8
+                ean13
+                itf
+                maxicode
+                pdf417
+                qrcode
+                upca
+                upce
+                microqrcode
+                rmqrcode
+                dxfilmedge
+                databarlimited
+     -s size
+            Set size in pixels for the output barcode. If not specified the smallest size that  can
+            be decoded is chosen.
+     -q     Add quiet zones around the barcode. This puts an empty margin around created barcodes.
+     -t     Add human-readable text, when available. Some barcodes, e.g.  EAN-13, may have the bar‐
+            code  contents  printed in human-readable text next to the barcode, which is enabled by
+            this flag.
+     -t level
+            Set error correction level (0-8). Some barcodes, e.g. QR-codes, support several  levels
+            of error correction, which can be customized through this option.
+     text   The text to be encoded into a barcode.
+CLEAN
+     mutool clean [options] input.pdf [output.pdf] [pages ...]
+     The  clean command pretty prints and rewrites the syntax of a PDF file.  It can be used to re‐
+     pair broken files, expand compressed streams, filter out a range of pages, etc.
+     If no output file is specified, it will write the cleaned PDF to "out.pdf" in the current  di‐
+     rectory.
+     -p password
+            Use the specified password if the file is encrypted.
+     -g     Garbage collect objects that have no references from other objects.
+     -gg    In addition to -g, also renumber all objects and compact the cross reference table.
+     -ggg   In addition to -gg, also merge and reuse duplicate objects.
+     -gggg  In addition to -ggg, also merge and reuse duplicate streams.
+     -l     No longer supported!  Linearize output. Used to create a "Web Optimized" output file.
+     -D     Save file without encryption.
+     -E method
+            Save file with desired encryption method, one of: rc4-40,rc40-128,aes-128, or aes-256.
+     -O password
+            Owner  password  used  when encrypting output file. This is required to edit the output
+            file.
+     -U password
+            User password used when encrypting output file. This is required  to  view  the  output
+            file.
+     -P permissions
+            Permissions used when encrypting output file. These are the permissions that apply when
+            the output file is viewed.
+     -a     ASCII Hex encode binary streams. Use in conjunction with -d and -i or -f to ensure that
+            although the images and/or fonts are compressed, the resulting file can still be viewed
+            and edited with a text editor.
+     -d     Decompress streams. This will make the output file larger, but provides easy access for
+            reading and editing the contents with a text editor.
+     -z     Deflate uncompressed streams.
+            If combined with -d, any decompressed streams will be recompressed.
+            If combined with -a, the streams will also be hex encoded after compression.
+     -e effort
+            Configure  how  much effort is spent compressing the output file.  0 is default amount,
+            otherwise a percentage of the maximum effort, 1 for minimum and 100 for maximum effort.
+     -f     Toggle decompression of font streams. Use in conjunction with -d to  leave  fonts  com‐
+            pressed.
+     -i     Toggle  decompression of image streams. Use in conjunction with -d to leave images com‐
+            pressed.
+     -c     Pretty-print graphics commands in content streams.
+     -s     Sanitize graphics commands in content streams, this means, for  example,  removing  in‐
+            valid or redundant commands.
+     -t     Use compact PDF object syntax. This saves space.
+     -tt    Use indented PDF object syntax. This is more human-readable.
+     -L     Print comments containing labels showing how each object can be reached from the Root.
+     -v     Transform all text into vector graphics commands.
+     -A     Create appearance streams for annotations that are missing appearance streams.
+     -AA    Recreate appearance streams for all annotations.
+     -m     Preserve metadata.
+     -S     Subset fonts if possible. (EXPERIMENTAL!)
+     -Z     Use object streams cross reference streams for extra compressoin.
+     --(color|gray|bitonal)-(|lossy-|lossless-)image-subsample-method=method
+            Set  the subsampling method (average or bicubic) for the desired image types, for exam‐
+            ple color-lossy and bitonal-lossless.
+     --(color|gray|bitonal)-(|lossy-|lossless-)image-subsample-dpi=dpi[,dpi]
+            Set the resolution at which to subsample.
+     --(color|gray|bitonal)-(|lossy-|lossless-)image-recompress-method=quality
+            Set the recompression quality to either of never, same, lossless, jpeg,  j2k,  fax,  or
+            jbig2.
+     --recompress-images-when=(smaller|always)
+            Recompress  images when the rewritten images by the subsampling- or recompression meth‐
+            ods above are smaller (default), or always recompress them.
+     --structure=(keep|drop)
+            Keep or drop the structure tree.
+     pages  Comma-separated list of page numbers and ranges (for  example:  1,5,10-15,20-N),  where
+            the  character  N denotes the last page. If no pages are specified, then all pages will
+            be included.

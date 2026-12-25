@@ -1,0 +1,1211 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mupdf-tools"
+executable = "mutool"
+public_name = "mupdftools"
+version = "1.28.7"
+
+[[sources]]
+id = "experiments"
+kind = "docs"
+revision = "1.28.7"
+sha256 = "30f20ad45b4a282967466febf077751891d90ea64ec3c1e9a4711eeb6f72453b"
+location = "sources/mutool-experiments.txt"
+items = [
+]
+
+[[sources]]
+id = "help-assemble"
+kind = "help"
+revision = "1.28.7"
+sha256 = "d9ae228035c9b2d8360764429c117cfe7352d7fc11893aed6f81913c5043fe59"
+location = "sources/mutool-help-assemble.txt"
+items = [
+  "merge",
+  "create",
+]
+
+[[sources]]
+id = "help-convert"
+kind = "help"
+revision = "1.28.7"
+sha256 = "09a873fdc53dc188419af4f9ae0d6734072b3d155075c87b4b61acb34bda231d"
+location = "sources/mutool-help-convert.txt"
+items = [
+  "convert",
+  "convert-cbz",
+  "convert-ps",
+  "convert-pcl",
+  "convert-pwg",
+  "convert-pclm",
+  "convert-pages",
+  "convert-image",
+  "convert-svg",
+  "convert-text",
+]
+
+[[sources]]
+id = "help-read"
+kind = "help"
+revision = "1.28.7"
+sha256 = "2770a5c465526e414d2ff1abacc46b99910bbc0ec5e71c7ec19c5feaf4fa82f9"
+location = "sources/mutool-help-read.txt"
+items = [
+  "audit-size",
+  "sign",
+  "clear-signatures",
+  "extract-resource",
+  "extract-stream",
+  "run-script",
+  "list-pages",
+  "list-resources",
+  "show-object",
+  "show-part",
+  "check-signatures",
+  "list-pages-selection",
+  "list-resources-selection",
+  "show-part-form",
+  "show-part-javascript",
+  "show-part-page-objects",
+  "show-part-xref",
+  "show-part-objects",
+  "show-usage",
+  "show-version",
+  "run-prompt",
+  "list-signatures",
+]
+
+[[sources]]
+id = "help-render"
+kind = "help"
+revision = "1.28.7"
+sha256 = "193d4d08fc5354eb6adcabfef92ee097dd20e5226dd8db131a8afca7a8fb4ea4"
+location = "sources/mutool-help-render.txt"
+items = [
+  "render-page",
+  "draw-svg",
+  "extract-text",
+  "read-scan",
+  "trace-pages",
+  "list-layers",
+  "fingerprint-pages",
+  "render-page-number",
+  "render-page-resolution",
+  "render-page-pnm",
+  "render-page-pam",
+  "render-page-pbm",
+  "extract-text-html",
+  "extract-text-xhtml",
+  "extract-text-xml",
+  "extract-text-json",
+  "extract-text-pages",
+  "read-scan-pdf",
+  "read-scan-language",
+  "fingerprint-pages-selection",
+  "draw-pdf",
+]
+
+[[sources]]
+id = "help-rewrite"
+kind = "help"
+revision = "1.28.7"
+sha256 = "8c27047f74aeef50e3209bc59ac68614eebda61fcd8de8e86765db3f5aa3da59"
+location = "sources/mutool-help-rewrite.txt"
+items = [
+  "clean",
+  "bake",
+  "split-poster",
+  "recolor",
+  "trim",
+  "encrypt",
+  "decrypt",
+  "clean-pages",
+  "clean-garbage",
+  "clean-decompress",
+  "clean-sanitize",
+  "clean-object-streams",
+  "bake-keep-annotations",
+  "split-poster-columns",
+  "split-poster-rows",
+  "split-poster-margin",
+  "recolor-rgb",
+  "recolor-cmyk",
+  "trim-margin",
+  "trim-exclude",
+  "trim-box",
+  "encrypt-method",
+]
+
+[[sources]]
+id = "help-search"
+kind = "help"
+revision = "1.28.7"
+sha256 = "fb86cb5e98c2800c7b81236761d7a12ec33dbf527f2c97a666da1e948cfead82"
+location = "sources/mutool-help-search.txt"
+items = [
+  "search",
+  "search-fixed",
+  "search-ignore-case",
+]
+
+[[sources]]
+id = "manual-1"
+kind = "manual"
+revision = "1.28.7"
+sha256 = "7c22edcddbfae9eac309af7241429d092eafebc255bfdd1301b26c59f097dee3"
+location = "sources/mutool-manual-1.txt"
+items = [
+  "barcode",
+]
+
+[[sources]]
+id = "manual-2"
+kind = "manual"
+revision = "1.28.7"
+sha256 = "62d789dff871b0dc81a5dc36a6ad80dd5d1b8cfc9a10485d407161711d54d9e8"
+location = "sources/mutool-manual-2.txt"
+items = [
+]
+
+[[sources]]
+id = "manual-3"
+kind = "manual"
+revision = "1.28.7"
+sha256 = "9e0fd0fc7f0fe4af22d76cbba3b6bd8b3215cb74890b1746758c6abb153b388e"
+location = "sources/mutool-manual-3.txt"
+items = [
+]
+
+[[sources]]
+id = "manual-4"
+kind = "manual"
+revision = "1.28.7"
+sha256 = "73e5e7ed6842ed3fc314746f8a52dd5d4b4dfe44e63f2b55dae65895e4421496"
+location = "sources/mutool-manual-4.txt"
+items = [
+]
+
+[[sources]]
+id = "manual-5"
+kind = "manual"
+revision = "1.28.7"
+sha256 = "c9b73f9a247513ceacaf094d9c8c0d560e35c64c1e2fb4210a4ffbae0dd92bef"
+location = "sources/mutool-manual-5.txt"
+items = [
+]
+
+[[jobs]]
+id = "render-page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "draw-svg"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "read-scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trace-pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "audit-size"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bake"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-poster"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "recolor"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sign"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clear-signatures"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-resource"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-stream"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-resources"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-layers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-object"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-part"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check-signatures"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fingerprint-pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "run-prompt"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "list-signatures"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "draw-pdf"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-image"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-svg"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-text"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "barcode"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "render-page"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-F", "png"]
+target = "result"
+job = "render-page"
+
+[[coverage]]
+id = "draw-svg"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-F", "svg"]
+target = "result"
+job = "draw-svg"
+
+[[coverage]]
+id = "extract-text"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-F", "txt"]
+target = "result"
+job = "extract-text"
+
+[[coverage]]
+id = "read-scan"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-F", "ocr.txt"]
+target = "result"
+job = "read-scan"
+
+[[coverage]]
+id = "convert"
+source_id = "help-convert"
+kind = "operation"
+source = "convert"
+flags = ["-F", "pdf"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "trace-pages"
+source_id = "help-render"
+kind = "operation"
+source = "trace"
+flags = []
+target = "result"
+job = "trace-pages"
+
+[[coverage]]
+id = "audit-size"
+source_id = "help-read"
+kind = "operation"
+source = "audit"
+flags = []
+target = "result"
+job = "audit-size"
+
+[[coverage]]
+id = "clean"
+source_id = "help-rewrite"
+kind = "operation"
+source = "clean"
+flags = []
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "merge"
+source_id = "help-assemble"
+kind = "operation"
+source = "merge"
+flags = []
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "bake"
+source_id = "help-rewrite"
+kind = "operation"
+source = "bake"
+flags = []
+target = "result"
+job = "bake"
+
+[[coverage]]
+id = "split-poster"
+source_id = "help-rewrite"
+kind = "operation"
+source = "poster"
+flags = []
+target = "result"
+job = "split-poster"
+
+[[coverage]]
+id = "recolor"
+source_id = "help-rewrite"
+kind = "operation"
+source = "recolor"
+flags = []
+target = "result"
+job = "recolor"
+
+[[coverage]]
+id = "trim"
+source_id = "help-rewrite"
+kind = "operation"
+source = "trim"
+flags = []
+target = "result"
+job = "trim"
+
+[[coverage]]
+id = "create"
+source_id = "help-assemble"
+kind = "operation"
+source = "create"
+flags = []
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "encrypt"
+source_id = "help-rewrite"
+kind = "operation"
+source = "clean"
+flags = ["-E"]
+target = "result"
+job = "encrypt"
+
+[[coverage]]
+id = "decrypt"
+source_id = "help-rewrite"
+kind = "operation"
+source = "clean"
+flags = ["-D"]
+target = "result"
+job = "decrypt"
+
+[[coverage]]
+id = "sign"
+source_id = "help-read"
+kind = "operation"
+source = "sign"
+flags = ["-s"]
+target = "result"
+job = "sign"
+
+[[coverage]]
+id = "clear-signatures"
+source_id = "help-read"
+kind = "operation"
+source = "sign"
+flags = ["-c"]
+target = "result"
+job = "clear-signatures"
+
+[[coverage]]
+id = "extract-resource"
+source_id = "help-read"
+kind = "operation"
+source = "extract"
+flags = []
+target = "result"
+job = "extract-resource"
+
+[[coverage]]
+id = "extract-stream"
+source_id = "help-read"
+kind = "operation"
+source = "show"
+flags = ["-b"]
+target = "result"
+job = "extract-stream"
+
+[[coverage]]
+id = "run-script"
+source_id = "help-read"
+kind = "operation"
+source = "run"
+flags = ["script.js"]
+target = "result"
+job = "run-script"
+
+[[coverage]]
+id = "list-pages"
+source_id = "help-read"
+kind = "operation"
+source = "pages"
+flags = []
+target = "result"
+job = "list-pages"
+
+[[coverage]]
+id = "list-resources"
+source_id = "help-read"
+kind = "operation"
+source = "info"
+flags = []
+target = "result"
+job = "list-resources"
+
+[[coverage]]
+id = "list-layers"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-Y"]
+target = "result"
+job = "list-layers"
+
+[[coverage]]
+id = "search"
+source_id = "help-search"
+kind = "operation"
+source = "grep"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "show-object"
+source_id = "help-read"
+kind = "operation"
+source = "show"
+flags = ["pages/1"]
+target = "result"
+job = "show-object"
+
+[[coverage]]
+id = "show-part"
+source_id = "help-read"
+kind = "operation"
+source = "show"
+flags = ["outline"]
+target = "result"
+job = "show-part"
+
+[[coverage]]
+id = "check-signatures"
+source_id = "help-read"
+kind = "operation"
+source = "sign"
+flags = ["-v"]
+target = "result"
+job = "check-signatures"
+
+[[coverage]]
+id = "fingerprint-pages"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-s", "f5"]
+target = "result"
+job = "fingerprint-pages"
+
+[[coverage]]
+id = "render-page-number"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["2"]
+target = "parameter"
+job = "render-page"
+name = "page"
+assertion = "render-page-number"
+
+[[coverage]]
+id = "render-page-resolution"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-r", "36"]
+target = "parameter"
+job = "render-page"
+name = "resolution"
+assertion = "render-page-resolution"
+
+[[coverage]]
+id = "render-page-pnm"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "pnm"]
+target = "variant"
+job = "render-page"
+name = "pnm"
+assertion = "render-page-pnm"
+
+[[coverage]]
+id = "render-page-pam"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "pam"]
+target = "variant"
+job = "render-page"
+name = "pam"
+assertion = "render-page-pam"
+
+[[coverage]]
+id = "render-page-pbm"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "pbm"]
+target = "variant"
+job = "render-page"
+name = "pbm"
+assertion = "render-page-pbm"
+
+[[coverage]]
+id = "extract-text-html"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "html"]
+target = "variant"
+job = "extract-text"
+name = "html"
+assertion = "extract-text-html"
+
+[[coverage]]
+id = "extract-text-xhtml"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "xhtml"]
+target = "variant"
+job = "extract-text"
+name = "xhtml"
+assertion = "extract-text-xhtml"
+
+[[coverage]]
+id = "extract-text-xml"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "stext"]
+target = "variant"
+job = "extract-text"
+name = "xml"
+assertion = "extract-text-xml"
+
+[[coverage]]
+id = "extract-text-json"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "stext.json"]
+target = "variant"
+job = "extract-text"
+name = "json"
+assertion = "extract-text-json"
+
+[[coverage]]
+id = "extract-text-pages"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "txt", "2-N"]
+target = "parameter"
+job = "extract-text"
+name = "pages"
+assertion = "extract-text-pages"
+
+[[coverage]]
+id = "read-scan-pdf"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "ocr.pdf"]
+target = "variant"
+job = "read-scan"
+name = "pdf"
+assertion = "read-scan-pdf"
+
+[[coverage]]
+id = "read-scan-language"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-t", "zzz"]
+target = "parameter"
+job = "read-scan"
+name = "language"
+assertion = "read-scan-language"
+
+[[coverage]]
+id = "convert-cbz"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "cbz"]
+target = "variant"
+job = "convert"
+name = "cbz"
+assertion = "convert-cbz"
+
+[[coverage]]
+id = "convert-ps"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "ps"]
+target = "variant"
+job = "convert"
+name = "ps"
+assertion = "convert-ps"
+
+[[coverage]]
+id = "convert-pcl"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "pcl"]
+target = "variant"
+job = "convert"
+name = "pcl"
+assertion = "convert-pcl"
+
+[[coverage]]
+id = "convert-pwg"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "pwg"]
+target = "variant"
+job = "convert"
+name = "pwg"
+assertion = "convert-pwg"
+
+[[coverage]]
+id = "convert-pclm"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "pclm"]
+target = "variant"
+job = "convert"
+name = "pclm"
+assertion = "convert-pclm"
+
+[[coverage]]
+id = "convert-pages"
+source_id = "help-convert"
+kind = "flag"
+source = "convert"
+flags = ["-F", "cbz", "2"]
+target = "parameter"
+job = "convert"
+name = "pages"
+assertion = "convert-pages"
+
+[[coverage]]
+id = "clean-pages"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["2"]
+target = "parameter"
+job = "clean"
+name = "pages"
+assertion = "clean-pages"
+
+[[coverage]]
+id = "clean-garbage"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["-gggg"]
+target = "parameter"
+job = "clean"
+name = "garbage"
+assertion = "clean-garbage"
+
+[[coverage]]
+id = "clean-decompress"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["-d"]
+target = "parameter"
+job = "clean"
+name = "decompress"
+assertion = "clean-decompress"
+
+[[coverage]]
+id = "clean-sanitize"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["-s"]
+target = "parameter"
+job = "clean"
+name = "sanitize"
+assertion = "clean-sanitize"
+
+[[coverage]]
+id = "clean-object-streams"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["-Z"]
+target = "parameter"
+job = "clean"
+name = "object-streams"
+assertion = "clean-object-streams"
+
+[[coverage]]
+id = "bake-keep-annotations"
+source_id = "help-rewrite"
+kind = "flag"
+source = "bake"
+flags = ["-A"]
+target = "parameter"
+job = "bake"
+name = "keep-annotations"
+assertion = "bake-keep-annotations"
+
+[[coverage]]
+id = "split-poster-columns"
+source_id = "help-rewrite"
+kind = "flag"
+source = "poster"
+flags = ["-x", "3"]
+target = "parameter"
+job = "split-poster"
+name = "columns"
+assertion = "split-poster-columns"
+
+[[coverage]]
+id = "split-poster-rows"
+source_id = "help-rewrite"
+kind = "flag"
+source = "poster"
+flags = ["-y", "1"]
+target = "parameter"
+job = "split-poster"
+name = "rows"
+assertion = "split-poster-rows"
+
+[[coverage]]
+id = "split-poster-margin"
+source_id = "help-rewrite"
+kind = "flag"
+source = "poster"
+flags = ["-m", "9"]
+target = "parameter"
+job = "split-poster"
+name = "margin"
+assertion = "split-poster-margin"
+
+[[coverage]]
+id = "recolor-rgb"
+source_id = "help-rewrite"
+kind = "flag"
+source = "recolor"
+flags = ["-c", "rgb"]
+target = "variant"
+job = "recolor"
+name = "rgb"
+assertion = "recolor-rgb"
+
+[[coverage]]
+id = "recolor-cmyk"
+source_id = "help-rewrite"
+kind = "flag"
+source = "recolor"
+flags = ["-c", "cmyk"]
+target = "variant"
+job = "recolor"
+name = "cmyk"
+assertion = "recolor-cmyk"
+
+[[coverage]]
+id = "trim-margin"
+source_id = "help-rewrite"
+kind = "flag"
+source = "trim"
+flags = ["-m", "45"]
+target = "parameter"
+job = "trim"
+name = "margin"
+assertion = "trim-margin"
+
+[[coverage]]
+id = "trim-exclude"
+source_id = "help-rewrite"
+kind = "flag"
+source = "trim"
+flags = ["-e"]
+target = "parameter"
+job = "trim"
+name = "exclude"
+assertion = "trim-exclude"
+
+[[coverage]]
+id = "trim-box"
+source_id = "help-rewrite"
+kind = "flag"
+source = "trim"
+flags = ["-b", "ArtBox"]
+target = "parameter"
+job = "trim"
+name = "box"
+assertion = "trim-box"
+
+[[coverage]]
+id = "encrypt-method"
+source_id = "help-rewrite"
+kind = "flag"
+source = "clean"
+flags = ["-E", "rc4-128"]
+target = "parameter"
+job = "encrypt"
+name = "method"
+assertion = "encrypt-method"
+
+[[coverage]]
+id = "list-pages-selection"
+source_id = "help-read"
+kind = "flag"
+source = "pages"
+flags = ["2"]
+target = "parameter"
+job = "list-pages"
+name = "pages"
+assertion = "list-pages-selection"
+
+[[coverage]]
+id = "list-resources-selection"
+source_id = "help-read"
+kind = "flag"
+source = "info"
+flags = ["3"]
+target = "parameter"
+job = "list-resources"
+name = "pages"
+assertion = "list-resources-selection"
+
+[[coverage]]
+id = "search-fixed"
+source_id = "help-search"
+kind = "flag"
+source = "grep"
+flags = ["-F"]
+target = "parameter"
+job = "search"
+name = "fixed"
+assertion = "search-fixed"
+
+[[coverage]]
+id = "search-ignore-case"
+source_id = "help-search"
+kind = "flag"
+source = "grep"
+flags = ["-i"]
+target = "parameter"
+job = "search"
+name = "ignore-case"
+assertion = "search-ignore-case"
+
+[[coverage]]
+id = "show-part-form"
+source_id = "help-read"
+kind = "flag"
+source = "show"
+flags = ["form"]
+target = "variant"
+job = "show-part"
+name = "form"
+assertion = "show-part-form"
+
+[[coverage]]
+id = "show-part-javascript"
+source_id = "help-read"
+kind = "flag"
+source = "show"
+flags = ["js"]
+target = "variant"
+job = "show-part"
+name = "javascript"
+assertion = "show-part-javascript"
+
+[[coverage]]
+id = "show-part-page-objects"
+source_id = "help-read"
+kind = "flag"
+source = "show"
+flags = ["pages"]
+target = "variant"
+job = "show-part"
+name = "page-objects"
+assertion = "show-part-page-objects"
+
+[[coverage]]
+id = "show-part-xref"
+source_id = "help-read"
+kind = "flag"
+source = "show"
+flags = ["xref"]
+target = "variant"
+job = "show-part"
+name = "xref"
+assertion = "show-part-xref"
+
+[[coverage]]
+id = "show-part-objects"
+source_id = "help-read"
+kind = "flag"
+source = "show"
+flags = ["grep"]
+target = "variant"
+job = "show-part"
+name = "objects"
+assertion = "show-part-objects"
+
+[[coverage]]
+id = "fingerprint-pages-selection"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-s", "f5", "2"]
+target = "parameter"
+job = "fingerprint-pages"
+name = "pages"
+assertion = "fingerprint-pages-selection"
+
+[[coverage]]
+id = "show-usage"
+source_id = "help-read"
+kind = "operation"
+source = "mutool"
+flags = []
+target = "exclusion"
+job = "show-usage"
+
+[[coverage]]
+id = "show-version"
+source_id = "help-read"
+kind = "operation"
+source = "mutool"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "run-prompt"
+source_id = "help-read"
+kind = "operation"
+source = "run"
+flags = []
+target = "exclusion"
+job = "run-prompt"
+
+[[coverage]]
+id = "list-signatures"
+source_id = "help-read"
+kind = "operation"
+source = "sign"
+flags = []
+target = "exclusion"
+job = "list-signatures"
+
+[[coverage]]
+id = "draw-pdf"
+source_id = "help-render"
+kind = "operation"
+source = "draw"
+flags = ["-F", "pdf"]
+target = "exclusion"
+job = "draw-pdf"
+
+[[coverage]]
+id = "convert-image"
+source_id = "help-convert"
+kind = "operation"
+source = "convert"
+flags = ["-F", "png"]
+target = "exclusion"
+job = "convert-image"
+
+[[coverage]]
+id = "convert-svg"
+source_id = "help-convert"
+kind = "operation"
+source = "convert"
+flags = ["-F", "svg"]
+target = "exclusion"
+job = "convert-svg"
+
+[[coverage]]
+id = "convert-text"
+source_id = "help-convert"
+kind = "operation"
+source = "convert"
+flags = ["-F", "text"]
+target = "exclusion"
+job = "convert-text"
+
+[[coverage]]
+id = "barcode"
+source_id = "manual-1"
+kind = "operation"
+source = "barcode"
+flags = []
+target = "exclusion"
+job = "barcode"

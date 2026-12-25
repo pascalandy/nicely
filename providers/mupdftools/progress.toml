@@ -1,0 +1,357 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "0027fe89c429756efc5ace49aa0a30c0125d6aa59c4c79564fd44072bc99a225"
+
+[[jobs]]
+id = "render-page"
+source = "draw"
+flags = ["-F", "png"]
+class = "command"
+wave = 1
+command = "mupdftools render-page"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "draw-svg"
+source = "draw"
+flags = ["-F", "svg"]
+class = "command"
+wave = 1
+command = "mupdftools draw-svg"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-text"
+source = "draw"
+flags = ["-F", "txt"]
+class = "command"
+wave = 1
+command = "mupdftools extract-text"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "read-scan"
+source = "draw"
+flags = ["-F", "ocr.txt"]
+class = "command"
+wave = 1
+command = "mupdftools read-scan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert"
+source = "convert"
+flags = ["-F", "pdf"]
+class = "command"
+wave = 1
+command = "mupdftools convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "trace-pages"
+source = "trace"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools trace-pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "audit-size"
+source = "audit"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools audit-size"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clean"
+source = "clean"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools clean"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools merge"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bake"
+source = "bake"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools bake"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split-poster"
+source = "poster"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools split-poster"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "recolor"
+source = "recolor"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools recolor"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "trim"
+source = "trim"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools trim"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "create"
+source = "create"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "encrypt"
+source = "clean"
+flags = ["-E"]
+class = "command"
+wave = 1
+command = "mupdftools encrypt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "decrypt"
+source = "clean"
+flags = ["-D"]
+class = "command"
+wave = 1
+command = "mupdftools decrypt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sign"
+source = "sign"
+flags = ["-s"]
+class = "command"
+wave = 1
+command = "mupdftools sign"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clear-signatures"
+source = "sign"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "mupdftools clear-signatures"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-resource"
+source = "extract"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools extract-resource"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-stream"
+source = "show"
+flags = ["-b"]
+class = "command"
+wave = 1
+command = "mupdftools extract-stream"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "run-script"
+source = "run"
+flags = ["script.js"]
+class = "command"
+wave = 1
+command = "mupdftools run-script"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-pages"
+source = "pages"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools list-pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-resources"
+source = "info"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools list-resources"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-layers"
+source = "draw"
+flags = ["-Y"]
+class = "command"
+wave = 1
+command = "mupdftools list-layers"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "search"
+source = "grep"
+flags = []
+class = "command"
+wave = 1
+command = "mupdftools search"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-object"
+source = "show"
+flags = ["pages/1"]
+class = "command"
+wave = 1
+command = "mupdftools show-object"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-part"
+source = "show"
+flags = ["outline"]
+class = "command"
+wave = 1
+command = "mupdftools show-part"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check-signatures"
+source = "sign"
+flags = ["-v"]
+class = "command"
+wave = 1
+command = "mupdftools check-signatures"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fingerprint-pages"
+source = "draw"
+flags = ["-s", "f5"]
+class = "command"
+wave = 1
+command = "mupdftools fingerprint-pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-usage"
+source = "mutool"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "mutool"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "run-prompt"
+source = "run"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "list-signatures"
+source = "sign"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "draw-pdf"
+source = "draw"
+flags = ["-F", "pdf"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-image"
+source = "convert"
+flags = ["-F", "png"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-svg"
+source = "convert"
+flags = ["-F", "svg"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-text"
+source = "convert"
+flags = ["-F", "text"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "barcode"
+source = "barcode"
+flags = []
+status = "out-of-scope"
+reason = "deprecated"
