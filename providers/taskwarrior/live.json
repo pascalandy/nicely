@@ -1326,6 +1326,25 @@
               }
             }
           }
+        },
+        {
+          "Job": "add",
+          "ID": "calculate-secret",
+          "Args": [
+            "calculate",
+            "1 + rc.sync.encryption_secret",
+            "--data",
+            ".",
+            "--taskrc",
+            "taskrc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Fields": {},
+            "Files": {}
+          }
         }
       ]
     },
@@ -2638,6 +2657,87 @@
                 "Exists": true
               }
             }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-quoted",
+          "Args": [
+            "add",
+            "\"all in quotes\"",
+            "--project",
+            "Home",
+            "--data",
+            ".",
+            "--taskrc",
+            "taskrc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Code": "",
+            "Fields": {
+              "urgency": 1
+            },
+            "Files": {
+              "taskchampion.sqlite3": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d6174203300"
+              },
+              "taskchampion.sqlite3-shm": {
+                "Exists": true
+              },
+              "taskchampion.sqlite3-wal": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-altered",
+          "Args": [
+            "add",
+            "a\\ b",
+            "--data",
+            ".",
+            "--taskrc",
+            "taskrc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Fields": {},
+            "Files": {
+              "taskchampion.sqlite3-shm": {
+                "Exists": true
+              },
+              "taskchampion.sqlite3-wal": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-secret",
+          "Args": [
+            "add",
+            "x",
+            "--project",
+            "rc.sync.encryption_secret",
+            "--data",
+            ".",
+            "--taskrc",
+            "taskrc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Fields": {},
+            "Files": {}
           }
         }
       ]

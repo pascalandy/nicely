@@ -24,9 +24,11 @@ type Diff struct {
 	Removed int      `json:"removed"`
 	UUIDs   []string `json:"uuids"`
 	Tasks   []Task   `json:"tasks"`
-	// shifted counts the tasks whose working ID changed.
-	shifted int
+	// shifted counts the tasks whose working ID changed, and dropped those that became deleted.
+	shifted, dropped int
 }
+
+func (d Diff) total() int { return d.Added + d.Changed + d.Removed }
 
 // Write says how to run a change.
 type Write struct {
@@ -71,6 +73,9 @@ func compare(before, after map[string]Task) Diff {
 			d.Added++
 		case !reflect.DeepEqual(kept(old), kept(after[id])):
 			d.Changed++
+			if after[id].text("status") == "deleted" && old.text("status") != "deleted" {
+				d.dropped++
+			}
 		default:
 			continue
 		}
@@ -86,14 +91,21 @@ func compare(before, after map[string]Task) Diff {
 }
 
 // apply runs work on a private copy of the data folder and checks what it changed there.
-// Only then, without a dry run, it runs work on the real folder and checks again.
+// Only then, without a dry run, it runs work on the real folder and checks its own changes again.
 func (c Client) apply(ctx context.Context, call provider.Call, w Write, work func(Place) error, check func(Diff) error) (Diff, error) {
+	if !w.Dry {
+		free, err := c.hold(ctx, call, w.Place, w.Data)
+		if err != nil {
+			return Diff{}, err
+		}
+		defer free()
+	}
 	before, err := c.all(ctx, call, w.Place)
 	if err != nil {
 		return Diff{}, err
 	}
 	var d Diff
-	try := func(p Place) error {
+	try := func(p Place, diff func(after map[string]Task) Diff) error {
 		if err := work(p); err != nil {
 			return err
 		}
@@ -101,19 +113,20 @@ func (c Client) apply(ctx context.Context, call provider.Call, w Write, work fun
 		if err != nil {
 			return err
 		}
-		d = compare(before, after)
+		d = diff(after)
 		return check(d)
 	}
 	err = private(func(dir string) error {
 		if err := copyData(w.Data, dir); err != nil {
 			return err
 		}
-		return try(Place{Data: dir, RC: w.RC})
+		return try(Place{Data: dir, RC: w.RC}, func(after map[string]Task) Diff { return compare(before, after) })
 	})
 	if err != nil || w.Dry {
 		return d, err
 	}
-	return d, try(w.Place)
+	tried := d
+	return d, try(w.Place, func(after map[string]Task) Diff { return mine(before, after, tried) })
 }
 
 // copyData copies the files of task, and never a hook or another file of the folder.
@@ -156,6 +169,8 @@ type Change struct {
 	Loose bool
 	// Recurrences applies the change to the other instances of a recurring task too.
 	Recurrences bool
+	// Want is what each target must hold afterwards.
+	Want Mods
 }
 
 // Change resolves the filter first, then names each task by its UUID, so the write touches only what the filter found.
@@ -187,6 +202,15 @@ func (c Client) Change(ctx context.Context, call provider.Call, w Write, r Chang
 		}
 		return err
 	}, func(d Diff) error {
+		if !w.Force && (d.total() >= bulk || r.Recurrences && d.total() > len(ids)) {
+			return &ConsentError{Reason: "tasks", Detail: r.Verb, Count: d.total()}
+		}
+		for _, t := range d.Tasks {
+			// Another instance of a recurring task keeps its own text until it changes too.
+			if (r.Verb == "duplicate" || slices.Contains(ids, t.text("uuid"))) && !r.Want.stored(r.Verb, t) {
+				return invalid("stored", "%s", r.Want.Text+r.Want.Values["project"])
+			}
+		}
 		// task purge exits 0 and changes nothing for a task that is not deleted.
 		for _, id := range ids {
 			if !r.Loose && r.Verb != "duplicate" && !slices.Contains(d.UUIDs, id) {
@@ -201,7 +225,7 @@ func (c Client) Change(ctx context.Context, call provider.Call, w Write, r Chang
 }
 
 // Create adds one task with add or log.
-func (c Client) Create(ctx context.Context, call provider.Call, w Write, verb string, mods []string) (Diff, error) {
+func (c Client) Create(ctx context.Context, call provider.Call, w Write, verb string, mods []string, want Mods) (Diff, error) {
 	p, err := c.locate(ctx, call, w.Place)
 	if err != nil {
 		return Diff{}, err
@@ -213,6 +237,11 @@ func (c Client) Create(ctx context.Context, call provider.Call, w Write, verb st
 	}, func(d Diff) error {
 		if d.Added != 1 {
 			return errShape
+		}
+		for _, t := range d.Tasks {
+			if t.text("status") != "" && !want.stored(verb, t) {
+				return invalid("stored", "%s", want.Text+want.Values["project"])
+			}
 		}
 		return nil
 	})
@@ -251,6 +280,11 @@ func (c Client) Refresh(ctx context.Context, call provider.Call, w Write) (Diff,
 	d, err := c.apply(ctx, call, w, func(p Place) error {
 		_, err := c.text(ctx, call, p, "rc.gc=1", "rc.recurrence=1", "_ids")
 		return err
-	}, func(Diff) error { return nil })
+	}, func(d Diff) error {
+		if !w.Force && (d.dropped > 0 || d.total() >= bulk) {
+			return &ConsentError{Reason: "tasks", Detail: "refresh", Count: d.total()}
+		}
+		return nil
+	})
 	return d, d.shifted, err
 }

@@ -27,6 +27,9 @@ func (c Client) checkWords(ctx context.Context, call provider.Call, p Place, wor
 		if override.MatchString(w) {
 			return invalid("filter", "%s", w)
 		}
+		if leaks(w) {
+			return invalid("secret", "%s", w)
+		}
 		if strings.TrimSpace(w) == "" || strings.ContainsAny(w, "\n\x00") {
 			return invalid("filter", "%q", w)
 		}

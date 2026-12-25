@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
@@ -135,9 +134,6 @@ func (c Client) Sync(ctx context.Context, call provider.Call, w Write, folder st
 	}
 	if kind == BackendFolder {
 		shared := strings.TrimPrefix(args[1], "rc.sync.local.server_dir=")
-		if err := platform.CheckDistinctPaths(filepath.Join(shared, serverFile), filepath.Join(p.Data, database)); err != nil {
-			return Sync{}, invalid("folder", "%s", shared)
-		}
 		err = private(func(dir string) error {
 			data, server := filepath.Join(dir, "data"), filepath.Join(dir, "server")
 			for _, d := range []string{data, server} {
@@ -163,5 +159,10 @@ func (c Client) Sync(ctx context.Context, call provider.Call, w Write, folder st
 	if err != nil || w.Dry {
 		return s, err
 	}
+	free, err := c.hold(ctx, call, p, p.Data)
+	if err != nil {
+		return s, err
+	}
+	defer free()
 	return s, run(p, args)
 }

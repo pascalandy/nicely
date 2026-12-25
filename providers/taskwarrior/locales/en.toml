@@ -568,9 +568,13 @@ other = "Use letters, digits, - and _, and no word such as list, show, none, def
 description = "Hint of a bad value: color"
 other = "Use color words, such as red on blue."
 
+["taskwarrior.hint.stored"]
+description = "Hint of a text that task would change"
+other = "Taskwarrior would store another text, because it reads quotes and backslashes itself. Write the task in a JSON file, then use ncly taskwarrior import."
+
 ["taskwarrior.hint.folder"]
 description = "Hint of a bad value: folder"
-other = "Give an existing folder that differs from the data folder."
+other = "Give an existing folder. It can be the data folder, because the shared file has another name."
 
 ["taskwarrior.hint.limit"]
 description = "Hint of a bad value: limit"

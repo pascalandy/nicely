@@ -65,7 +65,10 @@ func (c Client) Report(ctx context.Context, call provider.Call, p Place, name st
 	if err != nil {
 		return Tasks{}, err
 	}
-	filter = strings.TrimSpace(pageLimit.ReplaceAllString(filter, ""))
+	// The filter of a report can hold an or, so it stays one unit beside the other parts.
+	if filter = strings.TrimSpace(pageLimit.ReplaceAllString(filter, "")); filter != "" {
+		filter = "( " + filter + " )"
+	}
 	if len(words) > 0 {
 		filter = strings.TrimSpace(filter + " ( " + expression(words) + " )")
 	}
@@ -197,6 +200,9 @@ func lines(out string) []string {
 
 var reference = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)+$`)
 
+// datePart lists what task can read from a date.
+var datePart = []string{"year", "month", "day", "week", "weekday", "julian", "hour", "minute", "second"}
+
 // Value is one value of a task, of the config, or of the system.
 type Value struct {
 	Found  bool     `json:"found"`
@@ -218,7 +224,7 @@ func (c Client) Get(ctx context.Context, call provider.Call, p Place, name strin
 		if p, err = c.open(ctx, call, p); err != nil {
 			return Value{}, err
 		}
-		if len(parts) > 2 {
+		if len(parts) > 2 && slices.Contains(datePart, parts[2]) {
 			whole, err := c.value(ctx, call, p, parts[0]+"."+parts[1])
 			if err != nil || whole == "" {
 				return Value{}, err
@@ -241,6 +247,9 @@ func number(s string) *float64 {
 func (c Client) Calculate(ctx context.Context, call provider.Call, p Place, text string) (Value, error) {
 	if override.MatchString(text) || strings.TrimSpace(text) == "" {
 		return Value{}, invalid("expression", "%s", text)
+	}
+	if leaks(text) {
+		return Value{}, invalid("secret", "%s", text)
 	}
 	out, err := c.text(ctx, call, p, "calc", "--", text)
 	out = strings.TrimSpace(out)

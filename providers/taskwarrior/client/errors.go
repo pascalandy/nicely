@@ -98,6 +98,7 @@ var patterns = []struct {
 	{regexp.MustCompile(`^The value '.*' is not a valid numeric value\.$`), CodeValueInvalid, "value_invalid"},
 	{regexp.MustCompile(`^The duration value '.*' is not supported\.$`), CodeValueInvalid, "value_invalid"},
 	{regexp.MustCompile(`^The status '.*' is not valid\.$`), CodeValueInvalid, "value_invalid"},
+	{regexp.MustCompile(`^Cannot add a task that is blank\.$`), CodeValueInvalid, "value_invalid"},
 	{regexp.MustCompile(`^A recurring task must also have a 'due' date\.$`), CodeValueInvalid, "value_invalid"},
 	{regexp.MustCompile(`^Virtual tags \(including '.*'\) are reserved and may not be added or removed\.$`), CodeValueInvalid, "value_invalid"},
 	{regexp.MustCompile(`^Could not create a dependency on task .* - not found\.$`), CodeValueInvalid, "value_invalid"},

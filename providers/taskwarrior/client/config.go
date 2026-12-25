@@ -13,7 +13,9 @@ import (
 )
 
 // secret names a setting whose value never leaves task, and never enters through a flag.
-var secret = regexp.MustCompile(`(?i)secret|credential|password|token|access_key`)
+var secret = regexp.MustCompile(`(?i)` + secretWords)
+
+const secretWords = `secret|credential|password|token|access_key`
 
 // hidden stands for the value of a secret.
 const hidden = "[hidden]"
@@ -107,20 +109,21 @@ func configFile(p Place) (string, error) {
 	return "", fail(CodeConfigNotFound, "config_not_found", filepath.Join(home, ".taskrc"))
 }
 
-// entry finds a setting in the text of a config file.
+// entry finds a setting in the text of a config file. The last line of a name wins, as in task.
 func entry(file, name string) (string, bool, error) {
 	raw, err := os.ReadFile(file)
 	if err != nil {
 		return "", false, err
 	}
+	found, present := "", false
 	for line := range strings.Lines(string(raw)) {
 		key, value, ok := strings.Cut(line, "=")
 		if ok && strings.TrimSpace(key) == name {
 			value, _, _ = strings.Cut(value, "#")
-			return strings.TrimSpace(value), true, nil
+			found, present = strings.TrimSpace(value), true
 		}
 	}
-	return "", false, nil
+	return found, present, nil
 }
 
 var settingName = regexp.MustCompile(`^[a-z_][A-Za-z0-9_.-]*$`)
@@ -165,6 +168,11 @@ func (c Client) Configure(ctx context.Context, call provider.Call, w Write, name
 	if w.Dry {
 		return e, writable(file)
 	}
+	free, err := c.hold(ctx, call, w.Place, file)
+	if err != nil {
+		return Edit{}, err
+	}
+	defer free()
 	args := []string{"config", name}
 	if value != nil {
 		args = append(args, *value)
@@ -273,6 +281,11 @@ func (c Client) EditContext(ctx context.Context, call provider.Call, w Write, ve
 		}
 		return plan, true, writable(file)
 	}
+	free, err := c.hold(ctx, call, w.Place, file)
+	if err != nil {
+		return Context{}, false, err
+	}
+	defer free()
 	if _, err := c.text(ctx, call, w.Place, args...); err != nil {
 		return Context{}, false, err
 	}

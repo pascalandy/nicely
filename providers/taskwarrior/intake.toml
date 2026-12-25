@@ -103,6 +103,34 @@ read = "MISCELLANEOUS SUBCOMMANDS"
 kind = "inference"
 statement = "Bounded scope: the many settings of the config, such as colors and urgency factors, are no items. config set reaches each one. The mods of done, delete, start, and stop, which add a note in the same call, stay out. annotate gives that result."
 
+[[facts]]
+kind = "sourced"
+statement = "Secrets: task replaces a reference such as rc.sync.encryption_secret with its value, in calc and also in an attribute of a new task. The provider refuses such a reference before the run."
+source = "sources/task-review-runs.txt"
+revision = "3.5.0"
+read = "the part A secret of the config file"
+
+[[facts]]
+kind = "sourced"
+statement = "Text: task reads quotes and backslashes in a text after -- too. It drops the quotes around a whole text, and an attribute with a line break. The provider compares the task of the rehearsal with the request, and refuses a text that would change."
+source = "sources/task-review-runs.txt"
+revision = "3.5.0"
+read = "the part A text that task changes"
+
+[[facts]]
+kind = "sourced"
+statement = "Imports: task keeps only the last of two tasks with one UUID. The provider refuses the file."
+source = "sources/task-review-runs.txt"
+revision = "3.5.0"
+read = "the part One UUID twice in an import"
+
+[[facts]]
+kind = "sourced"
+statement = "Settings: the last line of a setting wins. The provider reads the last one."
+source = "sources/task-review-runs.txt"
+revision = "3.5.0"
+read = "the part A setting that stands twice"
+
 [[experiments]]
 command = "task <uuid> purge, on a pending task"
 result = "exit 0, no text, and the task stays"

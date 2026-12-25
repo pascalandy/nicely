@@ -29,9 +29,14 @@ var order = []string{"project", "priority", "due", "scheduled", "wait", "until",
 func (c Client) Words(ctx context.Context, call provider.Call, p Place, m Mods) ([]string, error) {
 	var out []string
 	for _, name := range order {
-		if value, given := m.Values[name]; given {
-			out = append(out, name+":"+value)
+		value, given := m.Values[name]
+		if !given {
+			continue
 		}
+		if name == "project" {
+			value = quoted(strings.TrimSpace(value))
+		}
+		out = append(out, name+":"+value)
 	}
 	for sign, tags := range map[string][]string{"+": m.Tags, "-": m.Drops} {
 		for _, tag := range tags {
@@ -56,13 +61,23 @@ func (c Client) Words(ctx context.Context, call provider.Call, p Place, m Mods) 
 			out = append(out, parts[1]+":"+parts[2])
 		}
 	}
-	for _, w := range append(slices.Clone(out), m.Text) {
-		if strings.ContainsRune(w, 0) {
+	for _, w := range out {
+		// task drops an attribute with a line break in silence.
+		if strings.ContainsAny(w, "\n\r\x00") {
 			return nil, invalid("text", "%q", w)
 		}
+		if strings.HasSuffix(w, `\`) {
+			return nil, invalid("stored", "%s", w)
+		}
+		if leaks(w) {
+			return nil, invalid("secret", "%s", w)
+		}
 	}
-	if m.Text != "" {
-		out = append(out, "--", m.Text)
+	if strings.ContainsRune(m.Text, 0) {
+		return nil, invalid("text", "%q", m.Text)
+	}
+	if text := strings.TrimSpace(m.Text); text != "" {
+		out = append(out, "--", quoted(text))
 	}
 	return out, nil
 }

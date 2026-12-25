@@ -45,11 +45,19 @@ func parse(raw []byte) ([]Task, error) {
 	}
 }
 
+var errIdentity = errors.New("a UUID is no text, or stands twice")
+
 // identify gives a task without a UUID one that depends on its content, so a repeat of the import never adds it twice.
 func identify(list []Task) error {
-	seen := map[string]int{}
+	seen, given := map[string]int{}, map[string]bool{}
 	for _, t := range list {
-		if t.text("uuid") != "" {
+		if _, has := t["uuid"]; has {
+			id := strings.ToLower(t.text("uuid"))
+			// task keeps only the last of two tasks with one UUID, in silence.
+			if id == "" || given[id] {
+				return errIdentity
+			}
+			given[id] = true
 			continue
 		}
 		raw, err := json.Marshal(t)
@@ -89,7 +97,9 @@ func (c Client) Import(ctx context.Context, call provider.Call, w Write, input s
 			return Diff{}, fail(CodeImportInvalid, "import_invalid", input)
 		}
 	}
-	if err := identify(list); err != nil {
+	if err := identify(list); errors.Is(err, errIdentity) {
+		return Diff{}, fail(CodeImportInvalid, "import_invalid", input)
+	} else if err != nil {
 		return Diff{}, err
 	}
 	var d Diff

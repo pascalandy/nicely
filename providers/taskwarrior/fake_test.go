@@ -5,7 +5,7 @@ const fake = `#!/bin/sh
 if [ "$1" = --version ]; then echo 3.5.0; exit 0; fi
 [ "$LC_ALL" = C ] || exit 9
 hooks=on; server=; all=" $* "; d="$TASKDATA"; db="$d/taskchampion.sqlite3"
-ids=; verb=; mods=; text=; dash=
+ids=; project=; verb=; mods=; text=; dash=
 for a; do
   case "$dash$verb:$a" in
   -*) text="$a";;
@@ -13,6 +13,7 @@ for a; do
   *:rc.sync.local.server_dir=*) server="${a#*=}";;
   *:rc.*=*) ;;
   *:--) dash=-;;
+  ?*:project:*) mods="$mods $a"; project="${a#project:}";;
   :????????-????-????-????-????????????) ids="$ids $a";;
   :*) verb="$a";;
   *) mods="$mods $a";;
@@ -22,7 +23,7 @@ done
 say() { echo "$1" >&2; exit "$2"; }
 log() { echo x >> "$d/undo.log"; }
 set_all() { for i in $ids; do sed -i "/$i/s/$1/$2/" "$db"; done; log; }
-new() { echo "{\"id\":9,\"uuid\":\"99999999-0000-4000-8000-00000000000$(wc -l < "$d/undo.log" 2>/dev/null || echo 0)\",\"description\":\"new\",\"status\":\"$1\",\"urgency\":1.5}" >> "$db"; log; }
+new() { echo "{\"id\":9,\"uuid\":\"99999999-0000-4000-8000-00000000000$(wc -l < "$d/undo.log" 2>/dev/null || echo 0)\",\"description\":\"${text:-new}\",\"project\":\"$project\",\"status\":\"$1\",\"urgency\":1.5}" >> "$db"; log; }
 EXTRA
 case "$verb" in
 export) echo '['; sed '$!s/$/,/' "$db"; echo ']';;
@@ -50,7 +51,9 @@ _context) sed -n 's/^context\.\(.*\)\.read=.*/\1/p' "$TASKRC";;
 colors) case "$mods" in *legend*) printf 'Color Definition\ncolor.due red\n';; *red*) printf '\n  \033[31mtask color red\033[0m\n';; *) printf 'Gray ramp\n';; esac;;
 diagnostics) printf ' Broken ref: Scanned 2 tasks for broken references:\n             No broken references found\n';;
 add) new pending;; log) new completed;; duplicate) for i in $ids; do new pending; done;;
-modify|append|prepend|annotate) set_all '"description":"' '"description":"new ';;
+modify) if [ "$dash" ]; then set_all '"description":"[^"]*' "\"description\":\"$text"; else set_all '"description":"' '"description":"new '; fi;;
+append) set_all '\("description":"[^"]*\)' "\\1 $text";; prepend) set_all '"description":"' "\"description\":\"$text ";;
+annotate) set_all '"urgency"' "\"annotations\":[{\"description\":\"$text\"}],\"urgency\"";;
 denotate|start|stop) set_all '"urgency"' '"start":"x","urgency"';;
 done) set_all pending completed;; delete) set_all pending deleted;;
 purge) for i in $ids; do sed -i "/$i.*deleted/d" "$db"; done; log;;

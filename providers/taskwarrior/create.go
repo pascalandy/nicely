@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/providers/taskwarrior/client"
@@ -113,18 +114,18 @@ func create(verb string) provider.Handler {
 func creation(ctx context.Context, call provider.Call, api client.Client, verb string, w client.Write) (any, error) {
 	text := ""
 	if verb != "duplicate" {
-		if text = call.Args[0]; text == "" {
+		if text = call.Args[0]; strings.TrimSpace(text) == "" {
 			return nil, &client.InvalidError{Hint: "text", Detail: text}
 		}
 	}
-	words, err := mods(ctx, call, api, text)
+	want, words, err := mods(ctx, call, api, text)
 	if err != nil {
 		return nil, err
 	}
 	if verb == "duplicate" {
-		return api.Change(ctx, call, w, client.Change{Verb: verb, Filter: call.Args, Mods: words, Scoped: true})
+		return api.Change(ctx, call, w, client.Change{Verb: verb, Filter: call.Args, Mods: words, Scoped: true, Want: want})
 	}
-	return api.Create(ctx, call, w, verb, words)
+	return api.Create(ctx, call, w, verb, words, want)
 }
 
 // created adds what the attributes did to the first task: its urgency, and whether it repeats, waits, or expires.

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/providers/agent"
+	"github.com/pascalandy/nicely/providers/taskwarrior"
 	"github.com/pascalandy/nicely/providers/transcript"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -49,6 +50,11 @@ func TestMain(m *testing.M) {
 			}
 			provider.Main(agent.Provider)
 		},
+		"taskwarrior-external": func() {
+			shortCleanup()
+			record.Boundary = boundaryHook(os.Getenv("NCLY_TEST_BOUNDARY"))
+			provider.Main(taskwarrior.Provider)
+		},
 		"transcript-external": transcriptExternal,
 		// ncly-bundled is ncly with the hello fixture bundled. It starts the
 		// fixture as itself under the name ncly-hello, which reaches the
@@ -68,12 +74,12 @@ func testBundled() {
 }
 
 // fixtures holds the Go providers that scenarios install as external ones,
-// by domain. They are the fixtures of testdata/providers/, and agent and
-// transcript of providers/, which just install installs the same way. The
+// by domain. They are the fixtures of testdata/providers/, and agent, taskwarrior,
+// and transcript of providers/, which just install installs the same way. The
 // setup of their own scenarios installs each one in the data folder.
 var fixtures = map[string]provider.Provider{
 	"hello": hello.Provider, "keyed": keyed.Provider, "agent": agent.Provider, "transcript": transcript.Provider,
-	"video-convert": convert.Provider, "video-subtitle": subtitle.Provider,
+	"taskwarrior": taskwarrior.Provider, "video-convert": convert.Provider, "video-subtitle": subtitle.Provider,
 }
 
 // testNcly runs ncly with a short cleanup and the test keychain.

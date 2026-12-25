@@ -1,0 +1,63 @@
+# task 3.5.0 in a bubblewrap sandbox. Each command also has rc:rc, rc.hooks=0, rc.confirmation=0, and rc.verbose=nothing.
+## A secret of the config file
+$ task 'calc' '--' '1 + rc.sync.encryption_secret'
+1made-up-value
+exit 0
+$ task 'add' 'project:rc.sync.encryption_secret' '--' 'one'
+exit 0
+$ task '_get' '1.project'
+made-up-value
+exit 0
+
+## A text that task changes
+$ task 'add' '--' '"all in quotes"'
+exit 0
+$ task '_get' '2.description'
+all in quotes
+exit 0
+$ task 'add' '--' ''"all in quotes"''
+exit 0
+$ task '_get' '3.description'
+"all in quotes"
+exit 0
+$ task 'add' '--' 'a\ b'
+exit 0
+$ task '_get' '4.description'
+a b
+exit 0
+$ task 'add' '--' '"'
+Cannot add a task that is blank.
+exit 2
+$ task '2' 'modify' '--' '""'
+exit 0
+$ task '_get' '2.description'
+exit 0
+$ task 'add' 'project:a
+b' '--' 'five'
+exit 0
+$ task '_get' '5.project'
+exit 0
+
+## One UUID twice in an import
+$ task 'import' 'i.json'
+Importing 'i.json'
+ add  11111111-1111-4111-8111-111111111111 first
+ mod  11111111-1111-4111-8111-111111111111 second
+exit 0
+$ task 'uuid:11111111-1111-4111-8111-111111111111' 'count'
+1
+exit 0
+$ task '_get' '11111111-1111-4111-8111-111111111111.description'
+second
+exit 0
+
+## A setting that stands twice
+$ task '_get' 'rc.foo'
+second
+exit 0
+$ task 'config' 'foo' 'third'
+Config file /tmp/rc modified.
+exit 0
+the file holds:
+foo=third
+foo=third

@@ -1,0 +1,202 @@
+# The boundary hook of the test binary kills the provider with SIGKILL, as a crash would, around
+# the write of add, log, and duplicate. Another process then reads the record and repeats the call.
+# A kill before the intent runs again. A kill after the completion replays the saved answer. A kill
+# between them starts nothing, because the task may exist. The stub task keeps one task per line.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+chmod 755 bin/task
+onlyncly taskwarrior-external
+
+# add
+env NCLY_TEST_BOUNDARY=before-intent
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view add-before-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"pending"\}\]'
+grep -count=1 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-intent --json --dry-run
+stdout '"action":"run"'
+exec ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-intent --json
+stdout '"added":1,'
+grep -count=2 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-intent
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view add-after-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=2 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-intent --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-intent --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=2 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=before-completion
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view add-before-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=3 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-completion --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-before-completion --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=3 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-completion
+exits 1 ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view add-after-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"completed"\}\]'
+grep -count=4 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-completion --json --dry-run
+stdout '"action":"reuse"'
+exec ncly taskwarrior add bread --data data --taskrc rc --run-id add-after-completion --json
+stdout '"added":1,'
+grep -count=4 uuid data/taskchampion.sqlite3
+
+# log
+env NCLY_TEST_BOUNDARY=before-intent
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-before-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view log-before-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"pending"\}\]'
+grep -count=4 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior log call --data data --taskrc rc --run-id log-before-intent --json --dry-run
+stdout '"action":"run"'
+exec ncly taskwarrior log call --data data --taskrc rc --run-id log-before-intent --json
+stdout '"added":1,'
+grep -count=5 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-intent
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-after-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view log-after-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=5 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-after-intent --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-after-intent --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=5 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=before-completion
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-before-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view log-before-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=6 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-before-completion --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-before-completion --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=6 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-completion
+exits 1 ncly taskwarrior log call --data data --taskrc rc --run-id log-after-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view log-after-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"completed"\}\]'
+grep -count=7 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior log call --data data --taskrc rc --run-id log-after-completion --json --dry-run
+stdout '"action":"reuse"'
+exec ncly taskwarrior log call --data data --taskrc rc --run-id log-after-completion --json
+stdout '"added":1,'
+grep -count=7 uuid data/taskchampion.sqlite3
+
+# duplicate
+env NCLY_TEST_BOUNDARY=before-intent
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view dup-before-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"pending"\}\]'
+grep -count=7 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-intent --json --dry-run
+stdout '"action":"run"'
+exec ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-intent --json
+stdout '"added":1,'
+grep -count=8 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-intent
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-intent --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view dup-after-intent --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=8 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-intent --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-intent --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=8 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=before-completion
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view dup-before-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"unknown"\}\]'
+grep -count=9 uuid data/taskchampion.sqlite3
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-completion --json
+answer stderr RESUME_UNSAFE
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-before-completion --json --dry-run
+answer stderr RESUME_UNSAFE
+grep -count=9 uuid data/taskchampion.sqlite3
+
+env NCLY_TEST_BOUNDARY=after-completion
+exits 1 ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-completion --json
+answer stderr RUNTIME
+env NCLY_TEST_BOUNDARY=
+exec ncly run view dup-after-completion --json
+stdout '"active":false,'
+stdout '"id":"create",.*"status":"completed"\}\]'
+grep -count=10 uuid data/taskchampion.sqlite3
+exec ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-completion --json --dry-run
+stdout '"action":"reuse"'
+exec ncly taskwarrior duplicate 1 --data data --taskrc rc --run-id dup-after-completion --json
+stdout '"added":1,'
+grep -count=10 uuid data/taskchampion.sqlite3
+
+-- rc --
+-- data/taskchampion.sqlite3 --
+{"id":1,"uuid":"11111111-0000-4000-8000-000000000001","description":"milk","status":"pending","urgency":1}
+-- bin/task --
+#!/bin/sh
+if [ "$1" = --version ]; then echo 3.5.0; exit 0; fi
+db="$TASKDATA/taskchampion.sqlite3"; verb=; text=copy; after=; only=
+for a; do
+  case "$after$a" in
+  --) after=-;;
+  -*) text=$a;;
+  rc.report.ncly.filter=*1*) only=1;;
+  add|log|duplicate|export) [ "$verb" ] || verb=$a;;
+  esac
+done
+case "$verb" in
+export) echo '['; if [ $only ]; then /usr/bin/sed 1q "$db"; else /usr/bin/sed '$!s/$/,/' "$db"; fi; echo ']';;
+add|log|duplicate)
+  n=0; while read -r _; do n=$((n + 1)); done < "$db"
+  [ $n -gt 9 ] || n=0$n
+  echo "{\"id\":9,\"uuid\":\"99999999-0000-4000-8000-0000000000$n\",\"description\":\"$text\",\"status\":\"pending\",\"urgency\":1}" >> "$db";;
+esac
+exit 0

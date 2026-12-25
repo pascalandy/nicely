@@ -24,8 +24,9 @@ The provider needs `task` 3.5.0 or later, and no account. It works on the task l
 - `delete`, `purge`, `denotate`, `undo`, and any change of three tasks or more need `--force`. Ask the user first
 - `delete` keeps the task with the status deleted. `purge` removes a deleted task for good
 - `undo` reverts only the last change. A `sync` makes all earlier changes final
-- A recurring task gets its due copies at a `refresh`, or when the user runs a report. The same moment deletes expired tasks
-- A change of one recurring copy leaves the others alone. Pass `--recurrences` to change them too
+- A recurring task gets its due copies at a `refresh`, or when the user runs a report. The same moment deletes expired tasks, so `refresh` then needs `--force`
+- Taskwarrior reads backslashes and quotes itself. A text that it would change is refused, and `import` can store it
+- A change of one recurring copy leaves the others alone. Pass `--recurrences` and `--force` to change them too
 
 ## Move and set up
 
