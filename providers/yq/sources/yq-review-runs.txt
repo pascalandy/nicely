@@ -152,3 +152,96 @@ c=
 d='a b'
 e=3
 [exit 0]
+
+## References and texts of HCL
+
+$ cat r.hcl
+name = "Ada"
+ref = var.foo
+
+$ yq -p hcl -o json -I0 ..\ \|\ select\(kind\ ==\ \"scalar\"\)\ \|\ \{\"v\":\ .\,\ \"s\":\ style\} r.hcl
+{"v":"Ada","s":"double"}
+{"v":"var.foo","s":""}
+[exit 0]
+
+$ yq -p hcl -o hcl .extra\ =\ \"hello\" r.hcl
+name = "Ada"
+ref = var.foo
+extra = hello
+[exit 0]
+
+$ cat l.hcl
+l = [var.a, "b"]
+
+$ yq -p hcl -o hcl . l.hcl
+l = ["var.a", "b"]
+[exit 0]
+
+$ cat h.hcl
+h = <<EOT
+line
+EOT
+
+$ yq -p hcl -o hcl . h.hcl
+h = "line\n"
+[exit 0]
+
+$ cat c.hcl
+f = upper("x")
+
+$ yq -p hcl -o hcl . c.hcl
+Error: failed to encode HCL: unsupported character '"' in raw HCL expression
+[exit 1]
+
+## Repeated keys of other formats
+
+$ cat t.toml
+a = 1
+a = 2
+
+$ yq -p toml -o json -I0 . t.toml
+{"a":2}
+[exit 0]
+
+$ cat i.ini
+[s]
+a = 1
+a = 2
+
+$ yq -p ini -o ini . i.ini
+[s]
+a = 2
+[exit 0]
+
+$ cat p.properties
+a=1
+a=2
+
+$ yq -p props -o props . p.properties
+a = 2
+[exit 0]
+
+$ cat j.jsonl
+{"a":1,"a":2}
+{"b":3}
+
+$ yq -p json -o json -I0 .a j.jsonl
+2
+null
+[exit 0]
+
+## An empty map as shell
+
+$ yq -n -o shell \{\}
+[exit 0]
+
+## The message of -e from another source
+
+$ yq -n error\(\"Error:\ no\ matches\ found\"\)
+Error: Error: no matches found
+[exit 1]
+
+$ yq -n -e false
+false
+Error: no matches found
+[exit 1]

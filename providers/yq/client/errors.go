@@ -85,13 +85,13 @@ func badSyntax(_, detail string) error  { return &InvalidExpressionError{Detail:
 func badOutput(_, detail string) error  { return &UnsupportedOutputError{Detail: detail} }
 func badRun(_, detail string) error     { return &ExpressionFailedError{Detail: detail} }
 
-// NoMatchError reports that -e found no true result.
-type NoMatchError struct{}
-
-func (e *NoMatchError) Error() string { return "no result is true" }
-
 // noMatch is the stderr of -e when no result is true (sources/yq-experiments.txt, "exit status").
 const noMatch = "Error: no matches found"
+
+// missed reports that a run with -e found no true result.
+func missed(exit int, stderr []byte) bool {
+	return exit == 1 && strings.TrimSpace(string(stderr)) == noMatch
+}
 
 // stderrRules maps the failures of yq 4.54.1, which all exit 1 (sources/yq-experiments.txt).
 // The first match wins, and the last row takes each other message of an expression.
@@ -99,7 +99,6 @@ var stderrRules = []struct {
 	text  string
 	build func(path, detail string) error
 }{
-	{noMatch, func(_, _ string) error { return &NoMatchError{} }},
 	{"Error: bad file '", badFile},
 	{"Error: hcl parse error", badFile},
 	{"Error: bad expression", badSyntax},
@@ -113,6 +112,7 @@ var stderrRules = []struct {
 	{"expects a mapping at the root level", badOutput},
 	{"INI encoder supports only", badOutput},
 	{"encoder NYI", badOutput},
+	{"failed to encode HCL", badOutput},
 	{"error calling MarshalJSON", badOutput},
 	{"Error: ", badRun},
 }

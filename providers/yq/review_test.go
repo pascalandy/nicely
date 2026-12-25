@@ -2,6 +2,8 @@ package yq
 
 import (
 	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/yq/client"
@@ -31,6 +33,9 @@ func TestReviewRefusals(t *testing.T) {
 		{"one front matter key twice", one, good, "front-matter transform", []string{".", "twice.md", "out.md"}, nil, client.CodeInvalidInput, 2},
 		{"lost comment", one, "echo '[s]'", "edit", []string{".", "in.ini"}, force, client.CodeUnsupportedOutput, 2},
 		{"lost value in place", `a: 1\nb: ~\0`, "case \"$*\" in *' -i '*) echo 'a = 1' > \"$TMPDIR/edit\";; *) echo 'a = 1';; esac", "edit", []string{".", "in.toml"}, force, client.CodeUnsupportedOutput, 2},
+		{"empty map as shell", `{}\0`, "exit 0", "build", []string{"{}", "out.sh"}, nil, client.CodeEmptyOutput, 2},
+		{"message of -e in another command", "", fail1("Error: Error: no matches found"), "text", []string{".", "in.yaml", "out"}, nil, client.CodeExpressionFailed, 2},
+		{"changed HCL reference", one, `case "$*" in *same.hcl*) echo '[2]';; *json*) echo '[1]';; *) echo 'a = 1';; esac`, "edit", []string{".", "in.hcl"}, force, client.CodeUnsupportedOutput, 2},
 		{"cut shell text", `a: hello world\0`, "printf \"a='hel\"", "transform", []string{".", "in.yaml", "out.sh"}, nil, contract.Runtime, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -38,7 +43,7 @@ func TestReviewRefusals(t *testing.T) {
 			dir := t.TempDir()
 			for name, text := range map[string]string{
 				"in.yaml": "a: 1\n", "kept.yaml": "kept: 1\n", "twice.yaml": "a: 1\na: 2\n", "twice.csv": "a,a\n1,2\n",
-				"twice.md": "---\na: 1\na: 2\n---\nbody\n", "in.ini": "; c\n[s]\n", "in.toml": "a = 1\n",
+				"twice.md": "---\na: 1\na: 2\n---\nbody\n", "in.ini": "; c\n[s]\n", "in.toml": "a = 1\n", "in.hcl": "a = 1\n",
 			} {
 				put(t, dir, name, text)
 			}
@@ -68,14 +73,30 @@ func TestCheckExit(t *testing.T) {
 	}
 }
 
-// TestConflictBeforeTheSecondRead changes the file between the two runs of yq, so their answers differ.
-func TestConflictBeforeTheSecondRead(t *testing.T) {
+// TestEditReadsOnce lets another program change the file during the edit. No run of yq may read the changed file.
+func TestEditReadsOnce(t *testing.T) {
 	in := put(t, t.TempDir(), "in.json", "{\"a\": 1}\n")
-	fakeYQ(t, `a: 2\nb: 1\0`, `echo '{"a": 3, "c": 4}' > '`+in+`'; printf '{"a":' > "$TMPDIR/edit"`)
-	if _, got := decide(t, call(t, "edit", []string{".", in}, force)); got != (contract.Verdict{Lead: client.CodeOutputConflict, Exit: 1}) {
+	fakeYQ(t, one, `case "$*" in *'`+in+`'*) exit 9;; esac; echo '{"a": 1, "b": 2}' > '`+in+`'; echo '{"a": 1}' > "$TMPDIR/edit"`)
+	c := call(t, "edit", []string{".", in}, map[string]string{"force": "true", "dry-run": "true"})
+	if out, got := decide(t, c); got != (contract.Verdict{}) {
+		t.Fatalf("dry run: got %+v: %+v", got, out.Errors)
+	}
+	delete(c.Flags, "dry-run")
+	put(t, filepath.Dir(in), "in.json", "{\"a\": 1}\n")
+	if _, got := decide(t, c); got != (contract.Verdict{Lead: client.CodeOutputConflict, Exit: 1}) {
 		t.Fatalf("got %+v", got)
 	}
-	if text, _ := os.ReadFile(in); string(text) != "{\"a\": 3, \"c\": 4}\n" {
+	if text, _ := os.ReadFile(in); string(text) != "{\"a\": 1, \"b\": 2}\n" {
 		t.Fatalf("the file holds %q", text)
+	}
+}
+
+// TestDamagedEditInput names the file of the caller, not the private copy.
+func TestDamagedEditInput(t *testing.T) {
+	in := put(t, t.TempDir(), "in.yaml", "a: 1\n")
+	fakeYQ(t, one, `echo "Error: bad file 'x/input/in.yaml': cut" >&2; exit 1`)
+	out, got := decide(t, call(t, "edit", []string{".", in}, force))
+	if got != (contract.Verdict{Lead: client.CodeInvalidInput, Exit: 2}) || !strings.Contains(out.Errors[0].Message, in) {
+		t.Fatalf("got %+v: %+v", got, out.Errors)
 	}
 }

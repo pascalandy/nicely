@@ -113,6 +113,11 @@ func TestStderrRules(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	review, err := os.ReadFile("../sources/yq-review-runs.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source = append(source, review...)
 	for _, rule := range stderrRules {
 		if !strings.Contains(string(source), rule.text) {
 			t.Errorf("no saved run prints %q", rule.text)

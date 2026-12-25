@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"strconv"
 	"strings"
 
@@ -81,11 +80,8 @@ func (c Client) Check(ctx context.Context, call provider.Call, req Request) (Che
 	if err != nil {
 		return CheckResult{}, err
 	}
-	if ended.Exit != 0 {
-		var none *NoMatchError
-		if err := mapFailure(req.Inputs, ended.Exit, ended.Stderr); !errors.As(err, &none) {
-			return CheckResult{}, err
-		}
+	if ended.Exit != 0 && !missed(ended.Exit, ended.Stderr) {
+		return CheckResult{}, mapFailure(req.Inputs, ended.Exit, ended.Stderr)
 	}
 	values, err := jsonValues(ended.Stdout)
 	if err != nil {

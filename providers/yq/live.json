@@ -27,7 +27,15 @@
     "mixed.xml": "PHI+PHQ+eCA8aT55PC9pPiB6PC90Pjwvcj4K",
     "crlf.yaml": "YTogMQ0KYjogMg0K",
     "version.yaml": "JVlBTUwgMS4yCi0tLQphOiAxCg==",
-    "null.yaml": "YTogMQpiOiB+Cg=="
+    "null.yaml": "YTogMQpiOiB+Cg==",
+    "long.csv": "bgo5MDA3MTk5MjU0NzQwOTkzCg==",
+    "refs.hcl": "bmFtZSA9ICJBZGEiCnJlZiA9IHZhci5mb28K",
+    "list.hcl": "bCA9IFt2YXIuYSwgImIiXQo=",
+    "twice.jsonl": "eyJhIjoxLCJhIjoyfQp7ImIiOjN9Cg==",
+    "twice.ini": "W3NdCmEgPSAxCmEgPSAyCg==",
+    "twice.toml": "YSA9IDEKYSA9IDIK",
+    "lead.yaml": "IyBjCiVZQU1MIDEuMgotLS0KYTogMQo=",
+    "call.hcl": "ZiA9IHVwcGVyKCJ4IikK"
   },
   "Cases": [
     {
@@ -2145,6 +2153,192 @@
                 "Prefix": "6964203d202274776f220a"
               }
             }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-long-number",
+          "Args": [
+            "transform",
+            ".",
+            "long.csv",
+            "out.json",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b7b226e223a2239303037313939323534373430393933227d5d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-text",
+          "Args": [
+            "edit",
+            ".ref2 = \"x y\"",
+            "refs.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "refs.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022416461220a726566203d207661722e666f6f0a7265663220"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-replaced",
+          "Args": [
+            "edit",
+            ".ref = \"hello\"",
+            "refs.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "refs.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022416461220a726566203d202268656c6c6f220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-list",
+          "Args": [
+            "edit",
+            ".a = 1",
+            "list.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "list.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-version-after-comment",
+          "Args": [
+            "edit",
+            ".a = 2",
+            "lead.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "lead.yaml": {
+                "Exists": true,
+                "Prefix": "2320630a2559414d4c20312e320a2d2d2d0a613a20320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-twice-jsonl",
+          "Args": [
+            "query",
+            ".",
+            "twice.jsonl",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-twice-ini",
+          "Args": [
+            "query",
+            ".",
+            "twice.ini",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-twice-toml",
+          "Args": [
+            "query",
+            ".",
+            "twice.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-empty-shell",
+          "Args": [
+            "build",
+            "{}",
+            "out.sh",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EMPTY_OUTPUT",
+            "Files": {
+              "out.sh": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-error-text",
+          "Args": [
+            "query",
+            "error(\"Error: no matches found\")",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EXPRESSION_FAILED"
           }
         }
       ]

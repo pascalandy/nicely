@@ -83,6 +83,9 @@ func publish(files []SplitFile) ([]SplitFile, error) {
 // split writes every file in the private folder. A number starts each private name, because yq replaces
 // the first of two files with the same name without a warning (sources/yq-experiments.txt, "split").
 func (s *session) split() ([]SplitFile, error) {
+	if err := s.keepsHCL(); err != nil {
+		return nil, err
+	}
 	want, err := s.results()
 	if err != nil {
 		return nil, err

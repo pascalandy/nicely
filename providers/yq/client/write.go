@@ -120,11 +120,6 @@ func (c Client) finish(ctx context.Context, call provider.Call, req Request, to 
 	}
 	defer done()
 	data, res, err := make(s)
-	var odd *RuntimeError
-	if errors.As(err, &odd) && !dest.unchanged() {
-		// The two runs of yq read two versions of the file.
-		return WriteResult{}, &OutputConflictError{Path: dest.path}
-	}
 	if err != nil {
 		return WriteResult{}, err
 	}
@@ -141,6 +136,9 @@ func (c Client) finish(ctx context.Context, call provider.Call, req Request, to 
 
 // document runs the expression once for its results and once for the output, then compares both.
 func (s *session) document(produce func(expression string, flags []string) ([]byte, error)) ([]byte, WriteResult, error) {
+	if err := s.keepsHCL(); err != nil {
+		return nil, WriteResult{}, err
+	}
 	want, err := s.results()
 	if err != nil {
 		return nil, WriteResult{}, err
@@ -154,14 +152,6 @@ func (s *session) document(produce func(expression string, flags []string) ([]by
 	}
 	complete, err := s.verify(data, want)
 	return data, WriteResult{Count: len(want), Complete: complete}, err
-}
-
-// written gives the expression of an output. Without quotes, HCL reads a string of another format as a reference.
-func (s *session) written() string {
-	if s.to == "hcl" && s.from != "hcl" {
-		return then(s.req.Expression, `(.. | select(tag == "!!str")) style="double"`)
-	}
-	return s.req.Expression
 }
 
 // quoted gives the flags of an output that keeps the quotes of a lone text.

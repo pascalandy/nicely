@@ -136,9 +136,9 @@ func (s *session) run(expression string, inputs []string, flags ...string) ([]by
 }
 
 // keepCodes makes a text of each CSV value that yq would change as a number (sources/yq-review-runs.txt).
-// Examples are the code 01234, 1e5, and a number with more than 15 digits.
+// Examples are the code 01234, 1e5, and a number with more than 15 characters.
 const keepCodes = `with(.[][] | select((tag == "!!int" or tag == "!!float") and ` +
-	`((tostring | test("^-?(0|[1-9][0-9]*)([.][0-9]+)?$") | not) or (tostring | length) > 16)); . tag = "!!str" | . style = "double")`
+	`((tostring | test("^-?(0|[1-9][0-9]*)([.][0-9]+)?$") | not) or (tostring | length) > 15)); . tag = "!!str" | . style = "double")`
 
 // formats gives the flags that select both formats. yq takes no input format without an input.
 func (s *session) formats(to string) []string {

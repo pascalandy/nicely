@@ -18,13 +18,12 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
+// version is a line that yq keeps, and the YAML reader of Go refuses the version that it names.
+var version = regexp.MustCompile(`(?m)^%YAML 1\.[0-9]+[ \t\r]*(?:#.*)?\n`)
+
 func parseYAML(data []byte) ([]*yaml.Node, error) {
 	var nodes []*yaml.Node
-	// yq keeps this line, and the YAML reader of Go refuses the version that it names.
-	if line, rest, found := bytes.Cut(data, []byte("\n")); found && bytes.HasPrefix(line, []byte("%YAML 1.")) {
-		data = rest
-	}
-	dec := yaml.NewDecoder(bytes.NewReader(data))
+	dec := yaml.NewDecoder(bytes.NewReader(version.ReplaceAll(data, nil)))
 	for {
 		var doc yaml.Node
 		err := dec.Decode(&doc)
@@ -121,6 +120,9 @@ func (s *session) verify(data []byte, want []*yaml.Node) (bool, error) {
 	case "json":
 		got, err = parseJSON(data)
 	case "shell":
+		if len(data) == 0 {
+			return false, &EmptyOutputError{}
+		}
 		if !shellWhole(data) {
 			return false, drift("yq gave damaged shell")
 		}

@@ -122,7 +122,7 @@ read = "the part Text beside an element in XML"
 
 [[facts]]
 kind = "sourced"
-statement = "HCL texts: yq writes a text of another format without quotes, which HCL reads as a reference"
+statement = "HCL texts: yq writes a new text without quotes, which HCL reads as a reference. It turns a reference in a list into a text, and damages a text of several lines"
 source = "sources/yq-review-runs.txt"
 revision = "4.54.1"
 read = "the part HCL texts of a split"

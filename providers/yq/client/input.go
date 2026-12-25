@@ -2,7 +2,6 @@ package client
 
 import (
 	"bytes"
-	"encoding/csv"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -10,12 +9,9 @@ import (
 	"io/fs"
 	"math/big"
 	"os"
-	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
-
-	"go.yaml.in/yaml/v3"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 )
@@ -72,73 +68,6 @@ func readInput(path, format string) ([]byte, error) {
 		}
 	}
 	return data, nil
-}
-
-// structured checks the names of an input. In a text with a front matter, only that part is YAML.
-func structured(path string, data []byte, req Request, format string) error {
-	switch format {
-	case "yaml", "kyaml", "json":
-		if req.front {
-			offset, err := frontMatter(path, data)
-			if err != nil {
-				return err
-			}
-			data = data[:offset]
-		}
-		if name := repeatedKey(data); name != "" {
-			return &InvalidInputError{Path: path, Detail: "a map holds the key " + name + " twice"}
-		}
-	case "csv", "tsv":
-		return oneName(path, data, format, req.Options.CSVSeparator)
-	}
-	return nil
-}
-
-// repeatedKey returns the first key that one map holds twice, because yq keeps only its last value in JSON.
-// JSON is read as YAML here. Text that this reader refuses gives no key, and yq then reads or refuses it.
-func repeatedKey(data []byte) string {
-	nodes, _ := parseYAML(data)
-	for _, node := range nodes {
-		if name := repeatedIn(node); name != "" {
-			return name
-		}
-	}
-	return ""
-}
-
-func repeatedIn(node *yaml.Node) string {
-	seen := map[string]bool{}
-	for i, child := range node.Content {
-		if node.Kind == yaml.MappingNode && i%2 == 0 {
-			name := child.ShortTag() + key(child)
-			if seen[name] {
-				return key(child)
-			}
-			seen[name] = true
-		}
-		if name := repeatedIn(child); name != "" {
-			return name
-		}
-	}
-	return ""
-}
-
-// oneName refuses a header with one name twice, because yq keeps only the last of these columns.
-func oneName(path string, data []byte, format, separator string) error {
-	r := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(data, []byte("\ufeff"))))
-	r.LazyQuotes = true
-	if format == "tsv" {
-		r.Comma = '\t'
-	} else if separator != "" {
-		r.Comma, _ = utf8.DecodeRuneInString(separator)
-	}
-	header, _ := r.Read()
-	for i, name := range header {
-		if slices.Contains(header[:i], name) {
-			return &InvalidInputError{Path: path, Detail: "two columns have the name " + name}
-		}
-	}
-	return nil
 }
 
 // roundedNumber returns the first JSON number that a 64-bit float cannot hold, because yq rounds it with exit 0.

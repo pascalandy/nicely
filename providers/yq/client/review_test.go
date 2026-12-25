@@ -21,6 +21,37 @@ func TestRepeatedKey(t *testing.T) {
 	}
 }
 
+func TestRepeatedJSON(t *testing.T) {
+	for text, want := range map[string]string{
+		`{"a":1,"a":2}`: "a", "{\"a\":1,\"a\":2}\n{\"b\":3}\n": "a", "{\"a\":1}\n{\"a\":2}\n": "", `{"a":{"a":1},"b":["a","a"]}`: "",
+		`{"b":[{"c":{"d":1,"d":2}}]}`: "d", `{"a":"a","c":"a"}`: "", `[{"a":1},{"a":1}]`: "", `{"a":[],"a":1}`: "a", `{"a":`: "", `"a" "a"`: "",
+	} {
+		if got := repeatedJSON([]byte(text)); got != want {
+			t.Errorf("%s: got %q", text, got)
+		}
+	}
+}
+
+func TestRepeatedLine(t *testing.T) {
+	for _, tc := range []struct {
+		text     string
+		sections bool
+		want     string
+	}{
+		{"a = 1\na = 2\n", false, "a"},
+		{"a 1\na:2\n", false, "a"},
+		{"a=1 \\\na=2\nb=1\n", false, ""},
+		{"! a=1\n# a=1\na=1\n", false, ""},
+		{"[s]\na = 1\na = 2\n", true, "a"},
+		{"a = 1\n[s]\na = 1\n[t]\na = 1\n", true, ""},
+		{"[s]\nb c = 1\nb c = 2\n", true, "b c"},
+	} {
+		if got := repeatedLine(tc.text, tc.sections); got != tc.want {
+			t.Errorf("%q: got %q", tc.text, got)
+		}
+	}
+}
+
 func TestOneName(t *testing.T) {
 	for _, tc := range []struct {
 		text, format, separator string
@@ -60,8 +91,10 @@ func TestLikeLines(t *testing.T) {
 
 // TestDirective reads the version line that yq keeps.
 func TestDirective(t *testing.T) {
-	if nodes, err := parseYAML([]byte("%YAML 1.2\n---\na: 1\n")); err != nil || len(nodes) != 1 {
-		t.Fatalf("got %v, %v", nodes, err)
+	for text, want := range map[string]int{"%YAML 1.2\n---\na: 1\n": 1, "# c\n\n%YAML 1.2 # d\n---\na: 1\n": 1, "a: 1\n...\n%YAML 1.2\n---\nb: 1\n": 2} {
+		if nodes, err := parseYAML([]byte(text)); err != nil || len(nodes) != want {
+			t.Errorf("%q: got %v, %v", text, nodes, err)
+		}
 	}
 }
 
