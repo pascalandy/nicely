@@ -4130,9 +4130,11 @@ notes = [
 
 [tool.gogcli]
 kind = "cli"
+executable = "gog"
 collections = ["mail", "calendar", "contact", "spreadsheet", "tasks"]
 evidence = "brew 170,109 (#116), plus 45,584 and 23,853 from two other taps; raycast 44,266 (Gmail) and 66,175 (Google Workspace)"
 status = "candidate"
+access = "account"
 
 [tool.gogcli.install.macos]
 with = "brew"
@@ -4143,6 +4145,7 @@ kind = "cli"
 collections = ["mail"]
 evidence = "brew 117,298 (#160)"
 status = "candidate"
+access = "open"
 
 [tool.himalaya.install.macos]
 with = "brew"
@@ -4157,6 +4160,11 @@ kind = "cli"
 collections = ["mail"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.msmtp.install.macos]
+with = "brew"
+command = "brew install msmtp"
 
 [tool.msmtp.install.linux]
 with = "pacman"
@@ -4164,9 +4172,15 @@ command = "sudo pacman -S msmtp"
 
 [tool.isync]
 kind = "cli"
+executable = "mbsync"
 collections = ["mail"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.isync.install.macos]
+with = "brew"
+command = "brew install isync"
 
 [tool.isync.install.linux]
 with = "pacman"
@@ -4177,6 +4191,11 @@ kind = "cli"
 collections = ["mail"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.notmuch.install.macos]
+with = "brew"
+command = "brew install notmuch"
 
 [tool.notmuch.install.linux]
 with = "pacman"
@@ -4194,6 +4213,7 @@ kind = "os"
 collections = ["mail"]
 evidence = "raycast 47,053 (Apple Mail)"
 status = "candidate"
+access = "account"
 
 [collection.calendar]
 label = "Calendar"
@@ -4209,6 +4229,7 @@ kind = "cli"
 collections = ["calendar"]
 evidence = "brew 5,069"
 status = "candidate"
+access = "account"
 
 [tool.gcalcli.install.macos]
 with = "brew"
@@ -4219,6 +4240,7 @@ kind = "cli"
 collections = ["calendar"]
 evidence = "brew 1,832"
 status = "candidate"
+access = "open"
 
 [tool.khal.install.macos]
 with = "brew"
@@ -4233,6 +4255,11 @@ kind = "cli"
 collections = ["calendar"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.vdirsyncer.install.macos]
+with = "brew"
+command = "brew install vdirsyncer"
 
 [tool.vdirsyncer.install.linux]
 with = "pacman"
@@ -4243,6 +4270,11 @@ kind = "cli"
 collections = ["calendar"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.icalBuddy.install.macos]
+with = "brew"
+command = "brew install ical-buddy"
 
 [collection.contact]
 label = "Contact"
@@ -4258,6 +4290,11 @@ kind = "cli"
 collections = ["contact"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.khard.install.macos]
+with = "brew"
+command = "brew install khard"
 
 [tool.khard.install.linux]
 with = "pacman"
@@ -4268,12 +4305,19 @@ kind = "cli"
 collections = ["contact"]
 evidence = "list"
 status = "candidate"
+access = "account"
+
+[tool.goobook.install.macos]
+with = "uv"
+command = "uv tool install goobook"
 
 [tool.contacts-cli]
 kind = "cli"
+executable = "contacts"
 collections = ["contact"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.notes]
 label = "Notes"
@@ -4388,12 +4432,22 @@ kind = "cli"
 collections = ["tasks"]
 evidence = "brew 86,583 (#218); raycast 132,007 (Apple Reminders)"
 status = "candidate"
+access = "open"
 
 [tool.things-cli]
 kind = "cli"
 collections = ["tasks"]
 evidence = "unverified; raycast 43,955 (Things)"
 status = "candidate"
+access = "paid"
+
+[tool.things-cli.install.macos]
+with = "uv"
+command = "uv tool install things-cli"
+
+[tool.things-cli.install.linux]
+with = "uv"
+command = "uv tool install things-cli"
 
 [tool.taskwarrior]
 kind = "cli"
@@ -4411,15 +4465,27 @@ command = "sudo pacman -S task"
 
 [tool."todo.txt-cli"]
 kind = "cli"
+executable = "todo.sh"
 collections = ["tasks"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool."todo.txt-cli".install.macos]
+with = "brew"
+command = "brew install todo-txt"
 
 [tool.todoman]
 kind = "cli"
+executable = "todo"
 collections = ["tasks"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.todoman.install.macos]
+with = "brew"
+command = "brew install todoman"
 
 [tool.todoman.install.linux]
 with = "pacman"
@@ -4427,15 +4493,34 @@ command = "sudo pacman -S todoman"
 
 [tool.timewarrior]
 kind = "cli"
+executable = "timew"
 collections = ["tasks"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.timewarrior.install.macos]
+with = "brew"
+command = "brew install timewarrior"
+
+[tool.timewarrior.install.linux]
+with = "pacman"
+command = "sudo pacman -S timew"
 
 [tool.watson]
 kind = "cli"
 collections = ["tasks"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.watson.install.macos]
+with = "brew"
+command = "brew install watson"
+
+[tool.watson.install.linux]
+with = "uv"
+command = "uv tool install td-watson"
 
 [tool.Todoist]
 kind = "api"
@@ -4449,6 +4534,7 @@ kind = "api"
 collections = ["tasks"]
 evidence = "raycast 26,851 (TickTick)"
 status = "candidate"
+access = "account"
 
 [tool."Google Tasks"]
 kind = "api"
@@ -4490,24 +4576,32 @@ kind = "cli"
 collections = ["chat"]
 evidence = "brew 82,210 (#228); raycast 56,478 (Messages)"
 status = "candidate"
+access = "open"
 
 [tool.wacli]
 kind = "cli"
 collections = ["chat"]
 evidence = "brew 73,211 (#255); raycast 57,166 (WhatsApp)"
 status = "candidate"
+access = "account"
 
 [tool.signal-cli]
 kind = "cli"
 collections = ["chat"]
 evidence = "list"
 status = "candidate"
+access = "account"
+
+[tool.signal-cli.install.macos]
+with = "brew"
+command = "brew install signal-cli"
 
 [tool.matrix-commander]
 kind = "cli"
 collections = ["chat"]
 evidence = "list"
 status = "candidate"
+access = "account"
 
 [tool.Slack]
 kind = "api"
@@ -4521,6 +4615,7 @@ kind = "api"
 collections = ["chat"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.Telegram]
 kind = "api"
@@ -4534,6 +4629,7 @@ kind = "api"
 collections = ["chat"]
 evidence = "raycast 22,214 (Microsoft Teams)"
 status = "candidate"
+access = "paid"
 
 [collection.social]
 label = "Social"
@@ -4547,6 +4643,11 @@ kind = "cli"
 collections = ["social"]
 evidence = "list"
 status = "candidate"
+access = "account"
+
+[tool.toot.install.macos]
+with = "brew"
+command = "brew install toot"
 
 [tool.toot.install.linux]
 with = "pacman"
@@ -4594,13 +4695,14 @@ kind = "api"
 collections = ["meeting"]
 evidence = "raycast 40,565 (Google Meet)"
 status = "candidate"
-access = "account"
+access = "paid"
 
 [tool.FaceTime]
 kind = "os"
 collections = ["meeting"]
 evidence = "raycast 16,742 (FaceTime)"
 status = "candidate"
+access = "account"
 
 [collection.money]
 label = "Money"
