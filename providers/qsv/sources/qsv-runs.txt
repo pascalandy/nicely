@@ -1,0 +1,355 @@
+qsv 30.0.0 experiments that end well, with stdout and stderr cut at 700 and 900 bytes. No network: each proxy variable names a closed port.
+$ qsv --version
+exit 0
+stdout:
+qsv 30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau 0.748;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;-4-4;24.63 GiB-31.82 GiB-16.32 GiB-30.79 GiB (x86_64-unknown-linux-gnu compiled with Rust 1.100;Linux (Arch Linux 20261220.0.641360)-Linux 7.3.6-17-omarchy;Intel(R) Core(TM) Ultra 7 265T-20) compiled
+
+stderr:
+
+$ qsv sortcheck d.csv --json
+exit 1
+stdout:
+{"sorted":false,"record_count":4,"unsorted_breaks":1,"dupe_count":-1}
+
+stderr:
+not sorted
+
+$ qsv validate d.csv --json
+exit 0
+stdout:
+{"delimiter_char":",","header_row":true,"quote_char":"\"","num_records":4,"num_fields":3,"fields":["id","name","n"]}
+
+stderr:
+
+$ qsv validate broken.csv --json
+exit 1
+stdout:
+
+stderr:
+{"errors":[{"title":"Validation error","detail":"CSV error: record 2 (line: 3, byte: 8): found record with 1 fields, but the previous record has 2 fields","meta":{"last_valid_record":"1"}}]}
+
+$ qsv validate bad.csv schema.json
+exit 1
+stdout:
+Writing invalid/valid/error files...
+
+stderr:
+2 out of 3 records invalid.
+
+$ cat bad.csv.validation-errors.tsv
+exit 0
+stdout:
+row_number	field	error
+2	id	"x" is not of type "integer"
+3	n	"y" is not of type "integer"
+
+stderr:
+
+$ qsv validate d.csv schema.json
+exit 0
+stdout:
+
+stderr:
+All 4 records valid.
+
+$ qsv validate schema badschema.json
+exit 1
+stdout:
+
+stderr:
+JSON Schema Meta-Reference Error: "objekt" is not valid under any of the schemas listed in the 'anyOf' keyword
+
+$ qsv blake3 --check wrong.b3
+exit 1
+stdout:
+d.csv: FAILED
+
+stderr:
+blake3: WARNING: 1 computed checksum did NOT match
+
+$ qsv snappy check d.csv
+exit 1
+stdout:
+
+stderr:
+Not a snappy file.
+
+$ qsv snappy validate d.csv
+exit 1
+stdout:
+
+stderr:
+Error validating snappy file: snappy: corrupt input (expected stream header but got unexpected chunk type byte 105)
+
+$ qsv excel book.xlsx --sheet nope
+exit 0
+stdout:
+id,name,n
+3,cy,30
+1,al,10
+2,bo,20
+4,al,40
+
+stderr:
+4 3-column rows exported from "d" sheet
+
+$ qsv clean
+exit 0
+stdout:
+would remove: ./big.csv.idx (496 bytes)
+would remove: ./one.csv.idx (24 bytes)
+Dry-run: would remove 2 file(s), 520 bytes. Pass --force to delete.
+
+stderr:
+
+$ qsv clean --force
+exit 0
+stdout:
+removed: ./big.csv.idx (496 bytes)
+removed: ./one.csv.idx (24 bytes)
+Removed 2 file(s), 520 bytes.
+
+stderr:
+
+$ qsv stats d.csv
+exit 0
+stdout:
+field,type,is_ascii,sum,min,max,range,sort_order,sortiness,min_length,max_length,sum_length,avg_length,stddev_length,variance_length,cv_length,mean,sem,geometric_mean,harmonic_mean,stddev,variance,cv,nullcount,n_negative,n_zero,n_positive,max_precision,sparsity
+id,Integer,,10,1,4,3,Unsorted,0.3333,,,,,,,,2.5,0.559,2.2134,1.92,1.118,1.25,44.7214,0,0,0,4,,0
+name,String,true,,al,cy,,Unsorted,-0.3333,2,2,8,2,0,0,0,,,,,,,,0,,,,,0
+n,Integer,,100,10,40,30,Unsorted,0.3333,,,,,,,,25,5.5902,22.1336,19.2,11.1803,125,44.7214,0,0,0,4,,0
+
+stderr:
+
+$ ls
+exit 0
+stdout:
+a.json
+a.jsonl
+acc.csv
+allquoted.csv
+apos.csv
+bad.csv
+bad.csv.invalid
+bad.csv.valid
+bad.csv.validation-errors.tsv
+badl.jsonl
+badschema.json
+big.csv
+book.xlsx
+bool.csv
+broken.csv
+case.csv
+coded.csv
+ctx.json
+d.csv
+d.csv.sz
+d.stats.csv
+d1.csv
+d2.csv
+d3.csv
+dated.xlsx
+dates.csv
+dot.txt
+dup.csv
+dupn.csv
+e
+esc.csv
+files.csv
+flow.csv
+folded.csv
+fw.txt
+fwraw.txt
+gap.csv
+gapk.csv
+gone.csv
+good.b3
+hdr.csv
+hollow.csv
+home
+imp.csv
+iso.csv
+k.csv
+kept.csv
+kept.html
+kept.ods
+kept.sav
+kept.xlsx
+key.bin
+latin.csv
+list.csv
+mail.csv
+mail.json
+mail2.csv
+mix.csv
+model.json
+n.csv
+nat.csv
+nest.json
+note.csv
+null.csv
+num.csv
+nx.csv
+o
+ohlc.csv
+one.csv
+one.csv.schema.json
+p.csv
+pad.csv
+piv.csv
+piv2.csv
+place.csv
+pre.
+stderr:
+
+$ qsv get d.csv --name shop.csv
+exit 0
+stdout:
+
+stderr:
+✓ <folder>/d.csv → dc:shop.csv (4 records, 42 → 51 bytes)
+
+$ qsv get cache-list --json
+exit 0
+stdout:
+[
+  {
+    "logical_name": "shop.csv",
+    "cache_key": "FILE:<folder>/d.csv",
+    "source_uri": "<folder>/d.csv",
+    "resolved_uri": "<folder>/d.csv",
+    "blake3": "4c79ad844b39122180ea7afd08099174f604b6584c0e082468bc744b3598666d",
+    "etag": null,
+    "last_modified": "Fri, 25 Dec 2026 21:06:20 +0000",
+    "ckan_resource_hash": null,
+    "size_compressed": 51,
+    "size_uncompressed": 42,
+    "record_count": 4,
+    "indexed": true,
+    "downloaded_at": 1798232783,
+    "ttl_secs": 2419200,
+    "refresh_policy": "on-stale",
+    "compression": "zstd",
+    "cloud_identity": [],
+    "ckan_api_url": null,
+    "anonymous_fetch": null,
+    "inner_ext": null,
+    
+stderr:
+
+$ qsv get cache-list --verify --json
+exit 0
+stdout:
+[
+  {
+    "name": "shop.csv",
+    "ok": true
+  }
+]
+
+stderr:
+
+$ qsv get cache-set-ttl shop.csv --ttl=100
+exit 0
+stdout:
+
+stderr:
+Set TTL of 'shop.csv' to 100 seconds.
+
+$ qsv get cache-clear
+exit 0
+stdout:
+
+stderr:
+Cleared 1 cache entry.
+
+$ qsv geocode cache-info
+exit 0
+stdout:
+{"provider":"OpenCage","cache_dir":"<folder>/home/cache","exists":false,"entry_count":0,"oldest_entry":null,"newest_entry":null}
+{"provider":"Geoclient","cache_dir":"<folder>/home/cache","exists":false,"entry_count":0,"oldest_entry":null,"newest_entry":null}
+{"provider":"Census","cache_dir":"<folder>/home/cache","exists":false,"entry_count":0,"oldest_entry":null,"newest_entry":null}
+
+stderr:
+No OpenCage cache found in <folder>/home/cache. Nothing to do.
+No Geoclient cache found in <folder>/home/cache. Nothing to do.
+No Census cache found in <folder>/home/cache. Nothing to do.
+
+$ qsv geocode cache-clear
+exit 0
+stdout:
+
+stderr:
+No OpenCage cache found in <folder>/home/cache. Nothing to do.
+No Geoclient cache found in <folder>/home/cache. Nothing to do.
+No Census cache found in <folder>/home/cache. Nothing to do.
+
+$ qsv viz choropleth iso.csv --locations iso --geojson reg.json --check-geojson-key
+exit 0
+stdout:
+2 distinct --locations values scored against --geojson 'reg.json':
+        2/2 100.0%  id
+
+Use: --feature-id-key id
+
+stderr:
+
+$ qsv describegpt --flush-cache
+exit 0
+stdout:
+
+stderr:
+Warning: DiskCache directory does not exist: <folder>/home/.qsv-cache/describegpt
+
+$ qsv foreach name qsv count {}.csv files.csv --dry-run=false
+exit 0
+stdout:
+4
+4
+
+stderr:
+
+$ qsv joinp --asof x q.csv x p.csv
+exit 0
+stdout:
+x,g,h,z
+5,a,a,30
+9,b,a,700
+
+stderr:
+(2, 4)
+
+$ qsv joinp --asof x q.csv x p.csv --left_by g --right_by h
+exit 0
+stdout:
+x,g,h,z
+5,a,a,30
+9,b,a,700
+
+stderr:
+(2, 4)
+
+$ qsv joinp --asof x q.csv x p.csv --tolerance 1
+exit 0
+stdout:
+x,g,h,z
+5,a,a,30
+9,b,a,700
+
+stderr:
+(2, 4)
+
+$ qsv frequency d.csv --select id --unq-limit 2
+exit 0
+stdout:
+field,value,count,percentage,rank
+id,<ALL_UNIQUE>,4,100,0
+
+stderr:
+
+$ qsv log tool s-1
+exit 0
+stdout:
+
+stderr:
+
