@@ -271,3 +271,54 @@ $ yq -p hcl -o hcl . t.hcl
 t = "line ${z}
 "
 [exit 0]
+
+## Maps and blocks of HCL
+
+$ cat a.hcl
+m = {
+  k = "v"
+}
+b {
+  c = 2
+}
+
+$ cat b.hcl
+y = 2
+
+$ yq -p hcl -o json -I0 ..\ \|\ select\(kind\ ==\ \"map\"\)\ \|\ \{\"p\":\ \(path\ \|\ join\(\"/\"\)\)\,\ \"s\":\ style\} a.hcl
+{"p":"","s":""}
+{"p":"m","s":"flow"}
+{"p":"b","s":""}
+[exit 0]
+
+$ yq eval-all -p hcl -o hcl select\(fi\ ==\ 0\)\ \*\ select\(fi\ ==\ 1\) b.hcl a.hcl
+y = 2
+m {
+  k = "v"
+}
+b {
+  c = 2
+}
+[exit 0]
+
+$ yq -p hcl -o hcl .m\ =\ \{\"k\":\ 1\} a.hcl
+m {
+  k = 1
+}
+b {
+  c = 2
+}
+[exit 0]
+
+$ cat n.hcl
+r "a" {
+  d = {
+    q = 1
+  }
+}
+
+$ yq -p hcl -o hcl . n.hcl
+r "a" "d" {
+  q = 1
+}
+[exit 0]

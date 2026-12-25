@@ -162,6 +162,9 @@ func (s *session) readAgain(data []byte) ([]*yaml.Node, error) {
 	if err := os.WriteFile(path, data, 0o600); err != nil {
 		return nil, &RuntimeError{Err: err}
 	}
+	if err := s.keepsMaps(path); err != nil {
+		return nil, err
+	}
 	reader := *s
 	reader.verb = "eval"
 	got, err := reader.nodes("explode(.)", []string{path}, append([]string{"-p=" + s.to, "-o=yaml"}, s.options...)...)

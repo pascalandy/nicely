@@ -56,6 +56,8 @@ type session struct {
 	from, to string
 	options  []string
 	contents [][]byte
+	// maps holds the path of each map such as m = {} in the HCL inputs.
+	maps map[string]bool
 }
 
 // check answers PREREQ_MISSING before any other work.

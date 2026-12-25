@@ -36,7 +36,9 @@
     "plain.hcl": "bmFtZSA9ICJBZGEiCm4gPSAxCg==",
     "more.hcl": "bmFtZSA9ICJCb2IgWCIK",
     "refs.hcl": "bmFtZSA9ICJBZGEiCnJlZiA9IHZhci5mb28K",
-    "long.hcl": "dCA9IDw8RU9UCmxpbmUgJHt6fQpFT1QK"
+    "long.hcl": "dCA9IDw8RU9UCmxpbmUgJHt6fQpFT1QK",
+    "map.hcl": "bSA9IHsKICBrID0gMQp9Cg==",
+    "nested.hcl": "ciAiYSIgewogIGQgPSB7CiAgICBxID0gMQogIH0KfQo="
   },
   "Cases": [
     {
@@ -2404,6 +2406,91 @@
             "out.hcl",
             "plain.hcl",
             "refs.hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.hcl": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-map",
+          "Args": [
+            "edit",
+            ".m.k = 2",
+            "map.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "map.hcl": {
+                "Exists": true,
+                "Prefix": "6d203d207b0a20206b203d20320a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-map-replaced",
+          "Args": [
+            "edit",
+            ".m = {\"k\": 2}",
+            "map.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "map.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-hcl-nested",
+          "Args": [
+            "edit",
+            ".x = 2",
+            "nested.hcl",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "nested.hcl": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-hcl-map",
+          "Args": [
+            "combine",
+            "select(fi == 0) * select(fi == 1)",
+            "out.hcl",
+            "plain.hcl",
+            "map.hcl",
             "--json"
           ],
           "Expected": {

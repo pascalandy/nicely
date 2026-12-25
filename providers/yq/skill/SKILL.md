@@ -12,7 +12,7 @@ A command that writes refuses an existing file without `--force` or a confirmati
 - Use `ncly yq transform` to convert a file, such as YAML to JSON or XML to YAML, or to write a changed copy
 - Use `ncly yq edit` to change a configuration file in place and keep its comments. yq can move blank lines and spaces
 - `edit` refuses a file when yq would lose a comment or a value. This is usual for INI and Lua, and for some comments of HCL and TOML
-- A write from HCL to HCL works only for a file of plain values, such as `.tfvars`. A file with a reference, a call, or a template in a text of several lines is refused. Reading such a file works
+- A write from HCL to HCL works only for a file of plain values, such as `.tfvars`. A file with a reference, a call, or a template in a text of several lines is refused. Reading such a file works. A new map becomes a block such as `m { }`. A write that would turn a map such as `m = { }` into a block is refused
 - A key that stands twice in one YAML, JSON or TOML map, or in a CSV header, is refused. In INI and properties, only the last value counts, and `edit` drops the others
 - In CSV and TSV, a code such as `01234` or `1e5` stays a text. Compare it with a text: `.zip == "01234"`
 - Use `ncly yq combine` to merge several files, such as a base configuration and its overrides
