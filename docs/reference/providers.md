@@ -68,7 +68,7 @@ ncly doctor <provider> --json
 ncly skill view qpdf     # external providers; use `ncly skill view nicely` for bundled skills
 ```
 
-Check offline distillation records for the thirty-eight distilled providers with `just distill verify --offline --all`.
+Check offline distillation records for the thirty-nine distilled providers with `just distill verify --offline --all`.
 Browse candidate tools and verified install chains in the [tool graph](../tool-graph/README.md).
 
 ## Standalone providers outside Nicely
