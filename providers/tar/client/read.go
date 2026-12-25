@@ -40,7 +40,7 @@ type Entry struct {
 }
 
 // row is one member. tar cuts the zeros that end a fraction of a second, and fills the column with spaces.
-var row = regexp.MustCompile(`^block \d+: (\S)([-rwxsStT]{9}) +\d+/\d+ +(\d+(?:,\d+)?) (\d{4,}-\d\d-\d\d) (\d\d:\d\d:\d\d(?:\.\d+)?) +(".*)$`)
+var row = regexp.MustCompile(`^block \d+: (\S)([-rwxsStT]{9}) +\d+/\d+ +(\d+(?:,\d+)?) (\d+-\d\d-\d\d) (\d\d:\d\d:\d\d(?:\.\d+)?) +(".*)$`)
 
 // lastRow is what tar prints in place of a member at the end of an archive.
 var lastRow = regexp.MustCompile(`^block (\d+): \*\* (?:Block of NULs|End of File) \*\*$`)
@@ -102,7 +102,7 @@ func parseRow(line string) (Entry, bool) {
 		}
 		entry.Size = size
 	}
-	// A year can have more than four digits, which time.Parse refuses.
+	// A year can have more or less than four digits, which time.Parse refuses.
 	year, date, _ := strings.Cut(fields[4], "-")
 	years, err := strconv.Atoi(year)
 	if err != nil {

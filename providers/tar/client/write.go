@@ -290,6 +290,9 @@ func copyFile(ctx context.Context, from, to string) error {
 	return out.Close()
 }
 
+// exitAborted is how the runner reports SIGABRT. tar 1.35 aborts when it deletes from some pax archives with a sparse file.
+const exitAborted = 134
+
 // change runs one writing operation on the private archive.
 func (c Client) change(ctx context.Context, call provider.Call, input, stage string, options []string, sources []source) error {
 	args := append(slices.Clone(options), archiveFlag(stage)...)
@@ -300,6 +303,9 @@ func (c Client) change(ctx context.Context, call provider.Call, input, stage str
 	ended, err := c.exec(ctx, call, input, args)
 	if err != nil {
 		return err
+	}
+	if ended.Exit == exitAborted && options[0] == "--delete" {
+		return refuse(DeleteLimit, input)
 	}
 	if ended.Exit != 0 {
 		return failure(input, ended.Stderr)

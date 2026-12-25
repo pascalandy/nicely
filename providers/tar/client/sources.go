@@ -147,6 +147,15 @@ func checkAdded(ctx context.Context, added []member, sources []source) error {
 func candidates(m member, sources []source) []string {
 	var paths []string
 	for _, s := range sources {
+		if s.root == "." {
+			// tar stores what .. and / hold without the ./ that it keeps for the folder itself.
+			if rest := strings.TrimPrefix(m.key(), "./"); rest != "." {
+				paths = append(paths, s.path+"/"+rest)
+			} else {
+				paths = append(paths, s.path)
+			}
+			continue
+		}
 		if rest, found := strings.CutPrefix(m.key(), s.root); found && (rest == "" || rest[0] == '/') {
 			paths = append(paths, s.path+rest)
 		}

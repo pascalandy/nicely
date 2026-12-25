@@ -258,3 +258,8 @@ a.bin
 tar: rmtlseek not stopped at a record boundary
 tar: Error is not recoverable: exiting now
 exit 2
+
+s.tar holds drop, a sparse file sp of 64 KiB, and keep, in the pax format
+
+$ tar --delete -f s.tar -- drop
+exit 134

@@ -20,7 +20,9 @@ func TestIncompleteArchives(t *testing.T) {
 		"cut between members":       {whole[:1024], "2"},
 		"one zero block":            {whole[:2048], "3"},
 		"a second archive":          {whole + whole, "3"},
-		"data after the end":        {whole + "more", "3"},
+		"data after the end":        {whole + strings.Repeat("more", 128), "3"},
+		"a part of a block":         {whole + "more", "3"},
+		"cut inside the last zeros": {whole + strings.Repeat("\x00", 700), "3"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			folder(t)
@@ -40,7 +42,7 @@ func TestIncompleteArchives(t *testing.T) {
 	}
 	folder(t)
 	install(t, "")
-	write(t, "padded.tar", whole+strings.Repeat("\x00", 700))
+	write(t, "padded.tar", whole+strings.Repeat("\x00", 1024))
 	if out, _, _ := run(t, "list padded.tar"); data(out)["entries"] != 3 {
 		t.Errorf("zeros after the end: %+v", out)
 	}
@@ -53,6 +55,10 @@ func TestDamagingDelete(t *testing.T) {
 	want := contract.Verdict{Lead: client.CodeFormatLimit, Exit: contract.ExitUsage}
 	if out, v, _ := run(t, "delete a.tar out empty"); v != want {
 		t.Errorf("%+v %+v", v, out)
+	}
+	install(t, `[ "$1" = --delete ] && kill -ABRT $$`)
+	if out, v, _ := run(t, "delete a.tar out empty"); v != want {
+		t.Errorf("an abort: %+v %+v", v, out)
 	}
 	if _, err := os.Lstat("out"); err == nil {
 		t.Error("a damaged archive was published")
@@ -132,6 +138,19 @@ func TestPaths(t *testing.T) {
 	result(t, archive(t, "alpha", tree...))
 	if out, _, _ := run(t, "create tree link/../in"); data(out)["entries"] != 3 {
 		t.Errorf("%+v", out)
+	}
+	// tar stores the content of a folder that ends in .. without a prefix.
+	if err := os.Chdir("far/in/sub"); err != nil {
+		t.Fatal(err)
+	}
+	result(t, archive(t, "alpha", header{Name: "./", Typeflag: tar.TypeDir, Mode: 0o755}, header{Name: "sub/", Typeflag: tar.TypeDir, Mode: 0o755}, file("sub/x")))
+	for _, line := range []string{"create ../../../up ..", "create ../../../up2 ../sub/.."} {
+		if out, _, _ := run(t, line); data(out)["entries"] != 3 {
+			t.Errorf("%s: %+v", line, out)
+		}
+	}
+	if err := os.Chdir("../../.."); err != nil {
+		t.Fatal(err)
 	}
 	for line, code := range map[string]contract.Code{
 		"create new absent/../a.txt":           client.CodeFileNotFound,

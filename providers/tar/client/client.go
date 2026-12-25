@@ -89,7 +89,12 @@ func checkArchive(path string) error {
 	if isCompressed(block[:n]) && !validHeader(block) {
 		return refuse(CompressedArchive, path)
 	}
-	if n < blockSize || !validHeader(block) {
+	info, err := f.Stat()
+	if err != nil {
+		return fileError(err, path, "")
+	}
+	// tar reads an archive that was cut inside its last zeros, but --append then damages it.
+	if n < blockSize || !validHeader(block) || info.Size()%blockSize != 0 {
 		return refuse(InvalidArchive, path)
 	}
 	return nil

@@ -28,6 +28,9 @@ func TestParseRow(t *testing.T) {
 }
 
 func TestLongYear(t *testing.T) {
+	if early, ok := parseRow(`block 0: -rw-r--r-- 0/0 3 500-01-02 00:00:00 "a"`); !ok || early.Modified.Year() != 500 {
+		t.Errorf("%+v %v", early, ok)
+	}
 	got, ok := parseRow(`block 0: -rw-r--r-- 0/0 3 33658-09-27 01:46:39 "a"`)
 	if !ok || got.Modified.Format("2006-01-02T15:04:05Z07:00") != "33658-09-27T01:46:39Z" {
 		t.Errorf("%+v %v", got, ok)
