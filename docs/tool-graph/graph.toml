@@ -1716,20 +1716,27 @@ kind = "cli"
 collections = ["file"]
 evidence = "brew 261; list"
 status = "candidate"
+access = "open"
 
 [tool.f2.install.macos]
 with = "brew"
 command = "brew install f2"
 
+[tool.f2.install.linux]
+with = "go"
+command = "go install github.com/ayoisaiah/f2/v2/cmd/f2@latest"
+
 [tool.rename]
 kind = "cli"
+executable = "perl-rename"
 collections = ["file"]
 evidence = "brew 7,649"
 status = "candidate"
+access = "open"
 
-[tool.rename.install.macos]
-with = "brew"
-command = "brew install rename"
+[tool.rename.install.linux]
+with = "pacman"
+command = "sudo pacman -S perl-rename"
 
 [tool.detox]
 kind = "cli"
@@ -1743,15 +1750,27 @@ command = "sudo pacman -S detox"
 
 [tool.organize-tool]
 kind = "cli"
+executable = "organize"
 collections = ["file"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.organize-tool.install.macos]
+with = "brew"
+command = "brew install organize-tool"
+
+[tool.organize-tool.install.linux]
+with = "uv"
+command = "uv tool install organize-tool"
 
 [tool.czkawka]
 kind = "cli"
+executable = "czkawka_cli"
 collections = ["file"]
 evidence = "brew 6,146"
 status = "candidate"
+access = "open"
 
 [tool.czkawka.install.macos]
 with = "brew"
@@ -1790,6 +1809,11 @@ kind = "cli"
 collections = ["file"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.rmlint.install.macos]
+with = "brew"
+command = "brew install rmlint"
 
 [tool.mat2]
 kind = "cli"
@@ -1810,12 +1834,14 @@ kind = "cli"
 collections = ["file"]
 evidence = "list"
 status = "candidate"
+access = "open"
 
 [tool.croc]
 kind = "cli"
 collections = ["file"]
 evidence = "brew 23,097 (#597)"
 status = "candidate"
+access = "open"
 
 [tool.croc.install.macos]
 with = "brew"
@@ -1827,9 +1853,11 @@ command = "sudo pacman -S croc"
 
 [tool.magic-wormhole]
 kind = "cli"
+executable = "wormhole"
 collections = ["file"]
 evidence = "brew 15,002"
 status = "candidate"
+access = "open"
 
 [tool.magic-wormhole.install.macos]
 with = "brew"
@@ -1844,24 +1872,44 @@ kind = "cli"
 collections = ["file"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.qrcp.install.macos]
+with = "brew"
+command = "brew install qrcp"
+
+[tool.qrcp.install.linux]
+with = "go"
+command = "go install github.com/claudiodangelis/qrcp@latest"
 
 [tool."mdfind and plocate"]
 kind = "os"
 collections = ["file"]
 evidence = "raycast 52,147 (Folder Search)"
 status = "candidate"
+access = "open"
+
+[tool."mdfind and plocate".install.linux]
+with = "pacman"
+command = "sudo pacman -S plocate"
 
 [tool."file and sha256sum"]
 kind = "os"
 collections = ["file"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool."open and xdg-open"]
 kind = "os"
 collections = ["file"]
 evidence = "raycast 16,833 (Open With App)"
 status = "candidate"
+access = "open"
+
+[tool."open and xdg-open".install.linux]
+with = "pacman"
+command = "sudo pacman -S xdg-utils"
 
 [collection.archive]
 label = "Archive"
@@ -1891,16 +1939,27 @@ kind = "cli"
 collections = ["archive"]
 evidence = "brew 56,332 (#328)"
 status = "candidate"
+access = "open"
 
 [tool.unar.install.macos]
 with = "brew"
 command = "brew install unar"
 
+[tool.unar.install.linux]
+with = "pacman"
+command = "sudo pacman -S unarchiver"
+
 [tool."zip and unzip"]
 kind = "cli"
+executable = "zip"
 collections = ["archive"]
 evidence = "brew 41,642 (#399, `unzip`)"
 status = "candidate"
+access = "open"
+
+[tool."zip and unzip".install.linux]
+with = "pacman"
+command = "sudo pacman -S zip unzip"
 
 [tool.unrar]
 kind = "cli"
@@ -1983,12 +2042,22 @@ kind = "cli"
 collections = ["archive"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.xorriso.install.macos]
+with = "brew"
+command = "brew install xorriso"
+
+[tool.xorriso.install.linux]
+with = "pacman"
+command = "sudo pacman -S libisoburn"
 
 [tool.tar]
 kind = "os"
 collections = ["archive"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.disk]
 label = "Disk"
@@ -2030,6 +2099,7 @@ kind = "cli"
 collections = ["disk"]
 evidence = "brew 35,734 (#443)"
 status = "candidate"
+access = "open"
 
 [tool.ncdu.install.macos]
 with = "brew"
@@ -2058,6 +2128,7 @@ kind = "cli"
 collections = ["disk"]
 evidence = "brew 25,045 (#566)"
 status = "candidate"
+access = "open"
 
 [tool.testdisk.install.macos]
 with = "brew"
@@ -2072,6 +2143,11 @@ kind = "cli"
 collections = ["disk"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.ddrescue.install.macos]
+with = "brew"
+command = "brew install ddrescue"
 
 [tool.ddrescue.install.linux]
 with = "pacman"
@@ -2082,12 +2158,18 @@ kind = "os"
 collections = ["disk"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool."diskutil and udisksctl".install.linux]
+with = "pacman"
+command = "sudo pacman -S udisks2"
 
 [tool.hdiutil]
 kind = "os"
 collections = ["disk"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.backup]
 label = "Backup"
@@ -2143,29 +2225,45 @@ command = "sudo pacman -S restic"
 
 [tool.borgbackup]
 kind = "cli"
+executable = "borg"
 collections = ["backup"]
 evidence = "brew 5,046"
 status = "candidate"
+access = "open"
 
 [tool.borgbackup.install.macos]
 with = "brew"
 command = "brew install borgbackup"
+
+[tool.borgbackup.install.linux]
+with = "pacman"
+command = "sudo pacman -S borg"
 
 [tool.kopia]
 kind = "cli"
 collections = ["backup"]
 evidence = "brew 2,397"
 status = "candidate"
+access = "open"
 
 [tool.kopia.install.macos]
 with = "brew"
 command = "brew install kopia"
+
+[tool.kopia.install.linux]
+with = "mise"
+command = "mise use -g kopia"
 
 [tool.duplicity]
 kind = "cli"
 collections = ["backup"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.duplicity.install.macos]
+with = "brew"
+command = "brew install duplicity"
 
 [tool.duplicity.install.linux]
 with = "pacman"
@@ -2176,6 +2274,11 @@ kind = "cli"
 collections = ["backup"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.unison.install.macos]
+with = "brew"
+command = "brew install unison"
 
 [tool.unison.install.linux]
 with = "pacman"
@@ -2210,24 +2313,40 @@ kind = "cli"
 collections = ["backup"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.nextcloudcmd]
 kind = "cli"
 collections = ["backup"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
+
+[tool.nextcloudcmd.install.macos]
+with = "brew"
+command = "brew install --cask nextcloud"
+
+[tool.nextcloudcmd.install.linux]
+with = "pacman"
+command = "sudo pacman -S nextcloud-client"
 
 [tool.b2]
 kind = "cli"
 collections = ["backup"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
+
+[tool.b2.install.macos]
+with = "brew"
+command = "brew install b2-tools"
 
 [tool.tmutil]
 kind = "os"
 collections = ["backup"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.web]
 label = "Web"
@@ -2613,6 +2732,11 @@ kind = "cli"
 collections = ["security"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.veracrypt.install.macos]
+with = "brew"
+command = "brew install --cask veracrypt"
 
 [tool.veracrypt.install.linux]
 with = "pacman"
@@ -2623,12 +2747,15 @@ kind = "cli"
 collections = ["security"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.clamav]
 kind = "cli"
+executable = "clamscan"
 collections = ["security"]
 evidence = "brew 23,181 (#596)"
 status = "candidate"
+access = "open"
 
 [tool.clamav.install.macos]
 with = "brew"
@@ -2654,9 +2781,19 @@ command = "sudo pacman -S bitwarden-cli"
 
 [tool."1Password CLI"]
 kind = "cli"
+executable = "op"
 collections = ["security"]
 evidence = "raycast 276,392 (1Password)"
 status = "candidate"
+access = "paid"
+
+[tool."1Password CLI".install.macos]
+with = "brew"
+command = "brew install --cask 1password-cli"
+
+[tool."1Password CLI".install.linux]
+with = "mise"
+command = "mise use -g 1password-cli"
 
 [tool.pass]
 kind = "cli"
@@ -2691,12 +2828,30 @@ kind = "cli"
 collections = ["security"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.keepassxc-cli.install.macos]
+with = "brew"
+command = "brew install --cask keepassxc"
+
+[tool.keepassxc-cli.install.linux]
+with = "pacman"
+command = "sudo pacman -S keepassxc"
 
 [tool.oathtool]
 kind = "cli"
 collections = ["security"]
 evidence = "unverified; raycast 42,602 (2FA Code Finder)"
 status = "candidate"
+access = "open"
+
+[tool.oathtool.install.macos]
+with = "brew"
+command = "brew install oath-toolkit"
+
+[tool.oathtool.install.linux]
+with = "pacman"
+command = "sudo pacman -S oath-toolkit"
 
 [tool.pwgen]
 kind = "cli"
@@ -2720,6 +2875,7 @@ kind = "os"
 collections = ["security"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.network]
 label = "Network"
@@ -2882,15 +3038,20 @@ kind = "cli"
 collections = ["install"]
 evidence = "raycast 321,525 (Brew)"
 status = "candidate"
+access = "open"
 
 [tool.brew.install.macos]
-command = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+command = "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+
+[tool.brew.install.linux]
+command = "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
 
 [tool.mas]
 kind = "cli"
 collections = ["install"]
 evidence = "brew 119,830 (#157)"
 status = "candidate"
+access = "account"
 
 [tool.mas.install.macos]
 with = "brew"
@@ -2901,6 +3062,7 @@ kind = "cli"
 collections = ["install"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.flatpak.install.linux]
 with = "pacman"
@@ -2939,16 +3101,22 @@ kind = "cli"
 collections = ["install"]
 evidence = "brew 762,416 (#16)"
 status = "candidate"
+access = "open"
 
 [tool.pipx.install.macos]
 with = "brew"
 command = "brew install pipx"
+
+[tool.pipx.install.linux]
+with = "pacman"
+command = "sudo pacman -S python-pipx"
 
 [tool.pnpm]
 kind = "cli"
 collections = ["install"]
 evidence = "brew 622,473 (#26)"
 status = "candidate"
+access = "open"
 
 [tool.pnpm.install.macos]
 with = "brew"
@@ -2977,6 +3145,7 @@ kind = "cli"
 collections = ["install"]
 evidence = "brew 134,904 (#146)"
 status = "candidate"
+access = "open"
 
 [tool.bun.install.macos]
 with = "brew"
@@ -3005,6 +3174,7 @@ kind = "cli"
 collections = ["install"]
 evidence = "brew 332,698 (#56, formula `rust`)"
 status = "candidate"
+access = "open"
 
 [tool.cargo.install.macos]
 with = "brew"
@@ -3019,22 +3189,29 @@ kind = "cli"
 collections = ["install"]
 evidence = "brew 50,992 (#346)"
 status = "candidate"
+access = "open"
 
 [tool.topgrade.install.macos]
 with = "brew"
 command = "brew install topgrade"
+
+[tool.topgrade.install.linux]
+with = "cargo"
+command = "cargo install topgrade"
 
 [tool.pacman]
 kind = "os"
 collections = ["install"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [tool.apt]
 kind = "os"
 collections = ["install"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
 
 [collection.computer]
 label = "Computer"
