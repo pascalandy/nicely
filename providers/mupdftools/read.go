@@ -29,13 +29,21 @@ func listed[T any](call provider.Call, path, key string, items []T, err error, l
 func listPages(ctx context.Context, call provider.Call) contract.Outcome {
 	in := input{Call: call}
 	items, err := newClient().ListPages(ctx, call, in.arg(0), call.Flags["pages"])
+	inherited := 0
+	for _, p := range items {
+		for _, b := range p.Boxes {
+			if b.Inherited {
+				inherited++
+			}
+		}
+	}
 	return listed(call, in.arg(0), "pages", items, err, func(p client.Page) string {
 		var boxes []string
 		for _, b := range p.Boxes {
 			boxes = append(boxes, fmt.Sprintf("%s %g %g %g %g", b.Name, b.Left, b.Bottom, b.Right, b.Top))
 		}
 		return fmt.Sprintf("%d\t%d\t%s", p.Page, p.Rotate, strings.Join(boxes, "\t"))
-	}, nil)
+	}, fields{"inherited_boxes": inherited})
 }
 
 func listResources(ctx context.Context, call provider.Call) contract.Outcome {

@@ -140,6 +140,10 @@ statement = "Rewrites keep the shape of their input. The shared PDF check refuse
 
 [[facts]]
 kind = "inference"
+statement = "mutool pages leaves out the boxes that a page inherits, and mutool info does too. list-pages reads them with a script and marks them."
+
+[[facts]]
+kind = "inference"
 statement = "mutool trim finds no box that a page inherits from the page tree, with -f too. A copy by merge holds the box in each page, and trim then works."
 
 [[facts]]

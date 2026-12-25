@@ -1047,12 +1047,13 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["input", "pages", "count"]
+required = ["input", "pages", "count", "inherited_boxes"]
 
 [commands.result.schema.properties]
 input = { type = "string" }
-pages = { type = "array", items = { type = "object", required = ["page", "rotate", "boxes"], properties = { page = { type = "integer", minimum = 0 }, rotate = { type = "integer" }, boxes = { type = "array", items = { type = "object", required = ["name", "left", "bottom", "right", "top"], properties = { name = { type = "string" }, left = { type = "number" }, bottom = { type = "number" }, right = { type = "number" }, top = { type = "number" } } } } } } }
+pages = { type = "array", items = { type = "object", required = ["page", "rotate", "boxes"], properties = { page = { type = "integer", minimum = 0 }, rotate = { type = "integer" }, boxes = { type = "array", items = { type = "object", required = ["name", "left", "bottom", "right", "top", "inherited"], properties = { name = { type = "string" }, left = { type = "number" }, bottom = { type = "number" }, right = { type = "number" }, top = { type = "number" }, inherited = { type = "boolean" } } } } } } }
 count = { type = "integer", minimum = 0 }
+inherited_boxes = { type = "integer", minimum = 0 }
 
 [[commands]]
 path = "mupdftools list-resources"
