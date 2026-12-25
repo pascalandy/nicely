@@ -146,8 +146,6 @@ args = [
 ]
 flags = [
   { name = "formatstr", value = "format", summary = "qsv.flag.formatstr_2" },
-  { name = "new-column", value = "names", summary = "qsv.flag.new_column_2" },
-  { name = "prefer-dmy", summary = "qsv.flag.prefer_dmy" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -184,18 +182,16 @@ args = [
 ]
 flags = [
   { name = "constant", value = "text", summary = "qsv.flag.constant" },
-  { name = "copy", value = "column", summary = "qsv.flag.copy" },
-  { name = "uuid4", summary = "qsv.flag.uuid4" },
   { name = "hash", value = "columns", summary = "qsv.flag.hash" },
+  { name = "kind", value = "kind", values = ["uuid4", "uuid7"], summary = "qsv.flag.kind" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["constant", "copy", "uuid4", "hash"], max = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
 
 [[commands]]
 path = "qsv fill"
 summary = "qsv.command.fill"
-examples = ["ncly qsv fill name gap.csv out.csv --dry-run"]
+examples = ["ncly qsv fill name gap.csv out.csv id --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -203,10 +199,10 @@ args = [
   { name = "columns", required = true, summary = "qsv.arg.columns" },
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "groupby", summary = "qsv.arg.v_groupby" },
 ]
 flags = [
   { name = "default", value = "text", summary = "qsv.flag.default" },
-  { name = "groupby", value = "columns", summary = "qsv.flag.groupby" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -224,7 +220,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "formatstr", value = "template", summary = "qsv.flag.formatstr_3" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -232,7 +227,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv replace"
 summary = "qsv.command.replace"
-examples = ["ncly qsv replace y Y people.csv out.csv --dry-run"]
+examples = ["ncly qsv replace '[0-9]' Q people.csv out.csv n --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -241,11 +236,10 @@ args = [
   { name = "replacement", required = true, summary = "qsv.arg.replacement" },
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select" },
 ]
 flags = [
-  { name = "ignore-case", summary = "qsv.flag.ignore_case" },
-  { name = "literal", summary = "qsv.flag.literal" },
-  { name = "select", value = "columns", summary = "qsv.flag.select" },
+  { name = "match", value = "kind", values = ["ignore-case", "literal", "exact", "unicode"], summary = "qsv.flag.match" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -266,7 +260,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "mode", value = "mode", values = ["always", "conditional", "s", "S"], summary = "qsv.flag.mode" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -295,8 +288,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "pairwise", summary = "qsv.flag.pairwise" },
-  { name = "no-headers", summary = "qsv.flag.no_headers" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -337,16 +328,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv dedup"
 summary = "qsv.command.dedup"
-examples = ["ncly qsv dedup dup.csv out.csv --dry-run"]
+examples = ["ncly qsv dedup dup.csv out.csv b --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select_2" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_2" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -411,16 +402,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv extdedup"
 summary = "qsv.command.extdedup"
-examples = ["ncly qsv extdedup dup.csv out.csv --dry-run"]
+examples = ["ncly qsv extdedup dup.csv out.csv b --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select_3" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_3" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
@@ -428,16 +419,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 [[commands]]
 path = "qsv extsort"
 summary = "qsv.command.extsort"
-examples = ["ncly qsv extsort people.csv out.csv --dry-run"]
+examples = ["ncly qsv extsort people.csv out.csv name --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select_4" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_4" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
@@ -454,7 +445,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "length", value = "number", type = "integer", summary = "qsv.flag.length" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -489,17 +479,14 @@ args = [
 ]
 flags = [
   { name = "seed", value = "number", type = "integer", summary = "qsv.flag.seed" },
-  { name = "stratified", value = "column", summary = "qsv.flag.stratified" },
-  { name = "weighted", value = "column", summary = "qsv.flag.weighted" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["stratified", "weighted"], max = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
 
 [[commands]]
 path = "qsv search"
 summary = "qsv.command.search"
-examples = ["ncly qsv search al people.csv out.csv --dry-run"]
+examples = ["ncly qsv search 0 people.csv out.csv id --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -507,11 +494,11 @@ args = [
   { name = "pattern", required = true, summary = "qsv.arg.pattern" },
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select" },
 ]
 flags = [
-  { name = "ignore-case", summary = "qsv.flag.ignore_case" },
-  { name = "select", value = "columns", summary = "qsv.flag.select" },
   { name = "invert-match", summary = "qsv.flag.invert_match" },
+  { name = "match", value = "kind", values = ["ignore-case", "literal", "exact", "unicode"], summary = "qsv.flag.match" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -519,7 +506,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv searchset"
 summary = "qsv.command.searchset"
-examples = ["ncly qsv searchset re.txt people.csv out.csv --dry-run"]
+examples = ["ncly qsv searchset re3.txt people.csv out.csv id --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -527,6 +514,7 @@ args = [
   { name = "patterns", required = true, summary = "qsv.arg.patterns" },
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select" },
 ]
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
@@ -551,19 +539,18 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 [[commands]]
 path = "qsv sort"
 summary = "qsv.command.sort"
-examples = ["ncly qsv sort people.csv out.csv --dry-run"]
+examples = ["ncly qsv sort people.csv out.csv name --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "columns", summary = "qsv.arg.v_select_5" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_5" },
-  { name = "numeric", summary = "qsv.flag.numeric" },
   { name = "reverse", summary = "qsv.flag.reverse" },
-  { name = "unique", summary = "qsv.flag.unique" },
+  { name = "compare", value = "kind", values = ["numeric", "natural", "ignore-case", "random"], summary = "qsv.flag.compare" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -669,13 +656,9 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "left", summary = "qsv.flag.left" },
-  { name = "left-anti", summary = "qsv.flag.left_anti" },
-  { name = "full", summary = "qsv.flag.full" },
-  { name = "ignore-case", summary = "qsv.flag.ignore_case" },
+  { name = "type", value = "kind", values = ["left", "left-anti", "left-semi", "right", "right-anti", "right-semi", "full"], summary = "qsv.flag.type" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["left", "left-anti", "full"], max = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
 
 [[commands]]
@@ -710,12 +693,9 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "left", summary = "qsv.flag.left" },
-  { name = "full", summary = "qsv.flag.full" },
-  { name = "sql-filter", value = "sql", summary = "qsv.flag.sql_filter" },
+  { name = "type", value = "kind", values = ["left", "left-anti", "left-semi", "right", "right-anti", "right-semi", "full"], summary = "qsv.flag.type" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["left", "full"], max = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
 
 [[commands]]
@@ -768,8 +748,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "strategy", value = "direction", values = ["backward", "forward", "nearest"], summary = "qsv.flag.strategy" },
-  { name = "tolerance", value = "number", summary = "qsv.flag.tolerance" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -805,7 +783,6 @@ args = [
   { name = "folder", required = true, summary = "qsv.arg.folder" },
 ]
 flags = [
-  { name = "filename", value = "template", summary = "qsv.flag.filename" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
@@ -813,20 +790,18 @@ result = { schema = { type = "object", required = ["folder", "files", "file_coun
 [[commands]]
 path = "qsv split"
 summary = "qsv.command.split"
-examples = ["ncly qsv split people.csv . --size 3 --dry-run"]
+examples = ["ncly qsv split people.csv 3 . --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "size", required = true, type = "integer", summary = "qsv.arg.v_size" },
   { name = "folder", required = true, summary = "qsv.arg.folder" },
 ]
 flags = [
-  { name = "size", value = "rows", type = "integer", summary = "qsv.flag.size" },
-  { name = "chunks", value = "number", type = "integer", summary = "qsv.flag.chunks" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["size", "chunks"], min = 1, max = 1 }]
 result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
 
 [[commands]]
@@ -872,7 +847,6 @@ args = [
   { name = "folder", required = true, summary = "qsv.arg.clean_folder" },
 ]
 flags = [
-  { name = "stale", summary = "qsv.flag.stale" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
 result = { schema = { type = "object", required = ["files", "file_count"], properties = { files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" } } } }
@@ -897,9 +871,6 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "qsv.arg.inputs" },
 ]
-flags = [
-  { name = "union", summary = "qsv.flag.union" },
-]
 result = { schema = { type = "object", required = ["names", "count", "names_length"], properties = { names = { type = "array", items = { type = "string" } }, count = { type = "integer" }, names_length = { type = "integer" } } } }
 
 [[commands]]
@@ -910,9 +881,6 @@ effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
-]
-flags = [
-  { name = "delimiter", value = "character", summary = "qsv.flag.delimiter" },
 ]
 result = { schema = { type = "object", required = ["num_records", "num_fields"], properties = { num_records = { type = "number" }, num_fields = { type = "number" } } } }
 
@@ -930,14 +898,12 @@ result = { schema = { type = "object", required = ["mime", "label", "size"], pro
 [[commands]]
 path = "qsv sortcheck"
 summary = "qsv.command.sortcheck"
-examples = ["ncly qsv sortcheck people.csv --json"]
+examples = ["ncly qsv sortcheck piv.csv g --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
-]
-flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_6" },
+  { name = "columns", summary = "qsv.arg.v_select_6" },
 ]
 result = { schema = { type = "object", required = ["sorted", "record_count", "unsorted_breaks", "dupe_count"], properties = { sorted = { type = "boolean" }, record_count = { type = "number" }, unsorted_breaks = { type = "number" }, dupe_count = { type = "number" } } } }
 
@@ -982,8 +948,6 @@ args = [
 ]
 flags = [
   { name = "out-delimiter", value = "character", summary = "qsv.flag.out_delimiter" },
-  { name = "crlf", summary = "qsv.flag.crlf" },
-  { name = "quote-always", summary = "qsv.flag.quote_always" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
@@ -1000,10 +964,7 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "delimiter", value = "character", summary = "qsv.flag.delimiter_2" },
-  { name = "skip-lines", value = "number", type = "integer", summary = "qsv.flag.skip_lines" },
-  { name = "auto-skip", summary = "qsv.flag.auto_skip" },
-  { name = "trim-fields", summary = "qsv.flag.trim_fields" },
+  { name = "delimiter", value = "character", summary = "qsv.flag.delimiter" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1027,16 +988,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "e
 [[commands]]
 path = "qsv fixedwidth"
 summary = "qsv.command.fixedwidth"
-examples = ["ncly qsv fixedwidth fw.txt out.csv --dry-run"]
+examples = ["ncly qsv fixedwidth fwraw.txt 5,4 out.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "widths", required = true, summary = "qsv.arg.v_widths" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "widths", value = "list", summary = "qsv.flag.widths" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1044,30 +1005,29 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv stats"
 summary = "qsv.command.stats"
-examples = ["ncly qsv stats people.csv --json"]
+examples = ["ncly qsv stats people.csv id,name --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "columns", summary = "qsv.arg.v_select_7" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_7" },
   { name = "everything", summary = "qsv.flag.everything" },
-  { name = "infer-dates", summary = "qsv.flag.infer_dates" },
 ]
 result = { schema = { type = "object", required = ["columns", "rows", "count", "column_count", "text_length"], properties = { columns = { type = "array", items = { type = "string" } }, rows = { type = "array", items = { type = "array", items = { type = "string" } } }, count = { type = "integer" }, column_count = { type = "integer" }, text_length = { type = "integer" } } } }
 
 [[commands]]
 path = "qsv frequency"
 summary = "qsv.command.frequency"
-examples = ["ncly qsv frequency sales.csv --json"]
+examples = ["ncly qsv frequency sales.csv g --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "columns", summary = "qsv.arg.v_select_7" },
 ]
 flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_7" },
   { name = "limit", value = "number", type = "integer", summary = "qsv.flag.limit" },
 ]
 result = { schema = { type = "object", required = ["columns", "rows", "count", "column_count", "text_length"], properties = { columns = { type = "array", items = { type = "string" } }, rows = { type = "array", items = { type = "array", items = { type = "string" } } }, count = { type = "integer" }, column_count = { type = "integer" }, text_length = { type = "integer" } } } }
@@ -1108,14 +1068,12 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv pragmastat"
 summary = "qsv.command.pragmastat"
-examples = ["ncly qsv pragmastat data.csv --json"]
+examples = ["ncly qsv pragmastat data.csv x --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
-]
-flags = [
-  { name = "select", value = "columns", summary = "qsv.flag.select_7" },
+  { name = "columns", summary = "qsv.arg.v_select_7" },
 ]
 result = { schema = { type = "object", required = ["columns", "rows", "count", "column_count", "text_length"], properties = { columns = { type = "array", items = { type = "string" } }, rows = { type = "array", items = { type = "array", items = { type = "string" } } }, count = { type = "integer" }, column_count = { type = "integer" }, text_length = { type = "integer" } } } }
 
@@ -1167,9 +1125,6 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
 ]
-flags = [
-  { name = "add-vocab", value = "list", summary = "qsv.flag.add_vocab" },
-]
 result = { schema = { type = "object", required = ["columns", "rows", "count", "column_count", "text_length"], properties = { columns = { type = "array", items = { type = "string" } }, rows = { type = "array", items = { type = "array", items = { type = "string" } } }, count = { type = "integer" }, column_count = { type = "integer" }, text_length = { type = "integer" } } } }
 
 [[commands]]
@@ -1184,7 +1139,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "add-vocab", value = "list", summary = "qsv.flag.add_vocab" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1205,7 +1159,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "strict-formats", summary = "qsv.flag.strict_formats" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
@@ -1245,16 +1198,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 [[commands]]
 path = "qsv synthesize"
 summary = "qsv.command.synthesize"
-examples = ["ncly qsv synthesize data.csv out.csv --seed 1 --dry-run"]
+examples = ["ncly qsv synthesize data.csv 40 out.csv --seed 1 --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "rows", required = true, type = "integer", summary = "qsv.arg.v_rows" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "rows", value = "number", type = "integer", summary = "qsv.flag.rows" },
   { name = "seed", value = "number", type = "integer", summary = "qsv.flag.seed_2" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
@@ -1288,7 +1241,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "rows", value = "number", type = "integer", summary = "qsv.flag.rows" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count"] } }
@@ -1315,9 +1267,6 @@ args = [
   { name = "sql", required = true, summary = "qsv.arg.sql" },
   { name = "input", required = true, variadic = true, summary = "qsv.arg.inputs" },
 ]
-flags = [
-  { name = "try-parsedates", summary = "qsv.flag.try_parsedates" },
-]
 result = { schema = { type = "object", required = ["columns", "rows", "count", "column_count", "text_length"], properties = { columns = { type = "array", items = { type = "string" } }, rows = { type = "array", items = { type = "array", items = { type = "string" } } }, count = { type = "integer" }, column_count = { type = "integer" }, text_length = { type = "integer" } } } }
 
 [[commands]]
@@ -1329,12 +1278,11 @@ modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "sql", required = true, summary = "qsv.arg.sql" },
-  { name = "format", required = true, values = ["csv", "json", "jsonl", "parquet", "arrow", "avro"], summary = "qsv.arg.v_format" },
+  { name = "format", required = true, summary = "qsv.arg.v_format" },
   { name = "output", required = true, summary = "qsv.arg.out" },
   { name = "input", required = true, variadic = true, summary = "qsv.arg.inputs" },
 ]
 flags = [
-  { name = "compression", value = "codec", values = ["zstd", "lz4", "lz4raw", "gzip", "snappy", "deflate", "uncompressed"], summary = "qsv.flag.compression" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written"] } }
@@ -1358,7 +1306,6 @@ args = [
 ]
 flags = [
   { name = "begin", value = "script", summary = "qsv.flag.begin" },
-  { name = "remap", summary = "qsv.flag.remap" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1420,41 +1367,35 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 [[commands]]
 path = "qsv template"
 summary = "qsv.command.template"
-examples = ["ncly qsv template people.csv out.txt --template '{{name}}={{n}} ' --dry-run"]
+examples = ["ncly qsv template people.csv '{{name}}={{n}} ' out.txt --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "template", required = true, summary = "qsv.arg.v_template" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "template", value = "text", summary = "qsv.flag.template" },
-  { name = "template-file", value = "path", summary = "qsv.flag.template_file" },
-  { name = "globals-json", value = "path", summary = "qsv.flag.globals_json" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["template", "template-file"], min = 1, max = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
 
 [[commands]]
 path = "qsv template files"
 summary = "qsv.command.template_files"
-examples = ["ncly qsv template files people.csv . --template '{{name}}={{n}}' --dry-run"]
+examples = ["ncly qsv template files people.csv '{{name}}={{n}}' . --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "template", required = true, summary = "qsv.arg.v_template" },
   { name = "folder", required = true, summary = "qsv.arg.folder" },
 ]
 flags = [
-  { name = "template", value = "text", summary = "qsv.flag.template" },
-  { name = "template-file", value = "path", summary = "qsv.flag.template_file" },
-  { name = "outfilename", value = "template", summary = "qsv.flag.outfilename" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["template", "template-file"], min = 1, max = 1 }]
 result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
 
 [[commands]]
@@ -1473,7 +1414,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "grand-total", summary = "qsv.flag.grand_total" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1481,18 +1421,18 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv pivotp group"
 summary = "qsv.command.pivotp_group"
-examples = ["ncly qsv pivotp group piv.csv g out.csv --values v --agg sum --dry-run"]
+examples = ["ncly qsv pivotp group piv.csv g v sum out.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "index", required = true, summary = "qsv.arg.v_index_2" },
+  { name = "values", required = true, summary = "qsv.arg.v_values_2" },
+  { name = "agg", required = true, summary = "qsv.arg.v_agg_2" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "values", value = "columns", summary = "qsv.flag.values" },
-  { name = "agg", value = "function", summary = "qsv.flag.agg" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1500,7 +1440,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv timebucketp"
 summary = "qsv.command.timebucketp"
-examples = ["ncly qsv timebucketp sales.csv t 1mo out.csv --dry-run"]
+examples = ["ncly qsv timebucketp sales.csv t 1mo sum:v out.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -1508,12 +1448,10 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "index", required = true, summary = "qsv.arg.v_index_3" },
   { name = "every", required = true, summary = "qsv.arg.v_every" },
+  { name = "agg", required = true, summary = "qsv.arg.v_agg_3" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "by", value = "columns", summary = "qsv.flag.by" },
-  { name = "agg", value = "list", summary = "qsv.flag.agg_2" },
-  { name = "fill-gaps", summary = "qsv.flag.fill_gaps" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1521,7 +1459,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv timebucketp rolling"
 summary = "qsv.command.timebucketp_rolling"
-examples = ["ncly qsv timebucketp rolling sales.csv t 7d out.csv --agg sum:v --dry-run"]
+examples = ["ncly qsv timebucketp rolling sales.csv t 7d sum:v out.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -1529,10 +1467,10 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "index", required = true, summary = "qsv.arg.v_index_3" },
   { name = "period", required = true, summary = "qsv.arg.v_period" },
+  { name = "agg", required = true, summary = "qsv.arg.v_agg_3" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "agg", value = "list", summary = "qsv.flag.agg_2" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1551,7 +1489,6 @@ args = [
 flags = [
   { name = "sheet", value = "sheet", summary = "qsv.flag.sheet" },
   { name = "range", value = "range", summary = "qsv.flag.range" },
-  { name = "date-format", value = "format", summary = "qsv.flag.date_format" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1617,7 +1554,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "ignore-errors", summary = "qsv.flag.ignore_errors" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1757,7 +1693,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "all-strings", summary = "qsv.flag.all_strings" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
@@ -1885,9 +1820,6 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "schema", required = true, summary = "qsv.arg.schema" },
 ]
-flags = [
-  { name = "trim", summary = "qsv.flag.trim" },
-]
 result = { schema = { type = "object", required = ["passed", "invalid_count", "problems"], properties = { passed = { type = "boolean" }, invalid_count = { type = "integer" }, problems = { type = "array", items = { type = "object" } }, count = { type = "integer" } } } }
 
 [[commands]]
@@ -1925,43 +1857,36 @@ summary = "qsv.group.describegpt"
 [[commands]]
 path = "qsv describegpt prepare"
 summary = "qsv.command.describegpt_prepare"
-examples = ["ncly qsv describegpt prepare people.csv out.json --dictionary --dry-run"]
+examples = ["ncly qsv describegpt prepare people.csv dictionary out.json --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "phase", required = true, values = ["dictionary", "description", "tags", "all"], summary = "qsv.arg.phase" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "dictionary", summary = "qsv.flag.dictionary_2" },
-  { name = "description", summary = "qsv.flag.description" },
-  { name = "tags", summary = "qsv.flag.tags" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["dictionary", "description", "tags"], min = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
 
 [[commands]]
 path = "qsv describegpt process"
 summary = "qsv.command.describegpt_process"
-examples = ["ncly qsv describegpt process people.csv resp.json out.md --dictionary --dry-run"]
+examples = ["ncly qsv describegpt process people.csv resp.json dictionary out.md --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "responses", required = true, summary = "qsv.arg.responses" },
+  { name = "phase", required = true, values = ["dictionary", "description", "tags", "all"], summary = "qsv.arg.phase" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "dictionary", summary = "qsv.flag.dictionary_3" },
-  { name = "description", summary = "qsv.flag.description_2" },
-  { name = "tags", summary = "qsv.flag.tags_2" },
-  { name = "format", value = "format", values = ["Markdown", "JSON", "TOON", "JSONSchema"], summary = "qsv.flag.format" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-flag_groups = [{ flags = ["dictionary", "description", "tags"], min = 1 }]
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
 
 [[commands]]
@@ -1996,29 +1921,28 @@ result = { schema = { type = "object", required = ["name", "source", "record_cou
 [[commands]]
 path = "qsv cache list"
 summary = "qsv.command.cache_list"
-examples = ["ncly qsv cache list --json"]
+examples = ["ncly qsv cache list people.csv --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
-flags = [
-  { name = "verify", summary = "qsv.flag.verify" },
-  { name = "source", value = "path", summary = "qsv.flag.source" },
+args = [
+  { name = "source", summary = "qsv.arg.v_source" },
 ]
 result = { schema = { type = "object", required = ["items", "count"], properties = { items = { type = "array", items = { type = "object" } }, count = { type = "integer" } } } }
 
 [[commands]]
 path = "qsv cache fetch"
 summary = "qsv.command.cache_fetch"
-examples = ["ncly qsv cache fetch shop.csv out.csv --source people.csv --dry-run"]
+examples = ["ncly qsv cache fetch people.csv out.csv people.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "name", required = true, summary = "qsv.arg.name" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "source", summary = "qsv.arg.v_source" },
 ]
 flags = [
-  { name = "source", value = "path", summary = "qsv.flag.source" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written"] } }
@@ -2026,12 +1950,14 @@ result = { schema = { type = "object", required = ["output", "bytes_written"] } 
 [[commands]]
 path = "qsv cache clear"
 summary = "qsv.command.cache_clear"
-examples = ["ncly qsv cache clear --force --dry-run"]
+examples = ["ncly qsv cache clear people.csv --force --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
+args = [
+  { name = "source", summary = "qsv.arg.v_source" },
+]
 flags = [
-  { name = "source", value = "path", summary = "qsv.flag.source" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
 result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
@@ -2039,15 +1965,15 @@ result = { schema = { type = "object", required = ["cached", "names_length", "de
 [[commands]]
 path = "qsv cache prune"
 summary = "qsv.command.cache_prune"
-examples = ["ncly qsv cache prune 30d --force --dry-run"]
+examples = ["ncly qsv cache prune 0 people.csv --force --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "age", required = true, summary = "qsv.arg.age" },
+  { name = "source", summary = "qsv.arg.v_source" },
 ]
 flags = [
-  { name = "source", value = "path", summary = "qsv.flag.source" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
 result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
@@ -2055,32 +1981,28 @@ result = { schema = { type = "object", required = ["cached", "names_length", "de
 [[commands]]
 path = "qsv cache ttl"
 summary = "qsv.command.cache_ttl"
-examples = ["ncly qsv cache ttl shop.csv 100 --source people.csv --dry-run"]
+examples = ["ncly qsv cache ttl people.csv 100 people.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "name", required = true, summary = "qsv.arg.name" },
   { name = "seconds", required = true, type = "integer", summary = "qsv.arg.seconds" },
-]
-flags = [
-  { name = "source", value = "path", summary = "qsv.flag.source" },
+  { name = "source", summary = "qsv.arg.v_source" },
 ]
 result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
 
 [[commands]]
 path = "qsv cache policy"
 summary = "qsv.command.cache_policy"
-examples = ["ncly qsv cache policy shop.csv never --source people.csv --dry-run"]
+examples = ["ncly qsv cache policy people.csv never people.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "name", required = true, summary = "qsv.arg.name" },
   { name = "rule", required = true, values = ["on-stale", "always", "never"], summary = "qsv.arg.rule" },
-]
-flags = [
-  { name = "source", value = "path", summary = "qsv.flag.source" },
+  { name = "source", summary = "qsv.arg.v_source" },
 ]
 result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
 
@@ -2139,7 +2061,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "max-charts", value = "number", type = "integer", summary = "qsv.flag.max_charts" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2147,7 +2068,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz bar"
 summary = "qsv.command.viz_bar"
-examples = ["ncly qsv viz bar data.csv g x out.html --agg sum --dry-run"]
+examples = ["ncly qsv viz bar data.csv g x sum out.html --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2155,11 +2076,10 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "x", required = true, summary = "qsv.arg.v_x" },
   { name = "y", required = true, summary = "qsv.arg.v_y" },
+  { name = "agg", required = true, summary = "qsv.arg.v_agg_4" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "agg", value = "function", values = ["sum", "mean", "count", "min", "max"], summary = "qsv.flag.agg_3" },
-  { name = "series", value = "column", summary = "qsv.flag.series" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2167,7 +2087,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz line"
 summary = "qsv.command.viz_line"
-examples = ["ncly qsv viz line data.csv x y out.html --dry-run"]
+examples = ["ncly qsv viz line data.csv x y out.html g --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2176,9 +2096,9 @@ args = [
   { name = "x", required = true, summary = "qsv.arg.v_x" },
   { name = "y", required = true, summary = "qsv.arg.v_y" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "series", summary = "qsv.arg.v_series" },
 ]
 flags = [
-  { name = "series", value = "column", summary = "qsv.flag.series" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2186,7 +2106,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz scatter"
 summary = "qsv.command.viz_scatter"
-examples = ["ncly qsv viz scatter data.csv x y out.html --dry-run"]
+examples = ["ncly qsv viz scatter data.csv x y out.html g --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2195,10 +2115,9 @@ args = [
   { name = "x", required = true, summary = "qsv.arg.v_x" },
   { name = "y", required = true, summary = "qsv.arg.v_y" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "series", summary = "qsv.arg.v_series" },
 ]
 flags = [
-  { name = "series", value = "column", summary = "qsv.flag.series" },
-  { name = "color", value = "column", summary = "qsv.flag.color" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2235,7 +2154,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "bins", value = "number", type = "integer", summary = "qsv.flag.bins" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2243,7 +2161,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz box"
 summary = "qsv.command.viz_box"
-examples = ["ncly qsv viz box data.csv x out.html --dry-run"]
+examples = ["ncly qsv viz box data.csv x out.html g --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2251,9 +2169,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "y", required = true, summary = "qsv.arg.v_y" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "x", summary = "qsv.arg.v_x" },
 ]
 flags = [
-  { name = "x", value = "column", summary = "qsv.flag.x" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2261,7 +2179,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz violin"
 summary = "qsv.command.viz_violin"
-examples = ["ncly qsv viz violin data.csv x out.html --dry-run"]
+examples = ["ncly qsv viz violin data.csv x out.html g --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2269,9 +2187,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "y", required = true, summary = "qsv.arg.v_y" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "x", summary = "qsv.arg.v_x" },
 ]
 flags = [
-  { name = "x", value = "column", summary = "qsv.flag.x" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2279,7 +2197,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz pie"
 summary = "qsv.command.viz_pie"
-examples = ["ncly qsv viz pie data.csv g out.html --dry-run"]
+examples = ["ncly qsv viz pie data.csv g out.html x --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2287,9 +2205,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "x", required = true, summary = "qsv.arg.v_x" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "y", summary = "qsv.arg.v_y" },
 ]
 flags = [
-  { name = "y", value = "column", summary = "qsv.flag.y" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2297,7 +2215,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz funnel"
 summary = "qsv.command.viz_funnel"
-examples = ["ncly qsv viz funnel data.csv g out.html --dry-run"]
+examples = ["ncly qsv viz funnel data.csv g out.html x --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2305,9 +2223,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "x", required = true, summary = "qsv.arg.v_x" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "y", summary = "qsv.arg.v_y" },
 ]
 flags = [
-  { name = "y", value = "column", summary = "qsv.flag.y" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2315,19 +2233,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz heatmap"
 summary = "qsv.command.viz_heatmap"
-examples = ["ncly qsv viz heatmap data.csv out.html --dry-run"]
+examples = ["ncly qsv viz heatmap data.csv out.html x,y --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "cols", summary = "qsv.arg.v_cols" },
 ]
 flags = [
-  { name = "cols", value = "columns", summary = "qsv.flag.cols" },
-  { name = "x", value = "column", summary = "qsv.flag.x" },
-  { name = "y", value = "column", summary = "qsv.flag.y" },
-  { name = "z", value = "column", summary = "qsv.flag.z" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2395,18 +2310,18 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz sankey"
 summary = "qsv.command.viz_sankey"
-examples = ["ncly qsv viz sankey flow.csv s t out.html --dry-run"]
+examples = ["ncly qsv viz sankey flow.csv s t out.html v --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
-  { name = "source", required = true, summary = "qsv.arg.v_source" },
+  { name = "source", required = true, summary = "qsv.arg.v_source_2" },
   { name = "target", required = true, summary = "qsv.arg.v_target" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "value", summary = "qsv.arg.v_value_2" },
 ]
 flags = [
-  { name = "value", value = "column", summary = "qsv.flag.value" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2465,7 +2380,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz treemap"
 summary = "qsv.command.viz_treemap"
-examples = ["ncly qsv viz treemap data.csv g,h out.html --dry-run"]
+examples = ["ncly qsv viz treemap data.csv g,h out.html x --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2473,9 +2388,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "cols", required = true, summary = "qsv.arg.v_cols" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "value", summary = "qsv.arg.v_value_2" },
 ]
 flags = [
-  { name = "value", value = "column", summary = "qsv.flag.value" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2483,7 +2398,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz sunburst"
 summary = "qsv.command.viz_sunburst"
-examples = ["ncly qsv viz sunburst data.csv g,h out.html --dry-run"]
+examples = ["ncly qsv viz sunburst data.csv g,h out.html x --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2491,9 +2406,9 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "cols", required = true, summary = "qsv.arg.v_cols" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "value", summary = "qsv.arg.v_value_2" },
 ]
 flags = [
-  { name = "value", value = "column", summary = "qsv.flag.value" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2501,7 +2416,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz icicle"
 summary = "qsv.command.viz_icicle"
-examples = ["ncly qsv viz icicle data.csv g,h out.html --dry-run"]
+examples = ["ncly qsv viz icicle data.csv g,h out.html x --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
@@ -2509,6 +2424,7 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "cols", required = true, summary = "qsv.arg.v_cols" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "value", summary = "qsv.arg.v_value_2" },
 ]
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
@@ -2518,16 +2434,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz splom"
 summary = "qsv.command.viz_splom"
-examples = ["ncly qsv viz splom data.csv out.html --dry-run"]
+examples = ["ncly qsv viz splom data.csv out.html x,y --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "cols", summary = "qsv.arg.v_cols" },
 ]
 flags = [
-  { name = "cols", value = "columns", summary = "qsv.flag.cols" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2552,16 +2468,16 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz parcoords"
 summary = "qsv.command.viz_parcoords"
-examples = ["ncly qsv viz parcoords data.csv out.html --dry-run"]
+examples = ["ncly qsv viz parcoords data.csv out.html x,y --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "output", required = true, summary = "qsv.arg.out" },
+  { name = "cols", summary = "qsv.arg.v_cols" },
 ]
 flags = [
-  { name = "cols", value = "columns", summary = "qsv.flag.cols" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2580,7 +2496,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "density", summary = "qsv.flag.density" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2599,7 +2514,6 @@ args = [
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "color", value = "column", summary = "qsv.flag.color" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
@@ -2607,17 +2521,17 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 [[commands]]
 path = "qsv viz choropleth"
 summary = "qsv.command.viz_choropleth"
-examples = ["ncly qsv viz choropleth iso.csv iso out.html --dry-run"]
+examples = ["ncly qsv viz choropleth iso.csv iso v out.html --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "locations", required = true, summary = "qsv.arg.v_locations" },
+  { name = "value", required = true, summary = "qsv.arg.v_value_2" },
   { name = "output", required = true, summary = "qsv.arg.out" },
 ]
 flags = [
-  { name = "value", value = "column", summary = "qsv.flag.value" },
   { name = "location-mode", value = "mode", values = ["iso3", "country-names", "usa-states"], summary = "qsv.flag.location_mode" },
   { name = "geojson", value = "path", summary = "qsv.flag.geojson" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },

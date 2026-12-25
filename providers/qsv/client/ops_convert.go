@@ -3,7 +3,7 @@ package client
 var conversions = map[string]Op{
 	"excel": {
 		Call: "excel --quiet $in", Args: "in out", Kind: Excel,
-		Flags: "sheet= range= date-format=",
+		Flags: "sheet= range=",
 	},
 	"excel sheets": {
 		Call: "excel --metadata=j $in", Args: "in", Kind: Document,
@@ -18,7 +18,6 @@ var conversions = map[string]Op{
 	},
 	"jsonl": {
 		Call: "jsonl $in", Args: "in out", Kind: CSV,
-		Flags: "ignore-errors",
 	},
 	"tojsonl": {
 		Call: "tojsonl --quiet $in", Args: "in out", Kind: JSONL,
@@ -48,7 +47,6 @@ var conversions = map[string]Op{
 	},
 	"to parquet": {
 		Call: "to parquet --quiet $dir $in", Args: "in out", Kind: Parquet,
-		Flags: "all-strings",
 	},
 	"to xlsx": {
 		Call: "to xlsx --quiet $out $inputs", Args: "out inputs", Kind: XLSX,

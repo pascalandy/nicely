@@ -9,25 +9,21 @@ var reading = map[string]Op{
 	},
 	"clean": {
 		Call: "clean", Args: "folder", Kind: Clean,
-		Flags: "stale",
 	},
 	"count": {
 		Call: "count --json --width $in", Args: "in", Kind: Document,
 	},
 	"headers": {
 		Call: "headers --just-names $inputs", Args: "inputs", Kind: Names,
-		Flags: "union",
 	},
 	"sniff": {
 		Call: "sniff --json $in", Args: "in", Kind: Document,
-		Flags: "delimiter=",
 	},
 	"sniff mime": {
 		Call: "sniff --json --just-mime $in", Args: "in", Kind: Mime,
 	},
 	"sortcheck": {
-		Call: "sortcheck --json $in", Args: "in", Kind: SortCheck,
-		Flags: "select=",
+		Call: "sortcheck --json --select=$?select $in", Args: "in select", Kind: SortCheck,
 	},
 	"flatten": {
 		Call: "flatten $in", Args: "in", Kind: Plain,
@@ -38,17 +34,16 @@ var reading = map[string]Op{
 	},
 	"fmt": {
 		Call: "fmt $in", Args: "in out", Kind: Text,
-		Flags: "out-delimiter= crlf quote-always",
+		Flags: "out-delimiter=",
 	},
 	"input": {
 		Call: "input $in", Args: "in out", Kind: CSV,
-		Flags: "delimiter= skip-lines= auto-skip trim-fields",
+		Flags: "delimiter=",
 	},
 	"index": {
 		Call: "index $in", Args: "in out", Kind: Index,
 	},
 	"fixedwidth": {
-		Call: "fixedwidth $in", Args: "in out", Kind: CSV,
-		Flags: "widths=",
+		Call: "fixedwidth --widths=$widths $in", Args: "in widths out", Kind: CSV,
 	},
 }

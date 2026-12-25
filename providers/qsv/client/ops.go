@@ -82,11 +82,12 @@ func (k Kind) reads() bool {
 //
 // Call holds the words of qsv. $name is an argument, and an input is a private copy.
 // $@name is a file that qsv reads in place, such as a schema, and $&name is an input that stays in place.
+// $?name is an optional argument.
 //
 // Args names the arguments in the order of the caller. The name inputs takes each remaining word.
 //
 // Flags lists the flags that the operation accepts. A name alone is a switch, name= takes a value, and name@ takes a file.
-// name>word gives the name of qsv when it differs.
+// name* takes a value that is itself a switch of qsv, such as full for --full.
 type Op struct {
 	Call  string
 	Args  string
@@ -103,21 +104,15 @@ type Op struct {
 }
 
 type flag struct {
-	name, word  string
-	value, path bool
+	name                string
+	value, path, choice bool
 }
 
 func (o Op) flags() []flag {
 	var list []flag
 	for _, item := range strings.Fields(o.Flags) {
-		f := flag{}
-		item, f.word, _ = strings.Cut(item, ">")
-		f.name = strings.TrimRight(item, "=@")
-		f.path = strings.HasSuffix(item, "@")
+		f := flag{name: strings.TrimRight(item, "=@*"), path: strings.HasSuffix(item, "@"), choice: strings.HasSuffix(item, "*")}
 		f.value = f.path || strings.HasSuffix(item, "=")
-		if f.word == "" {
-			f.word = f.name
-		}
 		list = append(list, f)
 	}
 	return list
@@ -129,6 +124,7 @@ const (
 	plain use = iota
 	staged
 	inPlace
+	optional
 )
 
 // argument splits a word of Call into the name of its argument and its use.
@@ -139,6 +135,8 @@ func argument(word string) (string, use) {
 		return "", plain
 	case strings.HasPrefix(name, "@"), strings.HasPrefix(name, "&"):
 		return name[1:], inPlace
+	case strings.HasPrefix(name, "?"):
+		return name[1:], optional
 	case name == "in", name == "in1", name == "in2", name == "inputs":
 		return name, staged
 	}
@@ -156,6 +154,7 @@ func (j *job) argv() []string {
 			tail = append(tail, word)
 		case at < 0:
 			head = append(head, word)
+		case kind == optional && j.req.Args[name] == "":
 		case at > 0 && kind == inPlace:
 			head = append(head, word[:at]+platform.FileArg(j.req.Args[name]))
 		case at > 0 && name == "result":
@@ -181,13 +180,15 @@ func (j *job) argv() []string {
 	for _, f := range j.op.flags() {
 		value, set := j.req.Flags[f.name]
 		switch {
-		case !set || !f.value && value != "true":
+		case !set || !f.value && !f.choice && value != "true":
+		case f.choice:
+			head = append(head, "--"+value)
 		case f.path:
-			head = append(head, "--"+f.word+"="+platform.FileArg(value))
+			head = append(head, "--"+f.name+"="+platform.FileArg(value))
 		case f.value:
-			head = append(head, "--"+f.word+"="+value)
+			head = append(head, "--"+f.name+"="+value)
 		default:
-			head = append(head, "--"+f.word)
+			head = append(head, "--"+f.name)
 		}
 	}
 	if strings.HasPrefix(j.op.Call, "extsort ") {

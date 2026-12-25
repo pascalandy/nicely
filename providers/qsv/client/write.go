@@ -72,7 +72,7 @@ func changed(old os.FileInfo, dest string) bool {
 
 // produce runs qsv and returns the private file that holds the result.
 func (j *job) produce() (string, error) {
-	if j.op.Index && j.req.Flags["select"] != "" {
+	if j.op.Index && j.req.Args["select"] != "" {
 		if _, err := j.exec(j.program([]string{"index", "--", j.req.Args["in"]})); err != nil {
 			return "", err
 		}

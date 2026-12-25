@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "f6b598b6b7092c599287e6b0a0618245f45475b610ade82049ff787f86c97df9"
+selection_sha256 = "425ddd6dd2941a41259a59967e8f7f79d6d55018c5570d39a32ed1ae58b692cd"
 
 [[jobs]]
 id = "apply-operations"
@@ -76,7 +76,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "fill"
 source = "fill"
-flags = []
+flags = ["--groupby"]
 class = "command"
 wave = 1
 command = "qsv fill"
@@ -96,7 +96,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "replace"
 source = "replace"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv replace"
@@ -156,7 +156,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "dedup"
 source = "dedup"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv dedup"
@@ -196,7 +196,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "extdedup"
 source = "extdedup"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv extdedup"
@@ -206,7 +206,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "extsort"
 source = "extsort"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv extsort"
@@ -276,7 +276,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sort"
 source = "sort"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv sort"
@@ -416,7 +416,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "split"
 source = "split"
-flags = []
+flags = ["--size"]
 class = "command"
 wave = 1
 command = "qsv split"
@@ -496,7 +496,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "sortcheck"
 source = "sortcheck"
-flags = ["--json"]
+flags = ["--json", "--select"]
 class = "command"
 wave = 1
 command = "qsv sortcheck"
@@ -556,7 +556,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "fixedwidth"
 source = "fixedwidth"
-flags = []
+flags = ["--widths"]
 class = "command"
 wave = 1
 command = "qsv fixedwidth"
@@ -566,7 +566,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "stats"
 source = "stats"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv stats"
@@ -576,7 +576,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "frequency"
 source = "frequency"
-flags = []
+flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv frequency"
@@ -606,7 +606,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "pragmastat"
 source = "pragmastat"
-flags = ["--standalone"]
+flags = ["--standalone", "--select"]
 class = "command"
 wave = 1
 command = "qsv pragmastat"
@@ -696,7 +696,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "synthesize"
 source = "synthesize"
-flags = []
+flags = ["--rows"]
 class = "command"
 wave = 1
 command = "qsv synthesize"
@@ -796,7 +796,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "template"
 source = "template"
-flags = []
+flags = ["--template"]
 class = "command"
 wave = 1
 command = "qsv template"
@@ -836,7 +836,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "timebucketp"
 source = "timebucketp"
-flags = ["--index", "--every"]
+flags = ["--index", "--every", "--agg"]
 class = "command"
 wave = 1
 command = "qsv timebucketp"
@@ -846,7 +846,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "timebucketp-rolling"
 source = "timebucketp"
-flags = ["--rolling", "--index", "--period"]
+flags = ["--rolling", "--index", "--period", "--agg"]
 class = "command"
 wave = 1
 command = "qsv timebucketp rolling"
@@ -1096,7 +1096,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "describegpt-prepare"
 source = "describegpt"
-flags = ["--prepare-context"]
+flags = ["--prepare-context", "--$phase"]
 class = "command"
 wave = 1
 command = "qsv describegpt prepare"
@@ -1106,7 +1106,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "describegpt-process"
 source = "describegpt"
-flags = ["--process-response"]
+flags = ["--process-response", "--$phase"]
 class = "command"
 wave = 1
 command = "qsv describegpt process"
@@ -1236,7 +1236,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-bar"
 source = "viz bar"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--agg"]
 class = "command"
 wave = 1
 command = "qsv viz bar"
@@ -1246,7 +1246,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-line"
 source = "viz line"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--series"]
 class = "command"
 wave = 1
 command = "qsv viz line"
@@ -1256,7 +1256,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-scatter"
 source = "viz scatter"
-flags = ["--x", "--y"]
+flags = ["--x", "--y", "--series"]
 class = "command"
 wave = 1
 command = "qsv viz scatter"
@@ -1286,7 +1286,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-box"
 source = "viz box"
-flags = ["--y"]
+flags = ["--y", "--x"]
 class = "command"
 wave = 1
 command = "qsv viz box"
@@ -1296,7 +1296,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-violin"
 source = "viz violin"
-flags = ["--y"]
+flags = ["--y", "--x"]
 class = "command"
 wave = 1
 command = "qsv viz violin"
@@ -1306,7 +1306,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-pie"
 source = "viz pie"
-flags = ["--x"]
+flags = ["--x", "--y"]
 class = "command"
 wave = 1
 command = "qsv viz pie"
@@ -1316,7 +1316,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-funnel"
 source = "viz funnel"
-flags = ["--x"]
+flags = ["--x", "--y"]
 class = "command"
 wave = 1
 command = "qsv viz funnel"
@@ -1326,7 +1326,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-heatmap"
 source = "viz heatmap"
-flags = []
+flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz heatmap"
@@ -1366,7 +1366,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-sankey"
 source = "viz sankey"
-flags = ["--source", "--target"]
+flags = ["--source", "--target", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz sankey"
@@ -1406,7 +1406,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-treemap"
 source = "viz treemap"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz treemap"
@@ -1416,7 +1416,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-sunburst"
 source = "viz sunburst"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz sunburst"
@@ -1426,7 +1426,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-icicle"
 source = "viz icicle"
-flags = ["--cols"]
+flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz icicle"
@@ -1436,7 +1436,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-splom"
 source = "viz splom"
-flags = []
+flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz splom"
@@ -1456,7 +1456,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-parcoords"
 source = "viz parcoords"
-flags = []
+flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz parcoords"
@@ -1486,7 +1486,7 @@ owner = "claude-opus-5-6"
 [[jobs]]
 id = "viz-choropleth"
 source = "viz choropleth"
-flags = ["--locations"]
+flags = ["--locations", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz choropleth"

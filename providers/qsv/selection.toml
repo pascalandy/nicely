@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "524dd5502081f498f8f75a006c1b6bef744fcb53b528fe31685b5571e988622b"
+inventory_sha256 = "b16dd9997dd894473c14647af5c517293c61559be2622e5249b9171f3284a56d"
 request = "all"
 
 [[waves]]

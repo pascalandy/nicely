@@ -102,7 +102,7 @@ func (j *job) program(args []string) wrap.Program {
 
 // keepsCache reports a call that uses the cache of the caller. A dry run never adds a file to it.
 func (j *job) keepsCache() bool {
-	if j.req.DryRun && j.req.Flags["source"] != "" {
+	if j.req.DryRun && j.req.Args["source"] != "" {
 		return false
 	}
 	return j.op.Kind.cache() || strings.HasPrefix(j.op.Call, "get ")
@@ -147,9 +147,6 @@ func (j *job) clean(text string) string {
 
 // check refuses a bad path before any work, so a run and its dry run agree.
 func (j *job) check() error {
-	if j.req.Flags["tolerance"] != "" && j.req.Flags["strategy"] != "nearest" {
-		return &UsageError{Hint: "tolerance", Detail: j.req.Flags["tolerance"]}
-	}
 	files := j.files()
 	for _, path := range files {
 		if err := checkInput(path); err != nil {
@@ -182,7 +179,7 @@ func (j *job) files() []string {
 	files := slices.Clone(j.req.Inputs)
 	for _, word := range strings.Fields(j.op.Call) {
 		name, kind := argument(word)
-		if kind != plain && j.req.Args[name] != "" {
+		if (kind == staged || kind == inPlace) && j.req.Args[name] != "" {
 			files = append(files, j.req.Args[name])
 		}
 	}
@@ -193,7 +190,7 @@ func (j *job) files() []string {
 	}
 	paths := []string{j.req.Flags["key-file"], j.req.Args["responses"]}
 	if strings.HasPrefix(j.op.Call, "get ") {
-		paths = append(paths, j.req.Flags["source"])
+		paths = append(paths, j.req.Args["source"])
 	}
 	for _, path := range paths {
 		if path != "" {

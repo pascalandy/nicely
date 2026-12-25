@@ -54,7 +54,7 @@ func (j *job) entry(name string) (cached, error) {
 
 // seed puts the file of --source in the cache first.
 func (j *job) seed() error {
-	source := j.req.Flags["source"]
+	source := j.req.Args["source"]
 	if source == "" || j.req.DryRun && j.op.Kind != Any {
 		return nil
 	}
@@ -126,7 +126,7 @@ func (j *job) cacheWrite() (Result, error) {
 	name := j.req.Args["name"]
 	adds := strings.Contains(j.op.Call, "$&in")
 	if j.req.DryRun {
-		if !adds && j.req.Flags["source"] == "" {
+		if !adds && j.req.Args["source"] == "" {
 			if _, err := j.entry(name); err != nil {
 				return Result{}, err
 			}
