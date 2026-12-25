@@ -128,7 +128,7 @@ fct_main() {
 	trap fct_cleanup EXIT
 	fct_setup
 	all="$(wc -l <"${root}/log.all" | tr -d ' ')"
-	position="$(grep -n '^test$' "${root}/log.all" | cut -d: -f1)"
+	position="$(grep -n '^test-go$' "${root}/log.all" | cut -d: -f1)"
 
 	test_case="every check passes"
 	fct_run 0
@@ -139,7 +139,7 @@ fct_main() {
 	grep -qx 'limits --base HEAD' "${root}/log" || fct_fail "limits lost the explicit base"
 
 	test_case="test fails"
-	echo 3 >"${root}/code-test"
+	echo 3 >"${root}/code-test-go"
 	fct_run 3
 	fct_log "${position}"
 
@@ -147,13 +147,13 @@ fct_main() {
 	echo 1 >"${root}/code-gitleaks"
 	fct_run 1 --keep-going
 	fct_log "${all}"
-	fct_said "test             exit 3"
+	fct_said "test-go          exit 3"
 	fct_said "gitleaks         exit 1"
 	fct_said "fmt-check        exit 0"
 	fct_said "2 of ${all} checks failed"
 
 	test_case="every check passes, with --keep-going"
-	rm -f "${root}/code-test" "${root}/code-gitleaks"
+	rm -f "${root}/code-test-go" "${root}/code-gitleaks"
 	fct_run 0 --keep-going
 	fct_log "${all}"
 	fct_said "every check passed"

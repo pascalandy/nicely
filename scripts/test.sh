@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# test.sh runs the tests of just test, whole or by part. Each package runs in one part:
+#
+#   test.sh go [go test flags]      the root module outside race, and the standalone fixture repositories
+#   test.sh race [go test flags]    sdk, internal, and the others whose code starts goroutines, under the race detector
+#   test.sh tools [go test flags]   the tools module outside race
+#   test.sh shell                   the tests of the scripts
+#   test.sh all [go test flags]     every part above
+#
+# It runs on macOS and Linux, with bash 3.2.
+set -Eeuo pipefail
+
+# ./... skips testdata/, so the Go fixture providers are named.
+root_all=(./... ./testdata/providers/...)
+root_race=(./sdk/... ./internal/... ./providers/mpv/... ./providers/transcript/...)
+tools_all=(./cmd/...)
+tools_race=(./cmd/check)
+
+# fct_outside_race <module folder> <all> <race> sets packages to the packages of all that race leaves out.
+fct_outside_race() {
+	local all race package
+	# The patterns hold no space. A failed go list ends the script, because its status is the assignment's.
+	# shellcheck disable=SC2086
+	all="$(go -C "${1}" list ${2})"
+	# shellcheck disable=SC2086
+	race="$(go -C "${1}" list ${3})"
+	packages=()
+	while IFS= read -r package; do
+		grep -qxF -- "${package}" <<<"${race}" || packages+=("${package}")
+	done <<<"${all}"
+	if [[ "${#packages[@]}" == 0 ]]; then
+		echo "test.sh: no package of ${1} is left outside race" >&2
+		exit 1
+	fi
+}
+
+fct_go() {
+	local dir packages
+	fct_outside_race . "${root_all[*]}" "${root_race[*]}"
+	go test "$@" "${packages[@]}"
+	# Their test kit builds ncly, whose source the test cache of the fixture never rechecks.
+	for dir in testdata/providers/standalone testdata/providers/standalone-named; do
+		go -C "${dir}" test -count=1 "$@" ./...
+	done
+}
+
+fct_race() {
+	go test -race "$@" "${root_race[@]}"
+	go -C tools test -race -count=1 "$@" "${tools_race[@]}"
+}
+
+fct_tools() {
+	local packages
+	fct_outside_race tools "${tools_all[*]}" "${tools_race[*]}"
+	# Tools tests read files outside their module and run uncached.
+	go -C tools test -count=1 "$@" "${packages[@]}"
+}
+
+fct_shell() {
+	local name
+	bash scripts/test-hook-env.sh
+	for name in test-parts release-check release-verify check-layers signoff check check-proof preflight scenario install fleet-apply; do
+		bash "scripts/${name}-test.sh"
+	done
+}
+
+fct_main() {
+	local part="${1:-}" git_variable
+	cd "${BASH_SOURCE[0]%/*}/.."
+	# A hook or a caller can export GIT_DIR. Fixture commits must see a normal repository.
+	while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
+	case "${part}" in
+	go | race | tools | shell)
+		shift
+		"fct_${part}" "$@"
+		;;
+	all)
+		shift
+		fct_go "$@"
+		fct_race "$@"
+		fct_tools "$@"
+		fct_shell
+		;;
+	*)
+		echo "usage: test.sh go|race|tools|shell|all [go test flags]" >&2
+		exit 2
+		;;
+	esac
+}
+
+fct_main "$@"
+exit 0

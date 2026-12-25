@@ -83,23 +83,28 @@ verify *args:
 scenario *args:
     @bash scripts/scenario.sh "$@"
 
-# Run the Go tests, the testscript scenarios, and the tests of the scripts
+# Run the Go tests, the testscript scenarios, and the tests of the scripts, each package once
 [group('checks')]
+[positional-arguments]
 test *args:
-    #!/usr/bin/env bash
-    set -Eeuo pipefail
-    # A hook or a caller can export GIT_DIR. Fixture commits must see a normal repository.
-    while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
-    # ./... skips testdata/, so the Go fixture providers are named.
-    go test ./... ./testdata/providers/... {{ args }}
-    # Its test kit builds ncly, whose source the test cache of the fixture never rechecks.
-    for dir in {{ standalone }}; do go -C "$dir" test -count=1 ./... {{ args }}; done
-    # Tools tests read files outside their module and run uncached.
-    (cd tools && go test -count=1 ./cmd/... {{ args }})
-    bash scripts/release-check-test.sh
-    bash scripts/release-verify-test.sh
-    bash scripts/test-hook-env.sh
-    for name in check-layers signoff check check-proof preflight scenario install fleet-apply; do bash "scripts/$name-test.sh"; done
+    @exec bash scripts/test.sh all "$@"
+
+# Run the part of just test for the Go packages outside race, with the scenarios
+[group('checks')]
+[positional-arguments]
+test-go *args:
+    @exec bash scripts/test.sh go "$@"
+
+# Run the part of just test for the tools module outside race
+[group('checks')]
+[positional-arguments]
+test-tools *args:
+    @exec bash scripts/test.sh tools "$@"
+
+# Run the part of just test for the scripts
+[group('checks')]
+test-shell:
+    @exec bash scripts/test.sh shell
 
 # Run the tools tests that read documentation
 [group('checks')]
@@ -120,10 +125,11 @@ verify-models jar="":
 template:
     bash scripts/template-test.sh
 
-# Run the Go tests of sdk and internal under the race detector, without the scenarios
+# Run the part of just test for the packages that start goroutines, under the race detector
 [group('checks')]
-race:
-    go test -race ./sdk/... ./internal/...
+[positional-arguments]
+race *args:
+    @exec bash scripts/test.sh race "$@"
 
 # Check transcript, template and Verify Python with ruff; transcript also gets pyright and pytest
 [group('checks')]

@@ -17,12 +17,13 @@ fct_main() {
 	git -C "${caller}" add sentinel.txt
 	git -C "${caller}" -c core.hooksPath=/dev/null -c commit.gpgsign=false -c user.name=Test -c user.email=test@example.com commit --quiet -m caller
 	cp "${repo_root}/justfile" "${caller}/justfile"
+	cp "${repo_root}/scripts/test.sh" "${caller}/scripts/test.sh"
 	cp "${repo_root}/scripts/release-check-test.sh" "${caller}/scripts/release-check-test.sh"
 	cp "${repo_root}/scripts/release-check.sh" "${caller}/scripts/release-check.sh"
 	# The nested just test runs each line of the recipe, with the stub go below. A script test gets a stub
 	# when it needs the real go, a file that this fixture does not copy, or would run this file again.
-	# The outer just test runs it for real. release-verify-test.sh needs the real go. check-layers-test.sh
-	# and signoff-test.sh copy check-layers.sh and signoff.sh. scenario-test.sh, check-test.sh, check-proof-test.sh,
+	# The outer just test runs it for real. release-verify-test.sh and test-parts-test.sh need the real go.
+	# check-layers-test.sh and signoff-test.sh copy check-layers.sh and signoff.sh. scenario-test.sh, check-test.sh, check-proof-test.sh,
 	# preflight-test.sh, install-test.sh, and fleet-apply-test.sh run scenario.sh, check.sh, check-proof.sh, preflight.sh,
 	# install.sh, and fleet-apply.sh, which this fixture does not copy.
 	# test-hook-env.sh is this file.
@@ -35,11 +36,14 @@ fct_main() {
 	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/check-test.sh"
 	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/check-proof-test.sh"
 	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/preflight-test.sh"
+	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/test-parts-test.sh"
 	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/install-test.sh"
 	printf '#!/usr/bin/env bash\nexit 0\n' >"${caller}/scripts/fleet-apply-test.sh"
 	cat >"${test_dir}/bin/go" <<'SCRIPT'
 #!/usr/bin/env bash
 set -Eeuo pipefail
+# The parts of just test compare two lists of packages. The patterns stand for them here.
+if [[ " $* " == *" list "* ]]; then printf '%s\n' "${@##*list}"; fi
 foreign="$(mktemp -d "${NCLY_HOOK_TEST_WORK}/foreign.XXXXXXXX")"
 cd "${foreign}"
 git -c init.templateDir= init --quiet
