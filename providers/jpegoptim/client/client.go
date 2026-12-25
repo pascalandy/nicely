@@ -171,18 +171,34 @@ func (c Client) probe(ctx context.Context, call provider.Call, r Request, s sour
 			return report{}, err
 		}
 	}
-	args := append([]string{"--csv", "--noaction", "--nofix"}, r.options()...)
-	ended, problem := wrap.Exec(ctx, call, c.program(r.Input, append(args, platform.FileArg(path))))
+	// A lossy decode can count the end marker of a valid image as damage.
+	// So the lossless decode of the same data finds damage for every mode.
+	lossless := r
+	lossless.Quality, lossless.Size, lossless.Retry = "", "", false
+	got, err := c.report(ctx, call, r.Input, path, append([]string{"--nofix"}, lossless.options()...))
+	if err == nil && r.Mode == Compress {
+		got, err = c.report(ctx, call, r.Input, path, r.options())
+	}
+	if err == nil && got.before != int64(s.photo.primary) {
+		return report{}, errReport
+	}
+	return got, err
+}
+
+// report runs jpegoptim without a result file and reads its report of path.
+func (c Client) report(ctx context.Context, call provider.Call, input, path string, options []string) (report, error) {
+	args := append([]string{"--csv", "--noaction"}, options...)
+	ended, problem := wrap.Exec(ctx, call, c.program(input, append(args, platform.FileArg(path))))
 	if problem != nil {
 		return report{}, &WrapError{*problem}
 	}
 	got, rejected, err := readReport(ended.Stdout)
 	switch {
 	case ended.Exit == 1 && rejected:
-		return report{}, &InputError{r.Input}
+		return report{}, &InputError{input}
 	case ended.Exit != 0 || rejected:
 		return report{}, &WrapError{ended.Failed()}
-	case err != nil || got.before != int64(s.photo.primary):
+	case err != nil:
 		return report{}, &WrapError{ended.Malformed()}
 	}
 	return got, nil
@@ -267,7 +283,7 @@ func (c Client) publish(ctx context.Context, call provider.Call, r Request, s so
 			return &WrapError{ended.Malformed()}
 		}
 		res.Optimized = got.optimized
-		return nil
+		return dropSecondEnd(stage, s.photo.trailing)
 	}
 	verify := func(staged io.Reader) error {
 		raw, err := io.ReadAll(staged)

@@ -53,3 +53,15 @@ jpegoptim: unrecognized option '--all-arith'
 exit 1
 $ jpegoptim --csv --noaction link.jpg   (a symlink to photo.jpg)
 exit 0
+$ jpegoptim --csv --noaction --nofix gray.jpg
+gray.jpg,97x61,8bit,N,2668,2453,8.06,optimized
+exit 0
+$ jpegoptim --csv --noaction --nofix --max=50 gray.jpg
+gray.jpg,97x61,8bit,N,,,,,,"error: skipped due to decoding errors"
+exit 1
+$ jpegoptim --csv --noaction --max=50 gray.jpg
+gray.jpg,97x61,8bit,N,2668,985,63.08,optimized
+exit 0
+$ jpegoptim --csv --noaction --max=50 --strip-none gray.jpg
+gray.jpg,97x61,8bit,N,2668,987,63.01,optimized
+exit 0

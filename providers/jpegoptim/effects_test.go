@@ -88,7 +88,11 @@ func TestOptionsReachJpegoptim(t *testing.T) {
 			}
 			raw, _ := os.ReadFile(log)
 			in, _ := filepath.EvalSymlinks(dir + "/" + tc.in)
-			want := "--csv --noaction --nofix " + tc.want + " " + in + "\n--csv --stdout " + tc.want + " " + in + "\n"
+			want := "--csv --noaction --nofix " + tc.want + " " + in + "\n"
+			if tc.command == "compress" {
+				want = "--csv --noaction --nofix " + keepAll + " " + in + "\n--csv --noaction " + tc.want + " " + in + "\n"
+			}
+			want += "--csv --stdout " + tc.want + " " + in + "\n"
 			if string(raw) != want {
 				t.Fatalf("got %q, want %q", raw, want)
 			}

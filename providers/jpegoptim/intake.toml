@@ -73,6 +73,13 @@ read = "the --nofix entry, and the call on truncated.jpg"
 
 [[facts]]
 kind = "sourced"
+statement = "In a lossy mode, --nofix can reject a valid grayscale or 4:4:0 image, because jpegoptim counts its 2-byte end marker as extra data. The provider checks for damage with the lossless decode. A lossy --strip-none result can also hold that marker twice. The provider removes the second one, so its file can be 2 bytes smaller than the estimate."
+source = "sources/jpegoptim-reports.txt"
+revision = "jpegoptim 1.5.7"
+read = "the four calls on gray.jpg"
+
+[[facts]]
+kind = "sourced"
 statement = "Data after the image, such as an HDR gain map, also counts as an error for --nofix. The provider probes a copy that ends at the end marker of the first image."
 source = "sources/jpegoptim-reports.txt"
 revision = "jpegoptim 1.5.7"

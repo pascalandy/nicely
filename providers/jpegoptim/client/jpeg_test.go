@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -72,5 +73,27 @@ func TestOrientationIsBounded(t *testing.T) {
 	}
 	if got := orientation([]byte("II*\x00\xff\xff\xff\xff\x01\x00")); got != 0 {
 		t.Fatalf("offset outside the data: got %d", got)
+	}
+}
+
+func TestDropSecondEnd(t *testing.T) {
+	image, end, extra := fixture(t, "gray.jpg"), []byte{0xFF, 0xD9}, []byte("extra")
+	path := filepath.Join(t.TempDir(), "stage.jpg")
+	for _, tc := range []struct{ in, trailing, want []byte }{
+		{slices.Concat(image, end), nil, image},
+		{slices.Concat(image, end, extra), extra, slices.Concat(image, extra)},
+		{image, nil, image},
+		{slices.Concat(image, extra), extra, slices.Concat(image, extra)},
+		{slices.Concat(image, end, end), nil, slices.Concat(image, end, end)},
+	} {
+		if err := os.WriteFile(path, tc.in, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := dropSecondEnd(path, tc.trailing); err != nil {
+			t.Fatal(err)
+		}
+		if got, _ := os.ReadFile(path); !bytes.Equal(got, tc.want) {
+			t.Fatalf("got %d bytes, want %d", len(got), len(tc.want))
+		}
 	}
 }

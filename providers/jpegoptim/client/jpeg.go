@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"os"
 )
 
 // Kind names the metadata that one JPEG segment holds.
@@ -142,6 +143,21 @@ func scanEnd(raw []byte, i int) int {
 		}
 	}
 	return len(raw)
+}
+
+// dropSecondEnd removes the end marker that a lossy jpegoptim can write twice.
+// The trailing data of the input follows that second marker.
+func dropSecondEnd(path string, trailing []byte) error {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	p, err := parse(raw)
+	if err != nil || !bytes.Equal(p.trailing, append([]byte{0xFF, 0xD9}, trailing...)) {
+		// checkOutput judges every other result.
+		return nil
+	}
+	return os.WriteFile(path, append(raw[:p.primary:p.primary], trailing...), 0o600)
 }
 
 func (p photo) has(kind Kind) bool {
