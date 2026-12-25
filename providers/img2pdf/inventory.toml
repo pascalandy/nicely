@@ -1,0 +1,555 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "img2pdf"
+executable = "img2pdf"
+public_name = "img2pdf"
+version = "0.6.3"
+
+[[sources]]
+id = "img2pdf-help"
+kind = "help"
+revision = "0.6.3"
+location = "sources/img2pdf-help.txt"
+sha256 = "c4459126a785aa88036e613f6b21ac14e9bbb7f9f4b2c5f1e6ede143d215856d"
+items = [
+  "convert",
+  "archive",
+  "convert-pagesize",
+  "convert-imgsize",
+  "convert-border",
+  "convert-fit",
+  "convert-auto-orient",
+  "convert-rotation",
+  "convert-crop-border",
+  "convert-bleed-border",
+  "convert-trim-border",
+  "convert-art-border",
+  "convert-colorspace",
+  "convert-nodate",
+  "convert-first-frame-only",
+  "convert-include-thumbnails",
+  "convert-pillow-limit-break",
+  "convert-title",
+  "convert-author",
+  "convert-creator",
+  "convert-producer",
+  "convert-creationdate",
+  "convert-moddate",
+  "convert-subject",
+  "convert-keywords",
+  "convert-viewer-panes",
+  "convert-viewer-initial-page",
+  "convert-viewer-magnification",
+  "convert-viewer-page-layout",
+  "convert-viewer-fit-window",
+  "convert-viewer-center-window",
+  "convert-viewer-fullscreen",
+  "archive-profile",
+  "archive-pagesize",
+  "archive-imgsize",
+  "archive-border",
+  "archive-fit",
+  "archive-auto-orient",
+  "archive-rotation",
+  "read-file-list",
+  "graphical-window",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "read-file-list"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "graphical-window"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["-o"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "archive"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["--pdfa", "-o"]
+target = "result"
+job = "archive"
+
+[[coverage]]
+id = "convert-pagesize"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pagesize"]
+target = "parameter"
+job = "convert"
+name = "pagesize"
+assertion = "convert-pagesize"
+
+[[coverage]]
+id = "convert-imgsize"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--imgsize"]
+target = "parameter"
+job = "convert"
+name = "imgsize"
+assertion = "convert-imgsize"
+
+[[coverage]]
+id = "convert-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--border"]
+target = "parameter"
+job = "convert"
+name = "border"
+assertion = "convert-border"
+
+[[coverage]]
+id = "convert-fit"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--fit"]
+target = "parameter"
+job = "convert"
+name = "fit"
+assertion = "convert-fit"
+
+[[coverage]]
+id = "convert-auto-orient"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--auto-orient"]
+target = "parameter"
+job = "convert"
+name = "auto-orient"
+assertion = "convert-auto-orient"
+
+[[coverage]]
+id = "convert-rotation"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--rotation"]
+target = "parameter"
+job = "convert"
+name = "rotation"
+assertion = "convert-rotation"
+
+[[coverage]]
+id = "convert-crop-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--crop-border"]
+target = "parameter"
+job = "convert"
+name = "crop-border"
+assertion = "convert-crop-border"
+
+[[coverage]]
+id = "convert-bleed-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--bleed-border"]
+target = "parameter"
+job = "convert"
+name = "bleed-border"
+assertion = "convert-bleed-border"
+
+[[coverage]]
+id = "convert-trim-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--trim-border"]
+target = "parameter"
+job = "convert"
+name = "trim-border"
+assertion = "convert-trim-border"
+
+[[coverage]]
+id = "convert-art-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--art-border"]
+target = "parameter"
+job = "convert"
+name = "art-border"
+assertion = "convert-art-border"
+
+[[coverage]]
+id = "convert-colorspace"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--colorspace"]
+target = "parameter"
+job = "convert"
+name = "colorspace"
+assertion = "convert-colorspace"
+
+[[coverage]]
+id = "convert-nodate"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--nodate"]
+target = "parameter"
+job = "convert"
+name = "nodate"
+assertion = "convert-nodate"
+
+[[coverage]]
+id = "convert-first-frame-only"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--first-frame-only"]
+target = "parameter"
+job = "convert"
+name = "first-frame-only"
+assertion = "convert-first-frame-only"
+
+[[coverage]]
+id = "convert-include-thumbnails"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--include-thumbnails"]
+target = "parameter"
+job = "convert"
+name = "include-thumbnails"
+assertion = "convert-include-thumbnails"
+
+[[coverage]]
+id = "convert-pillow-limit-break"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pillow-limit-break"]
+target = "parameter"
+job = "convert"
+name = "pillow-limit-break"
+assertion = "convert-pillow-limit-break"
+
+[[coverage]]
+id = "convert-title"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--title"]
+target = "parameter"
+job = "convert"
+name = "title"
+assertion = "convert-title"
+
+[[coverage]]
+id = "convert-author"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--author"]
+target = "parameter"
+job = "convert"
+name = "author"
+assertion = "convert-author"
+
+[[coverage]]
+id = "convert-creator"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--creator"]
+target = "parameter"
+job = "convert"
+name = "creator"
+assertion = "convert-creator"
+
+[[coverage]]
+id = "convert-producer"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--producer"]
+target = "parameter"
+job = "convert"
+name = "producer"
+assertion = "convert-producer"
+
+[[coverage]]
+id = "convert-creationdate"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--creationdate"]
+target = "parameter"
+job = "convert"
+name = "creationdate"
+assertion = "convert-creationdate"
+
+[[coverage]]
+id = "convert-moddate"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--moddate"]
+target = "parameter"
+job = "convert"
+name = "moddate"
+assertion = "convert-moddate"
+
+[[coverage]]
+id = "convert-subject"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--subject"]
+target = "parameter"
+job = "convert"
+name = "subject"
+assertion = "convert-subject"
+
+[[coverage]]
+id = "convert-keywords"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--keywords"]
+target = "parameter"
+job = "convert"
+name = "keywords"
+assertion = "convert-keywords"
+
+[[coverage]]
+id = "convert-viewer-panes"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-panes"]
+target = "parameter"
+job = "convert"
+name = "viewer-panes"
+assertion = "convert-viewer-panes"
+
+[[coverage]]
+id = "convert-viewer-initial-page"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-initial-page"]
+target = "parameter"
+job = "convert"
+name = "viewer-initial-page"
+assertion = "convert-viewer-initial-page"
+
+[[coverage]]
+id = "convert-viewer-magnification"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-magnification"]
+target = "parameter"
+job = "convert"
+name = "viewer-magnification"
+assertion = "convert-viewer-magnification"
+
+[[coverage]]
+id = "convert-viewer-page-layout"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-page-layout"]
+target = "parameter"
+job = "convert"
+name = "viewer-page-layout"
+assertion = "convert-viewer-page-layout"
+
+[[coverage]]
+id = "convert-viewer-fit-window"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-fit-window"]
+target = "parameter"
+job = "convert"
+name = "viewer-fit-window"
+assertion = "convert-viewer-fit-window"
+
+[[coverage]]
+id = "convert-viewer-center-window"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-center-window"]
+target = "parameter"
+job = "convert"
+name = "viewer-center-window"
+assertion = "convert-viewer-center-window"
+
+[[coverage]]
+id = "convert-viewer-fullscreen"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--viewer-fullscreen"]
+target = "parameter"
+job = "convert"
+name = "viewer-fullscreen"
+assertion = "convert-viewer-fullscreen"
+
+[[coverage]]
+id = "archive-profile"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa"]
+target = "parameter"
+job = "archive"
+name = "profile"
+assertion = "archive-profile"
+
+[[coverage]]
+id = "archive-pagesize"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--pagesize"]
+target = "parameter"
+job = "archive"
+name = "pagesize"
+assertion = "archive-pagesize"
+
+[[coverage]]
+id = "archive-imgsize"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--imgsize"]
+target = "parameter"
+job = "archive"
+name = "imgsize"
+assertion = "archive-imgsize"
+
+[[coverage]]
+id = "archive-border"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--border"]
+target = "parameter"
+job = "archive"
+name = "border"
+assertion = "archive-border"
+
+[[coverage]]
+id = "archive-fit"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--fit"]
+target = "parameter"
+job = "archive"
+name = "fit"
+assertion = "archive-fit"
+
+[[coverage]]
+id = "archive-auto-orient"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--auto-orient"]
+target = "parameter"
+job = "archive"
+name = "auto-orient"
+assertion = "archive-auto-orient"
+
+[[coverage]]
+id = "archive-rotation"
+source_id = "img2pdf-help"
+kind = "flag"
+source = "img2pdf"
+flags = ["--pdfa", "--rotation"]
+target = "parameter"
+job = "archive"
+name = "rotation"
+assertion = "archive-rotation"
+
+[[coverage]]
+id = "read-file-list"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["--from-file"]
+target = "exclusion"
+job = "read-file-list"
+
+[[coverage]]
+id = "graphical-window"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["--gui"]
+target = "exclusion"
+job = "graphical-window"
+
+[[coverage]]
+id = "show-help"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "img2pdf-help"
+kind = "operation"
+source = "img2pdf"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

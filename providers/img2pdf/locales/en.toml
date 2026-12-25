@@ -1,0 +1,285 @@
+# English catalog for ncly img2pdf.
+
+["img2pdf.summary"]
+description = "One-line summary of the img2pdf provider"
+other = "Put images on the pages of a PDF without quality loss"
+
+["img2pdf.convert"]
+description = "Summary of img2pdf convert"
+other = "Put each image on its own page of one PDF"
+
+["img2pdf.archive"]
+description = "Summary of img2pdf archive"
+other = "Put each image on its own page of a PDF/A-1b document for long storage"
+
+["img2pdf.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the PDF to write, which ends in .pdf"
+
+["img2pdf.arg.input"]
+description = "Summary of the input argument"
+other = "Paths of the images, in the order of the pages"
+
+["img2pdf.flag.pagesize"]
+description = "Summary of --pagesize"
+other = "Size of each page before its rotation, such as A4, Letter^T, 21cmx29.7cm, or 100mm for the width alone"
+
+["img2pdf.flag.imgsize"]
+description = "Summary of --imgsize"
+other = "Size of each image on its page, such as 10cmx15cm, 300dpi, or 50%"
+
+["img2pdf.flag.border"]
+description = "Summary of --border"
+other = "Smallest space between the image and the page edge, such as 1cm, or 2cm:2.5cm for top and bottom, then left and right"
+
+["img2pdf.flag.fit"]
+description = "Summary of --fit"
+other = "How an image fills the size that you give"
+
+["img2pdf.flag.auto-orient"]
+description = "Summary of --auto-orient"
+other = "Turn each page of --pagesize to the orientation of its image"
+
+["img2pdf.flag.rotation"]
+description = "Summary of --rotation"
+other = "Clockwise rotation of the images, or how to use their EXIF orientation"
+
+["img2pdf.flag.crop-border"]
+description = "Summary of --crop-border"
+other = "Space between the page edge and the crop box, such as 5mm"
+
+["img2pdf.flag.bleed-border"]
+description = "Summary of --bleed-border"
+other = "Space between the page edge and the bleed box, such as 3mm"
+
+["img2pdf.flag.trim-border"]
+description = "Summary of --trim-border"
+other = "Space between the page edge and the trim box, such as 3mm"
+
+["img2pdf.flag.art-border"]
+description = "Summary of --art-border"
+other = "Space between the page edge and the art box, such as 3mm"
+
+["img2pdf.flag.colorspace"]
+description = "Summary of --colorspace"
+other = "Colorspace to declare when the one of the image is wrong or missing"
+
+["img2pdf.flag.nodate"]
+description = "Summary of --nodate"
+other = "Leave the current time out of the PDF, so the same images give the same file"
+
+["img2pdf.flag.first-frame-only"]
+description = "Summary of --first-frame-only"
+other = "Use only the first frame of an animation or a multipage TIFF image"
+
+["img2pdf.flag.include-thumbnails"]
+description = "Summary of --include-thumbnails"
+other = "Give each thumbnail inside an MPO photo its own page"
+
+["img2pdf.flag.pillow-limit-break"]
+description = "Summary of --pillow-limit-break"
+other = "Accept an image of more than 178956970 pixels from a source that you trust"
+
+["img2pdf.flag.title"]
+description = "Summary of --title"
+other = "Title of the PDF"
+
+["img2pdf.flag.author"]
+description = "Summary of --author"
+other = "Author of the PDF"
+
+["img2pdf.flag.creator"]
+description = "Summary of --creator"
+other = "Program that made the original document"
+
+["img2pdf.flag.producer"]
+description = "Summary of --producer"
+other = "Program that made the PDF, in place of img2pdf"
+
+["img2pdf.flag.creationdate"]
+description = "Summary of --creationdate"
+other = "Creation date in UTC, as YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS"
+
+["img2pdf.flag.moddate"]
+description = "Summary of --moddate"
+other = "Modification date in UTC, as YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS"
+
+["img2pdf.flag.subject"]
+description = "Summary of --subject"
+other = "Subject of the PDF"
+
+["img2pdf.flag.keywords"]
+description = "Summary of --keywords"
+other = "Keywords of the PDF, separated by commas"
+
+["img2pdf.flag.viewer-panes"]
+description = "Summary of --viewer-panes"
+other = "Side pane that a PDF viewer opens"
+
+["img2pdf.flag.viewer-initial-page"]
+description = "Summary of --viewer-initial-page"
+other = "Page that a PDF viewer shows first, up to the number of input files"
+
+["img2pdf.flag.viewer-magnification"]
+description = "Summary of --viewer-magnification"
+other = "Zoom that a PDF viewer starts with: fit, fith, fitbh, or a factor such as 1.5"
+
+["img2pdf.flag.viewer-page-layout"]
+description = "Summary of --viewer-page-layout"
+other = "Page layout that a PDF viewer starts with"
+
+["img2pdf.flag.viewer-fit-window"]
+description = "Summary of --viewer-fit-window"
+other = "Ask a PDF viewer to fit its window to the page"
+
+["img2pdf.flag.viewer-center-window"]
+description = "Summary of --viewer-center-window"
+other = "Ask a PDF viewer to center its window"
+
+["img2pdf.flag.viewer-fullscreen"]
+description = "Summary of --viewer-fullscreen"
+other = "Ask a PDF viewer to open in full screen"
+
+["img2pdf.flag.profile"]
+description = "Summary of --profile"
+other = "RGB output profile of ICC version 2, such as the sRGB profile of the system"
+
+["img2pdf.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["img2pdf.text.done"]
+description = "Human output after the PDF is written. Total is the number of pages"
+other = "Wrote {{.Output}}. Pages: {{.Total}}. First page: {{.Width}} x {{.Height}} pt."
+
+["img2pdf.text.plan"]
+description = "Human output of a dry run. Total is the number of pages"
+other = "Would write {{.Output}}. Pages: {{.Total}}. First page: {{.Width}} x {{.Height}} pt."
+
+["img2pdf.error.image"]
+description = "Error for an image that cannot go into a PDF"
+other = "Cannot use the image {{.Path}}."
+
+["img2pdf.hint.image.read"]
+description = "Hint for a damaged or unknown image"
+other = "Give a complete image, such as a JPEG, PNG, TIFF, GIF, WebP, or JPEG 2000 file. If the file is cut, copy or download it again."
+
+["img2pdf.hint.image.animated"]
+description = "Hint for an animated PNG image"
+other = "img2pdf reads only the first frame of an animated PNG image. Add --first-frame-only to accept that."
+
+["img2pdf.hint.image.rotation"]
+description = "Hint for a wrong EXIF orientation"
+other = "The photo holds a wrong EXIF orientation. Add --rotation ifvalid to ignore it."
+
+["img2pdf.hint.image.depth"]
+description = "Hint for a TIFF image of 16 bits per channel"
+other = "img2pdf stores 16 bits per channel only from a PNG image. Convert the image to PNG first."
+
+["img2pdf.hint.image.limit"]
+description = "Hint for a huge image"
+other = "The image has more than 178956970 pixels. If you trust its source, use ncly img2pdf convert with --pillow-limit-break."
+
+["img2pdf.error.archive"]
+description = "Error for a page that PDF/A-1b refuses"
+other = "PDF/A-1b does not allow the image on page {{.Page}}."
+
+["img2pdf.hint.archive.transparent"]
+description = "Hint for a page with a transparent image"
+other = "Remove the transparency of the image, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.hint.archive.jpeg2000"]
+description = "Hint for a page with a JPEG 2000 image"
+other = "Convert the JPEG 2000 image to PNG or JPEG, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.hint.archive.depth"]
+description = "Hint for a page with an image of 16 bits per channel"
+other = "Convert the image to 8 bits per channel, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.hint.archive.cmyk"]
+description = "Hint for a page with a CMYK image"
+other = "Convert the image to RGB, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.hint.archive.profile"]
+description = "Hint for a page with a color profile of ICC version 4"
+other = "Convert the colors of the image to a profile of ICC version 2, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.hint.archive.size"]
+description = "Hint for a page with a side over 200 inches"
+other = "Give a smaller --pagesize or --imgsize, or use ncly img2pdf convert for a plain PDF."
+
+["img2pdf.error.conflict"]
+description = "Error when the output changed during the publication"
+other = "The output {{.Path}} changed during the run."
+
+["img2pdf.hint.conflict"]
+description = "Hint when the output changed during the publication"
+other = "Look at the output, then run the command again when no other program writes it."
+
+["img2pdf.error.invalid"]
+description = "Error for a refused argument. Detail says what is wrong"
+other = "Invalid argument: {{.Detail}}."
+
+["img2pdf.hint.input"]
+description = "Hint for a missing or unreadable input"
+other = "Give the path of a regular file that you can read."
+
+["img2pdf.hint.extension"]
+description = "Hint for an output without .pdf"
+other = "Give the output first, with a name that ends in .pdf, then the images."
+
+["img2pdf.hint.output"]
+description = "Hint for a bad output path"
+other = "Give a new file in an existing folder, and never an input or the profile."
+
+["img2pdf.hint.empty"]
+description = "Hint for a flag with an empty value"
+other = "Give the flag a value, or leave it out."
+
+["img2pdf.hint.pagesize"]
+description = "Hint for a bad page size"
+other = "Give a paper name such as A4 or Letter^T, or lengths above 0 in pt, cm, mm, or in, such as 21cmx29.7cm."
+
+["img2pdf.hint.imgsize"]
+description = "Hint for a bad image size"
+other = "Give lengths above 0 in pt, cm, mm, or in, a resolution such as 300dpi, or a percentage such as 50%."
+
+["img2pdf.hint.border"]
+description = "Hint for a bad border"
+other = "Give one length such as 1cm, or two such as 2cm:1cm, below half of the page."
+
+["img2pdf.hint.text"]
+description = "Hint for a bad text"
+other = "Give a text on one line, in UTF-8."
+
+["img2pdf.hint.date"]
+description = "Hint for a bad date"
+other = "Give a date such as 2026-01-31, 2026-01-31T14:30, or 2026-01-31T14:30:00, in UTC."
+
+["img2pdf.hint.page"]
+description = "Hint for a bad first page"
+other = "Give a page number from 1 to the number of input files."
+
+["img2pdf.hint.magnification"]
+description = "Hint for a bad zoom"
+other = "Give fit, fith, fitbh, or a factor from 0.01 to 100."
+
+["img2pdf.hint.colorspace"]
+description = "Hint for a colorspace that does not fit an image"
+other = "Leave --colorspace out, or name the colorspace that the image really has."
+
+["img2pdf.hint.oversize"]
+description = "Hint for a page box on a huge page"
+other = "Give a smaller page, or leave out the crop, bleed, trim, and art borders."
+
+["img2pdf.hint.profile"]
+description = "Hint for a bad ICC profile"
+other = "Give an sRGB profile of ICC version 2, such as /usr/share/color/icc/colord/sRGB.icc."
+
+["img2pdf.error.runtime"]
+description = "Error for an unknown failure"
+other = "img2pdf did not make a correct PDF."
+
+["img2pdf.hint.runtime"]
+description = "Hint for an unknown failure"
+other = "Check the free space of the output folder, and try the images one by one."

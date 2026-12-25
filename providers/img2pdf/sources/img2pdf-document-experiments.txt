@@ -1,0 +1,54 @@
+Experiments with img2pdf 0.6.3 on small files made for this record. Each call starts with
+img2pdf --engine=internal --output=x.pdf. /Box stands for /MediaBox, /Device... for its colorspace, and one page has no /Count. The PDF facts are lines of the file, without most dates. qpdf --check
+exits 0 unless a line says otherwise.
+## Metadata and viewer
+$ --nodate --title=a(b)\c --keywords=x,y wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Keywords (x,y);/Box [ 0 0 40 20 ];/Title (a\(b\)\\c);40 0 0 20 0 0 cm;
+With TZ=Asia/Tokyo:
+$ --creationdate=2020-01-02T03:04:05 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/CreationDate (D:20200101180405Z);/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+With TZ=UTC:
+$ --creationdate=2020-01-02T03:04:05 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/CreationDate (D:20200102030405Z);/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --creationdate=yesterday wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/CreationDate (D:20261224171644Z);/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --viewer-panes=thumbs --viewer-page-layout=single --viewer-fit-window --viewer-center-window wide.png
+exit 0, PDF 1.3;/CenterWindow true;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/FitWindow true;/Box [ 0 0 40 20 ];/NonFullScreenPageMode /UseThumbs;/PageLayout /SinglePage;/PageMode /UseThumbs;40 0 0 20 0 0 cm;
+$ --viewer-fullscreen wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/NonFullScreenPageMode /UseNone;/PageMode /FullScreen;40 0 0 20 0 0 cm;
+$ --viewer-initial-page=2 wide.png photo.jpg
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Count 2;/Filter /DCTDecode;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/OpenAction [ 7 0 R /XYZ null null 0 ];40 0 0 20 0 0 cm;
+$ --viewer-initial-page=2 three.tif
+exit 1
+stderr: NameError: name 'parser' is not defined. Did you mean: 'parse'?
+$ --viewer-magnification=fit wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/OpenAction [ 4 0 R /Fit ];40 0 0 20 0 0 cm;
+$ --viewer-magnification=fith wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/OpenAction [ 4 0 R /FitH 40 ];40 0 0 20 0 0 cm;
+$ --viewer-magnification=fitbh wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/OpenAction [ 4 0 R /FitBH 20 ];40 0 0 20 0 0 cm;
+$ --viewer-magnification=1.5 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/OpenAction [ 4 0 R /XYZ null null 1.5 ];40 0 0 20 0 0 cm;
+## PDF/A
+$ --pdfa=srgb.icc wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/S /GTS_PDFA1;40 0 0 20 0 0 cm;
+$ --pdfa=srgb.icc alpha.png
+exit 0
+stderr: Image contains an alpha channel. Computing a separate soft mask (/SMask) image to store transparency in PDF.
+pdf: %PDF-1.4;/DeviceGray;/DeviceRGB;/Colors 1;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/S /GTS_PDFA1;/SMask 7 0 R;40 0 0 20 0 0 cm;
+$ --pdfa=srgb.icc gray.jp2
+exit 0, PDF 1.5;/DeviceGray;/Filter /FlateDecode;/Filter /JPXDecode;/Box [ 0 0 30 15 ];/S /GTS_PDFA1;30 0 0 15 0 0 cm;
+$ --pdfa=srgb.icc deep.png
+exit 0, PDF 1.3;/BitsPerComponent 16;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 6.75 6.75 ];/S /GTS_PDFA1;6.7500 0 0 6.7500 0 0 cm;
+$ --pdfa=srgb.icc cmyk.jpg
+exit 0, PDF 1.3;/DeviceCMYK;/Filter /DCTDecode;/Filter /FlateDecode;/Box [ 0 0 12 6 ];/S /GTS_PDFA1;12 0 0 6 0 0 cm;
+$ --pdfa=srgb.icc long.png
+exit 0, PDF 1.6;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 1500 0.75 ];/S /GTS_PDFA1;/UserUnit 10;1500 0 0 0.7500 0 0 cm;
+$ --pdfa=v4.icc wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/S /GTS_PDFA1;40 0 0 20 0 0 cm;
+$ --pdfa=wide.png wide.png
+exit 2
+stderr: img2pdf: error: argument --pdfa: "wide.png" is not an ICC profile
+$ --pdfa -- wide.png
+exit 1
+stderr: FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/color/icc/sRGB.icc'

@@ -1,0 +1,100 @@
+# Intake record for img2pdf 0.6.3.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package img2pdf installs one executable, img2pdf, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/img2pdf-help.txt"
+revision = "0.6.3"
+read = "the usage and the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: img2pdf puts each input image on its own page of one PDF. --pdfa writes a PDF/A-1b document instead, with an ICC profile. --from-file gives the same document from a list of paths, --gui opens a window, and --help and --version are upkeep."
+source = "sources/img2pdf-help.txt"
+revision = "0.6.3"
+read = "the description, the positional arguments, the options, and the general output arguments"
+
+[[facts]]
+kind = "sourced"
+statement = "Images: JPEG and JPEG 2000 data goes into the PDF unchanged. Other images are stored without loss. A transparent image gets a soft mask. A multi-frame image gives one page per frame, and the thumbnails of an MPO file give no page unless --include-thumbnails is set."
+source = "sources/img2pdf-help.txt and sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the description, --first-frame-only, --include-thumbnails, and the part Images"
+
+[[facts]]
+kind = "sourced"
+statement = "Lengths take pt, cm, mm, in, or no unit for points. An image size also takes dpi and %. A size is WxH, W, Wx, xH, or a paper name, with ^T to swap the sides. A border is one length, or two for top and bottom, then left and right."
+source = "sources/img2pdf-help.txt"
+revision = "0.6.3"
+read = "the image and page size and layout arguments, and the paper sizes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a truncated JPEG or JPEG 2000 image, and a GIF animation that ends between two frames, give a damaged or shorter PDF with exit 0. The provider reads each JPEG, JPEG 2000, and GIF input to its end marker first."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the part Damaged images: cut.jpg, cut.jp2, and cut.gif"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an animated PNG gives its first frame only, with exit 0. The provider asks for --first-frame-only."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the part Images: moving.png"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a forced colorspace that the stored image does not have gives a wrong page with exit 0. The provider compares the color channels of each stored image with the colorspace that the PDF declares."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the part Forced colorspace: photo.jpg and wide.png with L, gray.jp2 with RGB, and wide.png with CMYK"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: --pdfa exits 0 for images that PDF/A-1b refuses: transparency, JPEG 2000, 16 bits per channel, and CMYK colors beside an RGB profile. It also takes an ICC profile of version 4, and always calls the profile sRGB with three channels. The provider refuses each case."
+source = "sources/img2pdf-document-experiments.txt"
+revision = "0.6.3"
+read = "the part PDF/A"
+
+[[facts]]
+kind = "sourced"
+statement = "The default profile of --pdfa is a fixed system path. When it is missing, img2pdf stops with a traceback, so the provider requires the profile."
+source = "sources/img2pdf-help.txt and sources/img2pdf-document-experiments.txt"
+revision = "0.6.3"
+read = "--pdfa, and the last call of the part PDF/A"
+
+[[facts]]
+kind = "sourced"
+statement = "A date without a zone is read in the zone of the machine, although the help says UTC. Free text such as yesterday is accepted too. The provider sets TZ=UTC and takes only the three documented forms."
+source = "sources/img2pdf-help.txt and sources/img2pdf-document-experiments.txt"
+revision = "0.6.3"
+read = "--creationdate, and the calls with TZ"
+
+[[facts]]
+kind = "sourced"
+statement = "A page side over 14400 points uses a user unit of 10, and the crop, bleed, trim, and art borders do not follow it. The provider refuses a border box on such a page."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the part Layout: --pagesize=20000x20000 alone, and with --crop-border=100"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 for a PDF, 2 for a refused argument, and 1 with one line that starts with error: for an image or a layout that fails. That line names no file, so the provider tries the images one by one to name the bad one."
+source = "sources/img2pdf-experiments.txt"
+revision = "0.6.3"
+read = "the refused calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider always uses --engine internal, whose plain file it can read back and verify. --engine, --verbose, and the short form -o take no part in the result, so they have no row. Reading an image from standard input gives the same document as a file, so it has no command."
+source = "sources/img2pdf-help.txt"
+revision = "0.6.3"
+read = "--engine, --verbose, --output, and infile"
+
+[[facts]]
+kind = "inference"
+statement = "The PDF/A documents were not checked with a full PDF/A validator such as veraPDF, because none was available. The checks follow the PDF/A-1b rules on transparency, filters, bit depth, output intent, and the PDF version."
+
+[[experiments]]
+command = "LC_ALL=C img2pdf --engine=internal --output=x.pdf <arguments>"
+result = "sources/img2pdf-experiments.txt and sources/img2pdf-document-experiments.txt hold each call, its exit, its stderr, and the facts of its PDF"

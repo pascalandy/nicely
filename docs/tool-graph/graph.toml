@@ -836,7 +836,9 @@ command = "brew install ocrmypdf"
 kind = "cli"
 collections = ["pdf"]
 evidence = "brew 4,171"
-status = "candidate"
+status = "distilled"
+provider = "img2pdf"
+access = "open"
 
 [tool.img2pdf.install.macos]
 with = "brew"

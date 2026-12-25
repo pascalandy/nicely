@@ -1,0 +1,140 @@
+Experiments with img2pdf 0.6.3 on small files made for this record. Each call starts with
+img2pdf --engine=internal --output=x.pdf. /Box stands for /MediaBox, /Device... for its colorspace, and one page has no /Count. The PDF facts are lines of the file, without most dates. qpdf --check
+exits 0 unless a line says otherwise.
+## Images
+$ wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ photo.jpg
+exit 0, PDF 1.3;/DeviceRGB;/Filter /DCTDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ turned.jpg
+exit 0, PDF 1.3;/DeviceRGB;/Filter /DCTDecode;/Box [ 0 0 40 20 ];/Rotate 90;40 0 0 20 0 0 cm;
+$ three.tif
+exit 0, PDF 1.3;/DeviceGray;/Colors 1;/Count 3;/Filter /FlateDecode;/Box [ 0 0 7.5 7.5 ];7.5000 0 0 7.5000 0 0 cm;
+$ three.gif
+exit 0, PDF 1.3;/DeviceRGB;/Colors 1;/Colors 3;/Count 3;/Filter /FlateDecode;/Box [ 0 0 7.5 7.5 ];7.5000 0 0 7.5000 0 0 cm;
+$ alpha.png
+exit 0
+stderr: Image contains an alpha channel. Computing a separate soft mask (/SMask) image to store transparency in PDF.
+pdf: %PDF-1.4;/DeviceGray;/DeviceRGB;/Colors 1;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/SMask 7 0 R;40 0 0 20 0 0 cm;
+$ gray.jp2
+exit 0, PDF 1.5;/DeviceGray;/Filter /JPXDecode;/Box [ 0 0 30 15 ];30 0 0 15 0 0 cm;
+$ deep.png
+exit 0, PDF 1.3;/BitsPerComponent 16;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 6.75 6.75 ];6.7500 0 0 6.7500 0 0 cm;
+$ cmyk.jpg
+exit 0, PDF 1.3;/DeviceCMYK;/Filter /DCTDecode;/Box [ 0 0 12 6 ];12 0 0 6 0 0 cm;
+$ tagged.jpg
+exit 0, PDF 1.3;/ColorSpace [ /ICCBased 7 0 R ];/Filter /DCTDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ long.png
+exit 0, PDF 1.6;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 1500 0.75 ];/UserUnit 10;1500 0 0 0.7500 0 0 cm;
+$ thumb.mpo
+exit 0, PDF 1.3;/DeviceRGB;/Filter /DCTDecode;/Box [ 0 0 30 15 ];30 0 0 15 0 0 cm;
+$ moving.png
+exit 0, PDF 1.3;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 7.5 7.5 ];7.5000 0 0 7.5000 0 0 cm;
+$ --include-thumbnails thumb.mpo
+exit 0, PDF 1.3;/DeviceRGB;/Count 2;/Filter /DCTDecode;/Box [ 0 0 15 7.5 ];/Box [ 0 0 30 15 ];15 0 0 7.5000 0 0 cm;30 0 0 15 0 0 cm;
+$ --first-frame-only three.tif
+exit 0, PDF 1.3;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 7.5 7.5 ];7.5000 0 0 7.5000 0 0 cm;
+$ wide.png photo.jpg
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Count 2;/Filter /DCTDecode;/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+## Damaged images
+$ cut.jpg
+exit 0, PDF 1.3;/DeviceRGB;/Filter /DCTDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+qpdf --check exit 3
+$ cut.jp2
+exit 0, PDF 1.5;/DeviceGray;/Filter /JPXDecode;/Box [ 0 0 30 15 ];30 0 0 15 0 0 cm;
+$ cut.gif
+exit 0, PDF 1.3;/DeviceRGB;/Colors 1;/Colors 3;/Count 2;/Filter /FlateDecode;/Box [ 0 0 7.5 7.5 ];7.5000 0 0 7.5000 0 0 cm;
+$ cut.png
+exit 1
+stderr: error: image file is truncated
+$ text.png
+exit 1
+stderr: error: cannot read input image (not jpeg2000). PIL: error reading image: cannot identify image file <_io.BytesIO object>
+$ broken.png
+exit 1
+stderr: error: broken data stream when reading image file
+$ cut.tif
+exit 1
+stderr: error: Missing dimensions
+$ deep.tif
+exit 1
+stderr: error: PIL is unable to preserve more than 8 bits per sample
+$ badturn.jpg
+exit 1
+stderr: error: Invalid rotation (0): use --rotation=ifvalid or rotation=img2pdf.Rotation.ifvalid to ignore
+$ huge.tif
+exit 1
+stderr: error: Image size (196000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.
+$ none.png
+exit 2
+stderr: img2pdf: error: argument infile: "none.png" does not exist
+$ --rotation=ifvalid badturn.jpg
+exit 0
+stderr: Invalid rotation (0)
+pdf: %PDF-1.3;/DeviceRGB;/Filter /DCTDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --pillow-limit-break huge.tif
+exit 0, PDF 1.3;/DeviceGray;/Filter [ /CCITTFaxDecode ];/Box [ 0 0 10500 10500 ];10500 0 0 10500 0 0 cm;
+## Layout
+$ --pagesize=A4 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 595.2756 841.8898 ];595.2756 0 0 297.6378 0 272.1260 cm;
+$ --pagesize=A4^T wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 841.8898 595.2756 ];841.8898 0 0 420.9449 0 87.1654 cm;
+$ --pagesize=100x wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 100 50 ];100 0 0 50 0 0 cm;
+$ --pagesize=x100 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 200 100 ];200 0 0 100 0 0 cm;
+$ --imgsize=144dpi wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 20 10 ];20 0 0 10 0 0 cm;
+$ --imgsize=50% wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 20 10 ];20 0 0 10 0 0 cm;
+$ --border=10:20 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 80 40 ];40 0 0 20 20 10 cm;
+$ --rotation=90 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];/Rotate 90;40 0 0 20 0 0 cm;
+$ --crop-border=2:4 wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/CropBox [ 4 2 36 18 ];/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --pagesize=20000x20000 wide.png
+exit 0, PDF 1.6;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 2000 2000 ];/UserUnit 10;2000 0 0 1000 0 500 cm;
+$ --pagesize=0x0 wide.png
+exit 0
+stderr: pdf width or height is below 3.00 - too small for some viewers!
+pdf: %PDF-1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 0 0 ];0 0 0 0 0 0 cm;
+$ --imgsize=0dpi wide.png
+exit 1
+stderr: error: division by zero
+$ --pagesize=nan wide.png
+exit 1
+stderr: error: cannot convert float NaN to integer
+$ --pagesize=x wide.png
+exit 2
+stderr: img2pdf: error: argument -S/--pagesize: at least one dimension must be specified
+$ --pagesize=A4x20 wide.png
+exit 2
+stderr: img2pdf: error: argument -S/--pagesize: width is not a floating point number and doesn't have a valid unit: A4
+$ --pagesize=100x200 --auto-orient wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 200 100 ];200 0 0 100 0 0 cm;
+$ --pagesize=100x100 --border=60 wide.png
+exit 1
+stderr: error: one border dimension is larger than half of the respective page dimension
+$ --crop-border=30 wide.png
+exit 1
+stderr: error: horizontal crop border larger than page width
+$ --crop-border=15:1 wide.png
+exit 1
+stderr: error: vertical crop border larger than page height
+$ --pagesize=100x100 --fit=exact wide.png
+exit 0, PDF 1.3;/DeviceRGB;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 100 100 ];100 0 0 100 0 0 cm;
+$ --pagesize=20000x20000 --crop-border=100 wide.png
+exit 0, PDF 1.6;/DeviceRGB;/Colors 3;/CropBox [ 100 100 1900 1900 ];/Filter /FlateDecode;/Box [ 0 0 2000 2000 ];/UserUnit 10;2000 0 0 1000 0 500 cm;
+## Forced colorspace
+$ --colorspace=L wide.png
+exit 0, PDF 1.3;/DeviceGray;/Colors 1;/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --colorspace=L photo.jpg
+exit 0, PDF 1.3;/DeviceGray;/Filter /DCTDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --colorspace=RGB gray.jp2
+exit 0, PDF 1.5;/DeviceRGB;/Filter /JPXDecode;/Box [ 0 0 30 15 ];30 0 0 15 0 0 cm;
+$ --colorspace=CMYK wide.png
+exit 0, PDF 1.3;/DeviceCMYK;/Colors 3;/Filter /FlateDecode;/Box [ 0 0 40 20 ];40 0 0 20 0 0 cm;
+$ --colorspace=1 photo.jpg
+exit 1
+stderr: error: jpeg can't be monochrome

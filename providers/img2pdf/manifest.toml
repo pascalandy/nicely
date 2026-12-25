@@ -1,0 +1,221 @@
+format_version = 1
+contract_version = 1
+domain = "img2pdf"
+
+[programs.img2pdf]
+version = "0.6.3"
+install = { brew = ["brew", "install", "img2pdf"], pacman = ["sudo", "pacman", "-S", "img2pdf"] }
+
+[[errors]]
+code = "IMG2PDF_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "IMG2PDF_IMAGE_INVALID"
+exit = 2
+
+[[errors]]
+code = "IMG2PDF_ARCHIVE_UNSUITABLE"
+exit = 2
+commands = ["img2pdf archive"]
+
+[[commands]]
+path = "img2pdf"
+summary = "img2pdf.summary"
+
+[[commands]]
+path = "img2pdf convert"
+summary = "img2pdf.convert"
+examples = [
+  "ncly img2pdf convert scans.pdf page1.jpg page2.jpg --dry-run",
+  "ncly img2pdf convert album.pdf photo.jpg --pagesize A4 --border 2cm --auto-orient --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["img2pdf"] }
+args = [{ name = "output", required = true, summary = "img2pdf.arg.output" }, { name = "input", required = true, variadic = true, summary = "img2pdf.arg.input" }]
+flags = [
+  { name = "pagesize", value = "size", summary = "img2pdf.flag.pagesize" },
+  { name = "imgsize", value = "size", summary = "img2pdf.flag.imgsize" },
+  { name = "border", value = "border", summary = "img2pdf.flag.border" },
+  { name = "fit", value = "mode", values = ["into", "fill", "exact", "shrink", "enlarge"], default = "into", summary = "img2pdf.flag.fit" },
+  { name = "auto-orient", summary = "img2pdf.flag.auto-orient" },
+  { name = "rotation", value = "angle", values = ["auto", "ifvalid", "none", "90", "180", "270"], default = "auto", summary = "img2pdf.flag.rotation" },
+  { name = "crop-border", value = "border", summary = "img2pdf.flag.crop-border" },
+  { name = "bleed-border", value = "border", summary = "img2pdf.flag.bleed-border" },
+  { name = "trim-border", value = "border", summary = "img2pdf.flag.trim-border" },
+  { name = "art-border", value = "border", summary = "img2pdf.flag.art-border" },
+  { name = "colorspace", value = "name", values = ["RGB", "L", "1", "CMYK", "CMYK;I"], summary = "img2pdf.flag.colorspace" },
+  { name = "nodate", summary = "img2pdf.flag.nodate" },
+  { name = "first-frame-only", summary = "img2pdf.flag.first-frame-only" },
+  { name = "include-thumbnails", summary = "img2pdf.flag.include-thumbnails" },
+  { name = "pillow-limit-break", summary = "img2pdf.flag.pillow-limit-break" },
+  { name = "title", value = "text", summary = "img2pdf.flag.title" },
+  { name = "author", value = "text", summary = "img2pdf.flag.author" },
+  { name = "creator", value = "text", summary = "img2pdf.flag.creator" },
+  { name = "producer", value = "text", summary = "img2pdf.flag.producer" },
+  { name = "creationdate", value = "date", summary = "img2pdf.flag.creationdate" },
+  { name = "moddate", value = "date", summary = "img2pdf.flag.moddate" },
+  { name = "subject", value = "text", summary = "img2pdf.flag.subject" },
+  { name = "keywords", value = "text", summary = "img2pdf.flag.keywords" },
+  { name = "viewer-panes", value = "pane", values = ["outlines", "thumbs"], summary = "img2pdf.flag.viewer-panes" },
+  { name = "viewer-initial-page", value = "number", type = "integer", summary = "img2pdf.flag.viewer-initial-page" },
+  { name = "viewer-magnification", value = "zoom", summary = "img2pdf.flag.viewer-magnification" },
+  { name = "viewer-page-layout", value = "layout", values = ["single", "onecolumn", "twocolumnleft", "twocolumnright", "twopageleft", "twopageright"], summary = "img2pdf.flag.viewer-page-layout" },
+  { name = "viewer-fit-window", summary = "img2pdf.flag.viewer-fit-window" },
+  { name = "viewer-center-window", summary = "img2pdf.flag.viewer-center-window" },
+  { name = "viewer-fullscreen", summary = "img2pdf.flag.viewer-fullscreen" },
+  { name = "force", shorthand = "f", summary = "img2pdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "width", "height", "image_width", "image_height", "rotation", "color_channels", "copied_images", "transparent_images", "dated", "inverted_colors", "title_set", "author_set", "creator_set", "producer_set", "subject_set", "keywords_set", "creationdate_set", "moddate_set", "viewer_panes_set", "viewer_initial_page_set", "viewer_magnification_set", "viewer_page_layout_set", "viewer_fit_window_set", "viewer_center_window_set", "viewer_fullscreen_set"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+image_width = { type = "number", minimum = 0 }
+image_height = { type = "number", minimum = 0 }
+rotation = { type = "integer", minimum = 0 }
+color_channels = { type = "integer", minimum = 1 }
+copied_images = { type = "integer", minimum = 0 }
+transparent_images = { type = "integer", minimum = 0 }
+dated = { type = "boolean" }
+inverted_colors = { type = "boolean" }
+title_set = { type = "boolean" }
+author_set = { type = "boolean" }
+creator_set = { type = "boolean" }
+producer_set = { type = "boolean" }
+subject_set = { type = "boolean" }
+keywords_set = { type = "boolean" }
+creationdate_set = { type = "boolean" }
+moddate_set = { type = "boolean" }
+viewer_panes_set = { type = "boolean" }
+viewer_initial_page_set = { type = "boolean" }
+viewer_magnification_set = { type = "boolean" }
+viewer_page_layout_set = { type = "boolean" }
+viewer_fit_window_set = { type = "boolean" }
+viewer_center_window_set = { type = "boolean" }
+viewer_fullscreen_set = { type = "boolean" }
+crop_width = { type = "number" }
+crop_height = { type = "number" }
+bleed_width = { type = "number" }
+bleed_height = { type = "number" }
+trim_width = { type = "number" }
+trim_height = { type = "number" }
+art_width = { type = "number" }
+art_height = { type = "number" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "width", "height", "image_width", "image_height", "rotation", "color_channels", "copied_images", "transparent_images", "dated", "inverted_colors", "title_set", "author_set", "creator_set", "producer_set", "subject_set", "keywords_set", "creationdate_set", "moddate_set", "viewer_panes_set", "viewer_initial_page_set", "viewer_magnification_set", "viewer_page_layout_set", "viewer_fit_window_set", "viewer_center_window_set", "viewer_fullscreen_set"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+image_width = { type = "number", minimum = 0 }
+image_height = { type = "number", minimum = 0 }
+rotation = { type = "integer", minimum = 0 }
+color_channels = { type = "integer", minimum = 1 }
+copied_images = { type = "integer", minimum = 0 }
+transparent_images = { type = "integer", minimum = 0 }
+dated = { type = "boolean" }
+inverted_colors = { type = "boolean" }
+title_set = { type = "boolean" }
+author_set = { type = "boolean" }
+creator_set = { type = "boolean" }
+producer_set = { type = "boolean" }
+subject_set = { type = "boolean" }
+keywords_set = { type = "boolean" }
+creationdate_set = { type = "boolean" }
+moddate_set = { type = "boolean" }
+viewer_panes_set = { type = "boolean" }
+viewer_initial_page_set = { type = "boolean" }
+viewer_magnification_set = { type = "boolean" }
+viewer_page_layout_set = { type = "boolean" }
+viewer_fit_window_set = { type = "boolean" }
+viewer_center_window_set = { type = "boolean" }
+viewer_fullscreen_set = { type = "boolean" }
+crop_width = { type = "number" }
+crop_height = { type = "number" }
+bleed_width = { type = "number" }
+bleed_height = { type = "number" }
+trim_width = { type = "number" }
+trim_height = { type = "number" }
+art_width = { type = "number" }
+art_height = { type = "number" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "img2pdf archive"
+summary = "img2pdf.archive"
+examples = [
+  "ncly img2pdf archive scans.pdf page1.jpg page2.jpg --profile sRGB.icc --dry-run",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["img2pdf"] }
+args = [{ name = "output", required = true, summary = "img2pdf.arg.output" }, { name = "input", required = true, variadic = true, summary = "img2pdf.arg.input" }]
+flags = [
+  { name = "profile", value = "path", required = true, summary = "img2pdf.flag.profile" },
+  { name = "pagesize", value = "size", summary = "img2pdf.flag.pagesize" },
+  { name = "imgsize", value = "size", summary = "img2pdf.flag.imgsize" },
+  { name = "border", value = "border", summary = "img2pdf.flag.border" },
+  { name = "fit", value = "mode", values = ["into", "fill", "exact", "shrink", "enlarge"], default = "into", summary = "img2pdf.flag.fit" },
+  { name = "auto-orient", summary = "img2pdf.flag.auto-orient" },
+  { name = "rotation", value = "angle", values = ["auto", "ifvalid", "none", "90", "180", "270"], default = "auto", summary = "img2pdf.flag.rotation" },
+  { name = "force", shorthand = "f", summary = "img2pdf.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "pages", "width", "height", "image_width", "image_height", "rotation", "color_channels", "copied_images"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+image_width = { type = "number", minimum = 0 }
+image_height = { type = "number", minimum = 0 }
+rotation = { type = "integer", minimum = 0 }
+color_channels = { type = "integer", minimum = 1 }
+copied_images = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "pages", "width", "height", "image_width", "image_height", "rotation", "color_channels", "copied_images"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+pages = { type = "integer", minimum = 1 }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+image_width = { type = "number", minimum = 0 }
+image_height = { type = "number", minimum = 0 }
+rotation = { type = "integer", minimum = 0 }
+color_channels = { type = "integer", minimum = 1 }
+copied_images = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
