@@ -14,6 +14,8 @@ func TestToolRefusals(t *testing.T) {
 		"The file 'a' could not be opened for reading: open file error.":                                               contract.UsageInvalid,
 		"The demultiplexer for the file 'a' failed to initialize:":                                                     client.CodeDamagedInput,
 		"The type of file 'a' could not be recognized.":                                                                client.CodeNotRecognized,
+		"Quicktime/MP4 reader: Invalid chunk size 12 at 684.":                                                          client.CodeDamagedInput,
+		"The track ID 0 from the file 'a' cannot be split. Splitting tracks of this type is not supported.":            client.CodeIncompatible,
 		"The codec type 'MP3' cannot be used in a WebM compliant file.":                                                client.CodeIncompatible,
 		"The track number 0 from the file 'b' cannot be appended to the track number 0 from the file 'a'. The formats": client.CodeIncompatible,
 		"Unknown chapter file format in 'a'. It does not contain a supported chapter format.":                          contract.UsageInvalid,
@@ -74,6 +76,20 @@ func TestLies(t *testing.T) {
 				t.Errorf("%+v %s", v, names(t, s.dir))
 			}
 		})
+	}
+}
+
+// TestShortSound refuses a FLAC file that ends before the length that it declares.
+func TestShortSound(t *testing.T) {
+	head := "fLaC\x00\x00\x00\x22\x10\x00\x10\x00\x00\x00\x00\x00\x00\x00\x0a\xc4\x40\xf0\x00\x04\x09\x98"
+	for length, want := range map[string]contract.Verdict{"00:00:05.999993880": {}, "00:00:05.944306536": refusal(client.CodeDamagedInput)} {
+		s := tool(t, "")
+		input := s.input(t, "a.flac", head, described("FLAC", "audio"))
+		put(t, s.copy, film("matroska", 1))
+		put(t, s.made, described("Matroska", `audio "tag_duration":"`+length+`"`))
+		if v, _ := run(t, newCall(t, "merge", nil, s.dir+"/x", input)); v != want {
+			t.Errorf("%s: %+v", length, v)
+		}
 	}
 }
 

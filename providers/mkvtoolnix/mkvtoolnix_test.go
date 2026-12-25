@@ -172,7 +172,7 @@ func TestLinkedFolders(t *testing.T) {
 	for verb, args := range map[string][]string{"merge": {"link/../m.mkv", "a.mkv"}, "split": {"a.mkv", "link/../s.mkv"}} {
 		f := flags{}
 		if verb == "split" {
-			f["frames"] = "2"
+			f["size"] = "1k"
 		}
 		if v, _ := run(t, newCall(t, verb, f, args...)); v.Exit != 0 {
 			t.Errorf("%s: %+v", verb, v)

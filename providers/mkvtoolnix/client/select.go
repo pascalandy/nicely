@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"golang.org/x/text/language"
 )
 
 // input is one file of a mux, with the tracks that the output keeps.
@@ -119,7 +121,14 @@ func (t Track) named(name string) bool {
 	}
 	tag := t.text("language_ietf")
 	base, _, _ := strings.Cut(tag, "-")
-	return name != "" && (strings.EqualFold(name, tag) || strings.EqualFold(name, base) || strings.EqualFold(name, t.text("language")))
+	return name != "" && (strings.EqualFold(name, tag) || strings.EqualFold(name, base) || sameLanguage(name, t.text("language")))
+}
+
+// sameLanguage compares two codes of a language, such as fr, fra, and fre.
+func sameLanguage(a, b string) bool {
+	x, xErr := language.Parse(a)
+	y, yErr := language.Parse(b)
+	return strings.EqualFold(a, b) || xErr == nil && yErr == nil && x == y
 }
 
 // planned is one track of the output, by its file and its ID there.

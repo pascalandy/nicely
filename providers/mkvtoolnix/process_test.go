@@ -64,6 +64,8 @@ func TestOtherWriter(t *testing.T) {
 		"new":             {"merge", "x", "", nil, refusal(contract.ConfirmationRequired)},
 		"new, forced":     {"merge", "x", "", flags{"force": "true"}, conflict},
 		"old, forced":     {"merge", "x", "old", flags{"force": "true"}, conflict},
+		"old part":        {"split", "x-002.mkv", "old", flags{"size": "1k", "force": "true"}, conflict},
+		"new part":        {"split", "x-001.mkv", "", flags{"size": "1k", "force": "true"}, conflict},
 		"part of a split": {"split", "x-002.mkv", "", flags{"size": "1k"}, conflict},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -82,5 +84,19 @@ func TestOtherWriter(t *testing.T) {
 				t.Errorf("%+v %q %s", v, raw, names(t, s.dir))
 			}
 		})
+	}
+}
+
+// TestSplitAgain replaces the parts that it makes, and leaves the higher numbers of an older run.
+func TestSplitAgain(t *testing.T) {
+	s := tool(t, "")
+	for _, n := range []string{"1", "2", "3"} {
+		put(t, s.dir+"/x%03d-00"+n+".%d", "old")
+	}
+	v, data := run(t, newCall(t, "split", flags{"size": "1k", "force": "true"}, s.dir+"/a.mkv", s.dir+"/x%03d.%d"))
+	first, _ := os.ReadFile(s.dir + "/x%03d-001.%d")
+	last, _ := os.ReadFile(s.dir + "/x%03d-003.%d")
+	if v.Exit != 0 || data["part_count"] != 2 || string(first) != film("matroska", 1, 2) || string(last) != "old" {
+		t.Errorf("%+v %v %s", v, data, names(t, s.dir))
 	}
 }

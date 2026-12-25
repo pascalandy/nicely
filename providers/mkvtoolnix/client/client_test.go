@@ -57,6 +57,55 @@ func scanned(t *testing.T, kind, data string) Media {
 	return m
 }
 
+// wave makes a file with a sound of six bytes, and two sizes that the caller gives.
+func wave(list, sound string) string {
+	return "RIFF" + list + "\x00\x00\x00WAVEdata" + sound + "\x00\x00\x00abcdef"
+}
+
+func TestDeclared(t *testing.T) {
+	// 44,100 Hz, 1 channel, 16 bits, and 264,600 samples.
+	head := "fLaC\x00\x00\x00\x22\x10\x00\x10\x00\x00\x00\x00\x00\x00\x00\x0a\xc4\x40\xf0\x00\x04\x09\x98"
+	if m := scanned(t, "FLAC", head); m.declared.Seconds() != 6 || m.Truncated {
+		t.Errorf("%v", m.declared)
+	}
+}
+
+// TestDamagedFilm gives one element a size that does not fit the element around it.
+func TestDamagedFilm(t *testing.T) {
+	whole := sample()
+	for name, id := range map[string]string{"segment": "\x18\x53\x80\x67", "cluster": "\x1f\x43\xb6\x75", "group": "\xa0\x01", "block": "\xa3\x01", "last block": "\xa1\x01"} {
+		at := strings.Index(whole, id) + len(strings.TrimSuffix(id, "\x01")) + 7
+		for _, change := range []byte{1, 0xff} {
+			data := []byte(whole)
+			data[at] += change
+			if !scanned(t, "Matroska", string(data)).Truncated {
+				t.Errorf("%s with %d", name, int8(change))
+			}
+		}
+	}
+}
+
+func TestNamed(t *testing.T) {
+	for _, tc := range []struct {
+		name, language, tag string
+		want                bool
+	}{
+		{"fr", "fre", "", true},
+		{"fra", "fre", "", true},
+		{"FR", "fre", "fr-CA", true},
+		{"fr-CA", "fre", "fr-CA", true},
+		{"fr-FR", "fre", "fr-CA", false},
+		{"de", "ger", "", true},
+		{"en", "fre", "", false},
+		{"", "und", "", false},
+		{"x", "", "", false},
+	} {
+		if got := (Track{ID: 1, Properties: map[string]any{"language": tc.language, "language_ietf": tc.tag}}).named(tc.name); got != tc.want {
+			t.Errorf("%+v", tc)
+		}
+	}
+}
+
 func TestScan(t *testing.T) {
 	whole := sample()
 	for n := range len(whole) {
@@ -64,20 +113,35 @@ func TestScan(t *testing.T) {
 			t.Errorf("%d of %d bytes pass", n, len(whole))
 		}
 	}
+	page := "OggS" + strings.Repeat("\x00", 22) + "\x02\x01\x02"
 	boxes := "\x00\x00\x00\x0cftypisom\x00\x00\x00\x01mdat\x00\x00\x00\x00\x00\x00\x00\x12ab\x00\x00\x00\x08moov"
 	for name, tc := range map[string]struct {
 		kind, data string
 		cut        bool
 	}{
-		"film":       {"Matroska", whole, false},
-		"wave":       {"WAV", "RIFF\x06\x00\x00\x00WAVEab", false},
-		"cut wave":   {"WAV", "RIFF\x07\x00\x00\x00WAVEab", true},
-		"piped wave": {"WAV", "RIFF\xff\xff\xff\xffWAVEab", false},
-		"boxes":      {"QuickTime/MP4", boxes, false},
-		"cut boxes":  {"QuickTime/MP4", boxes[:len(boxes)-1], true},
-		"cut in box": {"QuickTime/MP4", boxes[:20], true},
-		"open box":   {"QuickTime/MP4", boxes[:12] + "\x00\x00\x00\x00mdatabc", false},
-		"song":       {"MP3", "\xff\xfb", false},
+		"film":            {"Matroska", whole, false},
+		"wave":            {"WAV", wave("\x12", "\x05"), false},
+		"wave and a tag":  {"WAV", wave("\x12", "\x05") + "TAG", false},
+		"cut wave":        {"WAV", wave("\x13", "\x05"), true},
+		"long sound":      {"WAV", wave("\x12", "\x07"), true},
+		"short sound":     {"WAV", wave("\x12", "\x01"), true},
+		"short wave":      {"WAV", wave("\x10", "\x05"), true},
+		"two lists":       {"AVI", wave("\x12", "\x06") + wave("\x12", "\x06"), false},
+		"cut second list": {"AVI", wave("\x12", "\x06") + wave("\x13", "\x06"), true},
+		"piped wave":      {"WAV", "RIFF\xff\xff\xff\xffWAVEab", false},
+		"piped sound":     {"WAV", "RIFF\x0c\x00\x00\x00WAVEdata\xff\xff\xff\xff", false},
+		"wide box":        {"QuickTime/MP4", boxes[:12] + "\x00\x00\x00\x01mdat\x00\x00\x00\x00\x00\x00\x00\x0c", true},
+		"zeros":           {"QuickTime/MP4", boxes + strings.Repeat("\x00", 12), true},
+		"inner boxes":     {"QuickTime/MP4", boxes[:12] + "\x00\x00\x00\x18moov\x00\x00\x00\x10trak\x00\x00\x00\x08tkhd", false},
+		"long inner box":  {"QuickTime/MP4", boxes[:12] + "\x00\x00\x00\x18moov\x00\x00\x00\x11trak\x00\x00\x00\x08tkhd", true},
+		"page":            {"Ogg/OGM", page + "abc", false},
+		"cut page":        {"Ogg/OGM", page + "ab", true},
+		"cut page head":   {"Ogg/OGM", page[:27], true},
+		"boxes":           {"QuickTime/MP4", boxes, false},
+		"cut boxes":       {"QuickTime/MP4", boxes[:len(boxes)-1], true},
+		"cut in box":      {"QuickTime/MP4", boxes[:20], true},
+		"open box":        {"QuickTime/MP4", boxes[:12] + "\x00\x00\x00\x00mdatabc", false},
+		"song":            {"MP3", "\xff\xfb", false},
 	} {
 		if m := scanned(t, tc.kind, tc.data); m.Truncated != tc.cut || m.empty {
 			t.Errorf("%s: %v %v", name, m.Truncated, m.empty)
@@ -128,6 +192,8 @@ func TestCheckXML(t *testing.T) {
 		"in CDATA":     {"<Tags><Binary><![CDATA[@a]]></Binary></Tags>", false},
 		"as reference": {"<Tags><Binary>&#64;a</Binary></Tags>", false},
 		"private":      {"<Chapters><ChapterProcessPrivate>\n@a</ChapterProcessPrivate></Chapters>", false},
+		"after a byte": {"x<Tags><binary >@a</binary></Tags>", false},
+		"name with <":  {"CHAPTER01=00:00:00.000\nCHAPTER01NAME=<Intro>\n", true},
 		"entity":       {"<!DOCTYPE T [<!ENTITY x \"@a\">]><Tags><Binary>&x;</Binary></Tags>", false},
 	} {
 		if err := checkXML([]byte(tc.data), "f", "tags"); (err == nil) != tc.ok {

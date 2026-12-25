@@ -98,45 +98,61 @@ func (w *walker) take(n uint64) ([]byte, error) {
 	return data, nil
 }
 
-// walk reads a file of at most size bytes, whose last segment ends with it. With deep it counts each frame. Without it, it passes over the content of each cluster.
-func (w *walker) walk(size int64, deep bool) (matroska, error) {
+// walk reads a file of at most size bytes, whose last segment ends with it. It counts each frame.
+// Each element has to end inside the cluster, the block group, or the segment that holds it.
+func (w *walker) walk(size int64) (matroska, error) {
 	m := matroska{frames: map[uint64]int64{}, content: map[uint64]int64{}}
-	segment, end := false, int64(-1)
+	// Each end is -1 while no element of that kind with a known size is open.
+	segments, segment, cluster, group := 0, int64(-1), int64(-1), int64(-1)
 	for {
+		for _, end := range []*int64{&group, &cluster, &segment} {
+			if *end == w.pos {
+				*end = -1
+			}
+		}
 		id, _, err := w.vint(true)
-		if errors.Is(err, io.EOF) && segment && (end < 0 || w.pos == end) {
+		if errors.Is(err, io.EOF) && segments > 0 && segment < 0 && cluster < 0 && group < 0 {
 			return m, nil
 		}
 		if err != nil {
 			return m, errCut
 		}
 		length, unknown, err := w.vint(false)
-		if err != nil || !unknown && length > uint64(size-w.pos) || m.docType == "" && id != idHeader {
+		if err != nil || m.docType == "" && id != idHeader {
+			return m, errCut
+		}
+		limit := size
+		for _, end := range []int64{segment, cluster, group} {
+			if end >= 0 {
+				limit = end
+			}
+		}
+		next := w.pos + int64(length)
+		if unknown {
+			next = -1
+		} else if next > limit {
 			return m, errCut
 		}
 		switch {
-		case id == idHeader:
+		case id == idHeader && !unknown:
 			head, err := w.take(length)
 			if err != nil {
 				return m, err
 			}
 			m.docType = docType(head)
 		case id == idSegment:
-			segment, end = true, -1
-			if !unknown {
-				end = w.pos + int64(length)
-			}
-		case id == idCluster:
+			segments++
+			segment = next
+		case id == idCluster && cluster < 0 && group < 0:
 			m.clusters++
-			if !deep && !unknown {
-				err = w.skip(int64(length))
-			}
-		case unknown:
+			cluster = next
+		case unknown || id == idCluster:
 			return m, errCut
-		case id == idChapters && deep:
+		case id == idChapters:
 			m.chapters, err = w.take(length)
-		case id == idBlockGroup && deep:
-		case (id == idBlock || id == idSimpleBlock) && deep:
+		case id == idBlockGroup && group < 0:
+			group = next
+		case id == idBlock || id == idSimpleBlock:
 			err = w.block(int64(length), &m)
 		default:
 			err = w.skip(int64(length))
@@ -199,11 +215,11 @@ func docType(head []byte) string {
 // readMatroska counts the frames of a whole file, and reads each byte.
 func readMatroska(r io.Reader) (matroska, error) {
 	w := &walker{r: bufio.NewReaderSize(r, 1<<20)}
-	return w.walk(math.MaxInt64, true)
+	return w.walk(math.MaxInt64)
 }
 
-// scanMatroska checks that the elements of a file fill it, without reading its frames.
+// scanMatroska checks that the elements of a file fill it. It passes over the content of each frame.
 func scanMatroska(f *os.File, size int64) (matroska, error) {
 	w := &walker{r: bufio.NewReader(f), file: f}
-	return w.walk(size, false)
+	return w.walk(size)
 }

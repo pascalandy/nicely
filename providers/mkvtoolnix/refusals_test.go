@@ -30,6 +30,9 @@ func TestRefusals(t *testing.T) {
 	s.input(t, "video.mkv", film("matroska", 1), described("Matroska", "video"))
 	s.input(t, "a.ts", "x", described("MPEG transport stream", "video", "audio"))
 	s.input(t, "song.mp3", "x", described("MP3", "audio"))
+	s.input(t, "a.flac", "x", `{"container":{"type":"FLAC","recognized":true,"supported":true},"tracks":[{"id":0,"type":"audio","codec":"FLAC"}],"identification_format_version":20}`)
+	s.input(t, "box.mp4", "x", `{"errors":["Quicktime/MP4 reader: Have not found any header atoms.\n"],"warnings":[]}`)
+	put(t, s.dir+"/late.xml", "x<Tags><Tag><Simple><Binary>@/etc/passwd</Binary></Simple></Tag></Tags>")
 	put(t, s.dir+"/old", "old")
 	put(t, s.dir+"/old-001", "old")
 	put(t, s.dir+"/leak.xml", `<Tags><Tag><Simple><Binary> <!-- c -->@/etc/passwd</Binary></Simple></Tag></Tags>`)
@@ -54,6 +57,15 @@ func TestRefusals(t *testing.T) {
 		"input as output":    {"merge a.mkv a.mkv", flags{"force": "true"}, usage},
 		"link to input":      {"merge alias a.mkv", flags{"force": "true"}, usage},
 		"attached as output": {"merge old a.mkv", flags{"force": "true", "attach": s.dir + "/old"}, usage},
+		"tags as output":     {"merge old a.mkv", flags{"force": "true", "track-tags": "0:0:" + s.dir + "/old"}, usage},
+		"times as output":    {"merge old a.mkv", flags{"force": "true", "timestamps": "0:0:" + s.dir + "/old"}, usage},
+		"bad name":           {"merge x a.mkv", flags{"track-name": "0:0:\xff"}, usage},
+		"zero in a name":     {"merge x a.mkv", flags{"track-name": "0:0:a\x00"}, usage},
+		"long name":          {"merge x a.mkv", flags{"track-name": "0:0:" + strings.Repeat("a", 1024)}, usage},
+		"no boxes":           {"merge x box.mp4", nil, client.CodeDamagedInput},
+		"file in late tags":  {"merge x a.mkv", flags{"global-tags": s.dir + "/late.xml"}, usage},
+		"split sound":        {"split a.flac x", flags{"size": "1k"}, client.CodeIncompatible},
+		"split late frame":   {"split a.mkv x", flags{"frame-parts": "1-9"}, client.CodeNoContent},
 		"occupied":           {"merge old a.mkv", nil, contract.ConfirmationRequired},
 		"cut":                {"merge x cut.mkv", nil, client.CodeDamagedInput},
 		"cut head":           {"merge x empty.mkv", nil, client.CodeDamagedInput},

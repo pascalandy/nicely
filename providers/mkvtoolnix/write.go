@@ -39,6 +39,9 @@ func confirmed(ctx context.Context, call provider.Call, r *client.Request, work 
 func plan(call provider.Call, res client.Result) contract.Outcome {
 	pending := append(provider.PendingWrite(call.Printer, res.Replaces),
 		provider.PendingCheck{ID: "output.content", Message: call.Printer.T("mkvtoolnix.pending.content")})
+	if verb(call) == "split" {
+		pending = append(pending, provider.PendingCheck{ID: "split.parts", Message: call.Printer.T("mkvtoolnix.pending.parts")})
+	}
 	say(call, "plan", fields{"Output": provider.Display(res.Path)})
 	return contract.Outcome{
 		Data: fields{

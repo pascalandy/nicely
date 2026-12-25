@@ -117,7 +117,12 @@ func (m Media) reachable(mode, text string, points []int64, path string) error {
 	if len(points) > 0 {
 		last = points[len(points)-1]
 	}
-	length := m.Container.Properties.Duration
+	length, frames := m.Container.Properties.Duration, m.videoFrames()
+	for _, t := range m.Tracks {
+		if t.Codec == "FLAC" {
+			return refused(CodeIncompatible, "split-codec", path, "track %d is FLAC", t.ID)
+		}
+	}
 	switch mode {
 	case "at", "parts", "duration":
 		if length > 0 && last >= length {
@@ -126,6 +131,9 @@ func (m Media) reachable(mode, text string, points []int64, path string) error {
 	case "frames", "frame-parts":
 		if m.Count(video) == 0 {
 			return refused(CodeNoContent, "split-video", path, "--%s %s", mode, text)
+		}
+		if frames > 0 && last >= frames {
+			return refused(CodeNoContent, "split-end", path, "--%s %s", mode, text)
 		}
 	case "chapters":
 		if m.ChapterCount() == 0 || last > int64(m.ChapterCount()) {
@@ -154,7 +162,12 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 	if err != nil || !utf8.ValidString(r.Output) {
 		return nil, nil, invalid("output", "%q: %v", r.Output, err)
 	}
+	was := map[string]fs.FileInfo{}
 	for _, path := range old {
+		// The caller allows the replacement of the parts as they are now.
+		if was[path], err = lstat(path); err != nil {
+			return nil, nil, invalid("output", "%s", err)
+		}
 		if err := platform.CheckDistinctPaths(r.Inputs[0], path); err != nil {
 			return nil, nil, invalid("output", "%s", err)
 		}
@@ -177,11 +190,11 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 		warnings, err := c.rehearse(ctx, call, p)
 		return []Result{{Path: r.Output, Replaces: len(old) > 0, Planned: len(p.tracks), Warnings: warnings}}, warnings, err
 	}
-	return c.cut(ctx, call, r, append([]string{"--split", argument}, p.args...))
+	return c.cut(ctx, call, r, was, append([]string{"--split", argument}, p.args...))
 }
 
 // cut makes every part in a private folder beside the output, and publishes them once all of them are there.
-func (c Client) cut(ctx context.Context, call provider.Call, r Request, args []string) ([]Result, []string, error) {
+func (c Client) cut(ctx context.Context, call provider.Call, r Request, was map[string]fs.FileInfo, args []string) ([]Result, []string, error) {
 	folder, _ := filepath.Split(r.Output)
 	stage, err := os.MkdirTemp(folder+".", ".ncly-")
 	if err != nil {
@@ -191,7 +204,11 @@ func (c Client) cut(ctx context.Context, call provider.Call, r Request, args []s
 	if r.on("link") {
 		args = append([]string{"--link"}, args...)
 	}
-	name := "part" + filepath.Ext(r.Output)
+	// mkvmerge fills each % of a name, so the private one never holds the text of the caller.
+	name := "part.mkv"
+	if r.webm() {
+		name = "part.webm"
+	}
 	warnings, err := c.mux(ctx, call, r.Inputs[0], stage+"/"+name, args)
 	if err != nil {
 		return nil, nil, err
@@ -213,10 +230,17 @@ func (c Client) cut(ctx context.Context, call provider.Call, r Request, args []s
 			return nil, nil, err
 		}
 	}
+	for _, res := range results {
+		if err := changed(res.Path, r.Force, was[res.Path]); err != nil {
+			return nil, nil, mapOutput(res.Path, err)
+		}
+	}
 	for i, path := range made {
 		out := platform.FileOutput{Path: results[i].Path, Replace: r.Force}
 		results[i].Bytes, err = out.Publish(func(to string) error { return os.Rename(path, to) },
-			func(file io.Reader) error { return results[i].verify(file, true) })
+			func(file io.Reader) error {
+				return errors.Join(results[i].verify(file, true), changed(results[i].Path, r.Force, was[results[i].Path]))
+			})
 		if err != nil {
 			err = mapOutput(results[i].Path, err)
 			var occupied *OverwriteRequiredError

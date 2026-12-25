@@ -77,6 +77,9 @@ var failureRows = []struct {
 	{regexp.MustCompile(`^The type of file '.*' could not be recognized`), CodeNotRecognized, "not-recognized"},
 	// This line stands in sources/mkvmerge-header-runs.txt.
 	{regexp.MustCompile(`^The demultiplexer for the file '.*' failed to initialize`), CodeDamagedInput, "damaged"},
+	// The next line and the one about splitting stand in sources/mkvmerge-damage-runs.txt.
+	{regexp.MustCompile(`^Quicktime/MP4 reader: `), CodeDamagedInput, "damaged"},
+	{regexp.MustCompile(`^The track ID \d+ from the file '.*' cannot be split`), CodeIncompatible, "split-codec"},
 	{regexp.MustCompile(`^The codec type '.*' cannot be used in a WebM compliant file`), CodeIncompatible, "webm"},
 	{regexp.MustCompile(`^The track number \d+ from the file '.*' cannot be appended to`), CodeIncompatible, "append"},
 	{regexp.MustCompile(`^(Unknown chapter file format in '|The XML chapter file ')`), "", "chapters"},

@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"golang.org/x/text/encoding/htmlindex"
@@ -18,6 +19,9 @@ const sidecarLimit = 32 << 20
 var binaryElements = map[string]bool{
 	"Binary": true, "ChapterProcessPrivate": true, "ChapterProcessData": true, "ChapterSegmentUID": true,
 }
+
+// bytesInText finds the start of such an element in a text that is no XML.
+var bytesInText = regexp.MustCompile(`(?i)<[^>]*(Binary|ChapterProcess|ChapterSegmentUID)`)
 
 // sidecars keeps private copies of the text files of a call, so mkvmerge reads what the client checked.
 type sidecars struct {
@@ -83,6 +87,10 @@ func checkXML(data []byte, path, hint string) error {
 		return invalid(hint, "the file is not UTF-8 text")
 	}
 	if !bytes.HasPrefix(start, []byte("<")) {
+		// mkvmerge also reads XML after other bytes, which no reader here accepts.
+		if bytesInText.Match(start) {
+			return invalid(hint, "the XML does not start with <")
+		}
 		return nil
 	}
 	decoder := xml.NewDecoder(bytes.NewReader(start))

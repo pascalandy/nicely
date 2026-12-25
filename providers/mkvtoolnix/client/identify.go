@@ -3,11 +3,9 @@ package client
 import (
 	"bytes"
 	"context"
-	"encoding/binary"
 	"encoding/json"
-	"io"
-	"os"
 	"strings"
+	"time"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -79,9 +77,12 @@ type Media struct {
 	TrackTags   []entries    `json:"track_tags"`
 	Errors      []string     `json:"errors"`
 	Version     int          `json:"identification_format_version"`
-	// Truncated tells that the file ends before the size that it declares.
+	// Truncated tells that the file ends too early, or that its parts do not have the sizes that it declares.
 	Truncated bool `json:"-"`
 	empty     bool
+	// frames counts the frames of each track number of a Matroska file. Declared is the length that a FLAC file gives.
+	frames   map[uint64]int64
+	declared time.Duration
 }
 
 // Title gives the title of the file, and an empty text without one.
@@ -103,6 +104,16 @@ func (m Media) GlobalTagCount() int { return count(m.GlobalTags) }
 
 // TrackTagCount counts the tags of single tracks.
 func (m Media) TrackTagCount() int { return count(m.TrackTags) }
+
+// videoFrames counts the frames of the first video track, and gives 0 when the file does not show them.
+func (m Media) videoFrames() int64 {
+	for _, t := range m.Tracks {
+		if t.Type == video {
+			return m.frames[uint64(t.number("number"))]
+		}
+	}
+	return 0
+}
 
 // Count counts the tracks of one type.
 func (m Media) Count(kind string) int {
@@ -166,59 +177,4 @@ func (c Client) source(ctx context.Context, call provider.Call, path string) (Me
 		return m, refused(CodeNoContent, "no-tracks", path, "no track with content")
 	}
 	return m, nil
-}
-
-// scan compares the size of the file with the sizes that a Matroska, RIFF, or MP4 file declares.
-// The other formats declare no size.
-func (m *Media) scan(path string) error {
-	f, err := os.Open(path)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = f.Close() }()
-	info, err := f.Stat()
-	if err != nil {
-		return err
-	}
-	head := make([]byte, 12)
-	n, _ := io.ReadFull(f, head)
-	head = head[:n]
-	switch {
-	case m.Container.Type == "Matroska":
-		if _, err := f.Seek(0, io.SeekStart); err != nil {
-			return err
-		}
-		found, err := scanMatroska(f, info.Size())
-		m.Truncated, m.empty = err != nil, found.clusters == 0
-	case bytes.HasPrefix(head, []byte("RIFF")) && n == 12:
-		size := int64(binary.LittleEndian.Uint32(head[4:]))
-		// A program that writes to a pipe leaves the size open.
-		m.Truncated = size != 0xffffffff && size+8 > info.Size()
-	case n == 12 && string(head[4:8]) == "ftyp":
-		m.Truncated = cutBoxes(f, info.Size())
-	}
-	return nil
-}
-
-// cutBoxes tells whether the boxes of an MP4 file pass its end.
-func cutBoxes(f *os.File, size int64) bool {
-	head := make([]byte, 16)
-	for at := int64(0); at < size; {
-		n, _ := f.ReadAt(head, at)
-		if n < 8 {
-			return true
-		}
-		length := int64(binary.BigEndian.Uint32(head))
-		if length == 1 && n == 16 {
-			length = int64(binary.BigEndian.Uint64(head[8:]))
-		}
-		if length == 0 {
-			return false
-		}
-		if length < 8 || length > size-at {
-			return true
-		}
-		at += length
-	}
-	return false
 }

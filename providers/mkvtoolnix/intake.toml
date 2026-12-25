@@ -41,10 +41,31 @@ read = "the calls that end with exit 2"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies, cut inputs: for a Matroska file that ends too early, mkvmerge exits 0 without a warning. It writes a file without a track or without a frame. A cut IVF or WAV file gives a shorter file. The provider refuses a Matroska, RIFF, or MP4 file whose declared sizes pass its end. The other formats declare no size that every writer fills in, so a cut one stays unseen."
+statement = "Gap exit-lies, cut inputs: for a Matroska file that ends too early, mkvmerge exits 0 without a warning. It writes a file without a track or without a frame. A cut IVF or WAV file gives a shorter file. The provider refuses a Matroska, RIFF, or MP4 file whose declared sizes pass its end. A cut AAC, AC-3, MP3, or MPEG file declares no such size, so it stays unseen."
 source = "sources/mkvmerge-merge-runs.txt"
 revision = "103.0"
 read = "the part that starts with cut"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, damaged inputs: mkvmerge drops the frames of a Matroska file around a damaged block. It ends a cut FLAC file early with exit 0. The provider asks that each element, chunk, box, and Ogg page fits the one around it, and compares the length of a FLAC track with the one that the file declares."
+source = "sources/mkvmerge-damage-runs.txt"
+revision = "103.0"
+read = "the calls on damaged.mkv, cut.flac, and box.mp4"
+
+[[facts]]
+kind = "sourced"
+statement = "FLAC: mkvmerge muxes it whole, and refuses to split it with exit 2. The provider refuses such a split before the call, so a dry run gives the same answer."
+source = "sources/mkvmerge-damage-runs.txt"
+revision = "103.0"
+read = "the call with --split on tone.flac"
+
+[[facts]]
+kind = "sourced"
+statement = "XML after another byte: mkvmerge also reads tags that follow a letter, and puts the named file in the output. The provider refuses a text that holds such an element and does not start with <."
+source = "sources/mkvmerge-damage-runs.txt"
+revision = "103.0"
+read = "the call with late-tags.xml"
 
 [[facts]]
 kind = "sourced"

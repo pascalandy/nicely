@@ -49,6 +49,9 @@ var interval = regexp.MustCompile(`^` + timeText + `$`)
 // textLimit bounds a title, and each other text that is no path.
 const textLimit = 1024
 
+// namesFile holds the settings of a track whose value is a path.
+var namesFile = map[string]bool{"timestamps": true, "track-tags": true}
+
 // check refuses what the call alone shows, before any program runs.
 func (r Request) check() ([]change, error) {
 	changes, err := readChanges(r.Lists)
@@ -72,10 +75,23 @@ func (r Request) check() ([]change, error) {
 			return nil, invalid("text", "--%s", name)
 		}
 	}
+	for _, name := range slices.Sorted(maps.Keys(r.Lists)) {
+		for _, value := range r.Lists[name] {
+			if !utf8.ValidString(value) || strings.ContainsRune(value, 0) || len(value) > textLimit && name != "attach" && !namesFile[name] {
+				return nil, invalid("text", "--%s", name)
+			}
+		}
+	}
 	if !utf8.ValidString(r.Output) {
 		return nil, invalid("output", "the path is not UTF-8 text")
 	}
-	for _, path := range append(append(slices.Clone(r.Inputs), r.Lists["attach"]...), r.Flags["chapters"], r.Flags["global-tags"]) {
+	paths := append(append(slices.Clone(r.Inputs), r.Lists["attach"]...), r.Flags["chapters"], r.Flags["global-tags"])
+	for _, ch := range changes {
+		if namesFile[ch.flag] {
+			paths = append(paths, ch.value)
+		}
+	}
+	for _, path := range paths {
 		if path == "" {
 			continue
 		}
@@ -136,7 +152,7 @@ func (p *plan) change() error {
 			return refused(CodeTrackNotFound, "track", path, "--%s %d:%d", ch.flag, ch.file, ch.track)
 		}
 		value := ch.value
-		if ch.flag == "timestamps" || ch.flag == "track-tags" {
+		if namesFile[ch.flag] {
 			hint := map[string]string{"timestamps": "timestamps", "track-tags": "tags"}[ch.flag]
 			copied, err := p.files.add(value, hint)
 			if err != nil {

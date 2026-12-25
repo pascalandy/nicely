@@ -344,6 +344,14 @@ other = "{{.Path}} does not fit: {{.Detail}}"
 description = "Error for an XML file that names another file"
 other = "{{.Path}} names another file in its element {{.Detail}}."
 
+["mkvtoolnix.pending.parts"]
+description = "Pending check of a dry run of split"
+other = "The run checks that a part starts at each point. No part starts after the last key frame."
+
+["mkvtoolnix.hint.split-codec"]
+description = "Hint split-codec"
+other = "mkvmerge cannot split FLAC. Cut the sound with the ffmpeg provider first."
+
 ["mkvtoolnix.hint.conflict"]
 description = "Hint conflict"
 other = "Check the file, and the parts that are already there. Then run the command again when no other program writes them."
@@ -366,7 +374,7 @@ other = "Keep at least one track with content."
 
 ["mkvtoolnix.hint.empty-track"]
 description = "Hint empty-track"
-other = "Leave out the empty track with --video-tracks or --audio-tracks of ncly mkvtoolnix merge."
+other = "Convert that track with the ffmpeg provider, or leave it out with --video-tracks or --audio-tracks. mkvmerge cannot store each form of a codec."
 
 ["mkvtoolnix.hint.split-end"]
 description = "Hint split-end"

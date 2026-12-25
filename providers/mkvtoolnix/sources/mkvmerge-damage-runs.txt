@@ -1,0 +1,65 @@
+Runs of mkvmerge 103.0 on damaged files, on FLAC, and on tags after another byte.
+damaged.mkv is full.mkv with four zero bytes at the start of one block. cut.flac is tone.flac without its last 600 bytes. box.mp4 is a file type box alone.
+
+$ mkvmerge -q -o whole-out.mkv full.mkv; mkvmerge -J whole-out.mkv | grep number_of_frames
+        "tag_number_of_frames": "30",
+        "tag_number_of_frames": "42",
+        "tag_number_of_frames": "2",
+exit 0
+
+$ mkvmerge --gui-mode -o damaged-out.mkv damaged.mkv
+mkvmerge v103.0 ('The Darkness') 64-bit
+'damaged.mkv': Using the demultiplexer for the format 'Matroska'.
+'damaged.mkv' track 0: Using the output module for the format 'VP8/VP9'.
+'damaged.mkv' track 1: Using the output module for the format 'MPEG-1/2 Audio Layer II/III'.
+'damaged.mkv' track 2: Using the output module for the format 'text subtitles'.
+The file 'damaged-out.mkv' has been opened for writing.
+The cue entries (the index) are being written...
+Multiplexing took 0 seconds.
+exit 0
+
+$ mkvmerge -J damaged-out.mkv | grep number_of_frames
+        "tag_number_of_frames": "29",
+        "tag_number_of_frames": "42",
+        "tag_number_of_frames": "2",
+exit 0
+
+$ mkvmerge -J box.mp4
+{
+  "errors": [
+    "Quicktime/MP4 reader: Have not found any header atoms.\n"
+  ],
+  "warnings": []
+}
+exit 2
+
+$ mkvmerge --gui-mode -o f.mkv --split duration:0.5s tone.flac
+mkvmerge v103.0 ('The Darkness') 64-bit
++-> Parsing the FLAC file. This can take a LONG time.
+'tone.flac': Using the demultiplexer for the format 'FLAC'.
+'tone.flac' track 0: Using the output module for the format 'FLAC'.
+#GUI#error The track ID 0 from the file 'tone.flac' cannot be split. Splitting tracks of this type is not supported.
+exit 2
+
+$ mkvmerge -q -o t.mkv tone.flac; mkvmerge -J t.mkv | grep tag_duration
+        "tag_duration": "00:00:00.999992000",
+exit 0
+
+$ mkvmerge -q -o c.mkv cut.flac
+exit 0
+
+$ mkvmerge -J c.mkv | grep tag_duration
+        "tag_duration": "00:00:00.767993856",
+exit 0
+
+$ head -c 1 late-tags.xml; echo; mkvmerge -q -o l.mkv --global-tags late-tags.xml clip.ivf
+x
+exit 0
+
+$ grep -c -a "$(cat /etc/hostname)" l.mkv
+1
+exit 0
+
+$ mkvmerge -q -o p.mkv --split parts-frames:500-600 full.mkv; ls p-*
+ls: cannot access 'p-*': No such file or directory
+exit 2

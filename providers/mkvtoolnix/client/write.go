@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -85,7 +86,7 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 			return err
 		}
 		// This is the last step before the replacement, so another program has the least time to write between them.
-		return changed(r, was)
+		return changed(r.Output, r.Force, was)
 	})
 	return res, mapOutput(r.Output, p.files.named(err))
 }
@@ -107,6 +108,13 @@ func (p plan) verify(m Media) (int, error) {
 	for i, t := range p.tracks {
 		if m.Tracks[i].Type != t.Type {
 			return 0, errShape
+		}
+		if in := p.source[t.file]; in.declared > 0 && !p.retimed(t) {
+			// mkvmerge ends a cut FLAC file early without a word.
+			length := m.Tracks[i].text("tag_duration")
+			if length != "" && time.Duration(nanoseconds(length))+10*time.Millisecond < in.declared {
+				return 0, refused(CodeDamagedInput, "damaged", in.path, "%s", errCut)
+			}
 		}
 	}
 	applied := 0
@@ -134,6 +142,13 @@ func (p plan) verify(m Media) (int, error) {
 		applied++
 	}
 	return applied, nil
+}
+
+// retimed tells whether the call can change the length of a track.
+func (p plan) retimed(t planned) bool {
+	return slices.Contains(p.args, "--stop-after-video-ends") || slices.ContainsFunc(p.changes, func(c change) bool {
+		return c.file == t.file && c.track == t.ID && (c.flag == "sync" || c.flag == "timestamps" || c.flag == "default-duration")
+	})
 }
 
 // verify reads the whole file, and compares its frames with the statistics that mkvmerge wrote.
@@ -195,12 +210,12 @@ func lstat(path string) (fs.FileInfo, error) {
 
 // changed tells whether another program wrote the output since the start of the work.
 // Without --force, the publication itself refuses an output that exists.
-func changed(r Request, was fs.FileInfo) error {
-	now, err := lstat(r.Output)
+func changed(path string, force bool, was fs.FileInfo) error {
+	now, err := lstat(path)
 	if err != nil {
 		return err
 	}
-	if !r.Force || was == nil && now == nil {
+	if !force || was == nil && now == nil {
 		return nil
 	}
 	if was == nil || now == nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {

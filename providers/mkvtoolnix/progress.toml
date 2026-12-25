@@ -10,10 +10,8 @@ flags = ["-J"]
 class = "command"
 wave = 1
 command = "mkvtoolnix inspect"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:32"
 
 [[jobs]]
 id = "merge"
@@ -22,10 +20,8 @@ flags = ["--output"]
 class = "command"
 wave = 1
 command = "mkvtoolnix merge"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:108"
 
 [[jobs]]
 id = "append"
@@ -34,10 +30,8 @@ flags = ["+"]
 class = "command"
 wave = 1
 command = "mkvtoolnix append"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:1463"
 
 [[jobs]]
 id = "join"
@@ -46,10 +40,8 @@ flags = ["(", ")"]
 class = "command"
 wave = 1
 command = "mkvtoolnix join"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:1649"
 
 [[jobs]]
 id = "split"
@@ -58,10 +50,8 @@ flags = ["--split"]
 class = "command"
 wave = 1
 command = "mkvtoolnix split"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:1731"
 
 [[jobs]]
 id = "types"
@@ -70,10 +60,8 @@ flags = ["--list-types"]
 class = "command"
 wave = 1
 command = "mkvtoolnix types"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:2150"
 
 [[jobs]]
 id = "languages"
@@ -82,10 +70,8 @@ flags = ["--list-languages"]
 class = "command"
 wave = 1
 command = "mkvtoolnix languages"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:2163"
 
 [[jobs]]
 id = "stereo-modes"
@@ -94,10 +80,8 @@ flags = ["--list-stereo-modes"]
 class = "command"
 wave = 1
 command = "mkvtoolnix stereo-modes"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:2191"
 
 [[jobs]]
 id = "audio-emphases"
@@ -106,10 +90,8 @@ flags = ["--list-audio-emphasis"]
 class = "command"
 wave = 1
 command = "mkvtoolnix audio-emphases"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:2204"
 
 [[jobs]]
 id = "features"
@@ -118,10 +100,8 @@ flags = ["--capabilities"]
 class = "command"
 wave = 1
 command = "mkvtoolnix features"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "103.0"
-evidence = "providers/mkvtoolnix/live.json:2217"
 
 [[jobs]]
 id = "identify-text"
