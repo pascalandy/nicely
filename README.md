@@ -53,8 +53,15 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - Established first-party providers: `agent` (Codex tasks) and `transcript` (YouTube transcription with Deepgram)
-- Distilled audio, video, and image providers in `providers/`: `autoeditor`, `avifenc`, `cjxl`, `editly`, `ffmpeg`, `flac`, `graphicsmagick`, `handbrake`, `imagemagick`, `lame`, `libheif`, `mediainfo`, `mpv`, and `subliminal`
-- Distilled file, document, and data providers in `providers/`: `fd`, `ghostscript`, `gzip`, `hunspell`, `jq`, `librsvg`, `poppler`, `potrace`, `qalculate`, `qpdf`, `qrencode`, `sqlite`, `tesseract`, `xz`, `zbar`, and `zstd`
+- Distilled audio providers in `providers/`: `flac` and `lame`
+- Distilled video providers in `providers/`: `autoeditor`, `editly`, `ffmpeg`, `handbrake`, `mediainfo`, `mpv`, and `subliminal`
+- Distilled image providers in `providers/`: `avifenc`, `cjxl`, `graphicsmagick`, `imagemagick`, and `libheif`
+- Distilled drawing and barcode providers in `providers/`: `librsvg`, `potrace`, `qrencode`, and `zbar`
+- Distilled PDF providers in `providers/`: `ghostscript`, `poppler`, and `qpdf`
+- Distilled document and language providers in `providers/`: `hunspell` and `tesseract`
+- Distilled data and calculation providers in `providers/`: `jq`, `qalculate`, and `sqlite`
+- Distilled archive providers in `providers/`: `gzip`, `xz`, and `zstd`
+- Distilled file and disk provider in `providers/`: `fd`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
 The thirty distilled CLI providers build with `just install` and pass offline Go tests.
