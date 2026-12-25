@@ -30,9 +30,9 @@ type Script struct{ SQL, File string }
 
 func (s Script) save(dir string) (string, error) {
 	if s.File == "" {
-		return saveScript(dir, strings.NewReader(s.SQL))
+		return saveScript(dir, strings.NewReader(s.SQL), guarded)
 	}
-	return saveScriptFile(dir, s.File)
+	return saveScriptFile(dir, s.File, guarded)
 }
 
 func (s Script) check() error {
@@ -47,7 +47,7 @@ func (s Script) check() error {
 
 var vacuum = regexp.MustCompile(`(?i)^\s*vacuum\s*;?\s*$`)
 
-// change runs the steps on a private copy first. A failure there leaves the database of the caller unchanged.
+// change runs the steps on a private copy first. A failure or a damaged copy leaves the database of the caller unchanged.
 func (c Client) change(ctx context.Context, call provider.Call, r Change, dir string, steps []step) (Changed, error) {
 	res, rehearsal := Changed{Database: r.DB}, filepath.Join(dir, "rehearsal.db")
 	if err := c.snapshot(ctx, call, r.DB, rehearsal); err != nil {
@@ -67,6 +67,17 @@ func (c Client) change(ctx context.Context, call provider.Call, r Change, dir st
 			return res, err
 		}
 		if res.Changes, err = value(out); err != nil {
+			return res, err
+		}
+		if file != rehearsal {
+			continue
+		}
+		// A script can turn the defensive mode off and edit the schema, so the result counts and not the SQL.
+		err = c.integrity(ctx, call, rehearsal, r.DB)
+		if errors.As(ownFailure(err), &refused) && refused.Code == CodeDatabaseInvalid {
+			return res, fail(CodeDatabaseInvalid, "change_damages", r.DB)
+		}
+		if err != nil {
 			return res, err
 		}
 	}
@@ -192,6 +203,11 @@ func (c Client) Import(ctx context.Context, call provider.Call, r Import) (Impor
 			res.Changes, err = value(out)
 			return err
 		})
+		var taken *OverwriteRequiredError
+		if errors.As(err, &taken) {
+			// The database was missing, and import has no --force.
+			err = fail(CodeOutputConflict, "output_conflict", r.DB)
+		}
 	} else if err = checkFile(r.DB); err == nil {
 		err = private(func(dir string) error {
 			res.Changed, err = c.change(ctx, call, r.Change, dir, r.steps())
@@ -200,23 +216,4 @@ func (c Client) Import(ctx context.Context, call provider.Call, r Import) (Impor
 	}
 	res.Rows = res.Changes
 	return res, importFailure(err)
-}
-
-// importFailure names the line of the file that sqlite3 cannot load.
-func importFailure(err error) error {
-	var refused *CodeError
-	if errors.As(err, &refused) && refused.Code == CodeSQLInvalid {
-		return fail(CodeImportInvalid, "import_invalid", refused.Detail)
-	}
-	var shape *shapeError
-	if !errors.As(err, &shape) {
-		return err
-	}
-	if m := importLine.FindStringSubmatch(shape.line); m != nil {
-		return fail(CodeImportInvalid, "import_invalid", "line "+m[1]+": "+m[2])
-	}
-	if strings.HasSuffix(shape.line, ": empty file") {
-		return fail(CodeImportInvalid, "import_invalid", "the file has no row")
-	}
-	return err
 }

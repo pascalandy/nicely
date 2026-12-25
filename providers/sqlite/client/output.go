@@ -50,7 +50,7 @@ func (t Target) target(inputs ...string) (platform.FileOutput, bool, error) {
 	}
 	for _, suffix := range []string{"-wal", "-journal"} {
 		if _, err := os.Lstat(t.Output + suffix); err == nil {
-			return out, false, fail(CodeOutputConflict, "output_in_use", t.Output)
+			return out, false, fail(CodeOutputInUse, "output_in_use", t.Output)
 		}
 	}
 	_, err := os.Lstat(t.Output)

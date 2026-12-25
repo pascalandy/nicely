@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -112,6 +113,9 @@ func (c Client) report(ctx context.Context, call provider.Call, db string, st st
 
 // Info reads the header of a database.
 func (c Client) Info(ctx context.Context, call provider.Call, db string) (Info, error) {
+	if err := filled(db); err != nil {
+		return Info{}, err
+	}
 	out, err := c.report(ctx, call, db, own(".dbinfo"))
 	if err != nil {
 		return Info{}, err
@@ -130,6 +134,9 @@ func (c Client) Info(ctx context.Context, call provider.Call, db string) (Info, 
 
 // Usage reads the space report, and the space of each table and index.
 func (c Client) Usage(ctx context.Context, call provider.Call, db string) (Usage, error) {
+	if err := filled(db); err != nil {
+		return Usage{}, err
+	}
 	out, err := c.report(ctx, call, db, own(".diskused"))
 	if err != nil {
 		return Usage{}, err
@@ -266,4 +273,16 @@ func (c Client) hash(ctx context.Context, call provider.Call, file, input, table
 		}
 	}
 	return "", errShape
+}
+
+// filled refuses a file of 0 bytes. It is a valid database without a header, so there is nothing to report.
+func filled(db string) error {
+	if err := checkFile(db); err != nil {
+		return err
+	}
+	info, err := os.Stat(db)
+	if err == nil && info.Size() == 0 {
+		return fail(CodeNoResult, "empty_database", db)
+	}
+	return err
 }

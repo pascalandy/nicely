@@ -67,3 +67,14 @@ func TestScriptLine(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestFirstStatement(t *testing.T) {
+	for sql, want := range map[string]string{
+		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "SELECT ';' ; ": "SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
+		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "SELECT 1 -- ;": "SELECT 1 -- ;", "": "",
+	} {
+		if got := firstStatement(sql); got != want {
+			t.Errorf("%q: %q", sql, got)
+		}
+	}
+}

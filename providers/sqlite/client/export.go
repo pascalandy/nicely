@@ -8,13 +8,13 @@ import (
 	"strings"
 )
 
-func countRows(path string) (int, error) {
+func countRows(path string, each func(columns []string, row map[string]any)) (int, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return 0, err
 	}
 	defer func() { _ = f.Close() }()
-	return decode(bufio.NewReader(f), func([]string, map[string]any) {})
+	return decode(bufio.NewReader(f), each)
 }
 
 // checkExport reads the whole file again, and compares its rows with the expected count.

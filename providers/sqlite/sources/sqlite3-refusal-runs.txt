@@ -1,0 +1,41 @@
+sqlite3 3.54.1, LC_ALL=C, on the files of live.json. Each call has -noinit -batch -bail.
+
+$ sqlite3 -readonly pages.db 'SELECT 1 FROM book'
+stderr: Parse error in 6th command line argument: malformed database schema (book) - invalid rootpage (11)
+[exit 1]
+
+$ sqlite3 -safe other.db '.open sample.db'
+stderr: argv[6]: cannot open disk-based database files in safe mode
+[exit 1]
+
+$ sqlite3 -readonly sample.db 'SELECT name FROM sqlar'
+stderr: Parse error in 6th command line argument: no such table: sqlar
+[exit 1]
+
+$ sqlite3 sample.db BEGIN BEGIN
+stderr: Error in 6th command line argument: cannot start a transaction within a transaction
+[exit 1]
+
+$ sqlite3 sample.db COMMIT
+stderr: Error in 5th command line argument: cannot commit - no transaction is active
+[exit 1]
+
+$ sqlite3 sample.db 'PRAGMA writable_schema=1; UPDATE sqlite_schema SET sql='x''
+stderr: Parse error in 5th command line argument: table sqlite_master may not be modified
+[exit 1]
+
+$ sqlite3 -readonly zero.db .dbinfo
+stderr: unable to read database header
+[exit 1]
+
+$ sqlite3 -readonly zero.db .diskused
+empty database
+[exit 0]
+
+$ sqlite3 -readonly -json nul.db 'SELECT v, hex(v) AS h FROM s'
+[{"v":"a","h":"610062"}]
+[exit 0]
+
+$ sqlite3 -readonly -csv nul.db 'SELECT v FROM s'
+a
+[exit 0]

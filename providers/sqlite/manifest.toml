@@ -60,17 +60,23 @@ commands = ["sqlite schema", "sqlite hash", "sqlite dump", "sqlite archive extra
 [[errors]]
 code = "SQLITE_NO_RESULT"
 exit = 2
-commands = ["sqlite hash", "sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract"]
+commands = ["sqlite info", "sqlite usage", "sqlite import", "sqlite hash", "sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract"]
 
 [[errors]]
 code = "SQLITE_COPY_INCOMPLETE"
-exit = 1
+exit = 2
 commands = ["sqlite dump", "sqlite clone"]
+
+[[errors]]
+code = "SQLITE_OUTPUT_IN_USE"
+exit = 2
+commands = ["sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract", "sqlite import"]
 
 [[errors]]
 code = "SQLITE_OUTPUT_CONFLICT"
 exit = 1
 commands = ["sqlite export", "sqlite build", "sqlite dump", "sqlite recover", "sqlite backup", "sqlite clone", "sqlite hexdump", "sqlite changeset", "sqlite archive create", "sqlite archive extract", "sqlite import"]
+modes = ["run"]
 
 [[commands]]
 path = "sqlite"

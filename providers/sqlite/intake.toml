@@ -44,6 +44,20 @@ read = "the last runs of .dump, .recover and .clone"
 
 [[facts]]
 kind = "sourced"
+statement = "Refusals: a damaged schema gives 'malformed database schema', an archive command on another database 'no such table: sqlar', and a wrong BEGIN or COMMIT 'cannot start a transaction' or 'cannot commit'. A file of 0 bytes is a valid database without a header, and .dbinfo and .diskused have nothing to report on it"
+source = "sources/sqlite3-refusal-runs.txt"
+revision = "3.54.1"
+read = "each call that fails, and the calls on zero.db"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: every output mode cuts a text at a NUL character with exit 0. The client looks for that character in a second read, and refuses the result. The shell refuses a change of sqlite_schema in its default defensive mode. The client turns that mode off only to load a script into a new database"
+source = "sources/sqlite3-refusal-runs.txt"
+revision = "3.54.1"
+read = "the calls on nul.db, and the call with writable_schema"
+
+[[facts]]
+kind = "sourced"
 statement = "VACUUM attaches a temporary database, so safe mode refuses it. The client runs that one statement alone, without safe mode"
 source = "sources/sqlite3-runs.txt"
 revision = "3.54.1"

@@ -32,7 +32,7 @@ func TestCompetingWriter(t *testing.T) {
 	if err := os.WriteFile("x-wal", nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	refuses(t, call, broken(client.CodeOutputConflict), dir)
+	refuses(t, call, refusal(client.CodeOutputInUse), dir)
 }
 
 func TestReadOnlyDatabase(t *testing.T) {

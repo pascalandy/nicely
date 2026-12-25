@@ -25,6 +25,7 @@ const (
 	CodeNotFound         contract.Code = "SQLITE_NOT_FOUND"
 	CodeNoResult         contract.Code = "SQLITE_NO_RESULT"
 	CodeCopyIncomplete   contract.Code = "SQLITE_COPY_INCOMPLETE"
+	CodeOutputInUse      contract.Code = "SQLITE_OUTPUT_IN_USE"
 	CodeOutputConflict   contract.Code = "SQLITE_OUTPUT_CONFLICT"
 )
 
@@ -72,11 +73,12 @@ var (
 	scriptLine = regexp.MustCompile(`^(?:Parse e|Runtime e|E)rror near line (\d+) of .*?` + regexp.QuoteMeta(scriptName) + `: `)
 	position   = regexp.MustCompile(`^(?:(?:Parse |Runtime )?[Ee]rror(?: in \d+[a-z]{2} command line argument)?|argv\[\d+\]|line \d+|<cmdline>:\d+|sql error): (?:in prepare, |\(\d+\) )?`)
 	number     = regexp.MustCompile(` \(\d+\)$`)
-	unsafe     = regexp.MustCompile(`^cannot (?:run|use) .* in safe mode$`)
+	unsafe     = regexp.MustCompile(`^cannot .* in safe mode$`)
+	damaged    = regexp.MustCompile(`^malformed database schema \(`)
 	importLine = regexp.MustCompile(`^.*?:(\d+): (expected \d+ columns .*|INSERT failed: .*)$`)
 )
 
-// exact maps whole messages of sources/sqlite3-runs.txt. A message can quote SQL, so a part of a message proves nothing.
+// exact maps whole messages of sources/sqlite3-runs.txt and sources/sqlite3-refusal-runs.txt. A message can quote SQL, so a part of a message proves nothing.
 var exact = map[string]struct {
 	code   contract.Code
 	reason string
@@ -107,6 +109,9 @@ func mapStderr(input, stderr string) error {
 	if unsafe.MatchString(message) {
 		return fail(CodeSQLUnsafe, "sql_unsafe", where+message)
 	}
+	if damaged.MatchString(message) {
+		return fail(CodeDatabaseInvalid, "database_invalid", input)
+	}
 	if e := exact[message]; e.code != "" {
 		detail := input
 		if e.code == CodeSQLInvalid || detail == "" {
@@ -122,6 +127,31 @@ func ownFailure(err error) error {
 	var e *CodeError
 	if errors.As(err, &e) && e.Code == CodeSQLInvalid {
 		return &shapeError{e.Detail}
+	}
+	return err
+}
+
+// lacksArchive reports the message about the missing table of an archive. The caller gave no SQL, so no other table can be meant.
+func lacksArchive(err error) bool {
+	var shape *shapeError
+	return errors.As(err, &shape) && shape.line == "no such table: sqlar"
+}
+
+// importFailure names the line of the file that sqlite3 cannot load.
+func importFailure(err error) error {
+	var refused *CodeError
+	if errors.As(err, &refused) && refused.Code == CodeSQLInvalid {
+		return fail(CodeImportInvalid, "import_invalid", refused.Detail)
+	}
+	var shape *shapeError
+	if !errors.As(err, &shape) {
+		return err
+	}
+	if m := importLine.FindStringSubmatch(shape.line); m != nil {
+		return fail(CodeImportInvalid, "import_invalid", "line "+m[1]+": "+m[2])
+	}
+	if strings.HasSuffix(shape.line, ": empty file") {
+		return fail(CodeImportInvalid, "import_invalid", "the file has no row")
 	}
 	return err
 }

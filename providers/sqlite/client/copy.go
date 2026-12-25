@@ -1,11 +1,9 @@
 package client
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"errors"
-	"io"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -32,38 +30,8 @@ type Built struct {
 	Loaded
 }
 
-// scriptHead is the first part of each private script. A dot-command that ends turns safe mode on again for the rest.
-// A dump of a virtual table writes sqlite_schema, which the defensive mode refuses.
-const (
-	scriptHead   = ".dbconfig defensive off\n"
-	scriptOffset = 1
-	marker       = "ncly-value:"
-)
-
-// saveScript puts the script of the caller after scriptHead in a private file.
-func saveScript(dir string, r io.Reader) (string, error) {
-	path := filepath.Join(dir, scriptName)
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
-	if err != nil {
-		return "", err
-	}
-	_, err = io.Copy(f, io.MultiReader(strings.NewReader(scriptHead), r))
-	return path, errors.Join(err, f.Close())
-}
-
-func saveScriptFile(dir, from string) (string, error) {
-	f, err := os.Open(from)
-	if err != nil {
-		return "", err
-	}
-	defer func() { _ = f.Close() }()
-	return saveScript(dir, bufio.NewReader(f))
-}
-
-// readScript runs a private script in safe mode. The empty transaction fails when the script leaves its own one open.
-func readScript(script string) []step {
-	return []step{user(""), dot(".read", script), own("BEGIN"), own("COMMIT")}
-}
+// marker starts the line that proves the end of a run.
+const marker = "ncly-value:"
 
 // valued adds a last line that proves the end of the run, and holds one number.
 func valued(steps []step, expression string) []step {
@@ -105,7 +73,7 @@ func (c Client) Build(ctx context.Context, call provider.Call, script string, t 
 	}
 	var err error
 	res.Written, err = c.publish(t, []string{script}, func(dir, file string) error {
-		saved, err := saveScriptFile(dir, script)
+		saved, err := saveScriptFile(dir, script, rebuild)
 		if err != nil {
 			return err
 		}
@@ -217,7 +185,7 @@ func (c Client) Dump(ctx context.Context, call provider.Call, db, table string, 
 		if _, err := c.run(ctx, call, session{db: source, input: db, stage: file, steps: []step{dot(".dump", args...)}}); err != nil {
 			return err
 		}
-		script, err := saveScriptFile(dir, file)
+		script, err := saveScriptFile(dir, file, rebuild)
 		if err != nil {
 			return err
 		}
@@ -248,7 +216,7 @@ func (c Client) Recover(ctx context.Context, call provider.Call, db string, t Ta
 		if _, err := c.run(ctx, call, session{db: local(db), input: db, stage: file, steps: []step{own(".recover")}}); err != nil {
 			return err
 		}
-		script, err := saveScriptFile(dir, file)
+		script, err := saveScriptFile(dir, file, rebuild)
 		if err != nil {
 			return err
 		}

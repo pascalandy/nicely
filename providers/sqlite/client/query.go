@@ -75,11 +75,15 @@ func (c Client) Query(ctx context.Context, call provider.Call, db, sql string, p
 	if err != nil {
 		return Rows{}, err
 	}
-	res := Rows{Columns: []string{}, Rows: []map[string]any{}}
+	res, texts := Rows{Columns: []string{}, Rows: []map[string]any{}}, textColumns{}
 	res.Count, err = decode(strings.NewReader(out), func(columns []string, row map[string]any) {
 		res.Columns, res.Rows = columns, append(res.Rows, row)
+		texts.add(columns, row)
 	})
-	return res, err
+	if err != nil {
+		return Rows{}, err
+	}
+	return res, c.checkCut(ctx, call, local(db), db, sql, params, texts)
 }
 
 // decode reads one JSON array of flat objects, and counts them. A second array means a second statement.
@@ -186,8 +190,12 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 		if _, err := c.run(ctx, call, session{db: copied, input: e.DB, json: true, stage: rows, steps: bound(e.SQL, e.Params)}); err != nil {
 			return err
 		}
-		count, err := countRows(rows)
+		texts := textColumns{}
+		count, err := countRows(rows, texts.add)
 		if err != nil {
+			return err
+		}
+		if err := c.checkCut(ctx, call, copied, e.DB, e.SQL, e.Params, texts); err != nil {
 			return err
 		}
 		if res.Count = count; count == 0 {

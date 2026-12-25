@@ -384,6 +384,22 @@ other = "The database has no table to hash: {{.Detail}}."
 description = "Hint of the error no tables"
 other = "Pass a database with a table, or add --schema."
 
+["sqlite.error.change_damages"]
+description = "Message when the private copy is damaged after a change"
+other = "{{.Detail}} would be damaged after this change, so nothing changed."
+
+["sqlite.hint.change_damages"]
+description = "Hint when the private copy is damaged after a change"
+other = "Run ncly sqlite check. When the database is healthy now, the SQL causes the damage."
+
+["sqlite.error.empty_database"]
+description = "Message of the error empty database"
+other = "The database {{.Detail}} is empty, without a header."
+
+["sqlite.hint.empty_database"]
+description = "Hint of the error empty database"
+other = "Create a table in it first, or pass another database."
+
 ["sqlite.error.copy_incomplete"]
 description = "Message of the error copy incomplete"
 other = "sqlite3 cannot copy every value of {{.Detail}} in this form."
@@ -439,6 +455,10 @@ other = "Pass one SQL statement, without a dot-command."
 ["sqlite.hint.columns"]
 description = "Hint about columns"
 other = "Give each column its own name with AS."
+
+["sqlite.hint.nul"]
+description = "Hint about a text with a NUL character"
+other = "Select hex(column) for every byte, or replace(column, char(0), '') for the text without that character."
 
 ["sqlite.hint.header"]
 description = "Hint about header"
