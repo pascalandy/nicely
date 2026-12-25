@@ -20,6 +20,7 @@ func TestRefusals(t *testing.T) {
 	dir := t.TempDir()
 	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
 	for name, text := range map[string]string{
+		"empty.html": "\n", "cut.html": "<html><body><p>a</p><img src=",
 		"old.html": "old", "a.txt": "a", "bad\xff.html": "a", "bom.html": "\xff\xfe<\x00p\x00>\x00",
 		"utf16.html": `<META http-equiv="content-type" content="text/html; charset=utf-16">`, "jp.html": `<meta charset='ISO-2022-JP'>`,
 	} {
@@ -44,6 +45,8 @@ func TestRefusals(t *testing.T) {
 		"link to input":   {"a.html", "alias.html", force, contract.UsageInvalid},
 		"occupied":        {"a.html", "old.html", nil, contract.ConfirmationRequired},
 		"UTF-16":          {"bom.html", "x.html", nil, client.CodeInputInvalid},
+		"empty page":      {"empty.html", "x.html", nil, client.CodeInputInvalid},
+		"cut page":        {"cut.html", "x.html", nil, client.CodeInputInvalid},
 		"named UTF-16":    {"utf16.html", "x.html", nil, client.CodeInputInvalid},
 		"ISO-2022-JP":     {"jp.html", "x.html", nil, client.CodeInputInvalid},
 	} {
@@ -68,7 +71,7 @@ func TestToolRefusals(t *testing.T) {
 		"address":        {`printf "\nthread 'main' (7) panicked at src/core.rs:648:69:\ncalled \140Option::unwrap()\140 on a \140None\140 value\n" >&2; exit 101`, nil, bad},
 		"no HTML":        {`exec /bin/cat "$page"`, nil, bad},
 		"encoding":       {answer("caf�"), nil, bad},
-		"script end":     {answer("", "file://DIR/end.js"), nil, bad},
+		"script end":     {answer(`<script>a="</SCRIPT>"</script>`, "file://DIR/end.cjs"), nil, bad},
 		"unreadable":     {`printf "file:///a.html\nfile:///b%%20c.png\n\nthread 'main' (7) panicked at src/core.rs:616:57:\nunable to read file: Os { code: 13 }\n" >&2; exit 101`, nil, usage(client.CodeAssetUnreadable)},
 		"missing":        {answer("", "file:///gone.png (file not found)"), nil, lost},
 		"folder asset":   {answer("", "file:///usr/ (is a directory)"), nil, lost},
@@ -85,7 +88,7 @@ func TestToolRefusals(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			dir := t.TempDir()
 			tool(t, strings.ReplaceAll(tc.script, "DIR", dir))
-			writeFile(t, filepath.Join(dir, "end.js"), `a="</SCRIPT>"`)
+			writeFile(t, filepath.Join(dir, "end.cjs"), `a="</SCRIPT>"`)
 			input, old := writeFile(t, filepath.Join(dir, "a.html"), "caf\xe9"), writeFile(t, filepath.Join(dir, "old.html"), "old")
 			f := flags{"force": "true"}
 			for k, v := range tc.flags {

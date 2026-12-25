@@ -144,6 +144,9 @@ func (r Request) prepare() ([]byte, error) {
 	if bytes.IndexByte(page, 0) >= 0 || otherCharset.Match(page) {
 		return nil, &PageError{r.Input, "charset"}
 	}
+	if cut(page) {
+		return nil, &PageError{r.Input, "cut"}
+	}
 	return page, nil
 }
 
@@ -179,7 +182,11 @@ func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result
 			return err
 		}
 		res.Files, res.Missing, res.Outside = len(log.files), len(log.missing), log.outside()
-		if res.Contents, err = r.verify(raw, page, log.missing); err != nil {
+		res.Contents, err = r.verify(raw, page, log.missing)
+		if broken := res.brokenScript(log.files); broken != nil {
+			return broken
+		}
+		if err != nil {
 			return err
 		}
 		if lost := res.Missing + res.Left; lost > 0 && !r.AllowMissing {
@@ -252,23 +259,11 @@ func (c Client) checkFonts(ctx context.Context, call provider.Call, r Request, s
 	return nil
 }
 
-var scriptEnd = regexp.MustCompile(`(?i)</script`)
-
-// checkFiles protects the assets from the output, and finds a script that ends its own element.
+// checkFiles protects the assets from the output.
 func (r Request) checkFiles(log runLog) error {
 	for path := range log.files {
 		if err := platform.CheckDistinctPaths(path, r.Output); err != nil {
 			return invalid("output", "the page uses the output file")
-		}
-		if ext := strings.ToLower(filepath.Ext(path)); r.NoJS || ext != ".js" && ext != ".mjs" {
-			continue
-		}
-		script, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-		if scriptEnd.Match(script) {
-			return &PageError{path, "script"}
 		}
 	}
 	return nil

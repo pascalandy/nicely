@@ -1,0 +1,66 @@
+package client
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestCut(t *testing.T) {
+	for text, want := range map[string]bool{
+		"": true, " \n": true, "<p>a": false, "a < b": false, "text": false, "<!doctype html><title>a</title><p>b</p>\n": false,
+		"<p>a</p": true, `<img src="a`: true, "<!-- a": true, "<!-- a -->": false, "<title>a": true, "<script>a()": true, "<style>p{}</style>": false,
+		"<script>a('<p>')</script>": false, "<textarea><p>": true, "<br/>": false,
+	} {
+		if got := cut([]byte(text)); got != want {
+			t.Errorf("%q: %v", text, got)
+		}
+	}
+}
+
+func TestBrokenScript(t *testing.T) {
+	dir := t.TempDir()
+	for name, tc := range map[string]struct {
+		file, page string
+		want       bool
+	}{
+		"end":        {"var a=\"</script>\";\r\n", "<script>var a=\"</script>\";\n</script>", true},
+		"no end":     {"var a=1", "<script>var a=1</script>", false},
+		"image":      {"data </script> data", `<img src="data:,x"><script>var a=1</script>`, false},
+		"frame":      {"<p>a</p><script>b()</script>", `<iframe src="data:text/html,<p>a</p><script>b()</script>"></iframe>`, false},
+		"in a frame": {"c('</script>')", `<iframe srcdoc="<script>c('</script>')</script>"></iframe>`, true},
+		"accent":     {"d('\xe9 </script>')", "<script>d('\u00e9 </script>')</script>", true},
+	} {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte(tc.file), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		var c Contents
+		c.page([]byte(tc.page), nil)
+		if err := c.brokenScript(map[string]bool{path: true}); (err != nil) != tc.want {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+func TestOutsideLink(t *testing.T) {
+	root := t.TempDir()
+	site := filepath.Join(root, "site")
+	if err := os.Mkdir(site, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{filepath.Join(root, "private"), filepath.Join(site, "a.png")} {
+		if err := os.WriteFile(path, nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for link, target := range map[string]string{"out.png": "../private", "in.png": "a.png"} {
+		if err := os.Symlink(target, filepath.Join(site, link)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	log := runLog{folder: site, files: map[string]bool{site + "/out.png": true, site + "/in.png": true, site + "/a.png": true}}
+	if got := log.outside(); got != 1 {
+		t.Errorf("%d files outside", got)
+	}
+}

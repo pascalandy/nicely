@@ -84,6 +84,10 @@ other = "monolith cannot save {{.Path}}."
 description = "Hint for a file that is no HTML page"
 other = "The file holds something other than HTML. Open it in an editor, or save the page again."
 
+["monolith.hint.page.cut"]
+description = "Hint for an empty page, or one that ends too early"
+other = "The page is empty, or it ends inside a tag, a comment, a title, a script, or a style. Save or download the page again."
+
 ["monolith.hint.page.charset"]
 description = "Hint for a page in an unreadable encoding"
 other = "Save the page as UTF-8, or name its real encoding in a meta charset tag."

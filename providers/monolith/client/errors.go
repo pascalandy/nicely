@@ -110,7 +110,6 @@ type runLog struct {
 }
 
 // lostFile holds the ends of the lines on a file that monolith leaves out with exit 0, in sources/monolith-lost-files.txt.
-// The code of monolith gives the last one for a local file that a page inside a data URL names.
 var lostFile = []string{" (file not found)", " (is a directory)", " (security error)"}
 
 // readLog reads one URL per line. The first one is the page.
@@ -151,10 +150,19 @@ func filePath(address string) string {
 	return address
 }
 
+// real follows the links of a path.
+func real(path string) string {
+	if target, err := filepath.EvalSymlinks(path); err == nil {
+		return target
+	}
+	return path
+}
+
 func (l runLog) outside() int {
 	count := 0
+	folder := strings.TrimSuffix(real(l.folder), "/") + "/"
 	for path := range l.files {
-		if !strings.HasPrefix(path, strings.TrimSuffix(l.folder, "/")+"/") {
+		if !strings.HasPrefix(real(path), folder) {
 			count++
 		}
 	}

@@ -75,3 +75,13 @@ file:///tmp/work/object.html
 <html><head><meta name="robots" content="none"></meta></head><body><object data="red.png"></object><embed src="red.png"><video><track src="t.vtt"></video>
 </body></html>
 exit 0
+
+data-frame.html: <html><body><iframe src="data:text/html,<img src='file:///usr/lib/os-release'>"></iframe></body></html>
+
+$ monolith -d blocked.invalid -o - data-frame.html
+file:///tmp/work/data-frame.html
+file:///usr/lib/os-release (security error)
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><iframe src="data:text/html;base64,PGh0bWw+PGhlYWQ+PC9oZWFkPjxib2R5PjxpbWc+PC9ib2R5PjwvaHRtbD4="></iframe>
+</body></html>
+exit 0

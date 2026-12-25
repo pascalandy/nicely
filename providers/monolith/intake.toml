@@ -65,7 +65,7 @@ read = "outside.html and missing.html"
 
 [[facts]]
 kind = "inference"
-statement = "A script that holds the text </script ends its own element early, because monolith writes a script inline without a change. The provider refuses such a script."
+statement = "A script that holds the text </script ends its own element early, because monolith writes a script inline without a change. The name of the file does not matter. The provider compares the scripts of the saved page with the files, and refuses a script that stops at this text."
 
 [[facts]]
 kind = "inference"
@@ -86,3 +86,14 @@ result = "each command stands in its file with its output and its exit"
 [[experiments]]
 command = "monolith -d blocked.invalid on a page whose script file holds var a=\"</script>\";"
 result = "exit 0, and the text </script stands unchanged inside the inline script, so a browser ends the script there"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a page inside a data URL cannot name a local file. monolith leaves that file out, prints (security error), and exits 0. The provider counts it as missing"
+source = "sources/monolith-lost-files.txt"
+revision = "2.10.1"
+read = "data-frame.html"
+
+[[facts]]
+kind = "inference"
+statement = "HTML lets an author leave out the last end tags, so a page that is cut between two elements looks whole. The provider refuses an empty page, and a page that ends inside a tag, a comment, a title, a script, a style, or a text area"

@@ -3,6 +3,10 @@
   "a.mp3": "SUQzYXVkaW8=",
   "about.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9ImFib3V0OmJsYW5rIj48L2lmcmFtZT48L2JvZHk+PC9odG1sPgo=",
   "app.js": "dmFyIGFwcD0ianMtbWFyayI7Cg==",
+  "cut.html": "PGh0bWw+PGJvZHk+PHA+dGV4dDwvcD48aW1nIHNyYz0icmVk",
+  "data-frame.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9ImRhdGE6dGV4dC9odG1sLDxpbWcgc3JjPSdmaWxlOi8vL3Vzci9saWIvb3MtcmVsZWFzZSc+Ij48L2lmcmFtZT48L2JvZHk+PC9odG1sPgo=",
+  "end-cjs.html": "PGh0bWw+PGhlYWQ+PHNjcmlwdCBzcmM9ImVuZC5janMiPjwvc2NyaXB0PjwvaGVhZD48L2h0bWw+Cg==",
+  "end.cjs": "dmFyIGE9Ijwvc2NyaXB0PiI7Cg==",
   "end.html": "PGh0bWw+PGhlYWQ+PHNjcmlwdCBzcmM9ImVuZC5qcyI+PC9zY3JpcHQ+PC9oZWFkPjwvaHRtbD4K",
   "end.js": "dmFyIGE9Ijwvc2NyaXB0PiI7Cg==",
   "f.woff2": "d09GMmZvbnRkYXRh",
@@ -495,6 +499,63 @@
      "Expected": {
       "Exit": 2,
       "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-end-other-name",
+     "Args": [
+      "save",
+      "end-cjs.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-cut",
+     "Args": [
+      "save",
+      "cut.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_INPUT_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-bad-data-frame",
+     "Args": [
+      "save",
+      "data-frame.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "MONOLITH_ASSET_MISSING",
       "Files": {
        "out.html": {
         "Exists": false

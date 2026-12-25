@@ -22,7 +22,9 @@ type Contents struct {
 	firstLeft, policy string
 	closed, dropsRule bool
 	missing           map[string]bool
-	other             int
+	// inline holds the plain text of each script in the page.
+	inline map[string]bool
+	other  int
 }
 
 // emptyImage starts the image that takes the place of a removed one.
@@ -104,6 +106,10 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			switch inside {
 			case "script":
 				c.Scripts++
+				if c.inline == nil {
+					c.inline = map[string]bool{}
+				}
+				c.inline[plain(text)] = true
 			case "style":
 				c.Styles++
 				c.css(string(text))
