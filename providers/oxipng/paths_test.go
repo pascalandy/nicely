@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/oxipng/client"
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 // TestPaths follows a link before "..", as the system does, and reads a name that starts with a hyphen.
@@ -64,11 +65,14 @@ func TestTrailingBytes(t *testing.T) {
 func TestSmallDepth(t *testing.T) {
 	tool(t, "work")
 	folder(t)
-	header := []byte{0, 0, 0, 8, 0, 0, 0, 8, 1, 0, 0, 0, 0}
+	header := []byte{0, 0, 0, 32, 0, 0, 0, 32, 1, 0, 0, 0, 0}
 	bit := append([]byte(magic), piece("IHDR", header)...)
-	bit = append(append(bit, piece("IDAT", pack(make([]byte, 16), 9))...), piece("IEND", nil)...)
+	bit = append(append(bit, piece("IDAT", pack(make([]byte, 32*5), 9))...), piece("IEND", nil)...)
 	put(t, "bit.png", bit)
-	if v, _, _ := run(t, newCall(t, "estimate", flags{"max-raw-size": "100"}, "bit.png")); v.Exit != 0 {
-		t.Errorf("got %+v", v)
+	// The 1024 pixels need 128 bytes.
+	for limit, want := range map[string]contract.Verdict{"128": {}, "127": usage(client.CodeTooLarge)} {
+		if v, _, _ := run(t, newCall(t, "estimate", flags{"max-raw-size": limit}, "bit.png")); v != want {
+			t.Errorf("limit %s: got %+v, want %+v", limit, v, want)
+		}
 	}
 }
