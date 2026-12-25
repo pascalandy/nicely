@@ -1,0 +1,398 @@
+format_version = 1
+contract_version = 1
+domain = "ddrescue"
+
+[programs.ddrescue]
+version = "1.30"
+probe = ["--version"]
+install = { brew = ["brew", "install", "ddrescue"], pacman = ["sudo", "pacman", "-S", "ddrescue"] }
+
+[[errors]]
+code = "DDRESCUE_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "DDRESCUE_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "DDRESCUE_INVALID_MAP"
+exit = 2
+commands = ["ddrescue copy", "ddrescue resume", "ddrescue simulate", "ddrescue fill"]
+
+[[errors]]
+code = "DDRESCUE_FILES_MISMATCH"
+exit = 2
+commands = ["ddrescue resume", "ddrescue generate", "ddrescue fill"]
+
+[[errors]]
+code = "DDRESCUE_NOTHING_TO_DO"
+exit = 2
+
+[[errors]]
+code = "DDRESCUE_NOTHING_RESCUED"
+exit = 1
+commands = ["ddrescue copy", "ddrescue simulate"]
+modes = ["run"]
+
+[[errors]]
+code = "DDRESCUE_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "ddrescue"
+summary = "ddrescue.summary"
+examples = [
+  "ncly ddrescue copy damaged.img image.img rescue.map --dry-run",
+  "ncly ddrescue resume damaged.img image.img rescue.map --retries 3 --force",
+  "ncly ddrescue fill image.img rescue.map marker.txt marked.img --status bad",
+]
+
+[[commands]]
+path = "ddrescue copy"
+summary = "ddrescue.command.copy"
+examples = [
+  "ncly ddrescue copy damaged.img image.img rescue.map --dry-run",
+  "ncly ddrescue copy damaged.img image.img rescue.map --json",
+  "ncly ddrescue copy damaged.img part.img part.map --position 1048576 --size 65536",
+  "ncly ddrescue copy first.img merged.img merged.map --domain first.map",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "input", required = true, summary = "ddrescue.arg.input" },
+  { name = "image", required = true, summary = "ddrescue.arg.image" },
+  { name = "map", required = true, summary = "ddrescue.arg.map" },
+]
+flags = [
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "domain", shorthand = "m", value = "map", summary = "ddrescue.flag.domain" },
+  { name = "full-size", shorthand = "x", summary = "ddrescue.flag.full_size" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "image", "map", "selected_bytes", "complete", "rescued_bytes", "bad_bytes", "pending_bytes", "bad_areas", "new_bytes", "image_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+rescued_bytes = { type = "integer", minimum = 0 }
+bad_bytes = { type = "integer", minimum = 0 }
+pending_bytes = { type = "integer", minimum = 0 }
+bad_areas = { type = "integer", minimum = 0 }
+new_bytes = { type = "integer", minimum = 0 }
+image_bytes = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "image", "map", "selected_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ddrescue resume"
+summary = "ddrescue.command.resume"
+examples = [
+  "ncly ddrescue resume damaged.img image.img rescue.map --retries 3 --force --dry-run",
+  "ncly ddrescue resume damaged.img image.img rescue.map --retries 3 --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "input", required = true, summary = "ddrescue.arg.input" },
+  { name = "image", required = true, summary = "ddrescue.arg.old_image" },
+  { name = "map", required = true, summary = "ddrescue.arg.old_map" },
+]
+flags = [
+  { name = "retries", shorthand = "r", value = "number", type = "integer", default = 1, summary = "ddrescue.flag.retries" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "domain", shorthand = "m", value = "map", summary = "ddrescue.flag.domain" },
+  { name = "full-size", shorthand = "x", summary = "ddrescue.flag.full_size" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "image", "map", "selected_bytes", "retries", "complete", "rescued_bytes", "bad_bytes", "pending_bytes", "bad_areas", "new_bytes", "image_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+retries = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+rescued_bytes = { type = "integer", minimum = 0 }
+bad_bytes = { type = "integer", minimum = 0 }
+pending_bytes = { type = "integer", minimum = 0 }
+bad_areas = { type = "integer", minimum = 0 }
+new_bytes = { type = "integer", minimum = 0 }
+image_bytes = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "image", "map", "selected_bytes", "retries", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+retries = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ddrescue simulate"
+summary = "ddrescue.command.simulate"
+examples = [
+  "ncly ddrescue simulate good.img errors.map image.img rescue.map --dry-run",
+  "ncly ddrescue simulate good.img errors.map image.img rescue.map --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "input", required = true, summary = "ddrescue.arg.input" },
+  { name = "test-map", required = true, summary = "ddrescue.arg.test_map" },
+  { name = "image", required = true, summary = "ddrescue.arg.image" },
+  { name = "map", required = true, summary = "ddrescue.arg.map" },
+]
+flags = [
+  { name = "full-size", shorthand = "x", summary = "ddrescue.flag.full_size" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "image", "map", "selected_bytes", "test_map", "complete", "rescued_bytes", "bad_bytes", "pending_bytes", "bad_areas", "new_bytes", "image_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+test_map = { type = "string" }
+complete = { type = "boolean" }
+rescued_bytes = { type = "integer", minimum = 0 }
+bad_bytes = { type = "integer", minimum = 0 }
+pending_bytes = { type = "integer", minimum = 0 }
+bad_areas = { type = "integer", minimum = 0 }
+new_bytes = { type = "integer", minimum = 0 }
+image_bytes = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "image", "map", "selected_bytes", "test_map", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+test_map = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ddrescue generate"
+summary = "ddrescue.command.generate"
+examples = [
+  "ncly ddrescue generate damaged.img partial.img rescue.map --dry-run",
+  "ncly ddrescue generate damaged.img partial.img rescue.map --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "input", required = true, summary = "ddrescue.arg.input" },
+  { name = "image", required = true, summary = "ddrescue.arg.partial" },
+  { name = "map", required = true, summary = "ddrescue.arg.new_map" },
+]
+flags = [
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "image", "map", "selected_bytes", "complete", "rescued_bytes", "bad_bytes", "pending_bytes", "bad_areas"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
+rescued_bytes = { type = "integer", minimum = 0 }
+bad_bytes = { type = "integer", minimum = 0 }
+pending_bytes = { type = "integer", minimum = 0 }
+bad_areas = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "image", "map", "selected_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+image = { type = "string" }
+map = { type = "string" }
+selected_bytes = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ddrescue fill"
+summary = "ddrescue.command.fill"
+examples = [
+  "ncly ddrescue fill image.img rescue.map marker.txt marked.img --status bad --dry-run",
+  "ncly ddrescue fill image.img rescue.map marker.txt marked.img --status bad --status untried --location --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "image", required = true, summary = "ddrescue.arg.filled_image" },
+  { name = "map", required = true, summary = "ddrescue.arg.read_map" },
+  { name = "data", required = true, summary = "ddrescue.arg.data" },
+  { name = "output", required = true, summary = "ddrescue.arg.output" },
+]
+flags = [
+  { name = "status", shorthand = "t", value = "status", required = true, variadic = true, values = ["bad", "unscraped", "untrimmed", "untried", "rescued"], summary = "ddrescue.flag.status" },
+  { name = "location", shorthand = "l", summary = "ddrescue.flag.location" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "bytes_written"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+map = { type = "string" }
+data = { type = "string" }
+output = { type = "string" }
+location = { type = "boolean" }
+filled_bytes = { type = "integer", minimum = 0 }
+filled_blocks = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "image", "map", "data", "output", "location", "filled_bytes", "filled_blocks", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+image = { type = "string" }
+map = { type = "string" }
+data = { type = "string" }
+output = { type = "string" }
+location = { type = "boolean" }
+filled_bytes = { type = "integer", minimum = 0 }
+filled_blocks = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ddrescue copy-within"
+summary = "ddrescue.command.copy_within"
+examples = [
+  "ncly ddrescue copy-within image.img moved.img --output-position 1048576 --dry-run",
+  "ncly ddrescue copy-within image.img moved.img --position 4096 --size 512 --output-position 0 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ddrescue"] }
+args = [
+  { name = "input", required = true, summary = "ddrescue.arg.input" },
+  { name = "output", required = true, summary = "ddrescue.arg.output" },
+]
+flags = [
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", required = true, summary = "ddrescue.flag.output_position" },
+  { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "position", "output_position", "copied_bytes", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+position = { type = "integer", minimum = 0 }
+output_position = { type = "integer", minimum = 0 }
+copied_bytes = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "position", "output_position", "copied_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+position = { type = "integer", minimum = 0 }
+output_position = { type = "integer", minimum = 0 }
+copied_bytes = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

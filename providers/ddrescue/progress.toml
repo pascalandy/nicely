@@ -1,0 +1,136 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "7209192efed496b07f19b70211950b7bdd3ea585fdf3e2ec980b1227a015b2b2"
+
+[[jobs]]
+id = "copy"
+source = "ddrescue"
+flags = []
+class = "command"
+wave = 1
+command = "ddrescue copy"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "copy-area"
+source = "ddrescue"
+flags = ["-i", "-s"]
+class = "command"
+wave = 1
+command = "ddrescue copy"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "copy-domain"
+source = "ddrescue"
+flags = ["-m"]
+class = "command"
+wave = 1
+command = "ddrescue copy"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "resume"
+source = "ddrescue"
+flags = ["-r"]
+class = "command"
+wave = 1
+command = "ddrescue resume"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "simulate"
+source = "ddrescue"
+flags = ["-H"]
+class = "command"
+wave = 1
+command = "ddrescue simulate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "fill"
+source = "ddrescue"
+flags = ["-F"]
+class = "command"
+wave = 1
+command = "ddrescue fill"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "generate"
+source = "ddrescue"
+flags = ["-G"]
+class = "command"
+wave = 1
+command = "ddrescue generate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "copy-within"
+source = "ddrescue"
+flags = ["--same-file"]
+class = "command"
+wave = 1
+command = "ddrescue copy-within"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "ask-first"
+source = "ddrescue"
+flags = ["--ask"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "command-mode"
+source = "ddrescue"
+flags = ["--command-mode"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "overwrite-device"
+source = "ddrescue"
+flags = ["-f"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "direct-read"
+source = "ddrescue"
+flags = ["-d"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "direct-write"
+source = "ddrescue"
+flags = ["-D"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "show-help"
+source = "ddrescue"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "ddrescue"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

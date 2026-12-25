@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "db1f043be9b174d1da90b866f3fe968e4feb060f25b25f8e74bbe70eeea7e27c"
+request = "all operations on regular files. Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[waves]]
+id = 1
+chosen = "all operations on regular files. Leave out devices (-f on a device) and direct disc access (-d, -D)"
+selected = ["copy", "copy-area", "copy-domain", "resume", "simulate", "fill", "generate", "copy-within"]

@@ -1,0 +1,247 @@
+# Real answers of GNU ddrescue 1.30 on throwaway files, with LC_ALL=C and an empty stdin. in holds 8192 random bytes
+
+## Copy
+$ ddrescue in a a.map
+exit 0
+a equals in
+map: 0x00000000     +               1
+map: 0x00000000  0x00002000  +
+
+## Copy with simulated errors, then a resumed copy
+$ ddrescue -H test.map in b b.map
+exit 0
+map: 0x00000C00     +               1
+map: 0x00000000  0x00000800  +
+map: 0x00000800  0x00000400  -
+map: 0x00000C00  0x00001400  +
+$ ddrescue in b b.map
+exit 0
+map: 0x00000C00     +               1
+map: 0x00000000  0x00000800  +
+map: 0x00000800  0x00000400  -
+map: 0x00000C00  0x00001400  +
+$ ddrescue -r 2 in b b.map
+exit 0
+map: 0x00000A00     +               1
+map: 0x00000000  0x00002000  +
+b equals in
+
+## Areas and offsets
+$ ddrescue -i 1024 -s 1000 in c c.map
+exit 0
+size of c: 2024
+map: 0x00000400     +               1
+map: 0x00000000  0x00000400  ?
+map: 0x00000400  0x000003E8  +
+map: 0x000007E8  0x00001818  ?
+$ ddrescue -i 1024 -o 10 -s 1000 in d d.map
+exit 0
+size of d: 1010
+map: 0x00000400     +               1
+map: 0x00000000  0x00000400  ?
+map: 0x00000400  0x000003E8  +
+map: 0x000007E8  0x00001818  ?
+$ ddrescue -i 8192 in e e.map
+exit 1
+stderr: ddrescue: Can't start reading at pos 8192.
+stderr:           Size of input file is only 8192 bytes.
+$ ddrescue -x 8192 -s 100 in f f.map
+exit 0
+size of f: 8192
+
+## Domain map
+$ ddrescue -m test.map in g g.map
+exit 0
+map: 0x00000C00     +               1
+map: 0x00000000  0x00000800  +
+map: 0x00000800  0x00000400  ?
+map: 0x00000C00  0x00001400  +
+$ ddrescue -m bad.map in h h.map
+exit 0
+stderr: ddrescue: Nothing to do; domain is empty.
+no h
+no h.map
+
+## Simulated errors at the end, and without a good block
+$ ddrescue -H tail.map in i i.map
+exit 0
+map: 0x00000000     +               1
+map: 0x00000000  0x00001000  +
+size of i: 4096
+exit 124 is the limit of 3 seconds of this script
+$ ddrescue -H bad.map in j j.map
+exit 124
+0x7FFFFFFFFFFFFE00  0x000001FF  -
+
+## An empty input
+$ ddrescue empty k k.map
+exit 0
+size of k: 0
+map: 0x00000000     +               1
+map: 0x00000000  0x00000000  ?
+
+## A map that says more than the files hold
+$ ddrescue in l full.map
+exit 0
+size of l: 0
+$ ddrescue in l long.map
+exit 1
+stderr: ddrescue: Rescued data in mapfile goes past end of input file.
+stderr:           Use '-C' if you are reading from a partial copy.
+stderr: Try 'ddrescue --help' for more information.
+map: 0 + 1
+map: 0 0x5000 +
+
+## Bad maps
+t.map: garbage\n
+$ ddrescue in t.out t.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 1: Bad or missing status line.
+$ ddrescue -m t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 1: Bad or missing status line.
+$ ddrescue -H t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 1: Bad or missing status line.
+t.map: 0 + 1\n0 0x800 +\n0x900 0x100 -\n
+$ ddrescue in t.out t.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Blocks are not contiguous.
+$ ddrescue -m t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Blocks are not contiguous.
+$ ddrescue -H t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Blocks are not contiguous.
+t.map: 0 + 1\n0 0x800 +\n0x800 0x1
+$ ddrescue in t.out t.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Bad block line in list.
+$ ddrescue -m t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Bad block line in list.
+$ ddrescue -H t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 3: Bad block line in list.
+t.map: 0 + 1\n0 0x800 x\n
+$ ddrescue in t.out t.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+$ ddrescue -m t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+$ ddrescue -H t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+t.map: 0 + 1\n0 1_024 +\n
+$ ddrescue in t.out t.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+$ ddrescue -m t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+$ ddrescue -H t.map in t2.out t2.map
+exit 2
+stderr: ddrescue: t.map: Error in mapfile, line 2: Bad block line in list.
+t.map: 0 + 1\n
+$ ddrescue in t.out t.map
+exit 0
+$ ddrescue -m t.map in t2.out t2.map
+exit 0
+stderr: ddrescue: Nothing to do; domain is empty.
+$ ddrescue -H t.map in t2.out t2.map
+exit 124
+
+## Fill
+$ ddrescue --fill-mode=- pat n n.map
+exit 0
+n differs from in
+bytes that differ, first and last: 2049 3072
+BAD-SECTOR BAD-SECTOR BAD-SECTOR BAD-SECTOR BAD-SECTOR BAD-SECTOR BAD-SE
+$ ddrescue --fill-mode=l- pat n n.map
+exit 0
+n differs from in
+bytes that differ, first and last: 2049 3072
+|# position 0x00000800 sector 0x00000004 status - CTOR BAD-SECTOR BAD-SE
+$ ddrescue --fill-mode=/ pat n n.map
+exit 0
+n equals in
+bytes that differ, first and last:  
+.V_d$U.OU_...2.2.*<...r.4..C.......s..8..Qok...Mo().v..|.m?.........O...
+map: 0x00000000     +               1
+map: 0x00000000  0x00000800  +
+map: 0x00000800  0x00000400  -
+map: 0x00000C00  0x00001400  +
+$ ddrescue --fill-mode=- pat o o.map
+exit 0
+size of o: 3072
+$ ddrescue --fill-mode=- empty o o.map
+exit 1
+stderr: ddrescue: empty: Error reading fill data from input file
+$ ddrescue --fill-mode=- pat o
+exit 1
+stderr: ddrescue: Mapfile required in fill mode.
+stderr: Try 'ddrescue --help' for more information.
+$ ddrescue --fill-mode=q pat o o.map
+exit 1
+stderr: ddrescue: 'q': Invalid type in argument of option '--fill-mode'.
+
+## Generate
+$ ddrescue -G in p p.map
+exit 0
+map: 0x00000000     +               1
+map: 0x00000000  0x00000800  +
+map: 0x00000800  0x00000400  ?
+map: 0x00000C00  0x00000400  +
+$ ddrescue -G in p p.map
+exit 1
+stderr: ddrescue: p.map: Mapfile alredy exists and is not empty.
+$ ddrescue -G zin zout z.map
+exit 0
+map: 0x00000000     +               1
+map: 0x00000000  0x00000400  ?
+map: 0x00000400  0x00001C00  +
+
+## Same file
+$ ddrescue q q q.map
+exit 1
+stderr: ddrescue: q: Infile and outfile are the same.
+$ ddrescue --same-file -i 0 -o 1000 -s 7000 -R q q q.map
+exit 0
+q equals want
+
+## Refusals of paths
+$ ddrescue nope s s.map
+exit 1
+stderr: ddrescue: nope: Can't open input file: No such file or directory
+$ ddrescue lock s s.map
+exit 1
+stderr: ddrescue: lock: Can't open input file: Permission denied
+$ ddrescue in dir s.map
+exit 1
+stderr: ddrescue: dir: Output file exists and is not a regular file.
+stderr: ddrescue: Use '--force' if you really want to overwrite it, but be
+stderr:           aware that all existing data in the output file will be lost.
+stderr: Try 'ddrescue --help' for more information.
+$ ddrescue in s none/s.map
+exit 1
+stderr: ddrescue: none/s.map: Can't create mapfile: No such file or directory
+$ ddrescue in s s
+exit 1
+stderr: ddrescue: s: Outfile and mapfile are the same.
+$ ddrescue -- -in -out -map
+exit 0
+./-out equals in
+
+## A line end in a name breaks the map that ddrescue writes
+$ ddrescue $'a\nb' u u.map
+exit 0
+$ ddrescue in u u.map
+exit 2
+stderr: ddrescue: u.map: Error in mapfile, line 3: Bad or missing status line.
+
+## A failed write, with a file limit of 1024 bytes
+$ ddrescue in v v.map
+exit 1
+stderr: ddrescue: v: Write error: File too large (errno=27)
+size of v: 1024

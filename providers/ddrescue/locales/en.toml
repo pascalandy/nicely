@@ -1,0 +1,245 @@
+# English catalog for ncly ddrescue.
+
+["ddrescue.summary"]
+description = "Summary of the ddrescue provider"
+other = "Rescue data from damaged regular files, and map, resume, or fill the copy"
+
+["ddrescue.command.copy"]
+description = "Summary of ddrescue copy"
+other = "Copy the readable data of a file to a new image, with a map of the bad areas"
+
+["ddrescue.command.resume"]
+description = "Summary of ddrescue resume"
+other = "Continue an image from its map, and try its bad areas again"
+
+["ddrescue.command.simulate"]
+description = "Summary of ddrescue simulate"
+other = "Copy a file with simulated read errors, to test a rescue"
+
+["ddrescue.command.generate"]
+description = "Summary of ddrescue generate"
+other = "Make the missing map of a partial copy"
+
+["ddrescue.command.fill"]
+description = "Summary of ddrescue fill"
+other = "Write a copy of an image with chosen blocks of its map filled with data"
+
+["ddrescue.command.copy_within"]
+description = "Summary of ddrescue copy-within"
+other = "Write a copy of a file with one of its parts repeated at another position"
+
+["ddrescue.arg.input"]
+description = "Summary of the input argument"
+other = "Path of the regular file to read, never a device"
+
+["ddrescue.arg.image"]
+description = "Summary of the image argument of copy and simulate"
+other = "Path of the new image file"
+
+["ddrescue.arg.map"]
+description = "Summary of the map argument of copy and simulate"
+other = "Path of the new map file"
+
+["ddrescue.arg.old_image"]
+description = "Summary of the image argument of resume"
+other = "Path of the image to continue"
+
+["ddrescue.arg.old_map"]
+description = "Summary of the map argument of resume"
+other = "Path of the map of that image"
+
+["ddrescue.arg.test_map"]
+description = "Summary of the test map argument"
+other = "Path of a map whose blocks that are not rescued fail to read"
+
+["ddrescue.arg.partial"]
+description = "Summary of the image argument of generate"
+other = "Path of the partial copy"
+
+["ddrescue.arg.new_map"]
+description = "Summary of the map argument of generate"
+other = "Path of the new map file"
+
+["ddrescue.arg.filled_image"]
+description = "Summary of the image argument of fill"
+other = "Path of the image to read"
+
+["ddrescue.arg.read_map"]
+description = "Summary of the map argument of fill"
+other = "Path of the map of that image"
+
+["ddrescue.arg.data"]
+description = "Summary of the data argument of fill"
+other = "Path of the file whose first 64 KiB fill the blocks"
+
+["ddrescue.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the new file"
+
+["ddrescue.flag.position"]
+description = "Summary of --position"
+other = "First byte to read, as a position in the original input"
+
+["ddrescue.flag.size"]
+description = "Summary of --size"
+other = "Largest number of bytes to read"
+
+["ddrescue.flag.output_position"]
+description = "Summary of --output-position"
+other = "Position of that first byte in the image or the output. The default is the same position"
+
+["ddrescue.flag.domain"]
+description = "Summary of --domain"
+other = "Read only the rescued blocks of this map"
+
+["ddrescue.flag.full_size"]
+description = "Summary of --full-size"
+other = "Make the image as long as the input, with zeros after the last rescued byte"
+
+["ddrescue.flag.retries"]
+description = "Summary of --retries"
+other = "Number of new passes over the bad areas, from 0 to 10"
+
+["ddrescue.flag.force"]
+description = "Summary of --force"
+other = "Replace the files that exist, without a question"
+
+["ddrescue.flag.status"]
+description = "Summary of --status"
+other = "Status of the blocks to fill. Repeat the flag for several statuses"
+
+["ddrescue.flag.location"]
+description = "Summary of --location"
+other = "Start each filled sector with its position, sector number, and status"
+
+["ddrescue.text.rescue_plan"]
+description = "Text of a dry run of copy, resume, or simulate"
+other = "Plan: rescue {{.Selected}} of {{.Input}} to {{.Image}}, with the map {{.Map}}."
+
+["ddrescue.text.rescue_complete"]
+description = "Text after a complete rescue"
+other = "Rescued all {{.Rescued}} of {{.Input}} to {{.Image}}. The map is {{.Map}}."
+
+["ddrescue.text.rescue_partial"]
+description = "Text after a rescue with errors left"
+other = "Rescued {{.Rescued}} of {{.Selected}} of {{.Input}} to {{.Image}}. Bad: {{.Bad}} in {{.Areas}} area(s). Still to try: {{.Pending}}. The map is {{.Map}}."
+
+["ddrescue.text.generate_plan"]
+description = "Text of a dry run of generate"
+other = "Plan: make the map {{.Map}} from {{.Image}}."
+
+["ddrescue.text.generate_done"]
+description = "Text after generate"
+other = "Made the map {{.Map}}. {{.Image}} seems to hold {{.Rescued}} of {{.Selected}}."
+
+["ddrescue.text.fill_plan"]
+description = "Text of a dry run of fill"
+other = "Plan: fill {{.Filled}} in {{.Blocks}} block(s) of {{.Image}}, in the new file {{.Output}}."
+
+["ddrescue.text.fill_done"]
+description = "Text after fill"
+other = "Filled {{.Filled}} in {{.Blocks}} block(s) of {{.Image}}, in the new file {{.Output}}."
+
+["ddrescue.text.within_plan"]
+description = "Text of a dry run of copy-within"
+other = "Plan: copy {{.Copied}} of {{.Input}} to byte {{.Position}}, in the new file {{.Output}}."
+
+["ddrescue.text.within_done"]
+description = "Text after copy-within"
+other = "Copied {{.Copied}} of {{.Input}} to byte {{.Position}}, in the new file {{.Output}}."
+
+["ddrescue.error.file_not_found"]
+description = "Error for a missing file"
+other = "File not found: {{.Path}}."
+
+["ddrescue.hint.file_not_found"]
+description = "Hint for a missing file"
+other = "Give the path of a regular file that exists."
+
+["ddrescue.error.permission_denied"]
+description = "Error for a refused access"
+other = "Permission denied for {{.Path}}."
+
+["ddrescue.hint.permission_denied"]
+description = "Hint for a refused access"
+other = "Check the permissions of the file and of its folder."
+
+["ddrescue.error.invalid_map"]
+description = "Error for a map that ddrescue cannot use"
+other = "{{.Path}} is not a valid ddrescue map: {{.Detail}}."
+
+["ddrescue.hint.invalid_map"]
+description = "Hint for an invalid map"
+other = "Give the map that ddrescue wrote. If it is lost, ncly ddrescue generate can make one from the partial copy."
+
+["ddrescue.error.files_mismatch"]
+description = "Error for files that do not belong together"
+other = "The size of {{.Path}} does not match the other files of this rescue."
+
+["ddrescue.hint.files_mismatch"]
+description = "Hint for files that do not belong together"
+other = "Give the input, the image, and the map of the same rescue, with the positions of its first run. When only the bad end of the image is missing, run ncly ddrescue resume with --full-size first."
+
+["ddrescue.error.nothing_to_do"]
+description = "Error for a call that selects no data"
+other = "{{.Path}} gives nothing to work on for this call."
+
+["ddrescue.hint.nothing_to_do"]
+description = "Hint for a call that selects no data"
+other = "Give a file that is not empty, and a map with blocks of the needed status inside the selected area."
+
+["ddrescue.error.nothing_rescued"]
+description = "Error for a new rescue without any good data"
+other = "ddrescue could not read any data of {{.Path}}. No file was written."
+
+["ddrescue.hint.nothing_rescued"]
+description = "Hint for a new rescue without any good data"
+other = "Try another area with --position and --size."
+
+["ddrescue.error.output_conflict"]
+description = "Error for an output that another program changed"
+other = "Another program changed {{.Path}} during the work."
+
+["ddrescue.hint.output_conflict"]
+description = "Hint for an output that another program changed"
+other = "Look at the outputs before a new run. The image can already be in place without its map."
+
+["ddrescue.error.usage"]
+description = "Error for a wrong argument or flag"
+other = "Invalid arguments: {{.Detail}}."
+
+["ddrescue.hint.usage_input"]
+description = "Hint for a wrong input"
+other = "Give a readable regular file. Devices, folders, and pipes are refused."
+
+["ddrescue.hint.usage_output"]
+description = "Hint for a wrong output"
+other = "Give each output its own path, in a folder that exists, and different from every file that the call reads."
+
+["ddrescue.hint.usage_position"]
+description = "Hint for a wrong --position"
+other = "Give a position in bytes from 0 up to the last byte of the input."
+
+["ddrescue.hint.usage_size"]
+description = "Hint for a wrong --size"
+other = "Give a number of bytes of at least 1."
+
+["ddrescue.hint.usage_output_position"]
+description = "Hint for a wrong --output-position"
+other = "Give a position in bytes from 0 to 1000000000000. For copy-within, it must differ from --position."
+
+["ddrescue.hint.usage_retries"]
+description = "Hint for a wrong --retries"
+other = "Give a number of passes from 0 to 10."
+
+["ddrescue.hint.usage_status"]
+description = "Hint for a wrong --status"
+other = "Use bad, unscraped, untrimmed, untried, or rescued."
+
+["ddrescue.error.runtime"]
+description = "Error for any other failure"
+other = "ddrescue could not finish the work: {{.Detail}}."
+
+["ddrescue.hint.runtime"]
+description = "Hint for any other failure"
+other = "Check the free disk space and the input. The outputs that existed before are kept, or are complete."

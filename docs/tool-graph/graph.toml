@@ -2349,7 +2349,8 @@ command = "sudo pacman -S testdisk"
 kind = "cli"
 collections = ["disk"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "ddrescue"
 access = "open"
 
 [tool.ddrescue.install.macos]

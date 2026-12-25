@@ -1,0 +1,135 @@
+# Intake record for GNU ddrescue 1.30.
+# Every experiment used throwaway regular files, never a device.
+
+[[facts]]
+kind = "sourced"
+statement = "GNU ddrescue 1.30 is one executable without a subcommand. It is free, works offline, and needs no account. Arch Linux ships it in extra/ddrescue 1.30-2, and Homebrew ships ddrescue 1.30. ddrescuelog, of the same package, is another tool"
+source = "sources/ddrescue-help.txt, https://archlinux.org/packages/extra/x86_64/ddrescue/, and https://formulae.brew.sh/formula/ddrescue"
+revision = "1.30"
+read = "the version and the usage line, and the package pages as the research sheet of 2026-12-25 read them"
+
+[[facts]]
+kind = "sourced"
+statement = "Flags select the operation: a copy without one, a copy of one area with -i and -s, a copy inside a domain map with -m, more tries with -r, a copy with simulated errors with -H, a fill with -F, a map of a partial copy with -G, and a copy inside one file with --same-file"
+source = "sources/ddrescue-manual.txt"
+revision = "1.30"
+read = "Invoking ddrescue, Fill mode, and Generate mode"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 for a normal exit, 1 for environmental problems, 2 for a corrupt or invalid input file, and 3 for an internal error"
+source = "sources/ddrescue-help.txt"
+revision = "1.30"
+read = "Exit status"
+
+[[facts]]
+kind = "sourced"
+statement = "A map holds comments, one status line, and contiguous blocks with a position, a size, and a status. Numbers are decimal, hexadecimal, or octal. # starts a comment at the start of a line or after a space"
+source = "sources/ddrescue-manual.txt"
+revision = "1.30"
+read = "Mapfile structure"
+
+[[facts]]
+kind = "sourced"
+statement = "Bad maps exit 2 with 'Error in mapfile, line N'. ddrescue accepts a map without a block, and then sees nothing done. The provider reads each map first, with the same rules, and also refuses a map without a block"
+source = "sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "Bad maps"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: ddrescue exits 0 when bad areas remain, when the domain is empty and it writes nothing, and when the map says that data is rescued but the copy is too short to hold it. The provider reads the map after the run, compares the copy with the input, and refuses an empty domain and files that do not match"
+source = "sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "the first two calls with b.map, the call with bad.map as a domain, and the call with full.map"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: ddrescue prints progress for a terminal. The provider drops it, and reads the counts from the map"
+source = "sources/ddrescue-experiments.txt and sources/ddrescue-manual.txt"
+revision = "1.30"
+read = "Output is not saved. The maps after each call, and Mapfile structure"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: ddrescue can ask what to do when it cannot write the map. With an empty stdin, a failed write of the map or of the copy ends the run with exit 1"
+source = "sources/ddrescue-manual.txt and sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "Emergency save, and the call under a file limit"
+
+[[facts]]
+kind = "sourced"
+statement = "In test mode, the input ends at the last finished block of the test map. So bad blocks at the end are not simulated. Without a finished block, ddrescue does not end. The provider refuses such a map"
+source = "sources/ddrescue-manual.txt and sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "--test-mode, and the calls with tail.map and bad.map"
+
+[[facts]]
+kind = "sourced"
+statement = "Fill mode writes the first 64 KiB of the data file, repeated, from the start of each block, and starts again every 64 KiB. With l, each sector starts with its position, number, and status. It changes only the status line of the map. It makes a short copy longer"
+source = "sources/ddrescue-manual.txt and sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "Fill mode, and the calls with n.map and o.map"
+
+[[facts]]
+kind = "sourced"
+statement = "Generate mode takes each sector of zeros as not rescued, also when the input holds zeros there. It refuses a map that is not empty, and does not change the copy, which can be read-only"
+source = "sources/ddrescue-manual.txt and sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "Generate mode, and the calls with p.map and z.map"
+
+[[facts]]
+kind = "sourced"
+statement = "ddrescue writes its command line in the map as a comment. A line end in a file name then breaks the map. The provider removes this comment, which also names its private folder"
+source = "sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "the calls with u.map"
+
+[[facts]]
+kind = "sourced"
+statement = "--same-file copies a part of a file to another place in it. For an overlap, the direction must avoid the part that is not copied yet"
+source = "sources/ddrescue-manual.txt and sources/ddrescue-experiments.txt"
+revision = "1.30"
+read = "--same-file, and the call with q.map"
+
+[[facts]]
+kind = "sourced"
+statement = "Areas marked as bad hold zeros in a new copy, and keep the older data in a copy that exists. An interrupted run raises the signal again"
+source = "sources/ddrescue-manual.txt"
+revision = "1.30"
+read = "Algorithm and Exit status"
+
+[[facts]]
+kind = "inference"
+statement = "Direct disc access and device overwrite are left out by the words of the request. --ask and --command-mode wait on standard input. The provider refuses every path that is not a regular file, so it never opens a device"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these tuning flags are not exposed: -a, -A, -b, -B, -c, -C, -e, -E, -I, -J, -K, -L, -M, -n, -N, --no-trim, -O, -p, -P, -q, -R, -S, -t, -T, -u, -v, -w, -W, -X, -y, -Z, --bad-sector-data, --continue-on-errno, --cpass, --delay-slow, --log-events, --log-rates, --log-reads, --mapfile-interval, --max-slow-reads, --pause-on-error, --pause-on-pass, and --reset-slow. They change speed, order, limits, or logs, not the operation. The provider uses -R itself for an overlap, and its own checks replace -I"
+
+[[facts]]
+kind = "inference"
+statement = "The provider runs ddrescue on private copies and publishes the image, then the map. So an interrupted run keeps the old files, and loses the work of that run. An image that is newer than its map is safe: a later run only copies some data again"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: ddrescue opens no network connection, bills nothing, has no later job, does not update itself, and creates no entity"
+
+[[facts]]
+kind = "sourced"
+statement = "With l, a location text that does not fit in a short last sector is cut, and ends with a zero byte"
+source = "sources/ddrescue-short-sector.txt, saved beside the frozen sources after a random comparison found it"
+revision = "1.30"
+read = "the fills of 1, 3, 50, 51, and 563 bytes"
+
+[[experiments]]
+command = "bash experiments.sh, whose calls and answers are in sources/ddrescue-experiments.txt"
+result = "Each copy equals its input, a resumed copy with -r 2 repairs the simulated errors, and the bad inputs give the exits of the facts"
+
+[[experiments]]
+command = "ddrescue --fill-mode=l- -i 2000 -s 2300 -o 1500 pat im f.map"
+result = "The sector headers name the position in the input, from 0x000007D0. ddrescue changes 2300 bytes, from byte 1501 of the image. Each block of a map with several statuses starts the data again"
+
+[[experiments]]
+command = "ddrescue -i 1024 -s 5000 -H test.map in o3 m3"
+result = "exit 0 with an empty copy: the first read fails, and ddrescue does not trim a block beside an area that it did not try. So a copy of one area can rescue nothing beside an error"

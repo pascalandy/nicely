@@ -1,0 +1,30 @@
+# Real answers of GNU ddrescue 1.30 to a fill with location in a short last sector. The data file holds abc
+
+$ ddrescue --fill-mode=l- pat o m, with a bad block of 1 bytes
+exit 0
+  \0
+
+$ ddrescue --fill-mode=l- pat o m, with a bad block of 3 bytes
+exit 0
+  \n   #  \0
+
+$ ddrescue --fill-mode=l- pat o m, with a bad block of 50 bytes
+exit 0
+  \n   #       p   o   s   i   t   i   o   n       0   x   0   0
+   0   0   0   0   0   0       s   e   c   t   o   r       0   x
+   0   0   0   0   0   0   0   0       s   t   a   t   u   s    
+   -    
+
+$ ddrescue --fill-mode=l- pat o m, with a bad block of 51 bytes
+exit 0
+  \n   #       p   o   s   i   t   i   o   n       0   x   0   0
+   0   0   0   0   0   0       s   e   c   t   o   r       0   x
+   0   0   0   0   0   0   0   0       s   t   a   t   u   s    
+   -       c
+
+$ ddrescue --fill-mode=l- pat o m, with a bad block of 563 bytes
+exit 0
+  \n   #       p   o   s   i   t   i   o   n       0   x   0   0
+   0   0   0   2   0   0       s   e   c   t   o   r       0   x
+   0   0   0   0   0   0   0   1       s   t   a   t   u   s    
+   -       b

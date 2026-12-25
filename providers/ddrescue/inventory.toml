@@ -1,0 +1,306 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ddrescue"
+executable = "ddrescue"
+public_name = "ddrescue"
+version = "1.30"
+
+[[sources]]
+id = "ddrescue-help"
+kind = "help"
+revision = "1.30"
+location = "sources/ddrescue-help.txt"
+sha256 = "dc4c2605951285c72703112ae77d2bd690daf80a61a6ed07bb3d95854057aee3"
+items = [
+  "copy",
+  "copy-area",
+  "copy-domain",
+  "resume",
+  "simulate",
+  "fill",
+  "generate",
+  "copy-full-size",
+  "area-output-position",
+  "ask-first",
+  "command-mode",
+  "overwrite-device",
+  "direct-read",
+  "direct-write",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "ddrescue-manual"
+kind = "manual"
+revision = "1.30"
+location = "sources/ddrescue-manual.txt"
+sha256 = "d7d56e185275ddcc6cb2480864b8972981eefd3db054505c0354364947c07107"
+items = [
+  "fill-location",
+  "copy-within",
+]
+
+[[sources]]
+id = "ddrescue-experiments"
+kind = "docs"
+revision = "1.30"
+location = "sources/ddrescue-experiments.txt"
+sha256 = "a2c05248d45a79ddb5d4641d75973416f3b1183c12b0b0b7f19d27b9534aac70"
+items = [
+]
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy-area"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy-domain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "resume"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "simulate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy-within"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ask-first"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "command-mode"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "overwrite-device"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "direct-read"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "direct-write"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "copy"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "copy-area"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-i", "-s"]
+target = "result"
+job = "copy-area"
+
+[[coverage]]
+id = "copy-domain"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-m"]
+target = "result"
+job = "copy-domain"
+
+[[coverage]]
+id = "resume"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-r"]
+target = "result"
+job = "resume"
+
+[[coverage]]
+id = "simulate"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-H"]
+target = "result"
+job = "simulate"
+
+[[coverage]]
+id = "fill"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-F"]
+target = "result"
+job = "fill"
+
+[[coverage]]
+id = "generate"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-G"]
+target = "result"
+job = "generate"
+
+[[coverage]]
+id = "copy-within"
+source_id = "ddrescue-manual"
+kind = "operation"
+source = "ddrescue"
+flags = ["--same-file"]
+target = "result"
+job = "copy-within"
+
+[[coverage]]
+id = "copy-full-size"
+source_id = "ddrescue-help"
+kind = "flag"
+source = "ddrescue"
+flags = ["-x"]
+target = "parameter"
+job = "copy"
+name = "full-size"
+assertion = "copy-full-size"
+
+[[coverage]]
+id = "area-output-position"
+source_id = "ddrescue-help"
+kind = "flag"
+source = "ddrescue"
+flags = ["-o"]
+target = "parameter"
+job = "copy-area"
+name = "output-position"
+assertion = "area-output-position"
+
+[[coverage]]
+id = "fill-location"
+source_id = "ddrescue-manual"
+kind = "flag"
+source = "ddrescue"
+flags = ["-F", "l"]
+target = "parameter"
+job = "fill"
+name = "location"
+assertion = "fill-location"
+
+[[coverage]]
+id = "ask-first"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["--ask"]
+target = "exclusion"
+job = "ask-first"
+
+[[coverage]]
+id = "command-mode"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["--command-mode"]
+target = "exclusion"
+job = "command-mode"
+
+[[coverage]]
+id = "overwrite-device"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-f"]
+target = "exclusion"
+job = "overwrite-device"
+
+[[coverage]]
+id = "direct-read"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-d"]
+target = "exclusion"
+job = "direct-read"
+
+[[coverage]]
+id = "direct-write"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["-D"]
+target = "exclusion"
+job = "direct-write"
+
+[[coverage]]
+id = "show-help"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "ddrescue-help"
+kind = "operation"
+source = "ddrescue"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
