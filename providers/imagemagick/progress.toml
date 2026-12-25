@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:60"
 
 [[jobs]]
 id = "combine-row"
@@ -20,8 +22,10 @@ flags = ["+append"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:1852"
 
 [[jobs]]
 id = "combine-column"
@@ -30,8 +34,10 @@ flags = ["-append"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:1984"
 
 [[jobs]]
 id = "combine-stack"
@@ -40,8 +46,10 @@ flags = ["-evaluate-sequence"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2116"
 
 [[jobs]]
 id = "combine-flatten"
@@ -50,8 +58,10 @@ flags = ["-flatten"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2303"
 
 [[jobs]]
 id = "combine-mosaic"
@@ -60,8 +70,10 @@ flags = ["-mosaic"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2435"
 
 [[jobs]]
 id = "combine-morph"
@@ -70,8 +82,10 @@ flags = ["-morph"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2567"
 
 [[jobs]]
 id = "combine-sequence"
@@ -80,8 +94,10 @@ flags = ["-adjoin"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2745"
 
 [[jobs]]
 id = "combine-channels"
@@ -90,8 +106,10 @@ flags = ["-combine"]
 class = "command"
 wave = 1
 command = "imagemagick combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:2970"
 
 [[jobs]]
 id = "split-frames"
@@ -100,8 +118,10 @@ flags = ["+adjoin"]
 class = "command"
 wave = 1
 command = "imagemagick split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:3106"
 
 [[jobs]]
 id = "split-channels"
@@ -110,8 +130,10 @@ flags = ["-separate"]
 class = "command"
 wave = 1
 command = "imagemagick split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:3297"
 
 [[jobs]]
 id = "create"
@@ -120,8 +142,10 @@ flags = ["-size"]
 class = "command"
 wave = 1
 command = "imagemagick create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:3437"
 
 [[jobs]]
 id = "difference"
@@ -130,8 +154,10 @@ flags = ["-highlight-color"]
 class = "command"
 wave = 1
 command = "imagemagick difference"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:3652"
 
 [[jobs]]
 id = "composite"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick composite"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:3899"
 
 [[jobs]]
 id = "montage"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick montage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:4255"
 
 [[jobs]]
 id = "mogrify"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick mogrify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:4537"
 
 [[jobs]]
 id = "script"
@@ -170,8 +202,10 @@ flags = ["-script"]
 class = "command"
 wave = 1
 command = "imagemagick script"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:6180"
 
 [[jobs]]
 id = "conjure"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick conjure"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:6374"
 
 [[jobs]]
 id = "stream"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick stream"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:6636"
 
 [[jobs]]
 id = "identify"
@@ -200,8 +238,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick identify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:6829"
 
 [[jobs]]
 id = "compare"
@@ -210,8 +250,10 @@ flags = []
 class = "command"
 wave = 1
 command = "imagemagick compare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:6913"
 
 [[jobs]]
 id = "find"
@@ -220,8 +262,10 @@ flags = ["-subimage-search"]
 class = "command"
 wave = 1
 command = "imagemagick find"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:7007"
 
 [[jobs]]
 id = "benchmark"
@@ -230,8 +274,10 @@ flags = ["-bench"]
 class = "command"
 wave = 1
 command = "imagemagick benchmark"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:7069"
 
 [[jobs]]
 id = "list"
@@ -240,8 +286,10 @@ flags = ["-list"]
 class = "command"
 wave = 1
 command = "imagemagick list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "7.1.2-36"
+evidence = "providers/imagemagick/live.json:7109"
 
 [[jobs]]
 id = "animate"
