@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "47a185a8e59b49176ac3e3cfb0d8d3c70da3c2a808a1596766e76c8d8c201b03"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["put"]

@@ -1,0 +1,129 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "trash-cli"
+executable = "trash-put"
+public_name = "trashcli"
+version = "0.24.5.26"
+
+[[sources]]
+id = "trash-put-help"
+kind = "help"
+revision = "0.24.5.26"
+location = "sources/trash-put-help.txt"
+sha256 = "1a9338d0edc03c4c1a01caa20453060582f13186f43d572db296f354708e4570"
+items = [
+  "put",
+  "put-ignore-missing",
+  "put-interactive",
+  "print-completion",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "trash-put-source"
+kind = "docs"
+revision = "0.24.5.26"
+location = "sources/trash-put-source.txt"
+sha256 = "1a36f518220429437c88660365276dfeb9b4fbd1a7513228292e157fd27f6d4e"
+items = [
+  "put-home-fallback",
+]
+
+[[jobs]]
+id = "put"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "put-interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "print-completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "put"
+source_id = "trash-put-help"
+kind = "operation"
+source = "trash-put"
+flags = []
+target = "result"
+job = "put"
+
+[[coverage]]
+id = "put-ignore-missing"
+source_id = "trash-put-help"
+kind = "flag"
+source = "trash-put"
+flags = ["-f"]
+target = "parameter"
+job = "put"
+name = "ignore-missing"
+assertion = "put-ignore-missing"
+
+[[coverage]]
+id = "put-home-fallback"
+source_id = "trash-put-source"
+kind = "flag"
+source = "trash-put"
+flags = ["--home-fallback"]
+target = "parameter"
+job = "put"
+name = "home-fallback"
+assertion = "put-home-fallback"
+
+[[coverage]]
+id = "put-interactive"
+source_id = "trash-put-help"
+kind = "operation"
+source = "trash-put"
+flags = ["-i"]
+target = "exclusion"
+job = "put-interactive"
+
+[[coverage]]
+id = "print-completion"
+source_id = "trash-put-help"
+kind = "operation"
+source = "trash-put"
+flags = ["--print-completion"]
+target = "exclusion"
+job = "print-completion"
+
+[[coverage]]
+id = "show-help"
+source_id = "trash-put-help"
+kind = "operation"
+source = "trash-put"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "trash-put-help"
+kind = "operation"
+source = "trash-put"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

@@ -1,0 +1,92 @@
+package trashcli
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/pascalandy/nicely/providers/trashcli/client"
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/providertest"
+)
+
+func TestRefusalsBeforeTheMove(t *testing.T) {
+	dir := fake(t, "exit 9")
+	note := write(t, filepath.Join(dir, "note.txt"), "note")
+	folder := filepath.Join(dir, "folder")
+	readOnly := filepath.Join(dir, "read-only")
+	for _, path := range []string{folder, readOnly} {
+		if err := os.Mkdir(path, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	inside := write(t, filepath.Join(readOnly, "kept"), "kept")
+	if err := os.Chmod(readOnly, 0o500); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(readOnly, 0o700) })
+	usage := contract.ExitUsage
+	for _, tc := range []struct {
+		name, path string
+		flags      []string
+		code       contract.Code
+	}{
+		{"missing", filepath.Join(dir, "absent"), nil, client.CodeFileNotFound},
+		{"missing parent", dir + "/absent/../note.txt", nil, client.CodeFileNotFound},
+		{"file as parent", note + "/x", nil, client.CodeFileNotFound},
+		{"empty", "", nil, contract.UsageInvalid},
+		{"not UTF-8", dir + "/bad\xff", nil, contract.UsageInvalid},
+		{"dot", folder + "/.", nil, contract.UsageInvalid},
+		{"dot dot", folder + "/..", nil, contract.UsageInvalid},
+		{"file with a slash", note + "/", nil, contract.UsageInvalid},
+		{"folder with the fallback", folder, []string{"home-fallback"}, contract.UsageInvalid},
+		{"root", "/", nil, client.CodeProtectedPath},
+		{"holds the home", filepath.Dir(dir), nil, client.CodeProtectedPath},
+		{"home", os.Getenv("HOME"), nil, client.CodeProtectedPath},
+		{"read-only parent", inside, nil, client.CodePermissionDenied},
+		{"read-only folder", readOnly, nil, client.CodePermissionDenied},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if os.Geteuid() == 0 && tc.code == client.CodePermissionDenied {
+				t.Fatal("run this test without root")
+			}
+			call := put(t, tc.path, append(tc.flags, "force")...)
+			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.code, Exit: usage}, dir)
+		})
+	}
+}
+
+func TestFailuresOfTheProgram(t *testing.T) {
+	volumes := `echo "trash-put:  because trash dir and file to be trashed are not in the same volume, x" >&2; `
+	moved := `echo "trash-put:  because failed to move x: Permission denied" >&2; `
+	for _, tc := range []struct {
+		name, file, body string
+		code             contract.Code
+		exit             contract.ExitCode
+	}{
+		{"no trash folder", "note", volumes + "exit 74", client.CodeNoTrashFolder, contract.ExitUsage},
+		{"failed move", "note", volumes + moved + "exit 74", contract.Runtime, contract.ExitRuntime},
+		{"vanished", "note", "echo \"trash-put: cannot trash non existent 'x'\" >&2; exit 74", client.CodeFileNotFound, contract.ExitUsage},
+		{"name of a rule", "cannot trash non existent", `for o; do :; done; echo "trash-put: boom $o" >&2; exit 74`, contract.Runtime, contract.ExitRuntime},
+		{"crash", "note", volumes + "exit 1", contract.Runtime, contract.ExitRuntime},
+		{"silent success", "note", "exit 0", contract.Runtime, contract.ExitRuntime},
+		{"report without a move", "note", strings.Replace(moves, "/bin/mv", "/bin/cp", 1), contract.Runtime, contract.ExitRuntime},
+		{"cut copy", "note", strings.Replace(moves, `printf '[`, `printf n > "$t/files/$b"; printf '[`, 1), contract.Runtime, contract.ExitRuntime},
+		{"empty record", "note", moves + `; : > "$t/info/$b.trashinfo"`, contract.Runtime, contract.ExitRuntime},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := fake(t, tc.body)
+			call := put(t, write(t, filepath.Join(dir, tc.file), "note"), "force")
+			if v := registry(t).Decide(handlePut(t.Context(), call)); v.Lead != tc.code || v.Exit != tc.exit {
+				t.Fatalf("got %+v", v)
+			}
+		})
+	}
+}
+
+func TestMissingProgram(t *testing.T) {
+	dir := fake(t, "")
+	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force")
+	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
+}

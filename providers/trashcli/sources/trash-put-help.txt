@@ -1,0 +1,34 @@
+usage: trash-put [OPTION]... FILE...
+
+Put files in trash
+
+positional arguments:
+  files
+
+options:
+  -h, --help            show this help message and exit
+  --print-completion {'zsh': '\n# https://github.com/zsh-users/zsh/blob/19390a1ba8dc983b0a1379058e90cd51ce156815/Completion/Unix/Command/_rm#L72-L74\n_trash_files() {\n  (( CURRENT > 0 )) && line[CURRENT]=()\n  line=( ${line//(#m)[\\[\\]()\\\\*?#<>~\\^\\|]/\\\\$MATCH} )\n  _files -F line\n}\n'}
+                        print shell completion script
+  -d, --directory       ignored (for GNU rm compatibility)
+  -f, --force           silently ignore nonexistent files
+  -i, --interactive     prompt before every removal
+  -r, -R, --recursive   ignored (for GNU rm compatibility)
+  --trash-dir TRASHDIR  use TRASHDIR as trash folder
+  -v, --verbose         explain what is being done
+  --version             show program's version number and exit
+
+all trash-cli commands:
+  trash-put             trash files and directories.
+  trash-empty           empty the trashcan(s).
+  trash-list            list trashed files.
+  trash-restore         restore a trashed file.
+  trash-rm              remove individual files from the trashcan
+
+To remove a file whose name starts with a '-', for example '-foo',
+use one of these commands:
+
+    trash -- -foo
+
+    trash ./-foo
+
+Report bugs to https://github.com/andreafrancia/trash-cli/issues

@@ -1,0 +1,186 @@
+# trash-put 0.24.5.26 in a bubblewrap sandbox. /work is one volume and holds the home trash /work/data/Trash. /far is another volume.
+## success
+$ trash-put -vv -- a
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/a.trashinfo.
+trash-put: 'a' trashed in /work/data/Trash
+exit 0
+$ trash-put -vv -- a
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/a_1.trashinfo.
+trash-put: 'a' trashed in /work/data/Trash
+exit 0
+$ cat data/Trash/info/a_1.trashinfo
+[Trash Info]
+Path=/work/a
+DeletionDate=2026-12-25T16:16:15
+exit 0
+$ trash-put -vv -- l/
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/l.trashinfo.
+trash-put: 'l/' trashed in /work/data/Trash
+exit 0
+$ ls -d d
+d
+exit 0
+$ trash-put -vv -- dangling
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/dangling.trashinfo.
+trash-put: 'dangling' trashed in /work/data/Trash
+exit 0
+$ trash-put -vv -- d
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/d.trashinfo.
+trash-put: 'd' trashed in /work/data/Trash
+exit 0
+$ trash-put -vv -- $'new\nline'
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/new
+line.trashinfo.
+trash-put: 'new
+line' trashed in /work/data/Trash
+exit 0
+## refusals
+$ trash-put -- none
+trash-put: cannot trash non existent 'none'
+exit 74
+$ trash-put -f -- none
+exit 0
+$ trash-put -- .
+trash-put: cannot trash directory '.'
+exit 74
+$ trash-put -- real/.
+trash-put: cannot trash '.' directory 'real/.'
+exit 74
+$ trash-put -- real/..
+trash-put: cannot trash '..' directory 'real/..'
+exit 74
+$ trash-put -- ''
+trash-put: cannot trash non existent ''
+exit 74
+$ trash-put
+usage: trash-put [OPTION]... FILE...
+trash-put: error: Please specify the files to trash.
+exit 2
+## the path lk/../x names real/x, and trash-put takes x
+$ cat lk/../x
+right
+exit 0
+$ trash-put -vv -- lk/../x
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/x.trashinfo.
+trash-put: 'lk/../x' trashed in /work/data/Trash
+exit 0
+$ ls real/x x
+ls: cannot access 'x': No such file or directory
+real/x
+exit 2
+## failed moves leave a copy without a record
+$ trash-put -- ro/in
+trash-put: cannot trash directory 'ro/in' (from volume '/work')
+trash-put:  `- failed to trash ro/in in /work/data/Trash, because failed to move ro/in in /work/data/Trash/files: [Errno 13] Permission denied: 'ro/in'
+trash-put:  `- failed to trash ro/in in /work/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /work/.Trash/1000, parent: /work/.Trash
+trash-put:  `- failed to trash ro/in in /work/.Trash-1000, because failed to move ro/in in /work/.Trash-1000/files: [Errno 13] Permission denied: 'ro/in'
+exit 74
+$ trash-put -- ro/f
+trash-put: cannot trash regular file 'ro/f' (from volume '/work')
+trash-put:  `- failed to trash ro/f in /work/data/Trash, because failed to move ro/f in /work/data/Trash/files: [Errno 13] Permission denied: 'ro/f'
+trash-put:  `- failed to trash ro/f in /work/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /work/.Trash/1000, parent: /work/.Trash
+trash-put:  `- failed to trash ro/f in /work/.Trash-1000, because failed to move ro/f in /work/.Trash-1000/files: [Errno 13] Permission denied: 'ro/f'
+exit 74
+$ trash-put -- locked
+trash-put: cannot trash directory 'locked' (from volume '/work')
+trash-put:  `- failed to trash locked in /work/data/Trash, because failed to move locked in /work/data/Trash/files: [Errno 13] Permission denied: 'locked'
+trash-put:  `- failed to trash locked in /work/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /work/.Trash/1000, parent: /work/.Trash
+trash-put:  `- failed to trash locked in /work/.Trash-1000, because failed to move locked in /work/.Trash-1000/files: [Errno 13] Permission denied: 'locked'
+exit 74
+$ ls -R ro locked
+locked:
+k
+
+ro:
+f
+in
+
+ro/in:
+exit 0
+$ find data/Trash/files .Trash-1000/files -name in\* -o -name f -o -name locked\*
+data/Trash/files/locked
+data/Trash/files/f
+data/Trash/files/in
+.Trash-1000/files/locked
+.Trash-1000/files/f
+.Trash-1000/files/in
+exit 0
+$ find data/Trash/info .Trash-1000/info -name in\* -o -name f.\* -o -name locked\*
+data/Trash/info
+.Trash-1000/info
+exit 0
+## another volume
+$ trash-put -vv -- /far/a
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: trying trash dir: /far/.Trash/1000 from volume: /far
+trash-put: trying trash dir: /far/.Trash-1000 from volume: /far
+trash-put: .trashinfo created as /far/.Trash-1000/info/a.trashinfo.
+trash-put: '/far/a' trashed in /far/.Trash-1000
+exit 0
+$ trash-put -- /far/a
+trash-put: cannot trash regular file '/far/a' (from volume '/far')
+trash-put:  `- failed to trash /far/a in /work/data/Trash, because trash dir and file to be trashed are not in the same volume, trash-dir volume: /work, file volume: /far
+trash-put:  `- failed to trash /far/a in /far/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /far/.Trash/1000, parent: /far/.Trash
+trash-put:  `- failed to trash /far/a in /far/.Trash-1000, because error during directory creation: [Errno 17] File exists: '/far/.Trash-1000'
+exit 74
+$ trash-put --home-fallback -- /far/a
+trash-put: cannot trash regular file '/far/a' (from volume '/far')
+trash-put:  `- failed to trash /far/a in /work/data/Trash, because trash dir and file to be trashed are not in the same volume, trash-dir volume: /work, file volume: /far
+trash-put:  `- failed to trash /far/a in /far/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /far/.Trash/1000, parent: /far/.Trash
+trash-put:  `- failed to trash /far/a in /far/.Trash-1000, because error during directory creation: [Errno 17] File exists: '/far/.Trash-1000'
+trash-put:  `- failed to trash /far/a in /work/data/Trash, because home fallback not enabled
+exit 74
+$ env TRASH_ENABLE_HOME_FALLBACK=1 trash-put -vv --home-fallback -- /far/a
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: trying trash dir: /far/.Trash/1000 from volume: /far
+trash-put: trying trash dir: /far/.Trash-1000 from volume: /far
+trash-put: trying trash dir: /work/data/Trash from volume: /work
+trash-put: .trashinfo created as /work/data/Trash/info/a_2.trashinfo.
+trash-put: '/far/a' trashed in /work/data/Trash
+exit 0
+$ ls -A /far
+.Trash-1000
+.b
+exit 0
+## mount point
+$ trash-put -- /far
+trash-put: cannot trash directory '/far' (from volume '/')
+trash-put:  `- failed to trash /far in /work/data/Trash, because trash dir and file to be trashed are not in the same volume, trash-dir volume: /work, file volume: /
+trash-put:  `- failed to trash /far in /.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /.Trash/1000, parent: /.Trash
+trash-put:  `- failed to trash /far in /.Trash-1000, because failed to move /far in /.Trash-1000/files: [Errno 16] Device or resource busy: '/far'
+exit 74
+## endless loop when the info folder refuses writes
+$ trash-put -- z
+exit 124
+## environment
+$ env TRASH_PUT_FAKE_UID_FOR_TESTING= trash-put -- z
+Traceback (most recent call last):
+  File "/usr/bin/trash-put", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/lib/python3.14/site-packages/trashcli/put/main.py", line 30, in main
+    uid = int(os.environ["TRASH_PUT_FAKE_UID_FOR_TESTING"])
+ValueError: invalid literal for int() with base 10: ''
+exit 1
+$ env -u XDG_DATA_HOME HOME=/work/home trash-put -vv -- z
+trash-put: trying trash dir: /work/home/.local/share/Trash from volume: /work
+trash-put: .trashinfo created as /work/home/.local/share/Trash/info/z.trashinfo.
+trash-put: 'z' trashed in /work/home/.local/share/Trash
+exit 0
+$ env XDG_DATA_HOME= trash-put -vv -- z
+trash-put: trying trash dir: /Trash from volume: /
+trash-put: trying trash dir: /work/.Trash/1000 from volume: /work
+trash-put: trying trash dir: /work/.Trash-1000 from volume: /work
+trash-put: .trashinfo created as /work/.Trash-1000/info/z.trashinfo.
+trash-put: 'z' trashed in /work/.Trash-1000
+exit 0
+## a name that is not UTF-8
+UnicodeEncodeError: 'utf-8' codec can't encode character '\udcff' in position 9: surrogates not allowed
+badM-^?

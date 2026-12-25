@@ -1,0 +1,211 @@
+{
+  "Fixtures": {
+    "note.txt": "bm90ZQo=",
+    "report.txt": "cmVwb3J0Cg==",
+    ".Trash-1000": "VGhpcyBmaWxlIHRha2VzIHRoZSBwbGFjZSBvZiB0aGUgdHJhc2ggZm9sZGVyIG9mIHRoZSB2b2x1bWUuCg=="
+  },
+  "Cases": [
+    {
+      "ID": "trash-put",
+      "Assertions": [
+        {
+          "Job": "put",
+          "ID": "put",
+          "Args": [
+            "put",
+            "note.txt",
+            "--home-fallback",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "trashed": true,
+              "missing": false
+            },
+            "Files": {
+              "note.txt": {
+                "Exists": false
+              },
+              "report.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-home-fallback",
+          "Args": [
+            "put",
+            "report.txt",
+            "--home-fallback",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "trashed": true,
+              "home_fallback": true
+            },
+            "Files": {
+              "report.txt": {
+                "Exists": false
+              },
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-without-fallback",
+          "Args": [
+            "put",
+            "report.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRASHCLI_NO_TRASH_FOLDER",
+            "Files": {
+              "report.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-ignore-missing",
+          "Args": [
+            "put",
+            "absent.txt",
+            "--ignore-missing",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "trashed": false,
+              "missing": true
+            },
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-missing",
+          "Args": [
+            "put",
+            "absent.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRASHCLI_FILE_NOT_FOUND",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-dry-run",
+          "Args": [
+            "put",
+            "note.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "confirmation_required": true,
+              "missing": false
+            },
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-unconfirmed",
+          "Args": [
+            "put",
+            "note.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-current-folder",
+          "Args": [
+            "put",
+            ".",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-file-slash",
+          "Args": [
+            "put",
+            "note.txt/",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

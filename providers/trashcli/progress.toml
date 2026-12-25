@@ -1,0 +1,42 @@
+format_version = 1
+contract_version = 1
+skill = "b507b1bf867394ecffd48df5f944c7346f5bcab1"
+selection_sha256 = "8bf929094bdffef2afff33905a8a274f1b0c1a123902a5769dfbd879cf9f2da6"
+
+[[jobs]]
+id = "put"
+source = "trash-put"
+flags = []
+class = "command"
+wave = 1
+command = "trashcli put"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "put-interactive"
+source = "trash-put"
+flags = ["-i"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "print-completion"
+source = "trash-put"
+flags = ["--print-completion"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "trash-put"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "trash-put"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

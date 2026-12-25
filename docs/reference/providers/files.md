@@ -15,3 +15,4 @@ This page is part of [First-party providers](../providers.md).
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |
+| `trashcli` | external | `trash-put` | none | none | Move local files and folders to the trash instead of deleting them | Distilled; verified with `just distill verify` |

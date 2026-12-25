@@ -1,0 +1,77 @@
+# Intake record for trash-cli 0.24.5.26, whose distilled command is trash-put.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: trash-put moves a file or a folder to the trash of the FreeDesktop.org specification. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/trash-put-manual.txt and sources/trash-put-help.txt"
+revision = "0.24.5.26"
+read = "NAME, DESCRIPTION, and the options"
+
+[[facts]]
+kind = "inference"
+statement = "Choice of the executable: no executable has the name trash-cli, and an attempt proves one executable. The package installs trash, trash-put, trash-list, trash-restore, trash-empty, and trash-rm. trash is a second name of trash-put, and macOS ships another program named trash, so the provider runs trash-put. trash-list, trash-restore, trash-empty, and trash-rm are other tools under the progress record rule, left out of this provider."
+
+[[facts]]
+kind = "inference"
+statement = "Public name: a provider name takes one word, and D071 names a provider after its tool. So trash-cli becomes trashcli, as auto-editor became autoeditor."
+
+[[facts]]
+kind = "sourced"
+statement = "Trash folders: a file on the volume of the home trash goes to $XDG_DATA_HOME/Trash or ~/.local/share/Trash. A file on another volume goes to .Trash/$uid or .Trash-$uid at the top of its volume. Each trashed file gets a .trashinfo record with its path and date."
+source = "sources/trash-put-manual.txt and sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "DESCRIPTION, and the success and other volume runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Home fallback: --home-fallback with TRASH_ENABLE_HOME_FALLBACK=1 copies a file of a volume without a usable trash folder to the home trash. The help and the manual leave this option out."
+source = "sources/trash-put-source.txt and sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "the option, the gate, and the runs on another volume"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a refused path exits 74, a usage error exits 2, and a crash exits 1. Stderr names each trash folder and its cause."
+source = "sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "each call with an exit other than 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Failed move: when a rename fails, trash-put copies the item, then removes the source. A folder in a read-only parent loses its content, and the copy stays in the trash without a record. The provider checks the permissions first, and refuses such a path before any effect."
+source = "sources/trash-put-runs.txt and sources/trash-put-source.txt"
+revision = "0.24.5.26"
+read = "the runs under failed moves, and try_trash"
+
+[[facts]]
+kind = "sourced"
+statement = "Wrong file: trash-put removes .. from the text of a path. When .. follows a link, it trashes another file than the path names. The provider resolves the parent folder first, and passes an absolute path."
+source = "sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "the runs on lk/../x"
+
+[[facts]]
+kind = "sourced"
+statement = "Endless loop: trash-put retries without end when the info folder refuses a new record. The provider bounds each call."
+source = "sources/trash-put-source.txt and sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "try_persist, and the run on z"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: an empty XDG_DATA_HOME selects /Trash, and TRASH_PUT_FAKE_UID_FOR_TESTING changes the user ID. The provider sets both. A name that is not UTF-8 crashes trash-put, so the provider refuses it."
+source = "sources/trash-put-runs.txt"
+revision = "0.24.5.26"
+read = "the environment and UTF-8 runs"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one call takes one path, so no batch ends in part. -d and -r do nothing. -v feeds the provider. --trash-dir stays out, because the live runner allows no new folder beside the file. --force-volume is a hidden test option."
+
+[[facts]]
+kind = "inference"
+statement = "Gaps: prompt applies to -i alone, which is out of scope as interactive. no-machine-output applies: the provider reads the messages of -vv, then checks the trashed item and its record. The gaps exit-lies, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+
+[[experiments]]
+command = "the commands of sources/trash-put-runs.txt, in a bubblewrap sandbox with its own home and volumes"
+result = "each command stands in the file with its output and its exit"

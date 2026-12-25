@@ -1,0 +1,78 @@
+# trash-cli 0.24.5.26, trashcli/put/parser.py: the two options that the help leaves out
+    parser.add_argument('--force-volume',
+                        default=None,
+                        action="store",
+                        dest="forced_volume",
+                        help=SUPPRESS)
+    parser.add_argument('--home-fallback',
+                        default=False,
+                        action="store_true",
+                        dest="home_fallback",
+                        help=SUPPRESS)
+
+# trashcli/put/janitor_tools/trash_dir_checker.py: the home fallback
+    def _can_be_trashed_in_home_trash_dir(environ,  # type: Environ
+                                          ):
+        if environ.get('TRASH_ENABLE_HOME_FALLBACK', None) == "1":
+            return make_ok()
+        return Left(HomeFallBackNotEnabled())
+
+# trashcli/put/janitor_tools/put_trash_dir.py
+    def try_trash(self,
+                  path,  # type: str
+                  paths,  # type: TrashedFile
+                  ):  # type: (...) -> Either[None, Exception]
+        try:
+            move_file(self.fs, path, paths.backup_copy_path)
+            return Right(None)
+        except (IOError, OSError) as error:
+            self.fs.remove_file(paths.trashinfo_path)
+            return Left(UnableToMoveFileToTrash(error))
+
+
+def move_file(fs,  # type: Fs
+              src, # type: str
+              dest, # type: str
+              ):
+    # Using nornpath allow to delete symlink to a dir even if the are
+    # specified with traling slash
+    fs.move(os.path.normpath(src), dest)
+
+# trashcli/put/janitor_tools/info_file_persister.py: no bound on the attempts
+    def try_persist(self,
+                    data,  # type: TrashinfoData
+                    ):  # type: (...) -> Result
+        index = 0
+        name_too_long = False
+        while True:
+            suffix = self.suffix.suffix_for_index(index)
+            trashinfo_basename = create_trashinfo_basename(data.basename,
+                                                           suffix,
+                                                           name_too_long)
+            trashinfo_path = os.path.join(data.info_dir_path,
+                                          trashinfo_basename)
+            if os.path.exists(path_of_backup_copy(trashinfo_path)):
+                index += 1
+                continue
+            try:
+                self.fs.atomic_write(trashinfo_path, data.content)
+                yield Succeeded(TrashedFile(trashinfo_path),
+                                ".trashinfo created as %s." % trashinfo_path)
+            except OSError as e:
+                if e.errno == errno.ENAMETOOLONG:
+                    name_too_long = True
+                yield NeedsMoreAttempts(trashinfo_path,
+                                        "attempt for creating %s failed." % trashinfo_path)
+
+            index += 1
+
+
+def create_trashinfo_basename(basename, suffix, name_too_long):
+
+# trashcli/lib/trash_dirs.py: the home trash folder
+def home_trash_dir_path_from_env(environ):
+    if 'XDG_DATA_HOME' in environ:
+        return ['%(XDG_DATA_HOME)s/Trash' % environ]
+    elif 'HOME' in environ:
+        return ['%(HOME)s/.local/share/Trash' % environ]
+    return []

@@ -1,0 +1,83 @@
+format_version = 1
+contract_version = 1
+domain = "trashcli"
+
+[programs.trash-put]
+version = "0.24.5.26"
+install = { brew = ["brew", "install", "trash-cli"], pacman = ["sudo", "pacman", "-S", "trash-cli"] }
+
+[[errors]]
+code = "TRASHCLI_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TRASHCLI_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "TRASHCLI_PROTECTED_PATH"
+exit = 2
+
+[[errors]]
+code = "TRASHCLI_NO_TRASH_FOLDER"
+exit = 2
+modes = ["run"]
+
+[[commands]]
+path = "trashcli"
+summary = "trashcli.summary"
+examples = [
+  "ncly trashcli put draft.txt --dry-run",
+  "ncly trashcli put draft.txt --force --json",
+]
+
+[[commands]]
+path = "trashcli put"
+summary = "trashcli.command.put"
+examples = [
+  "ncly trashcli put draft.txt --dry-run",
+  "ncly trashcli put draft.txt --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["trash-put"] }
+args = [
+  { name = "path", required = true, summary = "trashcli.arg.path" },
+]
+flags = [
+  { name = "ignore-missing", summary = "trashcli.flag.ignore-missing" },
+  { name = "home-fallback", summary = "trashcli.flag.home-fallback" },
+  { name = "force", shorthand = "f", summary = "trashcli.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "trashed", "missing", "home_fallback"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+trashed = { type = "boolean" }
+missing = { type = "boolean" }
+home_fallback = { type = "boolean" }
+kind = { enum = ["file", "folder", "link", "other"] }
+trash_folder = { type = "string" }
+trashed_path = { type = "string" }
+record_path = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "path", "missing", "home_fallback", "confirmation_required", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+path = { type = "string" }
+missing = { type = "boolean" }
+home_fallback = { type = "boolean" }
+kind = { enum = ["file", "folder", "link", "other"] }
+confirmation_required = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

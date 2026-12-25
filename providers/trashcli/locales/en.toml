@@ -1,0 +1,109 @@
+# English catalog for ncly trashcli.
+
+["trashcli.summary"]
+description = "One-line summary of the provider"
+other = "Move local files and folders to the trash"
+
+["trashcli.command.put"]
+description = "Summary of trashcli put"
+other = "Move one file, folder, or link to the trash, with a record of its path and date"
+
+["trashcli.arg.path"]
+description = "Summary of the path argument"
+other = "Path to the local file, folder, or link"
+
+["trashcli.flag.ignore-missing"]
+description = "Summary of --ignore-missing"
+other = "Succeed when the path does not exist"
+
+["trashcli.flag.home-fallback"]
+description = "Summary of --home-fallback"
+other = "Copy a file to the home trash when its volume has no usable trash folder"
+
+["trashcli.flag.force"]
+description = "Summary of --force"
+other = "Move to the trash without prompting"
+
+["trashcli.text.trashed"]
+description = "Human output after a move"
+other = "Moved {{.Path}} to the trash as {{.Trashed}}."
+
+["trashcli.text.planned"]
+description = "Human output of a dry run"
+other = "Planned move of {{.Path}} to the trash."
+
+["trashcli.text.missing"]
+description = "Human output when an ignored path does not exist"
+other = "{{.Path}} does not exist. Nothing to move."
+
+["trashcli.pending.move"]
+description = "Pending check of a dry run"
+other = "Only the move shows whether the volume has a usable trash folder."
+
+["trashcli.confirm.question"]
+description = "Question before a move in a terminal"
+other = "Move {{.Path}} to the trash?"
+
+["trashcli.confirm.required"]
+description = "Error without --force outside a terminal"
+other = "Moving {{.Path}} to the trash needs a confirmation."
+
+["trashcli.confirm.declined"]
+description = "Error when the user declines the move"
+other = "The move of {{.Path}} was canceled."
+
+["trashcli.confirm.hint"]
+description = "Hint for a missing confirmation. --force stays as is"
+other = "Pass --force to confirm the move."
+
+["trashcli.error.file_not_found"]
+description = "Error for a missing path"
+other = "File not found: {{.Path}}."
+
+["trashcli.hint.file_not_found"]
+description = "Hint for a missing path"
+other = "Check the path, or add --ignore-missing to accept a missing file."
+
+["trashcli.error.permission_denied"]
+description = "Error for a path that cannot move"
+other = "Permission denied for {{.Path}}. Nothing moved."
+
+["trashcli.hint.permission_denied"]
+description = "Hint for a path that cannot move"
+other = "Get write access to the parent folder, and to the folder itself when you move a folder."
+
+["trashcli.error.protected_path"]
+description = "Error for a path that must stay"
+other = "{{.Path}} is a mount point, or it holds your home folder or your trash. Nothing moved."
+
+["trashcli.hint.protected_path"]
+description = "Hint for a path that must stay"
+other = "Pass a file or a folder inside it."
+
+["trashcli.error.no_trash_folder"]
+description = "Error when the volume of the file has no usable trash"
+other = "The volume of {{.Path}} has no usable trash folder. Nothing moved."
+
+["trashcli.hint.no_trash_folder"]
+description = "Hint when the volume has no usable trash"
+other = "For a file, add --home-fallback to copy it to the home trash. For a folder, move it to the home volume first."
+
+["trashcli.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid path for this command: {{.Path}}."
+
+["trashcli.hint.path"]
+description = "Hint for an invalid path"
+other = "Pass the name of a file or a folder in UTF-8, without . or .. at its end. Only a folder can end with a slash."
+
+["trashcli.hint.home-fallback"]
+description = "Hint for a folder with --home-fallback"
+other = "Drop --home-fallback for a folder. The fallback copies only a file or a link."
+
+["trashcli.error.runtime"]
+description = "Error for an unexpected failure of trash-put"
+other = "trash-put failed to move {{.Path}}."
+
+["trashcli.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check that the file is still in its place. A copy without a record can stay in the files folder of the trash."

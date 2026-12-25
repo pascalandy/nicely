@@ -1878,9 +1878,12 @@ notes = [
 
 [tool.trash-cli]
 kind = "cli"
+executable = "trash-put"
 collections = ["file"]
 evidence = "brew 23,237 (#594)"
-status = "candidate"
+status = "distilled"
+provider = "trashcli"
+access = "open"
 
 [tool.trash-cli.install.macos]
 with = "brew"

@@ -1,0 +1,165 @@
+package client
+
+import (
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"unicode/utf8"
+)
+
+// Target is the checked item that a call moves.
+type Target struct {
+	// Operand is the absolute path that trash-put gets. Its parent holds no link and no "..".
+	Operand string
+	Info    fs.FileInfo
+}
+
+// Kind names what the item is, without following a link.
+func (t Target) Kind() string {
+	switch mode := t.Info.Mode(); {
+	case mode.IsRegular():
+		return "file"
+	case mode.IsDir():
+		return "folder"
+	case mode&fs.ModeSymlink != 0:
+		return "link"
+	default:
+		return "other"
+	}
+}
+
+// inspect refuses each path whose move could fail. After a failed rename, trash-put copies
+// the item and then removes the source, so a late refusal can lose the content of a folder.
+func inspect(path string) (Target, error) {
+	if path == "" || !utf8.ValidString(path) {
+		return Target{}, &UsageError{Hint: "path", Path: path}
+	}
+	name := strings.TrimRight(path, "/")
+	if name == "" {
+		return Target{}, &PathError{Code: CodeProtectedPath, Path: path}
+	}
+	// filepath.Split keeps the text of the parent. Dir and Join would remove a ".." that follows a link.
+	parent, base := filepath.Split(name)
+	if base == "." || base == ".." {
+		return Target{}, &UsageError{Hint: "path", Path: path}
+	}
+	if parent == "" {
+		parent = "."
+	}
+	parent, err := filepath.EvalSymlinks(parent)
+	if err != nil {
+		return Target{}, pathProblem(path, err)
+	}
+	if parent, err = filepath.Abs(parent); err != nil {
+		return Target{}, &RuntimeError{Err: err}
+	}
+	target := Target{Operand: filepath.Join(parent, base)}
+	if target.Info, err = os.Lstat(target.Operand); err != nil {
+		return Target{}, pathProblem(path, err)
+	}
+	if name != path {
+		// A slash at the end asks for a folder. A link to a folder still moves as the link.
+		if info, err := os.Stat(target.Operand); err != nil || !info.IsDir() {
+			return Target{}, &UsageError{Hint: "path", Path: path}
+		}
+	}
+	if err := target.movable(parent); err != nil {
+		if errors.Is(err, errProtected) {
+			return Target{}, &PathError{Code: CodeProtectedPath, Path: path}
+		}
+		return Target{}, &PathError{Code: CodePermissionDenied, Path: path}
+	}
+	return target, nil
+}
+
+func pathProblem(path string, err error) error {
+	switch {
+	case errors.Is(err, fs.ErrNotExist), errors.Is(err, syscall.ENOTDIR):
+		return &PathError{Code: CodeFileNotFound, Path: path}
+	case errors.Is(err, fs.ErrPermission):
+		return &PathError{Code: CodePermissionDenied, Path: path}
+	default:
+		return &RuntimeError{Err: err}
+	}
+}
+
+var errProtected = errors.New("protected path")
+
+// The write and search bits of access(2).
+const writeSearch = 0x2 | 0x1
+
+func (t Target) movable(parent string) error {
+	folder, err := os.Stat(parent)
+	if err != nil {
+		return err
+	}
+	item, ok := t.Info.Sys().(*syscall.Stat_t)
+	around, okParent := folder.Sys().(*syscall.Stat_t)
+	if !ok || !okParent {
+		return errors.New("no owner information")
+	}
+	if t.Info.IsDir() {
+		if item.Dev != around.Dev || t.holdsProtected() {
+			return errProtected
+		}
+		// Moving a folder rewrites its "..", which needs access to the folder itself.
+		if err := syscall.Access(t.Operand, writeSearch); err != nil {
+			return err
+		}
+	}
+	if err := syscall.Access(parent, writeSearch); err != nil {
+		return err
+	}
+	uid := os.Geteuid()
+	if folder.Mode()&fs.ModeSticky != 0 && uid != 0 && int(item.Uid) != uid && int(around.Uid) != uid {
+		return fs.ErrPermission
+	}
+	return nil
+}
+
+// holdsProtected reports whether the folder is or holds the home folder or the home trash.
+func (t Target) holdsProtected() bool {
+	var kept []string
+	if home, err := os.UserHomeDir(); err == nil {
+		kept = append(kept, home)
+	}
+	if data, err := dataHome(); err == nil {
+		kept = append(kept, filepath.Join(data, "Trash"))
+	}
+	for _, path := range kept {
+		for {
+			if info, err := os.Stat(path); err == nil && os.SameFile(info, t.Info) {
+				return true
+			}
+			// A link in the path leads to another chain of parents.
+			if real, err := filepath.EvalSymlinks(path); err == nil {
+				path = real
+			}
+			up := filepath.Dir(path)
+			if up == path {
+				break
+			}
+			path = up
+		}
+	}
+	return false
+}
+
+// dataHome follows the XDG rule: an unset, empty, or relative value means the default.
+// trash-put itself reads an empty value as the root folder.
+func dataHome() (string, error) {
+	if data := os.Getenv("XDG_DATA_HOME"); filepath.IsAbs(data) {
+		return data, nil
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	if !filepath.IsAbs(home) {
+		return "", errors.New("the home folder is not absolute")
+	}
+	return filepath.Join(home, ".local", "share"), nil
+}
