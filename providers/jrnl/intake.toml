@@ -66,6 +66,13 @@ read = "the part Adding"
 
 [[facts]]
 kind = "sourced"
+statement = "Dates: jrnl takes 00:00 for a missing time, and then uses default_hour and default_minute. It reads a star after a date, but not after the word now. So the client passes the clock time instead of now, and sets both defaults to 0 for midnight. The live assertions add-midnight and add-starred-now prove it."
+source = "jrnl/time.py and jrnl/journals/Journal.py of the package"
+revision = "4.6"
+read = "parse, and new_entry"
+
+[[facts]]
+kind = "sourced"
 statement = "Each write saves the whole journal again. Text before the first dated entry goes away without a message. A timeformat without a time removes the time of every entry. So the client refuses a journal that starts with other text, and compares all entries before and after."
 source = "sources/jrnl-experiments.txt"
 revision = "4.6"

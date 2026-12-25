@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "jrnl add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:23"
 
 [[jobs]]
 id = "search-entries"
@@ -20,8 +22,10 @@ flags = ["--format", "json"]
 class = "command"
 wave = 1
 command = "jrnl search"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:531"
 
 [[jobs]]
 id = "export-journal"
@@ -30,8 +34,10 @@ flags = ["--format", "markdown", "--file"]
 class = "command"
 wave = 1
 command = "jrnl export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1110"
 
 [[jobs]]
 id = "split-entries"
@@ -40,8 +46,10 @@ flags = ["--format", "yaml", "--file", "folder"]
 class = "command"
 wave = 1
 command = "jrnl split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1371"
 
 [[jobs]]
 id = "count-tags"
@@ -50,8 +58,10 @@ flags = ["--tags"]
 class = "command"
 wave = 1
 command = "jrnl tags"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1670"
 
 [[jobs]]
 id = "count-dates"
@@ -60,8 +70,10 @@ flags = ["--format", "dates"]
 class = "command"
 wave = 1
 command = "jrnl dates"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1734"
 
 [[jobs]]
 id = "import-entries"
@@ -70,8 +82,10 @@ flags = ["--import", "--file"]
 class = "command"
 wave = 1
 command = "jrnl import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1782"
 
 [[jobs]]
 id = "list-journals"
@@ -80,8 +94,10 @@ flags = ["--list"]
 class = "command"
 wave = 1
 command = "jrnl list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "4.6"
+evidence = "providers/jrnl/live.json:1997"
 
 [[jobs]]
 id = "edit-entries"
