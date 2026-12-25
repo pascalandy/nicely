@@ -109,10 +109,17 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	}
 	inputs := map[string]string{}
 	for name, data := range p.Fixtures {
-		if err := os.WriteFile(filepath.Join(store, name), data, 0o600); err != nil {
+		inputs[name] = hash(data)
+		path := filepath.Join(store, name)
+		if strings.HasSuffix(name, "/") {
+			if err := os.MkdirAll(path, 0o700); err != nil {
+				return report, err
+			}
+			continue
+		}
+		if err := errors.Join(os.MkdirAll(filepath.Dir(path), 0o700), os.WriteFile(path, data, 0o600)); err != nil {
 			return report, err
 		}
-		inputs[name] = hash(data)
 	}
 	programs := filepath.Join(stage, "programs")
 	if err := os.Mkdir(programs, 0o700); err != nil {
@@ -128,7 +135,9 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		hashes[build.Core] = build.CoreSHA256
 	}
 	for name, digest := range inputs {
-		hashes[filepath.Join(store, name)] = digest
+		if !strings.HasSuffix(name, "/") {
+			hashes[filepath.Join(store, name)] = digest
+		}
 	}
 	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: bubblewrap, Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
 	in.Visible = []string{filepath.Dir(build.Executable), programs}

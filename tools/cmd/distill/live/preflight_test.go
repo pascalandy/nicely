@@ -49,6 +49,10 @@ func TestPreflight(t *testing.T) {
 	must(t, validate(w, b, p))
 	p.Cases[0].Assertions[0].Expected = Outcome{Exit: 2, Code: "FLAC_OUTPUT_EXISTS", Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
 	must(t, validate(w, b, p))
+	// A file can be in a folder, and a folder can be a result.
+	p.Fixtures["in/two.pdf"] = []byte{1}
+	p.Cases[0].Assertions[0].Expected = Outcome{Files: map[string]File{"out/a/two.pdf": {Exists: true, Prefix: "25"}, "in/two.pdf": {Exists: true, Same: true}, "empty/": {Exists: true}}}
+	must(t, validate(w, b, p))
 	// The name of a program may start with a digit. The name of a provider may not, and neither one is a path.
 	for _, name := range []struct {
 		tool, executable string
@@ -69,7 +73,7 @@ func TestPreflight(t *testing.T) {
 		t.Fatal("accepted an invalid assertion ID")
 	}
 	b, p = setup()
-	tests := []string{"excluded", "duplicate", "sibling", "absolute", "flag-path", "envelope", "text", "no-outcome", "refusal-without-code", "success-with-code", "refusal-with-field", "missing", "invalid-hash", "extra-flag", "wrong-job", "no-command", "file-path", "absent-prefix", "same-without-fixture", "bad-prefix"}
+	tests := []string{"excluded", "duplicate", "sibling", "absolute", "flag-path", "envelope", "text", "no-outcome", "refusal-without-code", "success-with-code", "refusal-with-field", "missing", "invalid-hash", "extra-flag", "wrong-job", "no-command", "file-path", "absolute-file", "folder-prefix", "folder-same", "absent-prefix", "same-without-fixture", "bad-prefix"}
 	for _, test := range tests {
 		t.Run(test, func(t *testing.T) {
 			b, p := setup()
@@ -108,7 +112,14 @@ func TestPreflight(t *testing.T) {
 			case "no-command":
 				a.Args = []string{"--json"}
 			case "file-path":
-				a.Expected.Files = map[string]File{"sub/out.pdf": {Exists: true}}
+				a.Expected.Files = map[string]File{"sub/../../out.pdf": {Exists: true}}
+			case "absolute-file":
+				a.Expected.Files = map[string]File{"/tmp/out.pdf": {Exists: true}}
+			case "folder-prefix":
+				a.Expected.Files = map[string]File{"sub/": {Exists: true, Prefix: "25"}}
+			case "folder-same":
+				p.Fixtures["sub/"] = nil
+				a.Expected.Files = map[string]File{"sub/": {Exists: true, Same: true}}
 			case "absent-prefix":
 				a.Expected.Files = map[string]File{"out.pdf": {Prefix: "25"}}
 			case "same-without-fixture":

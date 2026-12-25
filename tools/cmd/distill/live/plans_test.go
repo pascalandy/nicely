@@ -22,10 +22,8 @@ func TestCommittedPlans(t *testing.T) {
 		if err != nil || len(cases) == 0 {
 			t.Fatalf("%s: %v", file, err)
 		}
-		for name := range fixtures {
-			if !fixtureName.MatchString(name) {
-				t.Errorf("%s: invalid fixture name %q", file, name)
-			}
+		if err := checkFixtures(fixtures); err != nil {
+			t.Errorf("%s: %v", file, err)
 		}
 		ids, keys := map[string]bool{}, map[string]bool{}
 		for _, c := range cases {
@@ -62,6 +60,32 @@ func TestPlanIsOneValue(t *testing.T) {
 			t.Errorf("accepted %q", bad)
 		}
 	}
+}
+
+func TestFixturePaths(t *testing.T) {
+	for name, want := range map[string]bool{
+		"two.pdf": true, "a/b.pdf": true, ".data/a/b": true, "empty/": true, "a/empty/": true,
+		"": false, "/": false, "/a": false, "a//b": false, "a//": false, "./a": false, "a/./b": false,
+		"../a": false, "a/../b": false, "a/..": false, "a/../": false, "..": false, "../": false, "a/-b": false, "a\\b": false, "a\n/b": false,
+	} {
+		if err := checkFixtures(map[string][]byte{name: nil}); (err == nil) != want {
+			t.Errorf("%q: %v", name, err)
+		}
+	}
+	if checkFixtures(map[string][]byte{"empty/": {1}}) == nil {
+		t.Error("accepted bytes in a folder")
+	}
+	// One name is a file or a folder, in the fixtures and between the fixtures and the results.
+	for _, names := range [][]string{{"a", "a/b"}, {"a", "a/"}, {"a/b", "a/b/c/d"}} {
+		if checkPaths(names) == nil || checkPaths([]string{names[1], names[0]}) == nil {
+			t.Errorf("accepted %q", names)
+		}
+		a := Assertion{Args: []string{"read", "--json"}, Expected: Outcome{Files: map[string]File{names[1]: {Exists: true}}}}
+		if checkAssertion(a, map[string][]byte{names[0]: nil}) == nil {
+			t.Errorf("accepted the result %q beside the fixture %q", names[1], names[0])
+		}
+	}
+	must(t, checkPaths([]string{"a/", "a/b", "a/c/d", "ab"}))
 }
 
 func TestFixtureName(t *testing.T) {

@@ -14,8 +14,9 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 
 `Build` gives the `Revision` of the clean checkout, the `Package` `./providers/<tool>/cmd/ncly-<tool>` and the `Name` `ncly-<tool>`.
 `Program` is the absolute path of the upstream program.
-`Fixtures` holds small input files by plain name, with their bytes in base64.
-A name can start with one dot, such as `.ignore`.
+`Fixtures` holds small input files by name, with their bytes in base64.
+A name can start with one dot, such as `.ignore`. It can be in folders, such as `notes/a.md`.
+A name that ends with a slash, such as `inbox/`, is an empty folder with no bytes.
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.
 
 The runner reads the cases and fixtures from the tested revision, never from the workspace or the working tree.
@@ -57,17 +58,22 @@ The runner never falls back to a command without that sandbox.
 | Success | `Exit` is 0 with no `Code`. Name at least one field or one file |
 | Refusal | `Exit` is not 0. `Code` is the single error code. Name no field |
 | `Fields` | Top-level numeric or boolean keys of the answer. Envelope keys and text earn no credit |
-| `Files` | Files of the folder by plain name, each with `Exists`, `Prefix` and `Same` |
+| `Files` | Files and folders by name, as in `Fixtures`, each with `Exists`, `Prefix` and `Same` |
 
 `Prefix` holds the first bytes of the file in lowercase hexadecimal, at most 32 bytes.
 `Same` is true when the file still holds the bytes of the fixture with its name.
+A folder has only `Exists`.
 A successful command that declares `user_writes` needs an expected file. Its dry run does too.
 For a dry run, expect the output with `Exists` false.
 
-After the command, the runner checks the folder:
+After the command, the runner checks the whole tree of the folder and follows no link:
 
-- Each entry is a regular file. It is a fixture or an expected file
-- A fixture that `Files` does not name keeps its bytes
+- Each file is a regular file. It is a fixture or an expected file
+- Each folder is named, or leads to a fixture or to a file that the plan expects to exist
+- A fixture that `Files` does not name keeps its bytes. A folder stays
+
+A dry run that leaves an empty folder fails, unless the plan names that folder.
+A tool that gives a new file a random name has no live proof for that job.
 
 For example, a conversion expects its output with `Exists` true and the first bytes of the format in `Prefix`.
 Its refusal on an occupied output expects that fixture with `Same` true.

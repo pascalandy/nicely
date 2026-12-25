@@ -2,7 +2,9 @@ package live
 
 import (
 	"fmt"
+	"maps"
 	"math"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -41,10 +43,49 @@ func checkAssertion(a Assertion, fixtures map[string][]byte) error {
 			return fmt.Errorf("%s: expected a numeric or boolean result field", name)
 		}
 	}
+	names := slices.AppendSeq(slices.Collect(maps.Keys(fixtures)), maps.Keys(e.Files))
+	if err := checkPaths(names); err != nil {
+		return err
+	}
 	for name, f := range e.Files {
 		_, fixture := fixtures[name]
-		if !fixtureName.MatchString(name) || f.Prefix != "" && !prefix.MatchString(f.Prefix) || !f.Exists && (f.Prefix != "" || f.Same) || f.Same && !fixture {
+		if strings.HasSuffix(name, "/") && (f.Prefix != "" || f.Same) || f.Prefix != "" && !prefix.MatchString(f.Prefix) || !f.Exists && (f.Prefix != "" || f.Same) || f.Same && !fixture {
 			return fmt.Errorf("%s: invalid expected file", name)
+		}
+	}
+	return nil
+}
+
+// checkFixtures accepts files and empty folders below the assertion folder.
+func checkFixtures(fixtures map[string][]byte) error {
+	for name, data := range fixtures {
+		if strings.HasSuffix(name, "/") && len(data) != 0 {
+			return fmt.Errorf("%s: a folder holds no bytes", name)
+		}
+	}
+	return checkPaths(slices.Collect(maps.Keys(fixtures)))
+}
+
+// checkPaths accepts plain names joined by slashes, so no path can leave the assertion folder.
+// A final slash names a folder. One name cannot be both a file and a folder.
+func checkPaths(names []string) error {
+	files := map[string]bool{}
+	for _, name := range names {
+		for part := range strings.SplitSeq(strings.TrimSuffix(name, "/"), "/") {
+			if !fixtureName.MatchString(part) {
+				return fmt.Errorf("%q: invalid file name", name)
+			}
+		}
+		if !strings.HasSuffix(name, "/") {
+			files[name] = true
+		}
+	}
+	for _, name := range names {
+		// path.Dir drops only the final slash of a folder, so a folder checks its own name too.
+		for folder := path.Dir(name); folder != "."; folder = path.Dir(folder) {
+			if files[folder] {
+				return fmt.Errorf("%s: a file and a folder share this name", folder)
+			}
 		}
 	}
 	return nil

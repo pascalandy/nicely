@@ -44,7 +44,7 @@ type Assertion struct {
 }
 
 // Fields compares top-level numeric and boolean JSON values. Text is excluded from portable receipts.
-// Files compares named files in the assertion folder after the command.
+// Files compares named files and folders in the assertion folder after the command.
 type Outcome struct {
 	Exit   int
 	Code   string
@@ -52,7 +52,8 @@ type Outcome struct {
 	Files  map[string]File `json:",omitempty"`
 }
 
-// File is the state of one file. Prefix holds its first bytes in hexadecimal.
+// File is the state of one file, or of one folder when its name ends with a slash. A folder has no Prefix and no Same.
+// Prefix holds the first bytes of a file in hexadecimal.
 // Same means that the file still holds the bytes of the fixture with its name.
 type File struct {
 	Exists bool
@@ -142,12 +143,7 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 			}
 		}
 	}
-	for name := range p.Fixtures {
-		if !fixtureName.MatchString(name) {
-			return fmt.Errorf("invalid fixture name")
-		}
-	}
-	return nil
+	return checkFixtures(p.Fixtures)
 }
 
 // trustedDirs are the only folders that hold a program of the system.

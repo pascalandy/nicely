@@ -17,6 +17,7 @@ import (
  "io/fs"
  "os"
  "os/exec"
+ "path"
  "path/filepath"
  "slices"
  "strings"
@@ -61,6 +62,10 @@ func TestDistill(t *testing.T) {
    dir := filepath.Join(in.Target, fmt.Sprintf("run-%d", runs))
    if err := os.Mkdir(dir, 0o700); err != nil { t.Fatal(err) }
    for name := range in.Fixtures {
+    folder := name
+    if !strings.HasSuffix(name, "/") { folder = path.Dir(name) }
+    if err := os.MkdirAll(filepath.Join(dir, folder), 0o700); err != nil { t.Fatal(err) }
+    if strings.HasSuffix(name, "/") { continue }
     data, err := os.ReadFile(filepath.Join(in.Target, "fixtures", name)); if err != nil { t.Fatal(err) }
     if err := os.WriteFile(filepath.Join(dir, name), data, 0o600); err != nil { t.Fatal(err) }
    }
@@ -100,21 +105,38 @@ func TestDistill(t *testing.T) {
     if json.Unmarshal(fields[name],&value)!=nil { t.Fatal("missing field "+name) }
     switch value.(type) { case float64, bool: got.Fields[name]=value; default: t.Fatal("missing field "+name) }
    }
-   // A file that the command leaves must be a fixture or an expected file.
-   entries, err := os.ReadDir(dir); if err != nil { t.Fatal(err) }
-   for _, e := range entries {
-    _, fixture := in.Fixtures[e.Name()]; _, expected := a.Expected.Files[e.Name()]
-    if !e.Type().IsRegular() || !fixture && !expected { t.Fatal("undeclared entry in the assertion folder") }
+   // An entry that the command leaves, at any depth, must be a fixture or an expected file.
+   // A folder must be one of them, or lead to a fixture or to a file that the plan expects to exist.
+   folders := map[string]bool{".": true}
+   declare := func(name string, exists bool) {
+    if strings.HasSuffix(name, "/") { folders[path.Clean(name)] = true }
+    for p := path.Dir(path.Clean(name)); exists && p != "."; p = path.Dir(p) { folders[p] = true }
    }
+   for name := range in.Fixtures { declare(name, true) }
+   for name, want := range a.Expected.Files { declare(name, want.Exists) }
+   // WalkDir follows no link, and a link is not a regular file. So no file below comes from another place.
+   if err := filepath.WalkDir(dir, func(p string, e fs.DirEntry, err error) error {
+    if err != nil { return err }
+    name, err := filepath.Rel(dir, p); if err != nil { return err }
+    _, fixture := in.Fixtures[name]; _, expected := a.Expected.Files[name]
+    if e.IsDir() && !folders[name] || !e.IsDir() && (!e.Type().IsRegular() || !fixture && !expected) { return errors.New("undeclared entry in the assertion folder") }
+    return nil
+   }); err != nil { t.Fatal(err) }
    state := func(name string, size int) file {
+    if strings.HasSuffix(name, "/") {
+     info, err := os.Lstat(filepath.Join(dir, name))
+     if err != nil && !errors.Is(err, fs.ErrNotExist) { t.Fatal(err) }
+     return file{Exists: err == nil && info.IsDir()}
+    }
     data, err := os.ReadFile(filepath.Join(dir, name))
     if errors.Is(err, fs.ErrNotExist) { return file{} }
     if err != nil { t.Fatal(err) }
     return file{Exists: true, Prefix: hex.EncodeToString(data[:min(size, len(data))]), Same: in.Fixtures[name] == sum(data)}
    }
-   // A fixture that the assertion does not name must keep its bytes.
+   // A fixture that the assertion does not name must keep its bytes. A folder must stay.
    for name := range in.Fixtures {
-    if _, expected := a.Expected.Files[name]; !expected && !state(name, 0).Same { t.Fatal("fixture changed") }
+    got := state(name, 0)
+    if _, expected := a.Expected.Files[name]; !expected && !got.Same && !(strings.HasSuffix(name, "/") && got.Exists) { t.Fatal("fixture changed") }
    }
    for name, want := range a.Expected.Files {
     if got.Files == nil { got.Files = map[string]file{} }
