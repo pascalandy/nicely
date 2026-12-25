@@ -92,6 +92,46 @@ func TestLateWriterIsKept(t *testing.T) {
 	}
 }
 
+// --force allows the replacement of the file that was there before the work, and of no later one.
+func TestLateWriterIsKeptWithForce(t *testing.T) {
+	inFolder(t, map[string]string{"a.txt": "a", "old.tar": "old", "a.txt.tar": "old"})
+	useFake(t, "")
+	done(t, "create in.tgz a.txt", flags{"force": "true"})
+	for line, late := range map[string]string{
+		"create old.tar a.txt": "old.tar", "create-each a.txt": "a.txt.tar", "repack in.tgz old.tar": "old.tar", "create fresh.tar a.txt": "fresh.tar",
+	} {
+		verb, _, _ := strings.Cut(strings.Replace(strings.Fields(line)[0], "create", "add", 1), "-")
+		path, err := filepath.Abs(late)
+		if err != nil {
+			t.Fatal(err)
+		}
+		options := flags{"force": "true"}
+		if strings.Contains(line, "-each") {
+			options["format"] = "tar"
+		}
+		useFake(t, "late-"+verb+":"+path)
+		refuses(t, line, options, client.CodeOutputConflict, contract.ExitRuntime)
+		if read(t, late) != "LATE" {
+			t.Errorf("%s: the late file changed", line)
+		}
+		useFake(t, "")
+		done(t, line, options)
+	}
+}
+
+// The names of an archive never meet a name that the client uses for itself.
+func TestMemberNames(t *testing.T) {
+	inFolder(t, nil)
+	useFake(t, "")
+	hard := tar.Header{Name: "d/h", Typeflag: tar.TypeLink, Linkname: "d/a"}
+	makeTar(t, "names.tar", tar.Header{Name: ".umask", Mode: 0o600}, tar.Header{Name: "d/", Typeflag: tar.TypeDir, Mode: 0o700}, tar.Header{Name: "d/a", Mode: 0o600}, hard)
+	wants(t, done(t, "extract-to out names.tar", nil), map[string]any{"files": 3})
+	wants(t, done(t, "extract names.tar", flags{"into": "both", "member": "d"}), map[string]any{"files": 2})
+	for _, name := range []string{"out/.umask", "out/d/h", "both/d/h"} {
+		read(t, name)
+	}
+}
+
 func TestCancellation(t *testing.T) {
 	for signal, want := range map[os.Signal]contract.Verdict{
 		syscall.SIGINT:  {Lead: contract.Interrupted, Exit: contract.ExitInterrupted},

@@ -11,6 +11,8 @@ import (
 	"strconv"
 	"strings"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -45,7 +47,30 @@ type Packed struct {
 type plan struct {
 	out platform.FileOutput
 	f   format
+	// was is the output before the work. --force allows the replacement of that file only.
+	was state
 	Pack
+}
+
+// state is a file at one moment. Its change time moves with each write and each rename.
+type state struct {
+	info    fs.FileInfo
+	changed int64
+}
+
+// stateOf gives an empty state without a file.
+func stateOf(path string) state {
+	info, err := os.Lstat(path)
+	var st unix.Stat_t
+	if err != nil || unix.Lstat(path, &st) != nil {
+		return state{}
+	}
+	return state{info, st.Ctim.Nano()}
+}
+
+func (s state) same(path string) bool {
+	now := stateOf(path)
+	return now.info != nil && os.SameFile(s.info, now.info) && s.changed == now.changed
 }
 
 // plans checks every output before any work.
@@ -79,6 +104,8 @@ func (r PackRequest) plans() ([]plan, error) {
 		if err := p.out.Check(); err != nil {
 			return nil, mapOutput(o.Path, err)
 		}
+		p.was = stateOf(o.Path)
+		p.out.Replace = p.was.info != nil
 		all = append(all, p)
 	}
 	return all, nil
@@ -121,8 +148,7 @@ func (c *Client) produce(r PackRequest, all []plan, do maker) ([]Packed, error) 
 		if err != nil {
 			return nil, errShape(p.Path, "atool wrote no file")
 		}
-		_, lstat := os.Lstat(p.Path)
-		res.Path, res.Format, res.Written, res.Overwrite = p.Path, p.f.name, info.Size(), lstat == nil
+		res.Path, res.Format, res.Written, res.Overwrite = p.Path, p.f.name, info.Size(), p.was.info != nil
 		done = append(done, res)
 	}
 	if r.DryRun {
@@ -151,6 +177,9 @@ func release(p plan, stage string) error {
 			}
 			if !bytes.Equal(h.Sum(nil), sum) {
 				return errShape(p.Path, "the checked file changed")
+			}
+			if p.out.Replace && !p.was.same(p.Path) {
+				return platform.ErrOutputChanged
 			}
 			return nil
 		},

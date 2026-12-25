@@ -358,6 +358,14 @@ other = "{{.Path}} holds links, which the new format cannot keep."
 description = "Hint: links lost"
 other = "Choose a tar format or cpio for the output."
 
+["atool.error.hardlink_alone"]
+description = "Error: hardlink alone"
+other = "{{.Detail}} in {{.Path}} is a hard link, and another member holds its content."
+
+["atool.hint.hardlink_alone"]
+description = "Hint: hardlink alone"
+other = "Find its target with ncly atool list --json. To print, name the target. To extract, name both."
+
 ["atool.error.folder_in_ar"]
 description = "Error: folder in ar"
 other = "The format a holds files only, and {{.Path}} needs a folder."

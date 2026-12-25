@@ -50,6 +50,11 @@ func (c *Client) list(ctx context.Context, call provider.Call, a archive) ([]Ent
 	if !ok {
 		return nil, errShape(a.path, "unexpected listing")
 	}
+	if a.f.shape == "zip" {
+		if err := zipLinks(a.path, entries); err != nil {
+			return nil, err
+		}
+	}
 	for i := range entries {
 		entries[i].Archive = a.path
 	}
@@ -79,7 +84,10 @@ func parse(shape, text string) ([]Entry, bool) {
 		if e.Kind == "" {
 			e.Kind = KindSpecial
 		} else {
-			e.Size, _ = strconv.ParseInt(at[2], 10, 64)
+			var err error
+			if e.Size, err = strconv.ParseInt(at[2], 10, 64); err != nil {
+				return nil, false
+			}
 		}
 		switch {
 		case e.Kind == KindLink:
@@ -128,14 +136,21 @@ func parseBlocks(shape, text string) ([]Entry, bool) {
 		e := &entries[len(entries)-1]
 		switch at[1] {
 		case "Size":
-			e.Size, _ = strconv.ParseInt(at[2], 10, 64)
+			// 7z leaves the size of some folders empty.
+			var err error
+			if e.Size, err = strconv.ParseInt(at[2], 10, 64); err != nil && at[2] != "" {
+				return nil, false
+			}
 		case "Target":
 			e.Target = at[2]
 		case "Type":
-			if at[2] == "Directory" {
+			switch at[2] {
+			case "Directory":
 				e.Kind = KindFolder
-			} else if strings.HasSuffix(at[2], "symbolic link") {
+			case "Unix symbolic link", "Windows symbolic link", "NTFS junction point":
 				e.Kind = KindLink
+			case "Hard link", "File reference":
+				e.Kind = KindHardlink
 			}
 		case "Attributes":
 			// 7z gives the letters of Windows, such as RD for a read-only folder, then the mode of Unix.
@@ -157,7 +172,7 @@ func (a archive) safe(entries []Entry) error {
 		e.Detail = name
 		return e
 	}
-	folders, links := map[string]bool{".": true}, map[string]bool{}
+	folders, links, files := map[string]bool{".": true}, map[string]bool{}, map[string]bool{}
 	for _, e := range entries {
 		name := path.Clean(e.Name)
 		if path.IsAbs(e.Name) || name == ".." || strings.HasPrefix(name, "../") || strings.Contains("/"+e.Name+"/", "/../") || e.Kind == KindSpecial {
@@ -171,8 +186,14 @@ func (a archive) safe(entries []Entry) error {
 		if a.f.shape == "cpio" && !folders[path.Dir(name)] {
 			return fail(CodeUnsupported, "no_parent", a.path)
 		}
+		// tar strips the start of a target that leaves the folder, so only a member that came before is a safe one.
+		target := path.Clean(e.Target)
+		if e.Kind == KindHardlink && !files[target] {
+			return unsafe(e.Name)
+		}
 		folders[name] = e.Kind == KindFolder
-		links[name] = e.Kind == KindLink
+		links[name] = e.Kind == KindLink || e.Kind == KindHardlink && links[target]
+		files[name] = e.Kind != KindFolder
 	}
 	return nil
 }

@@ -109,12 +109,14 @@ func fakeAtool(args []string) error {
 			}
 			return nil
 		}
-		kind := map[byte]string{tar.TypeDir: "d", tar.TypeSymlink: "l", tar.TypeFifo: "p"}[h.Typeflag]
+		kind := map[byte]string{tar.TypeDir: "d", tar.TypeSymlink: "l", tar.TypeLink: "h", tar.TypeFifo: "p"}[h.Typeflag]
 		if kind == "" {
 			kind = "-"
 		}
 		name := h.Name
-		if h.Linkname != "" {
+		if h.Typeflag == tar.TypeLink {
+			name += " link to " + h.Linkname
+		} else if h.Linkname != "" {
 			name += " -> " + h.Linkname
 		}
 		fmt.Printf("%srw-r--r-- me/me %d 2026-12-25 22:38 %s\n", kind, h.Size, name)
@@ -155,6 +157,11 @@ func fakeUnpack(path, dir, behavior string, members []string) error {
 			return os.MkdirAll(to, 0o755)
 		case tar.TypeSymlink:
 			return os.Symlink(h.Linkname, to)
+		case tar.TypeLink:
+			return os.Link(dir+"/"+h.Linkname, to)
+		}
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return err
 		}
 		f, err := os.Create(to)
 		if err != nil {

@@ -40,7 +40,7 @@ type flags = map[string]string
 func TestRefusalsInBothModes(t *testing.T) {
 	useFake(t, "")
 	dir := inFolder(t, map[string]string{
-		"a.txt": "a", "d/a.txt": "other", "e/a.txt": "e", "old.tar": "old", "bad.tar": "text", "note.txt": "n", "junk.rar": "junk", "junk.a": "junk",
+		"a.txt": "a", "d/a.txt": "other", "e/a.txt": "e", "old.tar": "old", "old": "old", "old.tgz": "old", "bad.tar": "text", "note.txt": "n", "junk.rar": "junk", "junk.a": "junk",
 		"solo.gz": "x", "empty.zip": "", ".tar": "x", "taken/a.txt": "mine", "back\\slash": "x",
 	})
 	for link, to := range map[string]string{"broken": "nowhere", "to-folder": "d", "in/link": "../d"} {
@@ -65,6 +65,14 @@ func TestRefusalsInBothModes(t *testing.T) {
 	makeTar(t, "pipe.tar", tar.Header{Name: "p", Typeflag: tar.TypeFifo})
 	makeTar(t, "below.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/"}, tar.Header{Name: "l/x"})
 	makeTar(t, "links.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "x"})
+	hard := func(name, target string) tar.Header {
+		return tar.Header{Name: name, Typeflag: tar.TypeLink, Linkname: target}
+	}
+	makeTar(t, "hard.tar", tar.Header{Name: "h/a"}, hard("h/b", "h/a"))
+	makeTar(t, "hard-abs.tar", tar.Header{Name: "a"}, hard("b", "/etc/passwd"))
+	makeTar(t, "hard-up.tar", tar.Header{Name: "a"}, hard("b", "../a"))
+	makeTar(t, "hard-below.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/etc"}, hard("b", "l/passwd"))
+	makeTar(t, "hard-link.tar", tar.Header{Name: "l", Typeflag: tar.TypeSymlink, Linkname: "/etc"}, hard("b", "l"), tar.Header{Name: "b/x"})
 	makeTar(t, "none.tar")
 	for _, tc := range []struct {
 		line  string
@@ -98,6 +106,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"create-each a.txt", nil, contract.UsageInvalid},
 		{"create-each a.txt d/a.txt", flags{"format": "zip"}, contract.UsageInvalid},
 		{"create-each a.txt", flags{"format": "zip", "into": "gone"}, contract.UsageInvalid},
+		{"create-each old", flags{"format": "tar"}, contract.ConfirmationRequired},
+		{"repack-each old.tgz", flags{"format": "tar"}, contract.ConfirmationRequired},
 		{"repack good.tar new.tar", nil, contract.UsageInvalid},
 		{"repack good.tar new.gz", nil, contract.UsageInvalid},
 		{"repack good.tar new.a", nil, client.CodeUnsupported},
@@ -118,6 +128,11 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"extract abs.tar", nil, client.CodeUnsafeArchive},
 		{"extract pipe.tar", nil, client.CodeUnsafeArchive},
 		{"extract-to out below.tar", nil, client.CodeUnsafeArchive},
+		{"extract hard-abs.tar", nil, client.CodeUnsafeArchive},
+		{"extract hard-up.tar", nil, client.CodeUnsafeArchive},
+		{"extract-to out hard-below.tar", nil, client.CodeUnsafeArchive},
+		{"extract-to out hard-link.tar", nil, client.CodeUnsafeArchive},
+		{"extract hard.tar", flags{"member": "h/b"}, client.CodeUnsupported},
 		{"extract none.tar", nil, client.CodeUnsupported},
 		{"extract good.tar", nil, client.CodeOutputExists},
 		{"extract-to taken good.tar", nil, client.CodeOutputExists},
@@ -150,6 +165,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"cat good.tar nope", client.CodeMemberNotFound},
 		{"cat good.tar -x", contract.UsageInvalid},
 		{"cat solo.gz x", client.CodeUnsupported},
+		{"cat hard.tar h/b", client.CodeUnsupported},
+		{"cat hard.tar h/a h/b", client.CodeUnsupported},
 		{"diff good.tar", contract.UsageInvalid},
 		{"diff good.tar up.tar", client.CodeUnsafeArchive},
 	} {

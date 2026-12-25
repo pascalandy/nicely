@@ -1,0 +1,460 @@
+Runs of 2026-12-25 in a clean container: atool 0.39.0, tar 1.35, gzip 1.15, bzip2 1.0.8, lzop 1.04, 7z 26.06, zip 3.0, unzip 6.00, unrar 7.30, cpio 2.15.
+For -X, the folder exists before the run.
+Each atool call has --config=/dev/null --option=use_file=0 in front. C stands for these two options.
+
+## A full device
+$ seq 1 3000 > n.txt
+[exit 0]
+$ mkdir d; cp n.txt d/a.txt; ln -s a.txt d/l; tar -cf /dev/full d
+tar: /dev/full: Cannot write: No space left on device
+tar: Error is not recoverable: exiting now
+[exit 2]
+$ gzip -c n.txt > /dev/full
+
+gzip: stdout: No space left on device
+[exit 1]
+
+## Notes that tar writes in a good run
+$ touch -d 1960-01-01 old.txt; tar -cf old.tar old.txt; touch -d 2040-01-01 new.txt; tar -cf new.tar new.txt; tar --format=pax --pax-option=LIBARCHIVE.creationtime:=1 -cf pax.tar n.txt
+[exit 0]
+$ atool C -q -X x old.tar
+tar: old.txt: implausibly old time stamp 1960-01-01 00:00:00
+[exit 0]
+$ atool C -q -X x new.tar
+tar: new.txt: time stamp 2040-01-01 00:00:00 is 410746170.968347292 s in the future
+[exit 0]
+$ atool C -q -X x pax.tar
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.creationtime'
+[exit 0]
+
+## Tar with one empty block at its end
+$ tar -b1 -cf b.tar n.txt; head -c -512 b.tar > lone.tar; gzip -k lone.tar
+[exit 0]
+$ atool C -q -l lone.tar
+n.txt
+tar: A lone zero block at 30
+[exit 0]
+$ atool C -q -l lone.tar.gz
+n.txt
+tar: A lone zero block at 30
+[exit 0]
+
+## Tar with a damaged header
+$ cp b.tar h.tar; tar -rf h.tar d; printf XXXXXXXX | dd of=h.tar bs=1 seek=100 conv=notrunc status=none
+[exit 0]
+$ atool C -q -l h.tar
+d/
+d/a.txt
+d/l
+tar: This does not look like a tar archive
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+
+## Hard links in a tar
+$ mkdir hh; echo x > hh/a; ln hh/a hh/b; tar -cf ok.tar hh
+[exit 0]
+$ tar -P --transform='flags=h;s,^hh/a,/etc/passwd,' -cf abs.tar hh; tar -P --transform='flags=h;s,^hh/a,../../x,' -cf up.tar hh
+[exit 0]
+$ atool C -l ok.tar
+drwxr-xr-x me/me     0 2026-12-25 23:50 hh/
+-rw-r--r-- me/me     2 2026-12-25 23:50 hh/a
+hrw-r--r-- me/me     0 2026-12-25 23:50 hh/b link to hh/a
+[exit 0]
+$ atool C -q -X h-ok ok.tar
+
+[exit 0]
+$ atool C -l abs.tar
+drwxr-xr-x me/me     0 2026-12-25 23:50 hh/
+-rw-r--r-- me/me     2 2026-12-25 23:50 hh/a
+hrw-r--r-- me/me     0 2026-12-25 23:50 hh/b link to etc/passwd
+tar: Removing leading `/' from hard link targets
+[exit 0]
+$ atool C -q -X h-abs abs.tar
+tar: Removing leading `/' from hard link targets
+tar: hh/b: Cannot hard link to ‘etc/passwd’: No such file or directory
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool C -l up.tar
+drwxr-xr-x me/me     0 2026-12-25 23:50 hh/
+-rw-r--r-- me/me     2 2026-12-25 23:50 hh/a
+hrw-r--r-- me/me     0 2026-12-25 23:50 hh/b link to x
+tar: Removing leading `../../' from hard link targets
+[exit 0]
+$ atool C -q -X h-up up.tar
+tar: Removing leading `../../' from hard link targets
+tar: hh/b: Cannot hard link to ‘x’: No such file or directory
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool C -q -X one ok.tar hh/b
+tar: hh/b: Cannot hard link to ‘hh/a’: No such file or directory
+tar: Exiting with failure status due to previous errors
+atool: tar ...: non-zero return-code
+[exit 1]
+$ atool C -q -c ok.tar hh/b
+
+[exit 0]
+$ atool C -q -c ok.tar hh/a hh/b
+x
+[exit 0]
+
+## A link in a zip: unzip -l shows no kind
+$ mkdir z; ln -s /etc z/out; echo hi > z/f; zip -q -r -y l.zip z
+[exit 0]
+$ atool C -q -q -l l.zip
+        0  2026-12-25 23:50   z/
+        4  2026-12-25 23:50   z/out
+        3  2026-12-25 23:50   z/f
+[exit 0]
+$ unzip -Z l.zip
+Archive:  l.zip
+Zip file size: 433 bytes, number of entries: 3
+drwxr-xr-x  3.0 unx        0 bx stor 26-Dec-25 23:50 z/
+lrwxrwxrwx  3.0 unx        4 bx stor 26-Dec-25 23:50 z/out
+-rw-r--r--  3.0 unx        3 tx stor 26-Dec-25 23:50 z/f
+3 files, 7 bytes uncompressed, 7 bytes compressed:  0.0%
+[exit 0]
+
+## Link kinds that unrar can print
+$ strings -eL "$(command -v unrar)" | grep -iE '^(hard|symbolic|unix sym|windows sym|file ref|ntfs)|junction'
+hardlink->symlink:
+File reference
+Unix symbolic link
+Windows symbolic link
+NTFS junction point
+Hard link
+NTFS alternate data stream
+[exit 0]
+
+## A gzip with a wrong header checksum
+$ gzip -c n.txt > sum.gz; printf "\002" | dd of=sum.gz bs=1 seek=3 conv=notrunc status=none
+[exit 0]
+$ atool C -q -c sum.gz | wc -c
+0
+gzip: sum.gz: header checksum 0x2e6e != computed checksum 0x8dc4
+atool: gzip ...: non-zero return-code
+[exit 0]
+
+## Damaged archives. Each run is the first of random changes that shows the message named above it.
+
+# corrupt input: burst at byte 3 of 6
+$ atool C -q -X v bad.Z
+stderr:
+
+gzip: bad.Z: corrupt input.
+atool: gzip ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# compressed with N bits: burst at byte 2 of 6
+$ atool C -q -X v bad.Z
+stderr:
+
+gzip: bad.Z: compressed with 26 bits, can only handle 16 bits
+atool: gzip ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# unknown flags: insert at byte 2 of 6
+$ atool C -q -X v bad.Z
+stderr:
+
+gzip: bad.Z: warning, unknown flags 0x40
+
+gzip: bad.Z: corrupt input.
+atool: gzip ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# Compressed data is corrupt: burst at byte 27 of 1276
+$ atool C -q -X v bad.xz
+stderr:
+xz: bad.xz: Compressed data is corrupt
+atool: xz ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# File format not recognized: flip at byte 2 of 1276
+$ atool C -q -X v bad.xz
+stderr:
+xz: bad.xz: File format not recognized
+atool: xz ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# (lzma|xz): .*(corrupt|recognized): burst at byte 27 of 1223
+$ atool C -q -X v bad.lzma
+stderr:
+lzma: bad.lzma: Compressed data is corrupt
+atool: lzma ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# invalid compressed data--format violated: burst at byte 27 of 6488
+$ atool C -q -X v bad.gz
+stderr:
+
+gzip: bad.gz: invalid compressed data--format violated
+atool: gzip ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# invalid compressed data--crc: burst at byte 4270 of 6797
+$ atool C -q -X v bad.tar.gz
+stderr:
+tar: Skipping to next header
+
+gzip: stdin: invalid compressed data--crc error
+
+gzip: stdin: invalid compressed data--length error
+tar: A lone zero block at 59
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+
+# decompression OK, trailing garbage ignored: tail at byte 2 of 6797
+$ atool C -q -X v bad.tar.gz
+stderr:
+
+gzip: stdin: decompression OK, trailing garbage ignored
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+atool: tar ...: non-zero return-code
+[exit 1]
+
+# Data integrity error when: burst at byte 27 of 3561
+$ atool C -q -X v bad.bz2
+stderr:
+
+bzip2: Data integrity error when decompressing.
+	Input file = bad.bz2, output file = (stdout)
+
+It is possible that the compressed file(s) have become corrupted.
+You can use the -tvv option to test integrity of such files.
+
+You can use the `bzip2recover' program to attempt to recover
+data from undamaged sections of corrupted files.
+
+atool: bzip2 ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# trailing garbage after EOF: tail at byte 2 of 6520
+$ atool C -q -X v bad.tar.bz2
+stderr:
+
+bzip2: (stdin): trailing garbage after EOF ignored
+[exit 0]
+
+# not a bzip2 file: flip at byte 0 of 3561
+$ atool C -q -X v bad.bz2
+stderr:
+bzip2: bad.bz2 is not a bzip2 file.
+atool: bzip2 ... | v/bad ...: non-zero return-code
+[exit 1]
+
+# Compressed data violation: burst at byte 48 of 11479
+$ atool C -q -X v bad.tar.lzo
+stderr:
+lzop: bad.tar.lzo: Compressed data violation
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+atool: lzop ... | tar ...: non-zero return-code
+[exit 1]
+
+# block size too small: insert at byte 39 of 11479
+$ atool C -q -X v bad.tar.lzo
+stderr:
+lzop: bad.tar.lzo: block size too small -- recompile lzop
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+atool: lzop ... | tar ...: non-zero return-code
+[exit 1]
+
+# ignoring trailing garbage: tail at byte 2 of 11479
+$ atool C -q -X v bad.tar.lzo
+stderr:
+lzop: bad.tar.lzo: warning: ignoring trailing garbage in lzop file
+[exit 0]
+
+# lzop file corrupted: insert at byte 46 of 11283
+$ atool C -q -X v bad.lzo
+stderr:
+lzop: bad.lzo: lzop file corrupted
+atool: lzop ...: non-zero return-code
+[exit 1]
+
+# header corrupted: burst at byte 27 of 11283
+$ atool C -q -X v bad.lzo
+stderr:
+lzop: bad.lzo: header corrupted (checksum error)
+atool: lzop ...: non-zero return-code
+[exit 1]
+
+# not a lzop file: cut at byte 8 of 11479
+$ atool C -q -X v bad.tar.lzo
+stderr:
+lzop: bad.tar.lzo: not a lzop file
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+atool: lzop ... | tar ...: non-zero return-code
+[exit 1]
+
+# need a newer version: drop at byte 12 of 11283
+$ atool C -q -X v bad.lzo
+stderr:
+lzop: bad.lzo: you need a newer version of lzop
+atool: lzop ...: non-zero return-code
+[exit 1]
+
+# Checksum error: burst at byte 386 of 11479
+$ atool C -q -X v bad.tar.lzo
+stderr:
+lzop: bad.tar.lzo: Checksum error
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+atool: lzop ... | tar ...: non-zero return-code
+[exit 1]
+
+# malformed header: burst at byte 27 of 28160
+$ atool C -q -X v bad.cpio
+stderr:
+cpio: malformed header: file name is not nul-terminated
+55 blocks
+[exit 0]
+
+# bytes of junk: drop at byte 11332 of 28160
+$ atool C -q -X v bad.cpio
+stderr:
+cpio: warning: skipped 13822 bytes of junk
+55 blocks
+[exit 0]
+
+# premature end: cut at byte 683 of 28160
+$ atool C -q -X v bad.cpio
+stderr:
+cpio: premature end of file
+atool: cat ... | cpio ...: non-zero return-code
+[exit 1]
+
+# missing N bytes in zipfile: drop at byte 5666 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+error [bad.zip]:  missing 100 bytes in zipfile
+  (attempting to process anyway)
+error: invalid zip file with overlapped components (possible zip bomb)
+ To unzip the file anyway, rerun the command with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE environmnent variable
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# overlapped components: burst at byte 27 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+warning:  filename too long--truncating.
+a:  mismatching "local" filename (\xcdĻ\x86\xc3^CE^A/kE^A/kux^K),
+         continuing with "central" filename version
+  error:  invalid compressed data to inflate v/a
+v/a                     bad CRC 00000000  (should be 2d054fe3)
+error: invalid zip file with overlapped components (possible zip bomb)
+ To unzip the file anyway, rerun the command with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE environmnent variable
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# not enough memory for bomb: insert at byte 46 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+warning [bad.zip]:  512 extra bytes at beginning or within zipfile
+  (attempting to process anyway)
+file #1:  bad zipfile offset (local header sig):  512
+  (attempting to re-compensate)
+v/a                     bad CRC d3015843  (should be 2d054fe3)
+error: not enough memory for bomb detection
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# bad zipfile offset: insert at byte 46 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+warning [bad.zip]:  512 extra bytes at beginning or within zipfile
+  (attempting to process anyway)
+file #1:  bad zipfile offset (local header sig):  512
+  (attempting to re-compensate)
+v/a                     bad CRC d3015843  (should be 2d054fe3)
+error: not enough memory for bomb detection
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# extra bytes at beginning: insert at byte 46 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+warning [bad.zip]:  512 extra bytes at beginning or within zipfile
+  (attempting to process anyway)
+file #1:  bad zipfile offset (local header sig):  512
+  (attempting to re-compensate)
+v/a                     bad CRC d3015843  (should be 2d054fe3)
+error: not enough memory for bomb detection
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# bad CRC: burst at byte 27 of 13210
+$ atool C -q -X v bad.zip
+stderr:
+warning:  filename too long--truncating.
+a:  mismatching "local" filename (\xcdĻ\x86\xc3^CE^A/kE^A/kux^K),
+         continuing with "central" filename version
+  error:  invalid compressed data to inflate v/a
+v/a                     bad CRC 00000000  (should be 2d054fe3)
+error: invalid zip file with overlapped components (possible zip bomb)
+ To unzip the file anyway, rerun the command with UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE environmnent variable
+atool: unzip ...: non-zero return-code
+[exit 1]
+
+# CRC Failed: burst at byte 48 of 27931
+$ atool C -q -X v bad.7z
+stderr:
+ERROR: CRC Failed : a
+atool: 7z ...: non-zero return-code
+[exit 1]
+
+# Corrupt header is found: burst at byte 27 of 99
+$ atool C -q -X v bad.rar
+stderr:
+
+Corrupt header is found
+te.txt - the file header is corrupt
+Corrupt header is found
+te.txt - the file header is corrupt
+Unknown method in te.txtatool: unrar ...: non-zero return-code
+[exit 1]
+
+# file header is corrupt: burst at byte 27 of 99
+$ atool C -q -X v bad.rar
+stderr:
+
+Corrupt header is found
+te.txt - the file header is corrupt
+Corrupt header is found
+te.txt - the file header is corrupt
+Unknown method in te.txtatool: unrar ...: non-zero return-code
+[exit 1]
+
+# Unknown method in: burst at byte 27 of 99
+$ atool C -q -X v bad.rar
+stderr:
+
+Corrupt header is found
+te.txt - the file header is corrupt
+Corrupt header is found
+te.txt - the file header is corrupt
+Unknown method in te.txtatool: unrar ...: non-zero return-code
+[exit 1]
+
+# - checksum error: burst at byte 48 of 99
+$ atool C -q -X v bad.rar
+stderr:
+
+note.txt             - checksum erroratool: unrar ...: non-zero return-code
+[exit 1]
+
+# checksum erroratool:: burst at byte 48 of 99
+$ atool C -q -X v bad.rar
+stderr:
+
+note.txt             - checksum erroratool: unrar ...: non-zero return-code
+[exit 1]

@@ -80,6 +80,10 @@ func (c Client) Cat(ctx context.Context, call provider.Call, path, formatName st
 		if err != nil {
 			return "", "", err
 		}
+		if pick.hardlink != "" {
+			// atool prints nothing for it, and exits 0.
+			return "", "", hardlinkAlone(path, pick.hardlink)
+		}
 		args = append(args, pick.args...)
 	}
 	var out clipped

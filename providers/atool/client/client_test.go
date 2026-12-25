@@ -7,8 +7,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-
-	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 func TestSplitName(t *testing.T) {
@@ -111,7 +109,7 @@ func TestPublishTakesItemsBack(t *testing.T) {
 		if err := os.WriteFile(path, []byte("new"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		tr.add(member{name: name, path: path, kind: KindFile, mode: 0o600})
+		tr.add(member{name: name, path: path, kind: KindFile, mode: 0o640})
 	}
 	if err := os.WriteFile(dir+"/b", []byte("LATE"), 0o600); err != nil {
 		t.Fatal(err)
@@ -119,45 +117,13 @@ func TestPublishTakesItemsBack(t *testing.T) {
 	err := publish([]unpacked{tr}, []string{dir + "/a", dir + "/b"}, dir, false)
 	refusal, ok := errors.AsType[*CodeError](err)
 	late, _ := os.ReadFile(dir + "/b")
+	// Both already have their mode in the private folder, so neither is open to others for a moment.
+	for _, m := range tr.members {
+		if info, err := os.Stat(m.path); err != nil || info.Mode().Perm() != 0o640 {
+			t.Errorf("%s: %v %v", m.path, info, err)
+		}
+	}
 	if _, gone := os.Lstat(dir + "/a"); !ok || refusal.Code != CodeOutputConflict || gone == nil || string(late) != "LATE" {
 		t.Errorf("%v %v %q", err, gone, late)
-	}
-}
-
-// The messages come from sources/atool-experiments.txt.
-func TestFailureTable(t *testing.T) {
-	for message, code := range map[string]contract.Code{
-		"   skipping: s.txt                   unable to get password": CodeEncrypted,
-		"\n\nBreak signaled":                                               CodeEncrypted,
-		"gzip: stdin: unexpected end of file":                              CodeInvalidArchive,
-		"gzip: stdin: not in gzip format":                                  CodeInvalidArchive,
-		"bzip2: Compressed file ends unexpectedly;":                        CodeInvalidArchive,
-		"xz: a.tar.xz: Unexpected end of input":                            CodeInvalidArchive,
-		"lzma: (stdin): Unexpected end of input":                           CodeInvalidArchive,
-		"lzop: unexpected end of file: a.lzo":                              CodeInvalidArchive,
-		"tar: Unexpected EOF in archive":                                   CodeInvalidArchive,
-		"cpio: premature end of archive":                                   CodeInvalidArchive,
-		"ar: /tmp/j.a: file format not recognized":                         CodeInvalidArchive,
-		"ar: /tmp/half.a is not a valid archive":                           CodeInvalidArchive,
-		"x/n.txt     bad CRC 172a61ab  (should be 2ee1)":                   CodeInvalidArchive,
-		"[j.zip]\n  End-of-central-directory signature not found.  Either": CodeInvalidArchive,
-		"warning [empty.zip]:  zipfile is empty":                           CodeInvalidArchive,
-		"Open ERROR: Cannot open the file as [7z] archive":                 CodeInvalidArchive,
-		"ERROR: Data Error : n.txt":                                        CodeInvalidArchive,
-		"\nUnexpected end of archiveatool: unrar ...: non-zero":            CodeInvalidArchive,
-		"Something new": contract.Runtime,
-		"":              contract.Runtime,
-		"tar: x: No space left on device\ntar: Unexpected EOF in archive": contract.Runtime,
-		"lzop: cannot execute - No such file or directory":                contract.Runtime,
-	} {
-		refusal, ok := errors.AsType[*CodeError](mapStderr("a", unexpected(message)))
-		if !ok || refusal.Code != code {
-			t.Errorf("%q: %v, want %s", message, refusal, code)
-		}
-	}
-	for _, line := range []string{"1 block", "a.zip: extracted to `out' (multiple files in root)", "tar: Removing leading `/' from member names", ""} {
-		if got := unexpected(line); got != "" {
-			t.Errorf("%q is no failure", got)
-		}
 	}
 }

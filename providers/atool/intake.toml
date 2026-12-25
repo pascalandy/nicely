@@ -96,6 +96,34 @@ revision = "0.39.0"
 read = "the last run of run 3"
 
 [[facts]]
+kind = "sourced"
+statement = "Damage: each helper has its own messages for a damaged file, and bzip2, lzop, cpio, and tar can write one while atool exits 0. The client answers ATOOL_INVALID_ARCHIVE for each of these messages, also for extra bytes after the end. A tar with one empty block at its end is one of them."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "the runs under Damaged archives, one empty block, and a damaged header"
+
+[[facts]]
+kind = "sourced"
+statement = "Good runs: tar writes a note for a very old or a future time, and for a header keyword that it does not know. These notes are no failure."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "Notes that tar writes in a good run"
+
+[[facts]]
+kind = "sourced"
+statement = "Hard links: tar removes the start of a target that leaves the folder, in the listing too, and then fails. So the client refuses a hard link whose target is no earlier member. atool prints nothing and exits 0 for a hard link, and cannot extract one without its target. The client refuses both."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "Hard links in a tar"
+
+[[facts]]
+kind = "sourced"
+statement = "Links in a zip: unzip -l lists a link as a file, and --format-option does not reach unzip. The client reads the kind and the target from the directory of the zip with the Go library."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "A link in a zip"
+
+[[facts]]
 kind = "inference"
 statement = "--each repeats one command for each argument and writes beside each source. The provider makes one run per argument into a private folder instead, checks all results, then publishes them. The results are the same files."
 

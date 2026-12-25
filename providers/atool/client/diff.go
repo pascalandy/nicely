@@ -69,7 +69,7 @@ func (c *Client) difference(ctx context.Context, call provider.Call, input strin
 	}
 	messages := string(ended.Stderr)
 	names := made.FindAllStringSubmatch(messages, -1)
-	if ended.Exit != 0 || len(names) != 2 || strings.Contains(messages, "\ndiff: ") {
+	if ended.Exit != 0 || len(names) != 2 || diffTrouble.MatchString(messages) {
 		return "", errShape(input, "diff failed")
 	}
 	text := string(ended.Stdout)

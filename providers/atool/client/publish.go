@@ -32,14 +32,21 @@ func publish(trees []unpacked, items []string, folder string, creates bool) (err
 			_ = os.Remove(folder)
 		}
 	}()
+	// Each mode is set inside the private folder, so no other user opens an item before it.
 	var top []member
 	for _, t := range trees {
 		top = append(top, t.top()...)
 		for _, m := range slices.Backward(t.members) {
-			if m.kind != KindLink && strings.Contains(m.name, "/") {
-				if err := os.Chmod(m.path, m.mode); err != nil {
-					return err
-				}
+			if m.kind == KindLink {
+				continue
+			}
+			mode := m.mode
+			if m.kind == KindFolder && !strings.Contains(m.name, "/") {
+				// The move of a folder needs the right to write in it.
+				mode |= 0o700
+			}
+			if err := os.Chmod(m.path, mode); err != nil {
+				return err
 			}
 		}
 	}
@@ -67,7 +74,7 @@ func publish(trees []unpacked, items []string, folder string, creates bool) (err
 			}
 		}
 		moved = append(moved, [2]string{m.path, dst})
-		if m.kind != KindLink {
+		if m.kind == KindFolder && m.mode&0o700 != 0o700 {
 			if err := os.Chmod(dst, m.mode); err != nil {
 				return err
 			}

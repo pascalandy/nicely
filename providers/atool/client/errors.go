@@ -57,7 +57,8 @@ type OverwriteError struct{ Path string }
 
 func (e *OverwriteError) Error() string { return "output exists: " + e.Path }
 
-// failures maps the messages of the helpers, as sources/atool-experiments.txt shows them. The first match wins.
+// failures maps the messages of the helpers, as sources/atool-experiments.txt and sources/atool-review-runs.txt show them.
+// The first match wins. atool writes its own message right after the last one of unrar, without a line end.
 var failures = []struct {
 	pattern *regexp.Regexp
 	code    contract.Code
@@ -65,14 +66,23 @@ var failures = []struct {
 }{
 	{regexp.MustCompile(`(?m)No space left on device|: cannot execute - `), contract.Runtime, "runtime"},
 	{regexp.MustCompile(`(?m)^\s*skipping: .* unable to get password$|^Break signaled$`), CodeEncrypted, "encrypted"},
-	{regexp.MustCompile(`(?m)^(gzip|bzip2|xz|lzma|lzop): .*([Uu]nexpected end|ends unexpectedly|not in gzip format|corrupt|not recognized|not a (bzip2|lzop) file|data integrity|[Cc]hecksum error|invalid compressed data)`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m)^tar: (Unexpected EOF|This does not look like|Skipping to next header|A lone zero block)`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m)^cpio: premature end of (file|archive)`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m)^ar: .*(file format not recognized|is not a valid archive)$`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m)^\s+End-of-central-directory signature not found| bad CRC [0-9a-f]+ |^warning \[.*\]: +zipfile is empty$`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m)^(Open ERROR: Cannot open the file as |ERROR: Data Error|ERROR: CRC Failed|Unexpected end of archive|Is not archive|Main archive header is corrupt)`), CodeInvalidArchive, "invalid_archive"},
-	{regexp.MustCompile(`(?m) - checksum error$`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(gzip|xz|lzma): (.*: )?([Uu]nexpected end of |not in gzip format|invalid compressed data--|decompression OK, trailing garbage ignored|header checksum |corrupt input|compressed with \d+ bits|warning, unknown flags )`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(xz|lzma): (.*: )?(File format not recognized|Compressed data is corrupt)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`bzip2: (.*: )?(Compressed file ends unexpectedly|Data integrity error when |trailing garbage after EOF ignored|.* is not a bzip2 file)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`lzop: (unexpected end of file: |.*: (Compressed data violation|Checksum error|lzop file corrupted|header corrupted|not a lzop file|you need a newer version of lzop|block size too small|warning: ignoring trailing garbage))`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`tar: (Unexpected EOF|This does not look like|Skipping to next header|A lone zero block)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`cpio: (premature end of |malformed header: |warning: skipped \d+ bytes? of junk)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`ar: .*(file format not recognized|is not a valid archive)$`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(\s+End-of-central-directory signature not found|warning \[.*\]: +(zipfile is empty$|\d+ extra bytes? at beginning)|error \[.*\]: +missing \d+ bytes? in zipfile)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(.* bad CRC [0-9a-f]+ |file #\d+: +bad zipfile offset|error: invalid zip file with overlapped components|error: not enough memory for bomb detection)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(Open ERROR: Cannot open the file as |ERROR: Data Error|ERROR: CRC Failed)`), CodeInvalidArchive, "invalid_archive"},
+	{damaged(`(Unexpected end of archive|Is not archive|Main archive header is corrupt|Corrupt header is found|Unknown method in |.* - (the file header is corrupt|checksum error)(atool: .*)?$)`), CodeInvalidArchive, "invalid_archive"},
 }
+
+func damaged(line string) *regexp.Regexp { return regexp.MustCompile(`(?m)^` + line) }
+
+// diffTrouble is a comparison that failed. atool hides the exit of diff.
+var diffTrouble = regexp.MustCompile(`(?m)^diff: `)
 
 // benign holds the messages that a good run writes.
 var benign = regexp.MustCompile(`^(\s*|\d+ blocks?|.*: extracted to .*|tar: Removing leading .*|tar: Ignoring unknown extended header keyword .*|tar: .*: (implausibly old time stamp|time stamp) .*)$`)
