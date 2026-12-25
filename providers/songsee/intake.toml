@@ -1,0 +1,87 @@
+# Intake record for songsee 0.1.6.
+
+[[facts]]
+kind = "sourced"
+statement = "songsee is one executable without a subcommand. It is free, works offline, and needs no account. brew install steipete/tap/songsee installs it on macOS, and go install github.com/steipete/songsee/cmd/songsee@latest on any system with Go. The repository moved to openclaw/songsee, and the module keeps its first name"
+source = "sources/songsee-help.txt, https://raw.githubusercontent.com/openclaw/songsee/main/README.md, and https://github.com/openclaw/songsee/releases"
+revision = "0.1.6"
+read = "the version, the option list, and the pages on 2026-12-25"
+
+[[facts]]
+kind = "sourced"
+statement = "--viz selects one or more of nine views. Several views share one image, as a grid with ceil(sqrt(n)) columns and 8 pixels between the cells. A repeated view is drawn once, so the provider refuses it"
+source = "sources/songsee-docs.txt and sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "docs/visualizations.md, and the call with mel,mel,flux"
+
+[[facts]]
+kind = "sourced"
+statement = "songsee decodes WAV (PCM of 8 to 32 bits, float of 32 or 64 bits) and MP3 (MPEG-1 and MPEG-2 Layer III) itself, and finds them by content. It starts ffmpeg for any other content. The path of --ffmpeg replaces the search on PATH, so the provider passes /dev/null and ffmpeg never starts"
+source = "sources/songsee-docs.txt and sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "docs/decoding.md, and the calls with bad.flac and an ffmpeg on PATH"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 0 is success, 1 is a decode, render, or write error, and 2 is a usage error. stderr gives the reason after 'songsee: '. An unsupported format says 'unsupported audio format', 'wav: unsupported', or 'mp3: free bitrate'. A damaged file says 'wav: ', 'EOF', 'unexpected EOF', or 'no samples decoded'"
+source = "sources/songsee-docs.txt and sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "Exit codes of docs/cli.md, and the calls under files"
+
+[[facts]]
+kind = "sourced"
+statement = "mp3: MPEG version 2.5 is not supported, and mp3: only layer3 is supported, are the other two format errors of the MP3 decoder"
+source = "internal/frame/frame.go of github.com/hajimehoshi/go-mp3, the decoder that songsee 0.1.6 builds in"
+revision = "v0.3.4"
+read = "the function Read"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: songsee exits 0 for an MP3 that is cut or damaged inside, and draws what is left. It also draws only the last data chunk of a WAV file, and draws NaN samples. The provider walks the MP3 frames and the WAV chunks, compares the number of samples, and refuses each such file"
+source = "sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "the calls with cut.mp3, mid.mp3, twodata.wav, and nan.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: songsee exits 0 and draws the whole spectrum for a band above the Nyquist frequency, or narrower than one frequency step, which is the sample rate divided by the window. The provider refuses such a band"
+source = "sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "the calls with --min-freq 20000, 5000 to 5001, and --max-freq 50000, which give the image of the full band"
+
+[[facts]]
+kind = "sourced"
+statement = "--min-freq and --max-freq change only the views spectrogram, mel, and mfcc. The provider refuses them without one of these views"
+source = "sources/songsee-docs.txt and sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "Frequency range of docs/rendering.md, and the image with a band of each view"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: --verbose prints 'decoded: N samples @ R Hz' and 'slice: S + D => N samples' on stderr. The provider reads these lines, and answers RUNTIME for another shape"
+source = "sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "each call with -v"
+
+[[facts]]
+kind = "sourced"
+statement = "songsee overwrites an existing output without a word, and the extension wins over --format. The provider takes the image from standard output, checks it whole, and publishes it itself. Only --force replaces a file"
+source = "sources/songsee-docs.txt and sources/songsee-experiments.txt"
+revision = "0.1.6"
+read = "Output path and Stdout streaming of docs/rendering.md, and the calls with old.png and two.jpg"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --format, --quiet, --verbose, --sample-rate, --ffmpeg, and --ffmpeg-timeout are not exposed. The extension of the output gives the format, and the last three only change the ffmpeg fallback. The aliases grey and clawd name the styles gray and claw. An image has at least 64 pixels on each side, so each view of a full grid fits, and at most 50 million pixels"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: songsee opens no network connection, bills nothing, asks no question, reads no option from the environment, and has no later job"
+
+[[experiments]]
+command = "bash run.sh, whose calls and answers are in sources/songsee-experiments.txt"
+result = "Each of the nine views gives another image of the same file"
+
+[[experiments]]
+command = "songsee long.wav, 10 minutes of noise at 44.1 kHz, which is 53 million values of the analysis"
+result = "664 MB and 5 seconds for a spectrogram, 1473 MB and 27 seconds for hpss, 1885 MB and 40 seconds for the nine views. So the provider stops at 150 million values"

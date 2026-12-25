@@ -1,0 +1,445 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "songsee"
+executable = "songsee"
+public_name = "songsee"
+version = "0.1.6"
+
+[[sources]]
+id = "songsee-help"
+kind = "help"
+revision = "0.1.6"
+location = "sources/songsee-help.txt"
+sha256 = "f6bda9912a41af8945224b79cbb6c704cda2e9b9887b4d87dca035ca2a6fd83e"
+items = [
+  "spectrogram",
+  "mel",
+  "chroma",
+  "hpss",
+  "selfsim",
+  "loudness",
+  "tempogram",
+  "mfcc",
+  "flux",
+  "grid",
+  "spectrogram-png",
+  "spectrogram-jpg",
+  "spectrogram-width",
+  "spectrogram-height",
+  "spectrogram-window",
+  "spectrogram-hop",
+  "spectrogram-style",
+  "spectrogram-start",
+  "spectrogram-duration",
+  "spectrogram-min-freq",
+  "spectrogram-max-freq",
+  "mel-min-freq",
+  "mel-max-freq",
+  "mfcc-min-freq",
+  "mfcc-max-freq",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "songsee-docs"
+kind = "docs"
+revision = "0.1.6"
+location = "sources/songsee-docs.txt"
+sha256 = "543c319a47731296e9d82f3181ff4ae0b606a848387d00b3358590d8caaaf9bd"
+items = [
+  "draw-other-format",
+  "draw-to-stdout",
+  "draw-from-stdin",
+]
+
+[[sources]]
+id = "songsee-experiments"
+kind = "docs"
+revision = "0.1.6"
+location = "sources/songsee-experiments.txt"
+sha256 = "9f6b1268295ac1560551224e7b969021a58d261cd40f4cf24362bd643be579e9"
+items = []
+
+[[jobs]]
+id = "spectrogram"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chroma"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hpss"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "selfsim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "loudness"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tempogram"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mfcc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flux"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "grid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "draw-other-format"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
+
+[[jobs]]
+id = "draw-to-stdout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "draw-from-stdin"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "spectrogram"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "spectrogram", "-o"]
+target = "result"
+job = "spectrogram"
+
+[[coverage]]
+id = "mel"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "mel", "-o"]
+target = "result"
+job = "mel"
+
+[[coverage]]
+id = "chroma"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "chroma", "-o"]
+target = "result"
+job = "chroma"
+
+[[coverage]]
+id = "hpss"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "hpss", "-o"]
+target = "result"
+job = "hpss"
+
+[[coverage]]
+id = "selfsim"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "selfsim", "-o"]
+target = "result"
+job = "selfsim"
+
+[[coverage]]
+id = "loudness"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "loudness", "-o"]
+target = "result"
+job = "loudness"
+
+[[coverage]]
+id = "tempogram"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "tempogram", "-o"]
+target = "result"
+job = "tempogram"
+
+[[coverage]]
+id = "mfcc"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "mfcc", "-o"]
+target = "result"
+job = "mfcc"
+
+[[coverage]]
+id = "flux"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "flux", "-o"]
+target = "result"
+job = "flux"
+
+[[coverage]]
+id = "grid"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--viz", "mel,chroma", "-o"]
+target = "result"
+job = "grid"
+
+[[coverage]]
+id = "spectrogram-png"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--format", "png"]
+target = "variant"
+job = "spectrogram"
+name = "png"
+assertion = "spectrogram-png"
+
+[[coverage]]
+id = "spectrogram-jpg"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--format", "jpg"]
+target = "variant"
+job = "spectrogram"
+name = "jpg"
+assertion = "spectrogram-jpg"
+
+[[coverage]]
+id = "spectrogram-width"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--width"]
+target = "parameter"
+job = "spectrogram"
+name = "width"
+assertion = "spectrogram-width"
+
+[[coverage]]
+id = "spectrogram-height"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--height"]
+target = "parameter"
+job = "spectrogram"
+name = "height"
+assertion = "spectrogram-height"
+
+[[coverage]]
+id = "spectrogram-window"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--window"]
+target = "parameter"
+job = "spectrogram"
+name = "window"
+assertion = "spectrogram-window"
+
+[[coverage]]
+id = "spectrogram-hop"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--hop"]
+target = "parameter"
+job = "spectrogram"
+name = "hop"
+assertion = "spectrogram-hop"
+
+[[coverage]]
+id = "spectrogram-style"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--style"]
+target = "parameter"
+job = "spectrogram"
+name = "style"
+assertion = "spectrogram-style"
+
+[[coverage]]
+id = "spectrogram-start"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--start"]
+target = "parameter"
+job = "spectrogram"
+name = "start"
+assertion = "spectrogram-start"
+
+[[coverage]]
+id = "spectrogram-duration"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--duration"]
+target = "parameter"
+job = "spectrogram"
+name = "duration"
+assertion = "spectrogram-duration"
+
+[[coverage]]
+id = "spectrogram-min-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--min-freq"]
+target = "parameter"
+job = "spectrogram"
+name = "min-freq"
+assertion = "spectrogram-min-freq"
+
+[[coverage]]
+id = "spectrogram-max-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--max-freq"]
+target = "parameter"
+job = "spectrogram"
+name = "max-freq"
+assertion = "spectrogram-max-freq"
+
+[[coverage]]
+id = "mel-min-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--viz", "mel", "--min-freq"]
+target = "parameter"
+job = "mel"
+name = "min-freq"
+assertion = "mel-min-freq"
+
+[[coverage]]
+id = "mel-max-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--viz", "mel", "--max-freq"]
+target = "parameter"
+job = "mel"
+name = "max-freq"
+assertion = "mel-max-freq"
+
+[[coverage]]
+id = "mfcc-min-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--viz", "mfcc", "--min-freq"]
+target = "parameter"
+job = "mfcc"
+name = "min-freq"
+assertion = "mfcc-min-freq"
+
+[[coverage]]
+id = "mfcc-max-freq"
+source_id = "songsee-help"
+kind = "flag"
+source = "songsee"
+flags = ["--viz", "mfcc", "--max-freq"]
+target = "parameter"
+job = "mfcc"
+name = "max-freq"
+assertion = "mfcc-max-freq"
+
+[[coverage]]
+id = "show-help"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "songsee-help"
+kind = "operation"
+source = "songsee"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "draw-other-format"
+source_id = "songsee-docs"
+kind = "operation"
+source = "songsee"
+flags = ["--ffmpeg"]
+target = "exclusion"
+job = "draw-other-format"
+
+[[coverage]]
+id = "draw-to-stdout"
+source_id = "songsee-docs"
+kind = "operation"
+source = "songsee"
+flags = ["-o", "-"]
+target = "exclusion"
+job = "draw-to-stdout"
+
+[[coverage]]
+id = "draw-from-stdin"
+source_id = "songsee-docs"
+kind = "operation"
+source = "songsee -"
+flags = []
+target = "exclusion"
+job = "draw-from-stdin"

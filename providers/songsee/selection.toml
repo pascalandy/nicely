@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "9dae3c867b9af6ef0a7c6b1fe88ec0c07445ff2c78e8556a522218ac24f2ca23"
+request = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
+
+[[waves]]
+id = 1
+chosen = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
+selected = ["spectrogram", "mel", "chroma", "hpss", "selfsim", "loudness", "tempogram", "mfcc", "flux", "grid"]

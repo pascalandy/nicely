@@ -1,0 +1,140 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "dce511ae0235dc4a2ceebe0b589337da783ff3cffc7a64e7e2f765e129958e59"
+
+[[jobs]]
+id = "spectrogram"
+source = "songsee"
+flags = ["--viz", "spectrogram", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mel"
+source = "songsee"
+flags = ["--viz", "mel", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "chroma"
+source = "songsee"
+flags = ["--viz", "chroma", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hpss"
+source = "songsee"
+flags = ["--viz", "hpss", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "selfsim"
+source = "songsee"
+flags = ["--viz", "selfsim", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "loudness"
+source = "songsee"
+flags = ["--viz", "loudness", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tempogram"
+source = "songsee"
+flags = ["--viz", "tempogram", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mfcc"
+source = "songsee"
+flags = ["--viz", "mfcc", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "flux"
+source = "songsee"
+flags = ["--viz", "flux", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "grid"
+source = "songsee"
+flags = ["--viz", "mel,chroma", "-o"]
+class = "command"
+wave = 1
+command = "songsee draw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "songsee"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "songsee"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "draw-other-format"
+source = "songsee"
+flags = ["--ffmpeg"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "every view of WAV and MP3 files. Leave out the formats that need ffmpeg"
+
+[[jobs]]
+id = "draw-to-stdout"
+source = "songsee"
+flags = ["-o", "-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "draw-from-stdin"
+source = "songsee -"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"

@@ -1,0 +1,97 @@
+format_version = 1
+contract_version = 1
+domain = "songsee"
+
+[programs.songsee]
+version = "0.1.6"
+install = { brew = ["brew", "install", "steipete/tap/songsee"], go = ["go", "install", "github.com/steipete/songsee/cmd/songsee@latest"] }
+
+[[errors]]
+code = "SONGSEE_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "SONGSEE_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "SONGSEE_FORMAT_UNSUPPORTED"
+exit = 2
+
+[[commands]]
+path = "songsee"
+summary = "songsee.summary"
+
+[[commands]]
+path = "songsee draw"
+summary = "songsee.draw"
+examples = [
+  "ncly songsee draw song.mp3 song.png --dry-run",
+  "ncly songsee draw song.mp3 song.png --view mel --view chroma --style viridis",
+  "ncly songsee draw talk.wav voice.jpg --start 60 --duration 15 --max-freq 8000",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["songsee"] }
+args = [{ name = "input", required = true, summary = "songsee.arg.input" }, { name = "output", required = true, summary = "songsee.arg.output" }]
+flags = [
+  { name = "view", value = "view", variadic = true, values = ["spectrogram", "mel", "chroma", "hpss", "selfsim", "loudness", "tempogram", "mfcc", "flux"], summary = "songsee.flag.view" },
+  { name = "style", value = "palette", values = ["classic", "magma", "inferno", "viridis", "gray", "claw"], default = "classic", summary = "songsee.flag.style" },
+  { name = "width", value = "pixels", type = "integer", default = 1920, summary = "songsee.flag.width" },
+  { name = "height", value = "pixels", type = "integer", default = 1080, summary = "songsee.flag.height" },
+  { name = "start", value = "seconds", type = "number", default = 0.0, summary = "songsee.flag.start" },
+  { name = "duration", value = "seconds", type = "number", summary = "songsee.flag.duration" },
+  { name = "min-freq", value = "hertz", type = "number", default = 0.0, summary = "songsee.flag.min-freq" },
+  { name = "max-freq", value = "hertz", type = "number", summary = "songsee.flag.max-freq" },
+  { name = "window", value = "samples", type = "integer", default = 2048, summary = "songsee.flag.window" },
+  { name = "hop", value = "samples", type = "integer", default = 512, summary = "songsee.flag.hop" },
+  { name = "force", shorthand = "f", summary = "songsee.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "width", "height", "views", "columns", "rows", "style", "sample_rate", "audio_seconds", "drawn_seconds", "brightness", "blank"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+views = { type = "array", items = { type = "string" } }
+columns = { type = "integer", minimum = 1 }
+rows = { type = "integer", minimum = 1 }
+style = { type = "string" }
+sample_rate = { type = "integer", minimum = 1 }
+audio_seconds = { type = "number", minimum = 0 }
+drawn_seconds = { type = "number", minimum = 0 }
+brightness = { type = "number", minimum = 0, maximum = 255 }
+blank = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "width", "height", "views", "columns", "rows", "style", "sample_rate", "audio_seconds", "drawn_seconds", "brightness", "blank"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+views = { type = "array", items = { type = "string" } }
+columns = { type = "integer", minimum = 1 }
+rows = { type = "integer", minimum = 1 }
+style = { type = "string" }
+sample_rate = { type = "integer", minimum = 1 }
+audio_seconds = { type = "number", minimum = 0 }
+drawn_seconds = { type = "number", minimum = 0 }
+brightness = { type = "number", minimum = 0, maximum = 255 }
+blank = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

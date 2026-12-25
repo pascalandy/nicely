@@ -1,0 +1,424 @@
+===== docs/cli.md of songsee v0.1.6
+---
+title: CLI
+description: "Every songsee flag with its default and accepted values."
+---
+
+# CLI
+
+```text
+songsee <input> [flags]
+```
+
+`<input>` is a file path or `-` for stdin.
+
+Omit optional flags to use their defaults. Explicit input, output and ffmpeg paths must be nonblank. Each `--viz` entry needs a name, including in comma-separated lists. Invalid values exit with code 2 before decoding.
+
+## Inputs and output
+
+| flag | type | default | description |
+|------|------|---------|-------------|
+| `<input>` | string (positional) | required | File path, or `-` to read encoded audio from stdin. |
+| `-o`, `--output` | string | input name + extension | Output path. `-` writes the encoded image to stdout. |
+| `--format` | `jpg` \| `png` | `jpg` | Output encoder. JPEG is quality 95; PNG is lossless. |
+| `--width` | int | `1920` | Output width in pixels. |
+| `--height` | int | `1080` | Output height in pixels. |
+| `-q`, `--quiet` | bool | `false` | Suppress the stdout output-path echo. |
+| `-v`, `--verbose` | bool | `false` | Print decode and slice info to stderr. |
+| `--version` | bool | — | Print version and exit. |
+
+## FFT and windowing
+
+| flag | type | default | description |
+|------|------|---------|-------------|
+| `--window` | int | `2048` | FFT window size in samples. Must be a power of two. |
+| `--hop` | int | `512` | Hop size in samples between frames. |
+| `--min-freq` | float (Hz) | `0` | Lower bound of the visible frequency band. |
+| `--max-freq` | float (Hz) | Nyquist | Upper bound of the visible frequency band. Must exceed `--min-freq`. |
+
+Both frequency bounds must be finite and nonnegative. A zero maximum selects the Nyquist frequency. A positive maximum must exceed the minimum.
+
+## Slicing
+
+| flag | type | default | description |
+|------|------|---------|-------------|
+| `--start` | float (s) | `0` | Skip this many seconds from the start of the input. |
+| `--duration` | float (s) | `0` (full) | Render only this many seconds after `--start`. |
+
+## Visualization
+
+| flag | type | default | description |
+|------|------|---------|-------------|
+| `--viz` | repeated string list | `spectrogram` | One or more of: `spectrogram`, `mel`, `chroma`, `hpss`, `selfsim`, `loudness`, `tempogram`, `mfcc`, `flux`. Repeatable or comma-separated. |
+| `--style` | string | `classic` | Palette name: `classic`, `magma`, `inferno`, `viridis`, `gray` (alias `grey`), `claw` (legacy alias `clawd`). |
+
+## Decoding
+
+| flag | type | default | description |
+|------|------|---------|-------------|
+| `--sample-rate` | int | `44100` | Positive sample rate requested from the ffmpeg fallback. Native WAV/MP3 keep the file's rate. |
+| `--ffmpeg` | string | first `ffmpeg` on `PATH` | Override the ffmpeg binary used for non-WAV/MP3 inputs. |
+| `--ffmpeg-timeout` | duration | `0s` | Optional deadline for the ffmpeg fallback. `0s` means no deadline. Negative values are rejected. |
+
+## Exit codes
+
+| code | meaning |
+|------|---------|
+| `0` | Render succeeded. |
+| `1` | Decode, render, or write error (message on stderr). |
+| `2` | Usage error — bad flag, invalid combination, or missing input. |
+
+## Examples
+
+```bash
+# All defaults.
+songsee track.mp3
+
+# Mel + chroma in viridis at 2K.
+songsee track.mp3 --viz mel,chroma --style viridis --width 2048 --height 1024
+
+# Eight-second slice starting at 12.5s, written to PNG.
+songsee track.mp3 --start 12.5 --duration 8 -o slice.png
+
+# Stream from stdin, encode to PNG, write to stdout.
+cat track.mp3 | songsee - --format png -o - > spectro.png
+
+# Custom FFT, sub-bass focus.
+songsee track.mp3 --window 4096 --hop 1024 --min-freq 20 --max-freq 200
+
+# Pin a specific ffmpeg.
+songsee weird.opus --ffmpeg /opt/homebrew/bin/ffmpeg
+```
+
+## Related pages
+
+- [Quickstart](quickstart.md) — first render in under a minute.
+- [Visualizations](visualizations.md) — when to use each viz mode.
+- [Palettes](palettes.md) — palette gradient stops.
+- [Decoding](decoding.md) — input formats and ffmpeg fallback.
+- [Rendering](rendering.md) — output sizing, format, batch use.
+===== docs/visualizations.md of songsee v0.1.6
+---
+title: Visualizations
+description: "The nine visualization modes songsee can render: spectrogram, mel, chroma, hpss, selfsim, loudness, tempogram, mfcc, flux."
+---
+
+# Visualizations
+
+`--viz` selects one or more visualization modes. Pass it once with a comma-separated list, or repeat it. Unknown names error out before any decoding runs.
+
+```bash
+songsee track.mp3 --viz spectrogram
+songsee track.mp3 --viz mel,chroma,hpss
+songsee track.mp3 --viz spectrogram --viz flux
+```
+
+When more than one mode is selected, songsee composes a square-ish grid (`ceil(sqrt(n))` columns) with an 8 px gap between cells, all sized to fit `--width` × `--height`.
+
+## spectrogram
+
+Time × frequency magnitude. The base FFT view: a Hann-windowed STFT converted to decibels (`20·log10(mag + 1e-9)`). The X axis is time, the Y axis is linear frequency from `--min-freq` to `--max-freq` (Nyquist by default), and each pixel's brightness is the magnitude in that time-frequency cell.
+
+Use it when you want raw spectral truth — verifying decode, hunting harmonics, identifying transients.
+
+```bash
+songsee track.mp3 --viz spectrogram
+```
+
+## mel
+
+Perceptual frequency scale. Same STFT, but bins are warped onto the mel scale, which weights low frequencies more heavily — closer to how humans hear pitch.
+
+Good for vocal and tonal content; the structure of speech and melody jumps out compared to a linear spectrogram.
+
+With small FFT windows, mel bands can collapse onto the same frequency bin. Bands with no energy remain at the silence floor instead of appearing as bright stripes.
+
+```bash
+songsee track.mp3 --viz mel --min-freq 80 --max-freq 8000
+```
+
+## chroma
+
+12-bin pitch class. Energy is folded across octaves into the twelve semitones (C, C♯, D, …). The Y axis is pitch class, the X axis is time.
+
+Reveals harmonic and key content — chord progressions, modulations, repetition between sections.
+
+```bash
+songsee track.mp3 --viz chroma
+```
+
+## hpss
+
+Harmonic vs percussive separation. Median-filters the spectrogram twice (9-frame kernels) to split it into a harmonic top half (sustained tones) and a percussive bottom half (transients).
+
+Use it to see where the kit and where the melody live in the same track.
+
+```bash
+songsee track.mp3 --viz hpss
+```
+
+## selfsim
+
+Self-similarity matrix on chroma frames. Each pixel `(i, j)` is the cosine similarity between chroma frame `i` and frame `j`, with a gentle gamma (1.4) for contrast.
+
+Brings out song structure: verses repeat as bright off-diagonal stripes; choruses form clear blocks.
+
+```bash
+songsee track.mp3 --viz selfsim
+```
+
+## loudness
+
+Frame-wise RMS over time. A waveform-style envelope with the X axis as time and the height as energy, clamped to the 95th percentile so peaks don't crush the rest.
+
+Good for spotting dynamics, fade-ins, and silence.
+
+```bash
+songsee track.mp3 --viz loudness
+```
+
+## tempogram
+
+Tempo variation over time. An autocorrelation-style heatmap of the onset envelope, scanning 30–240 BPM in 211 rows and up to 256 time columns. Each column analyzes an eight-second window (clipped at the audio boundaries) at the original onset frame rate, so limiting the displayed columns does not shift the tempo or average away beats.
+
+Reveals tempo drift, rubato, and switches between rhythmic feels.
+
+```bash
+songsee track.mp3 --viz tempogram
+```
+
+## mfcc
+
+Mel-frequency cepstral coefficients — the classic timbre fingerprint. Each row is one cepstral coefficient over time.
+
+Strips pitch and leaves "color"; useful for distinguishing instruments, voices, or sections that share notes but not tone.
+
+```bash
+songsee track.mp3 --viz mfcc
+```
+
+## flux
+
+Spectral flux — frame-to-frame magnitude change. A 1-D envelope with peaks at onsets and discontinuities, clamped to the 95th percentile.
+
+Use it to find note onsets, edits, or anything sudden.
+
+```bash
+songsee track.mp3 --viz flux
+```
+
+## Combining
+
+```bash
+songsee track.mp3 --viz spectrogram,mel,chroma,hpss,selfsim,loudness,tempogram,mfcc,flux
+```
+
+All nine in one 1920×1080 grid (3×3). Mix and match with the same syntax. Each panel auto-contrasts independently — comparing absolute values across panels is not meaningful, comparing structure is.
+
+## Related pages
+
+- [Palettes](palettes.md) — color maps applied to every panel.
+- [Pipeline](spec.md) — windowing, FFT, bin mapping, normalization.
+- [CLI](cli.md) — every flag with its default.
+===== docs/rendering.md of songsee v0.1.6
+---
+title: Rendering
+description: "How songsee turns spectrogram data into images — output sizing, format, grid layout, stdout streaming, and batch use."
+---
+
+# Rendering
+
+The render stage maps numeric spectrogram and feature data onto pixels, applies the chosen palette, composes panels into a grid, and encodes the result to JPEG or PNG.
+
+## Output path
+
+```bash
+songsee track.mp3                       # writes track.jpg next to the input
+songsee TRACK.WAV                       # writes TRACK.jpg; extension case does not affect naming
+songsee track.mp3 -o out.png            # explicit path; format inferred from extension
+songsee track.mp3 -o spectro            # no extension; appends ".jpg" by default
+songsee - -o -                          # stdin in, encoded image to stdout
+```
+
+If `-o` ends in `.png`, `.jpg`, or `.jpeg`, the encoder follows the extension even when `--format` is set. Otherwise, `--format` selects the encoder; setting it explicitly also preserves the exact output path instead of appending an extension.
+
+When the input is `-` (stdin) and no `-o` is given, the output filename is `songsee.jpg` (or `.png`) in the current directory.
+
+Choose an output file distinct from the input audio. Songsee checks the opened destination before truncating it and refuses hard links and symbolic links to the source. When redirecting stdout, choose a different file yourself because the shell opens it before launching songsee.
+
+## Format
+
+```bash
+songsee track.mp3 --format png          # PNG, lossless
+songsee track.mp3 --format jpg          # JPEG, quality 95 (default)
+```
+
+JPEG quality is fixed at 95 — high enough that compression artifacts disappear at typical viewing sizes while keeping file sizes reasonable. PNG is the right choice for archival, transparency, or downstream processing that doesn't tolerate JPEG quantization.
+
+## Dimensions
+
+```bash
+songsee track.mp3 --width 2560 --height 1440
+songsee track.mp3 --width 3840 --height 2160       # 4K
+songsee track.mp3 --width 800 --height 200         # banner strip
+```
+
+Defaults are 1920×1080. Both must be positive. With multiple visualizations, songsee divides the canvas into a grid; very small canvases with many panels can leave cells too small to render and produce an error.
+
+## Grid layout
+
+When `--viz` selects more than one mode, panels are tiled into a `ceil(sqrt(n))`-column grid with an 8 px gap, sized to fit `--width` × `--height` exactly:
+
+| panels | grid |
+|--------|------|
+| 1 | 1×1 |
+| 2 | 2×1 |
+| 3, 4 | 2×2 |
+| 5–6 | 3×2 |
+| 7–9 | 3×3 |
+
+Panels fill each row from left to right in `--viz` order, starting at the top. Integer division can leave a narrow black edge on the right or bottom.
+
+## Frequency range
+
+`--min-freq` and `--max-freq` clamp the visible band (Hz) for spectrogram, mel, and MFCC panels. The default upper bound is the Nyquist frequency (`sampleRate / 2`).
+
+```bash
+# Vocal range, 80 Hz – 4 kHz.
+songsee track.mp3 --min-freq 80 --max-freq 4000
+
+# Sub-bass focus.
+songsee track.mp3 --min-freq 20 --max-freq 200
+```
+
+`--max-freq` must be greater than `--min-freq`; songsee rejects the run with exit code 2 otherwise.
+
+## Auto-contrast
+
+Every panel runs an independent percentile clamp on its values before palette mapping (typically 0.05 / 0.98 — ~5% black floor, ~2% white ceiling). This keeps a quiet ambient track and a loud rock track equally readable in the same grid; it also means absolute brightness is not comparable across panels.
+
+The base spectrogram converts magnitudes to decibels (`20·log10(mag + 1e-9)`) before normalizing.
+
+Loudness and flux curves reject non-finite feature values (`NaN` or infinity) with `non-finite loudness sample`. Rendering stops before writing an image.
+
+## Stdout streaming
+
+Pass `-o -` to write the encoded image bytes to stdout. The path echo is automatically suppressed for stdout output; `--quiet` is optional:
+
+```bash
+songsee track.mp3 -o - --quiet > spectro.jpg
+songsee track.mp3 -o - --format png --quiet | imgcat
+ssh host "songsee /audio/x.flac -o -" > x.jpg
+```
+
+Verbose decode info still goes to stderr under `--verbose`, so it doesn't corrupt the binary stream on stdout.
+
+## Batch usage
+
+There's no built-in `songsee batch`; lean on the shell.
+
+```bash
+# All MP3s in a directory.
+for f in *.mp3; do songsee "$f" --style magma; done
+
+# Parallel via xargs.
+find . -name '*.mp3' -print0 | xargs -0 -P 2 -I{} songsee '{}' --width 1920 --height 540
+
+# find + GNU parallel.
+find . -name '*.flac' -print0 | parallel -0 songsee {} --style viridis -o {.}.png
+```
+
+songsee is single-threaded internally, so parallelism comes from running multiple processes.
+
+## Related pages
+
+- [Visualizations](visualizations.md) — what each panel shows.
+- [Palettes](palettes.md) — color maps applied at render time.
+- [Pipeline](spec.md) — windowing, FFT, normalization details.
+- [CLI](cli.md) — every flag with its default.
+===== docs/decoding.md of songsee v0.1.6
+---
+title: Decoding
+description: "How songsee decodes audio: native WAV/MP3 paths, ffmpeg fallback, sample rate, stdin, and slicing."
+---
+
+# Decoding
+
+songsee turns the input into mono `float64` samples before any analysis runs. Two fast paths cover most files; everything else falls through to ffmpeg.
+
+## Inputs
+
+- **File path.** `songsee track.mp3` — any path the OS can open. Local filenames containing colons (for example, `recording:take.flac`) remain file paths when passed to ffmpeg.
+- **Stdin.** `songsee -` — reads the encoded stream from stdin. Useful behind `cat`, `curl`, or shell pipelines.
+- **Mono mixdown.** Stereo or multichannel inputs are averaged to mono before windowing.
+
+## Native WAV
+
+Pure-Go WAV decoder. Handles:
+
+- PCM 8/16/24/32-bit integer
+- 32-bit float, 64-bit float
+- WAVE_FORMAT_EXTENSIBLE (with channel masks and sub-format GUIDs)
+
+No external dependency, no ffmpeg roundtrip. The decoder validates the RIFF header and rejects truncated or forged `fmt` and `data` chunks whose declared size exceeds the remaining file bytes, before allocating or skipping their payloads. Ordinary native WAV files have no fixed duration or payload ceiling. `fmt` reads at most a 40-byte prefix and seeks the validated remainder. Unknown RIFF chunks are skipped by seeking, without allocating their payloads.
+
+The sample rate must be positive and the bit depth must match a supported PCM or float format, including for empty data chunks. Audio payloads must contain complete sample frames across all channels; an incomplete final frame is rejected instead of silently discarded. RIFF padding bytes are not audio samples.
+
+## Native MP3
+
+Pure-Go MP3 decoder. Handles MPEG-1/2 Layer III with VBR and CBR. Output sample rate is whatever the file declares; songsee does not resample. The frame-header probe requires Layer III, so raw ADTS AAC and MPEG Layer I/II streams reach the ffmpeg fallback despite sharing a similar sync prefix.
+
+If the decoder hits a malformed frame it surfaces a structured error instead of silently truncating, so corrupt input fails loudly.
+
+## ffmpeg fallback
+
+Anything that isn't WAV or MP3 — FLAC, AAC, M4A, OGG, Opus, video containers, raw streams — is decoded by spawning `ffmpeg`. songsee asks for 32-bit float little-endian mono at the configured sample rate:
+
+```text
+ffmpeg -hide_banner -loglevel error \
+       -i file:<input> -f f32le -ac 1 -ar <sample-rate> -
+```
+
+Tweak the pipeline with:
+
+- `--sample-rate N` — output sample rate fed to ffmpeg (default `44100`).
+- `--ffmpeg /path/to/ffmpeg` — override the binary lookup.
+- `--ffmpeg-timeout DURATION` — optional ffmpeg deadline (Go duration, default `0s` = none). Negative values are rejected.
+
+ffmpeg has no deadline by default, matching prior releases. Set `--ffmpeg-timeout 30s` (or `Options.FFmpegTimeout`) when a hung fallback should fail instead of blocking.
+
+After a deadline, songsee allows up to one second for subprocess I/O pipes to close. Custom ffmpeg wrappers should use `exec` to replace themselves with ffmpeg so cancellation kills the decoder directly.
+
+If ffmpeg isn't on `PATH` and the file isn't WAV or MP3, songsee fails with a clear error. Install with `brew install ffmpeg` or your distro's package manager.
+
+## Slicing
+
+`--start` and `--duration` slice the decoded audio before analysis. Both are seconds (float). Negative and non-finite values (`NaN`, `Inf`) are rejected. A start at or beyond the end fails with an error; a duration longer than the remaining audio is clamped to the end, including very large finite durations.
+
+```bash
+songsee long.mp3 --start 60 --duration 15 -o minute1.jpg
+songsee long.mp3 --start 60                  # 60s to end
+songsee long.mp3 --duration 30               # first 30s
+```
+
+Slicing happens on samples after decoding; FFT framing then runs on the slice.
+
+## Sample rate notes
+
+- Native WAV/MP3 keep the file's sample rate. `--sample-rate` only affects the ffmpeg pipeline.
+- The Nyquist frequency (`sampleRate / 2`) is the upper bound visible in the spectrogram.
+- With `--hop 512`, frames start about 11.6 ms apart at 44.1 kHz or 10.7 ms apart at 48 kHz.
+
+## Verbose decoding
+
+```bash
+songsee track.flac --verbose -o out.png
+```
+
+`--verbose` prints decode info to stderr — sample count, sample rate, slice bounds — without polluting stdout. Combine with `--quiet` to suppress the trailing output-path echo when piping.
+
+## Related pages
+
+- [Install](install.md) — how to add ffmpeg if you need it.
+- [Pipeline](spec.md) — what happens to the samples after decoding.
+- [CLI](cli.md) — every flag with its default.

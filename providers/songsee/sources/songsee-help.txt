@@ -1,0 +1,31 @@
+v0.1.6
+Usage: songsee <input> [flags]
+
+generate spectral visualizations
+
+Arguments:
+  <input>    file path or '-' for stdin
+
+Flags:
+  -h, --help                 Show context-sensitive help.
+  -o, --output=STRING        output image path
+      --format="jpg"         output format: jpg or png
+      --width=1920           output width in pixels
+      --height=1080          output height in pixels
+      --window=2048          FFT window size in samples
+      --hop=512              hop size in samples
+      --min-freq=FLOAT-64    minimum frequency in Hz
+      --max-freq=FLOAT-64    maximum frequency in Hz (0 = Nyquist)
+      --start=FLOAT-64       start time in seconds
+      --duration=FLOAT-64    duration in seconds (0 = full)
+      --sample-rate=44100    ffmpeg output sample rate
+      --style="classic"      palette style: classic, magma, inferno, viridis,
+                             gray, claw
+      --viz=VIZ,...          visualizations (repeatable or comma-separated):
+                             spectrogram, mel, chroma, hpss, selfsim, loudness,
+                             tempogram, mfcc, flux
+      --ffmpeg=STRING        path to ffmpeg binary
+      --ffmpeg-timeout=0s    optional ffmpeg fallback deadline (0 = none)
+  -q, --quiet                suppress stdout output
+  -v, --verbose              verbose stderr output
+      --version              print version

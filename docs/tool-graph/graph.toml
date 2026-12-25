@@ -1083,7 +1083,8 @@ command = "uv tool install --with numpy demucs"
 kind = "cli"
 collections = ["audio"]
 evidence = "brew 57,083 (#324)"
-status = "candidate"
+status = "distilled"
+provider = "songsee"
 access = "open"
 
 [tool.songsee.install.macos]

@@ -1,0 +1,201 @@
+$ songsee --version
+v0.1.6
+exit 0
+== one image per view
+$ songsee two.wav -v --viz spectrogram -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 5dea934982e5be71
+with a band 6c835fe9e73e8bf1
+$ songsee two.wav -v --viz mel -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 a8f2f999057e1493
+with a band a5f4983940505dce
+$ songsee two.wav -v --viz chroma -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 7c250a62f62ba8ae
+with a band 7c250a62f62ba8ae
+$ songsee two.wav -v --viz hpss -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 57fa3af207cf8420
+with a band 57fa3af207cf8420
+$ songsee two.wav -v --viz selfsim -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 05a629b370643657
+with a band 05a629b370643657
+$ songsee two.wav -v --viz loudness -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 a3b547085e4c81a7
+with a band a3b547085e4c81a7
+$ songsee two.wav -v --viz tempogram -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 ad7655327293f6e1
+with a band ad7655327293f6e1
+$ songsee two.wav -v --viz mfcc -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 5285bae756feccaf
+with a band 018eb3bc475b7665
+$ songsee two.wav -v --viz flux -o v.png --width 320 --height 180
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+sha256 69ba52de36505614
+with a band 69ba52de36505614
+== views, bands and parts
+$ songsee two.wav --viz mel,mel,flux -v -o v.png
+decoded: 44100 samples @ 22050 Hz
+v.png
+exit 0
+$ songsee two.wav --viz nope -o v.png
+songsee: unknown viz: nope
+exit 2
+$ songsee two.wav --viz mel,flux -o v.png --width 8 --height 5
+songsee: output too small for 2 panels
+exit 2
+$ songsee two.wav --viz hpss -o v.png --width 64 --height 5
+songsee: invalid output size
+exit 1
+full band f79f793e0dbf5a15
+--min-freq 20000 exit 0 f79f793e0dbf5a15
+--min-freq 5000 --max-freq 5001 exit 0 f79f793e0dbf5a15
+--max-freq 50000 exit 0 f79f793e0dbf5a15
+--min-freq 5000 --max-freq 6000 exit 0 f5da6ce10f2ead70
+$ songsee two.wav --min-freq 1000 --max-freq 200 -o v.png
+songsee: --max-freq must be > --min-freq
+exit 2
+$ songsee two.wav -v --start 0.5 --duration 0.25 -o v.png
+decoded: 44100 samples @ 22050 Hz
+slice: 0.50s + 0.25s => 5512 samples
+exit 0
+$ songsee two.wav -v --start 1.5 --duration 9 -o v.png
+decoded: 44100 samples @ 22050 Hz
+slice: 1.50s + 9.00s => 11025 samples
+exit 0
+$ songsee two.wav --start 2 -o v.png
+songsee: slice: start beyond end
+exit 1
+$ songsee two.wav --duration 0.00001 -o v.png
+songsee: slice: duration too short
+exit 1
+$ songsee two.wav --window 1000 -o v.png
+songsee: --window must be a power of two
+exit 2
+$ songsee two.wav --style nope -o v.png
+songsee: unknown style
+exit 2
+== files
+$ songsee two.wav -o old.png
+old.png
+exit 0
+old.png: PNG image data, 1920 x 1080, 8-
+$ songsee two.wav --format png -o two.wav
+songsee: output would overwrite the input audio
+exit 1
+$ songsee two.wav --format png -o two.jpg
+two.jpg
+exit 0
+two.jpg: JPEG image data, base
+$ songsee trunc.wav -v -o v.png --width 64 --height 64
+songsee: wav: truncated "data" chunk (declared 88200, remaining 19956)
+exit 1
+$ songsee cut.wav -v -o v.png --width 64 --height 64
+songsee: wav: truncated "fmt " chunk (declared 16, remaining 10)
+exit 1
+$ songsee odd.wav -v -o v.png --width 64 --height 64
+songsee: wav: incomplete sample frame
+exit 1
+$ songsee nodata.wav -v -o v.png --width 64 --height 64
+songsee: wav: missing fmt or data chunk
+exit 1
+$ songsee shortfmt.wav -v -o v.png --width 64 --height 64
+songsee: wav: short fmt chunk
+exit 1
+$ songsee tail.wav -v -o v.png --width 64 --height 64
+songsee: unexpected EOF
+exit 1
+$ songsee rate0.wav -v -o v.png --width 64 --height 64
+songsee: wav: invalid sample rate
+exit 1
+$ songsee ch0.wav -v -o v.png --width 64 --height 64
+songsee: wav: invalid channel count
+exit 1
+$ songsee empty.wav -v -o v.png --width 64 --height 64
+songsee: no samples decoded
+exit 1
+$ songsee adpcm.wav -v -o v.png --width 64 --height 64
+songsee: wav: unsupported format 2
+exit 1
+$ songsee bits12.wav -v -o v.png --width 64 --height 64
+songsee: wav: unsupported bit depth 12
+exit 1
+$ songsee rf64.wav -v -o v.png --width 64 --height 64
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg not found in PATH
+exit 1
+$ songsee bad.wav -v -o v.png --width 64 --height 64
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg not found in PATH
+exit 1
+$ songsee zero.wav -v -o v.png --width 64 --height 64
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg not found in PATH
+exit 1
+$ songsee bad.flac -v -o v.png --width 64 --height 64
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg not found in PATH
+exit 1
+$ songsee aac.mp3 -v -o v.png --width 64 --height 64
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg not found in PATH
+exit 1
+$ songsee fake.mp3 -v -o v.png --width 64 --height 64
+songsee: mp3: free bitrate format is not supported. Header word is 0xfffb0000 at position 0
+exit 1
+$ songsee cuthead.mp3 -v -o v.png --width 64 --height 64
+songsee: EOF
+exit 1
+$ songsee nope.wav -v -o v.png --width 64 --height 64
+songsee: stat nope.wav: no such file or directory
+exit 1
+== answers of exit 0 that hide a loss
+$ songsee sine.mp3 -v -o v.png
+decoded: 47232 samples @ 44100 Hz
+v.png
+exit 0
+cut.mp3 is the first 2500 bytes of sine.mp3, and mid.mp3 has 400 zero bytes inside
+$ songsee cut.mp3 -v -o v.png
+decoded: 19584 samples @ 44100 Hz
+v.png
+exit 0
+$ songsee mid.mp3 -v -o v.png
+decoded: 43776 samples @ 44100 Hz
+v.png
+exit 0
+twodata.wav holds the 44100 samples of two.wav in two data chunks
+$ songsee twodata.wav -v -o v.png
+decoded: 22050 samples @ 22050 Hz
+v.png
+exit 0
+nan.wav holds only NaN samples
+$ songsee nan.wav -v -o v.png
+decoded: 22050 samples @ 22050 Hz
+v.png
+exit 0
+$ songsee nan.wav --viz loudness -o v.png
+songsee: non-finite loudness sample
+exit 1
+== another program named ffmpeg
+$ songsee bad.flac, with an ffmpeg on PATH that prints its arguments
+songsee: unsupported audio format; ffmpeg fallback failed: ffmpeg: exit status 3: RAN -hide_banner -loglevel error -i file:bad.flac -f f32le -ac 1 -ar 44100 -
+$ songsee bad.flac --ffmpeg=/dev/null, with the same PATH
+songsee: unsupported audio format; ffmpeg fallback failed: fork/exec /dev/null: permission denied

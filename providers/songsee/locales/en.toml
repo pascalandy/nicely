@@ -1,0 +1,181 @@
+# English catalog for ncly songsee.
+
+["songsee.summary"]
+description = "Summary of the songsee provider"
+other = "Draw local WAV and MP3 audio as images"
+
+["songsee.draw"]
+description = "Summary of songsee draw"
+other = "Draw one or more views of one audio file in one image"
+
+["songsee.arg.input"]
+description = "Summary of the input argument"
+other = "WAV or MP3 file"
+
+["songsee.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the .png, .jpg, or .jpeg file to write"
+
+["songsee.flag.view"]
+description = "Summary of --view"
+other = "View to draw, spectrogram by default. Repeat the flag to put several views in a grid"
+
+["songsee.flag.style"]
+description = "Summary of --style"
+other = "Color palette"
+
+["songsee.flag.width"]
+description = "Summary of --width"
+other = "Width of the image in pixels, from 64 to 16384"
+
+["songsee.flag.height"]
+description = "Summary of --height"
+other = "Height of the image in pixels, from 64 to 16384"
+
+["songsee.flag.start"]
+description = "Summary of --start"
+other = "Second of the audio where the image starts"
+
+["songsee.flag.duration"]
+description = "Summary of --duration"
+other = "Seconds of audio to draw, up to the end by default"
+
+["songsee.flag.min-freq"]
+description = "Summary of --min-freq"
+other = "Lowest frequency of the views spectrogram, mel, and mfcc"
+
+["songsee.flag.max-freq"]
+description = "Summary of --max-freq"
+other = "Highest frequency of these views, half the sample rate by default"
+
+["songsee.flag.window"]
+description = "Summary of --window"
+other = "Samples of each analysis step, a power of two from 64 to 1048576. More samples show finer frequencies"
+
+["songsee.flag.hop"]
+description = "Summary of --hop"
+other = "Samples between two analysis steps, from 1 to 1048576"
+
+["songsee.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["songsee.text.done"]
+description = "Result of one written image"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}} pixels, views {{.Views}}, audio {{.Seconds}} s."
+
+["songsee.text.plan"]
+description = "Plan of one image in a dry run"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}} pixels, views {{.Views}}, audio {{.Seconds}} s."
+
+["songsee.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["songsee.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["songsee.error.audio"]
+description = "Error for an audio file that cannot be drawn whole"
+other = "songsee cannot read {{.Path}} whole."
+
+["songsee.hint.audio.empty"]
+description = "Hint for a file without sound"
+other = "The file holds no sound. Export the audio again."
+
+["songsee.hint.audio.truncated"]
+description = "Hint for a cut audio file"
+other = "The file ends too early. Export or download the audio again."
+
+["songsee.hint.audio.damaged"]
+description = "Hint for a damaged audio file"
+other = "The file is damaged. Export the audio again, or convert it to a new WAV file."
+
+["songsee.hint.audio.chunks"]
+description = "Hint for a WAV file with several data chunks"
+other = "The WAV file holds its sound in several parts, and songsee draws only one. Convert it to a new WAV file."
+
+["songsee.hint.audio.samples"]
+description = "Hint for samples that are not numbers"
+other = "The file holds samples that are not finite numbers. Export the audio again."
+
+["songsee.error.unsupported"]
+description = "Error for audio that songsee does not decode"
+other = "{{.Path}} is not a WAV or MP3 file that songsee decodes."
+
+["songsee.hint.unsupported"]
+description = "Hint for audio that songsee does not decode"
+other = "Convert the audio to a 16-bit PCM WAV file first, for example with ncly ffmpeg."
+
+["songsee.error.usage"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["songsee.hint.range"]
+description = "Hint for a number out of range"
+other = "Pass a number in that range."
+
+["songsee.hint.format"]
+description = "Hint for an output extension without an image format"
+other = "Use the extension .png, .jpg, or .jpeg."
+
+["songsee.hint.view"]
+description = "Hint for refused views"
+other = "Name each view once. Read the values of --view with ncly describe songsee draw."
+
+["songsee.hint.style"]
+description = "Hint for a refused palette"
+other = "Read the values of --style with ncly describe songsee draw."
+
+["songsee.hint.unbanded"]
+description = "Hint for a frequency band without a view that takes it"
+other = "Drop --min-freq and --max-freq, or add the view spectrogram, mel, or mfcc."
+
+["songsee.hint.pixels"]
+description = "Hint for an image that is too large"
+other = "Lower --width or --height."
+
+["songsee.hint.window"]
+description = "Hint for a refused window"
+other = "Pass a power of two, such as 1024, 2048, or 4096."
+
+["songsee.hint.duration"]
+description = "Hint for a refused duration"
+other = "Pass a longer --duration, or drop it to draw up to the end."
+
+["songsee.hint.band"]
+description = "Hint for a reversed frequency band"
+other = "Raise --max-freq or lower --min-freq."
+
+["songsee.hint.start"]
+description = "Hint for a start past the end"
+other = "Lower --start."
+
+["songsee.hint.nyquist"]
+description = "Hint for a band above the highest frequency of the audio"
+other = "Keep --min-freq below that frequency, and --max-freq at or below it."
+
+["songsee.hint.narrow"]
+description = "Hint for a frequency band that is too narrow"
+other = "Widen the band, or raise --window."
+
+["songsee.hint.memory"]
+description = "Hint for an analysis that is too large"
+other = "Raise --hop, lower --window, or draw a part with --start and --duration."
+
+["songsee.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["songsee.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the input."
+
+["songsee.error.runtime"]
+description = "Error for an unexpected failure"
+other = "songsee did not give the expected image, so nothing was saved."
+
+["songsee.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor songsee."
