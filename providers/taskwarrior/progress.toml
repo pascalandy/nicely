@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:21"
 
 [[jobs]]
 id = "report-all"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:55"
 
 [[jobs]]
 id = "report-blocked"
@@ -30,8 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:89"
 
 [[jobs]]
 id = "report-blocking"
@@ -40,8 +46,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:123"
 
 [[jobs]]
 id = "report-completed"
@@ -50,8 +58,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:157"
 
 [[jobs]]
 id = "report-list"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:191"
 
 [[jobs]]
 id = "report-long"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:279"
 
 [[jobs]]
 id = "report-ls"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:313"
 
 [[jobs]]
 id = "report-minimal"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:347"
 
 [[jobs]]
 id = "report-newest"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:381"
 
 [[jobs]]
 id = "report-next"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:415"
 
 [[jobs]]
 id = "report-oldest"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:480"
 
 [[jobs]]
 id = "report-overdue"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:514"
 
 [[jobs]]
 id = "report-ready"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:548"
 
 [[jobs]]
 id = "report-recurring"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:582"
 
 [[jobs]]
 id = "report-unblocked"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:616"
 
 [[jobs]]
 id = "report-waiting"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:650"
 
 [[jobs]]
 id = "count"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior count"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:684"
 
 [[jobs]]
 id = "ids"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior ids"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:834"
 
 [[jobs]]
 id = "uuids"
@@ -200,8 +238,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior uuids"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:866"
 
 [[jobs]]
 id = "projects"
@@ -210,8 +250,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior projects"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:899"
 
 [[jobs]]
 id = "tags"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior tags"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:931"
 
 [[jobs]]
 id = "summary"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior summary"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:963"
 
 [[jobs]]
 id = "stats"
@@ -240,8 +286,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior stats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:995"
 
 [[jobs]]
 id = "information"
@@ -250,8 +298,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1037"
 
 [[jobs]]
 id = "timesheet"
@@ -260,8 +310,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior timesheet"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1096"
 
 [[jobs]]
 id = "calendar"
@@ -270,8 +322,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior calendar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1131"
 
 [[jobs]]
 id = "calc"
@@ -280,8 +334,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior calculate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1276"
 
 [[jobs]]
 id = "udas"
@@ -290,8 +346,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior udas"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1353"
 
 [[jobs]]
 id = "reports"
@@ -300,8 +358,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior reports"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1385"
 
 [[jobs]]
 id = "columns"
@@ -310,8 +370,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior columns"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1417"
 
 [[jobs]]
 id = "show"
@@ -320,8 +382,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior config list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1450"
 
 [[jobs]]
 id = "colors"
@@ -330,8 +394,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior colors"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1484"
 
 [[jobs]]
 id = "export"
@@ -340,8 +406,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1573"
 
 [[jobs]]
 id = "unique"
@@ -350,8 +418,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior values"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1660"
 
 [[jobs]]
 id = "get"
@@ -360,8 +430,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior get"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1694"
 
 [[jobs]]
 id = "diagnostics"
@@ -370,8 +442,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1774"
 
 [[jobs]]
 id = "burndown-annual"
@@ -380,8 +454,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior burndown"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1808"
 
 [[jobs]]
 id = "burndown-daily"
@@ -390,8 +466,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior burndown"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1913"
 
 [[jobs]]
 id = "burndown-monthly"
@@ -400,8 +478,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior burndown"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2018"
 
 [[jobs]]
 id = "burndown-weekly"
@@ -410,8 +490,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior burndown"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2123"
 
 [[jobs]]
 id = "history-annual"
@@ -420,8 +502,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1842"
 
 [[jobs]]
 id = "history-daily"
@@ -430,8 +514,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1947"
 
 [[jobs]]
 id = "history-monthly"
@@ -440,8 +526,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2052"
 
 [[jobs]]
 id = "history-weekly"
@@ -450,8 +538,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2157"
 
 [[jobs]]
 id = "ghistory-annual"
@@ -460,8 +550,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history-chart"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1879"
 
 [[jobs]]
 id = "ghistory-daily"
@@ -470,8 +562,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history-chart"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:1984"
 
 [[jobs]]
 id = "ghistory-monthly"
@@ -480,8 +574,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history-chart"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2089"
 
 [[jobs]]
 id = "ghistory-weekly"
@@ -490,8 +586,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior history-chart"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2194"
 
 [[jobs]]
 id = "add"
@@ -500,8 +598,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2228"
 
 [[jobs]]
 id = "log"
@@ -510,8 +610,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior log"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2745"
 
 [[jobs]]
 id = "duplicate"
@@ -520,8 +622,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior duplicate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2784"
 
 [[jobs]]
 id = "modify"
@@ -530,8 +634,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior modify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:2822"
 
 [[jobs]]
 id = "append"
@@ -540,8 +646,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior append"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3021"
 
 [[jobs]]
 id = "prepend"
@@ -550,8 +658,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior prepend"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3060"
 
 [[jobs]]
 id = "annotate"
@@ -560,8 +670,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior annotate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3099"
 
 [[jobs]]
 id = "denotate"
@@ -570,8 +682,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior denotate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3138"
 
 [[jobs]]
 id = "start"
@@ -580,8 +694,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior start"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3207"
 
 [[jobs]]
 id = "stop"
@@ -590,8 +706,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior stop"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3270"
 
 [[jobs]]
 id = "done"
@@ -600,8 +718,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior done"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3307"
 
 [[jobs]]
 id = "delete"
@@ -610,8 +730,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior delete"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3378"
 
 [[jobs]]
 id = "purge"
@@ -620,8 +742,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior purge"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3509"
 
 [[jobs]]
 id = "undo"
@@ -630,8 +754,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior undo"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3574"
 
 [[jobs]]
 id = "import"
@@ -640,8 +766,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior import"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3628"
 
 [[jobs]]
 id = "import-v2"
@@ -650,8 +778,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior import-v2"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3744"
 
 [[jobs]]
 id = "config-set"
@@ -660,8 +790,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior config set"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3780"
 
 [[jobs]]
 id = "config-remove"
@@ -670,8 +802,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior config unset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3847"
 
 [[jobs]]
 id = "context-define"
@@ -680,8 +814,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context define"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3886"
 
 [[jobs]]
 id = "context-delete"
@@ -690,8 +826,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context delete"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3953"
 
 [[jobs]]
 id = "context-list"
@@ -700,8 +838,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4028"
 
 [[jobs]]
 id = "context-none"
@@ -710,8 +850,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context none"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:3991"
 
 [[jobs]]
 id = "context-show"
@@ -720,8 +862,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context show"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4061"
 
 [[jobs]]
 id = "context-activate"
@@ -730,8 +874,10 @@ flags = []
 class = "command"
 wave = 1
 command = "taskwarrior context use"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4094"
 
 [[jobs]]
 id = "refresh"
@@ -740,8 +886,10 @@ flags = ["rc.gc=1", "rc.recurrence=1"]
 class = "command"
 wave = 1
 command = "taskwarrior refresh"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4133"
 
 [[jobs]]
 id = "sync-local"
@@ -750,8 +898,10 @@ flags = ["sync.local.server_dir"]
 class = "command"
 wave = 1
 command = "taskwarrior sync"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4202"
 
 [[jobs]]
 id = "sync-git"
@@ -760,8 +910,10 @@ flags = ["sync.git.local_path"]
 class = "command"
 wave = 1
 command = "taskwarrior sync"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.0"
+evidence = "providers/taskwarrior/live.json:4304"
 
 [[jobs]]
 id = "default-command"
