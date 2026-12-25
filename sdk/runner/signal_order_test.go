@@ -11,15 +11,18 @@ import (
 	"github.com/pascalandy/nicely/sdk/runner"
 )
 
-// family starts 200 children, waits for the last one, and writes what it saw:
-// its own signal, or the end of that child. The many children keep the first
-// and the last signal of a round apart, without a delay in the runner.
+// family starts 201 children, waits for the middle one, and writes what it saw:
+// its own signal, or the end of that child. The process table lists the newest
+// child first or last, as the system chooses. So 100 signals keep the parent
+// and that child apart in either order, without a delay in the runner.
 const family = `
-trap 'echo answered > "$OUT"; exit 0' TERM
-for _ in $(seq 200); do sleep 60 & done
+trap 'echo answered >> "$OUT"; exit 0' TERM
+for _ in $(seq 100); do sleep 60 & done
+sleep 60 & child="$!"
+for _ in $(seq 100); do sleep 60 & done
 echo ready > "$READY.tmp" && mv "$READY.tmp" "$READY"
-wait "$!" 2> /dev/null
-echo lost > "$OUT"
+wait "$child" 2> /dev/null
+echo lost >> "$OUT"
 `
 
 // TestStopSignalsAParentBeforeItsChildren proves the order of Cancellation in

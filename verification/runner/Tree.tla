@@ -14,9 +14,10 @@ MaxStarts == 2
 VARIABLES live, told, seen, queue, round, starts, lost, noisy
 vars == <<live, told, seen, queue, round, starts, lost, noisy>>
 
-\* An orphan leaves the tree, as on macOS. Linux always reaches it.
-Attached(p) == \A a \in 1..(p - 1) : a \in live
-Found == {p \in live : Attached(p) \/ (~Untracked /\ p \in seen)}
+\* An orphan leaves the tree, as on macOS. Linux always reaches it. The runner
+\* finds what hangs from the root, or from a process that it saw.
+Below(a, p) == \A b \in a..p : b \in live
+Found == {p \in live : Below(1, p) \/ (~Untracked /\ \E a \in 1..p : a \in seen /\ Below(a, p))}
 
 Ascending(s) == SelectSeq(<<1, 2, 3>>, LAMBDA p : p \in s)
 Descending(s) == SelectSeq(<<3, 2, 1>>, LAMBDA p : p \in s)
@@ -63,7 +64,7 @@ Start(p) == /\ queue = <<>> /\ round # "done" /\ starts < MaxStarts
             /\ UNCHANGED <<queue, round, lost, noisy>>
 
 \* The reservation passes: SIGKILL to each descendant, never to the program.
-Reserve == /\ queue = <<>> /\ round = "ask" /\ Found # {}
+Reserve == /\ queue = <<>> /\ round = "ask" /\ Program \in live
            /\ round' = "reserve" /\ seen' = seen \cup Found
            /\ queue' = Order(Found \ {Program})
            /\ UNCHANGED <<live, told, starts, lost, noisy>>
