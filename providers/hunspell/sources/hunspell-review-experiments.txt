@@ -8,3 +8,26 @@ err: Failure loading aff file ././cut.aff
 $ echo βeta | hunspell -d ./lat -i UTF-8 -l
 err: error - iconv: UTF-8 -> ISO8859-1
 [exit 0]
+
+dot.aff holds SET UTF-8, a TRY line, and WORDCHARS with a period. dot.dic holds hello, world, the, and end. dots.txt holds: hello wrld. the wrld... / hello. / wrld.
+
+$ hunspell -d ./dot -l dots.txt
+wrld.
+wrld...
+wrld.
+[exit 0]
+
+$ hunspell -d ./dot -U dots.txt
+hello world the world
+hello.
+world
+err: Line 1: wrld. -> world
+err: Line 1: wrld... -> world
+err: Line 3: wrld. -> world
+[exit 0]
+
+$ hunspell -d ./dot -u2 dots.txt
+1s/wrld\./world/g; # hello wrld. the wrld...
+1s/wrld\.\.\./world/g; # hello wrld. the wrld...
+3s/wrld\./world/g; # wrld.
+[exit 0]

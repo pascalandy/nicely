@@ -79,10 +79,15 @@ func (c Client) Fix(ctx context.Context, call provider.Call, input, output strin
 	if text[len(text)-1] != '\n' {
 		fixed = bytes.TrimSuffix(fixed, []byte("\n"))
 	}
-	if !replayed(string(text), string(fixed), result.Replacements) {
+	corrected, proven := replay(string(text), string(fixed), result.Replacements)
+	if !proven {
 		return Fixed{}, &RuntimeError{Err: fmt.Errorf("the corrected text differs from the reported replacements")}
 	}
-	result.Bytes, err = publish(out, fixed)
+	for i, r := range result.Replacements {
+		word, suggestion := barePair(r.From, []string{r.To})
+		result.Replacements[i].From, result.Replacements[i].To = word, suggestion[0]
+	}
+	result.Bytes, err = publish(out, []byte(corrected))
 	return result, err
 }
 
@@ -107,49 +112,53 @@ func parseReplacements(stderr string) ([]Replacement, error) {
 	return found, nil
 }
 
-// replayed proves that the result is the text with the reported replacements, and with nothing else changed.
-func replayed(text, result string, replacements []Replacement) bool {
+// replay proves that the result is the text with the reported replacements, and with nothing else changed.
+// It gives the result with the periods that a replacement removed.
+func replay(text, result string, replacements []Replacement) (string, bool) {
 	before, after := strings.Split(text, "\n"), strings.Split(result, "\n")
 	if len(before) != len(after) {
-		return false
+		return "", false
 	}
 	perLine := map[int][]Replacement{}
 	for _, r := range replacements {
 		if r.Line < 1 || r.Line > len(before) {
-			return false
+			return "", false
 		}
 		if r.From != r.To {
 			perLine[r.Line] = append(perLine[r.Line], r)
 		}
 	}
 	for i := range before {
-		if !replayLine(before[i], after[i], perLine[i+1], map[[2]int]bool{}) {
-			return false
+		line, ok := replayLine(before[i], after[i], perLine[i+1], map[[2]int]bool{})
+		if !ok {
+			return "", false
 		}
+		after[i] = line
 	}
-	return true
+	return strings.Join(after, "\n"), true
 }
 
-func replayLine(before, after string, steps []Replacement, failed map[[2]int]bool) bool {
+func replayLine(before, after string, steps []Replacement, failed map[[2]int]bool) (string, bool) {
 	if len(steps) == 0 {
-		return before == after
+		return after, before == after
 	}
 	key := [2]int{len(before), len(steps)}
 	if failed[key] {
-		return false
+		return "", false
 	}
 	step := steps[0]
 	for at := 0; at <= len(before) && at <= len(after); at++ {
-		if strings.HasPrefix(before[at:], step.From) && strings.HasPrefix(after[at:], step.To) &&
-			replayLine(before[at+len(step.From):], after[at+len(step.To):], steps[1:], failed) {
-			return true
+		if strings.HasPrefix(before[at:], step.From) && strings.HasPrefix(after[at:], step.To) {
+			if rest, ok := replayLine(before[at+len(step.From):], after[at+len(step.To):], steps[1:], failed); ok {
+				return before[:at] + keepPeriods(step.From, step.To) + rest, true
+			}
 		}
 		if at == len(before) || at == len(after) || before[at] != after[at] {
 			break
 		}
 	}
 	failed[key] = true
-	return false
+	return "", false
 }
 
 // Learned reports a planned or completed change of a personal dictionary.

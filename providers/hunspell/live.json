@@ -25,7 +25,10 @@
     "cut.aff": "U0VUIFVURi04ClRSWSBlc2lhbnJ0b2xjZHVnbXBoYnlmdmt3egpXT1JEQ0hBUlMgJwpSRVAgMQpSRVAgZiBwaApXQVJOICEKU0ZYIFMgWSAxClNGWCBTIDAgcyBbXnNdClNGWCBEIFkgMQpTRlggRCAwIA==",
     "cut.dic": "OQpoZWxsbwpjYXQvUyBwbzpub3VuCndhbGsvU0QgcG86dmVyYgp3b3JsZAp0aGUKcmFyZS8hCmZvb3QvQwpiYWxsL0MKY2Fmw6kK",
     "lat.aff": "U0VUIElTTzg4NTktMQo=",
-    "lat.dic": "MQpoZWxsbwo="
+    "lat.dic": "MQpoZWxsbwo=",
+    "dot.aff": "U0VUIFVURi04ClRSWSBlc2lhbnJ0b2xjZHVnbXBoYnlmdmt3egpXT1JEQ0hBUlMgLgo=",
+    "dot.dic": "NApoZWxsbwp3b3JsZAp0aGUKZW5kCg==",
+    "dots.txt": "aGVsbG8gd3JsZC4gdGhlIHdybGQuLi4KaGVsbG8uCndybGQuCg=="
   },
   "Cases": [
     {
@@ -736,7 +739,7 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 6,
+              "count": 7,
               "loaded_count": 0
             }
           }
@@ -950,6 +953,30 @@
             "Files": {
               "out.txt": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-periods",
+          "Args": [
+            "fix",
+            "dots.txt",
+            "out.txt",
+            "--dictionary",
+            "dot",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "replacement_count": 3,
+              "bytes_written": 40
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f20776f726c642e2074686520776f726c642e2e2e0a68656c6c6f2e"
               }
             }
           }

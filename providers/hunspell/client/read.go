@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -35,6 +36,11 @@ func (c Client) List(ctx context.Context, call provider.Call, input string, o Op
 	}
 	defer s.close()
 	items, err := s.lines(ctx, mode...)
+	if slices.Equal(mode, Misspelled) {
+		for i, word := range items {
+			items[i], _ = barePair(word, nil)
+		}
+	}
 	return Listing{Items: items, Lost: s.Lost}, err
 }
 
@@ -97,7 +103,8 @@ func (c Client) Locate(ctx context.Context, call provider.Call, input string, o 
 		if err != nil {
 			return nil, false, &RuntimeError{Err: err}
 		}
-		found = append(found, Location{Line: number, Word: match[2], Suggestion: match[3]})
+		word, suggestion := barePair(match[2], []string{match[3]})
+		found = append(found, Location{Line: number, Word: word, Suggestion: suggestion[0]})
 	}
 	return found, s.Lost, nil
 }
@@ -110,10 +117,11 @@ func (c Client) SedScript(ctx context.Context, call provider.Call, input string,
 	if err != nil {
 		return found, err
 	}
-	for _, line := range found.Items {
+	for i, line := range found.Items {
 		if !sedLine.MatchString(line) {
 			return found, &RuntimeError{Err: fmt.Errorf("unexpected line of -u2")}
 		}
+		found.Items[i] = keepSedPeriods(line)
 	}
 	return found, nil
 }

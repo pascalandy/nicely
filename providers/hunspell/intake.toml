@@ -66,6 +66,13 @@ read = "the run with cut"
 
 [[facts]]
 kind = "sourced"
+statement = "With a period in WORDCHARS, as in the French and German dictionaries, a misspelled word at the end of a sentence includes the period. Its replacement does not, so -U and -u2 remove the period. The client puts it back."
+source = "sources/hunspell-review-experiments.txt"
+revision = "1.7.6"
+read = "the runs with dot"
+
+[[facts]]
+kind = "sourced"
 statement = "Mode limits: -w judges a line by its first word, so hello wrld passes. -1 with -U writes a damaged line. So the client refuses several words on a line of a word list, and offers -1 only for commands that read."
 source = "sources/hunspell-experiments.txt"
 revision = "1.7.6"
