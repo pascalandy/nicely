@@ -5,7 +5,7 @@ set -Eeuo pipefail
 trap 'printf "%s: line %s failed: %s\n" "${BASH_SOURCE[0]##*/}" "${LINENO}" "${BASH_COMMAND}" >&2' ERR
 
 fct_main() {
-	local root test_root part line
+	local root test_root part line recipe check
 	local -a parts=() checks=()
 	root="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 	test_root="$(mktemp -d "${TMPDIR:-/tmp}/ncly-test-parts-test.XXXXXXXX")"
@@ -14,7 +14,7 @@ fct_main() {
 	mkdir "${test_root}/bin"
 	NCLY_REAL_GO="$(command -v go)"
 	export NCLY_REAL_GO NCLY_TEST_PARTS_ROOT
-	# The stub go lists packages for real. In place of go test, it logs the module folder and each package.
+	# The stub go lists packages for real. In place of go test, it logs race or plain, and each package.
 	cat >"${test_root}/bin/go" <<'SCRIPT'
 #!/usr/bin/env bash
 set -Eeuo pipefail
@@ -43,11 +43,15 @@ SCRIPT
 	line="$(grep '^checks=(' "${root}/scripts/check.sh")"
 	eval "${line}"
 	for part in "${parts[@]}"; do
-		if [[ " ${checks[*]} " != *" test-${part} "* && " ${checks[*]} " != *" ${part} "* ]]; then
+		recipe=""
+		for check in "${checks[@]}"; do
+			case "${check%% *}" in "${part}" | "test-${part}") recipe="${check%% *}" ;; esac
+		done
+		if [[ -z "${recipe}" ]]; then
 			printf 'just check-full runs no check for the part %s of just test\n' "${part}" >&2
 			exit 1
 		fi
-		[[ "${part}" == shell ]] || PATH="${test_root}/bin:${PATH}" bash "${root}/scripts/test.sh" "${part}"
+		[[ "${part}" == shell ]] || PATH="${test_root}/bin:${PATH}" just --justfile "${root}/justfile" --working-directory "${root}" "${recipe}" 2>/dev/null
 	done
 	[[ " ${parts[*]} " == *" shell "* ]]
 	(

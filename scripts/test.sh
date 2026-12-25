@@ -7,6 +7,7 @@
 #   test.sh shell                   the tests of the scripts
 #   test.sh all [go test flags]     every part above
 #
+# The flags come after the packages, because -args ends the list of packages.
 # It runs on macOS and Linux, with bash 3.2.
 # shellcheck disable=SC2329 # fct_main calls each part by its name
 set -Eeuo pipefail
@@ -28,6 +29,11 @@ fct_outside_race() {
 	all="$(go -C "${1}" list ${2})"
 	# shellcheck disable=SC2086
 	race="$(go -C "${1}" list ${3})"
+	# A folder without a Go file gives an empty list and no error.
+	if [[ -z "${all}" || -z "${race}" ]]; then
+		echo "test.sh: go list finds no package of ${1} for a part" >&2
+		exit 1
+	fi
 	packages=()
 	while IFS= read -r package; do
 		grep -qxF -- "${package}" <<<"${race}" || packages+=("${package}")
@@ -41,23 +47,23 @@ fct_outside_race() {
 fct_go() {
 	local dir packages
 	fct_outside_race . "${root_all[*]}" "${root_race[*]}"
-	go test "$@" "${packages[@]}"
+	go test "${packages[@]}" "$@"
 	# Their test kit builds ncly, whose source the test cache of the fixture never rechecks.
 	for dir in testdata/providers/standalone testdata/providers/standalone-named; do
-		go -C "${dir}" test -count=1 "$@" ./...
+		go -C "${dir}" test -count=1 ./... "$@"
 	done
 }
 
 fct_race() {
-	go test -race "$@" "${root_race[@]}"
-	go -C tools test -race -count=1 "$@" "${tools_race[@]}"
+	go test -race "${root_race[@]}" "$@"
+	go -C tools test -race -count=1 "${tools_race[@]}" "$@"
 }
 
 fct_tools() {
 	local packages
 	fct_outside_race tools "${tools_all[*]}" "${tools_race[*]}"
 	# Tools tests read files outside their module and run uncached.
-	go -C tools test -count=1 "$@" "${packages[@]}"
+	go -C tools test -count=1 "${packages[@]}" "$@"
 }
 
 fct_shell() {
