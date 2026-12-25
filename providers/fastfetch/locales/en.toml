@@ -1,0 +1,491 @@
+# English catalog for ncly fastfetch.
+
+["fastfetch.summary"]
+description = "One-line summary of the fastfetch provider"
+other = "Show the hardware and software facts of this computer"
+
+["fastfetch.command.show"]
+description = "Summary of fastfetch show"
+other = "Show facts of this computer, such as its processor, memory, disks, and system"
+
+["fastfetch.command.render"]
+description = "Summary of fastfetch render"
+other = "Render the facts as a text report, with or without a logo"
+
+["fastfetch.command.watch"]
+description = "Summary of fastfetch watch"
+other = "Repeat a text report at an interval, and return each frame"
+
+["fastfetch.command.run"]
+description = "Summary of fastfetch run"
+other = "Run a config that starts programs, and show its report"
+
+["fastfetch.command.config_create"]
+description = "Summary of fastfetch config create"
+other = "Create a fastfetch config that names modules"
+
+["fastfetch.group.modules"]
+description = "Summary of the group fastfetch modules"
+other = "List what a report can hold"
+
+["fastfetch.command.modules_list"]
+description = "Summary of fastfetch modules list"
+other = "List the modules, and whether each one gives a fact"
+
+["fastfetch.command.logos_list"]
+description = "Summary of fastfetch logos list"
+other = "List the built-in logos and their other names"
+
+["fastfetch.command.logos_show"]
+description = "Summary of fastfetch logos show"
+other = "Show built-in logos as text"
+
+["fastfetch.group.presets"]
+description = "Summary of the group fastfetch presets"
+other = "List the reports that come with fastfetch"
+
+["fastfetch.command.presets_list"]
+description = "Summary of fastfetch presets list"
+other = "List the presets"
+
+["fastfetch.group.features"]
+description = "Summary of the group fastfetch features"
+other = "List what fastfetch was built with"
+
+["fastfetch.command.features_list"]
+description = "Summary of fastfetch features list"
+other = "List the features that fastfetch was built with"
+
+["fastfetch.command.paths_config"]
+description = "Summary of fastfetch paths config"
+other = "List the folders where fastfetch looks for a config"
+
+["fastfetch.command.paths_data"]
+description = "Summary of fastfetch paths data"
+other = "List the folders where fastfetch looks for presets and logos"
+
+["fastfetch.command.structure"]
+description = "Summary of fastfetch structure"
+other = "List the modules of the default report"
+
+["fastfetch.group.config"]
+description = "Summary of the group fastfetch config"
+other = "Create fastfetch configs"
+
+["fastfetch.group.logos"]
+description = "Summary of the group fastfetch logos"
+other = "List and show the built-in logos"
+
+["fastfetch.group.paths"]
+description = "Summary of the group fastfetch paths"
+other = "Show where fastfetch looks for its files"
+
+["fastfetch.arg.modules"]
+description = "Summary of the modules argument"
+other = "Modules to use, such as cpu, or the default ones when none is given"
+
+["fastfetch.arg.names"]
+description = "Summary of the names argument"
+other = "Logos to show, or every logo when none is given"
+
+["fastfetch.arg.output"]
+description = "Summary of the output argument"
+other = "Config file to create"
+
+["fastfetch.flag.config"]
+description = "Summary of --config"
+other = "Config file that says what to report"
+
+["fastfetch.flag.preset"]
+description = "Summary of --preset"
+other = "Preset that says what to report"
+
+["fastfetch.flag.timings"]
+description = "Summary of --timings"
+other = "Add the time that each module took"
+
+["fastfetch.flag.logo"]
+description = "Summary of --logo"
+other = "Name, file, or text of the logo, as --logo-type says"
+
+["fastfetch.flag.logo_type"]
+description = "Summary of --logo-type"
+other = "Kind of logo: a built-in one, a text file, a text, an image file, or none"
+
+["fastfetch.flag.watch_logo"]
+description = "Summary of --logo of fastfetch watch"
+other = "Built-in logo that turns beside the report"
+
+["fastfetch.flag.watch_logo_type"]
+description = "Summary of --logo-type of fastfetch watch"
+other = "Whether a logo turns beside the report, which --logo implies"
+
+["fastfetch.flag.logo_width"]
+description = "Summary of --logo-width"
+other = "Width of an image logo in terminal cells, from 1 to 500"
+
+["fastfetch.flag.logo_height"]
+description = "Summary of --logo-height"
+other = "Height of an image logo in terminal cells, from 1 to 500"
+
+["fastfetch.flag.color"]
+description = "Summary of --color"
+other = "Keep the color codes for a terminal"
+
+["fastfetch.flag.show_errors"]
+description = "Summary of --show-errors"
+other = "Add a line for each module that found nothing"
+
+["fastfetch.flag.interval"]
+description = "Summary of --interval"
+other = "Milliseconds between two frames, from 50 to 60000"
+
+["fastfetch.flag.frames"]
+description = "Summary of --frames"
+other = "Number of frames, from 1 to 100"
+
+["fastfetch.flag.text"]
+description = "Summary of --text"
+other = "Give the report as text instead of facts"
+
+["fastfetch.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing file"
+
+["fastfetch.text.undetected"]
+description = "Human output for a module that found nothing"
+other = "{{.Module}}: not detected ({{.Reason}})"
+
+["fastfetch.text.milliseconds"]
+description = "Time of one module, after its fact"
+other = "[{{.Time}} ms]"
+
+["fastfetch.text.run_plan"]
+description = "Human output before the programs that a dry run lists"
+other = "This config runs these programs:"
+
+["fastfetch.text.pending_programs"]
+description = "Pending check of a dry run of fastfetch run"
+other = "The programs of the config did not run, so their results and their changes are unknown."
+
+["fastfetch.text.create_plan"]
+description = "Human output of a dry run of fastfetch config create"
+one = "Would create {{.Output}} with modules: {{.Count}}."
+other = "Would create {{.Output}} with modules: {{.Count}}."
+
+["fastfetch.text.create_done"]
+description = "Human output after a config was created"
+one = "Created {{.Output}} with modules: {{.Count}}."
+other = "Created {{.Output}} with modules: {{.Count}}."
+
+["fastfetch.error.path_not_found"]
+description = "Error for a missing input file"
+other = "File not found: {{.Value}}."
+
+["fastfetch.hint.path_not_found"]
+description = "Hint for a missing input file"
+other = "Pass an existing file."
+
+["fastfetch.error.permission_denied"]
+description = "Error for an unreadable input file"
+other = "Permission denied for {{.Value}}."
+
+["fastfetch.hint.permission_denied"]
+description = "Hint for an unreadable input file"
+other = "Check the permissions of the file and of its folders."
+
+["fastfetch.error.not_a_file"]
+description = "Error for an input that is no regular file"
+other = "Not a regular file: {{.Value}}."
+
+["fastfetch.hint.not_a_file"]
+description = "Hint for an input that is no regular file"
+other = "Pass a regular file."
+
+["fastfetch.error.too_large"]
+description = "Error for an input file over the limit"
+other = "The file is too large: {{.Value}}."
+
+["fastfetch.hint.too_large"]
+description = "Hint for an input file over the limit"
+other = "Pass a config of at most 1 MB, or a logo of at most 32 MB."
+
+["fastfetch.error.output_parent"]
+description = "Error for an output in a missing folder"
+other = "The folder of the output does not exist: {{.Value}}."
+
+["fastfetch.hint.output_parent"]
+description = "Hint for an output in a missing folder"
+other = "Create the folder, or pass another output."
+
+["fastfetch.error.output_permission"]
+description = "Error for an output that cannot be written"
+other = "Permission denied for the output {{.Value}}."
+
+["fastfetch.hint.output_permission"]
+description = "Hint for an output that cannot be written"
+other = "Pass an output in a folder that you can write to."
+
+["fastfetch.error.output_conflict"]
+description = "Error when the output changed during the command"
+other = "The output changed during the command: {{.Value}}."
+
+["fastfetch.hint.output_conflict"]
+description = "Hint when the output changed during the command"
+other = "Look at the file, then repeat the command."
+
+["fastfetch.error.bad_output"]
+description = "Error for an output that is no regular file"
+other = "Not a valid output file: {{.Value}}."
+
+["fastfetch.hint.bad_output"]
+description = "Hint for an output that is no regular file"
+other = "Pass the path of a new file, or of a regular file to replace."
+
+["fastfetch.error.unknown_module"]
+description = "Error for an unknown module name"
+other = "Unknown module: {{.Value}}."
+
+["fastfetch.hint.unknown_module"]
+description = "Hint for an unknown module name"
+other = "Run ncly fastfetch modules list to list the modules."
+
+["fastfetch.error.program_module"]
+description = "Error for the module that runs a program"
+other = "The module {{.Value}} runs a program, and only a config can hold it."
+
+["fastfetch.hint.program_module"]
+description = "Hint for the module that runs a program"
+other = "Put it in a config, then use ncly fastfetch run."
+
+["fastfetch.error.drawing_module"]
+description = "Error for a module that only decorates a text report"
+other = "The module {{.Value}} is no fact. It only decorates a text report."
+
+["fastfetch.hint.drawing_module"]
+description = "Hint for a module that only decorates a text report"
+other = "Remove it, or use ncly fastfetch render."
+
+["fastfetch.error.network_blocked"]
+description = "Error for a module that sends a request to a server"
+other = "The module {{.Value}} needs a server, and this provider does not run it."
+
+["fastfetch.hint.network_blocked"]
+description = "Hint for a module that sends a request to a server"
+other = "Remove the module."
+
+["fastfetch.error.program_blocked"]
+description = "Error for a config that runs a program"
+other = "The config runs a program: {{.Value}}."
+
+["fastfetch.hint.program_blocked"]
+description = "Hint for a config that runs a program"
+other = "Use ncly fastfetch run --dry-run to list its programs, then ncly fastfetch run."
+
+["fastfetch.error.config_syntax"]
+description = "Error for a config that is not one JSON object"
+other = "The config is not one valid JSON object with optional comments."
+
+["fastfetch.hint.config_syntax"]
+description = "Hint for a config that is not one JSON object"
+other = "Fix its syntax."
+
+["fastfetch.error.config_ambiguous"]
+description = "Error for a config with equal keys or a NUL character"
+other = "The config holds a key twice in one object, or a NUL character."
+
+["fastfetch.hint.config_ambiguous"]
+description = "Hint for a config with equal keys or a NUL character"
+other = "Keep each key once, and remove the NUL character."
+
+["fastfetch.error.config_refused"]
+description = "Error for a config that fastfetch refuses"
+other = "fastfetch refuses the config: {{.Value}}."
+
+["fastfetch.hint.config_refused"]
+description = "Hint for a config that fastfetch refuses"
+other = "Fix the property that the message names."
+
+["fastfetch.error.one_source"]
+description = "Error for more than one source of modules"
+other = "Modules, --config, and --preset exclude each other."
+
+["fastfetch.hint.one_source"]
+description = "Hint for more than one source of modules"
+other = "Keep one of them."
+
+["fastfetch.error.run_source"]
+description = "Error for fastfetch run without a config"
+other = "Nothing to run."
+
+["fastfetch.hint.run_source"]
+description = "Hint for fastfetch run without a config"
+other = "Pass --config or --preset."
+
+["fastfetch.error.no_program"]
+description = "Error for a config without a program"
+other = "The config runs no program: {{.Value}}."
+
+["fastfetch.hint.no_program"]
+description = "Hint for a config without a program"
+other = "Use ncly fastfetch show or ncly fastfetch render."
+
+["fastfetch.error.unknown_preset"]
+description = "Error for an unknown preset"
+other = "Unknown preset: {{.Value}}."
+
+["fastfetch.hint.unknown_preset"]
+description = "Hint for an unknown preset"
+other = "Run ncly fastfetch presets list to list the presets."
+
+["fastfetch.error.empty_value"]
+description = "Error for an empty flag value"
+other = "Empty value for {{.Value}}."
+
+["fastfetch.hint.empty_value"]
+description = "Hint for an empty flag value"
+other = "Give the flag a value, or remove it."
+
+["fastfetch.error.range_logo-width"]
+description = "Error for an invalid --logo-width"
+other = "Invalid --logo-width: {{.Value}}."
+
+["fastfetch.hint.range_logo-width"]
+description = "Hint for an invalid --logo-width"
+other = "Pass a whole number from 1 to 500."
+
+["fastfetch.error.range_logo-height"]
+description = "Error for an invalid --logo-height"
+other = "Invalid --logo-height: {{.Value}}."
+
+["fastfetch.hint.range_logo-height"]
+description = "Hint for an invalid --logo-height"
+other = "Pass a whole number from 1 to 500."
+
+["fastfetch.error.range_interval"]
+description = "Error for an invalid --interval"
+other = "Invalid --interval: {{.Value}}."
+
+["fastfetch.hint.range_interval"]
+description = "Hint for an invalid --interval"
+other = "Pass a whole number of milliseconds from 50 to 60000."
+
+["fastfetch.error.range_frames"]
+description = "Error for an invalid --frames"
+other = "Invalid --frames: {{.Value}}."
+
+["fastfetch.hint.range_frames"]
+description = "Hint for an invalid --frames"
+other = "Pass a whole number from 1 to 100."
+
+["fastfetch.error.too_long"]
+description = "Error for a watch over the time limit"
+other = "The watch would take {{.Value}} seconds."
+
+["fastfetch.hint.too_long"]
+description = "Hint for a watch over the time limit"
+other = "Lower --frames or --interval, so that the watch takes at most 10 minutes."
+
+["fastfetch.error.watch_logo"]
+description = "Error for a still logo in a watch"
+other = "A watch shows no logo of type {{.Value}}."
+
+["fastfetch.hint.watch_logo"]
+description = "Hint for a still logo in a watch"
+other = "Use --logo-type spin, or no logo."
+
+["fastfetch.error.unknown_logo"]
+description = "Error for an unknown logo name"
+other = "Unknown logo: {{.Value}}."
+
+["fastfetch.hint.unknown_logo"]
+description = "Hint for an unknown logo name"
+other = "Run ncly fastfetch logos list to list the logos."
+
+["fastfetch.error.no_small_logo"]
+description = "Error for a logo without a small form"
+other = "The logo {{.Value}} has no small form."
+
+["fastfetch.hint.no_small_logo"]
+description = "Hint for a logo without a small form"
+other = "Use --logo-type builtin, or another logo."
+
+["fastfetch.error.logo_none"]
+description = "Error for a logo with the type none"
+other = "--logo-type none takes no logo: {{.Value}}."
+
+["fastfetch.hint.logo_none"]
+description = "Hint for a logo with the type none"
+other = "Remove --logo, or change --logo-type."
+
+["fastfetch.error.logo_source"]
+description = "Error for a logo type without its file"
+other = "The logo type {{.Value}} needs a file."
+
+["fastfetch.hint.logo_source"]
+description = "Hint for a logo type without its file"
+other = "Pass the file with --logo."
+
+["fastfetch.error.logo_text"]
+description = "Error for a logo text that fastfetch would read as an option"
+other = "Not a valid logo text: {{.Value}}."
+
+["fastfetch.hint.logo_text"]
+description = "Hint for a logo text that fastfetch would read as an option"
+other = "Pass a text with --logo that is not empty and does not start with a hyphen."
+
+["fastfetch.error.logo_file"]
+description = "Error for a logo file that holds no text"
+other = "Not a text file: {{.Value}}."
+
+["fastfetch.hint.logo_file"]
+description = "Hint for a logo file that holds no text"
+other = "Pass a text file that is not empty."
+
+["fastfetch.error.logo_image"]
+description = "Error for a logo file that is no usable image"
+other = "Not a usable image: {{.Value}}."
+
+["fastfetch.hint.logo_image"]
+description = "Hint for a logo file that is no usable image"
+other = "Pass a valid PNG, JPEG, GIF, or WebP file."
+
+["fastfetch.error.logo_path"]
+description = "Error for a path that fastfetch would expand"
+other = "fastfetch would expand the path of the image: {{.Value}}."
+
+["fastfetch.hint.logo_path"]
+description = "Hint for a path that fastfetch would expand"
+other = "Copy the image to a path of plain letters."
+
+["fastfetch.error.logo_size"]
+description = "Error for a size on a logo that is no image"
+other = "A logo of type {{.Value}} takes no size."
+
+["fastfetch.hint.logo_size"]
+description = "Hint for a size on a logo that is no image"
+other = "Use --logo-width and --logo-height only with an image type."
+
+["fastfetch.error.logo_needs_size"]
+description = "Error for an image type that needs a size"
+other = "The logo type {{.Value}} needs a size."
+
+["fastfetch.hint.logo_needs_size"]
+description = "Hint for an image type that needs a size"
+other = "Pass both --logo-width and --logo-height."
+
+["fastfetch.error.nothing_detected"]
+description = "Error when no module found a fact"
+other = "No module found anything. The first one says {{.Value}}."
+
+["fastfetch.hint.nothing_detected"]
+description = "Hint when no module found a fact"
+other = "This computer may lack the device or the desktop. Run ncly fastfetch show for the default facts."
+
+["fastfetch.error.runtime"]
+description = "Error for an unexpected end or answer of fastfetch"
+other = "fastfetch failed, or its answer has an unknown shape."
+
+["fastfetch.hint.runtime"]
+description = "Hint for an unexpected end or answer of fastfetch"
+other = "Repeat the command. If it fails again, run fastfetch directly to see its message."

@@ -1,0 +1,138 @@
+# Intake record for fastfetch 2.72.0.
+# Facts come from the saved help, the saved list of modules, and runs in bubblewrap without a network and with an empty home.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: fastfetch 2.72.0 ships the executable fastfetch. Arch Linux provides it via sudo pacman -S fastfetch and macOS via brew install fastfetch. It needs no account, key, or payment."
+source = "sources/fastfetch-help.txt and docs/tool-graph/graph.toml"
+revision = "fastfetch 2.72.0"
+read = "fastfetch --version, fastfetch --help, and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: fastfetch has no subcommand. Without an operation flag it prints a report as text, --json prints it as data, and --dynamic-interval repeats the text. It also lists modules, logos, presets, features, and search paths, prints its logos and its default structure, and writes a config file. --watch is --dynamic-interval in seconds, and --format json is --json. --help, --version, and --version-raw are upkeep."
+source = "sources/fastfetch-help.txt"
+revision = "fastfetch 2.72.0"
+read = "full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Functions that need a server: only the modules publicip and weather send a request. Without a network both answer getaddrinfo() failed. The human excluded them, so the client refuses both names and each config that holds one."
+source = "sources/fastfetch-runs.txt and sources/fastfetch-modules.txt"
+revision = "fastfetch 2.72.0"
+read = "publicip:weather with --structure and in a config, and every other module without a network"
+
+[[facts]]
+kind = "sourced"
+statement = "Functions that need a download: the chafa logo needs libchafa, and the kitty-icat logo needs kitten. This system has neither, and the attempt may install nothing. fastfetch cannot convert the image for chafa, and says 'command not found' for kitten. The human excluded functions that need a download, so both logo types are out of scope."
+source = "sources/fastfetch-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "both logo types on a pseudo-terminal where sixel and kitty work"
+
+[[facts]]
+kind = "sourced"
+statement = "Programs in a config: the module command and the logo type command-raw run a shell command, and fastfetch accepts command only in a config. The client reads a config before fastfetch does, refuses one that runs a program in show, render, and watch, and runs it only with fastfetch run. The Lua formats of a config see neither os nor io."
+source = "sources/fastfetch-runs.txt and isolated fastfetch 2.72.0 experiments"
+revision = "fastfetch 2.72.0"
+read = "a config with command, one with command-raw, and a Lua format that prints type(os) and type(io)"
+
+[[facts]]
+kind = "sourced"
+statement = "Two readings of one config: fastfetch ends a name at a NUL character, so the type command\\u0000 runs a program. It uses the first of two equal keys, and most JSON readers use the last. The client refuses both, removes the comments and trailing commas, and gives fastfetch the exact text that it checked."
+source = "sources/fastfetch-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "the configs nul.json and dup.json"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a module that finds nothing gives an error in the data and exit 0, also for an unknown name, and a config of the wrong shape gives one error object and exit 0. The client checks each name against --list-modules, reports each error as an undetected fact, and answers FASTFETCH_NOTHING_DETECTED when no fact is left."
+source = "sources/fastfetch-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "the runs with battery, nope, and five.json"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies for logos: a logo that fastfetch cannot use gives the logo of the distribution and exit 0. The client checks each name against --list-logos, accepts only image data of a known format, and looks for the image in the answer."
+source = "sources/fastfetch-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "the logo nosuch, and sixel without a terminal"
+
+[[facts]]
+kind = "sourced"
+statement = "Image logos: fastfetch draws none into a pipe, and sixel and kitty need the size of a terminal cell in pixels. The client gives fastfetch a pseudo-terminal of its own with cells of 10 by 20 pixels, and disables the logo cache."
+source = "sources/fastfetch-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "sixel and kitty into a pipe and on a pseudo-terminal"
+
+[[facts]]
+kind = "sourced"
+statement = "Logos in a watch: fastfetch draws a still logo only in the first frame, and moves the cursor past it later. A frame alone would then lack the logo. The client offers only the logo that turns, which each frame holds."
+source = "isolated fastfetch 2.72.0 experiments"
+revision = "fastfetch 2.72.0"
+read = "a watch with a builtin logo and one with a spin logo"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: only the report has a JSON form. The lists are text, so the client parses them and answers RUNTIME on another shape. A logo in --print-logos starts with its name and a colon, in the order of --list-logos."
+source = "isolated fastfetch 2.72.0 experiments"
+revision = "fastfetch 2.72.0"
+read = "each list, and all 544 logos"
+
+[[facts]]
+kind = "sourced"
+statement = "Logo sources: fastfetch expands variables and wildcards in a logo path, and reads a value that starts with a hyphen as an option, so --logo --help prints the help. The client gives it a private copy of the file, and refuses a text that starts with a hyphen."
+source = "sources/fastfetch-help.txt and isolated fastfetch 2.72.0 experiments"
+revision = "fastfetch 2.72.0"
+read = "fastfetch -h logo, and data-raw logos that start with a hyphen"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: --gen-config opens an editor in a terminal and writes the file at once elsewhere. The client gives it no terminal, reads the config from --gen-config -, checks it, and publishes it. The editor makes the same file, so it is no job of its own."
+source = "sources/fastfetch-runs.txt and fastfetch -h gen-config"
+revision = "fastfetch 2.72.0"
+read = "--gen-config - with an empty stdin"
+
+[[facts]]
+kind = "sourced"
+statement = "Config of the user: every call passes --config, so no command loads the config of the user unless the caller names it."
+source = "sources/fastfetch-help.txt"
+revision = "fastfetch 2.72.0"
+read = "--config none"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider does not expose the flags that only tune colors, widths, units, bars, padding, chafa, or time limits. A config sets most of them, and --config takes it."
+source = "sources/fastfetch-help.txt"
+revision = "fastfetch 2.72.0"
+read = "General, Logo, and Display options"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit of the live proof: its sandbox has no /sys, no desktop, and no home. There, the modules of that hardware or desktop show that the provider accepts the name and reports the missing fact, not a value."
+source = "docs/reference/contract/distillation-live.md and isolated fastfetch 2.72.0 experiments"
+revision = "fastfetch 2.72.0"
+read = "each module alone in a sandbox of the same shape"
+
+[[facts]]
+kind = "inference"
+statement = "A module that asks a device or another program can be slow. The client stops each run after 60 seconds, and a watch 30 seconds after its last frame is due."
+
+[[experiments]]
+command = "fastfetch --config none -s locale --logo --help --logo-type data-raw"
+result = "exit 0; the help"
+
+[[experiments]]
+command = "fastfetch --config none -s locale --logo image.png, on a pseudo-terminal"
+result = "ends with SIGSEGV; the provider always names the logo type"
+
+[[experiments]]
+command = "fastfetch --config none -s locale --logo-type file --logo <empty file>"
+result = "exit 0; the logo of the distribution"
+
+[[experiments]]
+command = "fastfetch --config none -s locale --dynamic-interval 300 into a pipe, stopped by SIGTERM"
+result = "each frame starts with ESC [H and ends with ESC [J"
+
+[[experiments]]
+command = "fastfetch --config none --logo none -s monitor:player"
+result = "exit 0; both work as display and media in text, and give an alias error with --json"

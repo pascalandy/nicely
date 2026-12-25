@@ -1,0 +1,200 @@
+# Runs of fastfetch 2.72.0 in bubblewrap: no network, an empty home, the host name host-a.
+
+$ fastfetch --config none --json -s locale:battery:nope:colors:monitor
+[
+  {
+    "type": "Locale",
+    "result": "C"
+  },
+  {
+    "type": "Battery",
+    "error": "opendir(\"/sys/class/power_supply/\") == nullptr"
+  },
+  {
+    "type": "nope",
+    "error": "Unknown module type"
+  },
+  {
+    "type": "Colors",
+    "error": "Unsupported for JSON format"
+  },
+  {
+    "type": "Monitor",
+    "error": "Monitor module is an alias of Display module"
+  }
+]
+[exit 0]
+
+$ fastfetch --config none --json --stat -s battery
+[
+  {
+    "type": "Battery",
+    "error": "opendir(\"/sys/class/power_supply/\") == nullptr",
+    "stat": 0.00854194164276123
+  }
+]
+[exit 0]
+
+$ fastfetch --config none --json -s command
+Error: module `command` is not supported with `--structure`
+       Its options can only be read from the JSON config, which `--structure` bypasses.
+       Add it to the config instead, e.g. `{ "modules": [ { "type": "command", "text": "uname -r" } ] }`
+[exit 225]
+
+$ fastfetch --config none --json -s publicip:weather
+[
+  {
+    "type": "PublicIp",
+    "error": "getaddrinfo() failed"
+  },
+  {
+    "type": "Weather",
+    "error": "getaddrinfo() failed"
+  }
+]
+[exit 0]
+
+$ fastfetch --json -c /w/net.json
+[
+  {
+    "type": "PublicIp",
+    "error": "getaddrinfo() failed"
+  },
+  {
+    "type": "Weather",
+    "error": "getaddrinfo() failed"
+  }
+]
+[exit 0]
+
+$ fastfetch --json -c /w/cmd.json
+[
+  {
+    "type": "Command",
+    "result": "hi"
+  }
+]
+[exit 0]
+
+$ fastfetch --json -c /w/nul.json
+[
+  {
+    "type": "Command",
+    "result": "hi"
+  }
+]
+[exit 0]
+
+$ fastfetch --json -c /w/dup.json
+[
+  {
+    "type": "Locale",
+    "result": "C"
+  }
+]
+[exit 0]
+
+$ fastfetch --json -c /w/five.json
+{
+  "error": "Property 'modules' must be an array of strings or objects"
+}
+[exit 0]
+
+$ fastfetch --json -c /w/bad.json
+Error: failed to parse JSON config file `/w/bad.json` at (1, 2): unexpected character, expected a string key
+[exit 221]
+
+$ fastfetch --json -c /w/key.json
+JsonConfig Error (display.foo): Unknown display property
+[exit 221]
+
+$ fastfetch -c /w/rawlogo.json
+LOGO    Locale: C
+[exit 0]
+
+$ fastfetch --json -c /w/nope.json
+Error: couldn't find config: /w/nope.json
+[exit 158]
+
+$ fastfetch --config none -s locale --logo nosuch --logo-type small --show-errors
+Logo: Failed to load builtin small logo: nosuch
+                  -`                     Locale: C
+                 .o+`
+                `ooo/
+               `+oooo:
+              `+oooooo:
+              -+oooooo+:
+            `/:-:++oooo+:
+           `/++++/+++++++:
+          `/++++++++++++++:
+         `/+++ooooooooooooo/`
+        ./ooosssso++osssssso+`
+       .oossssso-````/ossssss+`
+      -osssssso.      :ssssssso.
+     :osssssss/        osssso+++.
+    /ossssssss/        +ssssooo/-
+  `/ossssso+/:-        -:/+osssso+-
+ `+sso+:-`                 `.-/+oso:
+`++:.                           `-/+/
+.`                                 `/
+[exit 0]
+
+$ fastfetch --config none -s locale --logo-type sixel --logo /w/image.png --logo-width 10 --show-errors
+Logo: Image logo is not supported in pipe mode
+                  -`                     Locale: C
+                 .o+`
+                `ooo/
+               `+oooo:
+              `+oooooo:
+              -+oooooo+:
+            `/:-:++oooo+:
+           `/++++/+++++++:
+          `/++++++++++++++:
+         `/+++ooooooooooooo/`
+        ./ooosssso++osssssso+`
+       .oossssso-````/ossssss+`
+      -osssssso.      :ssssssso.
+     :osssssss/        osssso+++.
+    /ossssssss/        +ssssooo/-
+  `/ossssso+/:-        -:/+osssso+-
+ `+sso+:-`                 `.-/+oso:
+`++:.                           `-/+/
+.`                                 `/
+[exit 0]
+
+$ fastfetch --config none -s locale --json --dynamic-interval 500
+Error: --dynamic-interval cannot be used with --json
+[exit 144]
+
+$ fastfetch --config none -s cpu:os --gen-config -
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "modules": [
+    "cpu",
+    "os"
+  ]
+}
+[exit 0]
+
+# The same on a pseudo-terminal of 120 columns and 1200 pixels: exit, size, start, and message.
+
+$ python3 /w/pty-run.py fastfetch --config none -s locale --show-errors --logo-type sixel --logo /w/image.png --logo-width 10 --logo-height 5
+0 3554 b'\x1b[m\x1bP0;1;0q"1;1;100;100#0;2;100;0;0#1;2;99;0;1#2;2;98;0;2#3;2;97;0;3#4;2;96;0;4#5;2;95;0;5#6;2;94;0;6#7;2;93;0;7#8;2;92;0;8#9;2;91;0;9#10;2;90;0;10#11;2;89;0;11' False
+[exit 0]
+
+$ python3 /w/pty-run.py fastfetch --config none -s locale --show-errors --logo-type kitty --logo /w/image.png --logo-width 10 --logo-height 5
+0 670 b'\x1b[m\x1b_Ga=T,f=32,s=100,v=100,o=z,m=0;eJztw1FHGAAARtErIhETMZGIRCQSkYhEJBKRiEQiEpGIRCImIhGJRCRGIhGJSEQiERORSEQiEpH2B7b37+Eezjd8f9v+5y8KHPSTQgf9oMhB3yl20DdKHPSVHw76Q' False
+[exit 0]
+
+$ python3 /w/pty-run.py fastfetch --config none -s locale --show-errors --logo-type chafa --logo /w/image.png --logo-width 10 --logo-height 5
+0 821 b'Logo: Failed to load / convert the image source\n\x1b[m\x1b[1m                  -`\x1b[m                     \x1b[m\x1b[1m\x1b[36mLocale\x1b[m: \x1b[mC\n\x1b[1m                 .o+`\x1b[m\n\x1b[1m' b'Logo: Failed to load / convert the image source\n\x1b[m\x1b[1m                  -`\x1b[m                     \x1b[m\x1b[1m\x1b[36mLocale\x1b[m: \x1b[mC\n\x1b[1m                 .o+`\x1b[m\n\x1b[1m                `ooo/\x1b[m\n\x1b[1m           '
+[exit 0]
+
+$ python3 /w/pty-run.py fastfetch --config none -s locale --show-errors --logo-type kitty-icat --logo /w/image.png --logo-width 10 --logo-height 5
+0 934 b'\x1b[mLogo (kitty-icat): running `kitten icat` failed command not found\n\x1b[1m\x1b[36m                  -`\x1b[m                     \x1b[m\x1b[1m\x1b[36mLocale\x1b[m: \x1b[mC\n\x1b[1m\x1b[36m ' b'Logo (kitty-icat): running `kitten icat` failed command not found\n\x1b[1m\x1b[36m                  -`\x1b[m                     \x1b[m\x1b[1m\x1b[36mLocale\x1b[m: \x1b[mC\n\x1b[1m\x1b[36m                 .o+`\x1b[m\n\x1b[1m\x1b[36m          '
+[exit 0]
+
+$ fastfetch --config none --logo none -s locale --dynamic-interval 0
+Locale: C
+[exit 0]
+

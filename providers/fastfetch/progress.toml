@@ -1,0 +1,201 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "eb82188bac9380801287337d74ace34e0c776ef1f4818599941cb905dc2addd6"
+
+[[jobs]]
+id = "show"
+source = "fastfetch"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "fastfetch show"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "render"
+source = "fastfetch"
+flags = []
+class = "command"
+wave = 1
+command = "fastfetch render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "watch"
+source = "fastfetch"
+flags = ["--dynamic-interval"]
+class = "command"
+wave = 1
+command = "fastfetch watch"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "run"
+source = "fastfetch"
+flags = ["--config"]
+class = "command"
+wave = 1
+command = "fastfetch run"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "modules"
+source = "fastfetch"
+flags = ["--list-modules"]
+class = "command"
+wave = 1
+command = "fastfetch modules list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "logos-list"
+source = "fastfetch"
+flags = ["--list-logos"]
+class = "command"
+wave = 1
+command = "fastfetch logos list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "logos-show"
+source = "fastfetch"
+flags = ["--print-logos"]
+class = "command"
+wave = 1
+command = "fastfetch logos show"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "presets"
+source = "fastfetch"
+flags = ["--list-presets"]
+class = "command"
+wave = 1
+command = "fastfetch presets list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "features"
+source = "fastfetch"
+flags = ["--list-features"]
+class = "command"
+wave = 1
+command = "fastfetch features"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "config-paths"
+source = "fastfetch"
+flags = ["--list-config-paths"]
+class = "command"
+wave = 1
+command = "fastfetch paths config"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "data-paths"
+source = "fastfetch"
+flags = ["--list-data-paths"]
+class = "command"
+wave = 1
+command = "fastfetch paths data"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "structure"
+source = "fastfetch"
+flags = ["--print-structure"]
+class = "command"
+wave = 1
+command = "fastfetch structure"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "config-create"
+source = "fastfetch"
+flags = ["--gen-config"]
+class = "command"
+wave = 1
+command = "fastfetch config create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "public-ip"
+source = "fastfetch"
+flags = ["--structure", "publicip"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "weather"
+source = "fastfetch"
+flags = ["--structure", "weather"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "logo-chafa"
+source = "fastfetch"
+flags = ["--chafa"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "logo-kitty-icat"
+source = "fastfetch"
+flags = ["--kitty-icat"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "watch-seconds"
+source = "fastfetch"
+flags = ["--watch"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "format-json"
+source = "fastfetch"
+flags = ["--format"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "fastfetch"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "fastfetch"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version-raw"
+source = "fastfetch"
+flags = ["--version-raw"]
+status = "out-of-scope"
+reason = "tool-upkeep"

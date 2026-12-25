@@ -1,0 +1,422 @@
+format_version = 1
+contract_version = 1
+domain = "fastfetch"
+
+[programs.fastfetch]
+version = "2.72.0"
+install = { brew = ["brew", "install", "fastfetch"], pacman = ["sudo", "pacman", "-S", "fastfetch"] }
+
+[[errors]]
+code = "FASTFETCH_PATH_NOT_FOUND"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run", "fastfetch config create"]
+
+[[errors]]
+code = "FASTFETCH_PERMISSION_DENIED"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run", "fastfetch config create"]
+
+[[errors]]
+code = "FASTFETCH_MODULE_INVALID"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch config create"]
+
+[[errors]]
+code = "FASTFETCH_CONFIG_INVALID"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run"]
+
+[[errors]]
+code = "FASTFETCH_NETWORK_BLOCKED"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run", "fastfetch config create"]
+
+[[errors]]
+code = "FASTFETCH_PROGRAM_BLOCKED"
+exit = 2
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch"]
+
+[[errors]]
+code = "FASTFETCH_LOGO_INVALID"
+exit = 2
+commands = ["fastfetch render", "fastfetch watch", "fastfetch logos show"]
+
+[[errors]]
+code = "FASTFETCH_NOTHING_DETECTED"
+exit = 1
+modes = ["run"]
+commands = ["fastfetch show", "fastfetch run"]
+
+[[errors]]
+code = "FASTFETCH_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+commands = ["fastfetch config create"]
+
+[[commands]]
+path = "fastfetch"
+summary = "fastfetch.summary"
+examples = [
+  "ncly fastfetch show",
+  "ncly fastfetch show cpu gpu memory --json",
+  "ncly fastfetch render --logo-type none",
+]
+
+[[commands]]
+path = "fastfetch show"
+summary = "fastfetch.command.show"
+examples = [
+  "ncly fastfetch show",
+  "ncly fastfetch show cpu gpu memory disk --json",
+  "ncly fastfetch show --config report.jsonc --timings",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+args = [
+  { name = "modules", variadic = true, summary = "fastfetch.arg.modules", values_from = { command = "fastfetch modules list", key = "modules", field = "name" } },
+]
+flags = [
+  { name = "config", value = "file", summary = "fastfetch.flag.config" },
+  { name = "preset", value = "name", summary = "fastfetch.flag.preset" },
+  { name = "timings", summary = "fastfetch.flag.timings" },
+]
+flag_groups = [{ flags = ["config", "preset"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["facts", "count", "undetected"]
+
+[commands.result.schema.properties]
+facts = { type = "array", items = { type = "object", required = ["module", "detected"], properties = { module = { type = "string" }, detected = { type = "boolean" }, value = {}, reason = { type = "string" }, milliseconds = { type = "number", minimum = 0 } } } }
+count = { type = "integer", minimum = 0 }
+undetected = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch render"
+summary = "fastfetch.command.render"
+examples = [
+  "ncly fastfetch render",
+  "ncly fastfetch render os kernel uptime --logo-type none",
+  "ncly fastfetch render --preset neofetch --logo arch --logo-type small",
+  "ncly fastfetch render os --logo photo.png --logo-type sixel --logo-width 30",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+args = [
+  { name = "modules", variadic = true, summary = "fastfetch.arg.modules", values_from = { command = "fastfetch modules list", key = "modules", field = "name" } },
+]
+flags = [
+  { name = "config", value = "file", summary = "fastfetch.flag.config" },
+  { name = "preset", value = "name", summary = "fastfetch.flag.preset" },
+  { name = "logo", value = "source", summary = "fastfetch.flag.logo" },
+  { name = "logo-type", value = "type", values = ["builtin", "small", "spin", "file", "file-raw", "data", "data-raw", "raw", "sixel", "kitty", "kitty-direct", "iterm", "none"], summary = "fastfetch.flag.logo_type" },
+  { name = "logo-width", value = "cells", type = "integer", summary = "fastfetch.flag.logo_width" },
+  { name = "logo-height", value = "cells", type = "integer", summary = "fastfetch.flag.logo_height" },
+  { name = "color", summary = "fastfetch.flag.color" },
+  { name = "show-errors", summary = "fastfetch.flag.show_errors" },
+]
+flag_groups = [{ flags = ["config", "preset"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "bytes", "image"]
+
+[commands.result.schema.properties]
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+image = { type = "boolean" }
+text = { type = "string" }
+text_base64 = { type = "string" }
+
+[[commands]]
+path = "fastfetch watch"
+summary = "fastfetch.command.watch"
+examples = [
+  "ncly fastfetch watch memory cpuusage --frames 3",
+  "ncly fastfetch watch loadavg --interval 5000 --frames 12 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+args = [
+  { name = "modules", variadic = true, summary = "fastfetch.arg.modules", values_from = { command = "fastfetch modules list", key = "modules", field = "name" } },
+]
+flags = [
+  { name = "interval", value = "milliseconds", type = "integer", default = 1000, summary = "fastfetch.flag.interval" },
+  { name = "frames", value = "count", type = "integer", default = 5, summary = "fastfetch.flag.frames" },
+  { name = "config", value = "file", summary = "fastfetch.flag.config" },
+  { name = "preset", value = "name", summary = "fastfetch.flag.preset" },
+  { name = "logo", value = "name", summary = "fastfetch.flag.watch_logo" },
+  { name = "logo-type", value = "type", values = ["spin", "none"], summary = "fastfetch.flag.watch_logo_type" },
+  { name = "color", summary = "fastfetch.flag.color" },
+]
+flag_groups = [{ flags = ["config", "preset"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["frames", "count", "changed", "interval_ms"]
+
+[commands.result.schema.properties]
+frames = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+changed = { type = "boolean" }
+interval_ms = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch run"
+summary = "fastfetch.command.run"
+examples = [
+  "ncly fastfetch run --config report.jsonc --dry-run",
+  "ncly fastfetch run --config report.jsonc --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["fastfetch"] }
+flags = [
+  { name = "config", value = "file", summary = "fastfetch.flag.config" },
+  { name = "preset", value = "name", summary = "fastfetch.flag.preset" },
+  { name = "text", summary = "fastfetch.flag.text" },
+]
+flag_groups = [{ flags = ["config", "preset"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["programs", "program_count"]
+
+[commands.result.schema.properties]
+programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" } } } }
+program_count = { type = "integer", minimum = 0 }
+facts = { type = "array", items = { type = "object", required = ["module", "detected"], properties = { module = { type = "string" }, detected = { type = "boolean" }, value = {}, reason = { type = "string" }, milliseconds = { type = "number", minimum = 0 } } } }
+count = { type = "integer", minimum = 0 }
+undetected = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+text = { type = "string" }
+text_base64 = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["programs", "program_count", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" } } } }
+program_count = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "fastfetch config create"
+summary = "fastfetch.command.config_create"
+examples = [
+  "ncly fastfetch config create report.jsonc --dry-run",
+  "ncly fastfetch config create report.jsonc os cpu memory --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["fastfetch"] }
+args = [
+  { name = "output", required = true, summary = "fastfetch.arg.output" },
+  { name = "modules", variadic = true, summary = "fastfetch.arg.modules", values_from = { command = "fastfetch modules list", key = "modules", field = "name" } },
+]
+flags = [
+  { name = "force", summary = "fastfetch.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "modules", "count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+modules = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "modules", "count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+modules = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "fastfetch modules list"
+summary = "fastfetch.command.modules_list"
+examples = [
+  "ncly fastfetch modules list",
+  "ncly fastfetch modules list --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["modules", "count"]
+
+[commands.result.schema.properties]
+modules = { type = "array", items = { type = "object", required = ["name", "description", "kind"], properties = { name = { type = "string" }, description = { type = "string" }, kind = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch logos list"
+summary = "fastfetch.command.logos_list"
+examples = [
+  "ncly fastfetch logos list",
+  "ncly fastfetch logos list --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["logos", "count"]
+
+[commands.result.schema.properties]
+logos = { type = "array", items = { type = "object", required = ["name", "aliases"], properties = { name = { type = "string" }, aliases = { type = "array", items = { type = "string" } } } } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch logos show"
+summary = "fastfetch.command.logos_show"
+examples = [
+  "ncly fastfetch logos show arch",
+  "ncly fastfetch logos show debian fedora --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+args = [
+  { name = "names", variadic = true, summary = "fastfetch.arg.names", values_from = { command = "fastfetch logos list", key = "logos", field = "name" } },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["logos", "count", "lines"]
+
+[commands.result.schema.properties]
+logos = { type = "array", items = { type = "object", required = ["name", "text"], properties = { name = { type = "string" }, text = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+lines = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch presets list"
+summary = "fastfetch.command.presets_list"
+examples = [
+  "ncly fastfetch presets list",
+  "ncly fastfetch presets list --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["presets", "count"]
+
+[commands.result.schema.properties]
+presets = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch features list"
+summary = "fastfetch.command.features_list"
+examples = [
+  "ncly fastfetch features list",
+  "ncly fastfetch features list --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["features", "count"]
+
+[commands.result.schema.properties]
+features = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch paths config"
+summary = "fastfetch.command.paths_config"
+examples = [
+  "ncly fastfetch paths config",
+  "ncly fastfetch paths config --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["paths", "count"]
+
+[commands.result.schema.properties]
+paths = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch paths data"
+summary = "fastfetch.command.paths_data"
+examples = [
+  "ncly fastfetch paths data",
+  "ncly fastfetch paths data --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["paths", "count"]
+
+[commands.result.schema.properties]
+paths = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch structure"
+summary = "fastfetch.command.structure"
+examples = [
+  "ncly fastfetch structure",
+  "ncly fastfetch structure --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fastfetch"] }
+
+[commands.result.schema]
+type = "object"
+required = ["modules", "count"]
+
+[commands.result.schema.properties]
+modules = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "fastfetch config"
+summary = "fastfetch.group.config"
+examples = ["ncly fastfetch config create report.jsonc --dry-run"]
+
+[[commands]]
+path = "fastfetch logos"
+summary = "fastfetch.group.logos"
+examples = ["ncly fastfetch logos show arch"]
+
+[[commands]]
+path = "fastfetch paths"
+summary = "fastfetch.group.paths"
+examples = ["ncly fastfetch paths data"]
+
+[[commands]]
+path = "fastfetch modules"
+summary = "fastfetch.group.modules"
+examples = ["ncly fastfetch modules list"]
+
+[[commands]]
+path = "fastfetch presets"
+summary = "fastfetch.group.presets"
+examples = ["ncly fastfetch presets list"]
+
+[[commands]]
+path = "fastfetch features"
+summary = "fastfetch.group.features"
+examples = ["ncly fastfetch features list"]

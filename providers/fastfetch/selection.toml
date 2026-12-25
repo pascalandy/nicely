@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4458b2c8e98977bcf45a6f9db726728c70ba4bb8741a1c3044367aa62509d994"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["show", "render", "watch", "run", "modules", "logos-list", "logos-show", "presets", "features", "config-paths", "data-paths", "structure", "config-create"]
