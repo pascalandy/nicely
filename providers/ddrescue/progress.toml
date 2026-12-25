@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "ddrescue copy"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "copy-area"
@@ -20,8 +22,10 @@ flags = ["-i", "-s"]
 class = "command"
 wave = 1
 command = "ddrescue copy"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "copy-domain"
@@ -30,8 +34,10 @@ flags = ["-m"]
 class = "command"
 wave = 1
 command = "ddrescue copy"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "resume"
@@ -40,8 +46,10 @@ flags = ["-r"]
 class = "command"
 wave = 1
 command = "ddrescue resume"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "simulate"
@@ -50,8 +58,10 @@ flags = ["-H"]
 class = "command"
 wave = 1
 command = "ddrescue simulate"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "fill"
@@ -60,8 +70,10 @@ flags = ["-F"]
 class = "command"
 wave = 1
 command = "ddrescue fill"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "generate"
@@ -70,8 +82,10 @@ flags = ["-G"]
 class = "command"
 wave = 1
 command = "ddrescue generate"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "copy-within"
@@ -80,8 +94,10 @@ flags = ["--same-file"]
 class = "command"
 wave = 1
 command = "ddrescue copy-within"
-status = "implemented"
+status = "tested"
+tool_version = "1.30"
 owner = "claude-opus-5.6"
+evidence = "providers/ddrescue/live.json"
 
 [[jobs]]
 id = "ask-first"
