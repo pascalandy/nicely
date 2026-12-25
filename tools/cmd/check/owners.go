@@ -130,10 +130,10 @@ func documentOwners(name string) ([]string, bool) {
 		if strings.HasPrefix(name, ".agents/skills/") {
 			return []string{"providers/skill"}, true
 		}
-		if strings.HasPrefix(name, "docs/north-star/contract/") {
+		if strings.HasPrefix(name, "docs/reference/contract/") {
 			return []string{"internal/cli", "sdk/contract", "providers/skill"}, true
 		}
-		if name == "docs/north-star/architecture.md" || name == "docs/north-star/core-spec.md" {
+		if name == "docs/reference/architecture.md" || name == "docs/reference/core-spec.md" {
 			return []string{"internal/cli"}, true
 		}
 		if name == "README.md" || strings.HasPrefix(name, "docs/") || strings.HasPrefix(name, "plan/") {

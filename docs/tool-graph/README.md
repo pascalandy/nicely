@@ -2,8 +2,8 @@
 
 This folder answers one question: which tools could Nicely distill, which are distilled, and how does each one install?
 [graph.toml](graph.toml) is the whole answer, in one file.
-[D079](../north-star/decisions/D079-tool-graph.md) records why.
-The [glossary](../north-star/glossary/01-taxonomy/distillation.md) defines tool graph, collection, candidate, and access.
+[D079](../explanation/decisions/D079-tool-graph.md) records why.
+The [glossary](../glossary/01-taxonomy/distillation.md) defines tool graph, collection, candidate, and access.
 
 The graph records scope and state only.
 It holds no plan, no rank, and no priority.
@@ -11,7 +11,7 @@ The order of the tools in the file is not a ranking.
 
 ## From the graph to a command
 
-The graph holds collections and tools. A task and its ladder live in a provider, as [D084](../north-star/decisions/D084-task-ladders.md) decides:
+The graph holds collections and tools. A task and its ladder live in a provider, as [D084](../explanation/decisions/D084-task-ladders.md) decides:
 
 - A task that one tool serves stays a command of the provider named after that tool
 - A task that two or more distilled tools serve gets one command and a ladder, which orders those tools

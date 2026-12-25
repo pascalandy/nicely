@@ -50,7 +50,7 @@ A nonzero exit, missing plan, wrong item, illegal ordering, duplicate message, m
 Go preserves verified evidence, leaves acknowledged unresolved effects unknown, and exits 1 with `RUNTIME`.
 An untouched step stays pending with its failure cause.
 Cancellation and timeout keep the verdict required by
-[Programs that ncly runs](../../../docs/north-star/contract/programs-that-ncly-runs.md).
+[Programs that ncly runs](../../../docs/reference/contract/programs-that-ncly-runs.md).
 A dry-run plan or zero exit alone never proves execution succeeded.
 
 | Program code | Step status | Error code | Catalog ID |

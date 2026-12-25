@@ -37,16 +37,16 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
 
 1. **Access, target, and identity.** Separate the requested name, public name, and executable (for example `ImageMagick`, `imagemagick`, `magick`).
    Check tools, access, and disposable targets with `.agents/skills/distill-a-provider/prerequisites.md`.
-   Apply `docs/north-star/contract/distillation-attempts.md` before any effect. Refuse `new` on an existing provider.
+   Apply `docs/reference/contract/distillation-attempts.md` before any effect. Refuse `new` on an existing provider.
    For a restart, run `just distill start <tool> --mode restart --workspace <dir>` without new input or grants, then run `just distill status`.
    Done when the identity, disposable target, and explicit grants are clear.
 
 2. **Machine contract and intake.** Inspect CLI help, manuals, structured outputs, and exits, or API schemas and docs.
    Use only free, side-effect-free experiments. Check `.agents/skills/distill-a-provider/gaps.md`.
-   Stage `intake.toml` and saved sources in a separate input folder outside `providers/`. Follow `docs/north-star/contract/build-records.md`.
+   Stage `intake.toml` and saved sources in a separate input folder outside `providers/`. Follow `docs/reference/contract/build-records.md`.
    Done when every sourced fact cites a saved source and revision, and gaps or unknowns are recorded.
 
-3. **Scope and attempt start.** Follow `docs/north-star/contract/distillation-records.md` and inspect `providers/gzip/intake.toml`, `providers/gzip/inventory.toml`, `providers/gzip/selection.toml`, and `providers/gzip/progress.toml` as a compact working example.
+3. **Scope and attempt start.** Follow `docs/reference/contract/distillation-records.md` and inspect `providers/gzip/intake.toml`, `providers/gzip/inventory.toml`, `providers/gzip/selection.toml`, and `providers/gzip/progress.toml` as a compact working example.
    Save upstream help/manual snapshots under `sources/` inside the input folder (matching `location = "sources/..."`).
    List every user-facing operation, excluded upkeep operation, and exposed parameter flag in `[[sources]].items`. Leave unexposed tuning flags out of `items` and record that bounded scope in `intake.toml`.
    Keep `[[sources]].items` unique lowercase kebab-case slugs. Never collapse case-sensitive flags like `-d`/`-D` or `-h`/`-H` to the same slug. Cover every listed item with one `[[coverage]]` row.
@@ -74,9 +74,9 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Check `ncly describe <tool> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
    Done when offline tests pass in both environments and implemented jobs are recorded in `progress.toml`.
 
-6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`), `skills/use-nicely/SKILL.md`, and `docs/providers.md`.
+6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`), `skills/use-nicely/SKILL.md`, and `docs/reference/providers.md`.
    Run `just check` offline and `just distill verify --offline <tool>`. Fix any failure before real-tool checks.
-   Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/north-star/contract/distillation-live.md`.
+   Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/reference/contract/distillation-live.md`.
    Run `just distill verify <tool> --workspace <dir>` (when workspace `live.json` is omitted, it defaults `Build.Revision` from `HEAD`, `Build.Package` from `./providers/<tool>/cmd/ncly-<tool>`, and `Program` from `PATH`). Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.
    Done when `just distill verify` returns `ready: true`, `just distill status` reports `phase: "ready"`, and `target/` is empty.
 

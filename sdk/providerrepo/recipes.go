@@ -52,7 +52,7 @@ func contractDirectory() result {
 	if err != nil {
 		return failed("contract", err)
 	}
-	path := filepath.Join(strings.TrimSpace(string(dir)), "docs", "north-star", "contract")
+	path := filepath.Join(strings.TrimSpace(string(dir)), "docs", "reference", "contract")
 	info, err := os.Stat(path)
 	if err != nil {
 		return failed("contract", err)

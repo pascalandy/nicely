@@ -6,7 +6,7 @@ description: "Use after a merge that makes a Nicely item Shipped or fixes a rele
 # Release nicely
 
 Run this cycle after each merge that makes an item Shipped or fixes a released behavior, without a request.
-[D043](../../../docs/north-star/decisions/D043-milestone-versions.md) owns these triggers, and [D065](../../../docs/north-star/decisions/D065-backlog-items.md) owns version numbering.
+[D043](../../../docs/explanation/decisions/D043-milestone-versions.md) owns these triggers, and [D065](../../../docs/explanation/decisions/D065-backlog-items.md) owns version numbering.
 A release is never a card and never blocks the next item.
 
 Copy this checklist and tick each step:
@@ -49,7 +49,7 @@ Copy this checklist and tick each step:
 9. Check the same SHA on macOS, through the `fleet` skill.
    Make a clean clone or worktree at that SHA on the mini, and run `uv run --no-project --python 3.12 just check-full --keep-going` there.
    Require exit 0.
-   Use the mbp only if the mini is offline or lacks Nicely or a required tool, as [dev-preferences.md](../../../docs/north-star/dev-preferences.md#run-macos-checks-on-the-mini) says.
+   Use the mbp only if the mini is offline or lacks Nicely or a required tool, as [dev-preferences.md](../../../docs/reference/dev-preferences.md#run-macos-checks-on-the-mini) says.
    Report the machine, and the reason for a fallback to the mbp.
    If a check fails, fix the cause through a merged pull request and restart the cycle.
 10. Require empty output from `git status --porcelain` and the same SHA from `git rev-parse HEAD`.

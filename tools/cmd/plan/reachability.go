@@ -25,8 +25,8 @@ func checkReachability(root string) ([]string, error) {
 		recursive bool
 		skipDirs  []string
 	}{
-		{"user docs", []string{"README.md", "docs/README.md"}, "docs", false, nil},
-		{"contract docs", []string{"docs/north-star/contract.md"}, "docs/north-star/contract", true, nil},
+		{"user docs", []string{"README.md", "docs/INDEX.md"}, "docs", false, nil},
+		{"contract docs", []string{"docs/reference/contract.md"}, "docs/reference/contract", true, nil},
 		{"verify features", []string{".agents/skills/verify-nicely/features/README.md"}, ".agents/skills/verify-nicely/features", true, nil},
 		{"transcript docs", []string{"providers/transcript/spec.md"}, "providers/transcript", true, []string{"testdata", "skill"}},
 	}

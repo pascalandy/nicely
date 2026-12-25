@@ -32,7 +32,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 #### E01-T01: Expand core contract documents for local logging and observability boundaries → #593
 
 - Kind: chore · Executor: agent · State: todo
-- Today: `docs/north-star/contract/observability.md` defines only the channel overview and collapse placeholders from `D085`. The five sibling contract files omit observability state exemptions, `NCLY_NO_LOG`, `NCLY_NO_TELEMETRY`, `DO_NOT_TRACK`, `NCLY_INTERNAL_DESCRIBE`, and official provider provenance rules.
+- Today: `docs/reference/contract/observability.md` defines only the channel overview and collapse placeholders from `D085`. The five sibling contract files omit observability state exemptions, `NCLY_NO_LOG`, `NCLY_NO_TELEMETRY`, `DO_NOT_TRACK`, `NCLY_INTERNAL_DESCRIBE`, and official provider provenance rules.
 - After: All six contract documents specify the approved W26 observability contract clearly within `just limits` word and size limits, so downstream implementers never need to open `00-business-case.md`.
 - Traces: [BC §3.1](../00-business-case.md#31-contrôles-de-configuration-variables-denvironnement-et-isolation), [BC §3.2](../00-business-case.md#32-point-dobservation-unique-exclusions-et-listes-blanches-officielles), [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), FR-01, FR-02
 - Contract:
@@ -41,9 +41,9 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   - Precedence and switches: `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY` obey `D066` (`1` disables, `""`/`0` off, other fails closed OFF with exit 2 `USAGE_INVALID`; `--help`, `--version`, completion allowed). `log` precedence: `NCLY_NO_LOG` > invalid config > `config.local.toml` > `config.toml` > `true` (unaffected by `DO_NOT_TRACK`). `telemetry` precedence: lenient `DO_NOT_TRACK` (`1`/`true`/`yes`/`on`/`y`) > `NCLY_NO_TELEMETRY` > invalid config > CI/dev-build > `config.local.toml` > `config.toml` > `notice-pending` > `true`.
   - Provenance and scrubbing: `official` requires official slug, `$XDG_DATA_HOME/nicely/extensions/` path (never arbitrary `PATH` or `$XDG_CONFIG_HOME/nicely/providers/`), and zero non-allowlisted manifest entries; non-official entries collapse to `custom`, `CUSTOM_ERROR`, `CUSTOM_WARNING` and omit `command_path`, `flag_names`, `run_id`. Pure-Go RE2 scrubber covers token prefixes, `Authorization` headers, JWTs, credential URLs, emails, rune-boundary `$HOME`/user/host/custom slugs/`*_API_KEY` env values (never OS keychain), token-level path redaction keeping trailing error text, high-entropy runs (`>= 32` chars, Shannon `>= 3.5`), and structured `{id, status, code}` export for `auth.grants` and custom doctor checks.
 - Acceptance:
-  - [ ] `docs/north-star/contract/observability.md` documents every `history.jsonl` schema v1 field, rotation and lock bounds, provenance and `custom` collapse rules, and RE2 plus structured `--doctor` scrubbing rules listed in `Contract`.
-  - [ ] `docs/north-star/contract/global-flags.md` documents flagless `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY` under `D066`, lenient `DO_NOT_TRACK`, and the `--dry-run` observability exemption.
-  - [ ] `docs/north-star/contract/configuration.md` documents top-level boolean keys `log` and `telemetry` and both precedence chains from `Contract`.
+  - [ ] `docs/reference/contract/observability.md` documents every `history.jsonl` schema v1 field, rotation and lock bounds, provenance and `custom` collapse rules, and RE2 plus structured `--doctor` scrubbing rules listed in `Contract`.
+  - [ ] `docs/reference/contract/global-flags.md` documents flagless `NCLY_NO_LOG` and `NCLY_NO_TELEMETRY` under `D066`, lenient `DO_NOT_TRACK`, and the `--dry-run` observability exemption.
+  - [ ] `docs/reference/contract/configuration.md` documents top-level boolean keys `log` and `telemetry` and both precedence chains from `Contract`.
   - [ ] `owned-runs.md`, `programs-that-ncly-runs.md`, and `providers.md` document `NCLY_NO_TELEMETRY=1`, `NCLY_TEST_TELEMETRY_ENDPOINT`, `NCLY_INTERNAL_DESCRIBE`, and `$XDG_DATA_HOME/nicely/extensions/` provenance.
   - [ ] `uv run --no-project --python 3.12 just test-docs` and `just limits --base origin/main` exit 0.
 - Verify: `just check`
@@ -57,12 +57,12 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   "blocked_by": [],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/observability.md",
-    "docs/north-star/contract/global-flags.md",
-    "docs/north-star/contract/configuration.md",
-    "docs/north-star/contract/owned-runs.md",
-    "docs/north-star/contract/programs-that-ncly-runs.md",
-    "docs/north-star/contract/providers.md"
+    "docs/reference/contract/observability.md",
+    "docs/reference/contract/global-flags.md",
+    "docs/reference/contract/configuration.md",
+    "docs/reference/contract/owned-runs.md",
+    "docs/reference/contract/programs-that-ncly-runs.md",
+    "docs/reference/contract/providers.md"
   ]
 }
 ```
@@ -369,7 +369,7 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Today: `$XDG_STATE_HOME/nicely/logs/` has no Go storage layer and no stdlib UUIDv7 generator. It also lacks a bounded `logs/history.lock` writer with 2-file 1 MB rotation and a `history.jsonl` compatibility test in `sdk/contract/` (`compat_test.go` is already over 10,000 bytes).
 - After: `internal/cli/log_store.go` writes, rotates, reads, and clears `logs/history.jsonl` and `logs/history.1.jsonl` (`0600`) under `logs/history.lock`. Passive append waits up to 100 ms, and clear waits up to 500 ms (`TEMPORARY` exit 75). Sibling `sdk/contract/compat_observability_test.go` protects the `history.jsonl` v1 schema.
 - Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-06, NFR-01, NFR-03, NFR-04, NFR-05
-- Contract: `logs/history.jsonl` v1 JSONL record format (defined in `docs/north-star/contract/observability.md`), 1 MB 2-file rotation, 100 ms passive lock wait, and 500 ms `clear` lock wait
+- Contract: `logs/history.jsonl` v1 JSONL record format (defined in `docs/reference/contract/observability.md`), 1 MB 2-file rotation, 100 ms passive lock wait, and 500 ms `clear` lock wait
 - Acceptance:
   - [ ] `go test -race ./internal/cli -run TestLogStore` passes. It proves UUIDv7 monotonicity, `0600` permissions, 1 MB rotation to `history.1.jsonl`, empty `State` no-op, and silent drop on passive timeout.
   - [ ] `go test ./internal/cli -run TestLogStoreClearContention` proves `Clear` waits up to 500 ms on `logs/history.lock`, returns a `TEMPORARY` error when held, and never deletes `logs/history.lock`.
@@ -497,19 +497,19 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 - Problem (CMO): Users and agents cannot inspect recent local logs, generate scrubbed GitHub issue reports, or clear local history through `ncly`. Neither the bundled `nicely` skill nor `verify-nicely` covers local logging.
 - Outcome (FMO): `ncly log recent`, `ncly log report`, and `ncly log clear` ship in core with full spec lockstep (`D085-log`), schemas, i18n catalog entries, bundled `nicely` skill guidance, and a `verify-nicely` feature guide.
 
-#### E04-T05: Split core-spec.md into per-command files under docs/north-star/core-spec/ → #616
+#### E04-T05: Split core-spec.md into per-command files under docs/reference/core-spec/ → #616
 
 - Kind: chore · Executor: agent · State: todo
-- Today: `docs/north-star/core-spec.md` is 38,198 bytes, exceeding the 10,000-byte file cap in `tools/cmd/plan/limits.go`. Any PR that adds `ncly log` directly to `core-spec.md` fails `just limits`. Over 50 repository documents link to `#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`, and `#command-tree` anchors in `core-spec.md`.
-- After: Whole sections move verbatim into `docs/north-star/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`), each under 10,000 bytes. `docs/north-star/core-spec.md` stays under 3,500 bytes, retains `## Command tree`, `## ncly completion`, `## Examples`, and stub link headings for every existing anchor so all existing links and `spec_test.go` stay green with zero behavior change.
+- Today: `docs/reference/core-spec.md` is 38,198 bytes, exceeding the 10,000-byte file cap in `tools/cmd/plan/limits.go`. Any PR that adds `ncly log` directly to `core-spec.md` fails `just limits`. Over 50 repository documents link to `#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`, and `#command-tree` anchors in `core-spec.md`.
+- After: Whole sections move verbatim into `docs/reference/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`), each under 10,000 bytes. `docs/reference/core-spec.md` stays under 3,500 bytes, retains `## Command tree`, `## ncly completion`, `## Examples`, and stub link headings for every existing anchor so all existing links and `spec_test.go` stay green with zero behavior change.
 - Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), [BC §4](../00-business-case.md#4-exigences-non-fonctionnelles), FR-09, NFR-05
-- Contract: Pure structural Markdown split of `docs/north-star/core-spec.md` into `docs/north-star/core-spec/*.md` preserving all existing heading anchors and `## Command tree`
+- Contract: Pure structural Markdown split of `docs/reference/core-spec.md` into `docs/reference/core-spec/*.md` preserving all existing heading anchors and `## Command tree`
 - Acceptance:
-  - [ ] `docs/north-star/core-spec.md` and each new file in `docs/north-star/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`) are each under 10,000 bytes.
-  - [ ] `docs/north-star/core-spec.md` retains `## Command tree`, `## ncly completion`, `## Examples`, and stub headings with relative links for every moved section (`#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`).
+  - [ ] `docs/reference/core-spec.md` and each new file in `docs/reference/core-spec/` (`describe.md`, `run.md`, `doctor.md`, `doctor-requirements.md`, `auth.md`, `auth-grants.md`) are each under 10,000 bytes.
+  - [ ] `docs/reference/core-spec.md` retains `## Command tree`, `## ncly completion`, `## Examples`, and stub headings with relative links for every moved section (`#ncly-describe`, `#ncly-run`, `#ncly-doctor`, `#required-programs`, `#required-keys`, `#ncly-auth`).
   - [ ] `go test ./internal/cli -run TestCommandsAgreeWithTheSpec`, `just test-docs`, and `just limits --base origin/main` exit 0 with zero behavioral changes.
 - Verify: `just check`
-- Out of scope: Adding `ncly log` to the command tree or creating `docs/north-star/core-spec/log.md` (E04-T01)
+- Out of scope: Adding `ncly log` to the command tree or creating `docs/reference/core-spec/log.md` (E04-T01)
 - Traps: Want: Move existing sentences verbatim in one split commit so `limits.go` recognizes prior sentences and every link stays intact. Not: Editing frozen history docs or changing command semantics during the split.
 - Ready review: Product Owner, 2026-12-10, plan checks pass
 
@@ -519,13 +519,13 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   "blocked_by": [],
   "needs": [],
   "touches": [
-    "docs/north-star/core-spec.md",
-    "docs/north-star/core-spec/describe.md",
-    "docs/north-star/core-spec/run.md",
-    "docs/north-star/core-spec/doctor.md",
-    "docs/north-star/core-spec/doctor-requirements.md",
-    "docs/north-star/core-spec/auth.md",
-    "docs/north-star/core-spec/auth-grants.md"
+    "docs/reference/core-spec.md",
+    "docs/reference/core-spec/describe.md",
+    "docs/reference/core-spec/run.md",
+    "docs/reference/core-spec/doctor.md",
+    "docs/reference/core-spec/doctor-requirements.md",
+    "docs/reference/core-spec/auth.md",
+    "docs/reference/core-spec/auth-grants.md"
   ]
 }
 ```
@@ -533,14 +533,14 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
 #### E04-T01: Reserve the log domain and specify ncly log commands in core-spec and architecture → #605
 
 - Kind: chore · Executor: agent · State: todo
-- Today: `docs/north-star/architecture.md` and `internal/cli/root.go` (`reservedNames`) do not reserve `log`. `docs/north-star/core-spec.md` does not specify `ncly log recent`, `report`, or `clear`, and `internal/cli/spec_test.go` has `active = ""`.
-- After: `architecture.md` and `root.go` reserve `log`. `core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` and links `docs/north-star/core-spec/log.md` (which specifies flags, JSON schemas, and 2 to 5 examples per subcommand). `spec_test.go` sets `active = "D085-log"`, and `docs/north-star/rules/session.md` (`W03`) links the new privacy tests.
+- Today: `docs/reference/architecture.md` and `internal/cli/root.go` (`reservedNames`) do not reserve `log`. `docs/reference/core-spec.md` does not specify `ncly log recent`, `report`, or `clear`, and `internal/cli/spec_test.go` has `active = ""`.
+- After: `architecture.md` and `root.go` reserve `log`. `core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` and links `docs/reference/core-spec/log.md` (which specifies flags, JSON schemas, and 2 to 5 examples per subcommand). `spec_test.go` sets `active = "D085-log"`, and `docs/reference/rules/session.md` (`W03`) links the new privacy tests.
 - Traces: [BC §3.3](../00-business-case.md#33-stockage-local-log-nettoyage-re2-et-commandes-ncly-log), FR-09, NFR-05
-- Contract: `core-spec.md` (`D085-log` command tree entry and link), `docs/north-star/core-spec/log.md`, `architecture.md` domain table, `reservedNames`, and `spec_test.go` `active = "D085-log"`
+- Contract: `core-spec.md` (`D085-log` command tree entry and link), `docs/reference/core-spec/log.md`, `architecture.md` domain table, `reservedNames`, and `spec_test.go` `active = "D085-log"`
 - Acceptance:
-  - [ ] `docs/north-star/core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` (zero wave IDs) and links `docs/north-star/core-spec/log.md`.
-  - [ ] `docs/north-star/core-spec/log.md` specifies `ncly log recent`, `ncly log report`, and `ncly log clear` flags, JSON schemas, and 2 to 5 examples for each subcommand within 10,000 bytes.
-  - [ ] `docs/north-star/architecture.md` adds `log` as a `core` row in `Domains and commands`, `internal/cli/root.go` adds `"log"` to `reservedNames`, and `docs/north-star/rules/session.md` updates `W03`.
+  - [ ] `docs/reference/core-spec.md` adds `log recent|report|clear` with permanent marker `D085-log` (zero wave IDs) and links `docs/reference/core-spec/log.md`.
+  - [ ] `docs/reference/core-spec/log.md` specifies `ncly log recent`, `ncly log report`, and `ncly log clear` flags, JSON schemas, and 2 to 5 examples for each subcommand within 10,000 bytes.
+  - [ ] `docs/reference/architecture.md` adds `log` as a `core` row in `Domains and commands`, `internal/cli/root.go` adds `"log"` to `reservedNames`, and `docs/reference/rules/session.md` updates `W03`.
   - [ ] `go test ./internal/cli -run 'TestReservedNamesAgreeWithTheDomainTable|TestCommandsAgreeWithTheSpec'`, `just test-docs`, and `just limits --base origin/main` exit 0.
 - Verify: `just check`
 - Out of scope: Splitting existing `core-spec.md` sections (E04-T05), implementing `ncly log` handlers (E04-T02), and flipping `"D085-log"` into `shipped` (E04-T03)
@@ -556,10 +556,10 @@ Livrer la fondation locale de journalisation structurée (`logs/history.jsonl`),
   ],
   "needs": [],
   "touches": [
-    "docs/north-star/core-spec.md",
-    "docs/north-star/core-spec/log.md",
-    "docs/north-star/architecture.md",
-    "docs/north-star/rules/session.md",
+    "docs/reference/core-spec.md",
+    "docs/reference/core-spec/log.md",
+    "docs/reference/architecture.md",
+    "docs/reference/rules/session.md",
     "internal/cli/root.go",
     "internal/cli/spec_test.go"
   ]

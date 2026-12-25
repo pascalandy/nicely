@@ -71,7 +71,7 @@ fct_repository() {
 	PATH="/usr/bin:${PATH}" "$(command -v go)" -C "${repo}" tool ncly skill view "${slug}" >"${scratch}/skill.out"
 	fct_has "${scratch}/skill.out" "name: ${slug}"
 	grep -qF "ncly ${command}" "${scratch}/skill.out" || fct_fail 'the installed skill teaches the wrong command'
-	[[ "$(cd "${repo}" && just contract)" == "${root}/docs/north-star/contract" ]] || fct_fail "just contract does not print ${root}/docs/north-star/contract"
+	[[ "$(cd "${repo}" && just contract)" == "${root}/docs/reference/contract" ]] || fct_fail "just contract does not print ${root}/docs/reference/contract"
 	printf 'stale\n' >"${providers}/ncly-${slug}.locales/stale.toml"
 	printf 'stale\n' >"${providers}/ncly-${slug}.skill/stale.md"
 	printf 'stale\n' >"${providers}/ncly-${slug}.toml"

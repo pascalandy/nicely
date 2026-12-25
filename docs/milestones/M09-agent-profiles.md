@@ -11,11 +11,11 @@ Version: v0.9.0
 
 `agent` is an external extension in `extensions/agent/`, built as `ncly-agent` on the existing SDK. It prepares one trusted task for Codex. [Its spec](../../providers/agent/spec.md) defines the command, settings, and tools policy. Execution and records arrive in [M10](M10-agent-run.md).
 
-Use Codex's existing login. The extension declares no API key and forwards none. [M08](M08-grants.md) still serves extensions that need a key, such as transcript. A Codex API key and additional harnesses stay in [XT-106](../ideas.md#deferred-work).
+Use Codex's existing login. The extension declares no API key and forwards none. [M08](M08-grants.md) still serves extensions that need a key, such as transcript. A Codex API key and additional harnesses stay in [XT-106](../reference/ideas.md#deferred-work).
 
 One model and effort can come from flags or `[agent]` defaults. Named profiles, providers, a model catalog, and a generic adapter registry stay in M99. There is one Codex invocation to implement.
 
-`just install` puts `ncly` in `~/.local/bin/` and the extension files in Nicely's data folder. Taps wait in [COR-622](../ideas.md#core-ideas).
+`just install` puts `ncly` in `~/.local/bin/` and the extension files in Nicely's data folder. Taps wait in [COR-622](../reference/ideas.md#core-ideas).
 
 ## Cards
 
@@ -27,7 +27,7 @@ One model and effort can come from flags or `[agent]` defaults. Named profiles, 
 
 ### M09-T1 Extension and install
 
-- **Read:** [agent spec](../../providers/agent/spec.md), [Extensions](../north-star/contract/providers.md), [Required programs](../north-star/core-spec.md#required-programs)
+- **Read:** [agent spec](../../providers/agent/spec.md), [Extensions](../reference/contract/providers.md), [Required programs](../reference/core-spec.md#required-programs)
 - **Proves:** `extensions/agent/testdata/script/agent_install.txtar`
 
 Add the manifest, catalogs, skill, and binary in `extensions/agent/`. Add `just install`, which puts `ncly` in `~/.local/bin/` and the extension files in Nicely's data folder. Declare Codex as a required program, with its minimum version and local version probe. Existing doctor behavior then checks `agent.codex`; no separate profile scanner or status command is needed.
@@ -36,7 +36,7 @@ Prove that `ncly agent --help` reaches the installed extension. A missing or old
 
 ### M09-T2 Codex dry run
 
-- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Settings](../../providers/agent/spec.md#settings), [Codex invocation](../../providers/agent/spec.md#codex-invocation), [Operations](../north-star/contract/operations.md)
+- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Settings](../../providers/agent/spec.md#settings), [Codex invocation](../../providers/agent/spec.md#codex-invocation), [Operations](../reference/contract/operations.md)
 - **Proves:** `extensions/agent/testdata/script/agent_dry_run.txtar`
 
 Resolve the model, effort, trusted task, and working directory. Check Codex's version and the requested tools mode through `sdk/runner`. Show the redacted invocation without launching a task. Missing model, unreadable task file, and invalid settings fail before launch.

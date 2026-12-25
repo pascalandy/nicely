@@ -17,7 +17,7 @@ import (
 // exampleCode.
 func knownCodes(root string) (map[string]bool, error) {
 	codes := map[string]bool{exampleCode: true}
-	parts, err := filepath.Glob(filepath.Join(root, "docs", "north-star", "contract", "*.md"))
+	parts, err := filepath.Glob(filepath.Join(root, "docs", "reference", "contract", "*.md"))
 	if err != nil {
 		return nil, err
 	}

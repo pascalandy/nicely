@@ -11,9 +11,9 @@ Version: v0.10.0
 
 An agent task can bill and modify its working directory. Preserve a record before launch, a verified answer after success, and an honest result after interruption. This milestone implements one item, `task`, and one step, `paid`, through the record support in `sdk/`. [The agent spec](../../providers/agent/spec.md#records-and-replay) fixes its inputs and evidence.
 
-The record format and run-ID rules still apply. Partial multi-step continuation, child-run recovery, effect-policy migration fixtures, and explicit resume stay in [COR-621](../ideas.md#core-ideas). Do not implement them to prepare for transcript or another future consumer.
+The record format and run-ID rules still apply. Partial multi-step continuation, child-run recovery, effect-policy migration fixtures, and explicit resume stay in [COR-621](../reference/ideas.md#core-ideas). Do not implement them to prepare for transcript or another future consumer.
 
-Core keeps `run list` and `run view`: a human can recover a generated ID after losing output. They read the same records and need no index or database. Their text output takes the looks that [ncly run](../north-star/core-spec.md#ncly-run) records from M07; add no new design.
+Core keeps `run list` and `run view`: a human can recover a generated ID after losing output. They read the same records and need no index or database. Their text output takes the looks that [ncly run](../reference/core-spec.md#ncly-run) records from M07; add no new design.
 
 ## Cards
 
@@ -27,7 +27,7 @@ Core keeps `run list` and `run view`: a human can recover a generated ID after l
 
 ### M10-T1 One-step records
 
-- **Read:** [Records and evidence](../north-star/contract/records-and-evidence.md), [Record format](../north-star/contract/record-format.md), [Run IDs](../north-star/contract/run-ids.md), [Records and replay](../../providers/agent/spec.md#records-and-replay), [Codex invocation](../../providers/agent/spec.md#codex-invocation)
+- **Read:** [Records and evidence](../reference/contract/records-and-evidence.md), [Record format](../reference/contract/record-format.md), [Run IDs](../reference/contract/run-ids.md), [Records and replay](../../providers/agent/spec.md#records-and-replay), [Codex invocation](../../providers/agent/spec.md#codex-invocation)
 - **Proves:** `extensions/agent/testdata/script/agent_run_record.txtar`
 
 Add record support in `sdk/`, using the durable writes and locks of `sdk/platform/`. Record one `task` item and one `paid` step, and run one Codex task under that record through `sdk/runner`, with the preparation of M09. A counted stub Codex stands for it in the scenario. Persist intent and complete the durability barrier before the stub starts. A failed barrier starts nothing. Publish verified `answer.txt` and completion before returning success.
@@ -36,7 +36,7 @@ Prove the run lock, unsupported or unreadable record refusal, and saved artifact
 
 ### M10-T2 Codex execution and replay
 
-- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Records and replay](../../providers/agent/spec.md#records-and-replay), [Run IDs](../north-star/contract/run-ids.md), [Retry safety](../north-star/contract/retry-safety.md)
+- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Records and replay](../../providers/agent/spec.md#records-and-replay), [Run IDs](../reference/contract/run-ids.md), [Retry safety](../reference/contract/retry-safety.md)
 - **Proves:** `extensions/agent/testdata/script/agent_run.txtar`
 
 Answer a repeated call from the record of M10-T1. The same completed invocation and run ID return the verified saved result after a configuration change, with no second harness call, not even the version probe.
@@ -45,21 +45,21 @@ Different stated inputs under that ID fail with `USAGE_INVALID`. Unknown paid wo
 
 ### M10-T3 Run list
 
-- **Read:** [ncly run](../north-star/core-spec.md#ncly-run)
+- **Read:** [ncly run](../reference/core-spec.md#ncly-run)
 - **Proves:** `testdata/script/run_list.txtar`
 
 Add `ncly run list` in `internal/cli`. Filter before the limit and report `more`, so lost output remains discoverable without guessing the newest run. Read records directly and preserve the bounded item-key preview.
 
 ### M10-T4 Run view
 
-- **Read:** [ncly run](../north-star/core-spec.md#ncly-run), [Record format](../north-star/contract/record-format.md)
+- **Read:** [ncly run](../reference/core-spec.md#ncly-run), [Record format](../reference/contract/record-format.md)
 - **Proves:** `testdata/script/run_view.txtar`
 
 Add `ncly run view` in `internal/cli`. Return the saved record and lock-based `active`. A failed saved operation still inspects with exit 0. Missing and unsupported records have explicit errors. Teach `run list`, `run view`, and caller-chosen run IDs in the `nicely` skill.
 
 ### M10-T5 Cancellation and failures
 
-- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Retry safety](../north-star/contract/retry-safety.md)
+- **Read:** [ncly agent](../../providers/agent/spec.md#ncly-agent), [Programs that ncly runs](../reference/contract/programs-that-ncly-runs.md), [Retry safety](../reference/contract/retry-safety.md)
 - **Proves:** `extensions/agent/testdata/script/agent_run_cancel.txtar`, `extensions/agent/testdata/script/agent_run_failures.txtar`, `extensions/agent/testdata/script/agent_run_boundaries.txtar`
 
 Ctrl-C, SIGTERM, and timeout stop the process tree. A task that may have started remains `unknown`; nothing retries it automatically. Signals retain exits 130 and 143. A failed start can be `failed`, and a nonzero exit or missing answer after launch is `unknown`.

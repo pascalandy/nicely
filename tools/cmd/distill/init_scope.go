@@ -31,7 +31,7 @@ func formatDiagnostics(label string, ds []records.Diagnostic) error {
 		}
 		fmt.Fprintf(&b, "  - %s: %s\n", loc, d.Message)
 	}
-	b.WriteString("hint: see docs/north-star/contract/distillation-records.md and providers/gzip/inventory.toml for valid record examples")
+	b.WriteString("hint: see docs/reference/contract/distillation-records.md and providers/gzip/inventory.toml for valid record examples")
 	return errors.New(b.String())
 }
 

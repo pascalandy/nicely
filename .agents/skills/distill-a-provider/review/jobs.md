@@ -2,7 +2,7 @@
 
 This file holds section 0 of the [provider review](../review.md). Its checks read `$P/progress.toml`, which `.agents/skills/distill-a-provider/progress.md` defines.
 
-Versioned records follow [Distillation records](../../../../docs/north-star/contract/distillation-records.md).
+Versioned records follow [Distillation records](../../../../docs/reference/contract/distillation-records.md).
 The repository's `tools/cmd/distill/records` package validates their TOML types, status fields, wave identities, and gap names offline.
 Its diagnostics identify the file, field, and job when available. Valid incomplete rows remain readable.
 The manual queries below apply to legacy records only. They do not establish approval of a versioned selection.

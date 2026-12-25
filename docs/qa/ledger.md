@@ -30,7 +30,7 @@ The reference row set the budgets on 2026-10-29, on the Linux test host, with a 
 
 ## Corrections
 
-Add one row per correction, newest first, as step 4 of [Move a correction](../north-star/decisions/D068-verification-map.md#move-a-correction) asks.
+Add one row per correction, newest first, as step 4 of [Move a correction](../explanation/decisions/D068-verification-map.md#move-a-correction) asks.
 Level is the level of D068 where the correction landed, from 1 to 4. Owner is A, B, or C.
 A correction that lands below the highest level that can prevent its failure says so in its Failure cell.
 `just test` refuses another Level or Owner.

@@ -17,7 +17,7 @@ import (
 // index is each Markdown file of coreRules but its README, which lists the
 // support code. The template index is templateIndex and its parts.
 const (
-	coreRules     = "docs/north-star/rules"
+	coreRules     = "docs/reference/rules"
 	templateIndex = "template/AGENTS/rule-index.md.jinja"
 	templateParts = "template/AGENTS/rule-index"
 	proseOnly     = "Prose only"

@@ -12,7 +12,7 @@ import (
 )
 
 func TestGlobalFlagsAgreeWithTheSpec(t *testing.T) {
-	tables, err := specdoc.Tables("../../docs/north-star/contract/global-flags.md", "Global flags")
+	tables, err := specdoc.Tables("../../docs/reference/contract/global-flags.md", "Global flags")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -43,7 +43,7 @@ func TestGlobalFlagsAgreeWithTheSpec(t *testing.T) {
 // TestReservedNamesAgreeWithTheDomainTable compares the reserved names with the
 // core and bundled rows of the domain table in architecture.md.
 func TestReservedNamesAgreeWithTheDomainTable(t *testing.T) {
-	tables, err := specdoc.Tables("../../docs/north-star/architecture.md", "Domains and commands")
+	tables, err := specdoc.Tables("../../docs/reference/architecture.md", "Domains and commands")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,11 +85,11 @@ var (
 // the queued item may still be missing, and is compared once its
 // item ships.
 func TestCommandsAgreeWithTheSpec(t *testing.T) {
-	spec, err := specdoc.Block("../../docs/north-star/core-spec.md", "Command tree")
+	spec, err := specdoc.Block("../../docs/reference/core-spec.md", "Command tree")
 	if err != nil {
 		t.Fatal(err)
 	}
-	tables, err := specdoc.Tables("../../docs/north-star/architecture.md", "Domains and commands")
+	tables, err := specdoc.Tables("../../docs/reference/architecture.md", "Domains and commands")
 	if err != nil {
 		t.Fatal(err)
 	}

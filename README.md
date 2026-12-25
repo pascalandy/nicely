@@ -15,7 +15,7 @@ brew install pascalandy/tap/ncly
 On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
 Releases ship `ncly` and its bundled `skill` provider.
 From a checkout, `just install` builds `ncly` and all sixteen external first-party providers.
-See [Install Nicely](docs/installation.md) for Linux steps, shell completion, and standalone providers.
+See [Install Nicely](docs/how-to/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent
 
@@ -59,7 +59,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 The twenty-nine distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
-See [First-party providers](docs/providers.md) for prerequisites, keys, and verification details.
+See [First-party providers](docs/reference/providers.md) for prerequisites, keys, and verification details.
 
 ## Keys
 
@@ -72,32 +72,32 @@ ncly auth grant deepgram transcript
 ```
 
 Nicely never writes keys into config files.
-See [Manage keys and grants](docs/keys.md) for SSH setups, revocation, and diagnostics.
+See [Manage keys and grants](docs/how-to/keys.md) for SSH setups, revocation, and diagnostics.
 
 ## Documentation
 
-Start with the [documentation map](docs/README.md) or jump straight to a guide:
+Start with the [documentation map](docs/INDEX.md) or jump straight to a guide:
 
-- [Install Nicely](docs/installation.md): Homebrew, Linux archives, completions, and checkout builds
-- [Manage keys and grants](docs/keys.md): OS keychain, environment variables, and per-provider grants
-- [Commands and skills](docs/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/providers.md): all twenty-six in-repo providers and live discovery commands
-- [How Nicely works](docs/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
-- [Add an official provider](docs/official-provider.md): propose or distill a new CLI or HTTP API provider
+- [Install Nicely](docs/how-to/installation.md): Homebrew, Linux archives, completions, and checkout builds
+- [Manage keys and grants](docs/how-to/keys.md): OS keychain, environment variables, and per-provider grants
+- [Commands and skills](docs/reference/commands.md): core commands, global flags, bundled skills, and cancellation
+- [First-party providers](docs/reference/providers.md): all twenty-six in-repo providers and live discovery commands
+- [How Nicely works](docs/explanation/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
+- [Add an official provider](docs/how-to/official-provider.md): propose or distill a new CLI or HTTP API provider
 
 ## Privacy
 
 Current builds send no telemetry.
 `ncly` contacts an external service only when a command you run requires it, such as Deepgram for `ncly transcript`.
-Decision [D085](docs/north-star/decisions/D085-logging-and-telemetry.md) plans local structured logging in [W26](plan/waves/W26-local-logging-foundation.md) and opt-out pseudonymous telemetry before v1.0.0 in [W27](plan/waves/W27-outbound-telemetry-worker.md).
+Decision [D085](docs/explanation/decisions/D085-logging-and-telemetry.md) plans local structured logging in [W26](plan/waves/W26-local-logging-foundation.md) and opt-out pseudonymous telemetry before v1.0.0 in [W27](plan/waves/W27-outbound-telemetry-worker.md).
 
 ## Contributing
 
 Issues and pull requests are welcome.
 Read [AGENTS.md](AGENTS.md) for repository workflow and checks. See the [project plan](plan/01-project.md) for active waves.
 
-To contribute an official provider, start with the [request](docs/official-provider.md#the-prompt).
-Authors follow the [distillation skill](.agents/skills/distill-a-provider/SKILL.md) and [check their work](docs/official-provider.md#check-the-work-at-each-step).
+To contribute an official provider, start with the [request](docs/how-to/official-provider.md#the-prompt).
+Authors follow the [distillation skill](.agents/skills/distill-a-provider/SKILL.md) and [check their work](docs/how-to/official-provider.md#check-the-work-at-each-step).
 Reviewers use the [review checklist](.agents/skills/distill-a-provider/review.md).
 
 ## License

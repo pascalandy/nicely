@@ -180,11 +180,11 @@ fct_main() {
 	fct_python 'echo 3.12.7'
 	git -C "${root}/caller" init -q
 	fct_commit README.md
-	fct_docs_case "docs alone still run every full check" log.all docs/a.md docs/north-star/vision.md
+	fct_docs_case "docs alone still run every full check" log.all docs/a.md docs/explanation/vision.md
 	fct_docs_case "a commit of docs and code runs every check" log.all docs/a.md main.go
 	fct_docs_case "a commit of a docs file that is not Markdown runs every check" log.all docs/graph.toml
-	fct_docs_case "a commit of a contract doc runs every check" log.all docs/north-star/contract/codes.md
-	fct_docs_case "a commit of the core spec runs every check" log.all docs/north-star/core-spec.md
+	fct_docs_case "a commit of a contract doc runs every check" log.all docs/reference/contract/codes.md
+	fct_docs_case "a commit of the core spec runs every check" log.all docs/reference/core-spec.md
 	fct_docs_case "plan Markdown and graph JSON still run every full check" log.all plan/01-project.md plan/waves/W26-local-logging-foundation.graph.json
 	fct_docs_case "a commit of a docs JSON file runs every check" log.all docs/data.json
 	fct_docs_case "a commit of a non-doc plan file runs every check" log.all plan/script.sh

@@ -9,7 +9,7 @@ import (
 	"github.com/pascalandy/nicely/internal/specdoc"
 )
 
-const contractDir = "../../docs/north-star/contract/"
+const contractDir = "../../docs/reference/contract/"
 
 // shipped lists the milestones and releases whose error codes the registry
 // holds, and shippedWarnings those whose warning codes it holds.

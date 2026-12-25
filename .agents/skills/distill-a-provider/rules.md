@@ -10,7 +10,7 @@ Read the section needed for the current step.
 - Check the tool's manual for inherited option environment variables (such as `XZ_OPT` or `XZ_DEFAULTS`). Clear them via `Program.Env` so user shell defaults cannot bypass checks or alter output
 - Use `sdk/platform` input helpers in the client: `CheckRegularInput` (FIFO-safe regular file check), `CheckDistinctPaths` (`ErrSamePath` alias rejection), and `FileArg` (leading-dash protection)
 - The wire contract is the manifest sidecar, the catalog in `locales/`, the variables such as `NCLY_JSON` and `NCLY_NO_INPUT`, and the answer envelope
-- The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/north-star/contract/providers.md` links each rule
+- The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/reference/contract/providers.md` links each rule
 - Core gives each granted key as `<SERVICE>_API_KEY`. When keys live in a fnox store, run live tests under `fnox exec --only <NAMES> --if-missing error -- <command>`
 - A password of a file of the user, such as a PDF, is no key of a service. It passes through a flag that names a file, such as `--password-file`
 - Each retry or poll stops after at most 10 attempts and 60 seconds of backoff. Each test stops after at most 120 seconds
@@ -19,7 +19,7 @@ Read the section needed for the current step.
 - Reserve Copier and `nicely-provider-template` for standalone repositories
 - Start with an empty environment. Set absolute scratch paths for HOME, TMPDIR and all XDG directories, including XDG_BIN_HOME and XDG_DATA_HOME
 - Put the owned bin directory first on PATH. Include only verified tools and keep builds offline
-- Verify that both XDG_BIN_HOME and XDG_DATA_HOME resolve inside the [owned environment](../../../docs/north-star/contract/distillation-attempts.md#owned-workspace-and-build). Stop otherwise
+- Verify that both XDG_BIN_HOME and XDG_DATA_HOME resolve inside the [owned environment](../../../docs/reference/contract/distillation-attempts.md#owned-workspace-and-build). Stop otherwise
 - Only there, run `just install ncly <tool>` for temporary verification. Permanent installation requires a separate grant after `ready`
 - Check the resolved executable, provider, manifest, catalogs and skill against their recorded paths and fingerprints before use
 
@@ -29,11 +29,11 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 
 ## The error map
 
-- Each code has one exit, as `docs/north-star/contract/error-codes.md` defines
+- Each code has one exit, as `docs/reference/contract/error-codes.md` defines
 - Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. An invalid input of a wrapped program can also take an own code with exit 2. Declare each own code in `[[errors]]`. Give different codes to refusals that need different fixes, such as an invalid input and an occupied output, unless the contract gives both one code
 - Keep the stderr patterns in one table. Cite the saved source for each pattern. Test an unmatched failure as `RUNTIME` with exit 1
 - A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint
-- A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/north-star/contract/retry-safety.md` holds
+- A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/reference/contract/retry-safety.md` holds
 - Return a typed error for each code: a Go error type, or an Effect tagged error
 
 ## Tests
@@ -46,7 +46,7 @@ Before writing handlers, list each own code, expected exit and test name in the 
 For each own code, record a passing test name and the exact code and exit it asserts in both environments.
 Reject a skipped case even if its parent test passes.
 
-For a Go handler that must refuse identically in both modes, use [Direct handler tests](../../../docs/north-star/contract/direct-handler-tests.md).
+For a Go handler that must refuse identically in both modes, use [Direct handler tests](../../../docs/reference/contract/direct-handler-tests.md).
 Use `providertest.Cancels` for portable Linux and macOS `SIGINT`/`SIGTERM` cancellation checks instead of hand-rolling polling loops or FIFOs.
 Use validated arguments and flags without `dry-run`. Supply the provider's printer and isolated fixtures.
 For a usage error, protect the entire fixture directory with one call.
@@ -71,7 +71,7 @@ Test each mode separately when the expected results differ.
 - Simulate a tool that exits zero with truncated output. Assert failure, no publication and no change to protected files
 - Check [publication](effects.md#a-new-local-file) with an occupied path, a competing writer and `umask 077`. Verify cleanup after failures
 - Check the result content against a known fixture. For a lossless conversion, decode it and compare the promised values exactly
-- Check localized stdout separately from JSON. Follow the [dry-run rules](../../../docs/north-star/contract/operations.md) for checks that only execution can make
+- Check localized stdout separately from JSON. Follow the [dry-run rules](../../../docs/reference/contract/operations.md) for checks that only execution can make
 
 Before a fix, trace the failure through the client, command and test. Check that the assertion fails for the defect.
 

@@ -111,14 +111,14 @@ func TestDocOnlyDispatchSkipsCodePhases(t *testing.T) {
 	put(t, root, "internal/cli/assert_test.go", `package cli
 import ("os"; "testing")
 func TestAssertionOwner(t *testing.T) {
-    data, err := os.ReadFile("../../docs/north-star/core-spec.md")
+    data, err := os.ReadFile("../../docs/reference/core-spec.md")
     if err != nil || string(data) != "changed\n" { t.Fatal("doc assertion input missing", err) }
 }
 `)
 	testGit(t, root, "add", ".")
 	testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "doc dispatch")
 	testGit(t, root, "tag", "-f", "base")
-	put(t, root, "docs/north-star/core-spec.md", "changed\n")
+	put(t, root, "docs/reference/core-spec.md", "changed\n")
 	// The fixture declares neither lint tool. Unwanted lint setup or execution fails before successful dispatch.
 	for _, phase := range []string{"code", "all"} {
 		r := invoke(t, root, "--phase", phase)

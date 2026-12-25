@@ -7,7 +7,7 @@ description: Use to install, build, or remove an ncly provider.
 
 ## Install a provider
 
-[Release and install](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/north-star/contract/providers.md#release-and-install) holds the install rule:
+[Release and install](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/reference/contract/providers.md#release-and-install) holds the install rule:
 
 > A user installs a fixed version with `git clone --branch <tag> <repository>`, then `just install` in the clone, which need Go and `just`.
 > For an annotated tag, Git can warn that the tag `is not a commit!`, then note a detached HEAD: the clone holds the tagged commit.
@@ -38,7 +38,7 @@ To distill a tool into an official provider of the Nicely repository, use `.agen
 uv tool run copier@9.19.1 copy --vcs-ref VERSION --defaults --data domain=DOMAIN --data name=NAME --data module=github.com/me/ncly-DOMAIN-NAME gh:pascalandy/nicely ncly-DOMAIN-NAME
 ```
 
-Then build each command with the `nicely-provider-template` skill of the new repository, from the first command. That skill is in `.agents/skills/nicely-provider-template/`, and `AGENTS.md` gives the reading order and the recipes. [Providers](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/north-star/contract/providers.md) holds the rules of a provider.
+Then build each command with the `nicely-provider-template` skill of the new repository, from the first command. That skill is in `.agents/skills/nicely-provider-template/`, and `AGENTS.md` gives the reading order and the recipes. [Providers](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/reference/contract/providers.md) holds the rules of a provider.
 
 ## Update a provider repository
 
@@ -48,7 +48,7 @@ Run `just update VERSION` on a clean, committed Git tree, with a target Nicely t
 go -C "$(go mod download -json github.com/pascalandy/nicely@VERSION | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')" run ./sdk/providerrepo/cmd/providerrepo update VERSION "$PWD"
 ```
 
-A repository rendered at `v0.27.0` or earlier stops at `go mod tidy` while its own Go files import `sdk/extension`, `sdk/extensiontest`, or `sdk/extensionrepo`. Rename them to `sdk/provider`, `sdk/providertest`, and `sdk/providerrepo`, rename `Extension` to `Provider`, then rerun the bootstrap command with `--continue`. On a conflict, resolve each file and mark it with `git add`. Remove each `.rej` file, then run the printed bootstrap command with `--continue`. Success ends with `just check`. [Update a provider](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/north-star/contract/update-a-provider.md) holds the recovery rules, and the first build after an update from a template before `just finish`.
+A repository rendered at `v0.27.0` or earlier stops at `go mod tidy` while its own Go files import `sdk/extension`, `sdk/extensiontest`, or `sdk/extensionrepo`. Rename them to `sdk/provider`, `sdk/providertest`, and `sdk/providerrepo`, rename `Extension` to `Provider`, then rerun the bootstrap command with `--continue`. On a conflict, resolve each file and mark it with `git add`. Remove each `.rej` file, then run the printed bootstrap command with `--continue`. Success ends with `just check`. [Update a provider](https://github.com/pascalandy/nicely/blob/@NCLY_REVISION@/docs/reference/contract/update-a-provider.md) holds the recovery rules, and the first build after an update from a template before `just finish`.
 
 ## Remove a provider
 

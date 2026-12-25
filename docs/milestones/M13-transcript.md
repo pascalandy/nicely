@@ -22,8 +22,8 @@ Embed the engine with `go:embed`, extract it into Nicely's cache, and run it thr
 The command records intent before paid dispatch, verifies artifacts, locks runs, handles cancellation, and replays verified results.
 An incomplete run never causes a second upload under the same run ID.
 Summary, resume, and extra transcript features stay in
-[Transcript summary](../ideas.md#deferred-work), [Resume](../ideas.md#core-ideas), and
-[Transcript extras](../ideas.md#deferred-work).
+[Transcript summary](../reference/ideas.md#deferred-work), [Resume](../reference/ideas.md#core-ideas), and
+[Transcript extras](../reference/ideas.md#deferred-work).
 
 Scenarios use the test keychain, stubs, and counted calls.
 One path runs real Go, real `uv`, and the engine with a test transport that only the test binary installs.
@@ -53,7 +53,7 @@ Goldens made by the source program at `0c9c4a2` prove the three files for one re
 
 ### M13-T2 Protocol and dry run
 
-- **Read:** [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [Dry-run answer](../north-star/contract/dry-run-answer.md)
+- **Read:** [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [Dry-run answer](../reference/contract/dry-run-answer.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_protocol.txtar`, `extensions/transcript/testdata/script/transcript_dry_run.txtar`, `extensions/transcript/python/`
 
 Add the JSON Lines protocol to the engine, then embed, extract, and run it from Go.
@@ -67,7 +67,7 @@ Add the transcript feature to verify-nicely, and create the transcript skill.
 
 ### M13-T3 Transcription with a record
 
-- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Record format](../north-star/contract/record-format.md), [Run IDs](../north-star/contract/run-ids.md), [ncly run](../north-star/core-spec.md#ncly-run)
+- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Record format](../reference/contract/record-format.md), [Run IDs](../reference/contract/run-ids.md), [ncly run](../reference/core-spec.md#ncly-run)
 - **Proves:** `extensions/transcript/testdata/script/transcript_run.txtar`, `extensions/transcript/testdata/script/transcript_barrier.txtar`, `extensions/transcript/testdata/script/transcript_boundaries.txtar`
 
 Record the plan, record each candidate folder, then create it with an exclusive `mkdir`.
@@ -80,7 +80,7 @@ Register `AUTH_REJECTED`; a 401 gives that item code under an overall `RUNTIME`.
 
 ### M13-T4 Failures and replay
 
-- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Retry safety](../north-star/contract/retry-safety.md), [Keys](../north-star/contract/keys.md)
+- **Read:** [Records and replay](../../providers/transcript/spec/records-and-replay.md), [Protocol with the Python program](../../providers/transcript/spec/protocol.md), [Retry safety](../reference/contract/retry-safety.md), [Keys](../reference/contract/keys.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_failures.txtar`, `extensions/transcript/testdata/script/transcript_protocol_errors.txtar`, `extensions/transcript/testdata/script/transcript_replay.txtar`, `extensions/transcript/testdata/script/transcript_keys.txtar`
 
 A 504 after the upload counts one upload and leaves the step unknown; a repeat refuses with `RESUME_UNSAFE`.
@@ -91,7 +91,7 @@ Prove missing keys, missing grants, an unavailable keychain, and a granted envir
 
 ### M13-T5 Interruption and contenders
 
-- **Read:** [Programs that ncly runs](../north-star/contract/programs-that-ncly-runs.md), [Records and evidence](../north-star/contract/records-and-evidence.md), [Records and replay](../../providers/transcript/spec/records-and-replay.md)
+- **Read:** [Programs that ncly runs](../reference/contract/programs-that-ncly-runs.md), [Records and evidence](../reference/contract/records-and-evidence.md), [Records and replay](../../providers/transcript/spec/records-and-replay.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_cancel.txtar`, `extensions/transcript/testdata/script/transcript_contenders.txtar`
 
 Ctrl-C after `ack` exits 130, keeps `output_dir` in the answer, and leaves no child process.

@@ -13,7 +13,7 @@ Finish the YouTube path of [M13](M13-transcript.md) with doctor checks and fresh
 The transcript skill ships with M13, and this milestone adds the doctor step to it.
 [ncly transcript status](../../providers/transcript/spec.md#ncly-transcript-status) and [Fresh session](../../providers/transcript/spec/test-transport.md#fresh-session) own its behavior.
 Zoom, prompt discovery, `--open`, progress displays, additional browser support, and the `--live` Deepgram check remain in
-[Transcript extras](../ideas.md#deferred-work).
+[Transcript extras](../reference/ideas.md#deferred-work).
 
 ## Cards
 
@@ -24,7 +24,7 @@ Zoom, prompt discovery, `--open`, progress displays, additional browser support,
 
 ### M16-T1 Doctor for YouTube
 
-- **Read:** [ncly transcript status](../../providers/transcript/spec.md#ncly-transcript-status), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [ncly doctor](../north-star/core-spec.md#ncly-doctor), [Status command](../north-star/contract/status-command.md)
+- **Read:** [ncly transcript status](../../providers/transcript/spec.md#ncly-transcript-status), [Output and cookies](../../providers/transcript/spec/output-and-cookies.md), [ncly doctor](../reference/core-spec.md#ncly-doctor), [Status command](../reference/contract/status-command.md)
 - **Proves:** `extensions/transcript/testdata/script/transcript_doctor.txtar`, `extensions/transcript/testdata/script/transcript_cookies.txtar`
 
 Add `ncly transcript status`, following the status command of the skill extension.

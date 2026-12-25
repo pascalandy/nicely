@@ -2,7 +2,7 @@
 
 Each run has one item and one `transcribe` step, which declares the `paid` effect.
 The manifest supports recorded execution and dry run; domain resume remains unimplemented.
-Use the SDK for records, locks, and publication, as [Operations](../../../docs/north-star/contract/operations.md) defines.
+Use the SDK for records, locks, and publication, as [Operations](../../../docs/reference/contract/operations.md) defines.
 
 Without `--run-id`, output and key checks finish before the run opens.
 A refusal from either check adds no file to the runs folder.
@@ -23,22 +23,22 @@ Go records completion only after it verifies and syncs the required artifacts, a
   One acknowledgement permits at most one upload request.
 - The record keeps the program and `yt-dlp` versions reported by the intent, in `tools` under `transcript` and `yt-dlp`.
   Its item key is the URL exactly as supplied.
-- A repeated call uses the run lock and input checks of [Run IDs](../../../docs/north-star/contract/run-ids.md).
+- A repeated call uses the run lock and input checks of [Run IDs](../../../docs/reference/contract/run-ids.md).
   A different command, URL, or explicit output argument is `USAGE_INVALID` before effects.
   A busy run returns `TEMPORARY` with a `run view` hint and starts no program.
 - A completed run returns its verified saved result without Python, a dependency upgrade, or a Deepgram request.
   A caller-named completed run needs no key.
   A collision of a generated ID reaches replay only after preflight.
   For a caller-named run, the provider reads the key only for a new attempt, after the lock and replay decision.
-  Core may still read a granted key first, as [Keys](../../../docs/north-star/contract/keys.md) defines, and a replay answers even when that read fails.
+  Core may still read a granted key first, as [Keys](../../../docs/reference/contract/keys.md) defines, and a replay answers even when that read fails.
   A dry run with the same ID first tries the run lock without waiting and without creating its file, and releases it at once.
   A busy run returns `TEMPORARY`, as execution does, and the dry run starts no program.
   Otherwise the dry run reads the record without the lock and decides alike: it plans reuse or refuses.
   Before it returns success, it applies [Verified artifacts](#verified-artifacts) and compares each size and hash with the record.
   Missing, changed, or unsupported evidence returns `RESUME_UNSAFE`.
 - A lost final protocol message leaves the step unknown, so a repeat refuses with `RESUME_UNSAFE`.
-  Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/north-star/decisions/D038-python-protocol.md) records.
-  [XT-102](../../../docs/ideas.md#deferred-work) parks it.
+  Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/explanation/decisions/D038-python-protocol.md) records.
+  [XT-102](../../../docs/reference/ideas.md#deferred-work) parks it.
 - Before any intent, the shared run-ID rules may safely retry preparation.
   After a paid intent, incomplete or uncertain work is refused with `RESUME_UNSAFE`.
   A missing response never proves the request was free.
@@ -46,7 +46,7 @@ Go records completion only after it verifies and syncs the required artifacts, a
 - A refusal preserves available artifacts and names `ncly run view <run-id>` in its hint and `next`.
   Starting a new run is an explicit choice that may incur another charge.
 
-The domain records these `inputs`, as [Records and evidence](../../../docs/north-star/contract/records-and-evidence.md) defines:
+The domain records these `inputs`, as [Records and evidence](../../../docs/reference/contract/records-and-evidence.md) defines:
 
 | Key | Type | Meaning |
 |---|---|---|

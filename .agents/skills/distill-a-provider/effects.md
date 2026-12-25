@@ -1,10 +1,10 @@
 # Effects of a command
 
-This file holds rules of step 5 of the `distill-a-provider` skill. They apply to a command that creates, deletes, overwrites, bills, or starts a job that the tool finishes later. [Retry safety](../../../docs/north-star/contract/retry-safety.md) and [Record format](../../../docs/north-star/contract/record-format.md) hold the contract.
+This file holds rules of step 5 of the `distill-a-provider` skill. They apply to a command that creates, deletes, overwrites, bills, or starts a job that the tool finishes later. [Retry safety](../../../docs/reference/contract/retry-safety.md) and [Record format](../../../docs/reference/contract/record-format.md) hold the contract.
 
 ## A create
 
-A lost answer must never create an entity twice. Follow these steps for a tool with the `create-repeats` gap of [Gaps](gaps.md). A file that a command writes needs no record, as [Operations](../../../docs/north-star/contract/operations.md) says.
+A lost answer must never create an entity twice. Follow these steps for a tool with the `create-repeats` gap of [Gaps](gaps.md). A file that a command writes needs no record, as [Operations](../../../docs/reference/contract/operations.md) says.
 
 1. Give the command `modes.recorded`, so it takes `--run-id`
 2. When the tool accepts an idempotency key, or a name that the caller chooses, derive it from the run ID. Declare the step `repeatable`
@@ -13,7 +13,7 @@ A lost answer must never create an entity twice. Follow these steps for a tool w
 
 ## A new local file
 
-The Output and Dry run rows of [Generic cases](../../../docs/north-star/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/north-star/contract/publication.md) defines the operations below.
+The Output and Dry run rows of [Generic cases](../../../docs/reference/contract/generic-cases.md) hold the contract. [Publication declaration](../../../docs/reference/contract/publication.md) defines the operations below.
 For one nonempty local file in Go, use [platform.FileOutput](../../../sdk/platform/output.go) in the client.
 The example below creates a new file. Supply the provider's own plan, refusal and success responses.
 
@@ -48,7 +48,7 @@ Distinguish invalid destinations from existing files. On `platform.ErrOutputChan
 Never remove the destination after failure.
 
 The SDK stages a separate copy under the process umask and publishes by link for creation or rename for replacement.
-For other implementations, follow the same [publication rules](../../../docs/north-star/contract/publication.md#one-local-file).
+For other implementations, follow the same [publication rules](../../../docs/reference/contract/publication.md#one-local-file).
 
 ## A delete or an overwrite
 
@@ -56,7 +56,7 @@ A command that deletes or overwrites needs `--force` or a typed yes in a termina
 
 ## A bill or partial work
 
-A command that bills or can leave reusable partial work sets `modes.recorded`, and records a run before its first such effect, as [Operations](../../../docs/north-star/contract/operations.md) says. Declare a step `paid` whenever its request may bill.
+A command that bills or can leave reusable partial work sets `modes.recorded`, and records a run before its first such effect, as [Operations](../../../docs/reference/contract/operations.md) says. Declare a step `paid` whenever its request may bill.
 When a command may bill and a free alternative serves the same task, the skill of its provider names it.
 A free alternative is a distilled tool whose access is `open` or `account`.
 Then an agent can offer it after `CREDIT_EXHAUSTED`.

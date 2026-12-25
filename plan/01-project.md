@@ -8,12 +8,12 @@
 - Objectif (`W26`–`W27`) : doter `ncly` d'une journalisation locale structurée (`log`) et d'une télémétrie produit sortante pseudonyme (`telemetry`) via un Worker Cloudflare Alchemy v2 vers PostHog Cloud US, sans ajouter aucune dépendance Go externe ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Parties prenantes : Pascal (PM et mainteneur), utilisateurs humains de `ncly`, agents IA opérant `ncly` en mode JSON ([BC §1](00-business-case.md#1-objectif-et-portée))
 - Critères de succès (`W26`–`W27`) : SC1 journal local 2 fichiers 1 Mo sans dépendance externe ni dérive de contrat; SC2 point d'observation unique complet sans double comptage `skill` et avec sous-appels `agent`; SC3 fail-closed `custom`/shadow et nettoyeur RE2 + filtrage structuré `--doctor`; SC4 commandes `ncly log` conformes et vérifiées Linux/macOS; SC5 commandes `ncly telemetry`, `notice-pending`, garde-fous et flusher détaché avec `last_flush`/`retry_after` distincts; SC6 Worker Cloudflare Alchemy v2 auditable vers PostHog US et CI sans jeton Cloudflare ([BC §2](00-business-case.md#2-critères-de-succès))
-- Contraintes : zéro dépendance Go externe pour l'observabilité, hygiène dépôt public (`.gitleaks.toml`), conformité [D085](../docs/north-star/decisions/D085-logging-and-telemetry.md), suppression d'état interne hors [COR-629](../docs/ideas.md#core-ideas), déploiement Worker manuel via `fnox exec`, `just check` et `just signoff` sans jeton Cloudflare ([BC §5](00-business-case.md#5-contraintes-et-décisions-de-gouvernance))
+- Contraintes : zéro dépendance Go externe pour l'observabilité, hygiène dépôt public (`.gitleaks.toml`), conformité [D085](../docs/explanation/decisions/D085-logging-and-telemetry.md), suppression d'état interne hors [COR-629](../docs/reference/ideas.md#core-ideas), déploiement Worker manuel via `fnox exec`, `just check` et `just signoff` sans jeton Cloudflare ([BC §5](00-business-case.md#5-contraintes-et-décisions-de-gouvernance))
 - Hors-portée (`W26`–`W27`) : canal d'erreur mode humain inter-processus pré-SDK TypeScript, `provider_version`, `install_method`, `is_headless`, `session_id`, `gzip`, événement `doctor.finished`, édition TOML `ncly telemetry enable|disable`, nettoyage de remotes Git, `ncly feedback` distant et collecte de texte libre `stderr` ([BC §6](00-business-case.md#6-hors-portée))
-- Sources complémentaires : [décisions du plan](decisions.md), [décisions d'architecture](../docs/north-star/decisions/README.md) et [fiches de référence](../docs/ideas.md) · Agent file : [AGENTS.md](../AGENTS.md)
+- Sources complémentaires : [décisions du plan](decisions.md), [décisions d'architecture](../docs/explanation/decisions/README.md) et [fiches de référence](../docs/reference/ideas.md) · Agent file : [AGENTS.md](../AGENTS.md)
 - QA machine : `mini`
 
-For epic closure, follow [verification.md](../docs/north-star/rules/verification.md#close-an-epic).
+For epic closure, follow [verification.md](../docs/reference/rules/verification.md#close-an-epic).
 
 ## Open questions
 

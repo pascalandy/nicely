@@ -1,6 +1,6 @@
 # standalone spec
 
-`standalone` follows the [contract](../../../docs/north-star/contract.md) through the SDK. [Test kit](../../../docs/north-star/contract/test-kit.md) says what its test runs and checks.
+`standalone` follows the [contract](../../../docs/reference/contract.md) through the SDK. [Test kit](../../../docs/reference/contract/test-kit.md) says what its test runs and checks.
 
 ## ncly standalone tally
 

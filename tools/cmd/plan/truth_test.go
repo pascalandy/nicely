@@ -11,16 +11,16 @@ func TestCheckProviderParity(t *testing.T) {
 		t.Helper()
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-		write(t, filepath.Join(root, "docs", "README.md"), "[Providers](providers.md) [Commands](commands.md)\n")
-		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n")
+		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
+		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Providers](providers.md) [Commands](commands.md)\n")
+		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n")
 		write(t, filepath.Join(root, "providers", "skill", "manifest.toml"), "domain = \"skill\"\n")
 		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n\n[programs.codex]\n")
 		write(t, filepath.Join(root, "providers", "agent", "cmd", "ncly-agent", "main.go"), "package main\n")
 		write(t, filepath.Join(root, "providers", "autoeditor", "manifest.toml"),
 			"domain = \"autoeditor\"\n\n[programs.auto-editor]\n\n[programs.yt-dlp]\nconditional = true\n\n[keys.autoeditor]\noptional = true\n")
 		write(t, filepath.Join(root, "providers", "autoeditor", "cmd", "ncly-autoeditor", "main.go"), "package main\n")
-		write(t, filepath.Join(root, "docs", "providers.md"), "# Providers\n\n## First-party providers\n\n"+table)
+		write(t, filepath.Join(root, "docs", "reference", "providers.md"), "# Providers\n\n## First-party providers\n\n"+table)
 		return root
 	}
 
@@ -128,9 +128,9 @@ func TestCheckProviderParity(t *testing.T) {
 		write(t, filepath.Join(root, "providers", "agent", "manifest.toml"), "domain = \"agent\"\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("check passed with missing docs/providers.md")
+			t.Fatal("check passed with missing docs/reference/providers.md")
 		}
-		if !strings.Contains(out.String(), "docs/providers.md: missing first-party provider reference") {
+		if !strings.Contains(out.String(), "docs/reference/providers.md: missing first-party provider reference") {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
@@ -141,9 +141,9 @@ func TestCheckBundledSkillParity(t *testing.T) {
 		t.Helper()
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-		write(t, filepath.Join(root, "docs", "README.md"), "[Commands](commands.md) [Providers](providers.md)\n")
-		write(t, filepath.Join(root, "docs", "providers.md"), "# Providers\n\n## First-party providers\n\n| Provider | Kind | Required programs | Conditional programs | Keys |\n|---|---|---|---|---|\n")
+		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
+		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Commands](commands.md) [Providers](providers.md)\n")
+		write(t, filepath.Join(root, "docs", "reference", "providers.md"), "# Providers\n\n## First-party providers\n\n| Provider | Kind | Required programs | Conditional programs | Keys |\n|---|---|---|---|---|\n")
 		return root
 	}
 
@@ -151,7 +151,7 @@ func TestCheckBundledSkillParity(t *testing.T) {
 		root := setup(t)
 		write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
 		write(t, filepath.Join(root, "providers", "skill", "nicely-auth", "SKILL.md"), "# Auth\n")
-		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
+		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
 
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
@@ -164,7 +164,7 @@ func TestCheckBundledSkillParity(t *testing.T) {
 
 	t.Run("disappearing bundled skills fail when documented", func(t *testing.T) {
 		root := setup(t)
-		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
+		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
 
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
@@ -182,9 +182,9 @@ func TestCheckBundledSkillParity(t *testing.T) {
 
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
-			t.Fatal("check passed with missing docs/commands.md")
+			t.Fatal("check passed with missing docs/reference/commands.md")
 		}
-		if !strings.Contains(out.String(), "docs/commands.md: missing bundled skills reference") {
+		if !strings.Contains(out.String(), "docs/reference/commands.md: missing bundled skills reference") {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
@@ -193,7 +193,7 @@ func TestCheckBundledSkillParity(t *testing.T) {
 		root := setup(t)
 		write(t, filepath.Join(root, "providers", "skill", "nicely", "SKILL.md"), "# Nicely\n")
 		write(t, filepath.Join(root, "providers", "skill", "other", "SKILL.md"), "# Other\n")
-		write(t, filepath.Join(root, "docs", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
+		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n| `nicely` | Always |\n")
 
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err != nil {

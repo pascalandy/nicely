@@ -20,9 +20,9 @@ func TestCheckClaims(t *testing.T) {
 		name, file, text, want string
 	}{
 		{
-			"a count above a longer list", "docs/north-star/contract/provider-repository.md",
+			"a count above a longer list", "docs/reference/contract/provider-repository.md",
 			"Its `justfile` has eleven recipes:\n\n- `just a`\n- `just b`\n- `just c`\n- `just d`\n- `just e`\n- `just f`\n- `just g`\n- `just h`\n- `just i`\n- `just j`\n- `just k`\n- `just l`\n\nThen it ends.\n",
-			"docs/north-star/contract/provider-repository.md:1: the sentence counts 11 items, but its list holds 12",
+			"docs/reference/contract/provider-repository.md:1: the sentence counts 11 items, but its list holds 12",
 		},
 		{
 			"a count above a shorter numbered list", "docs/qa/README.md",
@@ -60,14 +60,14 @@ func TestCheckClaims(t *testing.T) {
 			"docs/qa/README.md:1: the sentence counts 2 items, but its list holds 3",
 		},
 		{
-			"a wait for a done milestone", "docs/north-star/vision.md",
+			"a wait for a done milestone", "docs/explanation/vision.md",
 			"Both wait for the [extension template](../milestones/M18-extension-template.md).\n",
-			"docs/north-star/vision.md:1: ../milestones/M18-extension-template.md is done, but the sentence still waits for it",
+			"docs/explanation/vision.md:1: ../milestones/M18-extension-template.md is done, but the sentence still waits for it",
 		},
 		{
-			"a done milestone marked upcoming", "docs/north-star/vision.md",
+			"a done milestone marked upcoming", "docs/explanation/vision.md",
 			"The [extension template](../milestones/M18-extension-template.md) is upcoming.\n",
-			"docs/north-star/vision.md:1: ../milestones/M18-extension-template.md is done, but the sentence still waits for it",
+			"docs/explanation/vision.md:1: ../milestones/M18-extension-template.md is done, but the sentence still waits for it",
 		},
 	}
 	for _, tc := range cases {
@@ -90,8 +90,8 @@ func TestCheckClaims(t *testing.T) {
 func TestCheckClaimsPasses(t *testing.T) {
 	root := repository(t)
 	claimFixtures(t, root)
-	write(t, filepath.Join(root, "docs", "north-star", "await.md"), "# Await\n")
-	write(t, filepath.Join(root, "docs", "north-star", "vision.md"), strings.Join([]string{
+	write(t, filepath.Join(root, "docs", "explanation", "await.md"), "# Await\n")
+	write(t, filepath.Join(root, "docs", "explanation", "vision.md"), strings.Join([]string{
 		"It has two parts:",
 		"",
 		"- One",
@@ -132,7 +132,7 @@ func TestCheckClaimsPasses(t *testing.T) {
 		"[M18](../milestones/M18-extension-template.md) shipped the template, while translations still wait for [M17](../milestones/M17-inventory.md).",
 		"",
 	}, "\n"))
-	write(t, filepath.Join(root, "docs", "north-star", "end.md"), "It has two parts:")
+	write(t, filepath.Join(root, "docs", "explanation", "end.md"), "It has two parts:")
 	var out strings.Builder
 	if err := run([]string{"check", root}, &out); err != nil {
 		t.Fatalf("check failed: %v\n%s", err, out.String())

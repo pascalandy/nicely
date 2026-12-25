@@ -99,6 +99,6 @@ Issues #676 and #756 record both violations on hosted CI.
 
 The model takes macOS, where an orphan leaves the tree. Linux always reaches it.
 A process starts a child only between two rounds, at most twice in a run.
-On macOS, a child that the runner never saw outlives a parent that exits, as [Cancellation](../../docs/north-star/contract/programs-that-ncly-runs/cancellation.md) says.
+On macOS, a child that the runner never saw outlives a parent that exits, as [Cancellation](../../docs/reference/contract/programs-that-ncly-runs/cancellation.md) says.
 The kill of the reservation may still end a child whose parent reports it, because the program must survive that kill.
 The model has no clock, so it does not prove that a handler finishes inside the reservation.

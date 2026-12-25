@@ -1,6 +1,6 @@
 # Finish gate model
 
-`Finish.tla` models the finish gate of a provider repository, as [Finish gate](../../docs/north-star/contract/finish-gate.md) defines it.
+`Finish.tla` models the finish gate of a provider repository, as [Finish gate](../../docs/reference/contract/finish-gate.md) defines it.
 It is the first model of core, as COR-104-T8 asks.
 It asks one question: can `just finish` pass while a finding stays open?
 

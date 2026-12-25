@@ -1,8 +1,8 @@
 # The progress record
 
 `providers/<tool>/progress.toml` holds mutable job state. Prose never holds a state.
-[Distillation records](../../../docs/north-star/contract/distillation-records.md) separates versioned inventory facts, frozen selections, and progress.
-Its [examples](../../../docs/north-star/contract/distillation-examples.md) retain full and restricted requests, including selected internal jobs.
+[Distillation records](../../../docs/reference/contract/distillation-records.md) separates versioned inventory facts, frozen selections, and progress.
+Its [examples](../../../docs/reference/contract/distillation-examples.md) retain full and restricted requests, including selected internal jobs.
 The example below describes the legacy format. Historical files retain it until migration.
 A key that neither format defines is an error.
 
@@ -39,7 +39,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 
 | Key | Meaning | Required for |
 |---|---|---|
-| `format_version`, `contract_version` | Integer versions from [Distillation records](../../../docs/north-star/contract/distillation-records.md#versions-and-files) | Versioned records |
+| `format_version`, `contract_version` | Integer versions from [Distillation records](../../../docs/reference/contract/distillation-records.md#versions-and-files) | Versioned records |
 | `selection_sha256` | Digest of the independently approved selection | Versioned progress |
 | `skill` | The SHA that `git log -1 --format=%H -- .agents/skills/distill-a-provider` prints when you write the record | The record |
 | `waves` | Legacy wave decisions. Versioned records keep them in `selection.toml` | Legacy records |
@@ -60,7 +60,7 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
 
 A legacy wave is verified when each of its jobs is `tested`.
-Versioned completion compares every expected ID with current progress and evidence, as [Distillation records](../../../docs/north-star/contract/distillation-records.md#progress-and-completion) requires.
+Versioned completion compares every expected ID with current progress and evidence, as [Distillation records](../../../docs/reference/contract/distillation-records.md#progress-and-completion) requires.
 Only the human moves a job to another wave.
 
 `tool-upkeep` is the upkeep of the installation of the tool itself, such as its own update. The help, the licence notice, and the shell completion of the tool are `tool-upkeep` too. It never fits a foundational tool, which other providers need, such as `uv`, `pnpm`, `go`, or `bun`. Its install, its update, and its status are jobs in scope.
@@ -76,7 +76,7 @@ Only the human moves a job to another wave.
 | A flag-driven command path | One flag-selected job | The command path, with `flags` |
 
 The tool is the executable that the human names, and each other executable of its package is another tool. An operation that answers but that the current docs no longer show is `out-of-scope` with `deprecated`. The route that carries GraphQL, such as `POST /graphql`, is no job. A command path is flag-driven when its flags select different results, and always when the executable has no subcommand.
-Versioned records map documented calls through [inventory coverage](../../../docs/north-star/contract/distillation-records.md#inventory), including variants and parameters of one job.
+Versioned records map documented calls through [inventory coverage](../../../docs/reference/contract/distillation-records.md#inventory), including variants and parameters of one job.
 The following per-call progress-row requirements apply only to legacy records:
 
 - Each call that the manual or the help shows has a row. So the path has two rows or more, and none without `flags`
@@ -88,8 +88,8 @@ The following per-call progress-row requirements apply only to legacy records:
 
 A job may serve a task that another distilled tool already serves, such as searching the web.
 The final message names that task.
-The task then needs one command and a ladder, as [D084](../../../docs/north-star/decisions/D084-task-ladders.md) decides.
-Still finish the provider of your tool, because each level of the ladder calls it. The ladder itself waits for [COR-643](../../../docs/ideas.md#core-ideas).
+The task then needs one command and a ladder, as [D084](../../../docs/explanation/decisions/D084-task-ladders.md) decides.
+Still finish the provider of your tool, because each level of the ladder calls it. The ladder itself waits for [COR-643](../../../docs/reference/ideas.md#core-ideas).
 
 ## Statuses
 

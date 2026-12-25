@@ -11,14 +11,14 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	t.Run("orphaned contract doc fails", func(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract.md"), "# Contract\n\n- [Usage](contract/usage.md)\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract", "usage.md"), "# Usage\n")
-		write(t, filepath.Join(root, "docs", "north-star", "contract", "orphan.md"), "# Orphan\n")
+		write(t, filepath.Join(root, "docs", "reference", "contract.md"), "# Contract\n\n- [Usage](contract/usage.md)\n")
+		write(t, filepath.Join(root, "docs", "reference", "contract", "usage.md"), "# Usage\n")
+		write(t, filepath.Join(root, "docs", "reference", "contract", "orphan.md"), "# Orphan\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {
 			t.Fatal("check passed with an orphaned contract doc")
 		}
-		if !strings.Contains(out.String(), "docs/north-star/contract/orphan.md: unreachable") {
+		if !strings.Contains(out.String(), "docs/reference/contract/orphan.md: unreachable") {
 			t.Errorf("unexpected output:\n%s", out.String())
 		}
 	})
@@ -26,8 +26,8 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 	t.Run("orphaned user doc fails", func(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
-		write(t, filepath.Join(root, "README.md"), "[Docs](docs/README.md)\n")
-		write(t, filepath.Join(root, "docs", "README.md"), "# Docs\n")
+		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
+		write(t, filepath.Join(root, "docs", "INDEX.md"), "# Docs\n")
 		write(t, filepath.Join(root, "docs", "stray.md"), "# Stray\n")
 		var out strings.Builder
 		if err := run([]string{"check", root}, &out); err == nil {

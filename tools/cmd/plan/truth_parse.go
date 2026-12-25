@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// parseProviderTable reads the First-party providers table from docs/providers.md.
+// parseProviderTable reads the First-party providers table from docs/reference/providers.md.
 func parseProviderTable(text string) map[string]providerEntry {
 	var header []string
 	var f fence
@@ -60,7 +60,7 @@ func parseProviderTable(text string) map[string]providerEntry {
 	return out
 }
 
-// parseSkillTable reads the Bundled skills table from docs/commands.md.
+// parseSkillTable reads the Bundled skills table from docs/reference/commands.md.
 func parseSkillTable(text string) map[string]bool {
 	var header []string
 	var f fence

@@ -98,8 +98,8 @@ func TestRuleIndexRejects(t *testing.T) {
 		t.Fatalf("the valid index failed: %v %q", err, problems)
 	}
 	for _, c := range []struct{ name, old, new, want string }{
-		{"no link", "[Check][check], [gate][gate], partial: one path", "the check", `docs/north-star/rules/session.md:6: the enforcer "the check" links no file`},
-		{"empty", "[Check][check], [gate][gate], partial: one path", "", `docs/north-star/rules/session.md:6: the enforcer "" links no file`},
+		{"no link", "[Check][check], [gate][gate], partial: one path", "the check", `docs/reference/rules/session.md:6: the enforcer "the check" links no file`},
+		{"empty", "[Check][check], [gate][gate], partial: one path", "", `docs/reference/rules/session.md:6: the enforcer "" links no file`},
 		{"missing file", "[check]: ../../../check.sh", "[check]: ../../../gone.sh", "session.md:6: the link ../../../gone.sh reaches no file"},
 		{"folder", "[check]: ../../../check.sh", "[check]: ../../../sdk", "session.md:6: the link ../../../sdk reaches no file"},
 		{"outside", "[check]: ../../../check.sh", "[check]: https://example.com/check.sh", "session.md:6: the link https://example.com/check.sh leaves this repository"},
@@ -107,7 +107,7 @@ func TestRuleIndexRejects(t *testing.T) {
 		{"source", "| G01 | Read the files | [AGENTS.md][agents]", "| G01 | Read the files | [AGENTS.md][gone]", "session.md:5: the reference [gone] has no definition"},
 		{"no judgment", "Prose on purpose: only a reader judges it", "Prose on purpose", "session.md:7: write the judgment that keeps the rule in prose"},
 		{"empty judgment", "Prose on purpose: only a reader judges it", "Prose on purpose: ", "session.md:7: write the judgment"},
-		{"duplicate", "| G03 |", "| G01 |", "session.md:7: docs/north-star/rules/session.md:5 also names the rule G01"},
+		{"duplicate", "| G03 |", "| G01 |", "session.md:7: docs/reference/rules/session.md:5 also names the rule G01"},
 		{"cells", "| G03 | Judge the job |", "| G03 |", "session.md:7: the row has 3 cells, and its header 4"},
 		{"unnamed gate", "[Check][check], [gate][gate], partial", "[Check][check], partial", "sdk/providerrepo/gate.go: no row of a rule index links this file"},
 		{"no rules", "| Enforced by |", "| Checks |", "session.md: the core index holds no row under an Enforced by column"},
@@ -126,7 +126,7 @@ func TestRuleIndexRejects(t *testing.T) {
 	write(t, readme, "# Core rule index\n")
 	write(t, file, valid)
 	problems, _ := checkRuleIndexes(root)
-	if !slices.Equal(problems, []string{"sdk/providerrepo/help.go: no row of a rule index links this file. Link it from the rules that it enforces, or list it under Support code in docs/north-star/rules/README.md"}) {
+	if !slices.Equal(problems, []string{"sdk/providerrepo/help.go: no row of a rule index links this file. Link it from the rules that it enforces, or list it under Support code in docs/reference/rules/README.md"}) {
 		t.Fatalf("a gate file outside Support code gave %q", problems)
 	}
 }

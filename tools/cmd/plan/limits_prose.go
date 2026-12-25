@@ -13,7 +13,7 @@ const sentenceFix = `Rewrite each sentence with the asd-ste100 skill, STE_11 and
 - Split it into sentences of one idea each, at most 25 words, or 20 for an instruction
 - Turn a series of items into a list after an introductory sentence
 - Keep every fact, number, condition, and "must"
-Rule: docs/north-star/dev-preferences.md#write-clear-technical-english
+Rule: docs/reference/dev-preferences.md#write-clear-technical-english
 Skill: https://github.com/pascalandy/skills/tree/main/skills/asd-ste100`
 
 var (

@@ -75,7 +75,7 @@ This probe proves that a replay starts no harness, such as Codex.
 | Fidelity | The output keeps the input properties that the `spec.md` of the provider names in `## Acceptance` |
 | Errors | Invalid input gets its own code, the right exit code, and a message that names the file |
 | Integrity | The input and the original are unchanged, and no partial file remains |
-| Contract | With `--json`, a failure leaves stdout empty and the error object ends stderr, as [Output](../north-star/contract/output.md) says |
+| Contract | With `--json`, a failure leaves stdout empty and the error object ends stderr, as [Output](../reference/contract/output.md) says |
 | Automation | A test as code covers each acceptance criterion, as [Automation](north-star.md#automation) says |
 | Economy | The output and the skills are short and correct, and the default flags suit the common case, as [Economy](north-star.md#economy) says |
 

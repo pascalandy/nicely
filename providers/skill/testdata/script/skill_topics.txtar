@@ -33,7 +33,7 @@ grep '`ncly run view` exits 0 for a run that failed' runs.md
 # nicely-providers gives the command that creates a provider repository from the template,
 # with the Copier that the template pins, and links Providers
 grep '^uv tool run copier@[0-9.]+ copy --vcs-ref VERSION --defaults --data domain=DOMAIN --data name=NAME --data module=github\.com/me/ncly-DOMAIN-NAME gh:pascalandy/nicely ncly-DOMAIN-NAME$' providers.md
-grep '\[Providers\]\(https://github\.com/pascalandy/nicely/blob/main/docs/north-star/contract/providers\.md\)' providers.md
+grep '\[Providers\]\(https://github\.com/pascalandy/nicely/blob/main/docs/reference/contract/providers\.md\)' providers.md
 # A development build gives the commit of its pseudo-version as VERSION, and the
 # nicely-provider-template skill of the new repository builds each command (#405)
 # Build a provider points first to the repository skill distill-a-provider, in a checkout of Nicely.
@@ -45,7 +45,7 @@ grep '^Then build each command with the `nicely-provider-template` skill of the 
 # It tells how to install a provider at a release tag. It quotes the install rule of
 # Release and install, gives its commands, and confirms the install with describe
 grep '^## Install a provider$' providers.md
-grep '\[Release and install\]\(https://github\.com/pascalandy/nicely/blob/main/docs/north-star/contract/providers\.md#release-and-install\)' providers.md
+grep '\[Release and install\]\(https://github\.com/pascalandy/nicely/blob/main/docs/reference/contract/providers\.md#release-and-install\)' providers.md
 grep '^> A user installs a fixed version with `git clone --branch <tag> <repository>`, then `just install` in the clone, which need Go and `just`\.$' providers.md
 grep '^git clone --branch TAG https://github\.com/OWNER/REPO$' providers.md
 grep '^cd REPO && just install$' providers.md

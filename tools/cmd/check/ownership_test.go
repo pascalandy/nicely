@@ -17,22 +17,22 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 		leaf, skill   bool
 	}{
 		{name: "pure qpdf leaf", leaf: true},
-		{name: "docs", paths: []string{"docs/ideas.md"}},
+		{name: "docs", paths: []string{"docs/reference/ideas.md"}},
 		{name: "plan Markdown", paths: []string{"plan/01-project.md"}},
 		{name: "plan JSON", paths: []string{"plan/waves/graph.json"}},
 		{name: "README", paths: []string{"README.md"}},
 		{name: "provider spec", paths: []string{"providers/qpdf/spec.md"}},
 		{name: "provider spec section", paths: []string{"providers/qpdf/spec/commands.md"}},
-		{name: "architecture", paths: []string{"docs/north-star/architecture.md"}, owners: []string{"internal/cli"}},
-		{name: "core spec", paths: []string{"docs/north-star/core-spec.md"}, owners: []string{"internal/cli"}},
-		{name: "global flags", paths: []string{"docs/north-star/contract/global-flags.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "error codes", paths: []string{"docs/north-star/contract/error-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "exit codes", paths: []string{"docs/north-star/contract/exit-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "provider contract", paths: []string{"docs/north-star/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "contract family", paths: []string{"docs/north-star/contract/operations.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "mixed card", leaf: true, paths: []string{"README.md", "docs/ideas.md", "plan/01-project.md", "plan/waves/graph.json", "providers/qpdf/spec.md"}},
-		{name: "mixed leaf and contract", leaf: true, paths: []string{"docs/north-star/contract/error-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
-		{name: "code demand and fresh assertion merge", skill: true, paths: []string{"docs/north-star/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "architecture", paths: []string{"docs/reference/architecture.md"}, owners: []string{"internal/cli"}},
+		{name: "core spec", paths: []string{"docs/reference/core-spec.md"}, owners: []string{"internal/cli"}},
+		{name: "global flags", paths: []string{"docs/reference/contract/global-flags.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "error codes", paths: []string{"docs/reference/contract/error-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "exit codes", paths: []string{"docs/reference/contract/exit-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "provider contract", paths: []string{"docs/reference/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "contract family", paths: []string{"docs/reference/contract/operations.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "mixed card", leaf: true, paths: []string{"README.md", "docs/reference/ideas.md", "plan/01-project.md", "plan/waves/graph.json", "providers/qpdf/spec.md"}},
+		{name: "mixed leaf and contract", leaf: true, paths: []string{"docs/reference/contract/error-codes.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
+		{name: "code demand and fresh assertion merge", skill: true, paths: []string{"docs/reference/contract/providers.md"}, owners: []string{"internal/cli", "sdk/contract", "providers/skill"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := fixture(t)
@@ -135,7 +135,7 @@ func TestMissingRequiredOwnersFailClosed(t *testing.T) {
 			testGit(t, root, "add", ".")
 			testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "missing owner")
 			testGit(t, root, "tag", "-f", "base")
-			put(t, root, "docs/north-star/contract/error-codes.md", "changed\n")
+			put(t, root, "docs/reference/contract/error-codes.md", "changed\n")
 			if owner == "cmd/ncly" {
 				put(t, root, "sdk/contract/contract.go", "package contract\nconst Value = 2\n")
 			}

@@ -37,28 +37,28 @@ The first release is v0.2.1, because v0.0.1 and v0.1.0 never shipped, and the re
 
 ### M00-T2 Contract
 
-- **Read:** [Output](../north-star/contract/output.md), [Exit codes](../north-star/contract/exit-codes.md), [Commands](../north-star/contract/command-descriptions.md)
+- **Read:** [Output](../reference/contract/output.md), [Exit codes](../reference/contract/exit-codes.md), [Commands](../reference/contract/command-descriptions.md)
 - **Proves:** `testdata/script/usage_errors.txtar`, `testdata/script/output_errors.txtar`, `testdata/script/closed_pipe.txtar`, `testdata/script/dry_run_conformance.txtar`, `sdk/contract/spec_test.go`
 
-`internal/contract` implements Output, Compatibility, Retry safety, Exit codes, Error codes, and Modes from [contract.md](../north-star/contract.md), and `internal/cli` declares the global flags. One command declaration supplies help, completion, validation, and the later discovery command. The root dispatches unknown names through an empty extension registry and skips reserved names. The M00 boundaries in [Contract coverage](#contract-coverage) are complete, including independent expected results. Tests check agreement with the spec on errors, exit codes, flags, and command declarations. The Operations responsibilities are fixed, while run records and resume wait for their first consumer.
+`internal/contract` implements Output, Compatibility, Retry safety, Exit codes, Error codes, and Modes from [contract.md](../reference/contract.md), and `internal/cli` declares the global flags. One command declaration supplies help, completion, validation, and the later discovery command. The root dispatches unknown names through an empty extension registry and skips reserved names. The M00 boundaries in [Contract coverage](#contract-coverage) are complete, including independent expected results. Tests check agreement with the spec on errors, exit codes, flags, and command declarations. The Operations responsibilities are fixed, while run records and resume wait for their first consumer.
 
 ### M00-T3 Config
 
-- **Read:** [Configuration](../north-star/contract/configuration.md)
+- **Read:** [Configuration](../reference/contract/configuration.md)
 - **Proves:** `sdk/config/config_test.go`, `testdata/script/language.txtar`
 
 The shared and local config files, their precedence, and the XDG paths, including state. A broken file fails to load with its name, and its line when the parser knows it, ready for `CONFIG_INVALID`. No M00 command reports that code, because help, the version, and completion skip a config that fails to load. Unknown keys are collected for the `CONFIG_UNKNOWN_KEY` warning that doctor reports.
 
 ### M00-T4 Text
 
-- **Read:** [Configuration](../north-star/contract/configuration.md)
+- **Read:** [Configuration](../reference/contract/configuration.md)
 - **Proves:** `testdata/script/help.txtar`, `testdata/script/language.txtar`, `testdata/script/error_block.txtar`, `testdata/script/terminal.txtar`, `sdk/i18n/i18n_test.go`
 
 The English catalog, with a description per entry, and the parity test against `en`. The pseudo-locale `en-XA`, with scenarios for the help and for an error. Plural rules, number, size, and date formats, and language matching in `internal/i18n`. Help text comes from the catalog, so `--lang` is read before the command tree is built. Styles and the error block in `internal/tui`.
 
 ### M00-T5 Completion
 
-- **Read:** [ncly completion](../north-star/core-spec.md#ncly-completion)
+- **Read:** [ncly completion](../reference/core-spec.md#ncly-completion)
 - **Proves:** `testdata/script/completion.txtar`
 
 `ncly completion zsh|bash|fish`.
@@ -112,9 +112,9 @@ The contract suite exercises behavior, not the spelling of source code. Each gua
 | Partial results and retry | Direct tests of the actual shared verdict and rendering components retain successful items and reject 75 after non-repeatable writes, paid dispatch, or unknown effects. Reverse error arrival order to prove the verdict stays the same | `agent run` in M10 and transcript in M13 inject failures around real operation boundaries and verify effects, not just fields |
 | Compatibility | Independent consumer cases cover types, nullability, required fields, defined array order, and ignored optional fields | Extensions in M01 and the transcript Python program in M13 test incompatible messages before any new effect |
 | Dry run | Define the shared preparation/result contract and its conformance cases, including the bounded cache exception | Auth in M06 and transcript in M13 compare user files, config, keychain, run records, and external calls before and after dry run |
-| Cancellation and resume | Define the signal verdicts and required partial-result representation | M01 checks process cleanup on an extension. M10 and M13 check persisted evidence and lost stdout; explicit resume waits in [COR-621](../ideas.md#core-ideas) |
+| Cancellation and resume | Define the signal verdicts and required partial-result representation | M01 checks process cleanup on an extension. M10 and M13 check persisted evidence and lost stdout; explicit resume waits in [COR-621](../reference/ideas.md) |
 
-No M00 key carries a unit, so the first key with one, such as `duration_ms`, adds its own consumer case. The only M00 enum is `code`, which every milestone and extension extends, so its consumer case waits for the reader rule that [M01](M01-extension-host.md) settles in [Error codes](../north-star/contract/error-codes.md). The scenario commands `snapshot` and `unchanged` are the dry-run conformance check: they compare the content or link target of every file under `$HOME`, except in Nicely's cache and the scenario's temporary folder.
+No M00 key carries a unit, so the first key with one, such as `duration_ms`, adds its own consumer case. The only M00 enum is `code`, which every milestone and extension extends, so its consumer case waits for the reader rule that [M01](M01-extension-host.md) settles in [Error codes](../reference/contract/error-codes.md). The scenario commands `snapshot` and `unchanged` are the dry-run conformance check: they compare the content or link target of every file under `$HOME`, except in Nicely's cache and the scenario's temporary folder.
 
 Direct component tests are justified where M00 exposes no real command that reaches the behavior. Test support stays in tests and calls production components. It does not implement an alternate CLI. Effects are not marked verified until a real command exercises them in M10 or M13. Explicit resume remains unverified and deferred in M99.
 

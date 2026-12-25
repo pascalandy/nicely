@@ -19,7 +19,7 @@ Check that `cleanup.done` exists, no `.ncly-stage-*` remains, both worker PIDs a
 Also drive the cooperative worker with `CLEANUP_WORKER=cooperative`.
 The scenario covers the direct-provider control with the same SDK and no host.
 The [stubborn control](../../../../../testdata/script/provider_cancel_stubborn.txtar) proves the final handler deadline and the force-stop of a cleanup child.
-Only the direct handler receives the reservation; see [Cancellation](../../../../../docs/north-star/contract/programs-that-ncly-runs/cancellation.md).
+Only the direct handler receives the reservation; see [Cancellation](../../../../../docs/reference/contract/programs-that-ncly-runs/cancellation.md).
 
 From `$repo`, run `just verify stress-cleanup "$run" 10 20000` on the same clean committed checkout that built the run.
 It runs the real public host ten times per signal, with 20,000 files and partial output in each private stage.

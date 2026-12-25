@@ -33,12 +33,12 @@
       "blocked_by": [],
       "needs": [],
       "touches": [
-        "docs/north-star/contract/observability.md",
-        "docs/north-star/contract/global-flags.md",
-        "docs/north-star/contract/configuration.md",
-        "docs/north-star/contract/owned-runs.md",
-        "docs/north-star/contract/programs-that-ncly-runs.md",
-        "docs/north-star/contract/providers.md"
+        "docs/reference/contract/observability.md",
+        "docs/reference/contract/global-flags.md",
+        "docs/reference/contract/configuration.md",
+        "docs/reference/contract/owned-runs.md",
+        "docs/reference/contract/programs-that-ncly-runs.md",
+        "docs/reference/contract/providers.md"
       ],
       "kind": "task",
       "state": "todo",
@@ -300,13 +300,13 @@
       "blocked_by": [],
       "needs": [],
       "touches": [
-        "docs/north-star/core-spec.md",
-        "docs/north-star/core-spec/describe.md",
-        "docs/north-star/core-spec/run.md",
-        "docs/north-star/core-spec/doctor.md",
-        "docs/north-star/core-spec/doctor-requirements.md",
-        "docs/north-star/core-spec/auth.md",
-        "docs/north-star/core-spec/auth-grants.md"
+        "docs/reference/core-spec.md",
+        "docs/reference/core-spec/describe.md",
+        "docs/reference/core-spec/run.md",
+        "docs/reference/core-spec/doctor.md",
+        "docs/reference/core-spec/doctor-requirements.md",
+        "docs/reference/core-spec/auth.md",
+        "docs/reference/core-spec/auth-grants.md"
       ],
       "kind": "task",
       "state": "todo",
@@ -326,10 +326,10 @@
       ],
       "needs": [],
       "touches": [
-        "docs/north-star/core-spec.md",
-        "docs/north-star/core-spec/log.md",
-        "docs/north-star/architecture.md",
-        "docs/north-star/rules/session.md",
+        "docs/reference/core-spec.md",
+        "docs/reference/core-spec/log.md",
+        "docs/reference/architecture.md",
+        "docs/reference/rules/session.md",
         "internal/cli/root.go",
         "internal/cli/spec_test.go"
       ],

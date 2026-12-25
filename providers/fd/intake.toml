@@ -60,7 +60,7 @@ read = "--print0, --list-details, and names that hold a newline"
 [[facts]]
 kind = "sourced"
 statement = "Effects of -x and -X: the caller chooses the command, so it can write, use the network, or bill. The human excluded both jobs, because a provider command is one bounded operation."
-source = "sources/fd-help.txt and docs/north-star/contract/providers.md"
+source = "sources/fd-help.txt and docs/reference/contract/providers.md"
 revision = "9b04a1a53e83bbad5083b46aa06907ec51254180"
 read = "--exec, --exec-batch, and the rule One job"
 

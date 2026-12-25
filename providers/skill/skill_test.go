@@ -57,7 +57,7 @@ func TestTheDistillSkillNamesFilesOfTheCheckout(t *testing.T) {
 // install" in the contract, which stays its one source. A change of the rule
 // fails this test until the quote follows it.
 func TestTheNicelyProvidersSkillQuotesTheInstallRule(t *testing.T) {
-	contract, err := os.ReadFile("../../docs/north-star/contract/providers.md")
+	contract, err := os.ReadFile("../../docs/reference/contract/providers.md")
 	if err != nil {
 		t.Fatal(err)
 	}

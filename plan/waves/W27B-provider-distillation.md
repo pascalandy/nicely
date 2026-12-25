@@ -35,7 +35,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 - Executor: agent
 - Problem (CMO): The queries count editable rows. Dropping a job can leave a perfect score.
 - Outcome (FMO): An offline check compares the original selection with every job. Its diagnostics name invalid fields, exclusions and missing work.
-- Full check: After independent final QA, the E09-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).
+- Full check: After independent final QA, the E09-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/reference/rules/verification.md#close-an-epic).
 
 #### E09-T01: Define the versioned inventory and selection records → #634
 
@@ -58,8 +58,8 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   "blocked_by": [],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/distillation-records.md",
-    "docs/north-star/contract.md",
+    "docs/reference/contract/distillation-records.md",
+    "docs/reference/contract.md",
     "providers/skill/nicely-provider/progress.md"
   ]
 }
@@ -265,7 +265,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 - Executor: agent
 - Problem (CMO): Two worktrees can install the same binary in a shared folder. A prefix sweep can remove another attempt's files.
 - Outcome (FMO): Each attempt verifies its own binary in disposable storage. Unapproved effects stop before they occur.
-- Full check: After independent final QA, the E10-T04 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).
+- Full check: After independent final QA, the E10-T04 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/reference/rules/verification.md#close-an-epic).
 
 #### E10-T01: Specify attempt identity and independent permissions → #635
 
@@ -289,7 +289,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   "blocked_by": [],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/distillation-attempts.md"
+    "docs/reference/contract/distillation-attempts.md"
   ]
 }
 ```
@@ -462,7 +462,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 - Executor: agent
 - Problem (CMO): A tested row can point to an empty line. A clean review can precede a later edit.
 - Outcome (FMO): The final verdict checks the selected jobs, previous waves, current candidate, clean target and review budget.
-- Full check: After independent final QA, the E11-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).
+- Full check: After independent final QA, the E11-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/reference/rules/verification.md#close-an-epic).
 
 #### E11-T01: Define evidence, review events and valid transitions → #640
 
@@ -495,7 +495,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   ],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/distillation-verdict.md"
+    "docs/reference/contract/distillation-verdict.md"
   ]
 }
 ```
@@ -825,7 +825,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 - Executor: agent
 - Problem (CMO): The entry skill, prompt and manual checks can lead to different decisions. A changed tool can leave stale proofs.
 - Outcome (FMO): Both entry points expose the same selection and permissions. The author can resume and update without losing verified work.
-- Full check: After independent final QA, the E12-T08 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).
+- Full check: After independent final QA, the E12-T08 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/reference/rules/verification.md#close-an-epic).
 
 #### E12-T01: Define the status response and the two entry modes → #644
 
@@ -853,7 +853,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   ],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/distillation-status.md"
+    "docs/reference/contract/distillation-status.md"
   ]
 }
 ```
@@ -1102,7 +1102,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   "touches": [
     "AGENTS.md",
     "README.md",
-    "docs/official-provider.md",
+    "docs/how-to/official-provider.md",
     ".agents/skills/distill-a-provider/SKILL.md",
     "providers/skill/nicely-provider/**",
     "providers/skill/testdata/script/skill_provider.txtar",
@@ -1186,7 +1186,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
 - Executor: agent
 - Problem (CMO): Existing reports mix job and test counts. A shared checkout can reveal the answers or a previous implementation.
 - Outcome (FMO): A reproducible report counts all 15 trials, independent failures, extra reviews and cost by role.
-- Full check: After independent final QA, the E13-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/north-star/rules/verification.md#close-an-epic).
+- Full check: After independent final QA, the E13-T05 implementer runs `uv run --no-project --python 3.12 just check-full --keep-going`. Record exit 0, the candidate SHA and tree, and successful full CI on that SHA. Apply [epic closure](../../docs/reference/rules/verification.md#close-an-epic).
 
 #### E13-T01: Specify independent trial inputs and scoring → #647
 
@@ -1219,7 +1219,7 @@ Le [dossier de conception](../provider-distillation.md) conserve les constats, l
   ],
   "needs": [],
   "touches": [
-    "docs/north-star/contract/distillation-trials.md"
+    "docs/reference/contract/distillation-trials.md"
   ]
 }
 ```

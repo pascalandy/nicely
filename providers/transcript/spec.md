@@ -2,17 +2,17 @@
 
 `transcript` is a first-party external provider, built as `ncly-transcript` from this folder.
 It transcribes one YouTube video with Deepgram through the existing Python program.
-It follows the [contract](../../docs/north-star/contract.md).
+It follows the [contract](../../docs/reference/contract.md).
 [M13](../../docs/milestones/M13-transcript.md) shipped this command.
 [M16](../../docs/milestones/M16-transcript-finish.md) added its doctor checks and fresh-session proof.
 
 The program comes from `authoring/andy/transcript/` in `pascalandy/skills` at `0c9c4a2`, as [The engine](spec/protocol.md#the-engine) and [Provenance](python/PROVENANCE.md) record.
-Copy only its YouTube transcription path; do not rewrite it in Go; [XT-102](../../docs/ideas.md#deferred-work) keeps the Go port as a later idea.
+Copy only its YouTube transcription path; do not rewrite it in Go; [XT-102](../../docs/reference/ideas.md#deferred-work) keeps the Go port as a later idea.
 Other source features remain unexposed.
-Summary awaits a verified tools-off path under [D028](../../docs/north-star/decisions/D028-outside-text.md).
-It is parked in [XT-102](../../docs/ideas.md#deferred-work), alongside
-[resume](../../docs/ideas.md#core-ideas) and
-[transcript extras](../../docs/ideas.md#deferred-work).
+Summary awaits a verified tools-off path under [D028](../../docs/explanation/decisions/D028-outside-text.md).
+It is parked in [XT-102](../../docs/reference/ideas.md#deferred-work), alongside
+[resume](../../docs/reference/ideas.md#core-ideas) and
+[transcript extras](../../docs/reference/ideas.md#deferred-work).
 
 This specification describes planned behavior.
 The readiness of M13 and of M16 settled their open questions in these files.
@@ -34,7 +34,7 @@ ncly transcript run youtube --url <url> [--output <folder>] [--run-id <id>] [--t
 - The manifest declares `deepgram` in the command's `requires.keys`.
   A human must grant the key to transcript.
   Missing credentials or grants use `AUTH_MISSING`, `KEYRING_UNAVAILABLE`, or `KEY_NOT_GRANTED`, as
-  [Keys](../../docs/north-star/contract/keys.md) and [Grants](../../docs/north-star/contract/grants.md) define.
+  [Keys](../../docs/reference/contract/keys.md) and [Grants](../../docs/reference/contract/grants.md) define.
 - `--dry-run` uses the same local preparation as execution.
   It reads no key and starts no audio download or paid request.
   It creates no user file, result folder, or run record.
@@ -92,7 +92,7 @@ A refusal during replay fails its dry run with the same `RESUME_UNSAFE`, without
 
 ## ncly transcript status
 
-`status` is the status command of transcript, as [Status command](../../docs/north-star/contract/status-command.md) defines.
+`status` is the status command of transcript, as [Status command](../../docs/reference/contract/status-command.md) defines.
 Its checks follow the host probes of `uv` and `python3` in the `transcript` component of `ncly doctor`, and never repeat them.
 
 ```
@@ -116,7 +116,7 @@ It reads no key, starts no program, and asks nothing of the keychain.
 - A broken `[transcript]` or `[transcript.youtube]` table fails the command with `CONFIG_INVALID`, as preparation does, so doctor lists it as `transcript.status`.
   So the command declares both `transcript.browser` and `transcript.youtube.output` as the config it reads.
 - It declares no `--live`, because no Deepgram document says that a key check bills nothing.
-  [Transcript extras](../../docs/ideas.md#deferred-work) parks that check.
+  [Transcript extras](../../docs/reference/ideas.md#deferred-work) parks that check.
 
 A warning leaves the report `ok`, so `status` exits 0.
 

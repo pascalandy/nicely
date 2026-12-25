@@ -11,9 +11,9 @@ import (
 )
 
 const (
-	providersDoc       = "docs/providers.md"
-	commandsDoc        = "docs/commands.md"
-	userDocsMap        = "docs/README.md"
+	providersDoc       = "docs/reference/providers.md"
+	commandsDoc        = "docs/reference/commands.md"
+	userDocsMap        = "docs/INDEX.md"
 	startupTokenBudget = 4000
 )
 
@@ -127,7 +127,7 @@ func discoverProviders(root string) ([]providerEntry, error) {
 	return entries, nil
 }
 
-// checkProviderParity compares providers/*/manifest.toml with docs/providers.md.
+// checkProviderParity compares providers/*/manifest.toml with docs/reference/providers.md.
 func checkProviderParity(root string) ([]string, error) {
 	actual, err := discoverProviders(root)
 	if err != nil {
@@ -191,7 +191,7 @@ func discoverBundledSkills(root string) ([]string, error) {
 	return names, nil
 }
 
-// checkBundledSkillParity compares providers/skill/nicely*/SKILL.md with docs/commands.md.
+// checkBundledSkillParity compares providers/skill/nicely*/SKILL.md with docs/reference/commands.md.
 func checkBundledSkillParity(root string) ([]string, error) {
 	actual, err := discoverBundledSkills(root)
 	if err != nil {
