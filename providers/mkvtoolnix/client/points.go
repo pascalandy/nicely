@@ -134,8 +134,8 @@ func (m Media) reachable(mode, text string, points []int64, path string) error {
 }
 
 // asked gives the number of parts that the points ask for, and 0 when they set only the longest part.
-// A split at chapter 1 can fall on the start of the file, where it makes no part.
-func (m Media) asked(mode, text string) int {
+// Chapters holds the start of each chapter in order. mkvmerge numbers them so, and never splits at the start of the file.
+func asked(mode, text string, chapters []int64) int {
 	items := strings.Split(text, ",")
 	switch mode {
 	case "at", "frames":
@@ -143,10 +143,14 @@ func (m Media) asked(mode, text string) int {
 	case "parts", "frame-parts":
 		return len(items)
 	case "chapters":
-		if text == "all" {
-			return m.ChapterCount()
+		points := map[int64]bool{}
+		for i, start := range chapters {
+			chosen := slices.ContainsFunc(items, func(item string) bool { return strings.TrimLeft(item, "0") == strconv.Itoa(i+1) })
+			if start > 0 && (chosen || text == "all") {
+				points[start] = true
+			}
 		}
-		return len(slices.DeleteFunc(items, func(item string) bool { return strings.TrimLeft(item, "0") == "1" })) + 1
+		return len(points) + 1
 	}
 	return 0
 }

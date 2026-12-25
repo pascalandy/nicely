@@ -58,8 +58,10 @@ func TestPlaces(t *testing.T) {
 	segment := head + element("\x18\x53\x80\x67", cluster)
 	for data, cut := range map[string]bool{
 		segment: false, segment + segment: false, segment + element("\xec", "v"): false,
-		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa1", "\x81\x00\x00\x00ab"))): true,
-		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa0", block))):                true,
+		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa1", "\x81\x00\x00\x00ab"))):              true,
+		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa0", block))):                             true,
+		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa0", "\xa1"+block[1:]+"\xa1"+block[1:]))): true,
+		head + element("\x18\x53\x80\x67", element("\x1f\x43\xb6\x75", element("\xa0", "\xa1"+block[1:])+block)):            false,
 		segment + cluster: true, segment + element("\x4d\xbb", "v"): true, segment + block: true,
 		head + element("\x18\x53\x80\x67", cluster+block):   true,
 		head + element("\x18\x53\x80\x67", cluster+segment): true,

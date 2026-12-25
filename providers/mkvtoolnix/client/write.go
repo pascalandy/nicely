@@ -175,7 +175,7 @@ func (res *Result) verify(file io.Reader, part bool) error {
 		res.Content += found.content[number]
 	}
 	if res.Frames == 0 {
-		return refused(CodeNoContent, "empty-track", res.Path, "the output is empty")
+		return refused(CodeNoContent, map[bool]string{true: "split-key", false: "empty-track"}[part], res.Path, "the output is empty")
 	}
 	return nil
 }

@@ -1,0 +1,45 @@
+Runs of mkvmerge 103.0 with split points before and after the last key frame.
+The two editions of two-chapters.mkv start chapters at 0 and 1 s, and at 0 and 2 s. Those of late-chapters.mkv start at 1, 2, and 2.8 s. The film lasts 2.9 s.
+
+$ mkvmerge -q -o k.mkv --split timestamps:1s,2.8s full.mkv; ls k*.mkv
+k-001.mkv
+k-002.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split parts:0s-1s,2.8s-2.9s full.mkv; ls k*.mkv
+k-001.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split parts:0s-1s,+2.8s-2.9s full.mkv; ls k*.mkv
+k.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split parts-frames:-1,+11-20 full.mkv; ls k*.mkv
+k.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split chapters:all two-chapters.mkv; ls k*.mkv
+k-001.mkv
+k-002.mkv
+k-003.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split chapters:2 two-chapters.mkv; ls k*.mkv
+k-001.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split chapters:3 two-chapters.mkv; ls k*.mkv
+k-001.mkv
+k-002.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split chapters:all late-chapters.mkv; ls k*.mkv
+k-001.mkv
+k-002.mkv
+k-003.mkv
+exit 0
+
+$ mkvmerge -q -o k.mkv --split chapters:1,3 late-chapters.mkv; ls k*.mkv
+k-001.mkv
+k-002.mkv
+exit 0

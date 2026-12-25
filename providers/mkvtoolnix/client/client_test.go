@@ -3,6 +3,7 @@ package client
 import (
 	"encoding/binary"
 	"encoding/json"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -116,12 +117,19 @@ func TestCheckXML(t *testing.T) {
 }
 
 func TestAsked(t *testing.T) {
-	m := Media{Chapters: []entries{{Entries: 3}}}
+	atom := func(start string) string {
+		return element("\xb6", element("\x91", start)+element("\xb6", element("\x91", "\x09")))
+	}
+	two := element("\x45\xb9", atom("\x00")+atom("\x02")) + element("\x45\xb9", atom("\x00")+atom("\x01\x00")+atom("\x02"))
+	starts := chapterStarts([]byte(two))
+	if !slices.Equal(starts, []int64{0, 0, 2, 2, 256}) {
+		t.Fatal(starts)
+	}
 	for call, want := range map[[2]string]int{
 		{"at", "1s,2s"}: 3, {"frames", "11"}: 2, {"parts", "0s-1s,+2s-"}: 2, {"frame-parts", "1-2"}: 1, {"chapters", "all"}: 3,
-		{"chapters", "2,3"}: 3, {"chapters", "01,2"}: 2, {"duration", "1s"}: 0, {"size", "1k"}: 0,
+		{"chapters", "2,3"}: 2, {"chapters", "1"}: 1, {"chapters", "03,4,5"}: 3, {"duration", "1s"}: 0, {"size", "1k"}: 0,
 	} {
-		if got := m.asked(call[0], call[1]); got != want {
+		if got := asked(call[0], call[1], starts); got != want {
 			t.Errorf("%v: %d", call, got)
 		}
 	}

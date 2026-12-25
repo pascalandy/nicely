@@ -68,17 +68,55 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 		warnings, err := c.rehearse(ctx, call, p)
 		return []Result{{Path: r.Output, Replaces: len(old) > 0, Planned: len(p.tracks), Warnings: warnings}}, warnings, err
 	}
-	asked := p.source[0].asked(mode, r.Flags[mode])
+	var chapters []int64
+	if mode == "chapters" {
+		if chapters, err = c.chapters(ctx, call, r.Inputs[0]); err != nil {
+			return nil, nil, err
+		}
+	}
+	asked := asked(mode, r.Flags[mode], chapters)
 	if strings.Contains(argument, "+") {
 		// A joined range has no file of its own, so a first pass counts the same ranges as separate files.
 		made, _, err := c.make(ctx, call, r, append([]string{"--split", strings.ReplaceAll(argument, "+", "")}, p.args...), asked)
 		if err != nil {
 			return nil, nil, err
 		}
+		for i, path := range made.paths {
+			if _, err = c.examine(ctx, call, path, partName(r.Output, i+1), r.webm()); err != nil {
+				break
+			}
+		}
 		made.close()
+		if err != nil {
+			return nil, nil, err
+		}
 		asked = 0
 	}
 	return c.cut(ctx, call, r, was, append([]string{"--split", argument}, p.args...), asked)
+}
+
+// chapters gives the start of each chapter of any input. mkvmerge writes them alone in a private Matroska file, because -J only counts them.
+func (c Client) chapters(ctx context.Context, call provider.Call, input string) ([]int64, error) {
+	stage, err := os.MkdirTemp("", "ncly-mkvtoolnix-")
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = os.RemoveAll(stage) }()
+	path := stage + "/chapters.mkv"
+	only := []string{"--no-video", "--no-audio", "--no-subtitles", "--no-buttons", "--no-track-tags", "--no-attachments", "--no-global-tags"}
+	if _, err := c.mux(ctx, call, input, path, append(only, pathArg(input))); err != nil {
+		return nil, err
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = f.Close() }()
+	found, err := readMatroska(f)
+	if err != nil {
+		return nil, errors.Join(errShape, err)
+	}
+	return chapterStarts(found.chapters), nil
 }
 
 // pieces holds the private parts of one pass, in order.

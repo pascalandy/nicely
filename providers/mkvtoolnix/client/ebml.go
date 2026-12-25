@@ -7,6 +7,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"slices"
 )
 
 // The elements that the walk of a Matroska file needs, by their IDs in the Matroska specification.
@@ -16,6 +17,9 @@ const (
 	idSegment     = 0x18538067
 	idCluster     = 0x1F43B675
 	idChapters    = 0x1043A770
+	idEdition     = 0x45B9
+	idAtom        = 0xB6
+	idStart       = 0x91
 	idVoid        = 0xEC
 	idBlockGroup  = 0xA0
 	idBlock       = 0xA1
@@ -106,7 +110,7 @@ func (w *walker) walk(size int64) (matroska, error) {
 	// Each end is -1 while no element of that kind with a known size is open.
 	segments, segment, cluster, group := 0, int64(-1), int64(-1), int64(-1)
 	// An open element with an unknown size has no end, so these tell where the walk stands.
-	inSegment, inCluster := false, false
+	inSegment, inCluster, filled := false, false, false
 	for {
 		if group == w.pos {
 			group = -1
@@ -142,7 +146,7 @@ func (w *walker) walk(size int64) (matroska, error) {
 		}
 		top := id == idHeader || id == idSegment
 		framed := id == idBlockGroup || id == idSimpleBlock
-		if top && segment >= 0 || !top && !inSegment && id != idVoid || framed && (!inCluster || group >= 0) || id == idBlock && group < 0 {
+		if top && segment >= 0 || !top && !inSegment && id != idVoid || framed && (!inCluster || group >= 0) || id == idBlock && (group < 0 || filled) {
 			return m, errCut
 		}
 		switch {
@@ -163,8 +167,10 @@ func (w *walker) walk(size int64) (matroska, error) {
 		case id == idChapters:
 			m.chapters, err = w.take(length)
 		case id == idBlockGroup:
-			group = next
+			group, filled = next, false
 		case id == idBlock || id == idSimpleBlock:
+			// A block group holds one block.
+			filled = id == idBlock
 			err = w.block(int64(length), &m)
 		default:
 			err = w.skip(int64(length))
@@ -202,26 +208,52 @@ func (w *walker) block(length int64, m *matroska) error {
 	return w.skip(end - w.pos)
 }
 
-// docType finds the document type in the content of the first element.
-func docType(head []byte) string {
-	w := &walker{r: bufio.NewReader(bytes.NewReader(head))}
+// children gives the content of each element with an ID, in the content of the one that holds them.
+func children(data []byte, wanted uint64) (found [][]byte) {
+	w := &walker{r: bufio.NewReader(bytes.NewReader(data))}
 	for {
 		id, _, err := w.vint(true)
 		if err != nil {
-			return ""
+			return found
 		}
 		length, _, err := w.vint(false)
 		if err != nil {
-			return ""
+			return found
 		}
-		data, err := w.take(length)
+		content, err := w.take(length)
 		if err != nil {
-			return ""
+			return found
 		}
-		if id == idDocType {
-			return string(bytes.TrimRight(data, "\x00"))
+		if id == wanted {
+			found = append(found, content)
 		}
 	}
+}
+
+// docType finds the document type in the content of the first element.
+func docType(head []byte) string {
+	for _, text := range children(head, idDocType) {
+		return string(bytes.TrimRight(text, "\x00"))
+	}
+	return ""
+}
+
+// chapterStarts gives the start of each top chapter of each edition in nanoseconds, from first to last.
+func chapterStarts(chapters []byte) []int64 {
+	var starts []int64
+	for _, edition := range children(chapters, idEdition) {
+		for _, atom := range children(edition, idAtom) {
+			start := int64(0)
+			for _, number := range children(atom, idStart) {
+				for _, b := range number {
+					start = start<<8 | int64(b)
+				}
+			}
+			starts = append(starts, start)
+		}
+	}
+	slices.Sort(starts)
+	return starts
 }
 
 // readMatroska counts the frames of a whole file, and reads each byte.
