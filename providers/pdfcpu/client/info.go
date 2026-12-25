@@ -107,6 +107,9 @@ var (
 
 // pages reads the text of pdfcpu boxes list.
 func (c *Client) pages(d Doc) ([]Page, error) {
+	if known, ok := c.boxes[d.link]; ok {
+		return known, nil
+	}
 	r, err := c.must(d.Path, append(append([]string{"boxes", "list"}, d.auth...), "--", d.link)...)
 	if err != nil {
 		return nil, err
@@ -138,6 +141,7 @@ func (c *Client) pages(d Doc) ([]Page, error) {
 	if len(pages) != d.Info.Pages {
 		return nil, broken("pdfcpu boxes list")
 	}
+	c.boxes[d.link] = pages
 	return pages, nil
 }
 

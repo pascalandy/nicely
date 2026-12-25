@@ -31,6 +31,8 @@ type Client struct {
 	env  []string
 	dir  string
 	made int
+	// boxes keeps the pages of each file that pages read, by link. No file changes after its first read.
+	boxes map[string][]Page
 }
 
 type result struct {
@@ -50,7 +52,7 @@ func New(ctx context.Context, call provider.Call, manifest []byte) (*Client, err
 	if err != nil {
 		return nil, broken(err.Error())
 	}
-	return &Client{ctx: ctx, path: found.Path, env: runner.Environ(os.Environ(), nil), dir: dir}, nil
+	return &Client{ctx: ctx, path: found.Path, env: runner.Environ(os.Environ(), nil), dir: dir, boxes: map[string][]Page{}}, nil
 }
 
 // Close removes the private folder.
@@ -148,16 +150,24 @@ func (c *Client) Open(path string, auth ...string) (Doc, error) {
 }
 
 func (c *Client) open(path, link string, auth []string) (Doc, error) {
+	// Both calls only read the file, so they run at the same time. An error of validate comes first.
+	var info []Info
+	var infoErr error
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		info, infoErr = c.info(path, auth, link)
+	}()
 	r, err := c.must(path, append(append([]string{"validate"}, auth...), "--", link)...)
+	<-done
 	if err != nil {
 		return Doc{}, err
 	}
 	if skippedNote.MatchString(r.stderr) {
 		return Doc{}, fail(CodeInvalidPDF, path)
 	}
-	info, err := c.info(path, auth, link)
-	if err != nil {
-		return Doc{}, err
+	if infoErr != nil {
+		return Doc{}, infoErr
 	}
 	return Doc{Path: path, Info: info[0], Repaired: repairedNote.MatchString(r.stderr), link: link, auth: auth}, nil
 }
