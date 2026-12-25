@@ -27,10 +27,11 @@ ImageMagick is free and local. It needs no account or key. Version 7.1.2 or newe
 - The flags of `convert` and `mogrify` apply in a fixed order, which `ncly describe imagemagick convert --json` shows. For another order, use a script
 - An existing output needs `--force`, so run `--dry-run` first. It makes and checks every image, but saves nothing
 - For SVG use `ncly librsvg`, and for PDF `ncly ghostscript`. Text on an image is not available
-- For a photo, add `--auto-orient`. Another format can lose the orientation tag, and show the photo on its side
+- For a photo, add `--auto-orient`. Another format can lose the orientation tag, and show the photo on its side. HEIC and AVIF files always come out upright
 - `--strip` removes the camera data and the location of a photo. Without it, most formats keep them
 - JPEG, PBM, PGM, and PPM have no transparency. Add `--opaque --background white` for a white ground
 - A CMYK image comes out in sRGB, without its ink profile. For print work, use a tool that follows color profiles
+- An animated WebP file can hold fewer frames than its source. Neighbors that look alike become one frame with the time of both, and `lossless` is then false
 - `lossless` tells whether the file holds the exact pixels of the result. It is false for a JPEG file, and for a format that drops the transparency or the colors
 - In `compare`, read `identical` first. The best number is 0 for most metrics, but not for `PSNR`
 - In `find`, `exact` is true when the pixels are the same. Otherwise `x` and `y` give the closest place, even when nothing looks alike. `found` is false when no place inside the image fits

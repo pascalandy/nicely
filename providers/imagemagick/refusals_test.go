@@ -32,6 +32,7 @@ func TestRefusals(t *testing.T) {
 		"cut identify":       {"identify", nil, []string{"a.pgm", "cut.pgm"}, image},
 		"extension":          {"convert", nil, []string{"a.pgm", "x.svg"}, usage},
 		"no folder":          {"convert", nil, []string{"a.pgm", "none/x.png"}, usage},
+		"no folder above":    {"convert", nil, []string{"a.pgm", "none/../x.png"}, usage},
 		"input as output":    {"convert", flags{"force": "true"}, []string{"a.pgm", "a.pgm"}, usage},
 		"link to input":      {"convert", flags{"force": "true"}, []string{"a.pgm", "alias.png"}, usage},
 		"occupied":           {"convert", nil, []string{"a.pgm", "old.png"}, contract.ConfirmationRequired},

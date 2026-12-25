@@ -3,9 +3,7 @@ package client
 import (
 	"bytes"
 	"context"
-	"encoding/binary"
 	"errors"
-	"image/gif"
 	"io"
 	"io/fs"
 	"os"
@@ -154,14 +152,28 @@ func (r Request) allow(f *File) error {
 // several lists the output formats that hold several frames.
 var several = []string{"GIF", "TIFF", "WEBP"}
 
+// longest holds the longest side in pixels that a format can store. magick writes a broken GIF file over its limit.
+var longest = map[string]int{"GIF": 65_535, "JPEG": 65_500, "WEBP": 16_383, "AVIF": 65_536}
+
 // finish writes the file format from the exact result of magick, then decodes the file and compares both.
 func (s *session) finish(f *File) error {
 	if f.raw > 0 {
 		return f.finishRaw()
 	}
+	if f.format == "HEIC" || f.format == "AVIF" {
+		// magick turns a photo with an orientation tag upright in these files, so the exact result must be upright too.
+		upright := s.path(".miff")
+		if _, err := s.magick("MIFF:"+f.ref, "-auto-orient", "MIFF:"+upright); err != nil {
+			return err
+		}
+		f.ref = upright
+	}
 	want, err := s.probe("MIFF", f.ref)
 	if err != nil {
 		return err
+	}
+	if side := longest[f.format]; side > 0 && slices.ContainsFunc(want.frames, func(i Image) bool { return max(i.Width, i.Height) > side }) {
+		return invalid("side", "the result has a side over %d pixels", side)
 	}
 	if len(want.frames) > 1 && !slices.Contains(several, f.format) {
 		return invalid("frames", "the result has %d frames", len(want.frames))
@@ -183,7 +195,14 @@ func (s *session) finish(f *File) error {
 	if err != nil {
 		return err
 	}
-	if len(got.frames) != len(want.frames) {
+	if f.format == "WEBP" && len(got.frames) > 1 {
+		// magick reads only the part that changed of each frame.
+		if err := s.redraw(got, "-coalesce"); err != nil {
+			return err
+		}
+	}
+	fewer := f.format == "WEBP" && joined(got.frames, want.frames)
+	if len(got.frames) != len(want.frames) && !fewer {
 		return drift("another number of frames")
 	}
 	for i, frame := range got.frames {
@@ -191,8 +210,10 @@ func (s *session) finish(f *File) error {
 			return drift("another size")
 		}
 	}
-	if f.Lossless, err = s.samePixels(got, want); err != nil {
-		return err
+	if !fewer {
+		if f.Lossless, err = s.samePixels(got, want); err != nil {
+			return err
+		}
 	}
 	f.Image, f.Frames, f.Bytes = got.frames[0], len(got.frames), int64(len(data))
 	return f.readTiming(data)
@@ -201,22 +222,21 @@ func (s *session) finish(f *File) error {
 // samePixels compares the signatures. When they differ, it compares both pictures again in one layout: whole 16-bit
 // values of red, green, blue, and alpha. The exact result can hold fractions, and a file can add or drop channels.
 func (s *session) samePixels(a, b *picture) (bool, error) {
-	equal := func(x, y Image) bool { return x.Signature == y.Signature }
-	if slices.EqualFunc(a.frames, b.frames, equal) {
+	if slices.EqualFunc(a.frames, b.frames, func(x, y Image) bool { return x.Signature == y.Signature }) {
 		return true, nil
 	}
-	var both [2]*picture
+	var both [2][]byte
 	for i, p := range []*picture{a, b} {
 		plain := s.path("")
-		if _, err := s.magick(p.arg, "-colorspace", "sRGB", "-type", "TrueColorAlpha", "-depth", "16", "PAM:"+plain); err != nil {
+		if _, err := s.magick(p.arg, "-depth", "16", "RGBA:"+plain); err != nil {
 			return false, err
 		}
 		var err error
-		if both[i], err = s.probe("PAM", plain); err != nil {
+		if both[i], err = os.ReadFile(plain); err != nil {
 			return false, err
 		}
 	}
-	return slices.EqualFunc(both[0].frames, both[1].frames, equal), nil
+	return bytes.Equal(both[0], both[1]), nil
 }
 
 func (f *File) finishRaw() error {
@@ -228,32 +248,6 @@ func (f *File) finishRaw() error {
 		return drift("another number of pixels")
 	}
 	f.private, f.Bytes = f.ref, size
-	return nil
-}
-
-// loopAt is the place of the loop count in an animated WebP file, whose ANIM chunk follows its VP8X chunk.
-const loopAt = 42
-
-// readTiming gives the time of the first frame in hundredths of a second, and how often the animation plays. 0 is forever.
-func (f *File) readTiming(data []byte) error {
-	switch {
-	case f.Frames < 2:
-	case f.format == "GIF":
-		all, err := gif.DecodeAll(bytes.NewReader(data))
-		if err != nil || len(all.Delay) != f.Frames {
-			return drift("GIF timing")
-		}
-		// A GIF file counts the repetitions after the first time, and -1 stands for none.
-		if f.Delay, f.Loop = all.Delay[0], all.LoopCount; f.Loop != 0 {
-			f.Loop = max(f.Loop, 0) + 1
-		}
-	case f.format == "WEBP":
-		if len(data) < loopAt+2 || string(data[30:34]) != "ANIM" {
-			return drift("WebP timing")
-		}
-		// A WebP file counts in thousandths of a second.
-		f.Delay, f.Loop = f.ticks/10, int(binary.LittleEndian.Uint16(data[loopAt:]))
-	}
 	return nil
 }
 

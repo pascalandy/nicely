@@ -20,7 +20,7 @@ import (
 // The fake logs its arguments, with the private folder as @. EXTRA can act before the answer.
 const fake = `#!/bin/sh
 if [ "$1" = -version ]; then echo 'Version: ImageMagick 7.1.2-36 Q16-HDRI x86_64'; exit 0; fi
-[ "$LC_ALL$MAGICK_PRECISION$MAGICK_WIDTH_LIMIT$XDG_CONFIG_HOME" = "C9KP$HOME" ] || exit 9
+[ "$LC_ALL$MAGICK_PRECISION$MAGICK_CODER_MODULE_PATH$MAGICK_WIDTH_LIMIT$XDG_CONFIG_HOME" = "C9KP$HOME" ] || exit 9
 line="$*"; while :; do case "$line" in *"$HOME"*) line="${line%%"$HOME"*}@${line#*"$HOME"}";; *) break;; esac; done
 echo "$line" >> "$LOG"
 EXTRA
@@ -69,6 +69,7 @@ func tool(t *testing.T, extra string) string {
 	t.Setenv("PLACE", "0,0")
 	t.Setenv("MAGICK_WIDTH_LIMIT", "9KP")
 	t.Setenv("MAGICK_PRECISION", "2")
+	t.Setenv("MAGICK_CODER_MODULE_PATH", "/none")
 	return log
 }
 

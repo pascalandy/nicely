@@ -1,0 +1,99 @@
+Runs of ImageMagick 7.1.2-36 in a scratch folder. windows.bmp, large.tiff and twice.png are red, photo.jpg is 4x2 with the orientation tag 6, one.png and two.png hold a color profile, and g.pgm is 4x2. The folder none does not exist.
+
+$ magick identify -format '%m %wx%h %T\n' windows.bmp
+BMP3 2x1 0
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' large.tiff
+TIFF64 2x1 0
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' twice.png
+PNG 4x2 0
+identify: eXIf: duplicate `twice.png' @ warning/png.c/MagickPNGWarningHandler/1534.
+[exit 0]
+
+$ magick photo.jpg HEIC:p
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' HEIC:p
+HEIC 2x4 0
+[exit 0]
+
+$ magick photo.jpg AVIF:p
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' AVIF:p
+AVIF 2x4 0
+[exit 0]
+
+$ magick -delay 10 one.png one.png two.png WEBP:w
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' WEBP:w
+WEBP 4x2 200
+WEBP 4x2 100
+[exit 0]
+
+The chunks of that file: VP8X ICCP ANIM ANMF ANMF 
+
+$ magick one.png one.png WEBP:w
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' WEBP:w
+WEBP 4x2 0
+[exit 0]
+
+$ magick one.png one.png two.png WEBP:w
+[exit 0]
+
+$ magick identify -format '%m %wx%h %T\n' WEBP:w
+WEBP 4x2 200
+WEBP 4x2 100
+[exit 0]
+
+$ magick -size 16384x1 xc:red WEBP:l
+magick: width or height exceeds limit `l' @ error/webp.c/WriteWEBPImage/1161.
+[exit 1]
+
+$ magick -size 65501x1 xc:red JPEG:l
+magick: Maximum supported image dimension is 65500 pixels `l' @ error/jpeg.c/JPEGErrorHandler/615.
+[exit 1]
+
+$ magick -size 65537x1 xc:red AVIF:l
+magick: Encoder plugin generated an error: Initialization problem: g_w out of range [1..65536] (8.5001) `l' @ error/heic.c/IsHEIFSuccess/207.
+[exit 1]
+
+$ magick -size 65536x1 xc:red GIF:l
+[exit 0]
+
+$ magick identify GIF:l
+identify: negative or zero image size `l' @ error/gif.c/ReadGIFImage/1304.
+[exit 1]
+
+$ magick -size 5000x1 xc:red HEIC:l
+magick: Error during encoding or writing output file: Initialization problem: x265 encoder could not be opened with the given parameters (9.5001) `l' @ error/heic.c/IsHEIFSuccess/207.
+[exit 1]
+
+$ magick -script open.mgk
+magick: unbalanced parenthesis `(eof)' in "open.mgk" at line 1,column 23 @ error/magick-cli.c/ProcessScriptOptions/507.
+[exit 1]
+
+$ MAGICK_CODER_MODULE_PATH=none magick identify -format '%m %wx%h %T\n' PGM:g.pgm
+identify: no decode delegate for this image format `PGM:g.pgm' @ error/constitute.c/ReadImageInternal/739.
+[exit 1]
+
+parts.webp holds two frames of 8x4. In the second one, a dark square moved.
+
+$ magick identify -format '%wx%h %g\n' parts.webp
+8x4 8x4+0+0
+6x3 8x4+0+0
+[exit 0]
+
+$ magick parts.webp -coalesce whole.miff
+[exit 0]
+
+$ magick identify -format '%wx%h %g\n' whole.miff
+8x4 8x4+0+0
+8x4 8x4+0+0
+[exit 0]

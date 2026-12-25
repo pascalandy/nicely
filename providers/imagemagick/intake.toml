@@ -44,7 +44,7 @@ read = "the list of variables"
 
 [[facts]]
 kind = "sourced"
-statement = "magick reads an empty limit as zero, and then opens no image. So the client keeps the limits of the caller."
+statement = "magick reads an empty limit as zero, and then opens no image. A limit only makes a call fail, so the client keeps the limits of the caller."
 source = "sources/magick-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
 read = "the run with an empty MAGICK_WIDTH_LIMIT"
@@ -86,7 +86,7 @@ read = "the run of stream"
 
 [[facts]]
 kind = "sourced"
-statement = "One text on stderr is harmless: libpng names a damaged color profile (iCCP) and still decodes every pixel."
+statement = "A warning of libpng is harmless: it names a damaged color profile (iCCP) or another part that it leaves out, and still decodes every pixel."
 source = "sources/magick-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
 read = "the run on icc.png"
@@ -95,6 +95,48 @@ read = "the run on icc.png"
 kind = "sourced"
 statement = "A second text on stderr is harmless: without its folder in /etc, magick names the missing colors.xml and takes the color from its built-in list. An unknown color still gives its own message."
 source = "sources/magick-config-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "The name of a format can end with a version: BMP3 is the common Windows bitmap, and TIFF64 is a TIFF file with 64-bit offsets. The client reads the name without the digits."
+source = "sources/magick-review-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "magick writes HEIC and AVIF files upright when a photo has an orientation tag, so their width and height change places. The client turns the exact result upright for these two formats."
+source = "sources/magick-review-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "magick reads a frame of an animated WebP file as the part that changed, with its place. -coalesce completes the frames, as for a GIF file. The client does it for each input, and before it compares a result."
+source = "sources/magick-review-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "the runs on parts.webp"
+
+[[facts]]
+kind = "sourced"
+statement = "The WebP library joins neighbor frames that look alike, and adds their times. A frame without a time gets a tenth of a second, and one frame that is left has no time. The client accepts fewer frames when the total time stays. A color profile stands before the ANIM chunk."
+source = "sources/magick-review-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "Formats limit the sides: 16383 pixels in WebP, 65500 in JPEG, 65536 in AVIF, and 65535 in GIF, where magick writes a broken file with exit 0. The HEIC encoder refuses a long strip."
+source = "sources/magick-review-experiments.txt"
+revision = "ImageMagick 7.1.2-36"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "MAGICK_CODER_MODULE_PATH names a folder of modules that magick loads. With a wrong folder, magick answers no decode delegate for every format. The client clears the variable."
+source = "sources/magick-review-experiments.txt"
 revision = "ImageMagick 7.1.2-36"
 read = "every run"
 

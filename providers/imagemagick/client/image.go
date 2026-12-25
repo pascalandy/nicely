@@ -44,6 +44,8 @@ var signatures = []struct{ start, format string }{
 	{"GIF8", "GIF"},
 	{"II*\x00", "TIFF"},
 	{"MM\x00*", "TIFF"},
+	{"II+\x00", "TIFF"},
+	{"MM\x00+", "TIFF"},
 	{"BM", "BMP"},
 	{"\xff\x0a", "JXL"},
 	{"\x00\x00\x00\x0cJXL ", "JXL"},
@@ -146,8 +148,8 @@ func (s *session) load(path string) (*picture, error) {
 	case slices.ContainsFunc(p.frames, func(i Image) bool { return i.foreign }):
 		// magick negates and compares ink values as if they were RGB colors. The ink profile fits no RGB image.
 		return p, s.redraw(p, "-colorspace", "sRGB", "+profile", "icc")
-	case format == "GIF" && len(p.frames) > 1:
-		// A GIF frame can hold only the part that changed.
+	case (format == "GIF" || format == "WEBP") && len(p.frames) > 1:
+		// A frame of these formats can hold only the part that changed.
 		return p, s.redraw(p, "-coalesce")
 	}
 	return p, nil
@@ -186,7 +188,8 @@ func (s *session) loadAll(paths []string) ([]*picture, error) {
 
 const probeFormat = `%m|%w|%h|%z|%k|%A|%Q|%#|%[colorspace]|%T\n`
 
-var probeLine = regexp.MustCompile(`^([A-Z]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([A-Za-z]+)\|([0-9]+)\|([0-9a-f]{64})\|([A-Za-z0-9]+)\|([0-9]+)$`)
+// The name of a format can end with the number of its version, such as BMP3 or TIFF64.
+var probeLine = regexp.MustCompile(`^([A-Z]+)[0-9]*\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([0-9]+)\|([A-Za-z]+)\|([0-9]+)\|([0-9a-f]{64})\|([A-Za-z0-9]+)\|([0-9]+)$`)
 
 // probe reads every pixel of a private file, because the signature needs them all.
 func (s *session) probe(format, path string) (*picture, error) {

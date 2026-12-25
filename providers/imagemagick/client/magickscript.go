@@ -55,10 +55,20 @@ func magickScript(r Request) (job, error) {
 	}
 	var s script
 	settings := map[string][]string{}
+	depth := 0
 	for i := 0; i < len(tokens); i++ {
 		t := tokens[i]
 		refuse := func(detail string) (job, error) { return job{}, &ScriptError{t.line, detail} }
 		o, known := scriptOptions[t.text]
+		switch t.text {
+		case "(":
+			depth++
+		case ")":
+			depth--
+		}
+		if depth < 0 {
+			return refuse("a parenthesis has no partner")
+		}
 		takesFile := t.text == "-read" || t.text == "-write"
 		switch {
 		case t.text == "":
@@ -103,6 +113,9 @@ func magickScript(r Request) (job, error) {
 		default:
 			s.lines = append(s.lines, []word{{text: t.text}, {text: value}})
 		}
+	}
+	if depth > 0 {
+		return job{}, &ScriptError{tokens[len(tokens)-1].line, "a parenthesis has no partner"}
 	}
 	return s.job(r.Inputs[0], "script", renderScript)
 }

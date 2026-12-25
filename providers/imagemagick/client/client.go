@@ -50,10 +50,10 @@ func (c Client) open(ctx context.Context, call provider.Call) (*session, func(),
 }
 
 // program clears the variables and the user configuration that change the results of magick.
-// It keeps the resource limits: magick reads an empty limit as zero, and a limit only makes a call fail.
+// It keeps the resource limits, because a limit only makes a call fail.
 func (s *session) program(args []string) wrap.Program {
 	env := map[string]string{"LC_ALL": "C"}
-	for _, name := range []string{"CODER_FILTER_PATH", "CONFIGURE_PATH", "DEBUG", "FILTER_MODULE_PATH", "FONT_PATH", "HOME", "OCL_DEVICE", "PRECISION"} {
+	for _, name := range []string{"CODER_MODULE_PATH", "CONFIGURE_PATH", "DEBUG", "FILTER_MODULE_PATH", "FONT_PATH", "HOME", "OCL_DEVICE", "PRECISION"} {
 		env["MAGICK_"+name] = ""
 	}
 	if s.dir != "" {

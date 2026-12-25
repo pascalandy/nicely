@@ -49,7 +49,16 @@
   "late.msl": "PGdyb3VwPjxpbWFnZT48cmVhZCBmaWxlbmFtZT0iZy5wZ20iLz48d3JpdGUgZmlsZW5hbWU9ImZpcnN0LnBnbSIvPjwvaW1hZ2U+PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxjcm9wIGdlb21ldHJ5PSIyeDIrNTArNTAiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPjwvZ3JvdXA+Cg==",
   "look.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxuZWdhdGUvPjxtb2R1bGF0ZSBmYWN0b3I9IjUwIi8+PHdyaXRlIGZpbGVuYW1lPSJvdXQucGdtIi8+PC9pbWFnZT4K",
   "junk.msl": "PGltYWdlPjxyZWFkIGZpbGVuYW1lPSJnLnBnbSIvPjxyZXNpemUgZ2VvbWV0cnk9Imp1bmsiLz48d3JpdGUgZmlsZW5hbWU9Im91dC5wZ20iLz48L2ltYWdlPgo=",
-  "old.webp": "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAQAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQA="
+  "old.webp": "UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAwAAAQAAQU5JTQYAAAAAAAAAAABBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQBBTk1GKAAAAAAAAAAAAAMAAAEAAGQAAABWUDhMDwAAAC8DQAAABxD9j/4HIqL/AQA=",
+  "windows.bmp": "Qk0+AAAAAAAAADYAAAAoAAAAAgAAAAEAAAABABgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAD/AAA=",
+  "large.tiff": "SUkrAAgAAAAcAAAAAAAAAP//AAAAAP//AAAAAA8AAAAAAAAAAAEDAAEAAAAAAAAAAgAAAAAAAAABAQMAAQAAAAAAAAABAAAAAAAAAAIBAwADAAAAAAAAABAAEAAQAAAAAwEDAAEAAAAAAAAAAQAAAAAAAAAGAQMAAQAAAAAAAAACAAAAAAAAAAoBAwABAAAAAAAAAAEAAAAAAAAAEQEQAAEAAAAAAAAAEAAAAAAAAAASAQMAAQAAAAAAAAABAAAAAAAAABUBAwABAAAAAAAAAAMAAAAAAAAAFgEDAAEAAAAAAAAAAQAAAAAAAAAXARAAAQAAAAAAAAAMAAAAAAAAABwBAwABAAAAAAAAAAEAAAAAAAAAKQEDAAIAAAAAAAAAAAABAAAAAAA+AQUAAgAAAAAAAACIAQAAAAAAAD8BBQAGAAAAAAAAAFgBAAAAAAAAAAAAAAAAAACF61EAAACAAMP1qAAAAAACzcxMAAAAAAHNzEwAAACAAM3MTAAAAAACj8L1AAAAABA3GqAAAAAAAiuHCgAAACAA",
+  "photo.jpg": "/9j/4QAiRXhpZgAASUkqAAgAAAABABIBAwABAAAABgAAAAAAAAD/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAACAAQDAREAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACP/EABkQAQEBAAMAAAAAAAAAAAAAAAECAwARMf/EABUBAQEAAAAAAAAAAAAAAAAAAAcJ/8QAGxEBAAIDAQEAAAAAAAAAAAAAAQIDAAQhETH/2gAMAwEAAhEDEQA/ADlnnGOc55yREhMzJ0AeAcE777tq6exsTZzmrKSqqvqq9Veq9XKm0UVa1UaKIkYRAAPADgAcAOAfM//Z",
+  "one.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACAQMAAABFZu8gAAABCWlDQ1BpY2MAACiRY2BgMmEAAiYBBobcvJKiIHcnhYjIKAUGJJCYXFzgGBDgw4ATfLvGwAiiL+viVoMTcKWkFicD6T9AXJNcUFTCwMBYAWRrlJcUgNgLgGyRpGwwewuIXRQS5AxknwCy+dIh7BsgdhKE/QLELgJ6Asj+AVKfDmYz8YDNgbBB/hOB2gsCSo5FJZlpqRUKwflpJeWJRakKjpYWCp7OzgoBRflpmTmpyAFCkmIcoCS1ogREO+cXVBZlpmeUKGAYamRgaMGAiIvPgeAwZhQ7gx4/IJBcWlQGZTIyGRPmI8yYI8HA4L+UgYHlD0LMpJeBYYEOAwP/VISYmiEDg4A+A8O+OQAerFoqU4esaAAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAA1BMVEX/AAAZ4gk3AAABVXpUWHRSYXcgcHJvZmlsZSB0eXBlIGljYwAAOI2dU1tygzAM/PcpegS9ZR+HGDzT+1+gMuA8GkLS7g8zKyGtVnL6rjV9dahJgg5igQHC9WOzLS5OSuJCBJq16ETwCsnQ2NlBUEFB6svME7To2hXhIGam+T+FVkV/zJ9MTJ2Ndy37BF5TDAZOvnmEnrcAZfdwCAY/7XVQjOxy4y8y+BR2Shi6dcC6F4LF/J6fb/xD/nLle6F1H1ug5Wtnv+MJ6k3RPT+2GIoeZx4gEuwDWzGLeI71szWzGNctIqYUe+bCEZEiLJwiJTzqSfFT7QnHeFc6Pdf+tPQj3q7f++jZr5cvoSO2VqJVMbeIdCGh6NwHJgZGjhUcPZHG2o8ZhyJEq/XdWxqIu9Pwyn7RmOLB8lnCp/F0pKRUXO9J2qSbMe1QMUte3+YEVDezW9GjRDLGvW3r38tSavoB1ZvptIlE8jEAAAAMSURBVAjXY2BgYAAAAAQAASc0JwoAAAAASUVORK5CYII=",
+  "two.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACAQMAAABFZu8gAAABCWlDQ1BpY2MAACiRY2BgMmEAAiYBBobcvJKiIHcnhYjIKAUGJJCYXFzgGBDgw4ATfLvGwAiiL+viVoMTcKWkFicD6T9AXJNcUFTCwMBYAWRrlJcUgNgLgGyRpGwwewuIXRQS5AxknwCy+dIh7BsgdhKE/QLELgJ6Asj+AVKfDmYz8YDNgbBB/hOB2gsCSo5FJZlpqRUKwflpJeWJRakKjpYWCp7OzgoBRflpmTmpyAFCkmIcoCS1ogREO+cXVBZlpmeUKGAYamRgaMGAiIvPgeAwZhQ7gx4/IJBcWlQGZTIyGRPmI8yYI8HA4L+UgYHlD0LMpJeBYYEOAwP/VISYmiEDg4A+A8O+OQAerFoqU4esaAAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAA1BMVEUAAP+KeNJXAAABVXpUWHRSYXcgcHJvZmlsZSB0eXBlIGljYwAAOI2dU1tygzAM/PcpegS9ZR+HGDzT+1+gMuA8GkLS7g8zKyGtVnL6rjV9dahJgg5igQHC9WOzLS5OSuJCBJq16ETwCsnQ2NlBUEFB6svME7To2hXhIGam+T+FVkV/zJ9MTJ2Ndy37BF5TDAZOvnmEnrcAZfdwCAY/7XVQjOxy4y8y+BR2Shi6dcC6F4LF/J6fb/xD/nLle6F1H1ug5Wtnv+MJ6k3RPT+2GIoeZx4gEuwDWzGLeI71szWzGNctIqYUe+bCEZEiLJwiJTzqSfFT7QnHeFc6Pdf+tPQj3q7f++jZr5cvoSO2VqJVMbeIdCGh6NwHJgZGjhUcPZHG2o8ZhyJEq/XdWxqIu9Pwyn7RmOLB8lnCp/F0pKRUXO9J2qSbMe1QMUte3+YEVDezW9GjRDLGvW3r38tSavoB1ZvptIlE8jEAAAAMSURBVAjXY2BgYAAAAAQAASc0JwoAAAAASUVORK5CYII=",
+  "twice.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACAQMAAABFZu8gAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAADUExURf8AABniCTcAAAAaZVhJZklJKgAIAAAAAQASAQMAAQAAAAYAAAAAAAAAt0gRKQAAABplWElmSUkqAAgAAAABABIBAwABAAAABgAAAAAAAAC3SBEpAAAADElEQVQI12NgYGAAAAAEAAEnNCcKAAAAAElFTkSuQmCC",
+  "open.txt": "Zy5wZ20gKCArY2xvbmUgLWZsb3AgLXdyaXRlIG91dC5wZ20K",
+  "ghost.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACAQAAAABX00DOAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACdFJOUwAAdpPNOAAAAAJiS0dEAAHdihOkAAAADElEQVQI12NgYGAAAAAEAAEnNCcKAAAAAElFTkSuQmCC",
+  "parts.webp": "UklGRpwAAABXRUJQVlA4WAoAAAASAAAABwAAAwAAQU5JTQYAAAD/////AABBTk1GNAAAAAAAAAAAAAcAAAMAAGQAAAJWUDhMGwAAAC8HwAAADzD/8z//8x94UAggAOLv3GhE9D+GAQBBTk1GNAAAAAAAAAAAAAUAAAIAAGQAAABWUDhMGwAAAC8FgAAQFzD/8z//8x+AB4Vt26CwNIzofwBfXwA="
  },
  "Cases": [
   {
@@ -7146,6 +7155,336 @@
       "Exit": 0,
       "Fields": {
        "count": 277
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-windows-bmp",
+     "Args": [
+      "convert",
+      "windows.bmp",
+      "out.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1,
+       "lossless": true
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a3235350aff0000ff0000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-large-tiff",
+     "Args": [
+      "convert",
+      "large.tiff",
+      "out.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 1,
+       "lossless": true
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3220310a36353533350affff00000000ffff00000000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-photo-heic",
+     "Args": [
+      "convert",
+      "photo.jpg",
+      "out.heic",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 4,
+       "frames": 1
+      },
+      "Files": {
+       "out.heic": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-photo-avif",
+     "Args": [
+      "convert",
+      "photo.jpg",
+      "out.avif",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 2,
+       "height": 4,
+       "frames": 1
+      },
+      "Files": {
+       "out.avif": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-photo-png",
+     "Args": [
+      "convert",
+      "photo.jpg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 4,
+       "height": 2
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e47"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-ghost",
+     "Args": [
+      "convert",
+      "ghost.png",
+      "out.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "lossless": false,
+       "alpha": false
+      },
+      "Files": {
+       "out.jpg": {
+        "Exists": true,
+        "Prefix": "ffd8ff"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "convert-png-warning",
+     "Args": [
+      "convert",
+      "twice.png",
+      "out.ppm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "width": 4,
+       "height": 2,
+       "lossless": true
+      },
+      "Files": {
+       "out.ppm": {
+        "Exists": true,
+        "Prefix": "50360a3420320a3235350aff0000ff0000ff0000ff0000ff0000ff0000"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-profile",
+     "Args": [
+      "combine",
+      "out.webp",
+      "one.png",
+      "two.png",
+      "--mode",
+      "sequence",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "frames": 2,
+       "loop": 0,
+       "width": 4
+      },
+      "Files": {
+       "out.webp": {
+        "Exists": true,
+        "Prefix": "52494646"
+       }
+      }
+     }
+    },
+    {
+     "Job": "combine-sequence",
+     "ID": "combine-sequence-alike",
+     "Args": [
+      "combine",
+      "out.webp",
+      "one.png",
+      "one.png",
+      "two.png",
+      "--mode",
+      "sequence",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "frames": 2,
+       "delay": 20,
+       "lossless": false
+      },
+      "Files": {
+       "out.webp": {
+        "Exists": true,
+        "Prefix": "52494646"
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-long-webp",
+     "Args": [
+      "create",
+      "out.webp",
+      "--size",
+      "16384x1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.webp": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-open",
+     "Args": [
+      "script",
+      "open.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SCRIPT_INVALID",
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "create",
+     "ID": "create-long-webp-dry-run",
+     "Args": [
+      "create",
+      "out.webp",
+      "--size",
+      "16384x1",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.webp": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "script",
+     "ID": "script-open-dry-run",
+     "Args": [
+      "script",
+      "open.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "IMAGEMAGICK_SCRIPT_INVALID",
+      "Files": {
+       "out.pgm": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "split-frames",
+     "ID": "split-frames-webp-parts",
+     "Args": [
+      "split",
+      "parts.webp",
+      "--by",
+      "frames",
+      "--output-dir",
+      ".",
+      "--format",
+      "pgm",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "width": 8,
+       "height": 4
+      },
+      "Files": {
+       "parts-0.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820340a3235350affffffffffffffff0000ffffffffffff0000ffffff"
+       },
+       "parts-1.pgm": {
+        "Exists": true,
+        "Prefix": "50350a3820340a3235350affffffffffffffffffffffff0000ffffffffffff00"
+       }
       }
      }
     }

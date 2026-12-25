@@ -540,6 +540,10 @@ other = "Use up to three percents from 0 to 1000, such as 120,80,100."
 description = "Hint for a refused value: border"
 other = "Use WIDTHxHEIGHT, such as 10x10."
 
+["imagemagick.hint.side"]
+description = "Hint for a refused value: side"
+other = "Resize the image, or choose another format. A side holds at most 16383 pixels in WebP, 65500 in JPEG, 65535 in GIF, and 65536 in AVIF. HEIC takes no long strip."
+
 ["imagemagick.hint.extent"]
 description = "Hint for a refused value: extent"
 other = "Use WIDTHxHEIGHT, such as 800x600, with sides from 1 to 32768."

@@ -154,6 +154,12 @@ func TestPaths(t *testing.T) {
 		{"-in/a.pgm", "-x.png", "-x.png"}, {"png:/a[1].pgm", "link/../y.png", "real/y.png"}, {"@a.pgm", "a %d.png", "a %d.png"},
 	} {
 		writeFile(t, tc.input, "P2 a")
+		if v, _ := run(t, newCall(t, "convert", flags{"dry-run": "true"}, tc.input, tc.output)); v.Exit != 0 {
+			t.Errorf("dry run of %s: %+v", tc.input, v)
+		}
+		if _, err := os.Lstat(tc.file); err == nil {
+			t.Errorf("a dry run made %s", tc.file)
+		}
 		if v, _ := run(t, newCall(t, "convert", nil, tc.input, tc.output)); v.Exit != 0 {
 			t.Errorf("%s: %+v", tc.input, v)
 		}

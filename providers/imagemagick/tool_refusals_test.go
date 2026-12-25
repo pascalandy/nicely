@@ -14,6 +14,7 @@ func TestScriptRefusals(t *testing.T) {
 	want := contract.Verdict{Lead: client.CodeScriptInvalid, Exit: contract.ExitUsage}
 	for verb, scripts := range map[string][]string{
 		"script": {
+			"a.pgm ( +clone -write x.png", "a.pgm ) -write x.png", "a.pgm ) ( -write x.png",
 			"", "# only a note\n", "a.pgm\n", "a.pgm -draw 'image over 0,0 0,0 b.pgm' -write x.png\n", "a.pgm -write\n", "a.pgm -resize 5q -write x.png\n", "a.pgm -fuzz 5 -write x.png\n",
 			"a.pgm -write x.svg\n", "'a.pgm -write x.png\n", "a.pgm -write x.png\\", "'' -write x.png\n", "-read '' -write x.png\n", "a.pgm -delete 0 -write x.png\n", "{ a.pgm -write x.png }\n", "a.pgm -script b\n", "a.pgm \x00 -write x.png\n", "\xff -write x.png\n",
 		},
@@ -50,6 +51,7 @@ func TestToolRefusals(t *testing.T) {
 		"no write":  {drawing + `{ echo 'magick: no images for write @ error/operation.c' >&2; exit 1; }`, usage},
 		"encoder":   {drawing + `echo 'magick: no encode delegate for this image format @ warning/constitute.c' >&2`, usage},
 		"decoder":   {`echo 'identify: no decode delegate for this image format @ error/constitute.c' >&2; exit 1`, usage},
+		"strip":     {drawing + `{ echo 'magick: x265 encoder could not be opened with the given parameters (9.5001) @ error/heic.c' >&2; exit 1; }`, usage},
 		"unknown":   {drawing + `{ echo 'magick: Out of luck.' >&2; exit 1; }`, failed},
 		"warning":   {drawing + `echo 'magick: Something odd.' >&2`, failed},
 		"no file":   {drawing + `exit 0`, failed},
