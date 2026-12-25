@@ -17,11 +17,23 @@ func countRows(path string, each func(columns []string, row map[string]any)) (in
 	return decode(bufio.NewReader(f), each)
 }
 
-// checkExport reads the whole file again, and compares its rows with the expected count.
-func checkExport(path string, e Export, want int) error {
+// broken reports a line break in a name or a value.
+func broken(names []string, row map[string]any) bool {
+	for _, name := range names {
+		if value, _ := row[name].(string); strings.Contains(name+value, "\n") {
+			return true
+		}
+	}
+	return false
+}
+
+// checkExport reads the whole file again, refuses a file that ends inside a row, and gives the count of its rows. A statement with random() can give another count
+// than the first pass. In the tabs and markdown formats a line break in a value makes more lines than rows. The count of the
+// first pass is then the maximum.
+func checkExport(path string, e Export, want int, breaks bool) (int, error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return err
+		return 0, err
 	}
 	defer func() { _ = f.Close() }()
 	r, got := bufio.NewReader(f), 0
@@ -31,14 +43,19 @@ func checkExport(path string, e Export, want int) error {
 	case "csv":
 		got, err = countCSV(r)
 	default:
-		// A value can hold a line break in these formats, so the count is only a minimum.
 		got, err = countLines(r, e.Format)
-		got = min(got, want+headLines(e))
 	}
-	if err != nil || got != want+headLines(e) {
-		return errors.Join(errShape, err)
+	got -= headLines(e)
+	if breaks && (e.Format == "tabs" || e.Format == "markdown") {
+		got = min(got, want)
 	}
-	return nil
+	if err != nil || got < 0 {
+		return 0, errors.Join(errShape, err)
+	}
+	if got == 0 {
+		return 0, fail(CodeNoResult, "no_result", e.Output)
+	}
+	return got, nil
 }
 
 func headLines(e Export) int {
@@ -53,9 +70,11 @@ func headLines(e Export) int {
 
 // countCSV counts the line ends outside quotes, so a row with one empty value counts too.
 func countCSV(r *bufio.Reader) (int, error) {
-	for n, quoted := 0, false; ; {
+	for n, quoted, last := 0, false, byte('\n'); ; {
 		b, err := r.ReadByte()
 		switch {
+		case errors.Is(err, io.EOF) && (quoted || last != '\n'):
+			return n, errShape
 		case errors.Is(err, io.EOF):
 			return n, nil
 		case err != nil:
@@ -65,16 +84,18 @@ func countCSV(r *bufio.Reader) (int, error) {
 		case b == '\n' && !quoted:
 			n++
 		}
+		last = b
 	}
 }
 
+// countLines gives an error for a last line without its end.
 func countLines(r *bufio.Reader, format string) (int, error) {
 	for n := 0; ; {
 		line, err := r.ReadString('\n')
 		if line != "" && (format != "html" || strings.HasPrefix(line, "<tr>")) {
 			n++
 		}
-		if errors.Is(err, io.EOF) {
+		if errors.Is(err, io.EOF) && line == "" {
 			return n, nil
 		} else if err != nil {
 			return n, err

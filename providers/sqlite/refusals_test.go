@@ -103,7 +103,8 @@ func TestToolRefusals(t *testing.T) {
 		"cut lint":          {"lint", on("*.lint*", "echo x; exit 0"), runtime},
 		"cut hash":          {"hash", on("*.sha3sum*", "echo 0123; exit 0"), runtime},
 		"cut hexdump":       {"hexdump", on("*.dbtotxt*", "echo '| size 512'; exit 0"), runtime},
-		"cut export":        {"export", on("*.mode\\ csv*", "printf 'a\\r\\n'; exit 0"), runtime},
+		"cut export":        {"export", on("*.mode\\ csv*", "printf 'a\\r\\nx'; exit 0"), runtime},
+		"cut export 2":      {"export", on("*.mode\\ csv*", "printf 'a\\r\\n\"x\\r\\n'; exit 0"), runtime},
 		"no last value":     {"execute", on("*ncly-value*", "exit 0"), runtime},
 		"cut member":        {"archive extract", on("*--extract*", `f="${all##*--directory \"}"; echo > "${f%%\"*}/a.txt"; exit 0`), runtime},
 	} {

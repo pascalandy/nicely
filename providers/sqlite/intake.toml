@@ -51,7 +51,7 @@ read = "each call that fails, and the calls on zero.db"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: every output mode cuts a text at a NUL character with exit 0. The client stores the rows once, looks for that character in the stored rows, and gives or refuses the same rows. The shell refuses a change of sqlite_schema in its default defensive mode, which .dbconfig can turn off. The client turns that mode off only to load a script into a new database, and refuses a script with a dot-command for an existing one"
+statement = "Gap exit-lies: every output mode cuts a text at a NUL character with exit 0. The client puts the check in the statement that gives the rows, so sqlite3 checks each value that it writes. The shell refuses a change of sqlite_schema in its default defensive mode, which .dbconfig can turn off. The client turns that mode off only to load a script into a new database, and refuses a script with a dot-command for an existing one"
 source = "sources/sqlite3-refusal-runs.txt"
 revision = "3.54.1"
 read = "the calls on nul.db, and the call with writable_schema"

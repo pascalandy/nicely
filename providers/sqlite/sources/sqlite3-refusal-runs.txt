@@ -39,3 +39,7 @@ $ sqlite3 -readonly -json nul.db 'SELECT v, hex(v) AS h FROM s'
 $ sqlite3 -readonly -csv nul.db 'SELECT v FROM s'
 a
 [exit 0]
+
+$ sqlite3 -readonly -json nul.db "SELECT CASE WHEN instr(v, char(0)) > 0 THEN json_extract('{}', 'ncly: NUL in a text' || substr(v, 1, 0)) ELSE v END AS v FROM s"
+stderr: Error in 7th command line argument: bad JSON path: 'ncly: NUL in a text'
+[exit 1]

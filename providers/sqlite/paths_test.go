@@ -33,16 +33,16 @@ func TestEmptyDatabase(t *testing.T) {
 	}
 }
 
-// TestCutText stores the rows of a text column, and finds a NUL character there. The answer holds the stored rows, not the first ones.
+// TestCutText runs the check inside the statement that gives the rows. The answer holds the checked rows, not the first ones.
 func TestCutText(t *testing.T) {
-	const first = `*'"SELECT a FROM t"'*) ;; *"SELECT a FROM t"*) case "$all" in *'CREATE '*) ;; *) echo '[{"a":"x"}]'; exit 0;; esac;; `
 	for script, want := range map[string]contract.Verdict{
-		`echo '[{"n":1}]'; echo ncly-value:-1; exit 0`:                                                             refusal(contract.UsageInvalid),
-		`printf '[{"n":0}]\n[{"a":"y"}]\n'; case "$all" in *'TEMP TABLE'*) ;; *) echo ncly-value:1;; esac; exit 0`: {},
+		`echo "Error in 8th command line argument: bad JSON path: 'ncly: NUL in a text'" >&2; exit 1`:             refusal(contract.UsageInvalid),
+		`echo "Error in 8th command line argument: bad JSON path: 'other'" >&2; exit 1`:                           refusal(client.CodeSQLInvalid),
+		`case "$all" in *'.mode csv'*) printf 'a\r\ny\r\nz\r\n';; *) echo '[{"a":"y"},{"a":"z"}]';; esac; exit 0`: {},
 		`echo odd >&2; exit 1`: broken(contract.Runtime),
 	} {
 		for _, path := range []string{"query", "export"} {
-			tool(t, `case "$all" in *'CREATE '*'ncly-rows'*) `+script+`;; `+first+`esac`)
+			tool(t, `case "$all" in *' AS MATERIALIZED '*) `+script+`;; *"SELECT a FROM t"*) echo '[{"a":"x"}]'; exit 0;; esac`)
 			dir := folder(t)
 			call := find(t, path).call(t, dir)
 			if want.Lead != "" {
@@ -50,7 +50,7 @@ func TestCutText(t *testing.T) {
 				continue
 			}
 			v, data := run(t, call)
-			if raw, _ := json.Marshal(data); v != want || path == "query" && !strings.Contains(string(raw), `[{"a":"y"}]`) {
+			if raw, _ := json.Marshal(data); v != want || !strings.Contains(string(raw), `"row_count":2`) || path == "query" && !strings.Contains(string(raw), `[{"a":"y"},{"a":"z"}]`) {
 				t.Errorf("%s: %+v %s", path, v, raw)
 			}
 		}

@@ -69,17 +69,12 @@ func (c Client) Query(ctx context.Context, call provider.Call, db, sql string, p
 		return Rows{}, err
 	}
 	res, texts, err := readRows(out)
-	if err != nil || !texts || setting(sql) {
+	if err != nil || !texts || setting.MatchString(sql) {
 		return res, err
 	}
-	rows := newRowTable(len(res.Columns))
-	s.steps = append(bound(rows.store("TEMP TABLE", sql), params), own(rows.cut()), own(rows.stored(res.Columns)))
+	s.steps = bound(checked(sql, res.Columns), params)
 	if out, err = c.run(ctx, call, s); err != nil {
 		return Rows{}, err
-	}
-	count, out, _ := strings.Cut(out, "\n")
-	if count != `[{"n":0}]` {
-		return Rows{}, cutText()
 	}
 	again, _, err := readRows(out)
 	again.Columns = res.Columns
@@ -207,19 +202,19 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 			return err
 		}
 		var columns []string
-		count, err := countRows(rows, func(names []string, _ map[string]any) { columns = names })
+		breaks := false
+		count, err := countRows(rows, func(names []string, row map[string]any) {
+			columns = names
+			breaks = breaks || broken(names, row)
+		})
 		if err != nil {
 			return err
 		}
-		if count > 0 && !setting(sql) {
-			table := newRowTable(len(columns))
-			if count, err = c.storeRows(ctx, call, copied, e, sql, table); err != nil {
-				return err
-			}
-			sql, e.Params = table.stored(columns), nil
-		}
-		if res.Count = count; count == 0 {
+		if count == 0 {
 			return fail(CodeNoResult, "no_result", e.Output)
+		}
+		if !setting.MatchString(sql) {
+			sql = checked(sql, columns)
 		}
 		title := "on"
 		if e.NoHeader {
@@ -233,22 +228,8 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 		if err != nil {
 			return err
 		}
-		return checkExport(file, e, count)
+		res.Count, err = checkExport(file, e, count, breaks)
+		return err
 	})
 	return res, err
-}
-
-// storeRows saves the rows in the private copy, and counts them.
-func (c Client) storeRows(ctx context.Context, call provider.Call, copied string, e Export, sql string, table rowTable) (int, error) {
-	steps := bound(table.store("TABLE", sql), e.Params)
-	result := "CASE WHEN (" + table.cut() + ") > 0 THEN -1 ELSE (SELECT count(*) FROM \"" + table.name + "\") END"
-	out, err := c.run(ctx, call, session{db: copied, input: e.DB, write: true, steps: valued(steps, result)})
-	if err != nil {
-		return 0, err
-	}
-	count, err := value(out)
-	if err == nil && count < 0 {
-		err = cutText()
-	}
-	return int(count), err
 }

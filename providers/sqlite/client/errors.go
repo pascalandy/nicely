@@ -109,6 +109,9 @@ func mapStderr(input, stderr string) error {
 	if unsafe.MatchString(message) {
 		return fail(CodeSQLUnsafe, "sql_unsafe", where+message)
 	}
+	if message == cutMessage {
+		return invalid("nul", "a text of the result holds a NUL character, and sqlite3 cuts it there")
+	}
 	if damaged.MatchString(message) {
 		return fail(CodeDatabaseInvalid, "database_invalid", input)
 	}

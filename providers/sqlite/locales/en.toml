@@ -458,7 +458,7 @@ other = "Give each column its own name with AS."
 
 ["sqlite.hint.nul"]
 description = "Hint about a text with a NUL character"
-other = "Select hex(column) for every byte, or replace(column, char(0), '') for the text without that character."
+other = "Select hex(column), which gives every byte."
 
 ["sqlite.hint.header"]
 description = "Hint about header"
