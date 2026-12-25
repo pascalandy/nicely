@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "libheif convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:37"
 
 [[jobs]]
 id = "frames"
@@ -20,8 +22,10 @@ flags = ["-S"]
 class = "command"
 wave = 1
 command = "libheif frames"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1126"
 
 [[jobs]]
 id = "tiles"
@@ -30,8 +34,10 @@ flags = ["--tiles"]
 class = "command"
 wave = 1
 command = "libheif tiles"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1256"
 
 [[jobs]]
 id = "auxiliary"
@@ -40,8 +46,10 @@ flags = ["--with-aux"]
 class = "command"
 wave = 1
 command = "libheif auxiliary"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1348"
 
 [[jobs]]
 id = "exif"
@@ -50,8 +58,10 @@ flags = ["--with-exif"]
 class = "command"
 wave = 1
 command = "libheif exif"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1473"
 
 [[jobs]]
 id = "xmp"
@@ -60,8 +70,10 @@ flags = ["--with-xmp"]
 class = "command"
 wave = 1
 command = "libheif xmp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1602"
 
 [[jobs]]
 id = "item"
@@ -70,8 +82,10 @@ flags = ["--extract-mime-item"]
 class = "command"
 wave = 1
 command = "libheif item"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1686"
 
 [[jobs]]
 id = "decoders"
@@ -80,8 +94,10 @@ flags = ["--list-decoders"]
 class = "command"
 wave = 1
 command = "libheif decoders"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.23.7"
+evidence = "providers/libheif/live.json:1777"
 
 [[jobs]]
 id = "show-help"
