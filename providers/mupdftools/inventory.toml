@@ -103,6 +103,10 @@ items = [
   "extract-text-pages",
   "read-scan-pdf",
   "read-scan-language",
+  "draw-svg-page",
+  "read-scan-pages",
+  "read-scan-resolution",
+  "trace-pages-pages",
   "fingerprint-pages-selection",
   "draw-pdf",
 ]
@@ -127,6 +131,7 @@ items = [
   "clean-sanitize",
   "clean-object-streams",
   "bake-keep-annotations",
+  "bake-keep-forms",
   "split-poster-columns",
   "split-poster-rows",
   "split-poster-margin",
@@ -1209,3 +1214,58 @@ source = "barcode"
 flags = []
 target = "exclusion"
 job = "barcode"
+
+[[coverage]]
+id = "bake-keep-forms"
+source_id = "help-rewrite"
+kind = "flag"
+source = "bake"
+flags = ["-F"]
+target = "parameter"
+job = "bake"
+name = "keep-forms"
+assertion = "bake-keep-forms"
+
+[[coverage]]
+id = "draw-svg-page"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "svg", "1"]
+target = "parameter"
+job = "draw-svg"
+name = "page"
+assertion = "draw-svg-page"
+
+[[coverage]]
+id = "read-scan-pages"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-F", "ocr.txt", "2"]
+target = "parameter"
+job = "read-scan"
+name = "pages"
+assertion = "read-scan-pages"
+
+[[coverage]]
+id = "read-scan-resolution"
+source_id = "help-render"
+kind = "flag"
+source = "draw"
+flags = ["-r", "100"]
+target = "parameter"
+job = "read-scan"
+name = "resolution"
+assertion = "read-scan-resolution"
+
+[[coverage]]
+id = "trace-pages-pages"
+source_id = "help-render"
+kind = "flag"
+source = "trace"
+flags = ["2"]
+target = "parameter"
+job = "trace-pages"
+name = "pages"
+assertion = "trace-pages-pages"

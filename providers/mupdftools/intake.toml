@@ -192,7 +192,3 @@ statement = "Gap exit-lies: mutool repairs a cut PDF, pads a truncated image, an
 source = "sources/mutool-damage.txt"
 revision = "1.28.7"
 read = "E-BROKEN-DATA"
-
-[[facts]]
-kind = "inference"
-statement = "Bounded scope: bake --keep-forms, draw-svg --page, read-scan --pages and --resolution, and trace-pages --pages have no coverage row, because the selection was frozen without them. live.json uses each of these flags and compares the output with mutool."

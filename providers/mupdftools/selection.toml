@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "085c729d5c4623685ac5ecf329df489d8e7c6649badde17fd4b4e4b72d754b10"
+inventory_sha256 = "eb0a158f4169efbc142c31ae87ffe3366484ed43310a5cc288e490e0670b16fb"
+previous_sha256 = "0027fe89c429756efc5ace49aa0a30c0125d6aa59c4c79564fd44072bc99a225"
+approval = "« mupdf-tools ; oui, remplacer la liste et ajouter les 5 options (95 %) », in answer to: ajouter à la liste figée bake --keep-forms, draw-svg --page, read-scan --pages, read-scan --resolution et trace-pages --pages, déjà prouvées"
 request = "all"
 
 [[waves]]
