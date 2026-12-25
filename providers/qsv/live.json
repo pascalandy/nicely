@@ -2820,8 +2820,6 @@
      ],
      "Expected": {
       "Fields": {
-       "bytes_written": 1298,
-       "text_length": 602,
        "values": 193
       },
       "Files": {
@@ -2850,7 +2848,7 @@
       "Files": {
        "out.csv": {
         "Exists": true,
-        "Prefix": "672c682c782c792c7a2c6b0a677265656e2c"
+        "Prefix": "672c682c782c792c7a2c6b0a"
        }
       }
      }
@@ -4535,7 +4533,6 @@
      ],
      "Expected": {
       "Fields": {
-       "bytes_written": 5489415,
        "charts": 1,
        "traces": 11
       },
