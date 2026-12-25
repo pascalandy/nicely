@@ -1,0 +1,232 @@
+format_version = 1
+contract_version = 1
+domain = "scanimage"
+
+[programs.scanimage]
+version = "1.4.0"
+install = { brew = ["brew", "install", "sane-backends"], pacman = ["sudo", "pacman", "-S", "sane"] }
+
+[[errors]]
+code = "SCANIMAGE_BATCH_INCOMPLETE"
+exit = 1
+commands = ["scanimage batch"]
+modes = ["run"]
+
+[[errors]]
+code = "SCANIMAGE_OUTPUT_CONFLICT"
+exit = 1
+commands = ["scanimage scan", "scanimage batch"]
+modes = ["run"]
+
+[[errors]]
+code = "SCANIMAGE_NOT_READY"
+exit = 78
+commands = ["scanimage scan", "scanimage batch", "scanimage options", "scanimage check"]
+
+[[errors]]
+code = "SCANIMAGE_ACCESS_DENIED"
+exit = 78
+commands = ["scanimage scan", "scanimage batch", "scanimage options", "scanimage check"]
+
+[[errors]]
+code = "SCANIMAGE_DEVICE_UNAVAILABLE"
+exit = 2
+commands = ["scanimage scan", "scanimage batch", "scanimage options", "scanimage check"]
+
+[[errors]]
+code = "SCANIMAGE_OPTION_INVALID"
+exit = 2
+commands = ["scanimage scan", "scanimage batch", "scanimage options", "scanimage check"]
+
+[[commands]]
+path = "scanimage"
+summary = "scanimage.summary"
+examples = ["ncly scanimage devices", "ncly scanimage scan page.png --device test"]
+
+[[commands]]
+path = "scanimage devices"
+summary = "scanimage.command.devices"
+examples = [
+  "ncly scanimage devices",
+  "ncly scanimage devices --backend test --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["scanimage"] }
+flags = [
+  { name = "backend", value = "name", variadic = true, summary = "scanimage.flag.backend" },
+  { name = "timeout", value = "seconds", type = "integer", default = 120, summary = "scanimage.flag.timeout" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["devices", "count", "skipped_backends"]
+
+[commands.result.schema.properties]
+devices = { type = "array", items = { type = "object", required = ["name", "vendor", "model", "type"], properties = { name = { type = "string" }, vendor = { type = "string" }, model = { type = "string" }, type = { type = "string" } } } }
+count = { type = "integer", minimum = 0 }
+skipped_backends = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "scanimage options"
+summary = "scanimage.command.options"
+examples = [
+  "ncly scanimage options --device test",
+  "ncly scanimage options --device test --set mode=Color --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["scanimage"] }
+flags = [
+  { name = "device", shorthand = "d", value = "name", required = true, summary = "scanimage.flag.device" },
+  { name = "set", shorthand = "s", value = "setting", variadic = true, summary = "scanimage.flag.set" },
+  { name = "timeout", value = "seconds", type = "integer", default = 120, summary = "scanimage.flag.timeout" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "options", "count", "active_count", "adjusted", "adjusted_count"]
+
+[commands.result.schema.properties]
+device = { type = "string" }
+options = { type = "array", items = { type = "object", required = ["name", "group", "description", "syntax", "choices", "state"], properties = { name = { type = "string" }, group = { type = "string" }, description = { type = "string" }, syntax = { type = "string" }, choices = { type = "array", items = { type = "string" } }, value = { type = "string" }, state = { enum = ["active", "inactive", "hardware", "read-only", "advanced"] } } } }
+count = { type = "integer", minimum = 0 }
+active_count = { type = "integer", minimum = 0 }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "scanimage check"
+summary = "scanimage.command.check"
+examples = [
+  "ncly scanimage check --device test --set mode=Color --set resolution=300",
+  "ncly scanimage check --device test --set x=80 --set y=100 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["scanimage"] }
+flags = [
+  { name = "device", shorthand = "d", value = "name", required = true, summary = "scanimage.flag.device" },
+  { name = "set", shorthand = "s", value = "setting", variadic = true, summary = "scanimage.flag.set" },
+  { name = "timeout", value = "seconds", type = "integer", default = 120, summary = "scanimage.flag.timeout" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "valid", "settings_count", "adjusted", "adjusted_count"]
+
+[commands.result.schema.properties]
+device = { type = "string" }
+valid = { const = true }
+settings_count = { type = "integer", minimum = 0 }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "scanimage scan"
+summary = "scanimage.command.scan"
+examples = [
+  "ncly scanimage scan page.png --device test --dry-run",
+  "ncly scanimage scan page.png --device test --set mode=Color --set resolution=300",
+  "ncly scanimage scan page.tiff --device test --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["scanimage"] }
+args = [{ name = "output", required = true, summary = "scanimage.arg.output" }]
+flags = [
+  { name = "device", shorthand = "d", value = "name", required = true, summary = "scanimage.flag.device" },
+  { name = "set", shorthand = "s", value = "setting", variadic = true, summary = "scanimage.flag.set" },
+  { name = "format", value = "format", values = ["pnm", "tiff", "png", "jpeg"], summary = "scanimage.flag.format" },
+  { name = "timeout", value = "seconds", type = "integer", default = 600, summary = "scanimage.flag.timeout" },
+  { name = "force", shorthand = "f", summary = "scanimage.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "output", "format", "width", "height", "bits_per_pixel", "bytes_written", "adjusted", "adjusted_count"]
+
+[commands.result.schema.properties]
+device = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+bits_per_pixel = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "device", "output", "format", "adjusted", "adjusted_count"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+device = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "scanimage batch"
+summary = "scanimage.command.batch"
+examples = [
+  "ncly scanimage batch page.png --device test --count 2 --dry-run",
+  "ncly scanimage batch page.png --device test --count 2",
+  'ncly scanimage batch page.tiff --device test --until-empty --set "source=Automatic Document Feeder"',
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["scanimage"] }
+args = [{ name = "output", required = true, summary = "scanimage.arg.batch-output" }]
+flag_groups = [{ flags = ["count", "until-empty"], min = 1, max = 1 }]
+flags = [
+  { name = "device", shorthand = "d", value = "name", required = true, summary = "scanimage.flag.device" },
+  { name = "set", shorthand = "s", value = "setting", variadic = true, summary = "scanimage.flag.set" },
+  { name = "count", value = "pages", type = "integer", summary = "scanimage.flag.count" },
+  { name = "until-empty", summary = "scanimage.flag.until-empty" },
+  { name = "start", value = "number", type = "integer", default = 1, summary = "scanimage.flag.start" },
+  { name = "increment", value = "number", type = "integer", default = 1, summary = "scanimage.flag.increment" },
+  { name = "format", value = "format", values = ["pnm", "tiff", "png", "jpeg"], summary = "scanimage.flag.format" },
+  { name = "timeout", value = "seconds", type = "integer", default = 3600, summary = "scanimage.flag.timeout" },
+  { name = "force", shorthand = "f", summary = "scanimage.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["device", "format", "outputs", "pages", "feeder_empty", "adjusted", "adjusted_count"]
+
+[commands.result.schema.properties]
+device = { type = "string" }
+format = { type = "string" }
+outputs = { type = "array", items = { type = "object", required = ["path", "page", "width", "height", "bits_per_pixel", "bytes_written"], properties = { path = { type = "string" }, page = { type = "integer", minimum = 0 }, width = { type = "integer", minimum = 1 }, height = { type = "integer", minimum = 1 }, bits_per_pixel = { type = "integer", minimum = 1 }, bytes_written = { type = "integer", minimum = 1 } } } }
+pages = { type = "integer", minimum = 1 }
+feeder_empty = { type = "boolean" }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "device", "format", "outputs", "adjusted", "adjusted_count"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+device = { type = "string" }
+format = { type = "string" }
+outputs = { type = "array", items = { type = "object", required = ["path", "page"], properties = { path = { type = "string" }, page = { type = "integer", minimum = 0 } } } }
+pages = { type = "integer", minimum = 1 }
+adjusted = { type = "array", items = { type = "object", required = ["option", "requested", "used"], properties = { option = { type = "string" }, requested = { type = "string" }, used = { type = "string" } } } }
+adjusted_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

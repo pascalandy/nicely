@@ -1,0 +1,211 @@
+$ scanimage --version
+scanimage (sane-backends) 1.4.0; backend version 1.4.0
+exit 0
+
+$ scanimage -f %d|%v|%m|%t%n
+exit 0
+
+$ scanimage -d test -n
+Output format is not set, using pnm as a default.
+exit 0
+
+$ scanimage -d test -n --resolution 99999
+Output format is not set, using pnm as a default.
+scanimage: rounded value of resolution from -32768 to 1
+exit 0
+
+$ scanimage -d test -n --resolution 75.6
+Output format is not set, using pnm as a default.
+scanimage: rounded value of resolution from 75.6 to 76
+exit 0
+
+$ scanimage -d test -n --depth 7
+Output format is not set, using pnm as a default.
+scanimage: rounded value of depth from 7 to 8
+exit 0
+
+$ scanimage -d test -n --mode Nope
+Output format is not set, using pnm as a default.
+scanimage: setting of option --mode failed (Invalid argument)
+exit 1
+
+$ scanimage -d test -n --mode c
+Output format is not set, using pnm as a default.
+exit 0
+
+$ scanimage -d test -n --nope 3
+Output format is not set, using pnm as a default.
+scanimage: unrecognized option '--nope'
+exit 1
+
+$ scanimage -d test -n --three-pass=yes
+Output format is not set, using pnm as a default.
+scanimage: attempted to set inactive option three-pass
+exit 1
+
+$ scanimage -d test -n --resolution abc
+Output format is not set, using pnm as a default.
+scanimage: option --resolution: bad option value (rest of option: abc)
+exit 1
+
+$ scanimage -d nope -n
+Output format is not set, using pnm as a default.
+scanimage: open of device nope failed: Invalid argument
+exit 1
+
+$ scanimage -v -d test --format=png -o a.png
+scanimage: scanning image of size 157x196 pixels at 8 bits/pixel
+scanimage: acquiring gray frame
+scanimage: min/max graylevel value = 255/0
+scanimage: read 30772 bytes in total
+exit 0
+
+$ scanimage -d test --format=png -o a.png
+exit 0
+
+$ scanimage -d test --read-return-value SANE_STATUS_DEVICE_BUSY --format=png -o b.png
+scanimage: sane_read: Device busy
+exit 3
+
+$ scanimage -d test --read-return-value SANE_STATUS_JAMMED --format=png -o b.png
+scanimage: sane_read: Document feeder jammed
+exit 6
+
+$ scanimage -d test --read-return-value SANE_STATUS_NO_DOCS --format=png -o b.png
+scanimage: sane_read: Document feeder out of documents
+scanimage: received signal 13
+scanimage: trying to stop scanner
+exit 7
+
+$ scanimage -d test --read-return-value SANE_STATUS_COVER_OPEN --format=png -o b.png
+scanimage: sane_read: Scanner cover is open
+exit 8
+
+$ scanimage -d test --read-return-value SANE_STATUS_ACCESS_DENIED --format=png -o b.png
+scanimage: sane_read: Access to resource has been denied
+exit 11
+
+$ scanimage -d test --read-return-value SANE_STATUS_IO_ERROR --format=png -o b.png
+scanimage: sane_read: Error during device I/O
+exit 9
+
+$ scanimage -d test --hand-scanner=yes --format=jpeg -o c.jpg
+Maximum supported image dimension is 65500 pixels
+exit 1
+
+$ scanimage -d test --batch=p%d.pnm --format=pnm --batch-count=2 --batch-start=5 --batch-increment=3
+Scanning 2 pages, incrementing by 3, numbering from 5
+Scanning page 5
+Scanned page 5. (scanner status = 5)
+Scanning page 8
+Scanned page 8. (scanner status = 5)
+Batch terminated, 2 pages scanned
+exit 0
+
+$ ls
+a.png
+c.jpg
+p5.pnm
+p8.pnm
+exit 0
+
+$ scanimage -d test -x 20 -y 10 --format=pdf -o d.pdf
+exit 0
+
+$ tail -c 60 d.pdf
+ler
+<<
+/Size 9
+/Root 1 0 R
+/Info 3 0 R
+>>
+startxref
+0
+%%EOF
+exit 0
+
+$ pdfinfo d.pdf
+Creator:         sane
+Producer:        sane
+CreationDate:    Fri Dec 25 21:41:52 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       56 x 27 pts
+Page rot:        0
+File size:       1247 bytes
+Optimized:       no
+PDF version:     1.3
+exit 0
+
+$ scanimage -d test --read-limit=yes --read-limit-size=100 --source=Automatic Document Feeder --batch=q%d.pnm --format=pnm --batch-count=12
+Scanning 12 pages, incrementing by 1, numbering from 1
+Scanning page 1
+Scanned page 1. (scanner status = 5)
+Scanning page 2
+Scanned page 2. (scanner status = 5)
+Scanning page 3
+Scanned page 3. (scanner status = 5)
+Scanning page 4
+Scanned page 4. (scanner status = 5)
+Scanning page 5
+Scanned page 5. (scanner status = 5)
+Scanning page 6
+Scanned page 6. (scanner status = 5)
+Scanning page 7
+Scanned page 7. (scanner status = 5)
+Scanning page 8
+Scanned page 8. (scanner status = 5)
+Scanning page 9
+Scanned page 9. (scanner status = 5)
+Scanning page 10
+Scanned page 10. (scanner status = 5)
+Scanning page 11
+scanimage: sane_start: Document feeder out of documents
+Batch terminated, 10 pages scanned
+exit 7
+
+$ scanimage -d test -n --resolution=75foo
+Output format is not set, using pnm as a default.
+scanimage: option --resolution: illegal separator (rest of option: foo)
+exit 1
+
+$ scanimage -d test -n -x 20foo
+Output format is not set, using pnm as a default.
+scanimage: option --x: illegal unit (rest of option: foo)
+exit 1
+
+$ scanimage -d test -n --hand-scanner=maybe
+Output format is not set, using pnm as a default.
+scanimage: option --hand-scanner: bad option value `maybe'
+exit 1
+
+$ scanimage -d test -n --mode
+Output format is not set, using pnm as a default.
+scanimage: option '--mode' requires an argument
+exit 1
+
+$ scanimage -d test -n --enable-test-options=yes --button=3
+Output format is not set, using pnm as a default.
+scanimage: option '--button' doesn't allow an argument
+exit 1
+
+$ scanimage -d test --read-limit=yes --read-limit-size=100 --mode=Color --depth=1 --format=png -o e.png
+scanimage: scanimage.c:1454: scan_it: Assertion `(parm.depth == 8) || (parm.depth == 16)' failed.
+timeout: the monitored command dumped core
+exit 134
+
+$ scanimage -d test --read-limit=yes --read-limit-size=100 --hand-scanner=yes --format=png -o f.png
+libpng error: No IDATs written into file
+timeout: the monitored command dumped core
+exit 134
+
+# Hang of the test backend: scanimage -d test -x 20 -y 10 --format=png -o FILE, each stopped after 4 or 5 seconds
+# no option: 35 of 600 runs hung. --read-delay: 7 of 200. --non-blocking: 6 of 200. --select-fd: 4 of 200
+# --read-limit=yes --read-limit-size=100: 0 of 200

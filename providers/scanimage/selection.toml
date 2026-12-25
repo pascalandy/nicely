@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "a12cdcb0be39059eaa3cffa48dadb0245680124b1177a8874aaf4525101371b2"
+request = "all local jobs, without a scanner behind a scan server (-d net:)"
+
+[[waves]]
+id = 1
+chosen = "all local jobs, without a scanner behind a scan server (-d net:)"
+selected = ["list-devices", "scan", "batch", "list-options", "check-options"]

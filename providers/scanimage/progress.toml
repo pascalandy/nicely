@@ -1,0 +1,111 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "cf916263423bf82d90c9d75bf406f4d5a44abf152bb71b29cbf22554ca438d10"
+
+[[jobs]]
+id = "list-devices"
+source = "scanimage"
+flags = ["-L"]
+class = "command"
+wave = 1
+command = "scanimage devices"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "scan"
+source = "scanimage"
+flags = ["-o"]
+class = "command"
+wave = 1
+command = "scanimage scan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "batch"
+source = "scanimage"
+flags = ["--batch"]
+class = "command"
+wave = 1
+command = "scanimage batch"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list-options"
+source = "scanimage"
+flags = ["-A"]
+class = "command"
+wave = 1
+command = "scanimage options"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check-options"
+source = "scanimage"
+flags = ["-n"]
+class = "command"
+wave = 1
+command = "scanimage check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "scan-server"
+source = "scanimage"
+flags = ["-d", "net:<host>:<device>"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "formatted-list"
+source = "scanimage"
+flags = ["-f"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "test-backend"
+source = "scanimage"
+flags = ["-T"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "batch-prompt"
+source = "scanimage"
+flags = ["--batch-prompt"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "scanimage"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "scanimage"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "saned"
+source = "saned"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sane-find-scanner"
+source = "sane-find-scanner"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"

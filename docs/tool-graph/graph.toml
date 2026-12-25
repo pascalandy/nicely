@@ -3962,8 +3962,9 @@ notes = [
 kind = "cli"
 collections = ["printer"]
 evidence = "unverified"
-status = "candidate"
 access = "open"
+status = "distilled"
+provider = "scanimage"
 
 [tool.scanimage.install.macos]
 with = "brew"

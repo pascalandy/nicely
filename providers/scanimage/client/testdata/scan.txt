@@ -1,0 +1,4 @@
+scanimage: scanning image of size 39x19 pixels at 24 bits/pixel
+scanimage: acquiring RGB frame
+scanimage: min/max graylevel value = 255/0
+scanimage: read 2223 bytes in total

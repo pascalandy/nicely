@@ -1,0 +1,326 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "scanimage"
+executable = "scanimage"
+public_name = "scanimage"
+version = "1.4.0"
+
+[[sources]]
+id = "scanimage-help"
+kind = "help"
+revision = "sane-backends 1.4.0"
+location = "sources/scanimage-help.txt"
+sha256 = "c095165f24025ac0f168ce94b375c1158c1b46cea43e9a144dccd24440328a65"
+items = [
+  "list-devices",
+  "scan",
+  "batch",
+  "list-options",
+  "check-options",
+  "formatted-list",
+  "test-backend",
+  "batch-prompt",
+  "show-help",
+  "show-version",
+  "sane-find-scanner",
+  "scan-device",
+  "scan-format",
+  "batch-count",
+  "batch-start",
+  "batch-increment",
+]
+
+[[sources]]
+id = "scanimage-manual"
+kind = "manual"
+revision = "sane-backends 1.4.0"
+location = "sources/scanimage-manual.txt"
+sha256 = "3ca8817cdc8be8a726c912f09a8eee68d79d63f689fd526f0ab217606b0ef22a"
+items = [
+  "scan-server",
+  "saned",
+  "scan-settings",
+  "list-options-settings",
+  "check-options-settings",
+]
+
+[[jobs]]
+id = "list-devices"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-options"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check-options"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scan-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "formatted-list"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "test-backend"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "batch-prompt"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "saned"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sane-find-scanner"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list-devices"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-L"]
+target = "result"
+job = "list-devices"
+
+[[coverage]]
+id = "scan"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-o"]
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "batch"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["--batch"]
+target = "result"
+job = "batch"
+
+[[coverage]]
+id = "list-options"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-A"]
+target = "result"
+job = "list-options"
+
+[[coverage]]
+id = "check-options"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-n"]
+target = "result"
+job = "check-options"
+
+[[coverage]]
+id = "scan-server"
+source_id = "scanimage-manual"
+kind = "operation"
+source = "scanimage"
+flags = ["-d", "net:<host>:<device>"]
+target = "exclusion"
+job = "scan-server"
+
+[[coverage]]
+id = "formatted-list"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-f"]
+target = "exclusion"
+job = "formatted-list"
+
+[[coverage]]
+id = "test-backend"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-T"]
+target = "exclusion"
+job = "test-backend"
+
+[[coverage]]
+id = "batch-prompt"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["--batch-prompt"]
+target = "exclusion"
+job = "batch-prompt"
+
+[[coverage]]
+id = "show-help"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "scanimage-help"
+kind = "operation"
+source = "scanimage"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "saned"
+source_id = "scanimage-manual"
+kind = "operation"
+source = "saned"
+flags = []
+target = "exclusion"
+job = "saned"
+
+[[coverage]]
+id = "sane-find-scanner"
+source_id = "scanimage-help"
+kind = "operation"
+source = "sane-find-scanner"
+flags = []
+target = "exclusion"
+job = "sane-find-scanner"
+
+[[coverage]]
+id = "scan-device"
+source_id = "scanimage-help"
+kind = "flag"
+source = "scanimage"
+flags = ["-d"]
+target = "parameter"
+job = "scan"
+name = "device"
+assertion = "scan-device"
+
+[[coverage]]
+id = "scan-format"
+source_id = "scanimage-help"
+kind = "flag"
+source = "scanimage"
+flags = ["--format"]
+target = "parameter"
+job = "scan"
+name = "format"
+assertion = "scan-format"
+
+[[coverage]]
+id = "scan-settings"
+source_id = "scanimage-manual"
+kind = "flag"
+source = "scanimage"
+flags = ["--mode"]
+target = "parameter"
+job = "scan"
+name = "set"
+assertion = "scan-settings"
+
+[[coverage]]
+id = "batch-count"
+source_id = "scanimage-help"
+kind = "flag"
+source = "scanimage"
+flags = ["--batch-count"]
+target = "parameter"
+job = "batch"
+name = "count"
+assertion = "batch-count"
+
+[[coverage]]
+id = "batch-start"
+source_id = "scanimage-help"
+kind = "flag"
+source = "scanimage"
+flags = ["--batch-start"]
+target = "parameter"
+job = "batch"
+name = "start"
+assertion = "batch-start"
+
+[[coverage]]
+id = "batch-increment"
+source_id = "scanimage-help"
+kind = "flag"
+source = "scanimage"
+flags = ["--batch-increment"]
+target = "parameter"
+job = "batch"
+name = "increment"
+assertion = "batch-increment"
+
+[[coverage]]
+id = "list-options-settings"
+source_id = "scanimage-manual"
+kind = "flag"
+source = "scanimage"
+flags = ["--help", "--mode"]
+target = "parameter"
+job = "list-options"
+name = "set"
+assertion = "list-options-settings"
+
+[[coverage]]
+id = "check-options-settings"
+source_id = "scanimage-manual"
+kind = "flag"
+source = "scanimage"
+flags = ["-x"]
+target = "parameter"
+job = "check-options"
+name = "set"
+assertion = "check-options-settings"

@@ -1,0 +1,283 @@
+# English catalog for ncly scanimage.
+
+["scanimage.summary"]
+description = "One-line summary of the scanimage provider"
+other = "Scan pages from a scanner of this machine into image files"
+
+["scanimage.command.devices"]
+description = "Summary of scanimage devices"
+other = "List the scanners that this machine sees"
+
+["scanimage.command.options"]
+description = "Summary of scanimage options"
+other = "List the options of a scanner, with their accepted and current values"
+
+["scanimage.command.check"]
+description = "Summary of scanimage check"
+other = "Check settings on a scanner without a scan"
+
+["scanimage.command.scan"]
+description = "Summary of scanimage scan"
+other = "Scan one page to a PNG, JPEG, TIFF, or PNM file"
+
+["scanimage.command.batch"]
+description = "Summary of scanimage batch"
+other = "Scan several pages, each to its own numbered file"
+
+["scanimage.arg.output"]
+description = "Summary of the output argument of scan"
+other = "Image file to write, whose extension selects the format"
+
+["scanimage.arg.batch-output"]
+description = "Summary of the output argument of batch"
+other = "Name of the image files, such as page.png for page-001.png and page-002.png"
+
+["scanimage.flag.backend"]
+description = "Summary of --backend"
+other = "SANE backend to ask, such as epson2, which can repeat"
+
+["scanimage.flag.device"]
+description = "Summary of --device"
+other = "Name of the scanner, as ncly scanimage devices gives it"
+
+["scanimage.flag.set"]
+description = "Summary of --set"
+other = "Option of the scanner with its value, such as resolution=300, which can repeat"
+
+["scanimage.flag.timeout"]
+description = "Summary of --timeout"
+other = "Most seconds for each run of scanimage, from 1 to 86400"
+
+["scanimage.flag.format"]
+description = "Summary of --format"
+other = "Image format, instead of the one that the extension selects"
+
+["scanimage.flag.force"]
+description = "Summary of --force"
+other = "Replace existing files"
+
+["scanimage.flag.count"]
+description = "Summary of --count"
+other = "Number of pages to scan, from 1 to 1000"
+
+["scanimage.flag.until-empty"]
+description = "Summary of --until-empty"
+other = "Scan until the document feeder is empty, up to 1000 pages"
+
+["scanimage.flag.start"]
+description = "Summary of --start"
+other = "Number of the first page, from 0 to 1000000"
+
+["scanimage.flag.increment"]
+description = "Summary of --increment"
+other = "Step between page numbers, from 1 to 1000, such as 2 for one side of each sheet"
+
+["scanimage.text.none"]
+description = "Human output when no scanner answers"
+other = "No scanner found. Check that it is plugged in and turned on."
+
+["scanimage.text.skipped"]
+description = "Human output that names the backends which were not asked"
+other = "Not asked, because they can use the network: {{.Names}}"
+
+["scanimage.text.valid"]
+description = "Human output for valid settings"
+other = "The scanner accepts these settings."
+
+["scanimage.text.adjusted"]
+description = "Human output for a value that the scanner changed"
+other = "The scanner changed {{.Option}} from {{.Requested}} to {{.Used}}."
+
+["scanimage.text.saved"]
+description = "Human output for a saved page"
+other = "Saved {{.Output}}: {{.Width}} x {{.Height}} pixels, {{.Size}}"
+
+["scanimage.text.plan"]
+description = "Human output for a page of a dry run"
+other = "Would write {{.Output}}"
+
+["scanimage.text.plan_empty"]
+description = "Human output for a dry run of a batch without a count"
+other = "Would write one file per page, from {{.Output}}"
+
+["scanimage.text.empty"]
+description = "Human output when the document feeder is empty"
+other = "The document feeder is empty."
+
+["scanimage.text.option"]
+description = "Human output for one option of a scanner"
+other = "{{.Name}} {{.Syntax}} = {{.Value}} ({{.State}})"
+
+["scanimage.text.no_value"]
+description = "Human output for an option without a current value"
+other = "{{.Name}} {{.Syntax}} ({{.State}})"
+
+["scanimage.pending.scan"]
+description = "Check that only a real scan makes"
+other = "The scanner has a page, and scans it without a fault"
+
+["scanimage.error.device"]
+description = "Error for an invalid device name"
+other = "Not a scanner name: {{.Value}}."
+
+["scanimage.hint.device"]
+description = "Hint for an invalid device name"
+other = "Pass a name from ncly scanimage devices."
+
+["scanimage.error.network"]
+description = "Error for a scanner behind the network"
+other = "This name leads to the network: {{.Value}}."
+
+["scanimage.hint.network"]
+description = "Hint for a scanner behind the network"
+other = "Pass a scanner that is connected to this machine. Scanners behind a server are not supported."
+
+["scanimage.error.backend"]
+description = "Error for a backend that is unknown or uses the network"
+other = "Not a local SANE backend: {{.Value}}."
+
+["scanimage.hint.backend"]
+description = "Hint for a backend that is unknown or uses the network"
+other = "Pass the name of a local backend, such as epson2, genesys, or pixma."
+
+["scanimage.error.setting"]
+description = "Error for a malformed --set"
+other = "Not a setting: {{.Value}}."
+
+["scanimage.hint.setting"]
+description = "Hint for a malformed --set"
+other = "Write --set option=value, with a name from ncly scanimage options."
+
+["scanimage.error.own_option"]
+description = "Error for a --set that names an option of scanimage itself"
+other = "{{.Value}} is not an option of the scanner."
+
+["scanimage.hint.own_option"]
+description = "Hint for a --set that names an option of scanimage itself"
+other = "Use the flags of this command for the device, the format, the output, and the pages."
+
+["scanimage.error.number"]
+description = "Error for a number outside its range"
+other = "Invalid number: {{.Value}}."
+
+["scanimage.hint.number"]
+description = "Hint for a number outside its range"
+other = "Read the range of this flag in the help of the command."
+
+["scanimage.error.format"]
+description = "Error for an unknown image format"
+other = "No image format for {{.Value}}."
+
+["scanimage.hint.format"]
+description = "Hint for an unknown image format"
+other = "End the name with .png, .jpg, .tiff, or .pnm, or pass --format."
+
+["scanimage.error.output"]
+description = "Error for an unusable output path"
+other = "Cannot write to {{.Value}}."
+
+["scanimage.hint.output"]
+description = "Hint for an unusable output path"
+other = "Pass a file name in an existing folder that you can write to."
+
+["scanimage.error.device_unavailable"]
+description = "Error for a scanner that does not open"
+other = "The scanner {{.Value}} does not open."
+
+["scanimage.hint.device_unavailable"]
+description = "Hint for a scanner that does not open"
+other = "Check that it is plugged in and turned on, then run ncly scanimage devices."
+
+["scanimage.error.option_invalid"]
+description = "Error for a setting that the scanner refuses"
+other = "The scanner refuses a setting: {{.Value}}."
+
+["scanimage.hint.option_invalid"]
+description = "Hint for a setting that the scanner refuses"
+other = "Run ncly scanimage options with the same settings before this one, to see its accepted values."
+
+["scanimage.error.option_unknown"]
+description = "Error for an option that the scanner does not have"
+other = "The scanner has no option {{.Value}}."
+
+["scanimage.hint.option_unknown"]
+description = "Hint for an option that the scanner does not have"
+other = "Pass a full name from ncly scanimage options."
+
+["scanimage.error.option_overflow"]
+description = "Error for a number that is too large for the scanner"
+other = "The number is too large: {{.Value}}."
+
+["scanimage.hint.option_overflow"]
+description = "Hint for a number that is too large for the scanner"
+other = "Pass a value in the range that ncly scanimage options shows."
+
+["scanimage.error.busy"]
+description = "Error for a busy scanner"
+other = "The scanner {{.Value}} is busy."
+
+["scanimage.hint.busy"]
+description = "Hint for a busy scanner"
+other = "Close the other program that uses it, or wait for its scan to end."
+
+["scanimage.error.jammed"]
+description = "Error for a paper jam"
+other = "Paper is stuck in the feeder of {{.Value}}."
+
+["scanimage.hint.jammed"]
+description = "Hint for a paper jam"
+other = "Remove the paper, load the feeder again, then repeat the command."
+
+["scanimage.error.no_documents"]
+description = "Error for an empty document feeder"
+other = "The document feeder of {{.Value}} is empty."
+
+["scanimage.hint.no_documents"]
+description = "Hint for an empty document feeder"
+other = "Load the feeder, or select the flatbed with --set source."
+
+["scanimage.error.cover_open"]
+description = "Error for an open cover"
+other = "The cover of {{.Value}} is open."
+
+["scanimage.hint.cover_open"]
+description = "Hint for an open cover"
+other = "Close the cover, then repeat the command."
+
+["scanimage.error.access_denied"]
+description = "Error for a scanner that this user cannot use"
+other = "This user has no access to the scanner {{.Value}}."
+
+["scanimage.hint.access_denied"]
+description = "Hint for a scanner that this user cannot use"
+other = "Ask the person who manages this machine for access to the scanner."
+
+["scanimage.error.conflict"]
+description = "Error for an output that changed during the scan"
+other = "{{.Value}} changed during the scan, so it was kept."
+
+["scanimage.hint.conflict"]
+description = "Hint for an output that changed during the scan"
+other = "Pass another output, then scan again."
+
+["scanimage.error.runtime"]
+description = "Error for an unexpected end of scanimage or a damaged image"
+other = "scanimage failed: {{.Value}}."
+
+["scanimage.hint.runtime"]
+description = "Hint for an unexpected end of scanimage or a damaged image"
+other = "Check the scanner, then repeat the command. For a scanner without a known page height, use PNM or TIFF."
+
+["scanimage.text.count"]
+description = "Human output with the number of scanners"
+one = "Scanners: {{.Count}}"
+other = "Scanners: {{.Count}}"
+
+["scanimage.error.incomplete"]
+description = "Error for a batch that stopped after it saved some pages"
+one = "The batch stopped after {{.Count}} saved page. {{.Cause}}"
+other = "The batch stopped after {{.Count}} saved pages. {{.Cause}}"
+
+["scanimage.hint.incomplete"]
+description = "Hint for a batch that stopped early"
+other = "Keep the pages up to {{.Last}}. Fix the cause, then scan the rest with a higher --start."

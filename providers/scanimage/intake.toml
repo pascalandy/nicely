@@ -1,0 +1,131 @@
+# Intake record for scanimage of sane-backends 1.4.0.
+# Facts come from the saved help and manual, the source of the release, and runs against the simulated scanner of the test backend.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: sane-backends 1.4.0 ships the executable scanimage. Arch Linux provides it via sudo pacman -S sane and macOS via brew install sane-backends. It needs no account, key, or payment."
+source = "sources/scanimage-experiments.txt and docs/tool-graph/graph.toml"
+revision = "sane-backends 1.4.0"
+read = "scanimage --version and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: scanimage has no subcommand. -L lists scanners, -o scans one page to a file, --batch scans one file per page, -A lists the options of a scanner, and -n sets options without a scan. -f prints the same list as -L in a chosen format, and the client reads that form. -T tests a backend, and --batch-prompt waits for a key before each page."
+source = "sources/scanimage-help.txt and sources/scanimage-manual.txt"
+revision = "sane-backends 1.4.0"
+read = "the full help, and OPTIONS of the manual"
+
+[[facts]]
+kind = "sourced"
+statement = "Scan servers: a device name such as net:host:device reaches a scanner through the daemon saned of another machine. The human excluded each function that needs a server. The provider refuses such names."
+source = "sources/scanimage-manual.txt"
+revision = "sane-backends 1.4.0"
+read = "--accept-md5-only, -L, and SEE ALSO of the manual"
+
+[[facts]]
+kind = "sourced"
+statement = "Network search: dll.conf of the package enables the backends net, escl, and dell1600n_net. epson2, epsonds, kodakaio, and magicolor search the network when their file holds a net line. pixma searches it unless its file starts with networking=no. xerox_mfp reads tcp lines. The client gives scanimage a private folder through SANE_CONFIG_DIR, with copies of these files without network lines."
+source = "https://gitlab.com/sane-project/backends/-/tree/1.4.0 and the files of /etc/sane.d"
+revision = "sane-backends 1.4.0"
+read = "backend/dll.c, sanei/sanei_config.c, backend/pixma/pixma_bjnp.c, backend/epson2.c, and backend/xerox_mfp.c"
+
+[[facts]]
+kind = "sourced"
+statement = "Configuration folders: SANE_CONFIG_DIR replaces the default folders, and a trailing colon adds them again. The defaults start with the current folder, so a dll.conf there changes the scanners. A named backend loads without dll.conf. The client never reads the current folder."
+source = "https://gitlab.com/sane-project/backends/-/tree/1.4.0"
+revision = "sane-backends 1.4.0"
+read = "sanei_config_get_paths and DEFAULT_DIRS of sanei/sanei_config.c, and sane_open of backend/dll.c"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: the client reads the list through -f with control characters between the fields. SANE_DEFAULT_DEVICE adds a last line to that list, so the client sets it to none and expects that line. -A prints text, which the client parses by the layout of print_option."
+source = "sources/scanimage-test-options.txt and https://gitlab.com/sane-project/backends/-/blob/1.4.0/frontend/scanimage.c"
+revision = "sane-backends 1.4.0"
+read = "print_option, and the cases L and f of main"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a value outside its range is changed in silence for the caller. scanimage exits 0 and names the change only on stderr. --resolution 99999 overflows and gives 1 dpi. The client reads each change, reports it, and refuses an overflow before the scan."
+source = "sources/scanimage-experiments.txt and https://gitlab.com/sane-project/backends/-/blob/1.4.0/frontend/scanimage.c"
+revision = "sane-backends 1.4.0"
+read = "-n --resolution 99999, -n --depth 7, and set_option"
+
+[[facts]]
+kind = "sourced"
+statement = "Option names: getopt accepts a short form such as --res, and the options of scanimage itself share the command line. The client accepts only a full name that -A lists, and refuses the names of scanimage itself."
+source = "sources/scanimage-experiments.txt and sources/scanimage-help.txt"
+revision = "sane-backends 1.4.0"
+read = "-n with unknown options, and the option list of the help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: a wrong option or device exits 1. A failed scan exits with the SANE status: 3 busy, 6 jammed, 7 no documents, 8 cover open, 9 device error, and 11 access denied. stderr names the same status in words, and the client reads them. Any other failure is RUNTIME."
+source = "sources/scanimage-experiments.txt"
+revision = "sane-backends 1.4.0"
+read = "the runs with --read-return-value, and the refused options"
+
+[[facts]]
+kind = "sourced"
+statement = "Outputs: -o and --batch replace existing files without a question. A failed scan removes its file. The client scans to a private folder beside the output, checks each image, and publishes it without replacement unless the caller agrees."
+source = "sources/scanimage-experiments.txt and https://gitlab.com/sane-project/backends/-/blob/1.4.0/frontend/scanimage.c"
+revision = "sane-backends 1.4.0"
+read = "the scan over an existing a.png, and the batch loop of main"
+
+[[facts]]
+kind = "sourced"
+statement = "Batches: --batch takes a printf pattern. Without --batch-count the scan goes on until the feeder is empty, and a flatbed never stops. With a count above the pages in the feeder, scanimage exits 7 after it wrote the pages. A page has its final name only once it is complete."
+source = "sources/scanimage-experiments.txt and https://gitlab.com/sane-project/backends/-/blob/1.4.0/frontend/scanimage.c"
+revision = "sane-backends 1.4.0"
+read = "the batch of 12 pages, and the batch loop of main"
+
+[[facts]]
+kind = "sourced"
+statement = "PDF: the help lists --format=pdf, and the manual does not. The file has zero for each offset of its cross-reference table and for startxref, and a batch leaves each file without an end. The provider does not offer it."
+source = "sources/scanimage-experiments.txt"
+revision = "sane-backends 1.4.0"
+read = "the end of d.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Unknown height: a hand scanner gives no height in advance. PNG then aborts and JPEG fails, while PNM and TIFF work. Color at 1 bit aborts in each format. The client reports these ends as RUNTIME."
+source = "sources/scanimage-experiments.txt"
+revision = "sane-backends 1.4.0"
+read = "the runs with --hand-scanner=yes, and --mode=Color --depth=1"
+
+[[facts]]
+kind = "sourced"
+statement = "Hang of the simulated scanner: the test backend cancels its reader thread at the end of a page. scanimage then sometimes waits forever. With --read-limit=yes --read-limit-size=100 no run of 200 hung. The live plan sets both, and the client stops each run after --timeout."
+source = "sources/scanimage-experiments.txt and https://gitlab.com/sane-project/backends/-/blob/1.4.0/backend/test.c"
+revision = "sane-backends 1.4.0"
+read = "the counts of hangs, and finish_pass and reader_process"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider does not expose --icc-profile, --progress, --verbose, --buffer-size, --batch-print, or --accept-md5-only. --batch-double equals --batch-increment=2."
+source = "sources/scanimage-help.txt"
+revision = "sane-backends 1.4.0"
+read = "option list in the help"
+
+[[facts]]
+kind = "inference"
+statement = "A backend that sane-backends does not ship, such as hpaio or airscan, can search the network, and no setting of SANE prevents it. The list leaves these backends out and names them. A caller can still name a local scanner of such a backend."
+
+[[facts]]
+kind = "inference"
+statement = "The reader thread of the test backend is probably canceled while it holds the lock of the memory allocator, which explains the hang."
+
+[[experiments]]
+command = "scanimage -d test -n --resolution 99999"
+result = "exit 0; stderr: rounded value of resolution from -32768 to 1"
+
+[[experiments]]
+command = "scanimage -d test --format=png -o a.png, with an existing a.png"
+result = "exit 0; the old file is gone"
+
+[[experiments]]
+command = "scanimage -d test with the feeder and --batch-count=12"
+result = "exit 7; 10 files; stderr: sane_start: Document feeder out of documents"
+
+[[experiments]]
+command = "scanimage -d test -x 20 -y 10 --format=pdf -o d.pdf"
+result = "exit 0; startxref 0"
