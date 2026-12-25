@@ -98,6 +98,7 @@ func TestParseRefusesDrift(t *testing.T) {
 		"zero sector size":  strings.ReplaceAll(good, "Sector size:512", "Sector size:0"),
 		"two sector sizes":  "Sector size:1\n" + good,
 		"unknown status":    strings.Replace(good, " 1 * ", " 1 ? ", 1),
+		"open name":         strings.Replace(good, "[root fs]\n", "[root fs\n", 1)[:strings.Index(good, "[root fs]")+8] + "\n\n",
 		"detail first":      strings.Replace(good, tableHeader, tableHeader+"     ext4\n", 1),
 		"bad number":        strings.Replace(good, "      2048 ", "      2 48 ", 1),
 	} {

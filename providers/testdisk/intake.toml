@@ -93,3 +93,10 @@ result = "exit 0. The line about the image is cut, and the table is whole"
 [[experiments]]
 command = "testdisk /list -lu on a sparse image of 3 TiB without a table"
 result = "exit 0 at once, with an empty table"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: testdisk exits 0 with an empty table for a compressed image. For a GPT without a partition, it shows only the protective entry, with the type EFI GPT. It leaves out a GPT partition of one sector, and reads the backup of a damaged GPT, without a message."
+source = "sources/testdisk-more-runs.txt"
+revision = "TestDisk 7.2"
+read = "each run"

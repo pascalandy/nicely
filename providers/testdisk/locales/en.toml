@@ -97,6 +97,14 @@ other = "Invalid arguments: {{.Detail}}."
 description = "Hint for a wrong image path"
 other = "Pass the path of a regular image file."
 
+["testdisk.error.compressed_image"]
+description = "Error when the image is inside a compressed file. Format is its format, such as gzip"
+other = "The file {{.Path}} is a {{.Format}} file, not a raw image."
+
+["testdisk.hint.compressed_image"]
+description = "Hint when the image is inside a compressed file"
+other = "Decompress it first, such as with ncly gzip, ncly xz, ncly zstd, or ncly sevenzip."
+
 ["testdisk.hint.device"]
 description = "Hint when the image is a device"
 other = "This command reads only image files. Pass a copy of the disk as a raw image file."

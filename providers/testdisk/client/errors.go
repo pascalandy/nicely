@@ -31,7 +31,10 @@ type PathError struct {
 func (e *PathError) Error() string { return string(e.Code) + ": " + e.Path }
 
 // FormatError refuses a disk image that is not raw.
-type FormatError struct{ Path, Format string }
+type FormatError struct {
+	Path, Format string
+	Compressed   bool
+}
 
 func (e *FormatError) Error() string { return e.Format + " image: " + e.Path }
 

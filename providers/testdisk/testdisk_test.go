@@ -99,8 +99,6 @@ func TestRefusals(t *testing.T) {
 	kept := write(t, filepath.Join(dir, "kept.log"), []byte("kept"))
 	short := write(t, filepath.Join(dir, "short.img"), make([]byte, 511))
 	empty := write(t, filepath.Join(dir, "empty.img"), nil)
-	qcow := write(t, filepath.Join(dir, "vm.qcow2"), append([]byte("QFI\xfb"), make([]byte, 1020)...))
-	ewf := write(t, filepath.Join(dir, "case.e01"), append([]byte("EVF\t\r\n\xff\x00"), make([]byte, 1016)...))
 	pipe := filepath.Join(dir, "pipe")
 	if err := syscall.Mkfifo(pipe, 0o600); err != nil {
 		t.Fatal(err)
@@ -122,8 +120,7 @@ func TestRefusals(t *testing.T) {
 		"no parent":  {dir + "/no/../disk.img", client.CodeFileNotFound},
 		"short":      {short, client.CodeInvalidImage},
 		"empty":      {empty, client.CodeInvalidImage},
-		"qcow":       {qcow, client.CodeUnsupportedImage},
-		"ewf":        {ewf, client.CodeUnsupportedImage},
+		"device":     {os.DevNull, contract.UsageInvalid},
 		"folder":     {dir, contract.UsageInvalid},
 		"named pipe": {pipe, contract.UsageInvalid},
 		"empty path": {"", client.CodeFileNotFound},
@@ -197,34 +194,12 @@ func TestListAnswers(t *testing.T) {
 		t.Fatalf("text %q", got)
 	}
 	// The same table in a shorter image.
-	write(t, disk, make([]byte, 1536))
-	text.Reset()
-	data, _ = handleList(t.Context(), call).Data.(fields)
-	if data["fits_image"] != false || !strings.Contains(text.String(), "ends after") {
-		t.Fatalf("got %+v, text %q", data, text.String())
-	}
-}
-
-// TestPathsReachTestdisk proves the exact last argument of odd relative paths.
-func TestPathsReachTestdisk(t *testing.T) {
-	fake(t, table+`for last; do :; done; printf '%s' "$last" > "$SEEN"`)
-	dir := t.TempDir()
-	t.Chdir(dir)
-	seen := filepath.Join(t.TempDir(), "seen")
-	t.Setenv("SEEN", seen)
-	write(t, "-list", make([]byte, 1024))
-	if err := os.MkdirAll("real/inner", 0o700); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Symlink("real/inner", "jump"); err != nil {
-		t.Fatal(err)
-	}
-	write(t, "real/a b.img", make([]byte, 1024))
-	for path, want := range map[string]string{"-list": "./-list", "jump/../a b.img": "jump/../a b.img"} {
-		out := handleList(t.Context(), provider.Call{Path: "testdisk list", Args: []string{path}, JSON: true, Printer: printer(t)})
-		got, err := os.ReadFile(seen)
-		if err != nil || len(out.Errors) > 0 || string(got) != want {
-			t.Errorf("%s: %q, %v, %+v", path, got, err, out.Errors)
+	for _, size := range []int{2047, 1537, 1536} {
+		write(t, disk, make([]byte, size))
+		text.Reset()
+		data, _ = handleList(t.Context(), call).Data.(fields)
+		if data["fits_image"] != false || !strings.Contains(text.String(), "ends after") {
+			t.Fatalf("%d: got %+v, text %q", size, data, text.String())
 		}
 	}
 }

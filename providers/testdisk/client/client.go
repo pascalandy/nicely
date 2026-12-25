@@ -52,14 +52,28 @@ const minImage = 512
 // deviceRoot holds the devices of the machine, which the client never opens.
 var deviceRoot = "/dev"
 
-// formats are the first bytes of disk images that are not raw. testdisk exits 0 with an empty table
-// for a virtual disk, and exits 1 for EWF without its library.
-var formats = []struct{ name, magic string }{
-	{"EWF (E01)", "EVF\x09\x0d\x0a\xff\x00"},
-	{"QCOW", "QFI\xfb"},
-	{"VMDK", "KDMV"},
-	{"VHDX", "vhdxfile"},
-	{"VHD", "conectix"},
+// formats are the marks of files that hold a disk image in another form. testdisk exits 0 with an empty table
+// for a virtual disk or a compressed file, and exits 1 for EWF without its library.
+// A fixed VHD is a raw image with a last sector of its own, so testdisk reads it well.
+var formats = []struct {
+	name, magic string
+	offset      int
+	compressed  bool
+}{
+	{name: "EWF (E01)", magic: "EVF\x09\x0d\x0a\xff\x00"},
+	{name: "EWF (Ex01)", magic: "EVF2\x0d\x0a\x81\x00"},
+	{name: "QCOW", magic: "QFI\xfb"},
+	{name: "VMDK", magic: "KDMV"},
+	{name: "VMDK", magic: "# Disk DescriptorFile"},
+	{name: "VHDX", magic: "vhdxfile"},
+	{name: "dynamic VHD", magic: "conectix"},
+	{name: "VDI", magic: "\x7f\x10\xda\xbe", offset: 64},
+	{name: "gzip", magic: "\x1f\x8b", compressed: true},
+	{name: "xz", magic: "\xfd7zXZ\x00", compressed: true},
+	{name: "zstd", magic: "\x28\xb5\x2f\xfd", compressed: true},
+	{name: "bzip2", magic: "BZh", compressed: true},
+	{name: "ZIP", magic: "PK\x03\x04", compressed: true},
+	{name: "7z", magic: "7z\xbc\xaf\x27\x1c", compressed: true},
 }
 
 var tableType = regexp.MustCompile(`(?m)^Partition table type (\(auto\): |defaults to )(.+)$`)
@@ -122,13 +136,13 @@ func checkFormat(path string) error {
 		return mapInput(path, err)
 	}
 	defer func() { _ = f.Close() }()
-	head := make([]byte, 8)
+	head := make([]byte, minImage)
 	if _, err := io.ReadFull(f, head); err != nil {
 		return &RuntimeError{err}
 	}
 	for _, format := range formats {
-		if bytes.HasPrefix(head, []byte(format.magic)) {
-			return &FormatError{path, format.name}
+		if bytes.HasPrefix(head[format.offset:], []byte(format.magic)) {
+			return &FormatError{path, format.name, format.compressed}
 		}
 	}
 	return nil
@@ -149,7 +163,7 @@ func (c Client) read(ctx context.Context, call provider.Call, image string, size
 	}
 	l := Listing{Image: image, Bytes: size, SectorSize: t.sectorSize, Partitions: t.partitions, Fits: true}
 	for _, p := range t.partitions {
-		if p.Last >= (size+t.sectorSize-1)/t.sectorSize {
+		if p.Last >= size/t.sectorSize {
 			l.Fits = false
 		}
 	}
@@ -166,6 +180,17 @@ func (c Client) List(ctx context.Context, call provider.Call, image string) (Lis
 		return Listing{}, err
 	}
 	return c.read(ctx, call, image, size)
+}
+
+// Count leaves out the protective entry, which only announces a GPT.
+func (l Listing) Count() int {
+	n := 0
+	for _, p := range l.Partitions {
+		if p.Status != Protective {
+			n++
+		}
+	}
+	return n
 }
 
 // Log reads the same table, and publishes the log of testdisk. A dry run only checks both paths.

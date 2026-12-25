@@ -56,7 +56,11 @@ func fail(call provider.Call, err error) contract.Outcome {
 		id := pathMessages[path.Code]
 		return provider.Fail(call, path.Code, "testdisk.error."+id, "testdisk.hint."+id, fields{"Path": provider.Display(path.Path)})
 	case errors.As(err, &format):
-		return provider.Fail(call, client.CodeUnsupportedImage, "testdisk.error.unsupported_image", "testdisk.hint.unsupported_image",
+		id := "unsupported_image"
+		if format.Compressed {
+			id = "compressed_image"
+		}
+		return provider.Fail(call, client.CodeUnsupportedImage, "testdisk.error."+id, "testdisk.hint."+id,
 			fields{"Path": provider.Display(format.Path), "Format": format.Format})
 	case errors.As(err, &overwrite):
 		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})
@@ -81,13 +85,13 @@ func listing(l client.Listing) fields {
 	}
 	return fields{
 		"image": l.Image, "size_bytes": l.Bytes, "sector_size": l.SectorSize,
-		"partition_count": len(partitions), "fits_image": l.Fits, "partitions": partitions,
+		"partition_count": l.Count(), "fits_image": l.Fits, "partitions": partitions,
 	}
 }
 
 func printListing(call provider.Call, l client.Listing) {
 	provider.PrintLine(call, call.Printer.T("testdisk.text.list", fields{
-		"Image": provider.Display(l.Image), "Size": call.Printer.Size(l.Bytes), "Count": len(l.Partitions), "Sector": l.SectorSize,
+		"Image": provider.Display(l.Image), "Size": call.Printer.Size(l.Bytes), "Count": l.Count(), "Sector": l.SectorSize,
 	}))
 	for _, p := range l.Partitions {
 		shown := make([]string, 0, len(p.Names))

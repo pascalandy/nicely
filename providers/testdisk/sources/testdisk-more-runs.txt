@@ -1,0 +1,68 @@
+TestDisk 7.2, throwaway images of 8 MiB made with sfdisk
+
+empty.img has a GPT without a partition
+
+$ testdisk /list -lu empty.img
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+Please wait...
+Disk empty.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk empty.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 P EFI GPT                        1      16383      16383
+
+[exit 0]
+
+one.img has a partition of one sector at 2048, and one of 2048 sectors at 4096
+
+$ testdisk /list -lu one.img
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+Please wait...
+Disk one.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk one.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 2 P Linux filesys. data         4096       6143       2048
+
+[exit 0]
+
+broken.img is one.img with zeros in its first GPT header
+
+$ testdisk /list -lu broken.img
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+Please wait...
+Disk broken.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk broken.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 2 P Linux filesys. data         4096       6143       2048
+
+[exit 0]
+
+one.img.gz is one.img, compressed
+
+$ testdisk /list -lu one.img.gz
+TestDisk 7.2, Data Recovery Utility, February 2024
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+Please wait...
+Disk one.img.gz - 8496 B - CHS 1 255 63
+Sector size:512
+
+
+Disk one.img.gz - 8496 B - CHS 1 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]

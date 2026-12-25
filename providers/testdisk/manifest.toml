@@ -67,7 +67,7 @@ required = ["number", "status", "type", "first_sector", "last_sector", "sectors"
 
 [commands.result.schema."$defs".partition.properties]
 number = { type = ["integer", "null"] }
-status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "none"] }
+status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "protective", "none"] }
 type = { type = "string" }
 first_sector = { type = "integer", minimum = 0 }
 last_sector = { type = "integer", minimum = 0 }
@@ -115,7 +115,7 @@ required = ["number", "status", "type", "first_sector", "last_sector", "sectors"
 
 [commands.result.schema."$defs".partition.properties]
 number = { type = ["integer", "null"] }
-status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "none"] }
+status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "protective", "none"] }
 type = { type = "string" }
 first_sector = { type = "integer", minimum = 0 }
 last_sector = { type = "integer", minimum = 0 }

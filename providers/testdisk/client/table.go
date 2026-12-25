@@ -21,6 +21,12 @@ type Partition struct {
 	Detail string
 }
 
+// Protective is the status of the entry that covers a whole GPT disk. testdisk shows it alone when the GPT
+// has no partition, or cannot be read.
+const Protective = "protective"
+
+const protectiveType = "EFI GPT"
+
 type table struct {
 	sectorSize int64
 	partitions []Partition
@@ -87,6 +93,9 @@ func parseTable(stdout []byte) (table, error) {
 		}
 		t.partitions[last].Detail = strings.ToValidUTF8(detail, "\uFFFD")
 	}
+	if openName(text) {
+		return table{}, errTable
+	}
 	return t, nil
 }
 
@@ -105,6 +114,9 @@ func partition(m []string) (Partition, error) {
 			return p, errTable
 		}
 		*field = n
+	}
+	if p.Type == protectiveType {
+		p.Status = Protective
 	}
 	return p, nil
 }

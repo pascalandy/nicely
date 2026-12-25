@@ -14,8 +14,10 @@ It needs TestDisk 7.2 or newer (`ncly doctor testdisk`), and no account, key, or
 
 ## Know before you read
 
-- Pass a raw image file. The commands refuse a device, a path under `/dev`, and an EWF, QCOW, VMDK, VHDX, or VHD image. Never ask for `sudo` to read a disk with them
+- Pass a raw image file. The commands refuse a device and a path under `/dev`. They also refuse an EWF, QCOW, VMDK, VDI, VHDX, or dynamic VHD image. Decompress an image such as `.img.gz` or `.img.xz` first. Never ask for `sudo` to read a disk with them
 - `partition_count` 0 is a success. A blank image, a damaged partition table, and a file that is no disk image look the same
+- A `protective` row is no partition, and `partition_count` leaves it out. Alone, it means that the GPT has no partition, or that TestDisk cannot read it
+- TestDisk leaves out a GPT partition of one sector, and reads the backup of a damaged GPT, without a word
 - `fits_image` false means that a partition ends after the image, such as in a copy that stopped early
 - `number` is null for a file system without a partition table, and for an `extended-link` row, which only chains logical partitions
 - Multiply `first_sector` by `sector_size` for the offset of a partition in bytes
