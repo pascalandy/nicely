@@ -1,0 +1,2194 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pdfcpu"
+executable = "pdfcpu"
+public_name = "pdfcpu"
+version = "0.16.4"
+
+[[sources]]
+id = "pdfcpu-help"
+kind = "help"
+revision = "0.16.4"
+location = "sources/pdfcpu-help.txt"
+sha256 = "a5746c89f8c950f433f524a936504ef4b5db1bf7a4049df9794590321eb98588"
+items = [
+  "info",
+  "validate",
+  "optimize",
+  "merge",
+  "split",
+  "trim",
+  "collect",
+  "pages-insert",
+  "pages-remove",
+  "rotate",
+  "resize",
+  "zoom",
+  "crop",
+  "boxes-list",
+  "boxes-add",
+  "boxes-remove",
+  "nup",
+  "grid",
+  "booklet",
+  "cut",
+  "ndown",
+  "poster",
+  "import",
+  "create",
+  "stamp-add",
+  "stamp-update",
+  "stamp-remove",
+  "watermark-add",
+  "watermark-update",
+  "watermark-remove",
+  "extract",
+  "images-list",
+  "images-update",
+  "attachments-list",
+  "attachments-add",
+  "attachments-remove",
+  "attachments-extract",
+  "portfolio-list",
+  "portfolio-add",
+  "portfolio-remove",
+  "portfolio-extract",
+  "bookmarks-list",
+  "bookmarks-export",
+  "bookmarks-import",
+  "bookmarks-remove",
+  "annotations-list",
+  "annotations-remove",
+  "keywords-list",
+  "keywords-add",
+  "keywords-remove",
+  "properties-list",
+  "properties-add",
+  "properties-remove",
+  "form-list",
+  "form-export",
+  "form-fill",
+  "form-multifill",
+  "form-lock",
+  "form-unlock",
+  "form-reset",
+  "form-remove",
+  "pagelayout-list",
+  "pagelayout-set",
+  "pagelayout-reset",
+  "pagemode-list",
+  "pagemode-set",
+  "pagemode-reset",
+  "viewerpref-list",
+  "viewerpref-set",
+  "viewerpref-reset",
+  "encrypt",
+  "decrypt",
+  "changeupw",
+  "changeopw",
+  "permissions-list",
+  "permissions-set",
+  "signatures-validate",
+  "signatures-remove",
+  "info-password-file",
+  "validate-strict",
+  "merge-zip",
+  "merge-divider",
+  "split-span",
+  "split-page",
+  "split-bookmarks",
+  "pages-insert-after",
+  "pages-insert-layout",
+  "rotate-pages",
+  "resize-pages",
+  "zoom-pages",
+  "crop-pages",
+  "boxes-add-pages",
+  "boxes-remove-pages",
+  "nup-pages",
+  "grid-pages",
+  "booklet-pages",
+  "cut-pages",
+  "ndown-pages",
+  "poster-pages",
+  "stamp-add-pages",
+  "watermark-add-pages",
+  "extract-pages",
+  "annotations-remove-pages",
+  "nup-layout",
+  "grid-layout",
+  "booklet-layout",
+  "import-layout",
+  "stamp-add-layout",
+  "stamp-update-layout",
+  "watermark-add-layout",
+  "watermark-update-layout",
+  "stamp-add-image",
+  "stamp-add-pdf",
+  "stamp-update-image",
+  "stamp-update-pdf",
+  "watermark-add-image",
+  "watermark-add-pdf",
+  "watermark-update-image",
+  "watermark-update-pdf",
+  "extract-font",
+  "extract-content",
+  "extract-page",
+  "extract-meta",
+  "bookmarks-import-replace",
+  "form-multifill-merge",
+  "viewerpref-list-all",
+  "encrypt-user-password-file",
+  "encrypt-permissions",
+  "decrypt-password-file",
+  "changeupw-user-password-file",
+  "changeopw-user-password-file",
+  "permissions-list-password-file",
+  "permissions-set-user-password-file",
+  "images-extract",
+  "fonts-install",
+  "fonts-list",
+  "fonts-cheatsheet",
+  "certificates-list",
+  "certificates-inspect",
+  "certificates-import",
+  "certificates-reset",
+  "config-init",
+  "config-list",
+  "config-inspect",
+  "config-validate",
+  "config-reset",
+  "paper",
+  "selectedpages",
+  "completion",
+  "version",
+  "help",
+  "validate-links",
+  "create-image-urls",
+  "signatures-validate-online",
+]
+
+[[sources]]
+id = "pdfcpu-runs"
+kind = "docs"
+revision = "0.16.4"
+location = "sources/pdfcpu-runs.txt"
+sha256 = "592b06051e2f0935d6bdd54cc7bddd9c025f39f4e4b8eae728d2a1f44ea780bb"
+items = []
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "collect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages-insert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "resize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "zoom"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "crop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "boxes-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "boxes-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "boxes-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "nup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "grid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "booklet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cut"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ndown"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "poster"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stamp-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stamp-update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stamp-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watermark-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watermark-update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watermark-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "images-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "images-update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachments-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachments-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachments-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachments-extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "portfolio-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "portfolio-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "portfolio-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "portfolio-extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bookmarks-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bookmarks-export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bookmarks-import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bookmarks-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "annotations-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "annotations-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "keywords-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "keywords-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "keywords-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "properties-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "properties-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "properties-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-fill"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-multifill"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-lock"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-unlock"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-reset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "form-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagelayout-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagelayout-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagelayout-reset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagemode-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagemode-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pagemode-reset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viewerpref-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viewerpref-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "viewerpref-reset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "changeupw"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "changeopw"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "permissions-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "permissions-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "signatures-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "signatures-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "images-extract"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "fonts-install"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "fonts-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "fonts-cheatsheet"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-inspect"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-import"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-reset"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-init"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-inspect"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-validate"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-reset"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "paper"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "selectedpages"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "validate-links"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "create-image-urls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "signatures-validate-online"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "info"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "info"
+flags = ["--json"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "validate"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "validate"
+flags = []
+target = "result"
+job = "validate"
+
+[[coverage]]
+id = "optimize"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "optimize"
+flags = []
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "merge"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "merge"
+flags = []
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "split"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "split"
+flags = []
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "trim"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "trim"
+flags = ["--pages"]
+target = "result"
+job = "trim"
+
+[[coverage]]
+id = "collect"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "collect"
+flags = ["--pages"]
+target = "result"
+job = "collect"
+
+[[coverage]]
+id = "pages-insert"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pages insert"
+flags = ["--pages"]
+target = "result"
+job = "pages-insert"
+
+[[coverage]]
+id = "pages-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pages remove"
+flags = ["--pages"]
+target = "result"
+job = "pages-remove"
+
+[[coverage]]
+id = "rotate"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "rotate"
+flags = []
+target = "result"
+job = "rotate"
+
+[[coverage]]
+id = "resize"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "resize"
+flags = []
+target = "result"
+job = "resize"
+
+[[coverage]]
+id = "zoom"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "zoom"
+flags = []
+target = "result"
+job = "zoom"
+
+[[coverage]]
+id = "crop"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "crop"
+flags = []
+target = "result"
+job = "crop"
+
+[[coverage]]
+id = "boxes-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "boxes list"
+flags = []
+target = "result"
+job = "boxes-list"
+
+[[coverage]]
+id = "boxes-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "boxes add"
+flags = []
+target = "result"
+job = "boxes-add"
+
+[[coverage]]
+id = "boxes-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "boxes remove"
+flags = []
+target = "result"
+job = "boxes-remove"
+
+[[coverage]]
+id = "nup"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "nup"
+flags = []
+target = "result"
+job = "nup"
+
+[[coverage]]
+id = "grid"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "grid"
+flags = []
+target = "result"
+job = "grid"
+
+[[coverage]]
+id = "booklet"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "booklet"
+flags = []
+target = "result"
+job = "booklet"
+
+[[coverage]]
+id = "cut"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "cut"
+flags = []
+target = "result"
+job = "cut"
+
+[[coverage]]
+id = "ndown"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "ndown"
+flags = []
+target = "result"
+job = "ndown"
+
+[[coverage]]
+id = "poster"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "poster"
+flags = []
+target = "result"
+job = "poster"
+
+[[coverage]]
+id = "import"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "import"
+flags = []
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "create"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "create"
+flags = []
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "stamp-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "stamp add"
+flags = ["--mode", "text"]
+target = "result"
+job = "stamp-add"
+
+[[coverage]]
+id = "stamp-update"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "stamp update"
+flags = ["--mode", "text"]
+target = "result"
+job = "stamp-update"
+
+[[coverage]]
+id = "stamp-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "stamp remove"
+flags = []
+target = "result"
+job = "stamp-remove"
+
+[[coverage]]
+id = "watermark-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "watermark add"
+flags = ["--mode", "text"]
+target = "result"
+job = "watermark-add"
+
+[[coverage]]
+id = "watermark-update"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "watermark update"
+flags = ["--mode", "text"]
+target = "result"
+job = "watermark-update"
+
+[[coverage]]
+id = "watermark-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "watermark remove"
+flags = []
+target = "result"
+job = "watermark-remove"
+
+[[coverage]]
+id = "extract"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "extract"
+flags = ["--mode", "image"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "images-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "images list"
+flags = []
+target = "result"
+job = "images-list"
+
+[[coverage]]
+id = "images-update"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "images update"
+flags = []
+target = "result"
+job = "images-update"
+
+[[coverage]]
+id = "attachments-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "attachments list"
+flags = []
+target = "result"
+job = "attachments-list"
+
+[[coverage]]
+id = "attachments-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "attachments add"
+flags = []
+target = "result"
+job = "attachments-add"
+
+[[coverage]]
+id = "attachments-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "attachments remove"
+flags = []
+target = "result"
+job = "attachments-remove"
+
+[[coverage]]
+id = "attachments-extract"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "attachments extract"
+flags = []
+target = "result"
+job = "attachments-extract"
+
+[[coverage]]
+id = "portfolio-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "portfolio list"
+flags = []
+target = "result"
+job = "portfolio-list"
+
+[[coverage]]
+id = "portfolio-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "portfolio add"
+flags = []
+target = "result"
+job = "portfolio-add"
+
+[[coverage]]
+id = "portfolio-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "portfolio remove"
+flags = []
+target = "result"
+job = "portfolio-remove"
+
+[[coverage]]
+id = "portfolio-extract"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "portfolio extract"
+flags = []
+target = "result"
+job = "portfolio-extract"
+
+[[coverage]]
+id = "bookmarks-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "bookmarks list"
+flags = []
+target = "result"
+job = "bookmarks-list"
+
+[[coverage]]
+id = "bookmarks-export"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "bookmarks export"
+flags = []
+target = "result"
+job = "bookmarks-export"
+
+[[coverage]]
+id = "bookmarks-import"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "bookmarks import"
+flags = []
+target = "result"
+job = "bookmarks-import"
+
+[[coverage]]
+id = "bookmarks-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "bookmarks remove"
+flags = []
+target = "result"
+job = "bookmarks-remove"
+
+[[coverage]]
+id = "annotations-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "annotations list"
+flags = ["--json"]
+target = "result"
+job = "annotations-list"
+
+[[coverage]]
+id = "annotations-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "annotations remove"
+flags = []
+target = "result"
+job = "annotations-remove"
+
+[[coverage]]
+id = "keywords-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "keywords list"
+flags = []
+target = "result"
+job = "keywords-list"
+
+[[coverage]]
+id = "keywords-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "keywords add"
+flags = []
+target = "result"
+job = "keywords-add"
+
+[[coverage]]
+id = "keywords-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "keywords remove"
+flags = []
+target = "result"
+job = "keywords-remove"
+
+[[coverage]]
+id = "properties-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "properties list"
+flags = []
+target = "result"
+job = "properties-list"
+
+[[coverage]]
+id = "properties-add"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "properties add"
+flags = []
+target = "result"
+job = "properties-add"
+
+[[coverage]]
+id = "properties-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "properties remove"
+flags = []
+target = "result"
+job = "properties-remove"
+
+[[coverage]]
+id = "form-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form list"
+flags = ["--json"]
+target = "result"
+job = "form-list"
+
+[[coverage]]
+id = "form-export"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form export"
+flags = []
+target = "result"
+job = "form-export"
+
+[[coverage]]
+id = "form-fill"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form fill"
+flags = []
+target = "result"
+job = "form-fill"
+
+[[coverage]]
+id = "form-multifill"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form multifill"
+flags = []
+target = "result"
+job = "form-multifill"
+
+[[coverage]]
+id = "form-lock"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form lock"
+flags = []
+target = "result"
+job = "form-lock"
+
+[[coverage]]
+id = "form-unlock"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form unlock"
+flags = []
+target = "result"
+job = "form-unlock"
+
+[[coverage]]
+id = "form-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form reset"
+flags = []
+target = "result"
+job = "form-reset"
+
+[[coverage]]
+id = "form-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "form remove"
+flags = []
+target = "result"
+job = "form-remove"
+
+[[coverage]]
+id = "pagelayout-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagelayout list"
+flags = []
+target = "result"
+job = "pagelayout-list"
+
+[[coverage]]
+id = "pagelayout-set"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagelayout set"
+flags = []
+target = "result"
+job = "pagelayout-set"
+
+[[coverage]]
+id = "pagelayout-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagelayout reset"
+flags = []
+target = "result"
+job = "pagelayout-reset"
+
+[[coverage]]
+id = "pagemode-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagemode list"
+flags = []
+target = "result"
+job = "pagemode-list"
+
+[[coverage]]
+id = "pagemode-set"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagemode set"
+flags = []
+target = "result"
+job = "pagemode-set"
+
+[[coverage]]
+id = "pagemode-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "pagemode reset"
+flags = []
+target = "result"
+job = "pagemode-reset"
+
+[[coverage]]
+id = "viewerpref-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "viewerpref list"
+flags = ["--json"]
+target = "result"
+job = "viewerpref-list"
+
+[[coverage]]
+id = "viewerpref-set"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "viewerpref set"
+flags = []
+target = "result"
+job = "viewerpref-set"
+
+[[coverage]]
+id = "viewerpref-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "viewerpref reset"
+flags = []
+target = "result"
+job = "viewerpref-reset"
+
+[[coverage]]
+id = "encrypt"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "encrypt"
+flags = ["--opw-file"]
+target = "result"
+job = "encrypt"
+
+[[coverage]]
+id = "decrypt"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "decrypt"
+flags = []
+target = "result"
+job = "decrypt"
+
+[[coverage]]
+id = "changeupw"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "changeupw"
+flags = ["--opw-file", "--upwold-file", "--upwnew-file"]
+target = "result"
+job = "changeupw"
+
+[[coverage]]
+id = "changeopw"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "changeopw"
+flags = ["--opwold-file", "--opwnew-file"]
+target = "result"
+job = "changeopw"
+
+[[coverage]]
+id = "permissions-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "permissions list"
+flags = []
+target = "result"
+job = "permissions-list"
+
+[[coverage]]
+id = "permissions-set"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "permissions set"
+flags = ["--opw-file", "--perm"]
+target = "result"
+job = "permissions-set"
+
+[[coverage]]
+id = "signatures-validate"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "signatures validate"
+flags = ["--offline", "--all", "--full"]
+target = "result"
+job = "signatures-validate"
+
+[[coverage]]
+id = "signatures-remove"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "signatures remove"
+flags = []
+target = "result"
+job = "signatures-remove"
+
+[[coverage]]
+id = "info-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "info"
+flags = ["--opw-file", "--upw-file"]
+target = "parameter"
+job = "info"
+name = "password-file"
+assertion = "info-password-file"
+
+[[coverage]]
+id = "validate-strict"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "validate"
+flags = ["--mode", "strict"]
+target = "parameter"
+job = "validate"
+name = "strict"
+assertion = "validate-strict"
+
+[[coverage]]
+id = "merge-zip"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "merge"
+flags = ["--mode", "zip"]
+target = "parameter"
+job = "merge"
+name = "zip"
+assertion = "merge-zip"
+
+[[coverage]]
+id = "merge-divider"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "merge"
+flags = ["--divider"]
+target = "parameter"
+job = "merge"
+name = "divider"
+assertion = "merge-divider"
+
+[[coverage]]
+id = "split-span"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "split"
+flags = ["--mode", "span"]
+target = "parameter"
+job = "split"
+name = "span"
+assertion = "split-span"
+
+[[coverage]]
+id = "split-page"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "split"
+flags = ["--mode", "page"]
+target = "variant"
+job = "split"
+name = "page"
+assertion = "split-page"
+
+[[coverage]]
+id = "split-bookmarks"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "split"
+flags = ["--mode", "bookmark"]
+target = "variant"
+job = "split"
+name = "bookmarks"
+assertion = "split-bookmarks"
+
+[[coverage]]
+id = "pages-insert-after"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "pages insert"
+flags = ["--mode", "after"]
+target = "parameter"
+job = "pages-insert"
+name = "after"
+assertion = "pages-insert-after"
+
+[[coverage]]
+id = "pages-insert-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "pages insert"
+flags = ["description"]
+target = "parameter"
+job = "pages-insert"
+name = "layout"
+assertion = "pages-insert-layout"
+
+[[coverage]]
+id = "rotate-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "rotate"
+flags = ["--pages"]
+target = "parameter"
+job = "rotate"
+name = "pages"
+assertion = "rotate-pages"
+
+[[coverage]]
+id = "resize-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "resize"
+flags = ["--pages"]
+target = "parameter"
+job = "resize"
+name = "pages"
+assertion = "resize-pages"
+
+[[coverage]]
+id = "zoom-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "zoom"
+flags = ["--pages"]
+target = "parameter"
+job = "zoom"
+name = "pages"
+assertion = "zoom-pages"
+
+[[coverage]]
+id = "crop-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "crop"
+flags = ["--pages"]
+target = "parameter"
+job = "crop"
+name = "pages"
+assertion = "crop-pages"
+
+[[coverage]]
+id = "boxes-add-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "boxes add"
+flags = ["--pages"]
+target = "parameter"
+job = "boxes-add"
+name = "pages"
+assertion = "boxes-add-pages"
+
+[[coverage]]
+id = "boxes-remove-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "boxes remove"
+flags = ["--pages"]
+target = "parameter"
+job = "boxes-remove"
+name = "pages"
+assertion = "boxes-remove-pages"
+
+[[coverage]]
+id = "nup-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "nup"
+flags = ["--pages"]
+target = "parameter"
+job = "nup"
+name = "pages"
+assertion = "nup-pages"
+
+[[coverage]]
+id = "grid-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "grid"
+flags = ["--pages"]
+target = "parameter"
+job = "grid"
+name = "pages"
+assertion = "grid-pages"
+
+[[coverage]]
+id = "booklet-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "booklet"
+flags = ["--pages"]
+target = "parameter"
+job = "booklet"
+name = "pages"
+assertion = "booklet-pages"
+
+[[coverage]]
+id = "cut-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "cut"
+flags = ["--pages"]
+target = "parameter"
+job = "cut"
+name = "pages"
+assertion = "cut-pages"
+
+[[coverage]]
+id = "ndown-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "ndown"
+flags = ["--pages"]
+target = "parameter"
+job = "ndown"
+name = "pages"
+assertion = "ndown-pages"
+
+[[coverage]]
+id = "poster-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "poster"
+flags = ["--pages"]
+target = "parameter"
+job = "poster"
+name = "pages"
+assertion = "poster-pages"
+
+[[coverage]]
+id = "stamp-add-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp add"
+flags = ["--pages"]
+target = "parameter"
+job = "stamp-add"
+name = "pages"
+assertion = "stamp-add-pages"
+
+[[coverage]]
+id = "watermark-add-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark add"
+flags = ["--pages"]
+target = "parameter"
+job = "watermark-add"
+name = "pages"
+assertion = "watermark-add-pages"
+
+[[coverage]]
+id = "extract-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "extract"
+flags = ["--pages"]
+target = "parameter"
+job = "extract"
+name = "pages"
+assertion = "extract-pages"
+
+[[coverage]]
+id = "annotations-remove-pages"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "annotations remove"
+flags = ["--pages"]
+target = "parameter"
+job = "annotations-remove"
+name = "pages"
+assertion = "annotations-remove-pages"
+
+[[coverage]]
+id = "nup-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "nup"
+flags = ["description"]
+target = "parameter"
+job = "nup"
+name = "layout"
+assertion = "nup-layout"
+
+[[coverage]]
+id = "grid-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "grid"
+flags = ["description"]
+target = "parameter"
+job = "grid"
+name = "layout"
+assertion = "grid-layout"
+
+[[coverage]]
+id = "booklet-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "booklet"
+flags = ["description"]
+target = "parameter"
+job = "booklet"
+name = "layout"
+assertion = "booklet-layout"
+
+[[coverage]]
+id = "import-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "import"
+flags = ["description"]
+target = "parameter"
+job = "import"
+name = "layout"
+assertion = "import-layout"
+
+[[coverage]]
+id = "stamp-add-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp add"
+flags = ["description"]
+target = "parameter"
+job = "stamp-add"
+name = "layout"
+assertion = "stamp-add-layout"
+
+[[coverage]]
+id = "stamp-update-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp update"
+flags = ["description"]
+target = "parameter"
+job = "stamp-update"
+name = "layout"
+assertion = "stamp-update-layout"
+
+[[coverage]]
+id = "watermark-add-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark add"
+flags = ["description"]
+target = "parameter"
+job = "watermark-add"
+name = "layout"
+assertion = "watermark-add-layout"
+
+[[coverage]]
+id = "watermark-update-layout"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark update"
+flags = ["description"]
+target = "parameter"
+job = "watermark-update"
+name = "layout"
+assertion = "watermark-update-layout"
+
+[[coverage]]
+id = "stamp-add-image"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp add"
+flags = ["--mode", "image"]
+target = "variant"
+job = "stamp-add"
+name = "image"
+assertion = "stamp-add-image"
+
+[[coverage]]
+id = "stamp-add-pdf"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp add"
+flags = ["--mode", "pdf"]
+target = "variant"
+job = "stamp-add"
+name = "pdf"
+assertion = "stamp-add-pdf"
+
+[[coverage]]
+id = "stamp-update-image"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp update"
+flags = ["--mode", "image"]
+target = "variant"
+job = "stamp-update"
+name = "image"
+assertion = "stamp-update-image"
+
+[[coverage]]
+id = "stamp-update-pdf"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "stamp update"
+flags = ["--mode", "pdf"]
+target = "variant"
+job = "stamp-update"
+name = "pdf"
+assertion = "stamp-update-pdf"
+
+[[coverage]]
+id = "watermark-add-image"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark add"
+flags = ["--mode", "image"]
+target = "variant"
+job = "watermark-add"
+name = "image"
+assertion = "watermark-add-image"
+
+[[coverage]]
+id = "watermark-add-pdf"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark add"
+flags = ["--mode", "pdf"]
+target = "variant"
+job = "watermark-add"
+name = "pdf"
+assertion = "watermark-add-pdf"
+
+[[coverage]]
+id = "watermark-update-image"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark update"
+flags = ["--mode", "image"]
+target = "variant"
+job = "watermark-update"
+name = "image"
+assertion = "watermark-update-image"
+
+[[coverage]]
+id = "watermark-update-pdf"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "watermark update"
+flags = ["--mode", "pdf"]
+target = "variant"
+job = "watermark-update"
+name = "pdf"
+assertion = "watermark-update-pdf"
+
+[[coverage]]
+id = "extract-font"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "extract"
+flags = ["--mode", "font"]
+target = "variant"
+job = "extract"
+name = "font"
+assertion = "extract-font"
+
+[[coverage]]
+id = "extract-content"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "extract"
+flags = ["--mode", "content"]
+target = "variant"
+job = "extract"
+name = "content"
+assertion = "extract-content"
+
+[[coverage]]
+id = "extract-page"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "extract"
+flags = ["--mode", "page"]
+target = "variant"
+job = "extract"
+name = "page"
+assertion = "extract-page"
+
+[[coverage]]
+id = "extract-meta"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "extract"
+flags = ["--mode", "meta"]
+target = "variant"
+job = "extract"
+name = "meta"
+assertion = "extract-meta"
+
+[[coverage]]
+id = "bookmarks-import-replace"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "bookmarks import"
+flags = ["--replace"]
+target = "parameter"
+job = "bookmarks-import"
+name = "replace"
+assertion = "bookmarks-import-replace"
+
+[[coverage]]
+id = "form-multifill-merge"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "form multifill"
+flags = ["--mode", "merge"]
+target = "parameter"
+job = "form-multifill"
+name = "merge"
+assertion = "form-multifill-merge"
+
+[[coverage]]
+id = "viewerpref-list-all"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "viewerpref list"
+flags = ["--all"]
+target = "parameter"
+job = "viewerpref-list"
+name = "all"
+assertion = "viewerpref-list-all"
+
+[[coverage]]
+id = "encrypt-user-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "encrypt"
+flags = ["--upw-file"]
+target = "parameter"
+job = "encrypt"
+name = "user-password-file"
+assertion = "encrypt-user-password-file"
+
+[[coverage]]
+id = "encrypt-permissions"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "encrypt"
+flags = ["--perm"]
+target = "parameter"
+job = "encrypt"
+name = "permissions"
+assertion = "encrypt-permissions"
+
+[[coverage]]
+id = "decrypt-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "decrypt"
+flags = ["--opw-file", "--upw-file"]
+target = "parameter"
+job = "decrypt"
+name = "password-file"
+assertion = "decrypt-password-file"
+
+[[coverage]]
+id = "changeupw-user-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "changeupw"
+flags = ["--upwold-file"]
+target = "parameter"
+job = "changeupw"
+name = "user-password-file"
+assertion = "changeupw-user-password-file"
+
+[[coverage]]
+id = "changeopw-user-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "changeopw"
+flags = ["--upw-file"]
+target = "parameter"
+job = "changeopw"
+name = "user-password-file"
+assertion = "changeopw-user-password-file"
+
+[[coverage]]
+id = "permissions-list-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "permissions list"
+flags = ["--opw-file", "--upw-file"]
+target = "parameter"
+job = "permissions-list"
+name = "password-file"
+assertion = "permissions-list-password-file"
+
+[[coverage]]
+id = "permissions-set-user-password-file"
+source_id = "pdfcpu-help"
+kind = "flag"
+source = "permissions set"
+flags = ["--upw-file"]
+target = "parameter"
+job = "permissions-set"
+name = "user-password-file"
+assertion = "permissions-set-user-password-file"
+
+[[coverage]]
+id = "images-extract"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "images extract"
+flags = []
+target = "exclusion"
+job = "images-extract"
+
+[[coverage]]
+id = "fonts-install"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "fonts install"
+flags = []
+target = "exclusion"
+job = "fonts-install"
+
+[[coverage]]
+id = "fonts-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "fonts list"
+flags = []
+target = "exclusion"
+job = "fonts-list"
+
+[[coverage]]
+id = "fonts-cheatsheet"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "fonts cheatsheet"
+flags = []
+target = "exclusion"
+job = "fonts-cheatsheet"
+
+[[coverage]]
+id = "certificates-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "certificates list"
+flags = []
+target = "exclusion"
+job = "certificates-list"
+
+[[coverage]]
+id = "certificates-inspect"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "certificates inspect"
+flags = []
+target = "exclusion"
+job = "certificates-inspect"
+
+[[coverage]]
+id = "certificates-import"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "certificates import"
+flags = []
+target = "exclusion"
+job = "certificates-import"
+
+[[coverage]]
+id = "certificates-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "certificates reset"
+flags = []
+target = "exclusion"
+job = "certificates-reset"
+
+[[coverage]]
+id = "config-init"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "config init"
+flags = []
+target = "exclusion"
+job = "config-init"
+
+[[coverage]]
+id = "config-list"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "config list"
+flags = []
+target = "exclusion"
+job = "config-list"
+
+[[coverage]]
+id = "config-inspect"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "config inspect"
+flags = []
+target = "exclusion"
+job = "config-inspect"
+
+[[coverage]]
+id = "config-validate"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "config validate"
+flags = []
+target = "exclusion"
+job = "config-validate"
+
+[[coverage]]
+id = "config-reset"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "config reset"
+flags = []
+target = "exclusion"
+job = "config-reset"
+
+[[coverage]]
+id = "paper"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "paper"
+flags = []
+target = "exclusion"
+job = "paper"
+
+[[coverage]]
+id = "selectedpages"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "selectedpages"
+flags = []
+target = "exclusion"
+job = "selectedpages"
+
+[[coverage]]
+id = "completion"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "completion"
+flags = []
+target = "exclusion"
+job = "completion"
+
+[[coverage]]
+id = "version"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "version"
+flags = []
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "help"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "validate-links"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "validate"
+flags = ["--links"]
+target = "exclusion"
+job = "validate-links"
+
+[[coverage]]
+id = "create-image-urls"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "create"
+flags = ["http-image-src"]
+target = "exclusion"
+job = "create-image-urls"
+
+[[coverage]]
+id = "signatures-validate-online"
+source_id = "pdfcpu-help"
+kind = "operation"
+source = "signatures validate"
+flags = ["--all", "--full"]
+target = "exclusion"
+job = "signatures-validate-online"

@@ -1,0 +1,219 @@
+# Intake record for pdfcpu 0.16.4.
+# Facts come from the saved help and runs of the installed pdfcpu in sources/, in one throwaway container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: pdfcpu 0.16.4 is one program with subcommands. It has no version flag. The subcommand version prints the version and exits 0, so the manifest probes with version."
+source = "sources/pdfcpu-help.txt"
+revision = "0.16.4"
+read = "the runs of version and --help"
+
+[[facts]]
+kind = "inference"
+statement = "Installation: Homebrew has a formula pdfcpu 0.16.4, and the AUR has pdfcpu 0.16.4-1. The tool graph has no Linux install, because the package is outside its package managers. The pages https://formulae.brew.sh/formula/pdfcpu and https://aur.archlinux.org/packages/pdfcpu were read on 2026-12-25. Nobody ran either install here."
+
+[[facts]]
+kind = "sourced"
+statement = "Configuration: --conf disable uses the built-in settings and the 14 core fonts, and makes no configuration folder. The client passes it on each call. Installed fonts and imported certificates are then absent."
+source = "sources/pdfcpu-help.txt"
+revision = "0.16.4"
+read = "config --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: --offline stops link checks, revocation checks, and the image URLs of create. The client passes it on each call. Without it, in a namespace without a network, validate --links, create with an image URL, and signatures validate each tried to reach a server. So these three jobs are excluded by the human."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out8, the three runs with online flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 0 is a success, and 1 is every failure. The text on stderr is the only sign of the cause."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "each exit line"
+
+[[facts]]
+kind = "sourced"
+statement = "Input names: pdfcpu reads - as stdin, expands a star in a name, needs the end .pdf, splits an attachment name at a comma, and reads a colon after a stamp PDF as a page. The client gives each input a link with a safe path in a private folder."
+source = "sources/pdfcpu-help.txt"
+revision = "0.16.4"
+read = "info, attachments, and stamp help"
+
+[[facts]]
+kind = "sourced"
+statement = "Outputs: a command refuses an existing output without --force, and changes its input when no output is named. The client always names a private output, and publishes it only after it reads the result back."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "the poster run on a folder with files, and the attachments runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Folders: the output folder must exist and be empty. extract page, cut, ndown, and poster all name their files <input>_page_<n>.pdf. The client works in a private folder and refuses a name that exists."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out1, the lists after cut, ndown, poster, and extract"
+
+[[facts]]
+kind = "sourced"
+statement = "Error patterns: please provide the correct password, this file is not encrypted, this file is encrypted, no bookmarks available, no form available, no watermarks found, no signatures present, no attachment removed, no annotation removed, no keyword removed, no property removed, no form fields affected, existing bookmarks, unknown parameter prefix, parse configuration, invalid JSON encoding, no header version available, and validation error."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "the stderr lines of Parts out2, out3, out4, out6, and out8"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, damage: pdfcpu notes \"pdfcpu skipped: obj\" for an object that it cannot read, then says validation ok and exits 0. The content of a page is then lost. The client refuses a PDF with this note, or with one about a malformed object or corrupt page content. A note such as metadata parse error or active content loses no page, so the client accepts it."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out7, the runs on t3.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, pages: trim, rotate, stamp add, pages insert, and nup exit 0 and do nothing useful for a page after the last one. The client reads the selection itself and refuses such a page."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "the runs with -p 9"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, permissions: encrypt --perm none gives the print permission (x804), as --perm print does. permissions set --perm none gives x000. The client calls both, then reads the bits back."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out4, the encrypt runs with each --perm, and permissions set"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, bookmarks: split along two bookmarks with one title writes both parts to one name, and the first part is lost. The client counts the parts and refuses."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out6, the split of dup.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, viewer preferences: a JSON file under the key viewerPreferences, as the help shows it, sets nothing, and an unknown name is ignored. The client takes the names out of that key and reads them back."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out3, viewerpref set with vp.json, and Part out4 with vp2.json"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, stamps: stamp update on a PDF without a stamp adds one. The client refuses it."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out1, the update that writes sr3.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Stamps and watermarks: pdfcpu writes both with one artifact mark in the page content. A stamp comes after the content and a watermark before it. The update and remove commands act on both kinds. The client reads the marks from extract --mode content."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out5"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, attachments: extract of an absent name exits 0 and writes nothing. The client lists the files first."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out2, extract with nope.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, create: a missing local image gives a PDF without the image, with exit 0 and no note. An image URL with --offline gives a note and exit 0. The client looks for each src of the JSON before the call."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out8, miss.json, and Part out4, url.json"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, forms: multifill ignores an unknown field of a CSV file and exits 0. The client compares each name with the form first, and reads each filled text field back."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out6, u.csv"
+
+[[facts]]
+kind = "inference"
+statement = "CSV commands: the source of pdfcpu 0.16.4, pkg/pdfcpu/form/fill.go, gives a CSV column named @img or @filename a special meaning, which can open an image or choose a file name. The client refuses each column whose name starts with @."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies, signatures: signatures validate exits 0 for a document that changed after its signature. The client reads the digest, the status, and the modified line, and answers PDFCPU_SIGNATURE_INVALID."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out7, tam.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Signature trust: --conf disable has no trusted certificate, and --offline has no revocation check. So a valid signature gets the status unknown. The provider promises only that the signed content did not change."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out4, sig.pdf"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: boxes list, images list, permissions list, pagelayout list, pagemode list, and signatures validate print only text. The client parses each one and answers RUNTIME for another shape. The provider reads keywords, properties, and attachments from info --json, and the outline from bookmarks export."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "the outputs of these commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Passwords: --opw-file and --upw-file read a password from a file. With both flags on one file, the owner and the user password each open the PDF. A change of protection needs both passwords when a user password exists."
+source = "sources/pdfcpu-runs.txt"
+revision = "0.16.4"
+read = "Part out7, the runs that start with both, and changeopw in Part out3"
+
+[[facts]]
+kind = "inference"
+statement = "Images: images update accepts only an image with the width and height of the old one, as the experiment below shows."
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider exposes no --unit, no --fonts, no merge append, sort, bookmark or optimize switches, no encrypt algorithm or key length, no RC4, no stats file, no layout for ndown, and no stdin or stdout streams. Sheets take PDF pages, not images. Password files work with info, decrypt, and the commands about protection. The hidden command dump is not in the help, so it is no job."
+source = "sources/pdfcpu-help.txt"
+revision = "0.16.4"
+read = "the flag lists"
+
+[[facts]]
+kind = "inference"
+statement = "Verification of a new PDF: Verify of sdk/pdf refuses the PDFs of pdfcpu, because pages sit in an object stream and stamped files hold another cross-reference shape. So the client checks the first and the last line, and pdfcpu validates the file and reads it back."
+
+[[experiments]]
+command = "pdfcpu validate damaged.pdf, one byte changed in obj 6"
+result = "exit 0; stderr: pdfcpu skipped: obj #6, then validation ok"
+
+[[experiments]]
+command = "pdfcpu images update img.pdf blue.png out.pdf 3, with an image of 30x20"
+result = "exit 1; stderr: replacement dimensions 30x20, want 20x10"
+
+[[experiments]]
+command = "pdfcpu stamp add --mode text -- T LAYOUT a.pdf out.pdf, with the layouts s:1, op:3, scale:-1 abs, pos:zz, points:x, col:zz, off:1, and rot:0, diag:1"
+result = "exit 1 each; stderr: ambiguous parameter prefix, illegal opacity, invalid scale factor, unknown position anchor, strconv.Atoi, invalid color constant, illegal position offset string, please specify rotation or diagonal"
+
+[[experiments]]
+command = "pdfcpu nup -- LAYOUT out.pdf 2 a.pdf, with the layouts bo:zz, ma:-1, or:zz, and dim:1, and pages insert with zz"
+result = "exit 1 each; stderr: please provide one of, Please provide a positive value, unknown nUp orientation, illegal dimension string, invalid page configuration string"
+
+[[experiments]]
+command = "pdfcpu validate T4.pdf of the pdfcpu test data"
+result = "exit 0; stderr: pdfcpu skipped: metadata parse error, then validation ok"
+
+[[experiments]]
+command = "pdfcpu watermark add --mode text -- DRAFT EMPTY HL1396.pdf out.pdf, of the pdfcpu test data"
+result = "exit 0, but no page holds the watermark. pdfcpu stamp add on the same file works. The client answers RUNTIME and writes nothing"
+
+[[experiments]]
+command = "pdfcpu keywords add i277.pdf out.pdf zz, on a sample without an Info dictionary"
+result = "exit 1; stderr: Info dictionary: missing. The output of pdfcpu optimize fails too. The file is a PDF 2.0. The client answers PDFCPU_UNSUPPORTED_PDF. The second message of that code, PDF 2.0 unsupported for this operation, comes from pkg/pdfcpu/errors.go of the source"
+
+[[experiments]]
+command = "pdfcpu form fill combobox.pdf same.json out.pdf, with the unchanged export of that sample form"
+result = "exit 1; stderr: fill form: no form fields affected"
+
+[[experiments]]
+command = "pdfcpu form lock combobox.pdf out.pdf, a sample form whose fields use an embedded font"
+result = "exit 1; stderr: font Roboto-Regular not available: unknown font. The built-in settings have only the 14 core fonts. The client answers PDFCPU_UNSUPPORTED_PDF"
+
+[[experiments]]
+command = "pdf.Verify of sdk/pdf on five new PDFs of pdfcpu"
+result = "page-tree object missing from xref, or XRef stream length mismatch"

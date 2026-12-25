@@ -1,0 +1,917 @@
+# English catalog for ncly pdfcpu.
+
+["pdfcpu.summary"]
+description = "One-line summary of the pdfcpu provider"
+other = "Inspect, edit, assemble, stamp, fill, and protect local PDF files with pdfcpu"
+
+["pdfcpu.command.info"]
+description = "Summary of pdfcpu info"
+other = "Show the pages, the size, the metadata, and the features of a PDF"
+
+["pdfcpu.command.validate"]
+description = "Summary of pdfcpu validate"
+other = "Check that a PDF follows the PDF standard"
+
+["pdfcpu.command.optimize"]
+description = "Summary of pdfcpu optimize"
+other = "Drop the redundant fonts and images of a PDF"
+
+["pdfcpu.command.merge"]
+description = "Summary of pdfcpu merge"
+other = "Join PDFs into one PDF"
+
+["pdfcpu.command.split"]
+description = "Summary of pdfcpu split"
+other = "Cut a PDF into several PDFs in a folder"
+
+["pdfcpu.command.trim"]
+description = "Summary of pdfcpu trim"
+other = "Keep only the selected pages of a PDF"
+
+["pdfcpu.command.collect"]
+description = "Summary of pdfcpu collect"
+other = "Put selected pages in a new sequence"
+
+["pdfcpu.command.pages"]
+description = "Summary of pdfcpu pages"
+other = "Insert or remove pages"
+
+["pdfcpu.command.pages_insert"]
+description = "Summary of pdfcpu pages insert"
+other = "Add a blank page before or after each selected page"
+
+["pdfcpu.command.pages_remove"]
+description = "Summary of pdfcpu pages remove"
+other = "Drop the selected pages of a PDF"
+
+["pdfcpu.command.rotate"]
+description = "Summary of pdfcpu rotate"
+other = "Turn pages clockwise"
+
+["pdfcpu.command.resize"]
+description = "Summary of pdfcpu resize"
+other = "Change the paper size of pages and scale their content"
+
+["pdfcpu.command.zoom"]
+description = "Summary of pdfcpu zoom"
+other = "Scale the content of pages and keep the paper size"
+
+["pdfcpu.command.crop"]
+description = "Summary of pdfcpu crop"
+other = "Set the visible part of pages"
+
+["pdfcpu.command.boxes"]
+description = "Summary of pdfcpu boxes"
+other = "List, set, or drop the page boundaries"
+
+["pdfcpu.command.boxes_list"]
+description = "Summary of pdfcpu boxes list"
+other = "List the boundaries and the rotation of each page"
+
+["pdfcpu.command.boxes_add"]
+description = "Summary of pdfcpu boxes add"
+other = "Set page boundaries, such as the trim box"
+
+["pdfcpu.command.boxes_remove"]
+description = "Summary of pdfcpu boxes remove"
+other = "Drop page boundaries"
+
+["pdfcpu.command.nup"]
+description = "Summary of pdfcpu nup"
+other = "Put several pages on each sheet to print less paper"
+
+["pdfcpu.command.grid"]
+description = "Summary of pdfcpu grid"
+other = "Put pages in a grid of rows and columns"
+
+["pdfcpu.command.booklet"]
+description = "Summary of pdfcpu booklet"
+other = "Arrange pages to print, fold, and bind a booklet"
+
+["pdfcpu.command.cut"]
+description = "Summary of pdfcpu cut"
+other = "Cut pages at given heights or widths"
+
+["pdfcpu.command.ndown"]
+description = "Summary of pdfcpu ndown"
+other = "Cut each page into equal parts"
+
+["pdfcpu.command.poster"]
+description = "Summary of pdfcpu poster"
+other = "Cut each page into tiles of a paper size"
+
+["pdfcpu.command.import"]
+description = "Summary of pdfcpu import"
+other = "Make a PDF of images, with one page per image"
+
+["pdfcpu.command.create"]
+description = "Summary of pdfcpu create"
+other = "Draw a PDF from a JSON description"
+
+["pdfcpu.command.stamp"]
+description = "Summary of pdfcpu stamp"
+other = "Add, change, or remove a stamp"
+
+["pdfcpu.command.stamp_add"]
+description = "Summary of pdfcpu stamp add"
+other = "Put a text, an image, or a PDF page over the content of pages"
+
+["pdfcpu.command.stamp_update"]
+description = "Summary of pdfcpu stamp update"
+other = "Replace every stamp and watermark by one new stamp"
+
+["pdfcpu.command.stamp_remove"]
+description = "Summary of pdfcpu stamp remove"
+other = "Drop every stamp and watermark of a PDF"
+
+["pdfcpu.command.watermark"]
+description = "Summary of pdfcpu watermark"
+other = "Add, change, or remove a watermark"
+
+["pdfcpu.command.watermark_add"]
+description = "Summary of pdfcpu watermark add"
+other = "Put a text, an image, or a PDF page behind the content of pages"
+
+["pdfcpu.command.watermark_update"]
+description = "Summary of pdfcpu watermark update"
+other = "Replace every stamp and watermark by one new watermark"
+
+["pdfcpu.command.watermark_remove"]
+description = "Summary of pdfcpu watermark remove"
+other = "Drop every stamp and watermark of a PDF"
+
+["pdfcpu.command.extract"]
+description = "Summary of pdfcpu extract"
+other = "Save the images, fonts, page content, pages, or metadata as files"
+
+["pdfcpu.command.images"]
+description = "Summary of pdfcpu images"
+other = "List or replace the images of a PDF"
+
+["pdfcpu.command.images_list"]
+description = "Summary of pdfcpu images list"
+other = "List the images of a PDF with their object numbers"
+
+["pdfcpu.command.images_update"]
+description = "Summary of pdfcpu images update"
+other = "Replace one image of a PDF"
+
+["pdfcpu.command.attachments"]
+description = "Summary of pdfcpu attachments"
+other = "List, add, remove, or save the files attached to a PDF"
+
+["pdfcpu.command.attachments_list"]
+description = "Summary of pdfcpu attachments list"
+other = "List the files attached to a PDF"
+
+["pdfcpu.command.attachments_add"]
+description = "Summary of pdfcpu attachments add"
+other = "Embed files in a new PDF"
+
+["pdfcpu.command.attachments_remove"]
+description = "Summary of pdfcpu attachments remove"
+other = "Drop embedded files in a new PDF"
+
+["pdfcpu.command.attachments_extract"]
+description = "Summary of pdfcpu attachments extract"
+other = "Save embedded files in a folder"
+
+["pdfcpu.command.portfolio"]
+description = "Summary of pdfcpu portfolio"
+other = "List, add, remove, or save the files of a PDF portfolio"
+
+["pdfcpu.command.portfolio_list"]
+description = "Summary of pdfcpu portfolio list"
+other = "List the files of a PDF portfolio"
+
+["pdfcpu.command.portfolio_add"]
+description = "Summary of pdfcpu portfolio add"
+other = "Embed files in a new PDF"
+
+["pdfcpu.command.portfolio_remove"]
+description = "Summary of pdfcpu portfolio remove"
+other = "Drop embedded files in a new PDF"
+
+["pdfcpu.command.portfolio_extract"]
+description = "Summary of pdfcpu portfolio extract"
+other = "Save embedded files in a folder"
+
+["pdfcpu.command.bookmarks"]
+description = "Summary of pdfcpu bookmarks"
+other = "List, save, load, or remove the outline of a PDF"
+
+["pdfcpu.command.bookmarks_list"]
+description = "Summary of pdfcpu bookmarks list"
+other = "List the outline of a PDF with its page numbers"
+
+["pdfcpu.command.bookmarks_export"]
+description = "Summary of pdfcpu bookmarks export"
+other = "Save the outline of a PDF as JSON"
+
+["pdfcpu.command.bookmarks_import"]
+description = "Summary of pdfcpu bookmarks import"
+other = "Write an outline from a JSON file into a new PDF"
+
+["pdfcpu.command.bookmarks_remove"]
+description = "Summary of pdfcpu bookmarks remove"
+other = "Drop the outline of a PDF"
+
+["pdfcpu.command.annotations"]
+description = "Summary of pdfcpu annotations"
+other = "List or remove annotations"
+
+["pdfcpu.command.annotations_list"]
+description = "Summary of pdfcpu annotations list"
+other = "List the annotations of each page"
+
+["pdfcpu.command.annotations_remove"]
+description = "Summary of pdfcpu annotations remove"
+other = "Drop annotations by type, object number, or ID"
+
+["pdfcpu.command.keywords"]
+description = "Summary of pdfcpu keywords"
+other = "List, add, or remove keywords"
+
+["pdfcpu.command.keywords_list"]
+description = "Summary of pdfcpu keywords list"
+other = "List the keywords of a PDF"
+
+["pdfcpu.command.keywords_add"]
+description = "Summary of pdfcpu keywords add"
+other = "Add keywords to a PDF"
+
+["pdfcpu.command.keywords_remove"]
+description = "Summary of pdfcpu keywords remove"
+other = "Drop keywords of a PDF"
+
+["pdfcpu.command.properties"]
+description = "Summary of pdfcpu properties"
+other = "List, add, or remove properties"
+
+["pdfcpu.command.properties_list"]
+description = "Summary of pdfcpu properties list"
+other = "List the properties of a PDF"
+
+["pdfcpu.command.properties_add"]
+description = "Summary of pdfcpu properties add"
+other = "Add properties to a PDF"
+
+["pdfcpu.command.properties_remove"]
+description = "Summary of pdfcpu properties remove"
+other = "Drop properties of a PDF"
+
+["pdfcpu.command.form"]
+description = "Summary of pdfcpu form"
+other = "List, save, fill, lock, reset, or remove form fields"
+
+["pdfcpu.command.form_list"]
+description = "Summary of pdfcpu form list"
+other = "List the fields of a form with their values"
+
+["pdfcpu.command.form_export"]
+description = "Summary of pdfcpu form export"
+other = "Save a form as JSON, ready to edit and fill"
+
+["pdfcpu.command.form_fill"]
+description = "Summary of pdfcpu form fill"
+other = "Fill a form from a JSON file"
+
+["pdfcpu.command.form_multifill"]
+description = "Summary of pdfcpu form multifill"
+other = "Fill a form once per record of a JSON or CSV file"
+
+["pdfcpu.command.form_lock"]
+description = "Summary of pdfcpu form lock"
+other = "Make form fields read-only"
+
+["pdfcpu.command.form_unlock"]
+description = "Summary of pdfcpu form unlock"
+other = "Make form fields editable"
+
+["pdfcpu.command.form_reset"]
+description = "Summary of pdfcpu form reset"
+other = "Give form fields their default values"
+
+["pdfcpu.command.form_remove"]
+description = "Summary of pdfcpu form remove"
+other = "Drop form fields"
+
+["pdfcpu.command.pagelayout"]
+description = "Summary of pdfcpu pagelayout"
+other = "Show, set, or drop the page layout that a reader uses at opening"
+
+["pdfcpu.command.pagelayout_list"]
+description = "Summary of pdfcpu pagelayout list"
+other = "Show the page layout of a PDF"
+
+["pdfcpu.command.pagelayout_set"]
+description = "Summary of pdfcpu pagelayout set"
+other = "Set the page layout of a PDF"
+
+["pdfcpu.command.pagelayout_reset"]
+description = "Summary of pdfcpu pagelayout reset"
+other = "Drop the page layout of a PDF"
+
+["pdfcpu.command.pagemode"]
+description = "Summary of pdfcpu pagemode"
+other = "Show, set, or drop the page mode that a reader uses at opening"
+
+["pdfcpu.command.pagemode_list"]
+description = "Summary of pdfcpu pagemode list"
+other = "Show the page mode of a PDF"
+
+["pdfcpu.command.pagemode_set"]
+description = "Summary of pdfcpu pagemode set"
+other = "Set the page mode of a PDF"
+
+["pdfcpu.command.pagemode_reset"]
+description = "Summary of pdfcpu pagemode reset"
+other = "Drop the page mode of a PDF"
+
+["pdfcpu.command.viewerpref"]
+description = "Summary of pdfcpu viewerpref"
+other = "Show, set, or drop the viewer preferences"
+
+["pdfcpu.command.viewerpref_list"]
+description = "Summary of pdfcpu viewerpref list"
+other = "Show the viewer preferences of a PDF"
+
+["pdfcpu.command.viewerpref_set"]
+description = "Summary of pdfcpu viewerpref set"
+other = "Set viewer preferences from a JSON file"
+
+["pdfcpu.command.viewerpref_reset"]
+description = "Summary of pdfcpu viewerpref reset"
+other = "Drop the viewer preferences of a PDF"
+
+["pdfcpu.command.encrypt"]
+description = "Summary of pdfcpu encrypt"
+other = "Protect a PDF with passwords and permissions"
+
+["pdfcpu.command.decrypt"]
+description = "Summary of pdfcpu decrypt"
+other = "Remove the protection of a PDF"
+
+["pdfcpu.command.changeupw"]
+description = "Summary of pdfcpu changeupw"
+other = "Change the user password of a protected PDF"
+
+["pdfcpu.command.changeopw"]
+description = "Summary of pdfcpu changeopw"
+other = "Change the owner password of a protected PDF"
+
+["pdfcpu.command.permissions"]
+description = "Summary of pdfcpu permissions"
+other = "Show or change the access permissions"
+
+["pdfcpu.command.permissions_list"]
+description = "Summary of pdfcpu permissions list"
+other = "Show what a PDF allows without the owner password"
+
+["pdfcpu.command.permissions_set"]
+description = "Summary of pdfcpu permissions set"
+other = "Change the access permissions of a protected PDF"
+
+["pdfcpu.command.signatures"]
+description = "Summary of pdfcpu signatures"
+other = "Check or remove digital signatures"
+
+["pdfcpu.command.signatures_validate"]
+description = "Summary of pdfcpu signatures validate"
+other = "Check offline that signed content did not change"
+
+["pdfcpu.command.signatures_remove"]
+description = "Summary of pdfcpu signatures remove"
+other = "Drop every digital signature of a PDF"
+
+["pdfcpu.arg.input"]
+description = "Help of an argument"
+other = "PDF to read"
+
+["pdfcpu.arg.output"]
+description = "Help of an argument"
+other = "New PDF to write"
+
+["pdfcpu.arg.inputs"]
+description = "Help of an argument"
+other = "PDFs to join, in order"
+
+["pdfcpu.arg.folder"]
+description = "Help of an argument"
+other = "Folder for the new files, which no file of the folder may match by name"
+
+["pdfcpu.arg.degrees"]
+description = "Help of an argument"
+other = "Clockwise turn in degrees, a multiple of 90 such as 90, 180, or 270"
+
+["pdfcpu.arg.layout_resize"]
+description = "Help of an argument"
+other = "New size, such as scale:2, form:A4, or dim:400 200 in points"
+
+["pdfcpu.arg.layout_zoom"]
+description = "Help of an argument"
+other = "Scale or margin, such as factor:.5 or hmargin:10"
+
+["pdfcpu.arg.layout_crop"]
+description = "Help of an argument"
+other = "Visible part, such as 20 for a margin in points, or [0 0 200 300]"
+
+["pdfcpu.arg.layout_boxes"]
+description = "Help of an argument"
+other = "Boundaries, such as trim:5 or crop:[10 10 200 200], bleed:trim"
+
+["pdfcpu.arg.layout_names"]
+description = "Help of an argument"
+other = "Boundaries to drop, separated by commas: crop, trim, bleed, art"
+
+["pdfcpu.arg.count"]
+description = "Help of an argument"
+other = "Parts per page or pages per sheet: 2, 3, 4, 8, 9, 12, or 16"
+
+["pdfcpu.arg.rows"]
+description = "Help of an argument"
+other = "Rows of the grid, from 1 to 100"
+
+["pdfcpu.arg.columns"]
+description = "Help of an argument"
+other = "Columns of the grid, from 1 to 100"
+
+["pdfcpu.arg.booklet"]
+description = "Help of an argument"
+other = "Pages per side of a sheet: 2, 4, 6, or 8"
+
+["pdfcpu.arg.layout_cut"]
+description = "Help of an argument"
+other = "Cuts as fractions of the page from its top left corner, such as hor:.5, ver:.25"
+
+["pdfcpu.arg.layout_poster"]
+description = "Help of an argument"
+other = "Tile size, such as form:A4 or dim:200 200, with an optional scale:2"
+
+["pdfcpu.arg.images"]
+description = "Help of an argument"
+other = "Images: JPEG, PNG, TIFF, or WebP"
+
+["pdfcpu.arg.description"]
+description = "Help of an argument"
+other = "JSON file that describes the pages"
+
+["pdfcpu.arg.new_image"]
+description = "Help of an argument"
+other = "New image: JPEG, PNG, TIFF, or WebP"
+
+["pdfcpu.arg.files"]
+description = "Help of an argument"
+other = "Files to embed"
+
+["pdfcpu.arg.names"]
+description = "Help of an argument"
+other = "Names of embedded files, or nothing for every file"
+
+["pdfcpu.arg.json_output"]
+description = "Help of an argument"
+other = "New JSON file to write"
+
+["pdfcpu.arg.outline"]
+description = "Help of an argument"
+other = "JSON file with the outline, as bookmarks export writes it"
+
+["pdfcpu.arg.filters"]
+description = "Help of an argument"
+other = "Types, object numbers, or IDs from annotations list, or nothing for every annotation"
+
+["pdfcpu.arg.keywords"]
+description = "Help of an argument"
+other = "Keywords to add, without a comma"
+
+["pdfcpu.arg.keywords_removed"]
+description = "Help of an argument"
+other = "Keywords to drop, or nothing for every keyword"
+
+["pdfcpu.arg.properties"]
+description = "Help of an argument"
+other = "Properties, such as Dept=Sales"
+
+["pdfcpu.arg.properties_removed"]
+description = "Help of an argument"
+other = "Names of properties to drop, or nothing for every property"
+
+["pdfcpu.arg.data"]
+description = "Help of an argument"
+other = "JSON file with the values, as form export writes it"
+
+["pdfcpu.arg.records"]
+description = "Help of an argument"
+other = "JSON or CSV file with one record per filled form"
+
+["pdfcpu.arg.fields"]
+description = "Help of an argument"
+other = "Names or IDs of fields, or nothing for every field"
+
+["pdfcpu.arg.fields_removed"]
+description = "Help of an argument"
+other = "Names or IDs of the fields to drop"
+
+["pdfcpu.arg.pagelayout"]
+description = "Help of an argument"
+other = "Page layout to use at opening"
+
+["pdfcpu.arg.pagemode"]
+description = "Help of an argument"
+other = "Panel or view to show at opening"
+
+["pdfcpu.arg.preferences"]
+description = "Help of an argument"
+other = "JSON file with preferences, such as HideToolbar and NumCopies"
+
+["pdfcpu.flag.password_file"]
+description = "Help of a flag"
+other = "File that holds the owner or the user password"
+
+["pdfcpu.flag.strict"]
+description = "Help of a flag"
+other = "Refuse common violations of the standard too"
+
+["pdfcpu.flag.force"]
+description = "Help of a flag"
+other = "Replace an existing output"
+
+["pdfcpu.flag.zip"]
+description = "Help of a flag"
+other = "Take one page of each of two PDFs in turn"
+
+["pdfcpu.flag.divider"]
+description = "Help of a flag"
+other = "Add a blank page between two PDFs"
+
+["pdfcpu.flag.span"]
+description = "Help of a flag"
+other = "Pages per part"
+
+["pdfcpu.flag.before"]
+description = "Help of a flag"
+other = "Start a new part before this page. Give it once per cut, in order"
+
+["pdfcpu.flag.bookmarks"]
+description = "Help of a flag"
+other = "Start a new part at each top bookmark"
+
+["pdfcpu.flag.pages_required"]
+description = "Help of a flag"
+other = "Pages to work on, such as 1,3-5,8-, even, or odd"
+
+["pdfcpu.flag.pages_sequence"]
+description = "Help of a flag"
+other = "Pages in their new order, such as 3,1,1,5-"
+
+["pdfcpu.flag.after"]
+description = "Help of a flag"
+other = "Insert after each selected page, not before"
+
+["pdfcpu.flag.layout_page"]
+description = "Help of a flag"
+other = "Size of the blank page, such as form:A5 or dim:200 300"
+
+["pdfcpu.flag.pages"]
+description = "Help of a flag"
+other = "Pages to work on, such as 1,3-5,8-, even, or odd. Without it, every page"
+
+["pdfcpu.flag.layout_sheet"]
+description = "Help of a flag"
+other = "Sheet, such as form:A4L, border:off, or margin:10"
+
+["pdfcpu.flag.layout_booklet"]
+description = "Help of a flag"
+other = "Sheet and binding, such as form:A4, btype:perfectbound, or guides:on"
+
+["pdfcpu.flag.layout_import"]
+description = "Help of a flag"
+other = "Page and place, such as form:A4, pos:c, or dpi:300"
+
+["pdfcpu.flag.text"]
+description = "Help of a flag"
+other = "Text to draw. %p is the page number and %P the number of pages"
+
+["pdfcpu.flag.image"]
+description = "Help of a flag"
+other = "Image to draw: JPEG, PNG, TIFF, or WebP"
+
+["pdfcpu.flag.pdf_mark"]
+description = "Help of a flag"
+other = "PDF whose first page to draw"
+
+["pdfcpu.flag.layout_mark"]
+description = "Help of a flag"
+other = "Place and look, such as pos:tr, rot:0, scale:.3 abs, op:.5"
+
+["pdfcpu.flag.mode"]
+description = "Help of a flag"
+other = "What to save"
+
+["pdfcpu.flag.object"]
+description = "Help of a flag"
+other = "Object number of the image, from images list"
+
+["pdfcpu.flag.replace"]
+description = "Help of a flag"
+other = "Replace the outline that the PDF already has"
+
+["pdfcpu.flag.merge"]
+description = "Help of a flag"
+other = "Write one PDF with every filled form"
+
+["pdfcpu.flag.all"]
+description = "Help of a flag"
+other = "Show the default values too"
+
+["pdfcpu.flag.owner_password_file"]
+description = "Help of a flag"
+other = "File that holds the owner password"
+
+["pdfcpu.flag.user_password_file"]
+description = "Help of a flag"
+other = "File that holds the user password. Without it, the PDF opens without a password"
+
+["pdfcpu.flag.permissions"]
+description = "Help of a flag"
+other = "What a reader allows without the owner password"
+
+["pdfcpu.flag.new_password_file"]
+description = "Help of a flag"
+other = "File that holds the new password"
+
+["pdfcpu.text.pdf"]
+description = "Line after a success"
+other = "Wrote {{.Output}}. Pages: {{.Pages}}. Size: {{.Size}}"
+
+["pdfcpu.text.pdf_plan"]
+description = "Line after a dry run"
+other = "Would write {{.Output}}. Pages: {{.Pages}}"
+
+["pdfcpu.text.json"]
+description = "Line after a success"
+other = "Wrote {{.Output}}. Size: {{.Size}}"
+
+["pdfcpu.text.json_plan"]
+description = "Line after a dry run"
+other = "Would write {{.Output}}"
+
+["pdfcpu.text.folder"]
+description = "Line after a success"
+other = "Wrote to {{.Folder}}. Files: {{.Files}}. Size: {{.Size}}{{.Names}}"
+
+["pdfcpu.text.folder_plan"]
+description = "Line after a dry run"
+other = "Would write to {{.Folder}}. Files: {{.Files}}{{.Names}}"
+
+["pdfcpu.text.items"]
+description = "List of what a PDF holds"
+other = "Found in {{.Input}}: {{.Total}}{{.Lines}}"
+
+["pdfcpu.text.info"]
+description = "Summary of a PDF"
+other = "{{.Input}}: PDF {{.Version}}. Pages: {{.Pages}}. Size in points: {{.Sizes}}. Title: {{.Title}}. Encrypted: {{.Encrypted}}"
+
+["pdfcpu.text.valid"]
+description = "Line for a valid PDF"
+other = "{{.Input}} is a valid PDF. Pages: {{.Pages}}"
+
+["pdfcpu.error.runtime"]
+description = "Error message"
+other = "pdfcpu did not give the expected result"
+
+["pdfcpu.hint.runtime"]
+description = "Fix of an error"
+other = "Nothing was written. Check the input with ncly pdfcpu validate, then try again"
+
+["pdfcpu.error.usage"]
+description = "Error message"
+other = "The call has an invalid value: {{.Path}}"
+
+["pdfcpu.error.file_not_found"]
+description = "Error message"
+other = "The file {{.Path}} does not exist"
+
+["pdfcpu.hint.file_not_found"]
+description = "Fix of an error"
+other = "Give the path of an existing file"
+
+["pdfcpu.error.permission_denied"]
+description = "Error message"
+other = "The system refuses access to {{.Path}}"
+
+["pdfcpu.hint.permission_denied"]
+description = "Fix of an error"
+other = "Change the permissions of the file or of its folder, or choose another path"
+
+["pdfcpu.error.invalid_pdf"]
+description = "Error message"
+other = "{{.Path}} is no complete PDF, or a part of it is damaged"
+
+["pdfcpu.hint.invalid_pdf"]
+description = "Fix of an error"
+other = "Get the file again, or repair it with ncly qpdf first"
+
+["pdfcpu.error.unsupported_pdf"]
+description = "Error message"
+other = "pdfcpu does not support this change for the kind of PDF of {{.Path}}"
+
+["pdfcpu.hint.unsupported_pdf"]
+description = "Fix of an error"
+other = "Leave this change out, or make it with ncly qpdf. A form field needs one of the 14 standard fonts. A PDF 2.0 without a metadata dictionary takes no keywords and no properties"
+
+["pdfcpu.error.invalid_data"]
+description = "Error message"
+other = "pdfcpu cannot use the content of {{.Path}}"
+
+["pdfcpu.hint.invalid_data"]
+description = "Fix of an error"
+other = "Compare the file with the format that ncly skill view pdfcpu names, then correct it"
+
+["pdfcpu.error.invalid_layout"]
+description = "Error message"
+other = "pdfcpu does not accept the layout for {{.Path}}"
+
+["pdfcpu.hint.invalid_layout"]
+description = "Fix of an error"
+other = "Correct the layout. The help of the argument gives examples"
+
+["pdfcpu.error.page_not_found"]
+description = "Error message"
+other = "The PDF does not have the page of {{.Path}}"
+
+["pdfcpu.hint.page_not_found"]
+description = "Fix of an error"
+other = "Read the number of pages with ncly pdfcpu info, then choose pages up to the last one"
+
+["pdfcpu.error.password_required"]
+description = "Error message"
+other = "{{.Path}} needs a password"
+
+["pdfcpu.hint.password_required"]
+description = "Fix of an error"
+other = "Write the password in a private file and pass its flag, or run ncly pdfcpu decrypt first"
+
+["pdfcpu.error.password_wrong"]
+description = "Error message"
+other = "A password does not open {{.Path}}"
+
+["pdfcpu.hint.password_wrong"]
+description = "Fix of an error"
+other = "Check the owner and the user password files. A PDF with a user password needs both to change its protection"
+
+["pdfcpu.error.not_encrypted"]
+description = "Error message"
+other = "{{.Path}} has no protection"
+
+["pdfcpu.hint.not_encrypted"]
+description = "Fix of an error"
+other = "Protect it first with ncly pdfcpu encrypt, or use it as it is"
+
+["pdfcpu.error.already_encrypted"]
+description = "Error message"
+other = "{{.Path}} is already protected"
+
+["pdfcpu.hint.already_encrypted"]
+description = "Fix of an error"
+other = "Remove the protection first with ncly pdfcpu decrypt"
+
+["pdfcpu.error.nothing_found"]
+description = "Error message"
+other = "{{.Path}} holds nothing that this command can change or save"
+
+["pdfcpu.hint.nothing_found"]
+description = "Fix of an error"
+other = "Look at the content first with ncly pdfcpu info or the list command. A form that already has these values does not change"
+
+["pdfcpu.error.item_not_found"]
+description = "Error message"
+other = "The PDF does not have the item {{.Path}}"
+
+["pdfcpu.hint.item_not_found"]
+description = "Fix of an error"
+other = "Copy the exact name or number from the list command"
+
+["pdfcpu.error.item_exists"]
+description = "Error message"
+other = "This would repeat a name or an outline: {{.Path}}"
+
+["pdfcpu.hint.item_exists"]
+description = "Fix of an error"
+other = "Rename the file or the bookmark, or pass --replace to replace an outline"
+
+["pdfcpu.error.network_resource"]
+description = "Error message"
+other = "The description needs an image from the network: {{.Path}}"
+
+["pdfcpu.hint.network_resource"]
+description = "Fix of an error"
+other = "Download the image first, then give its local path"
+
+["pdfcpu.error.signature_invalid"]
+description = "Error message"
+other = "A signature of {{.Path}} does not match the content"
+
+["pdfcpu.hint.signature_invalid"]
+description = "Fix of an error"
+other = "Do not trust the document. Ask the signer for the original file"
+
+["pdfcpu.error.output_exists"]
+description = "Error message"
+other = "{{.Path}} already exists"
+
+["pdfcpu.hint.output_exists"]
+description = "Fix of an error"
+other = "Choose an empty or a new folder, because this command replaces no file"
+
+["pdfcpu.error.output_conflict"]
+description = "Error message"
+other = "Another program changed {{.Path}} during the work"
+
+["pdfcpu.hint.output_conflict"]
+description = "Fix of an error"
+other = "Look at the file, then run the command again"
+
+["pdfcpu.hint.input"]
+description = "Fix of an invalid value"
+other = "Give the path of a regular file"
+
+["pdfcpu.hint.output"]
+description = "Fix of an invalid value"
+other = "Give a new file name in an existing folder, different from each input"
+
+["pdfcpu.hint.folder"]
+description = "Fix of an invalid value"
+other = "Give a folder whose parent folder exists"
+
+["pdfcpu.hint.pages"]
+description = "Fix of an invalid value"
+other = "Give pages such as 1,3-5,8-, even, or odd"
+
+["pdfcpu.hint.all_pages"]
+description = "Fix of an invalid value"
+other = "Keep at least one page"
+
+["pdfcpu.hint.degrees"]
+description = "Fix of an invalid value"
+other = "Give a multiple of 90 that is not a full turn, such as 90, 180, or 270"
+
+["pdfcpu.hint.nup"]
+description = "Fix of an invalid value"
+other = "Give 2, 3, 4, 8, 9, 12, or 16"
+
+["pdfcpu.hint.booklet"]
+description = "Fix of an invalid value"
+other = "Give 2, 4, 6, or 8"
+
+["pdfcpu.hint.grid"]
+description = "Fix of an invalid value"
+other = "Give numbers from 1 to 100"
+
+["pdfcpu.hint.span"]
+description = "Fix of an invalid value"
+other = "Give 1 or more pages per part"
+
+["pdfcpu.hint.before"]
+description = "Fix of an invalid value"
+other = "Give page numbers from 2 up, each larger than the one before"
+
+["pdfcpu.hint.meta_pages"]
+description = "Fix of an invalid value"
+other = "Metadata belongs to the whole PDF. Leave out --pages"
+
+["pdfcpu.hint.image"]
+description = "Fix of an invalid value"
+other = "Give an image whose name ends with .jpg, .jpeg, .png, .tif, .tiff, or .webp"
+
+["pdfcpu.hint.image_size"]
+description = "Fix of an invalid value"
+other = "Give an image with the same width and height in pixels, as images list shows them"
+
+["pdfcpu.hint.text"]
+description = "Fix of an invalid value"
+other = "Give a text that is not empty"
+
+["pdfcpu.hint.comma"]
+description = "Fix of an invalid value"
+other = "Rename the file without a comma and without a star"
+
+["pdfcpu.hint.keyword"]
+description = "Fix of an invalid value"
+other = "Give keywords without a comma, a semicolon, or a space at an end"
+
+["pdfcpu.hint.property"]
+description = "Fix of an invalid value"
+other = "Give a name and a value, such as Dept=Sales"
+
+["pdfcpu.hint.records"]
+description = "Fix of an invalid value"
+other = "Give a file that ends with .json or .csv"
+
+["pdfcpu.hint.merge"]
+description = "Fix of an invalid value"
+other = "Give at least two PDFs, and exactly two with --zip"
+
+["pdfcpu.hint.password"]
+description = "Fix of an invalid value"
+other = "Write a password that is not empty on the first line of the file"

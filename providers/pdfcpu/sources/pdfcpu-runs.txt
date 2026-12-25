@@ -1,0 +1,2490 @@
+Runs of pdfcpu 0.16.4 in one throwaway container on 2026-12-25, with an empty stdin.
+Each line that starts with "$" gives the arguments after: pdfcpu --conf disable --offline
+A line that starts with "E| " is stderr, and "-> N" is the exit code.
+
+## Part out1
+$ create page.json a.pdf
+E| writing a.pdf...
+-> 0
+$ create form.json form.pdf
+E| writing form.pdf...
+-> 0
+$ import img.pdf red.png
+E| writing img.pdf...
+-> 0
+$ info --json a.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:30 UTC"
+	},
+	"infos": [
+		{
+			"source": "a.pdf",
+			"version": "1.7",
+			"pageCount": 3,
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				}
+			],
+			"title": "",
+			"author": "",
+			"subject": "",
+			"producer": "pdfcpu 0.16.4",
+			"creator": "",
+			"creationDate": "D:20261225211530+00'00'",
+			"modificationDate": "D:20261225211530+00'00'",
+			"keywords": null,
+			"properties": {},
+			"tagged": false,
+			"hybrid": false,
+			"linearized": false,
+			"usingXRefStreams": true,
+			"usingObjectStreams": true,
+			"watermarked": false,
+			"thumbnails": false,
+			"form": false,
+			"signatures": false,
+			"appendOnly": false,
+			"bookmarks": false,
+			"names": false,
+			"encrypted": false,
+			"permissions": 0,
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ info a.pdf
+a.pdf:
+              Source: a.pdf
+         PDF version: 1.7
+          Page count: 3
+          Page sizes: 420.00 x 595.00 points
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+               Title: 
+              Author: 
+             Subject: 
+        PDF Producer: pdfcpu 0.16.4
+     Content creator: 
+       Creation date: D:20261225211530+00'00'
+   Modification date: D:20261225211530+00'00'
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              Tagged: No
+              Hybrid: No
+          Linearized: No
+  Using XRef streams: Yes
+Using object streams: Yes
+         Watermarked: No
+          Thumbnails: No
+          Signatures: No
+            Outlines: No
+               Names: No
+                Form: No
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           Encrypted: No
+         Permissions: Full access
+E| info: using relaxed validation
+-> 0
+$ validate a.pdf
+E| validating(mode=relaxed) a.pdf ...
+E| validation ok
+-> 0
+$ validate --mode strict a.pdf
+E| validating(mode=strict) a.pdf ...
+E| validation ok
+-> 0
+$ optimize a.pdf opt.pdf
+E| optimizing...
+E| writing opt.pdf...
+-> 0
+$ merge m.pdf a.pdf form.pdf
+E| writing m.pdf...
+E| creating bookmarks...
+E| a.pdf
+E| form.pdf
+-> 0
+$ merge --mode zip z.pdf a.pdf form.pdf
+E| writing z.pdf...
+-> 0
+$ trim -p 1-2 a.pdf t.pdf
+E| writing t.pdf...
+-> 0
+$ collect -p 3,1,1 a.pdf c.pdf
+E| writing c.pdf...
+-> 0
+$ pages insert -p 1 a.pdf pi.pdf
+E| writing pi.pdf...
+-> 0
+$ pages remove -p 2 a.pdf pr.pdf
+E| writing pr.pdf...
+-> 0
+$ rotate a.pdf 90 rot.pdf
+E| writing rot.pdf...
+-> 0
+$ rotate a.pdf 45 rot2.pdf
+E| rotation must be a multiple of 90: 45
+-> 1
+$ resize scale:2 a.pdf rs.pdf
+E| resizing a.pdf
+E| writing rs.pdf...
+-> 0
+$ zoom factor:.5 a.pdf zo.pdf
+E| zooming a.pdf
+E| writing zo.pdf...
+-> 0
+$ crop 10 a.pdf cr.pdf
+E| cropping a.pdf
+E| writing cr.pdf...
+-> 0
+$ boxes list cr.pdf
+Page 1: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 
+   TrimBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+  BleedBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+    ArtBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+
+Page 2: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 
+   TrimBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+  BleedBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+    ArtBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+
+Page 3: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 
+   TrimBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+  BleedBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+    ArtBox (points) (10.00, 10.00, 410.00, 585.00) w=400.00 h=575.00 ar=0.70 (default)
+
+E| listing mediaBox, cropBox, trimBox, bleedBox, artBox for cr.pdf
+-> 0
+$ boxes add trim:5 a.pdf ba.pdf
+E| adding trimBox for a.pdf
+E| writing ba.pdf...
+-> 0
+$ boxes list ba.pdf
+Page 1: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+Page 2: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+Page 3: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+E| listing mediaBox, cropBox, trimBox, bleedBox, artBox for ba.pdf
+-> 0
+$ boxes list trim ba.pdf
+Page 1: rot=+0 orientation:portrait
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+
+Page 2: rot=+0 orientation:portrait
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+
+Page 3: rot=+0 orientation:portrait
+   TrimBox (points) (5.00, 5.00, 415.00, 590.00) w=410.00 h=585.00 ar=0.70 
+
+E| listing trimBox for ba.pdf
+-> 0
+$ boxes remove trim ba.pdf br.pdf
+E| removing trimBox for ba.pdf
+E| writing br.pdf...
+-> 0
+$ boxes list br.pdf
+Page 1: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+Page 2: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+Page 3: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   CropBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+   TrimBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+  BleedBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+    ArtBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 (default)
+
+E| listing mediaBox, cropBox, trimBox, bleedBox, artBox for br.pdf
+-> 0
+$ nup nu.pdf 4 a.pdf
+E| writing nu.pdf...
+-> 0
+$ nup form:A4 nu2.pdf 4 red.png
+E| writing nu2.pdf...
+-> 0
+$ grid gr.pdf 1 3 a.pdf
+E| writing gr.pdf...
+-> 0
+$ booklet formsize:A4 bo.pdf 2 a.pdf
+E| writing bo.pdf...
+-> 0
+$ split a.pdf d1
+E| splitting a.pdf to d1/...
+-> 0
+$ cut hor:.5 a.pdf d2
+E| cutting a.pdf into d2/ ...
+-> 0
+$ ndown 2 a.pdf d3
+E| ndown a.pdf into d3/ ...
+-> 0
+$ poster f:A6 a.pdf d4
+E| creating poster pages from a.pdf into d4/ ...
+-> 0
+$ poster f:A6 a.pdf d4
+E| poster: check output: refusing to write to non-empty directory: d4
+E| Use --force to write anyway.
+-> 1
+d1:
+a_1.pdf
+a_2.pdf
+a_3.pdf
+
+d2:
+a_page_1.pdf
+a_page_2.pdf
+a_page_3.pdf
+
+d3:
+a_page_1.pdf
+a_page_2.pdf
+a_page_3.pdf
+
+d4:
+a_page_1.pdf
+a_page_2.pdf
+a_page_3.pdf
+$ stamp add -m text Hello pos:c a.pdf st.pdf
+E| writing st.pdf...
+-> 0
+$ stamp update -m text Bye pos:c st.pdf su.pdf
+E| writing su.pdf...
+-> 0
+$ stamp remove su.pdf sr.pdf
+E| writing sr.pdf...
+-> 0
+$ stamp remove a.pdf sr2.pdf
+E| writing sr2.pdf...
+E| remove watermarks: apply: locate optional content groups: no watermarks found
+-> 1
+$ stamp update Bye pos:c a.pdf sr3.pdf
+E| writing sr3.pdf...
+-> 0
+$ watermark add -m image red.png pos:c a.pdf wm.pdf
+E| writing wm.pdf...
+-> 0
+$ watermark update -m pdf a.pdf:1 pos:c wm.pdf wu.pdf
+E| writing wu.pdf...
+-> 0
+$ watermark remove wu.pdf wr.pdf
+E| writing wr.pdf...
+-> 0
+$ watermark remove a.pdf wr2.pdf
+E| writing wr2.pdf...
+E| remove watermarks: apply: locate optional content groups: no watermarks found
+-> 1
+$ extract -m image img.pdf d5
+E| extracting images from img.pdf into d5/ ...
+-> 0
+$ extract -m font a.pdf d6
+E| extracting fonts from a.pdf into d6/ ...
+-> 0
+$ extract -m content a.pdf d6
+E| extracting content from a.pdf into d6/ ...
+-> 0
+$ extract -m page a.pdf d7
+E| extracting pages from a.pdf into d7/ ...
+-> 0
+$ extract -m meta a.pdf d8
+E| extracting metadata from a.pdf into d8/ ...
+-> 0
+d5:
+img_1_Im0.png
+
+d6:
+a_Content_page_1.txt
+a_Content_page_2.txt
+a_Content_page_3.txt
+
+d7:
+a_page_1.pdf
+a_page_2.pdf
+a_page_3.pdf
+
+d8:
+$ images list img.pdf
+
+img.pdf:
+1 images available (17)
+Page │ Obj# │ Id  │ Type  SoftMask ImgMask │ Width │ Height │ ColorSpace Comp bpc Interp │ Size │ Filters
+━━━━━┿━━━━━━┿━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━┿━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━┿━━━━━━━━━━━━
+   1 │    3 │ Im0 │ image                  │    20 │     10 │  DeviceRGB    3   8    *   │   17 │ FlateDecode
+E| pages: all
+-> 0
+$ images list a.pdf
+
+a.pdf:
+0 images available
+E| pages: all
+-> 0
+$ images update img.pdf blue.png iu.pdf 1
+E| writing iu.pdf...
+E| update images: replace image object: image obj#1: missing optimization entry
+-> 1
+$ images update img.pdf blue.png iu2.pdf 1 Im0
+E| writing iu2.pdf...
+-> 0
+
+## Part out2
+$ attachments add at.pdf note.txt, my, desc page.json
+E| writing at.pdf...
+E| adding note.txt
+E| adding page.json
+-> 0
+$ attachments list at.pdf
+note.txt ( my, desc)
+page.json
+-> 0
+$ attachments add at.pdf note.txt
+E| writing at.pdf...
+E| adding note.txt
+-> 0
+$ attachments list at.pdf
+note.txt
+note.txt ( my, desc)
+page.json
+-> 0
+$ attachments extract at.pdf x1
+E| extracting attachments from at.pdf into x1/ ...
+-> 0
+note.txt
+note.txt_
+page.json
+$ attachments extract at.pdf x2 nope.txt
+E| extracting attachments from at.pdf into x2/ ...
+E| attachment nope.txt not found
+-> 0
+$ attachments remove at.pdf nope.txt
+E| writing at.pdf...
+E| removing nope.txt
+E| attachment nope.txt not found
+E| remove attachments: no attachment removed
+-> 1
+$ attachments remove at.pdf note.txt
+E| writing at.pdf...
+E| removing note.txt
+-> 0
+$ attachments list at.pdf
+note.txt
+page.json
+-> 0
+$ attachments remove at.pdf
+E| writing at.pdf...
+E| removing all attachments
+-> 0
+$ attachments list at.pdf
+-> 0
+$ attachments remove at.pdf
+E| writing at.pdf...
+E| remove attachments: no attachment removed
+-> 1
+$ portfolio add po.pdf note.txt
+E| writing po.pdf...
+E| adding note.txt
+-> 0
+$ portfolio list po.pdf
+note.txt
+-> 0
+$ attachments list po.pdf
+note.txt
+-> 0
+$ portfolio extract po.pdf x3
+E| extracting attachments from po.pdf into x3/ ...
+-> 0
+note.txt
+$ portfolio remove po.pdf note.txt
+E| writing po.pdf...
+E| removing note.txt
+-> 0
+$ portfolio list po.pdf
+-> 0
+$ bookmarks import a.pdf bm.json b.pdf
+E| writing b.pdf...
+-> 0
+$ bookmarks list b.pdf
+Start
+End
+    Sub
+-> 0
+$ bookmarks export b.pdf b.json
+E| writing b.json...
+-> 0
+{
+	"header": {
+		"source": "b.pdf",
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:42 UTC",
+		"producer": "pdfcpu 0.16.4"
+	},
+	"bookmarks": [
+		{
+			"title": "Start",
+			"page": 1
+		},
+		{
+			"title": "End",
+			"page": 3,
+			"kids": [
+				{
+					"title": "Sub",
+					"page": 3
+				}
+			]
+		}
+	]
+}$ bookmarks import b.pdf bm.json b2.pdf
+E| writing b2.pdf...
+E| import bookmarks: existing bookmarks
+-> 1
+$ bookmarks import --replace b.pdf bm.json b3.pdf
+E| writing b3.pdf...
+-> 0
+$ bookmarks remove b.pdf b4.pdf
+E| writing b4.pdf...
+-> 0
+$ bookmarks list a.pdf
+no bookmarks available
+-> 0
+$ bookmarks export a.pdf a.json
+E| writing a.json...
+E| export bookmarks: a.pdf: no bookmarks available
+-> 1
+$ bookmarks remove a.pdf b5.pdf
+E| writing b5.pdf...
+E| remove bookmarks: no bookmarks available
+-> 1
+$ split -m bookmark b.pdf x4
+E| splitting b.pdf to x4/...
+-> 0
+End.pdf
+Start.pdf
+$ split -m page a.pdf x5 2
+E| splitting a.pdf to x5/...
+-> 0
+a_1.pdf
+a_2-3.pdf
+$ split a.pdf x6 2
+E| splitting a.pdf to x6/...
+-> 0
+a_1-2.pdf
+a_3.pdf
+$ annotations list a.pdf
+0 annotations available
+-> 0
+$ annotations list form.pdf
+3 annotations available
+
+Page 1:
+
+  Widget:
+     Obj# │ Id │ Rect                 │ Content
+━━━━━━━━━━┿━━━━┿━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━
+       13 │    │ ( 50, 500, 200, 514) │ 
+       14 │    │ ( 50, 450, 200, 464) │ 
+       15 │    │ ( 50, 400,  62, 412) │ 
+-> 0
+$ annotations list --json form.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:42 UTC"
+	},
+	"annotations": {
+		"1": [
+			{
+				"type": "Widget",
+				"objNr": 13,
+				"rect": [
+					50,
+					500,
+					200,
+					514.4
+				],
+				"content": null
+			},
+			{
+				"type": "Widget",
+				"objNr": 14,
+				"rect": [
+					50,
+					450,
+					200,
+					464.4
+				],
+				"content": null
+			},
+			{
+				"type": "Widget",
+				"objNr": 15,
+				"rect": [
+					50,
+					400,
+					62,
+					412
+				],
+				"content": null
+			}
+		]
+	}
+}
+-> 0
+$ annotations remove form.pdf an.pdf
+E| writing an.pdf...
+E| removing all annotations for selected pages!
+-> 0
+$ annotations list an.pdf
+0 annotations available
+-> 0
+$ annotations remove a.pdf an2.pdf
+E| writing an2.pdf...
+E| removing all annotations for selected pages!
+E| no annotation removed
+-> 1
+$ keywords add a.pdf k.pdf one two words
+E| writing k.pdf...
+-> 0
+$ keywords list k.pdf
+one
+two words
+-> 0
+$ keywords remove k.pdf k2.pdf one
+E| writing k2.pdf...
+-> 0
+$ keywords list k2.pdf
+two words
+-> 0
+$ keywords remove k.pdf k3.pdf nope
+E| writing k3.pdf...
+E| remove keywords: no keyword removed
+-> 1
+$ keywords remove a.pdf k4.pdf
+E| writing k4.pdf...
+E| remove keywords: no keyword removed
+-> 1
+$ keywords list a.pdf
+-> 0
+$ properties add a.pdf p.pdf Dept = R&D Title=Hey
+E| writing p.pdf...
+-> 0
+$ properties list p.pdf
+Dept = R&D
+-> 0
+$ properties remove p.pdf p2.pdf Dept
+E| writing p2.pdf...
+-> 0
+$ properties list p2.pdf
+-> 0
+$ properties remove p.pdf p3.pdf nope
+E| writing p3.pdf...
+E| remove properties: no property removed
+-> 1
+$ properties remove a.pdf p4.pdf
+E| writing p4.pdf...
+E| remove properties: no property removed
+-> 1
+$ properties list a.pdf
+-> 0
+$ properties add a.pdf p5.pdf novalue
+E| keyValuePair = 'key = value'
+-> 1
+
+## Part out3
+$ form list form.pdf
+
+form.pdf:
+
+Pg L Field     │ Id  │ Name  │ AltName    │ Default │ Value 
+━━━━━━━━━━━━━━━┿━━━━━┿━━━━━━━┿━━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━
+1    Textfield │ 13  │ first │ First name │ Ada     │ Ada   
+     Textfield │ 14  │ last  │ Last name  │         │       
+     CheckBox  │ 15  │ ok    │ ok         │         │       
+-> 0
+$ form list --json form.pdf
+{
+	"header": {
+		"source": "form.pdf",
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC",
+		"producer": "pdfcpu 0.16.4"
+	},
+	"forms": [
+		{
+			"textfield": [
+				{
+					"pages": [
+						1
+					],
+					"id": "13",
+					"name": "first",
+					"altname": "First name",
+					"default": "Ada",
+					"value": "Ada",
+					"multiline": false,
+					"locked": false
+				},
+				{
+					"pages": [
+						1
+					],
+					"id": "14",
+					"name": "last",
+					"altname": "Last name",
+					"value": "",
+					"multiline": false,
+					"locked": false
+				}
+			],
+			"checkbox": [
+				{
+					"pages": [
+						1
+					],
+					"id": "15",
+					"name": "ok",
+					"altname": "ok",
+					"default": false,
+					"value": false,
+					"locked": false
+				}
+			]
+		}
+	]
+}
+-> 0
+$ form list a.pdf
+E| list form fields: collect fields: AcroForm Fields: no form available
+-> 1
+$ form export form.pdf f.json
+E| writing f.json...
+-> 0
+$ form export a.pdf f2.json
+E| writing f2.json...
+E| export form: collect data: AcroForm Fields: no form available
+-> 1
+$ form fill form.pdf fill.json ff.pdf
+E| filling...
+E| writing ff.pdf...
+-> 0
+$ form list ff.pdf
+
+ff.pdf:
+
+Pg L Field     │ Id  │ Name  │ AltName    │ Default │ Value 
+━━━━━━━━━━━━━━━┿━━━━━┿━━━━━━━┿━━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━
+1    Textfield │ 13  │ first │ First name │ Ada     │ Ada   
+     Textfield │ 14  │ last  │ Last name  │         │ Bob   
+     CheckBox  │ 15  │ ok    │ ok         │         │       
+-> 0
+$ form multifill form.pdf d.csv m1
+E| filling multiple forms via form.pdf based on CSV data from d.csv into m1/form.pdf ...
+-> 0
+form_01.pdf
+form_02.pdf
+$ form multifill -m merge form.pdf d.csv m2
+E| filling multiple forms via form.pdf based on CSV data from d.csv into m2/form.pdf ...
+-> 0
+form.pdf
+$ form multifill form.pdf fill.json m3
+E| filling multiple forms via form.pdf based on JSON data from fill.json into m3/form.pdf ...
+-> 0
+form_01.pdf
+$ form lock form.pdf fl.pdf
+E| writing fl.pdf...
+-> 0
+$ form list fl.pdf
+
+fl.pdf:
+
+Pg L Field     │ Id  │ Name  │ AltName    │ Default │ Value 
+━━━━━━━━━━━━━━━┿━━━━━┿━━━━━━━┿━━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━
+1  * Textfield │ 13  │ first │ First name │ Ada     │ Ada   
+   * Textfield │ 14  │ last  │ Last name  │         │       
+   * CheckBox  │ 15  │ ok    │ ok         │         │       
+-> 0
+$ form lock form.pdf fl2.pdf first
+E| writing fl2.pdf...
+-> 0
+$ form unlock fl.pdf fu.pdf
+E| writing fu.pdf...
+-> 0
+$ form reset ff.pdf fr.pdf
+E| writing fr.pdf...
+-> 0
+$ form list fr.pdf
+
+fr.pdf:
+
+Pg L Field     │ Id  │ Name  │ AltName    │ Default │ Value 
+━━━━━━━━━━━━━━━┿━━━━━┿━━━━━━━┿━━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━
+1    Textfield │ 13  │ first │ First name │ Ada     │ Ada   
+     Textfield │ 14  │ last  │ Last name  │         │       
+     CheckBox  │ 15  │ ok    │ ok         │         │       
+-> 0
+$ form remove form.pdf fm.pdf first
+E| writing fm.pdf...
+-> 0
+$ form list fm.pdf
+
+fm.pdf:
+
+Pg L Field     │ Id  │ Name │ AltName   
+━━━━━━━━━━━━━━━┿━━━━━┿━━━━━━┿━━━━━━━━━━━
+1    Textfield │ 14  │ last │ Last name 
+     CheckBox  │ 15  │ ok   │ ok        
+-> 0
+$ form remove form.pdf fm2.pdf nope
+E| writing fm2.pdf...
+E| unable to resolve field id/name: nope
+E| remove form fields: no form fields affected
+-> 1
+$ form lock a.pdf fl3.pdf
+E| writing fl3.pdf...
+E| lock form fields: update fields: AcroForm Fields: no form available
+-> 1
+$ form lock form.pdf fl4.pdf nope
+E| writing fl4.pdf...
+E| lock form fields: no form fields affected
+-> 1
+$ form fill a.pdf fill.json fx.pdf
+E| filling...
+E| writing fx.pdf...
+E| fill form: fill fields: AcroForm Fields: no form available
+-> 1
+$ form reset form.pdf fr4.pdf nope
+E| writing fr4.pdf...
+E| reset form fields: no form fields affected
+-> 1
+$ form unlock form.pdf fr5.pdf
+E| writing fr5.pdf...
+-> 0
+$ pagelayout list a.pdf
+No page layout set, PDF viewers will default to "SinglePage"
+-> 0
+$ pagelayout set a.pdf TwoPageLeft l.pdf
+E| writing l.pdf...
+-> 0
+$ pagelayout list l.pdf
+TwoPageLeft
+-> 0
+$ pagelayout reset l.pdf l2.pdf
+E| writing l2.pdf...
+-> 0
+$ pagelayout list l2.pdf
+No page layout set, PDF viewers will default to "SinglePage"
+-> 0
+$ pagelayout set a.pdf Bad l3.pdf
+E| invalid page layout, use one of: SinglePage, OneColumn, TwoColumnLeft, TwoColumnRight, TwoPageLeft, TwoPageRight
+-> 1
+$ pagelayout reset a.pdf l4.pdf
+E| writing l4.pdf...
+-> 0
+$ pagemode list a.pdf
+No page mode set, PDF viewers will default to "UseNone"
+-> 0
+$ pagemode set a.pdf UseThumbs g.pdf
+E| writing g.pdf...
+-> 0
+$ pagemode list g.pdf
+UseThumbs
+-> 0
+$ pagemode reset g.pdf g2.pdf
+E| writing g2.pdf...
+-> 0
+$ pagemode list g2.pdf
+No page mode set, PDF viewers will default to "UseNone"
+-> 0
+$ viewerpref list a.pdf
+No viewer preferences available.
+-> 0
+$ viewerpref set a.pdf vp.json v.pdf
+E| writing v.pdf...
+-> 0
+$ viewerpref list v.pdf
+No viewer preferences available.
+-> 0
+$ viewerpref list --json v.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"viewerPreferences": {}
+}
+-> 0
+$ viewerpref list --all --json v.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"viewerPreferences": {
+		"hideToolbar": false,
+		"hideMenubar": false,
+		"hideWindowUI": false,
+		"fitWindow": false,
+		"centerWindow": false,
+		"displayDocTitle": false,
+		"nonFullScreenPageMode": "UseNone",
+		"direction": "L2R",
+		"viewArea": "CropBox",
+		"viewClip": "CropBox",
+		"printArea": "CropBox",
+		"printClip": "CropBox",
+		"printScaling": "AppDefault",
+		"numCopies": 1
+	}
+}
+-> 0
+$ viewerpref list --json a.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"viewerPreferences": null
+}
+-> 0
+$ viewerpref reset v.pdf v2.pdf
+E| writing v2.pdf...
+-> 0
+$ viewerpref list v2.pdf
+No viewer preferences available.
+-> 0
+$ encrypt --opw-file own.txt --upw-file usr.txt a.pdf e.pdf
+E| writing e.pdf...
+E| using AES-256
+-> 0
+$ encrypt --opw-file own.txt e.pdf ee.pdf
+E| writing ee.pdf...
+E| encrypt: prepare PDF context: read context: encryption status: this file is encrypted
+-> 1
+$ info --json e.pdf
+E| info: using relaxed validation
+E| info: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ info --json --upw-file usr.txt e.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"infos": [
+		{
+			"source": "e.pdf",
+			"version": "1.7",
+			"pageCount": 3,
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				}
+			],
+			"title": "",
+			"author": "",
+			"subject": "",
+			"producer": "pdfcpu 0.16.4",
+			"creator": "",
+			"creationDate": "D:20261225211556+00'00'",
+			"modificationDate": "D:20261225211556+00'00'",
+			"keywords": null,
+			"properties": {},
+			"tagged": false,
+			"hybrid": false,
+			"linearized": false,
+			"usingXRefStreams": true,
+			"usingObjectStreams": true,
+			"watermarked": false,
+			"thumbnails": false,
+			"form": false,
+			"signatures": false,
+			"appendOnly": false,
+			"bookmarks": false,
+			"names": false,
+			"encrypted": true,
+			"permissions": -1849,
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ info --json --opw-file own.txt e.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"infos": [
+		{
+			"source": "e.pdf",
+			"version": "1.7",
+			"pageCount": 3,
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				}
+			],
+			"title": "",
+			"author": "",
+			"subject": "",
+			"producer": "pdfcpu 0.16.4",
+			"creator": "",
+			"creationDate": "D:20261225211556+00'00'",
+			"modificationDate": "D:20261225211556+00'00'",
+			"keywords": null,
+			"properties": {},
+			"tagged": false,
+			"hybrid": false,
+			"linearized": false,
+			"usingXRefStreams": true,
+			"usingObjectStreams": true,
+			"watermarked": false,
+			"thumbnails": false,
+			"form": false,
+			"signatures": false,
+			"appendOnly": false,
+			"bookmarks": false,
+			"names": false,
+			"encrypted": true,
+			"permissions": -1849,
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ info --json --opw-file new.txt e.pdf
+E| info: using relaxed validation
+E| info: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ decrypt --opw-file own.txt e.pdf de.pdf
+E| writing de.pdf...
+-> 0
+$ decrypt --upw-file usr.txt e.pdf de2.pdf
+E| writing de2.pdf...
+-> 0
+$ decrypt a.pdf de3.pdf
+E| writing de3.pdf...
+E| decrypt: prepare PDF context: read context: encryption status: this file is not encrypted
+-> 1
+$ encrypt a.pdf e2.pdf
+E| at least one of the flags in the group [opw opw-file] is required
+-> 1
+$ encrypt --opw-file own.txt a.pdf e3.pdf
+E| writing e3.pdf...
+E| using AES-256
+-> 0
+$ info --json e3.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:15:56 UTC"
+	},
+	"infos": [
+		{
+			"source": "e3.pdf",
+			"version": "1.7",
+			"pageCount": 3,
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				}
+			],
+			"title": "",
+			"author": "",
+			"subject": "",
+			"producer": "pdfcpu 0.16.4",
+			"creator": "",
+			"creationDate": "D:20261225211556+00'00'",
+			"modificationDate": "D:20261225211556+00'00'",
+			"keywords": null,
+			"properties": {},
+			"tagged": false,
+			"hybrid": false,
+			"linearized": false,
+			"usingXRefStreams": true,
+			"usingObjectStreams": true,
+			"watermarked": false,
+			"thumbnails": false,
+			"form": false,
+			"signatures": false,
+			"appendOnly": false,
+			"bookmarks": false,
+			"names": false,
+			"encrypted": true,
+			"permissions": -1849,
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ decrypt e3.pdf de4.pdf
+E| writing de4.pdf...
+-> 0
+$ trim -p 1 e3.pdf tr.pdf
+E| writing tr.pdf...
+-> 0
+$ trim --opw-file own.txt -p 1 e.pdf tr2.pdf
+E| writing tr2.pdf...
+-> 0
+$ changeupw --opw-file own.txt --upwold-file usr.txt --upwnew-file new.txt e.pdf cu.pdf
+E| writing cu.pdf...
+-> 0
+$ changeopw --upw-file usr.txt --opwold-file own.txt --opwnew-file new.txt e.pdf co.pdf
+E| writing co.pdf...
+-> 0
+$ changeopw --opwold-file own.txt --opwnew-file new.txt e.pdf co2.pdf
+E| writing co2.pdf...
+E| change owner password: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ changeopw --opwold-file own.txt --opwnew-file new.txt e3.pdf co3.pdf
+E| writing co3.pdf...
+-> 0
+$ changeopw --opwold-file own.txt --opwnew-file new.txt a.pdf co4.pdf
+E| writing co4.pdf...
+E| change owner password: write output: write PDF: prepare context: encryption: update encryption: this file is not encrypted
+-> 1
+$ permissions list e.pdf
+E| e.pdf: list permissions: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ permissions list --opw-file own.txt e.pdf
+e.pdf:
+permission bits: 100000000100 (x804)
+Bit  3: true (print(rev2), print quality(rev>=3))
+Bit  4: false (modify other than controlled by bits 6,9,11)
+Bit  5: false (extract(rev2), extract other than controlled by bit 10(rev>=3))
+Bit  6: false (add or modify annotations)
+Bit  9: false (fill in form fields(rev>=3)
+Bit 10: false (extract(rev>=3))
+Bit 11: false (modify(rev>=3))
+Bit 12: true (print high-level(rev>=3))
+-> 0
+$ permissions list a.pdf
+a.pdf:
+Full access
+-> 0
+$ permissions set --opw-file own.txt --upw-file usr.txt --perm print e.pdf ps.pdf
+E| writing ps.pdf...
+-> 0
+$ permissions set --opw-file own.txt --perm print e.pdf ps2.pdf
+E| writing ps2.pdf...
+E| set permissions: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ permissions list --opw-file own.txt ps.pdf
+ps.pdf:
+permission bits: 100000000100 (x804)
+Bit  3: true (print(rev2), print quality(rev>=3))
+Bit  4: false (modify other than controlled by bits 6,9,11)
+Bit  5: false (extract(rev2), extract other than controlled by bit 10(rev>=3))
+Bit  6: false (add or modify annotations)
+Bit  9: false (fill in form fields(rev>=3)
+Bit 10: false (extract(rev>=3))
+Bit 11: false (modify(rev>=3))
+Bit 12: true (print high-level(rev>=3))
+-> 0
+$ permissions set --perm all a.pdf ps3.pdf
+E| writing ps3.pdf...
+E| set permissions: prepare PDF context: read context: encryption status: this file is not encrypted
+-> 1
+$ signatures validate a.pdf
+E| validate signatures: no signatures present
+-> 1
+$ signatures validate sig.pdf
+E| validate signatures: open input sig.pdf: open sig.pdf: no such file or directory
+-> 1
+$ signatures validate --all --full sig.pdf
+E| validate signatures: open input sig.pdf: open sig.pdf: no such file or directory
+-> 1
+$ signatures remove sig.pdf ns.pdf
+E| writing ns.pdf...
+E| remove signatures: open input sig.pdf: open sig.pdf: no such file or directory
+-> 1
+$ signatures validate ns.pdf
+E| validate signatures: open input ns.pdf: open ns.pdf: no such file or directory
+-> 1
+$ signatures remove a.pdf ns2.pdf
+E| writing ns2.pdf...
+E| remove signatures: prepare PDF context: no signatures present
+-> 1
+
+## Part out4
+$ signatures validate sig.pdf
+
+1 form signature (authoritative, visible, signed) on page 1
+  Integrity: signature authenticated, signed content digest verified
+     Status: validity of the signature is unknown
+     Reason: signer's certificate or one of its parent certificates has expired
+     Signed: 2024-03-04 14:25:54 +0200
+-> 0
+$ signatures validate --all --full sig.pdf
+
+1:
+form signature (authoritative, visible, signed) on page 1
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               not observed
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate or one of its parent certificates has expired
+  Signed:            2024-03-04 14:25:54 +0200
+  Document modified: false
+
+Details:
+  SubFilter:       ETSI.CAdES.detached
+  Signer identity: unknown
+  Field:           SignatureFieldName 25
+
+Signer:
+  Authoritative: true
+  Certified:     false
+
+  Certificate:
+    Subject:           TEST Testovyi Test
+    Issuer:            Administrator ITS CCA (CA TEST)
+    Serial number:     233277b9179888b4040000000b080000fd780000
+    Valid from:        2024-03-03 22:00:00 +0000
+    Valid thru:        2026-03-03 21:59:59 +0000
+    Expired:           true
+    QC policy:         false
+    CA:                false
+    Version:           3
+    Signing algorithm: RSA
+    Key size:          2048 bits
+    Self-signed:       false
+
+    Local path:
+      Status: unknown
+      Reason: certificate path was not resolved using the configured local certificate store
+
+    Revocation:
+      Status: unknown
+
+  Problems:
+    certificate verification failed for serial="233277b9179888b4040000000b080000fd780000": pkcs7: verify certificate
+    chain: x509: certificate has expired or is not yet valid: current time 2026-12-25T21:16:15Z is after
+    2026-03-03T21:59:59Z
+
+Problems:
+  pdfcpu is offline, unable to perform certificate revocation checking
+
+-> 0
+$ signatures remove sig.pdf ns.pdf
+E| writing ns.pdf...
+E| *** This operation invalidates all signatures ***
+-> 0
+$ signatures validate ns.pdf
+E| validate signatures: no signatures present
+-> 1
+			"signatures": true,
+$ trim -p 1 sig.pdf sigt.pdf
+E| writing sigt.pdf...
+-> 0
+$ viewerpref set a.pdf vp2.json vv.pdf
+E| writing vv.pdf...
+-> 0
+$ viewerpref list vv.pdf
+Viewer preferences:
+   HideToolbar = true
+   NumCopies = 3
+-> 0
+$ viewerpref set a.pdf {"HideToolBar":true,"NumCopies":3} vw.pdf
+E| writing vw.pdf...
+-> 0
+$ viewerpref list --json vw.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:16:15 UTC"
+	},
+	"viewerPreferences": {
+		"hideToolbar": true,
+		"numCopies": 3
+	}
+}
+-> 0
+$ viewerpref set a.pdf UPSTREAM/pkg/testdata/json/viewerPreferences.json vx.pdf
+E| writing vx.pdf...
+-> 0
+$ viewerpref list --json vx.pdf
+{
+	"header": {
+		"version": "pdfcpu 0.16.4",
+		"creation": "2026-12-25 21:16:15 UTC"
+	},
+	"viewerPreferences": {
+		"hideToolbar": true,
+		"hideMenubar": false,
+		"fitWindow": true,
+		"centerWindow": false,
+		"displayDocTitle": true,
+		"nonFullScreenPageMode": "UseOutlines",
+		"printScaling": "None",
+		"duplex": "Simplex",
+		"printPageRange": [
+			1,
+			4
+		],
+		"numCopies": 3
+	}
+}
+-> 0
+$ viewerpref reset a.pdf vy.pdf
+E| writing vy.pdf...
+-> 0
+$ viewerpref set a.pdf vp2.json vz.pdf
+E| writing vz.pdf...
+-> 0
+$ encrypt --perm none --opw-file own.txt a.pdf epnone.pdf
+E| writing epnone.pdf...
+E| using AES-256
+-> 0
+permission bits: 100000000100 (x804)
+Bit  4: false (modify other than controlled by bits 6,9,11)
+			"permissions": -1849,
+$ encrypt --perm print --opw-file own.txt a.pdf epprint.pdf
+E| writing epprint.pdf...
+E| using AES-256
+-> 0
+permission bits: 100000000100 (x804)
+Bit  4: false (modify other than controlled by bits 6,9,11)
+			"permissions": -1849,
+$ encrypt --perm all --opw-file own.txt a.pdf epall.pdf
+E| writing epall.pdf...
+E| using AES-256
+-> 0
+permission bits: 111100111100 (xF3C)
+Bit  4: true (modify other than controlled by bits 6,9,11)
+			"permissions": -1,
+$ encrypt --mode rc4 --key 128 --opw-file own.txt a.pdf er.pdf
+E| writing er.pdf...
+E| using RC4-128
+-> 0
+$ encrypt --mode aes --key 40 --opw-file own.txt a.pdf er2.pdf
+E| writing er2.pdf...
+E| using AES-40
+-> 0
+$ permissions set --opw-file own.txt --perm none epall.pdf pn.pdf
+E| writing pn.pdf...
+-> 0
+permission bits: 000000000000 (x000)
+Bit  4: false (modify other than controlled by bits 6,9,11)
+$ info --json bad.pdf
+E| info: using relaxed validation
+E| info: prepare PDF context: read context: xref table: no header version available
+-> 1
+$ validate bad.pdf
+E| validating(mode=relaxed) bad.pdf ...
+E| validate bad.pdf: read context: xref table: no header version available
+-> 1
+$ optimize bad.pdf bb.pdf
+E| optimize: prepare PDF context: read context: xref table: no header version available
+-> 1
+ls: cannot access 'bb.pdf': No such file or directory
+$ validate cut.pdf
+E| validating(mode=relaxed) cut.pdf ...
+E| pdfcpu repaired: catalog
+E| pdfcpu skipped: malformed object at offset 561: EOF
+E| validate cut.pdf: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ info --json cut.pdf
+E| info: using relaxed validation
+E| info: prepare PDF context: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ trim -p 1 cut.pdf cc.pdf
+E| writing cc.pdf...
+E| pdfcpu repaired: catalog
+E| pdfcpu skipped: malformed object at offset 561: EOF
+E| trim: prepare PDF context: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ info --json nope.pdf
+E| info: using relaxed validation
+E| list info: open nope.pdf: open nope.pdf: no such file or directory
+-> 1
+$ info --json a.txt
+E| a.txt needs extension ".pdf".
+-> 1
+$ merge mm.pdf a.pdf bad.pdf
+E| writing mm.pdf...
+E| creating bookmarks...
+E| a.pdf
+E| bad.pdf
+E| merge source bad.pdf: read and validate: read context: xref table: no header version available
+-> 1
+ls: cannot access 'mm.pdf': No such file or directory
+$ trim -p 9 a.pdf t9.pdf
+E| writing t9.pdf...
+-> 0
+$ trim -p x a.pdf tx.pdf
+E| -selectedPages problem: -pages "x" => syntax error
+-> 1
+$ pages remove -p 1- a.pdf ta.pdf
+E| writing ta.pdf...
+E| remove pages: no pages remaining: missing page numbers
+-> 1
+$ collect -p 9 a.pdf c9.pdf
+E| writing c9.pdf...
+E| collect: parse page selection: no page selected
+-> 1
+$ rotate a.pdf 0 r0.pdf
+E| writing r0.pdf...
+-> 0
+$ rotate -- a.pdf -90 rm.pdf
+E| writing rm.pdf...
+-> 0
+$ resize foo:1 a.pdf q.pdf
+E| resize: parse configuration: resize configuration clause 1: resize parameter "foo": unknown parameter prefix "foo"
+-> 1
+$ resize  a.pdf q.pdf
+E| resize: parse configuration: missing resize configuration string
+-> 1
+$ zoom factor:1 a.pdf q1.pdf
+E| zoom: parse configuration: zoom configuration clause 1: zoom parameter "factor": invalid zoom factor 1.00: 0.0 < i < 1.0 or i > 1.0
+-> 1
+$ crop zz a.pdf q2.pdf
+E| crop: parse box: strconv.ParseFloat: parsing "zz": invalid syntax
+-> 1
+$ nup q3.pdf 5 a.pdf
+E| n must be one of 2, 3, 4, 6, 8, 9, 12, 16
+-> 1
+$ ndown 5 a.pdf x9
+E| ndown: parse arguments: parse configuration: invalid n: choose one of 2, 3, 4, 6, 8, 9, 12, 16
+-> 1
+$ booklet  q4.pdf 3 a.pdf
+E| booklet: parse arguments: invalid configuration string
+-> 1
+$ cut hor:2 a.pdf x8
+E| cut: parse configuration: invalid cut position 2.00: 0 < i < 1.0
+-> 1
+$ poster  a.pdf x7
+E| poster: parse configuration: missing poster configuration string
+-> 1
+$ poster f:A2 a.pdf x7
+E| creating poster pages from a.pdf into x7/ ...
+E| poster: process page 1: selected poster tile dimensions too big
+-> 1
+ls: cannot access 'x7': No such file or directory
+$ grid  q5.pdf 0 1 a.pdf
+E| grid: parse arguments: invalid configuration string
+-> 1
+$ import q6.pdf note.txt
+E| note.txt needs an image extension (.jpg, .jpeg, .png, .tif, .tiff, .webp)
+-> 1
+$ create note.txt q7.pdf
+E| note.txt needs extension ".json".
+-> 1
+$ create br.json q8.pdf
+E| writing q8.pdf...
+E| create: import JSON: parse JSON: invalid JSON encoding detected
+-> 1
+$ create bm.json q9.pdf
+E| writing q9.pdf...
+E| create: import JSON: parse JSON: validate JSON model: please supply "pages"
+-> 1
+ls: cannot access 'q9.pdf': No such file or directory
+$ create url.json q10.pdf
+E| writing q10.pdf...
+E| pdfcpu is offline, can't get http://x.invalid/a.png
+-> 0
+q10.pdf
+$ bookmarks import a.pdf br.json q11.pdf
+E| writing q11.pdf...
+E| import bookmarks: parse bookmark JSON: invalid bookmark JSON: invalid JSON encoding
+-> 1
+$ bookmarks import a.pdf page.json q12.pdf
+E| writing q12.pdf...
+E| import bookmarks: invalid bookmark
+-> 1
+$ form fill form.pdf page.json q13.pdf
+E| filling...
+E| writing q13.pdf...
+E| fill form: missing form data
+-> 1
+$ form fill form.pdf br.json q14.pdf
+E| filling...
+E| writing q14.pdf...
+E| fill form: decode JSON: invalid JSON encoding
+E| unexpected end of JSON input
+-> 1
+$ split -m bookmark a.pdf x6
+E| splitting a.pdf to x6/...
+E| split a.pdf: split: bookmarks: no bookmarks available
+-> 1
+$ split -m page a.pdf x6 9
+E| splitting a.pdf to x6/...
+E| split by page number a.pdf: split by page number: invalid split page number sequence
+-> 1
+$ split a.pdf x6 0
+E| split: span is a numeric value >= 1
+-> 1
+$ stamp add -m image nope.png pos:c a.pdf q15.pdf
+E| open nope.png: no such file or directory
+-> 1
+$ stamp add Hi foo:1 a.pdf q16.pdf
+E| unknown parameter prefix "foo"
+-> 1
+$ stamp add -m pdf a.pdf:9  a.pdf q17.pdf
+E| writing q17.pdf...
+E| add watermarks: apply: prepare resources: PDF: source page 9: source page dictionary: page not found
+-> 1
+$ stamp add -m pdf bad.pdf  a.pdf q18.pdf
+E| writing q18.pdf...
+E| add watermarks: apply: prepare resources: PDF: read source: xref table: no header version available
+-> 1
+
+## Part out5
+== cc/a_Content_page_1.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q 
+== cc/a_Content_page_2.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q 
+== cc/a_Content_page_3.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q 
+$ stamp add --mode text -p 2 Hello pos:c a.pdf s.pdf
+E| writing s.pdf...
+-> 0
+== cc/s_Content_page_1.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q 
+== cc/s_Content_page_2.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.97924 180.99063 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/s_Content_page_3.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q 
+$ watermark add --mode text -p 1 Hello pos:c s.pdf sw.pdf
+E| writing sw.pdf...
+-> 0
+== cc/sw_Content_page_1.txt
+ /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.97924 180.99063 cm /GS0 gs /Fm0 Do Q EMC q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q 
+== cc/sw_Content_page_2.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.97924 180.99063 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/sw_Content_page_3.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q 
+			"watermarked": true,
+$ stamp remove sw.pdf sw2.pdf
+E| writing sw2.pdf...
+-> 0
+== cc/sw2_Content_page_1.txt
+  q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q 
+== cc/sw2_Content_page_2.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q   
+== cc/sw2_Content_page_3.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q 
+			"watermarked": false,
+$ watermark remove sw2.pdf sw3.pdf
+E| writing sw3.pdf...
+E| remove watermarks: apply: remove page watermarks: no watermarks found
+-> 1
+$ stamp update --mode text Bye pos:c sw.pdf sw4.pdf
+E| writing sw4.pdf...
+-> 0
+== cc/sw4_Content_page_1.txt
+ q   q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 207.00111 171.09283 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/sw4_Content_page_2.txt
+ q  q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q    Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 207.00111 171.09283 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/sw4_Content_page_3.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 207.00111 171.09283 cm /GS0 gs /Fm0 Do Q EMC 
+$ stamp add --mode text -p 1 A pos:tl s.pdf ss.pdf
+E| writing ss.pdf...
+-> 0
+$ stamp remove -p 1 ss.pdf ss1.pdf
+E| writing ss1.pdf...
+-> 0
+1
+$ zoom -p 2 factor:.5 a.pdf z.pdf
+E| zooming a.pdf
+E| writing z.pdf...
+-> 0
+== cc/z_Content_page_1.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q 
+== cc/z_Content_page_2.txt
+q 0.50000 0.00000 0.00000 0.50000 105.00000 148.75000 cm q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q 
+== cc/z_Content_page_3.txt
+q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q 
+$ stamp add --mode image red.png  a.pdf si.pdf
+E| writing si.pdf...
+-> 0
+== cc/si_Content_page_1.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.33908 181.44251 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/si_Content_page_2.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.33908 181.44251 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/si_Content_page_3.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.57668 0.81697 -0.81697 0.57668 192.33908 181.44251 cm /GS0 gs /Fm0 Do Q EMC 
+$ stamp add --mode pdf a.pdf:1  a.pdf sp.pdf
+E| writing sp.pdf...
+-> 0
+== cc/sp_Content_page_1.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.32000 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (One) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.81697 -0.57668 0.57668 0.81697 38.43675 236.52777 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/sp_Content_page_2.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 187.33200 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg 0.00 6.00 Td 0 Tr (Two) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.81697 -0.57668 0.57668 0.81697 38.43675 236.52777 cm /GS0 gs /Fm0 Do Q EMC 
+== cc/sp_Content_page_3.txt
+ q q BT /F0 24 Tf ET 1.00000 0.00000 0.00000 1.00000 178.65600 283.50000 cm BT 0 Tw 0.00 0.00 0.00 RG 0.00 0.00 0.00 rg -0.00 6.00 Td 0 Tr (Three) Tj ET Q  Q  /Artifact <</Subtype /Watermark /Type /Pagination >>BDC q 0.81697 -0.57668 0.57668 0.81697 38.43675 236.52777 cm /GS0 gs /Fm0 Do Q EMC 
+$ stamp add --mode text --   a.pdf se.pdf
+E| stamp text must not be empty
+-> 1
+$ stamp add --mode text -- x  a.pdf se.pdf
+E| writing se.pdf...
+-> 0
+
+## Part out6
+$ attachments add at.pdf note.txt
+E| writing at.pdf...
+E| adding note.txt
+-> 0
+				{
+					"Reader": null,
+					"ID": "note.txt",
+					"FileName": "note.txt",
+					"Desc": "",
+					"ModTime": "2026-12-25T21:17:42Z"
+				}
+			],
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ portfolio add po.pdf note.txt
+E| writing po.pdf...
+E| adding note.txt
+-> 0
+				{
+					"Reader": null,
+					"ID": "note.txt",
+					"FileName": "note.txt",
+					"Desc": "",
+					"ModTime": "2026-12-25T21:17:42Z"
+				}
+			],
+			"unit": "points"
+		}
+	]
+}
+E| info: using relaxed validation
+-> 0
+$ bookmarks import a.pdf dup.json dup.pdf
+E| writing dup.pdf...
+-> 0
+$ split -m bookmark dup.pdf s1
+E| splitting dup.pdf to s1/...
+-> 0
+s1:
+Same.pdf
+a_b.pdf
+$ --force split -m bookmark dup.pdf s1
+E| splitting dup.pdf to s1/...
+-> 0
+s1:
+Same.pdf
+a_b.pdf
+$ bookmarks import a.pdf late.json late.pdf
+E| writing late.pdf...
+-> 0
+$ split -m bookmark late.pdf s2
+E| splitting late.pdf to s2/...
+-> 0
+Late.pdf
+			"pageCount": 2,
+$ bookmarks import a.pdf o.json o.pdf
+E| writing o.pdf...
+E| import bookmarks: create outline items: bookmark 0: bookmark "Out" page 9: page dict: page not found
+-> 1
+$ form fill form.pdf unk.json u.pdf
+E| filling...
+E| writing u.pdf...
+E| fill form: no form fields affected
+-> 1
+$ form multifill form.pdf u.csv u1
+E| filling multiple forms via form.pdf based on CSV data from u.csv into u1/form.pdf ...
+-> 0
+form_01.pdf
+$ images update img.pdf note.txt i1.pdf 3
+E| note.txt needs an image extension (.jpg, .jpeg, .png, .tif, .tiff, .webp)
+-> 1
+$ images update img.pdf fake.png i1.pdf 3
+E| writing i1.pdf...
+E| update images: replace image object: image obj#3: create replacement: decode image configuration: image: unknown format
+-> 1
+$ images update img.pdf blue.png i2.pdf 3
+E| writing i2.pdf...
+-> 0
+$ images list i2.pdf
+
+i2.pdf:
+1 images available (17)
+Page │ Obj# │ Id  │ Type  SoftMask ImgMask │ Width │ Height │ ColorSpace Comp bpc Interp │ Size │ Filters
+━━━━━┿━━━━━━┿━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━┿━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━┿━━━━━━━━━━━━
+   1 │    3 │ Im0 │ image                  │    20 │     10 │  DeviceRGB    3   8    *   │   17 │ FlateDecode
+E| pages: all
+-> 0
+$ images update img.pdf blue.png i3.pdf 99
+E| writing i3.pdf...
+E| update images: replace image object: image obj#99: missing optimization entry
+-> 1
+$ import i4.pdf fake.png
+E| writing i4.pdf...
+E| import images: image 1: create pages: create image resources: decode image configuration: image: unknown format
+-> 1
+$ annotations remove form.pdf an1.pdf 13
+E| writing an1.pdf...
+-> 0
+$ annotations remove form.pdf an2.pdf Link
+E| writing an2.pdf...
+E| no annotation removed
+-> 1
+$ annotations remove form.pdf an3.pdf Widget -p 2
+E| writing an3.pdf...
+E| no annotation removed
+-> 1
+$ boxes list foo a.pdf
+E| list boxes: parse box list: invalid box prefix: foo
+-> 1
+$ boxes remove trim a.pdf bx.pdf
+E| removing trimBox for a.pdf
+E| writing bx.pdf...
+-> 0
+$ boxes add foo:1 a.pdf bx1.pdf
+E| add boxes: parse page boundaries: invalid box type
+-> 1
+$ boxes remove media a.pdf bx2.pdf
+E| removing mediaBox for a.pdf
+E| writing bx2.pdf...
+E| remove boxes: validate page boundaries: MediaBox removal: invalid page boundaries
+-> 1
+$ boxes remove crop a.pdf bx3.pdf
+E| removing cropBox for a.pdf
+E| writing bx3.pdf...
+-> 0
+$ rotate --pages 2 a.pdf 90 r1.pdf
+E| writing r1.pdf...
+-> 0
+$ boxes list media r1.pdf
+Page 1: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+
+Page 2: rot=+90 orientation:landscape
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+
+Page 3: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+
+E| listing mediaBox for r1.pdf
+-> 0
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				},
+				{
+					"width": 595,
+					"height": 420
+				}
+$ resize --pages 2 scale:2 a.pdf r2.pdf
+E| resizing a.pdf
+E| writing r2.pdf...
+-> 0
+			"pageSizes": [
+				{
+					"width": 420,
+					"height": 595
+				},
+				{
+					"width": 840,
+					"height": 1190
+				}
+			],
+			"title": "",
+			"author": "",
+			"subject": "",
+$ pages insert -m after -p 3 a.pdf pi.pdf
+E| writing pi.pdf...
+-> 0
+$ pages insert -p 9 a.pdf pi9.pdf
+E| writing pi9.pdf...
+-> 0
+$ pages remove -p 9 a.pdf pr9.pdf
+E| writing pr9.pdf...
+-> 0
+$ rotate -p 9 a.pdf 90 r9.pdf
+E| writing r9.pdf...
+-> 0
+$ stamp add -p 9 --mode text x  a.pdf s9.pdf
+E| writing s9.pdf...
+-> 0
+$ extract -m page -p 9 a.pdf .
+E| refusing to write to non-empty directory: .
+E| Use --force to write anyway.
+-> 1
+ls: cannot access '*_page*': No such file or directory
+$ nup -p 9 n9.pdf 2 a.pdf
+E| writing n9.pdf...
+-> 0
+			"pageCount": 1,
+$ validate --links a.pdf
+E| validating(mode=relaxed) a.pdf ...
+E| assessing URIs offline..
+E| 
+E| validation ok
+-> 0
+
+1 form signature (authoritative, visible, signed) on page 1
+  Integrity: signature authenticated, signed content digest verified
+     Status: validity of the signature is unknown
+     Reason: signer's certificate or one of its parent certificates has expired
+     Signed: 2024-03-04 14:25:54 +0200
+  Problems:
+    certificate verification failed for serial="233277b9179888b4040000000b080000fd780000": pkcs7: verify certificate
+    chain: x509: certificate has expired or is not yet valid: current time 2026-12-25T21:17:43Z is after
+    2026-03-03T21:59:59Z
+
+$ merge --mode zip z1.pdf a.pdf b.pdf form.pdf
+E| merge zip: expecting outFile inFile1 inFile2
+-> 1
+$ merge --divider z2.pdf a.pdf b.pdf
+E| writing z2.pdf...
+E| creating bookmarks...
+E| a.pdf
+E| b.pdf
+-> 0
+			"pageCount": 7,
+$ merge z3.pdf a.pdf a.pdf
+E| writing z3.pdf...
+E| creating bookmarks...
+E| a.pdf
+E| a.pdf
+-> 0
+$ merge z4.pdf a.pdf
+E| writing z4.pdf...
+E| creating bookmarks...
+E| a.pdf
+-> 0
+$ merge z5.pdf sig.pdf a.pdf
+E| writing z5.pdf...
+E| creating bookmarks...
+E| sig.pdf
+E| a.pdf
+E| *** This operation invalidates all signatures ***
+-> 0
+			"pageCount": 4,
+			"signatures": true,
+$ properties add a.pdf pp.pdf a = b = c
+E| writing pp.pdf...
+-> 0
+			"properties": {
+				"a": "b = c"
+			},
+			"tagged": false,
+$ properties add a.pdf pq.pdf Author = Me
+E| writing pq.pdf...
+-> 0
+			"author": "Me",
+$ properties add a.pdf pr.pdf CreationDate = x
+E| property name "CreationDate" not allowed
+-> 1
+$ properties list pr.pdf
+E| list properties: open input pr.pdf: open pr.pdf: no such file or directory
+-> 1
+$ keywords add a.pdf kk.pdf x, y
+E| writing kk.pdf...
+-> 0
+			"keywords": [
+				"x",
+				"y"
+			],
+			"properties": {},
+$ encrypt --mode rc4 --key 40 --opw-file own.txt a.pdf e40.pdf
+E| writing e40.pdf...
+E| using RC4-40
+-> 0
+$ permissions list e40.pdf
+e40.pdf:
+permission bits: 100000000100 (x804)
+$ optimize --rmsig sig.pdf op.pdf
+E| optimizing...
+E| writing op.pdf...
+E| *** This operation invalidates all signatures ***
+-> 0
+			"signatures": false,
+$ encrypt --opw-file empty.txt a.pdf ee.pdf
+E| encrypt: owner password must not be empty (use --opw or --opw-file): please provide owner password and optional user password
+-> 1
+$ encrypt --opw-file own.txt --upw-file own.txt a.pdf eo.pdf
+E| writing eo.pdf...
+E| using AES-256
+-> 0
+$ encrypt --key 128 --mode aes --opw-file own.txt a.pdf e128.pdf
+E| writing e128.pdf...
+E| using AES-128
+-> 0
+
+## Part out7
+both own
+			"pageCount": 3,
+E| info: using relaxed validation
+-> 0
+permission bits: 100000000100 (x804)
+Bit  4: false (modify other than controlled by bits 6,9,11)
+both usr
+			"pageCount": 3,
+E| info: using relaxed validation
+-> 0
+permission bits: 100000000100 (x804)
+Bit  4: false (modify other than controlled by bits 6,9,11)
+both new
+E| info: using relaxed validation
+E| info: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+E| e.pdf: list permissions: prepare PDF context: read context: encryption setup: please provide the correct password
+E| info: using relaxed validation
+E| info: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ permissions list --upw-file usr.txt e.pdf
+e.pdf:
+permission bits: 100000000100 (x804)
+$ permissions list e3.pdf
+e3.pdf:
+permission bits: 100000000100 (x804)
+$ permissions set --upw-file usr.txt --perm all e.pdf q1.pdf
+E| writing q1.pdf...
+E| set permissions: prepare PDF context: read context: encryption setup: please provide owner password and optional user password with --opw
+-> 1
+$ permissions set --perm all e3.pdf q2.pdf
+E| writing q2.pdf...
+E| set permissions: prepare PDF context: read context: encryption setup: please provide owner password and optional user password with --opw
+-> 1
+$ decrypt --opw-file new.txt e.pdf q3.pdf
+E| writing q3.pdf...
+E| decrypt: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ changeupw --opw-file own.txt --upwold-file new.txt --upwnew-file new.txt e.pdf q4.pdf
+E| writing q4.pdf...
+E| change user password: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ changeupw --opw-file own.txt --upwold-file empty --upwnew-file usr.txt e3.pdf q5.pdf
+E| writing q5.pdf...
+-> 0
+E| info: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ changeopw --upw-file usr.txt --opwold-file new.txt --opwnew-file new.txt e.pdf q6.pdf
+E| writing q6.pdf...
+E| change owner password: prepare PDF context: read context: encryption setup: please provide owner password and optional user password with --opw
+-> 1
+$ decrypt --opw-file own.txt a.pdf q7.pdf
+E| writing q7.pdf...
+E| decrypt: prepare PDF context: read context: encryption status: this file is not encrypted
+-> 1
+$ signatures validate --all --full UPSTREAM/pkg/testdata/signatures/adbe.pkcs7.detached/sample1.pdf
+
+1:
+form signature (authoritative, visible, signed) on page 1
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               signature timestamp observed at 2009-07-16 14:47:57 +0000
+
+  Timestamp evidence:
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate or one of its parent certificates has expired
+  Signed:            2009-07-16 10:47:47 -0400
+  Document modified: false
+
+Details:
+  SubFilter:       adbe.pkcs7.detached
+  Signer identity: unknown
+  Signer name:     John B Harris
+  Reason:          I am the author of this document
+  Field:           Signature2
+
+Signer:
+  Timestamp:     2009-07-16 14:47:57 +0000
+  Authoritative: true
+  Certified:     false
+
+  Certificate:
+
+
+
+  Intermediate CA:
+
+
+  Root CA:
+
+
+  Problems:
+
+Problems:
+  pdfcpu is offline, unable to perform certificate revocation checking
+
+-> 0
+$ signatures validate --all --full UPSTREAM/pkg/testdata/signatures/adbe.pkcs7.detached/sample2.pdf
+
+1:
+form signature (certified, invisible, signed)
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               signature timestamp observed at 2008-06-13 14:07:21 +0000
+
+  Timestamp evidence:
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate or one of its parent certificates has expired
+  Signed:            2008-06-13 08:07:20 -0600
+  Document modified: false
+
+Details:
+  SubFilter:       adbe.pkcs7.detached
+  Signer identity: unknown
+  Signer name:     Avow Systems
+  Contact info:    avowadmin@avowsystems.com
+  Location:        Denver, CO
+  Reason:          Avow Systems Certified Document
+  Field:           Signature1
+
+Signer:
+  Timestamp:     2008-06-13 14:07:21 +0000
+  Authoritative: true
+  Certified:     true
+  Permissions:   no changes allowed
+
+  Certificate:
+
+
+
+  Intermediate CA:
+
+
+  Root CA:
+
+
+  Problems:
+
+Problems:
+  pdfcpu is offline, unable to perform certificate revocation checking
+
+-> 0
+$ signatures validate --all --full UPSTREAM/pkg/testdata/signatures/adbe.pkcs7.detached/usageRights.pdf
+
+1:
+usage rights signature (invisible, signed)
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               not observed
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate path was not resolved using the configured local certificate store
+  Signed:            2022-12-15 12:08:57 -0500
+  Document modified: false
+
+Details:
+  SubFilter:       adbe.pkcs7.detached
+  Signer identity: unknown
+  Signer name:     ARE Production V8.1 G3 P24 1007685
+
+Signer:
+  Authoritative: false
+  Certified:     false
+
+  Certificate:
+
+
+
+  Intermediate CA:
+
+
+  Root CA:
+
+
+  Problems:
+
+Problems:
+  pdfcpu is offline, unable to perform certificate revocation checking
+
+-> 0
+$ signatures validate --all --full UPSTREAM/pkg/testdata/signatures/ETSI.CAdES.detached/testPAdES_BLTA.pdf
+
+1:
+document timestamp (not locally validated, invisible, signed)
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               document timestamp observed at 2024-03-04 12:24:33 +0000
+
+  Timestamp evidence:
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate path was not resolved using the configured local certificate store
+  Signed:            2024-03-04 14:24:32 +0200
+  Document modified: false
+
+Details:
+  SubFilter:       ETSI.RFC3161
+  Signer identity: unknown
+  Field:           SignatureFieldName 38
+
+Signer:
+  Timestamp: 2024-03-04 12:24:33 +0000
+
+  Certificate:
+
+
+
+  Root CA:
+
+
+  Problems:
+
+Problems:
+  pdfcpu is offline, unable to perform certificate revocation checking
+
+2:
+form signature (authoritative, visible, signed) on page 1
+
+Evidence:
+  Cryptographic signature: authenticated
+  Signed content digest:   verified
+  Signature profile:       validated
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               signature timestamp observed at 2024-03-04 12:24:33 +0000
+
+  Timestamp evidence:
+
+Assessment:
+  Status:            validity of the signature is unknown
+  Reason:            signer's certificate or one of its parent certificates has expired
+  Signed:            2024-03-04 14:24:31 +0200
+bytearray(b'/MediaBox[ 0 0 595.32 841.92] /Contents ')
+1300
+$ signatures validate --all --full tam.pdf
+
+1:
+form signature (authoritative, visible, signed) on page 1
+
+Evidence:
+  Cryptographic signature: unknown
+  Signed content digest:   mismatch
+  Signature profile:       unknown
+  Signer certificate:      identified
+  Certificate path:        unknown
+  Revocation status:       unknown
+  Timestamp:               not observed
+
+Assessment:
+  Status:            signature is invalid
+  Reason:            document has been modified
+  Signed:            2024-03-04 14:25:54 +0200
+  Document modified: true
+
+Details:
+  SubFilter:       ETSI.CAdES.detached
+  Signer identity: unknown
+  Field:           SignatureFieldName 25
+
+Signer:
+  Authoritative: true
+  Certified:     false
+
+  Problems:
+$ validate t1.pdf
+E| validating(mode=relaxed) t1.pdf ...
+E| pdfcpu repaired: catalog
+E| validate t1.pdf: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ trim -p 1 t1.pdf ot1.pdf
+E| writing ot1.pdf...
+E| pdfcpu repaired: catalog
+E| trim: prepare PDF context: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ validate t2.pdf
+E| validating(mode=relaxed) t2.pdf ...
+E| pdfcpu repaired: catalog
+E| pdfcpu skipped: malformed object at offset 882: EOF
+E| validate t2.pdf: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ trim -p 1 t2.pdf ot2.pdf
+E| writing ot2.pdf...
+E| pdfcpu repaired: catalog
+E| pdfcpu skipped: malformed object at offset 882: EOF
+E| trim: prepare PDF context: validation error (obj#:2): catalog: pages: page tree root: cannot dereference page node
+-> 1
+$ validate t3.pdf
+E| validating(mode=relaxed) t3.pdf ...
+E| pdfcpu skipped: obj #6 reason: parseObjectAttributes: can't find "obj"
+E| validation ok
+-> 0
+$ trim -p 1 t3.pdf ot3.pdf
+E| writing ot3.pdf...
+E| pdfcpu skipped: obj #6 reason: parseObjectAttributes: can't find "obj"
+-> 0
+			"pageCount": 3,
+%PDF-1.7
+1 0 obj
+<</Pages 2 0 R/Type/Catalog>>
+endobj
+4 0 obj
+<</Filter/FlateDecode/Length 97>>
+stream
+w3P02Q
+&nha
+endstream
+endobj
+6 0 obj
+<</Filter/FlateDecode/Length 99>>
+stream
+w3P02Q
+&nha
+glld`
+endstream
+endobj
+8 0 obj
+<</Filter/FlateDecode/Length 103>>
+stream
+endstream
+endobj
+11 0 obj
+<</Filter/FlateDecode/First 27/Length 227/N 5/Type/ObjStm>>
+stream
+XhBK
+)Xri
+6J~E
+*zrC
+endstream
+endobj
+10 0 obj
+<</CreationDate(D:20261225211530+00'00')/ModDate(D:20261225211530+00'00')/Producer(pdfcpu 0.16.4)>>
+endobj
+12 0 obj
+<</Filter/FlateDecode/ID[<0DEE89897985229B157E12FBBDC624BC> <0DEE89897985229B157E12FBBDC624BC>]/Index[0 13]/Info 10 0 R/Length 78/Root 1 0 R/Size 13/Type/XRef/W[1 2 2]>>
+stream
+endstream
+
+## Part out8
+$ create miss.json c1.pdf
+E| writing c1.pdf...
+-> 0
+$ create ok.json c2.pdf
+E| writing c2.pdf...
+-> 0
+1 images available (17)
+$ stamp add --mode text -- L url:example.com, rot:0 a.pdf link.pdf
+E| writing link.pdf...
+-> 0
+$ annotations list link.pdf
+3 annotations available
+
+Page 1:
+$ validate --links link.pdf
+E| validating(mode=relaxed) link.pdf ...
+E| assessing URIs offline..
+E| ...
+E| pdfcpu skipped: page 1: https://example.com - offline mode: HTTP link was not checked
+E| pdfcpu skipped: page 2: https://example.com - offline mode: HTTP link was not checked
+E| pdfcpu skipped: page 3: https://example.com - offline mode: HTTP link was not checked
+E| validation ok
+-> 0
+$ validate --links link.pdf, online flags, inside a namespace without a network
+validating(mode=relaxed) link.pdf ...
+validating URIs..
+...
+pdfcpu skipped: page 1: https://example.com - network error
+pdfcpu skipped: page 2: https://example.com - network error
+pdfcpu skipped: page 3: https://example.com - network error
+validation ok
+-> 0
+$ create url.json, online flags, inside a namespace without a network
+writing c3.pdf...
+Get "http://x.invalid/a.png": lookup x.invalid on [::1]:53: dial udp [::1]:53: connect: network is unreachable: http://x.invalid/a.png
+-> 0
+$ signatures validate with online flags, inside a namespace without a network
+
+    Local path:
+      Status: unknown
+      Reason: certificate path was not resolved using the configured local certificate store
+
+  Problems:
+    certificate path was not resolved using the configured local certificate store for
+    serial="901357a46c30d17b2f7d64b453c0818": pkcs7: verify certificate chain: x509: certificate signed by unknown
+    authority
+    import missing certificates into pdfcpu's local certificate store with "pdfcpu certificates import <file>"
+    certificate revocation check for serial="901357a46c30d17b2f7d64b453c0818" using CRL: CRL: fetch
+    http://pki-crl.symauth.com/ca_7a5c3a0c73117406add19312bc1bc23f/LatestCRL.crl: Get
+    "http://pki-crl.symauth.com/ca_7a5c3a0c73117406add19312bc1bc23f/LatestCRL.crl": lookup pki-crl.symauth.com on
+    [::1]:53: dial udp [::1]:53: connect: network is unreachable
+    certificate revocation check for serial="901357a46c30d17b2f7d64b453c0818": OCSP: no conclusive current response:
+    responder 1 (http://pki-ocsp.symauth.com): OCSP: send request to http://pki-ocsp.symauth.com: Post
+    "http://pki-ocsp.symauth.com": lookup pki-ocsp.symauth.com on [::1]:53: dial udp
+    [::1]:53: connect: network is unreachable
+    CRL: fetch http://pki-crl.symauth.com/ca_7a5c3a0c73117406add19312bc1bc23f/LatestCRL.crl: Get
+    "http://pki-crl.symauth.com/ca_7a5c3a0c73117406add19312bc1bc23f/LatestCRL.crl": lookup pki-crl.symauth.com on
+    [::1]:53: dial udp [::1]:53: connect: network is unreachable
+
+-> 0
+1
+			"pageCount": 3,
+$ merge mm.pdf sub/a*.pdf sub/l.pdf
+E| writing mm.pdf...
+E| creating bookmarks...
+E| sub/a*.pdf
+E| sub/l.pdf
+-> 0
+			"pageCount": 6,
+$ signatures validate e.pdf
+E| validate signatures: prepare PDF context: read context: encryption setup: please provide the correct password
+-> 1
+$ boxes list --opw-file own.txt --upw-file own.txt media e.pdf
+Page 1: rot=+0 orientation:portrait
+  MediaBox (points) (0.00, 0.00, 420.00, 595.00) w=420.00 h=595.00 ar=0.71 
+$ rotate --opw-file own.txt e.pdf 90 er.pdf
+E| writing er.pdf...
+-> 0
+$ trim -p even a.pdf ev.pdf
+E| writing ev.pdf...
+-> 0
+			"pageCount": 1,
+$ collect -p odd,1 a.pdf od.pdf
+E| writing od.pdf...
+-> 0
+			"pageCount": 3,
+$ collect -p 3-1 a.pdf o3.pdf
+E| writing o3.pdf...
+E| collect: parse page selection: no page selected
+-> 1
+$ trim -p 0 a.pdf t0.pdf
+E| writing t0.pdf...
+-> 0
+$ trim -p 2-9 a.pdf t29.pdf
+E| writing t29.pdf...
+-> 0
+			"pageCount": 2,
+$ trim -p 1,1 a.pdf t11.pdf
+E| writing t11.pdf...
+-> 0
+			"pageCount": 1,
+$ extract --mode font form.pdf x1
+E| extracting fonts from form.pdf into x1/ ...
+-> 0
+ls: cannot access 'x1': No such file or directory
+$ extract --mode meta sig.pdf x2
+E| extracting metadata from sig.pdf into x2/ ...
+E| extract metadata sig.pdf: extract metadata: parent obj#1 metadata obj#20: digest: create temporary output x2/sig_Metadata_Catalog_1_20.txt: open x2/.sig_Metadata_Catalog_1_20.txt.tmp-da6f2f1d50eb9e96: no such file or directory
+-> 1
+ls: cannot access 'x2': No such file or directory
+$ extract --mode font sig.pdf x3
+E| extracting fonts from sig.pdf into x3/ ...
+E| extract fonts sig.pdf: extract fonts: page 1: font "Calibri" obj#5: digest: create temporary output x3/sig_Calibri.ttf: open x3/.sig_Calibri.ttf.tmp-5c64202474ef14a7: no such file or directory
+-> 1
+ls: cannot access 'x3': No such file or directory
+$ nup form:Zz n.pdf 2 a.pdf
+E| page format Zz is unsupported
+-> 1
+$ pages insert -p 1 zz:1 a.pdf n.pdf
+E| unknown parameter prefix "zz"
+-> 1
+$ import zz:1 n.pdf red.png
+E| import images: parse configuration: import configuration clause 1 parameter "zz": unknown parameter prefix "zz"
+-> 1
+$ import f:A4,dim:1 n.pdf red.png
+E| import images: parse configuration: import configuration clause 2 parameter "dim": only one of formsize(papersize) or dimensions allowed
+-> 1
+$ crop  a.pdf n.pdf
+E| crop: missing box configuration
+-> 1
+$ boxes add  a.pdf n.pdf
+E| add boxes: parse page boundaries: missing page boundaries in the form of box definitions/assignments
+-> 1
+$ resize f:Zz a.pdf n.pdf
+E| resize: parse configuration: resize configuration clause 1: resize parameter "f": page format Zz is unsupported
+-> 1
+$ cut hor:x a.pdf x9
+E| cut: parse configuration: cut position must be a float value: x
+-> 1
+$ ndown zz:1 2 a.pdf x9
+E| ndown: parse arguments: parse configuration: unknown parameter prefix "zz"
+-> 1
+$ poster zz:1 a.pdf x9
+E| poster: parse configuration: unknown parameter prefix "zz"
+-> 1
+$ poster f:Zz a.pdf x9
+E| poster: parse configuration: page format Zz is unsupported
+-> 1
+$ booklet zz:1 n.pdf 2 a.pdf
+E| booklet: parse arguments: unknown parameter prefix "zz"
+-> 1
+$ grid zz:1 n.pdf 2 2 a.pdf
+E| grid: parse arguments: unknown parameter prefix "zz"
+-> 1
+$ stamp add --mode text T rot:x a.pdf n.pdf
+E| rotation must be a float value: x
+-> 1
+$ stamp add --mode text T scale:9 rel a.pdf n.pdf
+E| invalid relative scale factor 9.00: 0.0 < i <= 1
+-> 1
+$ zoom factor:x a.pdf n.pdf
+E| zoom: parse configuration: zoom configuration clause 1: zoom parameter "factor": zoom factor: parse float value "x": strconv.ParseFloat: parsing "x": invalid syntax
+-> 1
+$ stamp add --mode text T font:Nope a.pdf n.pdf
+E| Nope is unsupported, please refer to "pdfcpu fonts list"
+-> 1
+$ stamp add --mode image fake.png  a.pdf n.pdf
+E| open fake.png: no such file or directory
+-> 1
+$ viewerpref set a.pdf {"Duplex":"zz"} n.pdf
+E| writing n.pdf...
+E| set viewer preferences: decode JSON: invalid JSON encoding
+E| unknown "Duplex", got: zz, want one of: Simplex, DuplexFlipShortEdge, DuplexFlipLongEdge
+-> 1
+$ viewerpref set a.pdf {"zz":1} n1.pdf
+E| writing n1.pdf...
+-> 0
+$ viewerpref set a.pdf [1] n.pdf
+E| writing n.pdf...
+E| set viewer preferences: decode JSON: invalid JSON encoding
+E| json: cannot unmarshal array into Go value of type model.ViewerPrefJSON
+-> 1
+$ viewerpref set a.pdf {"NumCopies":"x"} n.pdf
+E| writing n.pdf...
+E| set viewer preferences: decode JSON: invalid JSON encoding
+E| json: cannot unmarshal string into Go struct field ViewerPrefJSON.NumCopies of type int
+-> 1
+$ viewerpref set a.pdf {"HideToolBar":true} n2.pdf
+E| writing n2.pdf...
+-> 0
+$ viewerpref set n2.pdf {"NumCopies":2} n3.pdf
+E| writing n3.pdf...
+-> 0
+	"viewerPreferences": {
+		"hideToolbar": true,
+		"numCopies": 2
+	}
+}
+-> 0
+$ form fill form.pdf part.json p1.pdf
+E| filling...
+E| writing p1.pdf...
+-> 0
+					"value": "Ada",
+					"value": "Z",
+					"value": false,
+$ form multifill form.pdf two.json u2
+E| filling multiple forms via form.pdf based on JSON data from two.json into u2/form.pdf ...
+-> 0
+form_01.pdf
+form_02.pdf
+$ form multifill form.pdf h.csv u3
+E| filling multiple forms via form.pdf based on CSV data from h.csv into u3/form.pdf ...
+E| multi-fill form: parse CSV: invalid csv input file
+-> 1
+$ form multifill form.pdf z.csv u3
+E| filling multiple forms via form.pdf based on CSV data from z.csv into u3/form.pdf ...
+E| multi-fill form: parse CSV: invalid csv input file
+-> 1
+$ form multifill form.pdf sh.csv u3
+E| filling multiple forms via form.pdf based on CSV data from sh.csv into u3/form.pdf ...
+E| multi-fill form: parse CSV: invalid csv input file
+E| record on line 2: wrong number of fields
+-> 1
+$ form multifill form.pdf ck.csv u4
+E| filling multiple forms via form.pdf based on CSV data from ck.csv into u4/form.pdf ...
+-> 0
+					"value": "Ada",
+					"value": "",
+					"value": true,
+$ form multifill -m merge form.pdf two.json u5
+E| filling multiple forms via form.pdf based on JSON data from two.json into u5/form.pdf ...
+-> 0
+					"name": "first",
+					"value": "Ada",
+					"name": "last",
+					"value": "",
+					"name": "3.first",
+					"value": "Ada",
+					"name": "3.last",
+					"value": "Y",
+					"name": "ok",
+					"value": true,
+					"name": "3.ok",
+					"value": false,
+$ optimize a.txt b.pdf
+E| a.txt needs extension ".pdf".
+-> 1
+$ trim -p 1 A.PDF up.pdf
+E| writing up.pdf...
+-> 0
+$ trim -p 1 a.pdf noext
+E| noext needs extension ".pdf".
+-> 1
+$ attachments add a.pdf nope.txt
+E| writing a.pdf...
+E| adding nope.txt
+E| add attachments: open attachment nope.txt: open nope.txt: no such file or directory
+-> 1

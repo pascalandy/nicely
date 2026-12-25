@@ -1,0 +1,934 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "7dcada5dd35dd5a9d4b3e8030cd82606f04499a864e2b288691833b04cdd5061"
+
+[[jobs]]
+id = "info"
+source = "info"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "pdfcpu info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "validate"
+source = "validate"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu validate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "optimize"
+source = "optimize"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu optimize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu merge"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "split"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "trim"
+source = "trim"
+flags = ["--pages"]
+class = "command"
+wave = 1
+command = "pdfcpu trim"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "collect"
+source = "collect"
+flags = ["--pages"]
+class = "command"
+wave = 1
+command = "pdfcpu collect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pages-insert"
+source = "pages insert"
+flags = ["--pages"]
+class = "command"
+wave = 1
+command = "pdfcpu pages insert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pages-remove"
+source = "pages remove"
+flags = ["--pages"]
+class = "command"
+wave = 1
+command = "pdfcpu pages remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rotate"
+source = "rotate"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu rotate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "resize"
+source = "resize"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu resize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "zoom"
+source = "zoom"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu zoom"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "crop"
+source = "crop"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu crop"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "boxes-list"
+source = "boxes list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu boxes list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "boxes-add"
+source = "boxes add"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu boxes add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "boxes-remove"
+source = "boxes remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu boxes remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "nup"
+source = "nup"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu nup"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "grid"
+source = "grid"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "booklet"
+source = "booklet"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu booklet"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "cut"
+source = "cut"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu cut"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ndown"
+source = "ndown"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu ndown"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "poster"
+source = "poster"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu poster"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "create"
+source = "create"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stamp-add"
+source = "stamp add"
+flags = ["--mode", "text"]
+class = "command"
+wave = 1
+command = "pdfcpu stamp add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stamp-update"
+source = "stamp update"
+flags = ["--mode", "text"]
+class = "command"
+wave = 1
+command = "pdfcpu stamp update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stamp-remove"
+source = "stamp remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu stamp remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "watermark-add"
+source = "watermark add"
+flags = ["--mode", "text"]
+class = "command"
+wave = 1
+command = "pdfcpu watermark add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "watermark-update"
+source = "watermark update"
+flags = ["--mode", "text"]
+class = "command"
+wave = 1
+command = "pdfcpu watermark update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "watermark-remove"
+source = "watermark remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu watermark remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "extract"
+flags = ["--mode", "image"]
+class = "command"
+wave = 1
+command = "pdfcpu extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "images-list"
+source = "images list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu images list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "images-update"
+source = "images update"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu images update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attachments-list"
+source = "attachments list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu attachments list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attachments-add"
+source = "attachments add"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu attachments add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attachments-remove"
+source = "attachments remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu attachments remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attachments-extract"
+source = "attachments extract"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu attachments extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "portfolio-list"
+source = "portfolio list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu portfolio list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "portfolio-add"
+source = "portfolio add"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu portfolio add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "portfolio-remove"
+source = "portfolio remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu portfolio remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "portfolio-extract"
+source = "portfolio extract"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu portfolio extract"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bookmarks-list"
+source = "bookmarks list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu bookmarks list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bookmarks-export"
+source = "bookmarks export"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu bookmarks export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bookmarks-import"
+source = "bookmarks import"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu bookmarks import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "bookmarks-remove"
+source = "bookmarks remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu bookmarks remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "annotations-list"
+source = "annotations list"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "pdfcpu annotations list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "annotations-remove"
+source = "annotations remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu annotations remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "keywords-list"
+source = "keywords list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu keywords list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "keywords-add"
+source = "keywords add"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu keywords add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "keywords-remove"
+source = "keywords remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu keywords remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "properties-list"
+source = "properties list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu properties list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "properties-add"
+source = "properties add"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu properties add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "properties-remove"
+source = "properties remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu properties remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-list"
+source = "form list"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "pdfcpu form list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-export"
+source = "form export"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-fill"
+source = "form fill"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form fill"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-multifill"
+source = "form multifill"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form multifill"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-lock"
+source = "form lock"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form lock"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-unlock"
+source = "form unlock"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form unlock"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-reset"
+source = "form reset"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form reset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "form-remove"
+source = "form remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu form remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagelayout-list"
+source = "pagelayout list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagelayout list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagelayout-set"
+source = "pagelayout set"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagelayout set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagelayout-reset"
+source = "pagelayout reset"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagelayout reset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagemode-list"
+source = "pagemode list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagemode list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagemode-set"
+source = "pagemode set"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagemode set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pagemode-reset"
+source = "pagemode reset"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu pagemode reset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viewerpref-list"
+source = "viewerpref list"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "pdfcpu viewerpref list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viewerpref-set"
+source = "viewerpref set"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu viewerpref set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "viewerpref-reset"
+source = "viewerpref reset"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu viewerpref reset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "encrypt"
+source = "encrypt"
+flags = ["--opw-file"]
+class = "command"
+wave = 1
+command = "pdfcpu encrypt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "decrypt"
+source = "decrypt"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu decrypt"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "changeupw"
+source = "changeupw"
+flags = ["--opw-file", "--upwold-file", "--upwnew-file"]
+class = "command"
+wave = 1
+command = "pdfcpu changeupw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "changeopw"
+source = "changeopw"
+flags = ["--opwold-file", "--opwnew-file"]
+class = "command"
+wave = 1
+command = "pdfcpu changeopw"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "permissions-list"
+source = "permissions list"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu permissions list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "permissions-set"
+source = "permissions set"
+flags = ["--opw-file", "--perm"]
+class = "command"
+wave = 1
+command = "pdfcpu permissions set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "signatures-validate"
+source = "signatures validate"
+flags = ["--offline", "--all", "--full"]
+class = "command"
+wave = 1
+command = "pdfcpu signatures validate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "signatures-remove"
+source = "signatures remove"
+flags = []
+class = "command"
+wave = 1
+command = "pdfcpu signatures remove"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "images-extract"
+source = "images extract"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "fonts-install"
+source = "fonts install"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "fonts-list"
+source = "fonts list"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "fonts-cheatsheet"
+source = "fonts cheatsheet"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-list"
+source = "certificates list"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-inspect"
+source = "certificates inspect"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-import"
+source = "certificates import"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "certificates-reset"
+source = "certificates reset"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-init"
+source = "config init"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-list"
+source = "config list"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-inspect"
+source = "config inspect"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-validate"
+source = "config validate"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "config-reset"
+source = "config reset"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "paper"
+source = "paper"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "selectedpages"
+source = "selectedpages"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion"
+source = "completion"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "validate-links"
+source = "validate"
+flags = ["--links"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "create-image-urls"
+source = "create"
+flags = ["http-image-src"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "signatures-validate-online"
+source = "signatures validate"
+flags = ["--all", "--full"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

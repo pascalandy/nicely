@@ -1,0 +1,3530 @@
+### pdfcpu version
+version: 0.16.4
+ commit: 0f5ac76d
+   date: 2026-10-27 20:21:02 UTC
+     go: go1.27.3
+### pdfcpu --help
+pdfcpu provides command-line tools for working with PDF files.
+It is built on a Go API for direct PDF control.
+
+Usage:
+  pdfcpu [command]
+
+Available Commands:
+  annotations   List, remove page annotations
+  attachments   List, add, remove, extract embedded file attachments
+  booklet       Arrange pages onto larger sheets of paper to make a booklet or zine
+  bookmarks     List, import, export, remove bookmarks
+  boxes         List, add, remove page boundaries for selected pages
+  certificates  List, inspect, import, reset certificates
+  changeopw     Change owner password
+  changeupw     Change user password
+  collect       Create custom sequence of selected pages
+  completion    Generate shell completion script
+  config        Initialize, list, inspect, validate, reset configuration
+  create        Create PDF content including forms via JSON
+  crop          Set cropbox for selected pages
+  cut           Custom cut pages horizontally or vertically
+  decrypt       Remove password protection
+  encrypt       Set password protection
+  extract       Extract images, fonts, content, pages or metadata
+  fonts         Install, list supported fonts, create cheat sheets
+  form          List, remove fields, lock, unlock, reset, export, fill form via JSON or CSV
+  grid          Rearrange pages or images for enhanced browsing experience
+  help          Help about any command
+  images        List, extract, update images
+  import        Import/convert images to PDF
+  info          Print file info
+  keywords      List, add, remove keywords
+  merge         Concatenate PDFs
+  ndown         Cut selected page into n pages symmetrically
+  nup           Rearrange pages or images for reduced number of pages
+  optimize      Optimize a PDF by getting rid of redundant page resources
+  pagelayout    List, set, reset page layout for opened document
+  pagemode      List, set, reset page mode for opened document
+  pages         Insert, remove selected pages
+  paper         Print list of supported paper sizes
+  permissions   List, set user access permissions
+  portfolio     List, add, remove, extract portfolio entries
+  poster        Create poster using paper size
+  properties    List, add, remove document properties
+  resize        Scale selected pages
+  rotate        Rotate selected pages
+  selectedpages Print definition of the -pages flag
+  signatures    Remove signatures, validate integrity
+  split         Split up inFile by span or bookmark
+  stamp         Add, remove, update text, image or PDF stamps for selected pages
+  trim          Create trimmed version of selected pages
+  validate      Validate PDF against PDF 32000-1:2008 (PDF 1.7) + basic PDF 2.0 validation
+  version       Print version
+  viewerpref    List, set, reset viewer preferences
+  watermark     Add, remove, update watermarks
+  zoom          Zoom in/out of selected pages
+
+Flags:
+  -c, --conf string     set or disable config dir: $path | disable
+      --force           allow overwriting files and other destructive operations
+  -h, --help            help for pdfcpu
+  -o, --offline         disable http traffic
+  -q, --quiet           disable output
+  -v, --verbose count   Increase verbosity. Use -v or -vv.
+
+Use "pdfcpu [command] --help" for more information about a command.
+### pdfcpu annotations --help
+Manage annotations.
+      pages ... Please refer to "pdfcpu selectedpages"
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+      objNr ... obj# from "pdfcpu annotations list"
+    annotId ... id from "pdfcpu annotations list"
+  annotType ... Text, Link, FreeText, Line, Square, Circle, Polygon, PolyLine, HighLight, Underline, Squiggly, StrikeOut, Stamp,
+                Caret, Ink, Popup, FileAttachment, Sound, Movie, Widget, Screen, PrinterMark, TrapNet, Watermark, 3D, Redact
+   
+   Examples:
+
+      List all annotations:
+         pdfcpu annot list in.pdf
+
+      List all annotations as JSON:
+         pdfcpu annot list --json in.pdf
+
+      List annotation of first two pages:
+         pdfcpu annot list in.pdf --pages 1-2
+
+      Remove all page annotations and write to out.pdf:
+         pdfcpu annot remove in.pdf out.pdf
+
+      Remove annotations for first 10 pages:
+         pdfcpu annot remove in.pdf --pages 1-10
+
+      Remove annotations with obj# 37, 38 (see output of pdfcpu annot list)
+         pdfcpu annot remove in.pdf 37 38
+
+      Remove all Widget annotations and write to out.pdf:
+         pdfcpu annot remove in.pdf out.pdf Widget
+
+      Remove all Ink and Widget annotations on page 3:
+         pdfcpu annot remove in.pdf Ink Widget --pages 3
+
+      Remove annotations by type, id and obj# and write to out.pdf:
+         pdfcpu annot remove in.pdf out.pdf Link 30 Text someId
+
+Pipeline examples:
+   aws s3 cp s3://acme-redaction/review.pdf - \
+      | pdfcpu annotations list -
+
+   aws s3 cp s3://acme-redaction/review.pdf - \
+      | pdfcpu annotations remove - - Link \
+      | aws s3 cp - s3://acme-redaction/review-no-links.pdf
+
+Usage:
+  pdfcpu annotations [command]
+
+Available Commands:
+  list        List annotations
+  remove      Remove annotations
+
+Flags:
+  -h, --help              help for annotations
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu annotations list --help
+List annotations
+
+Usage:
+  pdfcpu annotations list inFile [flags]
+
+Flags:
+  -h, --help           help for list
+  -j, --json           output JSON
+  -p, --pages string   pages to process
+
+### pdfcpu annotations remove --help
+Remove annotations
+
+Usage:
+  pdfcpu annotations remove inFile [ outFile ] [ objNr | annotId | annotType]... [flags]
+
+Flags:
+  -h, --help           help for remove
+  -p, --pages string   pages to process
+
+### pdfcpu attachments --help
+Manage embedded file attachments.
+
+    inFile ... input PDF file, use - to read from stdin
+      file ... attachment
+      desc ... description (optional)
+    outDir ... output directory
+
+    Adding attachments:
+           pdfcpu attachment add test.pdf test.mp3 test.mkv
+
+    Adding attachments with description:
+           pdfcpu attachment add "test.mp3, audio" "test.mkv, video"
+
+    Extract all attachments:
+           pdfcpu attachments extract .
+
+    Remove all attachments:
+           pdfcpu attach remove test.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-archive/report.pdf - \
+      | pdfcpu attachments list -
+
+   aws s3 cp s3://acme-archive/report.pdf - \
+      | pdfcpu attachments add - source.xlsx > report-with-source.pdf
+
+   cat report-with-source.pdf \
+      | pdfcpu attachments remove - source.xlsx > report-without-source.pdf
+
+   aws s3 cp s3://acme-archive/report.pdf - \
+      | pdfcpu attachments extract - ./attachments
+
+Usage:
+  pdfcpu attachments [command]
+
+Available Commands:
+  add         Add attachments
+  extract     Extract attachments
+  list        List attachments
+  remove      Remove attachments
+
+Flags:
+  -h, --help              help for attachments
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu attachments add --help
+Add attachments
+
+Usage:
+  pdfcpu attachments add inFile file [ , desc ]... [flags]
+
+Flags:
+  -h, --help   help for add
+
+### pdfcpu attachments extract --help
+Extract attachments
+
+Usage:
+  pdfcpu attachments extract inFile outDir [ file... ] [flags]
+
+Flags:
+  -h, --help   help for extract
+
+### pdfcpu attachments list --help
+List attachments
+
+Usage:
+  pdfcpu attachments list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu attachments remove --help
+Remove attachments
+
+Usage:
+  pdfcpu attachments remove inFile [ file... ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu booklet --help
+Arrange a sequence of pages onto larger sheets of paper for a small book or zine.
+
+      pages       ... for inFile only, please refer to "pdfcpu selectedpages"
+      description ... dimensions, formsize, border, margin
+      outFile     ... output PDF file, use - to write to stdout
+      n           ... booklet style (2, 4, 6, 8)
+      inFile      ... input PDF file, use - to read from stdin
+      imageFiles  ... input image file(s)
+
+There are several styles of booklet, depending on your page/input and sheet/output size,
+the edge along which your booklet will be bound,
+and your preferred method for creating the booklet.
+
+For assembly instructions for each type, see: https://pdfcpu.io/generate/booklet
+
+Pipeline example:
+   aws s3 cp s3://acme-print/zine.pdf - \
+      | pdfcpu booklet - 4 - \
+      | aws s3 cp - s3://acme-print/zine-booklet.pdf
+
+n=2: This is the simplest case and the most common for those printing at home.
+Two of your pages fit on one side of a sheet (eg statement on letter, A5 on A4)
+Assemble by printing on both sides (odd pages on the front and even pages on the back) and folding down the middle.
+
+n=4: Four of your pages fit on one side of a sheet (eg statement on ledger, A5 on A3, A6 on A4).
+
+When printing 4-up, your booklet can be bound either along the long-edge (for portrait this is the left side of the paper, for landscape the top)
+or the short-edge (for portrait this is the top of the paper, for landscape the left side).
+Using a different binding will change the ordering of the pages on the sheet.
+You can set long or short-edge with the 'binding' option.
+
+In 4-up printing, the sets of pages on the bottom of the sheet are rotated so that the cut side of the
+paper is on the bottom of the booklet for every page (for the default portrait, long-edge binding case.
+Similar rotation logic applies for the other three orientations).
+Having the cut edge always on bottom makes for more uniform pages within the book and less work in trimming.
+
+The btype=advanced is a special method for assembling, only for 4-up booklets.
+Printers that are used to collating first and then cutting may prefer this method.
+
+n=6: Six of your pages fit on one side of a sheet. This produces an unusual sized booklet.
+
+   Only available for portrait, long-edge orientation.
+
+n=8: Eight of your pages fit on one side of a sheet (eg A6 on A3).
+
+   Only available for portrait, long-edge orientation.
+
+Perfect binding is a special type of booklet. The main difference is that the binding is glued into a spine,
+meaning that the pages are cut along the binding and not folded as in the other forms of booklet.
+This results in a different page ordering on the sheet than the other methods. If you intend to perfect bind your booklet,
+use btype=perfectbound.
+
+There is also an option to use signatures, a bookbinding method useful for books with higher page counts.
+In this method of binding, you arrange your folios (sheets folded in half) in groups of 'foliosize'.
+Each group is called a signature. You then stack the signatures together to form the book.
+For example, you can bind your paper in groups of eight sheets (foliosize=8), so that each signature containing 32 pages of your book.
+For such a multi folio booklet set 'multifolio:on' and 'foliosize', which defaults to 8.
+The last signature may be shorter, e.g. for a booklet of 120 pages with signature size=16 (foliosize=4) will have 7 complete signatures and a final signature of only 8 pages.
+
+
+                             portrait landscape
+ Possible values for n: 2 ...  1x2       --
+                        4 ...  2x2       2x2
+                        6 ...  2x3       --
+                        8 ...  2x4       --
+
+<description> is a comma separated configuration string containing these optional entries:
+
+   (defaults: "dim:595 842, formsize:A4, btype: booklet, binding: long, multifolio: false, border:off, guides:off, margin:0")
+
+   dimensions:       (width,height) of the output sheet in given display unit eg. '400 200'
+   formsize:         The output sheet size, eg. A4, Letter, Legal...
+                     Append 'L' to enforce landscape mode. (eg. A3L)
+                     Append 'P' to enforce portrait mode. (eg. TabloidP)
+                     Only one of dimensions or formsize is allowed.
+                     Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                     "papersize" is also accepted.
+   btype:            The method for arranging pages into a booklet. (booklet, bookletadvanced, perfectbound)
+   binding:          The edge of the paper which has the binding. (long, short)
+   multifolio:       Generate multi folio booklet (on/off, true/false, t/f) for n=2 and PDF input only.
+   foliosize:        folio size for multi folio booklets only (default:8)
+   border:           Print border (on/off, true/false, t/f)
+   guides:           Print folding and cutting lines (on/off, true/false, t/f)
+   margin:           Apply content margin (float >= 0 in given display unit)
+   backgroundcolor:  sheet background color for margin > 0.
+                     "bgcolor" is also accepted.
+
+All configuration string parameters support completion.
+
+Examples:
+
+   pdfcpu booklet 'formsize:Letter' out.pdf 2 in.pdf
+      Arrange pages of in.pdf 2 per sheet side (4 per sheet, back and front) onto out.pdf
+
+   pdfcpu booklet 'formsize:Ledger' out.pdf 4 in.pdf
+      Arrange pages of in.pdf 4 per sheet side (8 per sheet, back and front) onto out.pdf
+
+   pdfcpu booklet 'formsize:Ledger' out.pdf 6 in.pdf
+      Arrange pages of in.pdf 6 per sheet side (12 per sheet, back and front) onto out.pdf
+
+   pdfcpu booklet 'formsize:A3' out.pdf 8 in.pdf
+      Arrange pages of in.pdf 8 per sheet side (16 per sheet, back and front) onto out.pdf
+
+   pdfcpu booklet 'formsize:A3, binding:short' out.pdf 4 in.pdf
+      Arrange pages of in.pdf 4 per sheet side, with short-edge binding onto out.pdf
+
+   pdfcpu booklet 'formsize:A4, multifolio:on' hardbackbook.pdf 2 in.pdf
+      Arrange pages of in.pdf 2 per sheetside as sequence of folios covering 4*foliosize pages each.
+      See also: https://www.instructables.com/How-to-bind-your-own-Hardback-Book/
+
+   pdfcpu booklet 'formsize:A4, btype:perfectbound' out.pdf 2 in.pdf
+      Arrange pages of in.pdf 2 per sheet side, arranged for perfect binding, onto out.pdf
+
+   pdfcpu booklet 'formsize:A3, btype:bookletadvanced' out.pdf 4 in.pdf
+      Arrange pages of in.pdf 4 per sheet side, arranged for advanced binding, onto out.pdf
+
+Usage:
+  pdfcpu booklet [ description ] outFile n inFile | imageFiles... [flags]
+
+Flags:
+  -h, --help              help for booklet
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu bookmarks --help
+Manage bookmarks.
+
+          inFile ... input PDF file, use - to read from stdin
+      inFileJSON ... input JSON file
+         outFile ... output PDF file, use - to write to stdout
+     outFileJSON ... output JSON file
+
+Pipeline examples:
+   aws s3 cp s3://acme-manuals/product.pdf - \
+      | pdfcpu bookmarks list -
+
+   aws s3 cp s3://acme-manuals/product.pdf - \
+      | pdfcpu bookmarks export - bookmarks.json
+
+   aws s3 cp s3://acme-manuals/product.pdf - \
+      | pdfcpu bookmarks import --replace - bookmarks.json - \
+      | aws s3 cp - s3://acme-manuals/product-bookmarked.pdf
+
+   aws s3 cp s3://acme-manuals/product-bookmarked.pdf - \
+      | pdfcpu bookmarks remove - - \
+      | aws s3 cp - s3://acme-manuals/product-flat.pdf
+
+Usage:
+  pdfcpu bookmarks [command]
+
+Available Commands:
+  export      Export bookmarks
+  import      Import bookmarks
+  list        List bookmarks
+  remove      Remove bookmarks
+
+Flags:
+  -h, --help              help for bookmarks
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu bookmarks export --help
+Export bookmarks
+
+Usage:
+  pdfcpu bookmarks export inFile [ outFileJSON ] [flags]
+
+Flags:
+  -h, --help   help for export
+
+### pdfcpu bookmarks import --help
+Import bookmarks
+
+Usage:
+  pdfcpu bookmarks import inFile inFileJSON [ outFile ] [flags]
+
+Flags:
+  -h, --help      help for import
+  -r, --replace   replace existing bookmarks
+
+### pdfcpu bookmarks list --help
+List bookmarks
+
+Usage:
+  pdfcpu bookmarks list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu bookmarks remove --help
+Remove bookmarks
+
+Usage:
+  pdfcpu bookmarks remove inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu boxes --help
+Manage page boundaries.
+
+     boxTypes ... comma separated list of box types: m(edia), c(rop), t(rim), b(leed), a(rt)
+        pages ... Please refer to "pdfcpu selectedpages"
+  description ... box definitions abs. or rel. to parent box
+       inFile ... input PDF file, use - to read from stdin
+      outFile ... output PDF file, use - to write to stdout
+
+<description> is a sequence of box definitions and assignments:
+
+   m(edia): {box}
+    c(rop): {box}
+     a(rt): {box} | m(edia) | c(rop) | b(leed) | t(rim)
+   b(leed): {box} | m(edia) | c(rop) | a(rt) | t(rim)
+    t(rim): {box} | m(edia) | c(rop) | a(rt) | b(leed)
+
+Examples:
+   pdfcpu boxes list in.pdf
+   pdfcpu boxes list 'bleed,trim' in.pdf
+   pdfcpu boxes add 'crop:[10 10 200 200], trim:5, bleed:trim' in.pdf
+   pdfcpu boxes remove 't,b' in.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-print/ad.pdf - \
+      | pdfcpu boxes list -
+
+   aws s3 cp s3://acme-print/ad.pdf - \
+      | pdfcpu boxes add 'trim:5, bleed:10' - - \
+      | aws s3 cp - s3://acme-print/ad-boxes.pdf
+
+   aws s3 cp s3://acme-print/ad-boxes.pdf - \
+      | pdfcpu boxes remove 'trim,bleed' - - \
+      | aws s3 cp - s3://acme-print/ad-clean-boxes.pdf
+
+box:
+
+   A rectangular region in user space describing one of:
+
+      media box:  boundaries of the physical medium on which the page is to be printed.
+       crop box:  region to which the contents of the page shall be clipped (cropped) when displayed or printed.
+      bleed box:  region to which the contents of the page shall be clipped when output in a production environment.
+       trim box:  intended dimensions of the finished page after trimming.
+        art box:  extent of the page’s meaningful content as intended by the page’s creator.
+
+   Please refer to the PDF Specification 14.11.2 Page Boundaries for details.
+
+   All values are in given display unit (po, in, mm, cm)
+
+   General rules:
+      The media box is mandatory and serves as default for the crop box and is its parent box.
+      The crop box serves as default for art box, bleed box and trim box and is their parent box.
+
+   Arbitrary rectangular region in user space:
+      [0 10 200 150]       lower left corner at (0/10), upper right corner at (200/150)
+                           or xmin:0 ymin:10 xmax:200 ymax:150
+
+   Expressed as margins within parent box:
+      "0.5 0.5 20 20"      absolute, top:.5 right:.5 bottom:20 left:20
+      "0.5 0.5 .1 .1 abs"  absolute, top:.5 right:.5 bottom:.1 left:.1
+      "0.5 0.5 .1 .1 rel"  relative, top:.5 right:.5 bottom:20 left:20
+      "10"                 absolute, top,right,bottom,left:10
+      "10 5"               absolute, top,bottom:10  left,right:5
+      "10 5 15"            absolute, top:10 left,right:5 bottom:15
+      "5%"                 relative, top,right,bottom,left:5% of parent box width/height
+      ".1 .5"              absolute, top,bottom:.1  left,right:.5
+      ".1 .3 rel"          relative, top,bottom:.1=10%  left,right:.3=30%
+      "-10"                absolute, top,right,bottom,left:-10 relative to parent box (for crop box the media box gets expanded)
+
+   Anchored within parent box, use dim and optionally pos, off:
+      "dim: 200 300 abs"                   centered, 200x300 display units
+      "pos:c, off:0 0, dim: 200 300 abs"   centered, 200x300 display units
+      "pos:tl, off:5 5, dim: 50% 50% rel"  anchored to top left corner, 50% width/height of parent box, offset by 5/5 display units
+      "pos:br, off:-5 -5, dim: .5 .5 rel"  anchored to bottom right corner, 50% width/height of parent box, offset by -5/-5 display units
+
+Usage:
+  pdfcpu boxes [command]
+
+Available Commands:
+  add         Add boxes
+  list        List boxes
+  remove      Remove boxes
+
+Flags:
+  -h, --help              help for boxes
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu boxes add --help
+Add boxes
+
+Usage:
+  pdfcpu boxes add description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for add
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu boxes list --help
+List boxes
+
+Usage:
+  pdfcpu boxes list [ boxTypes ] inFile [flags]
+
+Flags:
+  -h, --help          help for list
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu boxes remove --help
+Remove boxes
+
+Usage:
+  pdfcpu boxes remove boxTypes inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu certificates --help
+Manage certificates.
+
+           inFile ... .pem, .p7c, .cer, .crt file
+             json ... output JSON
+
+   Standard builds start with an empty trusted certificate directory.
+   Builds created with -tags pdfcpu_eutl initialize this directory with an
+   embedded snapshot of EU Trusted List certificate bundles.
+
+   Please import any missing certificates.
+
+Usage:
+  pdfcpu certificates [command]
+
+Available Commands:
+  import      Import certificates, replacing matching installed files
+  inspect     Inspect certificates
+  list        List certificates
+  reset       Reset certificates
+
+Flags:
+  -h, --help   help for certificates
+
+### pdfcpu certificates import --help
+Import certificates, replacing matching installed files
+
+Usage:
+  pdfcpu certificates import inFile... [flags]
+
+Flags:
+  -h, --help   help for import
+
+### pdfcpu certificates inspect --help
+Inspect certificates
+
+Usage:
+  pdfcpu certificates inspect inFile [flags]
+
+Flags:
+  -h, --help   help for inspect
+
+### pdfcpu certificates list --help
+List installed trusted certificates.
+
+             json ... output JSON
+
+   Certificates are read from pdfcpu's trusted certificate directory.
+
+Examples:
+   pdfcpu certificates list
+   pdfcpu certificates list --json
+
+Usage:
+  pdfcpu certificates list [flags]
+
+Flags:
+  -h, --help   help for list
+  -j, --json   output JSON
+
+### pdfcpu certificates reset --help
+Reset certificates
+
+Usage:
+  pdfcpu certificates reset [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu changeopw --help
+Change the owner password also known as the set permissions password.
+
+       upw ... current user password (--upw or --upw-file); omission tries an empty password
+    inFile ... input PDF file, use - to read from stdin
+    opwOld ... current owner password
+    opwNew ... new owner password
+   outFile ... output PDF file, use - to write to stdout
+
+File-based password change:
+   pdfcpu changeopw in.pdf --upw-file /run/secrets/upw \
+      --opwold-file /run/secrets/old-password --opwnew-file /run/secrets/new-password out.pdf
+
+   Supply both --opwold-file and --opwnew-file together, with inFile [outFile].
+   Omit positional old and new passwords when using these file options.
+   Both current passwords are authenticated before changing either password.
+
+Pipeline example:
+   aws s3 cp s3://acme-legal/client.pdf - \
+      | pdfcpu changeopw - --upw "$UPW" "$OLD_OPW" "$NEW_OPW" - \
+      | aws s3 cp - s3://acme-legal/client-rotated-opw.pdf
+
+Password files:
+   Use --upw-file or --opw-file wherever the corresponding literal flag is available.
+   Supply each password either directly or through a file, but not both.
+   Password-file options require a filename; they cannot read from stdin.
+   One trailing line ending (LF or CRLF), commonly added by text editors, is allowed and ignored,
+   eg. both "abcde" and "abcde" followed by <Enter> supply the password "abcde".
+   Spaces and any additional line endings are part of the password.
+   An empty file supplies an empty password.
+   Encryption and owner-password replacement require a non-empty owner password.
+
+Usage:
+  pdfcpu changeopw inFile opwOld opwNew [ outFile ] [flags]
+
+Flags:
+  -h, --help                 help for changeopw
+      --opwnew-file string   read new password from file; requires --opwold-file
+      --opwold-file string   read old password from file; requires --opwnew-file
+      --upw string           user password
+      --upw-file string      read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu changeupw --help
+Change the user password also known as the open doc password.
+
+       opw ... current owner password (--opw or --opw-file); omission tries an empty password
+    inFile ... input PDF file, use - to read from stdin
+    upwOld ... old user password
+    upwNew ... new user password
+   outFile ... output PDF file, use - to write to stdout
+
+File-based password change:
+   pdfcpu changeupw in.pdf --opw-file /run/secrets/opw \
+      --upwold-file /run/secrets/old-password --upwnew-file /run/secrets/new-password out.pdf
+
+   Supply both --upwold-file and --upwnew-file together, with inFile [outFile].
+   Omit positional old and new passwords when using these file options.
+   Both current passwords are authenticated before changing either password.
+
+Pipeline example:
+   aws s3 cp s3://acme-legal/client.pdf - \
+      | pdfcpu changeupw - --opw "$OPW" "$OLD_UPW" "$NEW_UPW" - \
+      | aws s3 cp - s3://acme-legal/client-rotated-upw.pdf
+
+Password files:
+   Use --upw-file or --opw-file wherever the corresponding literal flag is available.
+   Supply each password either directly or through a file, but not both.
+   Password-file options require a filename; they cannot read from stdin.
+   One trailing line ending (LF or CRLF), commonly added by text editors, is allowed and ignored,
+   eg. both "abcde" and "abcde" followed by <Enter> supply the password "abcde".
+   Spaces and any additional line endings are part of the password.
+   An empty file supplies an empty password.
+   Encryption and owner-password replacement require a non-empty owner password.
+
+Usage:
+  pdfcpu changeupw inFile upwOld upwNew [ outFile ] [flags]
+
+Flags:
+  -h, --help                 help for changeupw
+      --opw string           owner password
+      --opw-file string      read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upwnew-file string   read new password from file; requires --upwold-file
+      --upwold-file string   read old password from file; requires --upwnew-file
+
+### pdfcpu collect --help
+Create custom sequence of selected pages.
+
+        pages ... Please refer to "pdfcpu selectedpages"
+       inFile ... input PDF file, use - to read from stdin
+      outFile ... output PDF file, use - to write to stdout
+
+Pipeline example:
+   aws s3 cp s3://acme-dataroom/deck.pdf - \
+      | pdfcpu collect -p 1,3,5-7 - - \
+      | aws s3 cp - s3://acme-dataroom/executive-extract.pdf
+
+Usage:
+  pdfcpu collect inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for collect
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process (required)
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu completion --help
+Generate shell completion script for pdfcpu.
+
+To load completions:
+
+Bash:
+
+  $ source <(pdfcpu completion bash)
+
+  # To load completions for each session, execute once:
+  # Linux:
+  $ pdfcpu completion bash > /etc/bash_completion.d/pdfcpu
+  # macOS:
+  $ pdfcpu completion bash > $(brew --prefix)/etc/bash_completion.d/pdfcpu
+
+Zsh:
+
+  # If shell completion is not already enabled in your environment,
+  # you will need to enable it.  You can execute the following once:
+
+  $ echo "autoload -U compinit; compinit" >> ~/.zshrc
+
+  # To load completions for each session, execute once:
+  $ pdfcpu completion zsh > "${fpath[1]}/_pdfcpu"
+
+  # You will need to start a new shell for this setup to take effect.
+
+Fish:
+
+  $ pdfcpu completion fish | source
+
+  # To load completions for each session, execute once:
+  $ pdfcpu completion fish > ~/.config/fish/completions/pdfcpu.fish
+
+PowerShell:
+
+  PS> pdfcpu completion powershell | Out-String | Invoke-Expression
+
+  # To load completions for every new session, run:
+  PS> pdfcpu completion powershell > pdfcpu.ps1
+  # and source this file from your PowerShell profile.
+
+Usage:
+  pdfcpu completion [bash|zsh|fish|powershell]
+
+Flags:
+  -h, --help   help for completion
+
+### pdfcpu config --help
+Manage pdfcpu configuration.
+
+Configuration modes control how pdfcpu obtains settings and resources:
+
+   auto
+      Normal CLI mode. Uses config.yml, user fonts and trusted certificates
+      from the selected configuration root. Missing resources may be created
+      when a command needs them.
+
+   stateless
+      Selected with --conf disable. Uses built-in settings and the 14 core PDF
+      fonts without accessing configuration files, user fonts or trusted
+      certificates.
+
+   read-only
+      Loads an existing file-backed configuration without creating or changing
+      anything. This mode is available to Go API applications. The CLI uses
+      read-only loading internally for config inspect and config validate.
+      There is no CLI flag that selects read-only mode for normal PDF commands.
+
+auto and read-only use the same configuration-root selection:
+--conf PATH, then PDFCPU_CONFIG_ROOT, then the operating system default.
+--conf PATH changes the location; it does not change the mode.
+
+config inspect reports the mode normal PDF commands would use for the selected
+configuration. It may therefore report "mode: auto" even though inspection
+itself is read-only and never writes configuration.
+
+Typical workflows:
+
+   Local CLI using automatic configuration at the default location:
+      pdfcpu validate document.pdf
+
+   Service or container using a managed configuration root:
+      pdfcpu --conf /srv/app-config config init
+      pdfcpu --conf /srv/app-config config validate
+      pdfcpu --conf /srv/app-config validate document.pdf
+
+   Diagnose a selected configuration without modifying it:
+      pdfcpu --conf /srv/app-config config inspect
+      pdfcpu --conf /srv/app-config config inspect --json
+
+   Immutable container using only built-in configuration:
+      pdfcpu --conf disable validate document.pdf
+
+Usage:
+  pdfcpu config [command]
+
+Available Commands:
+  init        Create missing configuration resources
+  inspect     Inspect selected paths and configured policy without modifying configuration
+  list        Print the stored configuration
+  reset       Replace configuration with built-in defaults
+  validate    Validate schema and values without modifying configuration
+
+Flags:
+  -h, --help   help for config
+
+### pdfcpu config init --help
+Create missing configuration resources without replacing existing files.
+
+The selected root contains a pdfcpu directory with config.yml, user fonts and trusted certificates.
+Existing compatible files are preserved while missing resources are created.
+If config.yml already exists but is incompatible or malformed, initialization stops and leaves it unchanged.
+config init never upgrades or repairs an existing config.yml.
+Stateless mode cannot be initialized.
+
+Typical examples:
+   Initialize the operating system default root:
+      pdfcpu config init
+
+   Initialize an explicit root:
+      pdfcpu --conf /srv/app-config config init
+
+Usage:
+  pdfcpu config init [flags]
+
+Flags:
+  -h, --help   help for init
+
+### pdfcpu config inspect --help
+Inspect selected configuration paths, schema, policy and limits without modifying configuration.
+
+            mode ... selected configuration mode: auto | stateless
+          source ... root selection source: flag | environment | os-default
+         default ... true when source is os-default
+       stateless ... true when built-in configuration is used without filesystem resources
+   write capable ... true when the selected mode permits configuration writes
+
+"write capable" does not mean every reported path is writable. See the writable field for each path.
+The reported mode describes how normal operations use the selected configuration; inspection itself never writes.
+The schema version section reports the detected and supported config.yml schema versions.
+Configured values do not include per-operation command-line overrides such as --offline.
+
+Typical examples:
+   Inspect the selected configuration:
+      pdfcpu config inspect
+
+   Emit formatted JSON for automation:
+      pdfcpu config inspect --json
+
+   Confirm stateless operation:
+      pdfcpu --conf disable config inspect
+
+Usage:
+  pdfcpu config inspect [flags]
+
+Flags:
+  -h, --help   help for inspect
+      --json   write JSON output
+
+### pdfcpu config list --help
+Print the selected config.yml path followed by the file exactly as stored.
+
+The command loads and validates the selected configuration before printing it.
+Automatic mode may initialize a missing default tree; an existing compatible config.yml is not modified.
+An incompatible schema produces upgrade or reset guidance instead of file content.
+Command-line overrides are not reflected; use config inspect for selected paths and configured policy.
+
+Typical examples:
+   Print the default configuration:
+      pdfcpu config list
+
+   Print configuration from an explicit root:
+      pdfcpu --conf /srv/app-config config list
+
+Usage:
+  pdfcpu config list [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu config reset --help
+Replace the selected config.yml with built-in defaults for the current configuration schema.
+
+The command preserves user fonts and trusted certificates stored beside config.yml.
+It can replace an incompatible or malformed config.yml because it does not load that file first.
+Back up custom settings before resetting. Without --force, pdfcpu asks for confirmation.
+Stateless mode cannot be reset.
+
+Typical examples:
+   Reset interactively:
+      pdfcpu config reset
+
+   Reset an explicit root without prompting:
+      pdfcpu --conf /srv/app-config config reset --force
+
+Usage:
+  pdfcpu config reset [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu config validate --help
+Validate the complete selected configuration without modifying or initializing it.
+
+The command checks schema compatibility, unknown and duplicate keys, and configuration values.
+An older schema produces reset guidance; a newer schema requires a newer pdfcpu version.
+Stateless mode validates the built-in configuration without accessing filesystem resources.
+
+Typical examples:
+   Validate the default configuration:
+      pdfcpu config validate
+
+   Validate configuration from an explicit root:
+      pdfcpu --conf /srv/app-config config validate
+
+   Validate stateless defaults:
+      pdfcpu --conf disable config validate
+
+Usage:
+  pdfcpu config validate [flags]
+
+Flags:
+  -h, --help   help for validate
+
+### pdfcpu create --help
+Create page content corresponding to declarations in inFileJSON.
+Append new page content to existing page content in inFile and write result to outFile.
+If inFile is absent outFile will be overwritten.
+
+   inFileJSON ... input json file
+       inFile ... optional input PDF file, use - to read from stdin
+      outFile ... output PDF file, use - to write to stdout
+
+A minimalistic sample json:
+{
+   "pages": {
+      "1": {
+         "content": {
+            "text": [
+               {
+                  "value": "Hello pdfcpu user!",
+                  "anchor": "center",
+                  "font": {
+                     "name": "Helvetica",
+                     "size": 12
+                   }
+               }
+            ]
+         }
+      }
+   }
+}
+
+For more info on JSON syntax and examples in a pdfcpu Git checkout:
+   pkg/testdata/json/*
+   pkg/samples/create/*
+
+Pipeline examples:
+   pdfcpu create invoice.json - \
+      | aws s3 cp - s3://acme-billing/invoice.pdf
+
+   aws s3 cp s3://acme-forms/template.pdf - \
+      | pdfcpu create overlay.json - - \
+      | aws s3 cp - s3://acme-forms/template-filled.pdf
+
+Usage:
+  pdfcpu create inFileJSON [ inFile ] outFile [flags]
+
+Flags:
+  -h, --help   help for create
+
+### pdfcpu crop --help
+Set crop box for selected pages.
+
+        pages ... Please refer to "pdfcpu selectedpages"
+  description ... crop box definition abs. or rel. to media box
+       inFile ... input PDF file, use - to read from stdin
+      outFile ... output PDF file, use - to write to stdout
+
+Examples:
+   pdfcpu crop '[0 0 500 500]' in.pdf ... crop a 500x500 points region located in lower left corner
+   pdfcpu crop '20' in.pdf -u mm      ... crop relative to media box using a 20mm margin
+
+Pipeline example:
+   aws s3 cp s3://acme-print/catalog.pdf - \
+      | pdfcpu crop '10' - - -u mm \
+      | aws s3 cp - s3://acme-print/catalog-cropped.pdf
+
+box:
+
+   A rectangular region in user space describing one of:
+
+      media box:  boundaries of the physical medium on which the page is to be printed.
+       crop box:  region to which the contents of the page shall be clipped (cropped) when displayed or printed.
+      bleed box:  region to which the contents of the page shall be clipped when output in a production environment.
+       trim box:  intended dimensions of the finished page after trimming.
+        art box:  extent of the page’s meaningful content as intended by the page’s creator.
+
+   Please refer to the PDF Specification 14.11.2 Page Boundaries for details.
+
+   All values are in given display unit (po, in, mm, cm)
+
+   General rules:
+      The media box is mandatory and serves as default for the crop box and is its parent box.
+      The crop box serves as default for art box, bleed box and trim box and is their parent box.
+
+   Arbitrary rectangular region in user space:
+      [0 10 200 150]       lower left corner at (0/10), upper right corner at (200/150)
+                           or xmin:0 ymin:10 xmax:200 ymax:150
+
+   Expressed as margins within parent box:
+      "0.5 0.5 20 20"      absolute, top:.5 right:.5 bottom:20 left:20
+      "0.5 0.5 .1 .1 abs"  absolute, top:.5 right:.5 bottom:.1 left:.1
+      "0.5 0.5 .1 .1 rel"  relative, top:.5 right:.5 bottom:20 left:20
+      "10"                 absolute, top,right,bottom,left:10
+      "10 5"               absolute, top,bottom:10  left,right:5
+      "10 5 15"            absolute, top:10 left,right:5 bottom:15
+      "5%"                 relative, top,right,bottom,left:5% of parent box width/height
+      ".1 .5"              absolute, top,bottom:.1  left,right:.5
+      ".1 .3 rel"          relative, top,bottom:.1=10%  left,right:.3=30%
+      "-10"                absolute, top,right,bottom,left:-10 relative to parent box (for crop box the media box gets expanded)
+
+   Anchored within parent box, use dim and optionally pos, off:
+      "dim: 200 300 abs"                   centered, 200x300 display units
+      "pos:c, off:0 0, dim: 200 300 abs"   centered, 200x300 display units
+      "pos:tl, off:5 5, dim: 50% 50% rel"  anchored to top left corner, 50% width/height of parent box, offset by 5/5 display units
+      "pos:br, off:-5 -5, dim: .5 .5 rel"  anchored to bottom right corner, 50% width/height of parent box, offset by -5/-5 display units
+
+Usage:
+  pdfcpu crop description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for crop
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu cut --help
+Custom cut pages horizontally or vertically.
+
+         pages ... Please refer to "pdfcpu selectedpages"
+   description ... horizontal, vertical, margin, bgcolor, border
+        inFile ... input PDF file, use - to read from stdin
+        outDir ... output directory
+       outFile ... output file name
+
+   Fine grained custom page cutting.
+   Apply any number of horizontal or vertical page cuts.
+
+   <description> is a comma separated configuration string containing:
+
+      horizontal:   Apply horizontal page cuts at height fraction (origin top left corner)
+                    A sequence of fractions separated by white space.
+
+      vertical:     Apply vertical page cuts at width fraction (origin top left corner)
+                    A sequence of fractions separated by white space.
+
+      margin:       Apply margin / glue area (float >= 0 in given display unit)
+
+      bgcolor:      color value for visualization of margin / glue area.
+
+      border:       if margin set, draw content region border (on/off, true/false, t/f)
+
+
+   Examples:
+
+         pdfcpu cut 'hor:.25' inFile outDir
+            Apply a horizontal page cut at 0.25*height
+            Results in 2 PDF pages.
+
+         pdfcpu cut 'hor:.25, vert:.75' inFile outDir
+            Apply a horizontal page cut at 0.25*height
+            Apply a vertical page cut at 0.75*width
+
+         pdfcpu cut 'hor:.33 .66' inFile outDir
+            Has the same effect as: pdfcpu ndown 3 in.pdf outDir
+
+         pdfcpu cut 'hor:.5, ver:.5' inFile outDir
+            Has the same effect as: pdfcpu ndown 4 in.pdf outDir
+
+   Pipeline example:
+         aws s3 cp s3://acme-print/poster.pdf - \
+            | pdfcpu cut 'hor:.5, ver:.5' - /work/cut-pages
+
+   See also the related commands: poster, ndown
+
+Usage:
+  pdfcpu cut description inFile outDir [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for cut
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu decrypt --help
+Remove password protection and reset permissions.
+
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+
+Pipeline example:
+   aws s3 cp s3://acme-hr/secure/onboarding.pdf - \
+      | pdfcpu decrypt --upw "$UPW" - - \
+      | aws s3 cp - s3://acme-hr/plain/onboarding.pdf
+
+Password files:
+   Use --upw-file or --opw-file wherever the corresponding literal flag is available.
+   Supply each password either directly or through a file, but not both.
+   Password-file options require a filename; they cannot read from stdin.
+   One trailing line ending (LF or CRLF), commonly added by text editors, is allowed and ignored,
+   eg. both "abcde" and "abcde" followed by <Enter> supply the password "abcde".
+   Spaces and any additional line endings are part of the password.
+   An empty file supplies an empty password.
+   Encryption and owner-password replacement require a non-empty owner password.
+
+Usage:
+  pdfcpu decrypt inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for decrypt
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu encrypt --help
+Setup password protection based on user and owner password.
+
+      mode ... algorithm (default=aes)
+       key ... key length in bits (default=256)
+      perm ... user access permissions
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+
+PDF 2.0 files have to be encrypted using aes/256.
+
+Pipeline example:
+   aws s3 cp s3://acme-hr/onboarding.pdf - \
+      | pdfcpu encrypt --opw "$OPW" --upw "$UPW" - - \
+      | aws s3 cp - s3://acme-hr/secure/onboarding.pdf
+
+Password files:
+   Use --upw-file or --opw-file wherever the corresponding literal flag is available.
+   Supply each password either directly or through a file, but not both.
+   Password-file options require a filename; they cannot read from stdin.
+   One trailing line ending (LF or CRLF), commonly added by text editors, is allowed and ignored,
+   eg. both "abcde" and "abcde" followed by <Enter> supply the password "abcde".
+   Spaces and any additional line endings are part of the password.
+   An empty file supplies an empty password.
+   Encryption and owner-password replacement require a non-empty owner password.
+
+Usage:
+  pdfcpu encrypt inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for encrypt
+  -k, --key string        key length in bits: 40|128|256
+  -m, --mode string       algorithm: rc4|aes (default "aes")
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --perm string       user access permissions: none|print|all (default "none")
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu extract --help
+Export inFile's images, fonts, content or pages into outDir.
+
+      mode ... extraction mode
+     pages ... Please refer to "pdfcpu selectedpages"
+    inFile ... input PDF file, use - to read from stdin
+    outDir ... output directory, use - with mode page and one selected page to write to stdout
+
+ The extraction modes are:
+
+  image ... extract images
+   font ... extract font files (supported font types: TrueType)
+content ... extract raw page content
+   page ... extract single page PDFs
+   meta ... extract all metadata (page selection does not apply)
+
+Pipeline example:
+   aws s3 cp s3://acme-archive/contract.pdf - \
+      | pdfcpu extract -m page -p 3 - - \
+      | aws s3 cp - s3://acme-archive/pages/contract-page-3.pdf
+
+Usage:
+  pdfcpu extract inFile outDir [flags]
+
+Flags:
+  -h, --help              help for extract
+  -m, --mode string       extraction mode: i(mage)|f(ont)|c(ontent)|p(age)|m(eta)
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu fonts --help
+Print a list of supported fonts (includes the 14 PDF core fonts).
+Install given True Type fonts(.ttf) or True Type collections(.ttc) for usage in stamps/watermarks.
+Create single page PDF cheat sheets in current dir.
+
+Usage:
+  pdfcpu fonts [command]
+
+Available Commands:
+  cheatsheet  Create font cheat sheets
+  install     Install fonts
+  list        List supported fonts
+
+Flags:
+  -h, --help   help for fonts
+
+### pdfcpu fonts cheatsheet --help
+Create font cheat sheets
+
+Usage:
+  pdfcpu fonts cheatsheet [fontNames...] [flags]
+
+Flags:
+  -h, --help   help for cheatsheet
+
+### pdfcpu fonts install --help
+Install fonts
+
+Usage:
+  pdfcpu fonts install fontFiles... [flags]
+
+Flags:
+  -h, --help   help for install
+
+### pdfcpu fonts list --help
+List supported fonts
+
+Usage:
+  pdfcpu fonts list [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu form --help
+Manage PDF forms.
+
+           inFile ... input PDF file, use - to read from stdin
+       inFileData ... input CSV or JSON file
+       inFileJSON ... input JSON file
+          outFile ... output PDF file, use - to write to stdout where the command writes a single PDF
+      outFileJSON ... output JSON file
+             json ... output form export JSON
+             mode ... output mode (defaults to single)
+           outDir ... output directory
+          outName ... base output name
+          fieldID ... as indicated by "pdfcpu form list"
+        fieldName ... as indicated by "pdfcpu form list"
+
+The output modes are:
+
+    single ... each filled form instance gets written to a separate output file.
+
+    merge  ... all filled form instances are merged together resulting in one output file.
+
+
+Supported usecases:
+
+   1) Get a list of form fields:
+         "pdfcpu form list in.pdf" returns a list of form fields of in.pdf.
+         Each field is identified by its name and id.
+         "pdfcpu form list --json in.pdf" writes the form export JSON to stdout.
+         "pdfcpu form list --json *.pdf" writes one fill-compatible form entry per input file.
+
+   2) Remove some form fields:
+         "pdfcpu form remove in.pdf middleName birthPlace" removes the the two fields "middleName" and "birthPlace".
+         You may supply a mixed list of field ids and field names.
+
+   3) Make some or all fields read-only:
+         "pdfcpu form lock in.pdf dateOfBirth" turns the field "dateOfBirth" into read-only.
+         "pdfcpu from lock in.pdf" makes the form read-only.
+         You may supply a mixed list of field ids and field names.
+
+   4) Make some or all read-only fields writable:
+         "pdfcpu form unlock in.pdf dateOfBirth" makes the field "dateOfBirth" writable.
+         "pdfcpu form unlock in.pdf" makes all fields of in.pdf writable.
+         You may supply a mixed list of field ids and field names.
+
+   5) Clear some or all fields:
+         "pdfcpu form reset in.pdf firstName lastName" resets the fields "firstName" and "lastName" to its default values.
+         "pdfcpu form reset in.pdf" resets the whole form of in.pdf.
+         You may supply a mixed list of field ids and field names.
+
+   6) Export all form fields as preparation for form filling:
+         "pdfcpu form export in.pdf" exports field data into a JSON structure written to in.json.
+
+   7) Fill a form with data:
+         a) Export your form into in.json and edit the field values.
+         b) Optionally trim down each field to id or name and value(s).
+         c) "pdfcpu form fill in.pdf in.json out.pdf" fills in.pdf with form data from in.json and writes the result to out.pdf.
+
+   or
+
+   8) Generate a sequence of filled instances of a form:
+         a) Export your form to in.json and edit the field values.
+            Extend the JSON Array containing the form by using copy & paste and edit the corresponding form data.
+         b) Optionally trim down each field to id or name and value(s).
+         c) "pdfcpu form multifill in.pdf in.json outDir" creates a separate PDF for each filled form instance in outDir.
+      or
+         a) Export your form to in.json.
+         b) Create a CSV file holding form instance data where each CSV line corresponds to one form data tuple.
+            The first line identifies fields via id or name from in.json.
+         c) "pdfcpu form multifill in.pdf in.csv outDir" creates a separate PDF for each filled form instance in outDir.
+
+   or
+
+   9) Generate a sequence of filled instances of a form and merge output:
+         a) Export your form to in.json and edit the field values.
+            Extend the JSON Array containing the form by using copy & paste and edit the corresponding form data.
+         b) Optionally trim down each field to id or name and value(s).
+         c) "pdfcpu form multifill -m merge in.pdf in.json outDir" creates a single output PDF in outDir.
+      or
+         a) Export your form to in.json.
+         b) Create a CSV file holding form instance data where each CSV line corresponds to one form data tuple.
+            The first line identifies fields via id or name in in.json.
+         c) "pdfcpu form multifill -m merge in.pdf in.csv outDir" creates a single output PDF in outDir.
+
+Pipeline examples:
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form list -
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form list --json -
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form export - application.json
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form fill - application.json - \
+      | aws s3 cp - s3://acme-forms/application-filled.pdf
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form lock - - \
+      | aws s3 cp - s3://acme-forms/application-locked.pdf
+
+   aws s3 cp s3://acme-forms/application-locked.pdf - \
+      | pdfcpu form unlock - - \
+      | aws s3 cp - s3://acme-forms/application-unlocked.pdf
+
+   aws s3 cp s3://acme-forms/application-filled.pdf - \
+      | pdfcpu form reset - - \
+      | aws s3 cp - s3://acme-forms/application-reset.pdf
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form remove - - legacyField \
+      | aws s3 cp - s3://acme-forms/application-pruned.pdf
+
+   aws s3 cp s3://acme-forms/application.pdf - \
+      | pdfcpu form multifill -m merge - applications.csv /tmp/pdfcpu-forms - \
+      | aws s3 cp - s3://acme-forms/applications-merged.pdf
+
+   For multifill, outDir is still used for generated form instances even when the merged PDF is written to stdout.
+
+   (For syntax and details please refer to pdfcpu/pkg/api/test/form_test.go)
+
+Usage:
+  pdfcpu form [command]
+
+Available Commands:
+  export      Export form data
+  fill        Fill form with data via JSON
+  list        List form fields
+  lock        Lock form fields
+  multifill   Fill multiple form instances
+  remove      Remove form fields
+  reset       Reset form fields
+  unlock      Unlock form fields
+
+Flags:
+  -h, --help   help for form
+
+### pdfcpu form export --help
+Export form data
+
+Usage:
+  pdfcpu form export inFile [ outFileJSON ] [flags]
+
+Flags:
+  -h, --help   help for export
+
+### pdfcpu form fill --help
+Fill form with data via JSON
+
+Usage:
+  pdfcpu form fill inFile inFileJSON [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for fill
+
+### pdfcpu form list --help
+List form fields
+
+Usage:
+  pdfcpu form list inFile... [flags]
+
+Flags:
+  -h, --help   help for list
+  -j, --json   output JSON
+
+### pdfcpu form lock --help
+Lock form fields
+
+Usage:
+  pdfcpu form lock inFile [ outFile ] [ fieldID | fieldName ]... [flags]
+
+Flags:
+  -h, --help   help for lock
+
+### pdfcpu form multifill --help
+Fill multiple form instances
+
+Usage:
+  pdfcpu form multifill inFile inFileData outDir [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for multifill
+  -m, --mode string   output mode: single|merge (default "single")
+
+### pdfcpu form remove --help
+Remove form fields
+
+Usage:
+  pdfcpu form remove inFile [ outFile ] < fieldID | fieldName >... [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu form reset --help
+Reset form fields
+
+Usage:
+  pdfcpu form reset inFile [ outFile ] [ fieldID | fieldName ]... [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu form unlock --help
+Unlock form fields
+
+Usage:
+  pdfcpu form unlock inFile [ outFile ] [ fieldID | fieldName ]... [flags]
+
+Flags:
+  -h, --help   help for unlock
+
+### pdfcpu grid --help
+Rearrange PDF pages or images for enhanced browsing experience.
+For a PDF inputfile each output page represents a grid of input pages.
+For image inputfiles each output page shows all images laid out onto grids of given paper size.
+This command produces poster like PDF pages convenient for page and image browsing.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+description ... dimensions, formsize, orientation, enforce
+    outFile ... output PDF file, use - to write to stdout
+          m ... grid lines
+          n ... grid columns
+     inFile ... input PDF file, use - to read from stdin
+ imageFiles ... input image file(s)
+
+    <description> is a comma separated configuration string containing:
+
+    optional entries:
+
+        (defaults: "d:595 842, form:A4, o:rd, bo:on, ma:3, enforce:on")
+
+    dimensions:   (width height) in given display unit eg. '400 200'
+
+    formsize:     The output sheet size, eg. A4, Letter, Legal...
+                  Append 'L' to enforce landscape mode. (eg. A3L)
+                  Append 'P' to enforce portrait mode. (eg. TabloidP)
+                  Only one of dimensions or formsize is allowed.
+                  Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                  "papersize" is also accepted.
+
+    orientation:  one of rd ... right down (=default)
+                         dr ... down right
+                         ld ... left down
+                         dl ... down left
+                  Orientation applies to PDF input files only.
+
+    enforce:      enforce best-fit orientation of individual content (on/off, true/false, t/f).
+
+    border:       Print border (on/off, true/false, t/f)
+
+    margin:       Apply content margin (float >= 0 in given display unit)
+
+All configuration string parameters support completion.
+
+Examples: pdfcpu grid out.pdf 1 10 in.pdf
+           Rearrange pages of in.pdf into 1x10 grids and write result to out.pdf using the default orientation.
+           The output page size is the result of a 1(vert)x10(hor) page grid using in.pdf's page size.
+
+          pdfcpu grid 'p:LegalL' out.pdf 2 2 in.pdf
+           Rearrange pages of in.pdf into 2x2 grids and write result to out.pdf using the default orientation.
+           The output page size is the result of a 2(vert)x2(hor) page grid using page size Legal in landscape mode.
+
+          pdfcpu grid 'o:rd' out.pdf 3 2 in.pdf
+           Rearrange pages of in.pdf into 3x2 grids and write result to out.pdf using orientation 'right down'.
+           The output page size is the result of a 3(vert)x2(hor) page grid using in.pdf's page size.
+
+          pdfcpu grid 'd:400 400' out.pdf 8 6 *.jpg
+           Arrange imagefiles onto a 8x6 page grid and write result to out.pdf using a grid cell size of 400x400.
+
+Pipeline example:
+          aws s3 cp s3://acme-docs/manual.pdf - \
+             | pdfcpu grid - 2 2 - \
+             | aws s3 cp - s3://acme-docs/manual-grid.pdf
+
+Usage:
+  pdfcpu grid [ description ] outFile m n inFile | imageFiles... [flags]
+
+Flags:
+  -h, --help              help for grid
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu help --help
+Help provides help for any command in the application.
+Simply type pdfcpu help [path to command] for full details.
+
+Usage:
+  pdfcpu help [command] [flags]
+
+Flags:
+  -h, --help   help for help
+
+### pdfcpu images --help
+Manage images.
+
+     pages ... Please refer to "pdfcpu selectedpages"
+    inFile ... input PDF file, use - to read from stdin
+ imageFile ... image file
+   outFile ... output PDF file, use - to write to stdout for update
+     objNr ... obj# from "pdfcpu images list"
+    pageNr ... Page from "pdfcpu images list"
+        Id ... Id from "pdfcpu images list"
+
+    Example: pdfcpu images list gallery.pdf
+             gallery.pdf:
+             1 images available (1.8 MB)
+             Page Obj# │ Id  │ Type  SoftMask ImgMask │ Width │ Height │ ColorSpace Comp bpc Interp │   Size │ Filters
+             ━━━━━━━━━━┿━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━┿━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━┿━━━━━━━━━━━━
+                1    3 │ Im0 │ image                  │  1268 │    720 │  DeviceRGB    3   8    *   │ 1.8 MB │ FlateDecode
+
+             # Extract all images into the current dir
+             pdfcpu images extract gallery.pdf .
+             extracting images from gallery.pdf into ./ ...
+             optimizing...
+             writing gallery_1_Im0.png
+
+             # Update image with Id=Im0 on page=1 with gallery_1_Im0.png
+             pdfcpu images update gallery.pdf gallery_1_Im0.png
+             pdfcpu images update gallery.pdf gallery_1_Im0.png out.pdf
+
+             # Update image object 3 with logo.png
+             pdfcpu images update gallery.pdf logo.png 3
+             pdfcpu images update gallery.pdf logo.png out.pdf 3
+
+             # update image with Id=Im0 on page=1 with logo.jpg
+             pdfcpu images update gallery.pdf logo.jpg 1 Im0
+             pdfcpu images update gallery.pdf logo.jpg out.pdf 1 Im0
+
+   Pipeline examples:
+             aws s3 cp s3://acme-assets/gallery.pdf - \
+                | pdfcpu images list -
+
+             aws s3 cp s3://acme-assets/gallery.pdf - \
+                | pdfcpu images extract - ./images
+
+             aws s3 cp s3://acme-assets/gallery.pdf - \
+                | pdfcpu images update - logo.jpg - 1 Im0 \
+                | aws s3 cp - s3://acme-assets/gallery-updated.pdf
+
+Usage:
+  pdfcpu images [command]
+
+Available Commands:
+  extract     Extract images
+  list        List images
+  update      Update images
+
+Flags:
+  -h, --help              help for images
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu images extract --help
+Extract images
+
+Usage:
+  pdfcpu images extract inFile outDir [flags]
+
+Flags:
+  -h, --help           help for extract
+  -p, --pages string   pages to process
+
+### pdfcpu images list --help
+List images
+
+Usage:
+  pdfcpu images list inFile... [flags]
+
+Flags:
+  -h, --help           help for list
+  -p, --pages string   pages to process
+
+### pdfcpu images update --help
+Update images
+
+Usage:
+  pdfcpu images update inFile imageFile [ outFile ] [ objNr | (pageNr Id) ] [flags]
+
+Flags:
+  -h, --help   help for update
+
+### pdfcpu import --help
+Turn image files into a PDF page sequence and write the result to outFile.
+If outFile already exists the page sequence will be appended.
+
+Each imageFile will be rendered to a separate page.
+In its simplest form this converts an image into a PDF: "pdfcpu import img.pdf img.jpg"
+
+description ... dimensions, formsize, position, offset, scale factor, boxes
+    outFile ... output PDF file, use - to write to stdout
+  imageFile ... a list of image files, use - to read one image from stdin
+
+  <description> is a comma separated configuration string containing:
+  
+  optional entries:
+
+      (defaults: "dim:595 842, f:A4, pos:full, off:0 0, sc:0.5 rel, dpi:72, gray:off, sepia:off")
+  
+   dimensions:      (width height) in given display unit eg. '400 200' setting the media box
+  
+   formsize:        eg. A4, Letter, Legal...
+                    Append 'L' to enforce landscape mode. (eg. A3L)
+                    Append 'P' to enforce portrait mode. (eg. TabloidP)
+                    Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                    "papersize" is also accepted.
+  
+   position:        one of 'full' or the anchors:
+                        tl|top-left     tc|top-center      tr|top-right
+                         l|left          c|center           r|right
+                        bl|bottom-left  bc|bottom-center   br|bottom-right
+  
+   offset:          (dx dy) in given display unit eg. '15 20'
+  
+   scalefactor:     0.0 <= x <= 1.0 followed by optional 'abs|rel' or 'a|r'
+  
+   dpi:             apply desired dpi
+  
+   gray:            Convert to grayscale (on/off, true/false, t/f)
+  
+   sepia:           Apply sepia effect (on/off, true/false, t/f)
+  
+   backgroundcolor: "bgcolor" is also accepted.
+
+  Only one of dimensions or formsize is allowed.
+  position: full => image dimensions equal page dimensions.
+  All configuration string parameters support completion.
+  
+  e.g. "f:A5, pos:c"                                ... render the image centered on A5 with relative scaling 0.5.'
+       "dim:300 600, pos:bl, off:20 20, sc:1.0 abs" ... render the image anchored to bottom left corner with offset 20,20 and abs. scaling 1.0.
+       "pos:full"                                   ... render the image to a page with corresponding dimensions.
+       "f:A4, pos:c, dpi:300"                       ... render the image centered on A4 respecting a destination resolution of 300 dpi.
+
+Pipeline examples:
+  aws s3 cp s3://acme-assets/logo.png - \
+     | pdfcpu import - - \
+     | aws s3 cp - s3://acme-assets/logo.pdf
+
+  cat photo.jpg \
+     | pdfcpu import 'form:A4, pos:c' - - > photo.pdf
+
+Usage:
+  pdfcpu import [description] outFile imageFile... [flags]
+
+Flags:
+  -h, --help          help for import
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu info --help
+Print info about a PDF file.
+
+   pages ... Please refer to "pdfcpu selectedpages"
+   fonts ... include font info
+    json ... output JSON
+  inFile ... a list of PDF input files, use - to read from stdin
+
+Pipeline example using a file from a pdfcpu Git checkout:
+   cat pkg/testdata/go.pdf \
+      | pdfcpu info --json - \
+      | jq '.infos[] \
+      | {source, pageCount}'
+
+Usage:
+  pdfcpu info inFile... [flags]
+
+Flags:
+      --fonts             include font info
+  -h, --help              help for info
+  -j, --json              output JSON
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu keywords --help
+Manage keywords.
+
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+   keyword ... search keyword
+
+    Eg. adding two keywords:
+           pdfcpu keywords add test.pdf music 'virtual instruments'
+
+        remove all keywords:
+           pdfcpu keywords remove test.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-assets/brochure.pdf - \
+      | pdfcpu keywords list -
+
+   aws s3 cp s3://acme-assets/brochure.pdf - \
+      | pdfcpu keywords add - - approved campaign-2026 \
+      | aws s3 cp - s3://acme-assets/brochure-tagged.pdf
+
+   aws s3 cp s3://acme-assets/brochure-tagged.pdf - \
+      | pdfcpu keywords remove - - campaign-2026 \
+      | aws s3 cp - s3://acme-assets/brochure-untagged.pdf
+
+Usage:
+  pdfcpu keywords [command]
+
+Available Commands:
+  add         Add keywords
+  list        List keywords
+  remove      Remove keywords
+
+Flags:
+  -h, --help              help for keywords
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu keywords add --help
+Add keywords
+
+Usage:
+  pdfcpu keywords add inFile [ outFile ] keyword... [flags]
+
+Flags:
+  -h, --help   help for add
+
+### pdfcpu keywords list --help
+List keywords
+
+Usage:
+  pdfcpu keywords list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu keywords remove --help
+Remove keywords
+
+Usage:
+  pdfcpu keywords remove inFile [ outFile ] [ keyword... ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu merge --help
+Concatenate a sequence of PDFs/inFiles into outFile.
+
+          mode ... merge mode (defaults to create)
+          sort ... sort inFiles by file name
+     bookmarks ... create bookmarks
+ bookmark-mode ... bookmark mode: wrap|preserve (defaults to wrap)
+       divider ... insert blank page between merged documents
+      optimize ... optimize before writing (default: true)
+       outFile ... output PDF file, use - to write to stdout
+        inFile ... a list of PDF files subject to concatenation.
+                   use - to read from stdin for the first inFile in create mode only
+
+The merge modes are:
+    create ... outFile will be created and possibly overwritten (default).
+    append ... if outFile does not exist, it will be created (like in default mode).
+               if outFile already exists, inFiles will be appended to outFile.
+       zip ... zip inFile1 and inFile2 into outFile (which will be created and possibly overwritten).
+
+Skip bookmark creation: -b=false or --bookmarks=false
+
+Preserve input bookmark trees without filename wrapper bookmarks: --bookmark-mode preserve
+
+Skip optimization before writing: --opt=false
+
+Pipeline examples:
+   pdfcpu merge - quarterly/*.pdf \
+      | aws s3 cp - s3://acme-reports/quarterly/merged.pdf
+
+   aws s3 cp s3://acme-reports/cover.pdf - \
+      | pdfcpu merge - - chapter1.pdf chapter2.pdf \
+      | aws s3 cp - s3://acme-reports/book.pdf
+
+Usage:
+  pdfcpu merge outFile inFile... [flags]
+
+Flags:
+      --bookmark-mode string   bookmark mode: wrap|preserve (default "wrap")
+  -b, --bookmarks              create bookmarks
+  -d, --divider                insert blank page between merged documents
+  -h, --help                   help for merge
+  -m, --mode string            merge mode: create|append|zip (default "create")
+      --opt                    optimize before writing
+      --optimize               optimize before writing
+      --rmsig                  remove signatures
+  -s, --sort                   sort inFiles by file name
+
+### pdfcpu ndown --help
+Cut selected page into n pages symmetrically.
+
+         pages ... Please refer to "pdfcpu selectedpages"
+   description ... margin, bgcolor, border
+             n ... the n-Down value (see below for details)
+        inFile ... input PDF file, use - to read from stdin
+        outDir ... output directory
+       outFile ... output file name
+
+   <description> is a comma separated configuration string containing:
+
+      margin:       Apply margin / glue area (float >= 0 in given display unit)
+
+      bgcolor:      color value for visualization of margin / glue area.
+
+      border:       if margin set, draw content region border (on/off, true/false, t/f)
+
+
+                                  grid Eg.
+   Supported values for n: 2 ...  1x2  A1 -> 2 x A2
+                           3 ...  1x3
+                           4 ...  2x2  A1 -> 4 x A3
+                           8 ...  2x4  A1 -> 8 x A4
+                           9 ...  3x3
+                          12 ...  3x4
+                          16 ...  4x4  A1 -> 16 x A5
+
+
+   Examples:
+
+         pdfcpu ndown 2 in.pdf outDir
+            Page form size is A2, the printer supports A3.
+            Quick cut page into 2 equally sized pages.
+
+         pdfcpu ndown 4 in.pdf outDir
+            Page form size is A2, the printer supports A4.
+            Quick cut page into 4 equally (A4) sized pages.
+
+         pdfcpu ndown 'margin:1, bgcol:DarkGray, border:on' 4 in.pdf outDir -u cm
+            Page format size is A2, the printer supports A4.
+            Quick cut page into 4 equally (A4) sized pages and provide a glue area of 1 cm.
+
+   Pipeline example:
+         aws s3 cp s3://acme-print/poster.pdf - \
+            | pdfcpu ndown 4 - /work/tiles
+
+   See also the related commands: poster, cut
+
+Usage:
+  pdfcpu ndown [ description ] n inFile outDir [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for ndown
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu nup --help
+Rearrange existing PDF pages or images into a sequence of page grids.
+This reduces the number of pages and therefore the required print time.
+If the input is one imageFile a single page n-up PDF gets generated.
+
+      pages ... inFile only, please refer to "pdfcpu selectedpages"
+description ... dimensions, formsize, orientation
+    outFile ... output PDF file, use - to write to stdout
+          n ... the n-Up value (see below for details)
+     inFile ... input PDF file, use - to read from stdin
+ imageFiles ... input image file(s)
+
+                              portrait landscape
+ Supported values for n: 2 ...  1x2       2x1
+                         3 ...  1x3       3x1
+                         4 ...  2x2
+                         8 ...  2x4       4x2
+                         9 ...  3x3
+                        12 ...  3x4       4x3
+                        16 ...  4x4
+
+    <description> is a comma separated configuration string containing:
+
+    optional entries:
+
+        (defaults: "di:595 842, form:A4, or:rd, bo:on, ma:3, enforce:on")
+
+    dimensions:      (width,height) in given display unit eg. '400 200'
+
+    formsize:        The output sheet size, eg. A4, Letter, Legal...
+                     Append 'L' to enforce landscape mode. (eg. A3L)
+                     Append 'P' to enforce portrait mode. (eg. TabloidP)
+                     Only one of dimensions or formsize is allowed.
+                     Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                     "papersize" is also accepted.
+
+    orientation:     one of rd ... right down (=default)
+                            dr ... down right
+                            ld ... left down
+                            dl ... down left
+                     Orientation applies to PDF input files only.
+
+    enforce:         enforce best-fit orientation of individual content (on/off, true/false, t/f).
+
+    border:          Print border (on/off, true/false, t/f)
+
+    margin:          for n-up content: float >= 0 in given display unit
+
+    backgroundcolor: background color for margin > 0.
+                     "bgcolor" is also accepted.
+
+All configuration string parameters support completion.
+
+Examples: pdfcpu nup out.pdf 4 in.pdf
+           Rearrange pages of in.pdf into 2x2 grids and write result to out.pdf using the default orientation
+           and default paper size A4. in.pdf's page size will be preserved.
+
+          pdfcpu nup out.pdf 6 in.pdf --pages=3-
+           Rearrange selected pages of in.pdf (all pages starting with page 3) into 3x2 grids and
+           write result to out.pdf using the default orientation and default paper size A4.
+           in.pdf's page size will be preserved.
+
+          pdfcpu nup out.pdf 9 logo.jpg
+           Arrange instances of logo.jpg into a 3x3 grid and write result to out.pdf using the A4 default form size.
+
+          pdfcpu nup 'form:Tabloid' out.pdf 4 *.jpg
+           Rearrange all jpg files into 2x2 grids and write result to out.pdf using the Tabloid form size
+           and the default orientation.
+
+Pipeline example:
+          aws s3 cp s3://acme-print/handout.pdf - \
+             | pdfcpu nup - 4 - \
+             | aws s3 cp - s3://acme-print/handout-4up.pdf
+
+Usage:
+  pdfcpu nup [ description ] outFile n inFile | imageFiles... [flags]
+
+Flags:
+  -h, --help              help for nup
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu optimize --help
+Read inFile, remove redundant page resources like embedded fonts and images and write the result to outFile.
+
+     stats ... append a stats line to a csv file with information about the usage of root and page entries.
+               useful for batch optimization and debugging PDFs.
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+
+Pipeline example:
+   aws s3 cp s3://acme-contracts/master.pdf - \
+      | pdfcpu optimize - - \
+      | aws s3 cp - s3://acme-contracts/optimized/master.pdf
+
+Usage:
+  pdfcpu optimize inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for optimize
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --rmenc             remove encryption
+      --rmsig             remove signatures
+      --stats string      appends a stats line to a csv file
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu pagelayout --help
+Manage the page layout which shall be used when the document is opened:
+
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+     value ... one of:
+
+     SinglePage     ... Display one page at a time (default)
+     OneColumn      ... Display the pages in one continuous column
+     TwoColumnLeft  ... Display the pages in two columns, with odd- numbered pages on the left
+     TwoColumnRight ... Display the pages in two columns, with odd- numbered pages on the right
+     TwoPageLeft    ... Display the pages two at a time, with odd-numbered pages on the left
+     TwoPageRight   ... Display the pages two at a time, with odd-numbered pages on the right
+
+    Eg. set page layout:
+           pdfcpu pagelayout set test.pdf TwoPageLeft
+
+        reset page layout:
+           pdfcpu pagelayout reset test.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-publishing/ebook.pdf - \
+      | pdfcpu pagelayout list -
+
+   aws s3 cp s3://acme-publishing/ebook.pdf - \
+      | pdfcpu pagelayout set - TwoPageLeft - \
+      | aws s3 cp - s3://acme-publishing/ebook-spreads.pdf
+
+   aws s3 cp s3://acme-publishing/ebook-spreads.pdf - \
+      | pdfcpu pagelayout reset - - \
+      | aws s3 cp - s3://acme-publishing/ebook-default-layout.pdf
+
+Usage:
+  pdfcpu pagelayout [command]
+
+Available Commands:
+  list        List page layout
+  reset       Reset page layout
+  set         Set page layout
+
+Flags:
+  -h, --help              help for pagelayout
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu pagelayout list --help
+List page layout
+
+Usage:
+  pdfcpu pagelayout list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu pagelayout reset --help
+Reset page layout
+
+Usage:
+  pdfcpu pagelayout reset inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu pagelayout set --help
+Set page layout
+
+Usage:
+  pdfcpu pagelayout set inFile value [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for set
+
+### pdfcpu pagemode --help
+Manage how the document shall be displayed when opened:
+
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+     value ... one of:
+
+            UseNone ... Neither document outline nor thumbnail images visible (default)
+        UseOutlines ... Document outline visible
+          UseThumbs ... Thumbnail images visible
+         FullScreen ... Full-screen mode, with no menu bar, window controls, or any other window visible
+              UseOC ... Optional content group panel visible (since PDF 1.5)
+     UseAttachments ... Attachments panel visible (since PDF 1.6)
+
+    Eg. set page mode:
+           pdfcpu pagemode set test.pdf UseOutlines
+
+        reset page mode:
+           pdfcpu pagemode reset test.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-publishing/ebook.pdf - \
+      | pdfcpu pagemode list -
+
+   aws s3 cp s3://acme-publishing/ebook.pdf - \
+      | pdfcpu pagemode set - UseOutlines - \
+      | aws s3 cp - s3://acme-publishing/ebook-outlines.pdf
+
+   aws s3 cp s3://acme-publishing/ebook-outlines.pdf - \
+      | pdfcpu pagemode reset - - \
+      | aws s3 cp - s3://acme-publishing/ebook-default-mode.pdf
+
+Usage:
+  pdfcpu pagemode [command]
+
+Available Commands:
+  list        List page mode
+  reset       Reset page mode
+  set         Set page mode
+
+Flags:
+  -h, --help              help for pagemode
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu pagemode list --help
+List page mode
+
+Usage:
+  pdfcpu pagemode list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu pagemode reset --help
+Reset page mode
+
+Usage:
+  pdfcpu pagemode reset inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu pagemode set --help
+Set page mode
+
+Usage:
+  pdfcpu pagemode set inFile value [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for set
+
+### pdfcpu pages --help
+Manage pages.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+       mode ... before, after (default: before)
+description ... dimensions, formsize
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+
+<description> is a comma separated configuration string containing:
+
+  optional entries:
+
+      (defaults: "dim:595 842, f:A4")
+
+  dimensions:      (width height) in given display unit eg. '400 200' setting the media box
+
+  formsize:        eg. A4, Letter, Legal...
+                   Append 'L' to enforce landscape mode. (eg. A3L)
+                   Append 'P' to enforce portrait mode. (eg. TabloidP)
+                   Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                   "papersize" is also accepted.
+
+   All configuration string parameters support completion.
+
+   Examples:      pdfcpu pages insert in.pdf
+                   Insert one blank page before each page using the form size imposed internally by the current media box.
+
+                  pdfcpu pages insert 'f:A5L' in.pdf --pages 3
+                   Insert one blank A5 page in landscape mode before page 3.
+
+                  pdfcpu pages insert in.pdf 'dim: 10 5' --unit cm
+                   Insert one blank 10 x 5 cm separator page for all pages.
+
+                  pdfcpu pages remove in.pdf out.pdf -p odd
+                  pdfcpu pages remove in.pdf out.pdf --pages odd
+                   Remove all odd pages.
+
+Pipeline examples:
+   aws s3 cp s3://acme-forms/packet.pdf - \
+      | pdfcpu pages insert -p 1 - - \
+      | aws s3 cp - s3://acme-forms/packet-with-cover.pdf
+
+   aws s3 cp s3://acme-forms/packet.pdf - \
+      | pdfcpu pages remove -p 2 - - \
+      | aws s3 cp - s3://acme-forms/packet-without-page-2.pdf
+
+Usage:
+  pdfcpu pages [command]
+
+Available Commands:
+  insert      Insert pages
+  remove      Remove pages
+
+Flags:
+  -h, --help              help for pages
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu pages insert --help
+Insert pages
+
+Usage:
+  pdfcpu pages insert [ description ] inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help           help for insert
+  -m, --mode string    insertion mode: before|after (default "before")
+  -p, --pages string   pages to process (required)
+  -u, --unit string    display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu pages remove --help
+Remove pages
+
+Usage:
+  pdfcpu pages remove inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help           help for remove
+  -p, --pages string   pages to process (required)
+
+### pdfcpu paper --help
+Print a list of supported paper sizes.
+
+Usage:
+  pdfcpu paper [flags]
+
+Flags:
+  -h, --help   help for paper
+
+### pdfcpu permissions --help
+Manage user access permissions.
+
+      perm ... user access permissions
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+
+   perm modes:
+           none: 000000000000 (x000)
+          print: 100000000100 (x804)
+            all: 111100111100 (xF3C)
+
+   or perm explicitly:
+         'x' + max. 3 hex digits (max3Hex, eg. xF30)
+         max. 12 binary digits (max12Bits, eg. 111100110000)
+
+   using the permission bits:
+
+      1:  -
+      2:  -
+      3:  Print (security handlers rev.2), draft print (security handlers >= rev.3)
+      4:  Modify contents by operations other than controlled by bits 6, 9, 11.
+      5:  Copy, extract text & graphics
+      6:  Add or modify annotations, fill form fields, in conjunction with bit 4 create/mod form fields.
+      7:  -
+      8:  -
+      9: Fill form fields (security handlers >= rev.3)
+     10: Copy, extract text & graphics (security handlers >= rev.3) (unused since PDF 2.0)
+     11: Assemble document (security handlers >= rev.3)
+     12: Print (security handlers >= rev.3)
+
+Pipeline examples:
+   aws s3 cp s3://acme-legal/protected.pdf - \
+      | pdfcpu permissions list -
+
+   aws s3 cp s3://acme-legal/protected.pdf - \
+      | pdfcpu permissions set --opw "$OPW" --perm print - - \
+      | aws s3 cp - s3://acme-legal/printable.pdf
+
+Password files:
+   Use --upw-file or --opw-file wherever the corresponding literal flag is available.
+   Supply each password either directly or through a file, but not both.
+   Password-file options require a filename; they cannot read from stdin.
+   One trailing line ending (LF or CRLF), commonly added by text editors, is allowed and ignored,
+   eg. both "abcde" and "abcde" followed by <Enter> supply the password "abcde".
+   Spaces and any additional line endings are part of the password.
+   An empty file supplies an empty password.
+   Encryption and owner-password replacement require a non-empty owner password.
+
+Usage:
+  pdfcpu permissions [command]
+
+Available Commands:
+  list        List permissions
+  set         Set permissions
+
+Flags:
+  -h, --help              help for permissions
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu permissions list --help
+List permissions
+
+Usage:
+  pdfcpu permissions list inFile... [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu permissions set --help
+Set permissions
+
+Usage:
+  pdfcpu permissions set inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for set
+      --perm string   user access permissions (default "none")
+
+### pdfcpu portfolio --help
+Manage portfolio entries.
+
+    inFile ... input PDF file, use - to read from stdin
+      file ... attachment
+      desc ... description (optional)
+    outDir ... output directory
+
+    Adding attachments to portfolio:
+           pdfcpu portfolio add test.pdf test.mp3 test.mkv
+
+    Adding attachments to portfolio with description:
+           pdfcpu portfolio add test.pdf "test.mp3, Test sound file" "test.mkv, Test video file"
+
+Pipeline examples:
+   aws s3 cp s3://acme-dataroom/package.pdf - \
+      | pdfcpu portfolio list -
+
+   aws s3 cp s3://acme-dataroom/package.pdf - \
+      | pdfcpu portfolio add - contract.pdf > package-with-contract.pdf
+
+   cat package-with-contract.pdf \
+      | pdfcpu portfolio remove - contract.pdf > package-without-contract.pdf
+
+   aws s3 cp s3://acme-dataroom/package.pdf - \
+      | pdfcpu portfolio extract - ./portfolio
+
+Usage:
+  pdfcpu portfolio [command]
+
+Available Commands:
+  add         Add portfolio entries
+  extract     Extract portfolio entries
+  list        List portfolio entries
+  remove      Remove portfolio entries
+
+Flags:
+  -h, --help              help for portfolio
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu portfolio add --help
+Add portfolio entries
+
+Usage:
+  pdfcpu portfolio add inFile file [ , desc ]... [flags]
+
+Flags:
+  -h, --help   help for add
+
+### pdfcpu portfolio extract --help
+Extract portfolio entries
+
+Usage:
+  pdfcpu portfolio extract inFile outDir [ file... ] [flags]
+
+Flags:
+  -h, --help   help for extract
+
+### pdfcpu portfolio list --help
+List portfolio entries
+
+Usage:
+  pdfcpu portfolio list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu portfolio remove --help
+Remove portfolio entries
+
+Usage:
+  pdfcpu portfolio remove inFile [ file... ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu poster --help
+Create a poster using paper size.
+
+         pages ... Please refer to "pdfcpu selectedpages"
+   description ... formsize(=papersize), dimensions, scalefactor, margin, bgcolor, border
+        inFile ... input PDF file, use - to read from stdin
+        outDir ... output directory
+       outFile ... output file name
+
+   Optionally scale up your page dimensions then define the poster grid tile size via form size or dimensions.
+
+   <description> is a comma separated configuration string containing:
+
+      scalefactor:  Enlarge page by scale factor > 1.
+
+      formsize:     Posterize using tiles with form/paper size eg. A4, Letter, Legal...
+                        Append 'L' to enforce landscape mode. (eg. A3L)
+                        Append 'P' to enforce portrait mode. (eg. A4P, TabloidP)
+                        Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                        "papersize" is also accepted.
+
+      dimensions:   Posterize using tiles with custom dimensions.
+                        (width height) in given display unit eg. "400 200"
+
+      margin:       Apply margin / glue area (float >= 0 in given display unit)
+
+      bgcolor:      color value for visualization of margin / glue area.
+
+      border:       if margin set, draw content region border (on/off, true/false, t/f)
+
+
+   Examples:
+
+         pdfcpu poster 'f:A4' in.pdf outDir
+            Page form size is A2, the printer supports A4.
+            Generate a poster(A2) via a corresponding 2x2 grid of A4 pages.
+
+         pdfcpu poster 'f:A4, scale:2.0' in.pdf outDir
+            Page form size is A2, the printer supports A4.
+            Generate a poster(A0) via a corresponding 4x4 grid of A4 pages.
+
+         pdfcpu poster 'dim:15 10, margin:1, bgcol:DarkGray, border:on' in.pdf outDir -u cm
+            Generate a poster via a corresponding grid with cell size 15x10 cm and provide a glue area of 1 cm.
+
+   Pipeline example:
+         aws s3 cp s3://acme-print/poster.pdf - \
+            | pdfcpu poster 'dim:100 100' - /work/poster-tiles
+
+   See also the related commands: ndown, cut
+
+Usage:
+  pdfcpu poster description inFile outDir [ outFile] [flags]
+
+Flags:
+  -h, --help              help for poster
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu properties --help
+Manage document properties.
+
+       inFile ... input PDF file, use - to read from stdin
+      outFile ... output PDF file, use - to write to stdout
+nameValuePair ... 'name = value'
+         name ... property name
+
+     Eg. adding one property:   pdfcpu properties add test.pdf 'key = value'
+         adding two properties: pdfcpu properties add test.pdf 'key1 = val1' 'key2 = val2'
+
+         remove all properties: pdfcpu properties remove test.pdf
+
+Pipeline examples:
+   aws s3 cp s3://acme-assets/brochure.pdf - \
+      | pdfcpu properties list -
+
+   aws s3 cp s3://acme-assets/brochure.pdf - \
+      | pdfcpu properties add - - 'Subject = Product Launch' \
+      | aws s3 cp - s3://acme-assets/brochure-described.pdf
+
+   aws s3 cp s3://acme-assets/brochure-described.pdf - \
+      | pdfcpu properties remove - - Subject \
+      | aws s3 cp - s3://acme-assets/brochure-clean-meta.pdf
+
+Usage:
+  pdfcpu properties [command]
+
+Available Commands:
+  add         Add properties
+  list        List properties
+  remove      Remove properties
+
+Flags:
+  -h, --help              help for properties
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu properties add --help
+Add properties
+
+Usage:
+  pdfcpu properties add inFile [ outFile ] nameValuePair... [flags]
+
+Flags:
+  -h, --help   help for add
+
+### pdfcpu properties list --help
+List properties
+
+Usage:
+  pdfcpu properties list inFile [flags]
+
+Flags:
+  -h, --help   help for list
+
+### pdfcpu properties remove --help
+Remove properties
+
+Usage:
+  pdfcpu properties remove inFile [ outFile ] [ name... ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu resize --help
+Resize existing pages.
+
+      pages ... please refer to "pdfcpu selectedpages"
+description ... scalefactor, dimensions, formsize, enforce, rotate, border, bgcolor
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+
+    <description> is a comma separated configuration string containing:
+
+      scalefactor:  Resize page by scale factor.
+                        Use scale < 1 to shrink pages.
+                        Use scale > 1 to enlarge pages.
+
+      formsize:     Resize page to form/paper size eg. A4, Letter, Legal...
+                        Append 'L' to enforce landscape mode. (eg. A3L)
+                        Append 'P' to enforce portrait mode. (eg. A4P, TabloidP)
+                        Please refer to "pdfcpu paper" for a comprehensive list of defined paper sizes.
+                        "papersize" is also accepted.
+
+      dimensions:   Resize page to custom dimensions.
+                        (width height) in given display unit eg. "400 200"
+
+      enforce:      preserve the requested output-page orientation (on/off, true/false, t/f).
+
+      rotate:       allow additional best-fit content rotation (on/off, true/false, t/f; default: on).
+                        rotate:off: content scales proportionally and remains centered.
+                        Existing page rotation is still normalized.
+
+      border:       if dimensions set only, draw content region border (on/off, true/false, t/f).
+
+      bgcolor:      if dimensions set only, background color value for unused page regions.
+
+
+   Examples:
+
+         pdfcpu resize 'scale:2' in.pdf out.pdf
+            Enlarge pages by doubling the page dimensions, keep orientation.
+
+         pdfcpu resize 'sc:.5' in.pdf out.pdf --pages 1-3
+            Shrink first 3 pages by cutting in half the page dimensions, keep orientation.
+
+         pdfcpu resize 'dim:40 0' in.pdf out.pdf -u cm
+            Resize pages to width of 40 cm, keep orientation.
+
+         pdfcpu resize 'form:A4' in.pdf out.pdf
+            Resize pages to A4, keep orientation.
+
+         pdfcpu resize 'f:A4P, bgcol:#d0d0d0' in.pdf out.pdf
+            Resize pages to A4 and enforce orientation(here: portrait mode), apply background color.
+
+         pdfcpu resize 'form:A4P, rotate:off' in.pdf out.pdf
+            Keep every page A4 portrait and fit landscape content without additional turn.
+
+         pdfcpu resize 'dim:400 200' in.pdf out.pdf
+            Resize pages to 400 x 200 points, keep orientation.
+
+         pdfcpu resize 'dim:400 200, enforce:true' in.pdf out.pdf
+            Resize pages to 400 x 200 points, enforce orientation.
+
+Pipeline example:
+   aws s3 cp s3://acme-design/spec-sheet.pdf - \
+      | pdfcpu resize 'form:A4' - - \
+      | aws s3 cp - s3://acme-design/spec-sheet-a4.pdf
+
+Usage:
+  pdfcpu resize description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help              help for resize
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu rotate --help
+Rotate selected pages by a multiple of 90 degrees.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+     inFile ... input PDF file, use - to read from stdin
+   rotation ... a multiple of 90 degrees for clockwise rotation
+    outFile ... output PDF file, use - to write to stdout
+
+Pipeline example:
+   aws s3 cp s3://acme-scans/batch.pdf - \
+      | pdfcpu rotate -p odd - 90 - \
+      | aws s3 cp - s3://acme-scans/batch-rotated.pdf
+
+Usage:
+  pdfcpu rotate inFile rotation [outFile] [flags]
+
+Flags:
+  -h, --help              help for rotate
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu selectedpages --help
+Print definition of the -pages flag.
+
+Usage:
+  pdfcpu selectedpages [flags]
+
+Flags:
+  -h, --help   help for selectedpages
+
+### pdfcpu signatures --help
+Manage digital signatures.
+
+           all ... validate all signatures (certified, approval, usage rights, digital timestamps)
+          full ... detailed output including certificate chains, revocation status and any problems encountered
+        inFile ... input PDF file, use - to read from stdin
+       outFile ... output PDF file, use - to write to stdout
+
+       Related configuration parameters: timeoutCRL,
+                                         timeoutOCSP,
+                                         preferredCertRevocationChecker
+
+Pipeline examples:
+   aws s3 cp s3://acme-docs/signed.pdf - \
+      | pdfcpu signatures validate -
+
+   aws s3 cp s3://acme-docs/signed.pdf - \
+      | pdfcpu signatures remove - - \
+      | aws s3 cp - s3://acme-docs/unsigned.pdf
+
+Usage:
+  pdfcpu signatures [command]
+
+Available Commands:
+  remove      Remove signatures
+  validate    Validate signature integrity
+
+Flags:
+  -h, --help              help for signatures
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu signatures remove --help
+Remove signatures
+
+Usage:
+  pdfcpu signatures remove inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help    help for remove
+      --rmenc   remove encryption
+
+### pdfcpu signatures validate --help
+pdfcpu validates signature integrity and reports available trust evidence as a best-effort local assessment.
+
+This command validates signed byte ranges and supported CMS/PKCS#7 signature data.
+
+It also reports
+   o signer meta data
+   o certificate chains
+   o timestamps
+   o revocation responses
+   o DSS data
+   o PAdES-B-B results from supported profile checks where available
+
+Legacy adbe.x509.rsa_sha1 and adbe.pkcs7.sha1 profiles are supported for validation of existing PDFs only.
+
+Certificate-path and revocation checks use pdfcpu's configured local certificate store
+and available CRL/OCSP evidence on a best-effort basis.
+
+This command does not perform legal-validity, eIDAS, enterprise policy or full long-term validation (LTV).
+
+           all ... validate all signatures (certified, approval, usage rights, digital timestamps)
+          full ... detailed output including certificate chains, revocation status and any problems encountered
+        inFile ... input PDF file, use - to read from stdin
+
+Related configuration parameters: timeoutCRL,
+                                  timeoutOCSP,
+                                  preferredCertRevocationChecker
+
+Usage:
+  pdfcpu signatures validate inFile [flags]
+
+Flags:
+  -a, --all    validate all signatures
+  -f, --full   detailed output
+  -h, --help   help for validate
+
+### pdfcpu split --help
+Generate a set of PDFs for the input file in outDir according to given span value or along bookmarks or page numbers.
+
+      mode ... split mode (defaults to span)
+    inFile ... input PDF file, use - to read from stdin
+    outDir ... output directory
+      span ... split span in pages (default: 1) for mode "span"
+    pageNr ... split before a specific page number for mode "page"
+
+The split modes are:
+
+      span     ... Split into PDF files with span pages each (default).
+                   span itself defaults to 1 resulting in single page PDF files.
+
+      bookmark ... Split into PDF files representing sections defined by existing bookmarks.
+                   Assumption: inFile contains an outline dictionary.
+
+      page     ... Split before specific page numbers.
+
+Eg. pdfcpu split test.pdf .      (= pdfcpu split -m span test.pdf . 1)
+      generates:
+         test_1.pdf
+         test_2.pdf
+         etc.
+
+    pdfcpu split test.pdf . 2    (= pdfcpu split -m span test.pdf . 2)
+      generates:
+         test_1-2.pdf
+         test_3-4.pdf
+         etc.
+
+    pdfcpu split -m bookmark test.pdf .
+      generates:
+         test_bm1Title_1-4.pdf
+         test_bm2Title.5-7-pdf
+         etc.
+
+    pdfcpu split -m page test.pdf . 2 4 10
+      generates:
+         test_1.pdf
+         test_2-3.pdf
+         test_4-9.pdf
+         test_10-20.pdf
+
+Pipeline example:
+   aws s3 cp s3://acme-reports/board-pack.pdf - \
+      | pdfcpu split -m page - ./board-pack 10 25
+
+Usage:
+  pdfcpu split inFile outDir [ span | pageNr... ] [flags]
+
+Flags:
+  -h, --help              help for split
+  -m, --mode string       split mode: span | bookmark | page (default "span")
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu stamp --help
+Process stamping for selected pages.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+        upw ... user password
+        opw ... owner password
+       mode ... text, image, PDF
+     string ... display string for text based watermarks
+       file ... image or PDF file
+description ... fontname, points, position, offset, scalefactor, aligntext, rotation,
+                diagonal, opacity, rendermode, strokecolor, fillcolor, bgcolor, margins, border
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+
+Pipeline examples:
+   aws s3 cp s3://acme-branding/proposal.pdf - \
+      | pdfcpu stamp add "CONFIDENTIAL" "pos:tr, scale:.35 abs, op:.6" - - \
+      | aws s3 cp - s3://acme-branding/proposal-stamped.pdf
+
+   aws s3 cp s3://acme-branding/proposal-stamped.pdf - \
+      | pdfcpu stamp update "APPROVED" "pos:tr, scale:.35 abs, op:.6" - - \
+      | aws s3 cp - s3://acme-branding/proposal-approved.pdf
+
+   aws s3 cp s3://acme-branding/proposal-approved.pdf - \
+      | pdfcpu stamp remove - - \
+      | aws s3 cp - s3://acme-branding/proposal-clean.pdf
+
+There are 3 different kinds of stamps:
+   1) text based:
+      --mode text string
+         eg. pdfcpu stamp add "Hello gopher!" "" in.pdf out.pdf --mode text
+         Use the following format strings:
+               %p{off} ... current page number, page number offset off defaults to 0
+               %P      ... total pages
+         eg. pdfcpu stamp add --mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
+                                             'Page %p3 of %P' will base page number on offset=3
+   2) image based
+      --mode image imageFileName
+         supported extensions: .jpg, .jpeg, .png, .tif, .tiff, .webp
+         eg. pdfcpu stamp add 'logo.png' '' in.pdf out.pdf --mode image
+
+   3) PDF based
+      --mode pdf PDFFileName:page#
+         Stamp selected pages of infile with one specific page of a stamp PDF file.
+         Eg: pdfcpu stamp add 'stamp.pdf:3' '' in.pdf out.pdf --mode pdf ... stamp each page of in.pdf with page 3 of stamp.pdf
+      
+      --mode pdf PDFFileName
+         Multistamp your file, meaning apply all pages of a stamp PDF file one by one to ascending pages of inFile.
+         Eg: pdfcpu stamp add 'stamp.pdf' '' in.pdf out.pdf --mode pdf ... multistamp all pages of in.pdf with ascending pages of stamp.pdf
+      
+      --mode pdf PDFFileName:startPage#Src:startPage#Dest
+         Customize your multistamp by starting with startPage#Src of a stamp PDF file.
+         Apply repeatedly pages of the stamp file to inFile starting at startPage#Dest.
+         Eg: pdfcpu stamp add 'stamp.pdf:2:3' '' in.pdf out.pdf --mode pdf ... multistamp starting with page 2 of stamp.pdf onto page 3 of in.pdf
+   
+
+<description> is a comma separated configuration string containing these optional entries:
+
+      (defaults: "font:Helvetica, points:24, rtl:off, pos:c, off:0,0 scale:0.5 rel, rot:0, d:1, op:1, margins:0 and for all colors: 0.5 0.5 0.5")
+
+   fontname:         Please refer to "pdfcpu fonts list"
+
+   scriptname:       to avoid embedding of big font files
+
+                     ISO-15924 code    CID System Info
+                     Hans              UniGB-UTF16-H  / GB1
+                     Hant              UniCNS-UTF16-H / CNS1
+                     Hira, Kana, Jpan  UniJIS-UTF16-H / Japan1
+                     Hang, Kore        UniKS-UTF16-H  / KR
+
+   points:           fontsize in points, in combination with absolute scaling only.
+
+   rtl:              render right to left (on/off, true/false, t/f)
+
+   position:         one of the anchors:
+
+                           tl|top-left     tc|top-center      tr|top-right
+                            l|left          c|center           r|right
+                           bl|bottom-left  bc|bottom-center   br|bottom-right
+
+   offset:           (dx dy) in given display unit eg. '15 20'
+
+   scalefactor:      0.0 < i <= 1.0 {r|rel} | 0.0 < i {a|abs}
+
+   aligntext:        l|left, c|center, r|right, j|justified (for text watermarks only)
+
+   fillcolor:        color value to be used when rendering text, see also rendermode
+                     for backwards compatibility "color" is also accepted.
+
+   strokecolor:      color value to be used when rendering text, see also rendermode
+
+   backgroundcolor:  color value for visualization of the bounding box background for text.
+                     "bgcolor" is also accepted.
+
+   rotation:         -180.0 <= x <= 180.0
+
+   diagonal:         render along diagonal
+                     1..lower left to upper right
+                     2..upper left to lower right (if present overrules r!)
+                     Only one of rotation and diagonal is allowed!
+
+   opacity:          where 0.0 <= x <= 1.0
+
+   mode, rendermode: 0 ... fill (applies fill color)
+                     1 ... stroke (applies stroke color)
+                     2 ... fill & stroke (applies both fill and stroke colors)
+
+   margins:          Set bounding box margins for text (requires background color) i >= 0
+                     i       ... set all four margins
+                     i j     ... set top/bottom margins to i
+                                 set left/right margins to j
+                     i j k   ... set top margin to i
+                                 set left/right margins to j
+                                 set bottom margins to k
+                     i j k l ... set top, right, bottom, left margins
+
+   border:           Set bounding box border for text (requires background color)
+                     i {color} {round}
+                     i     ... border width > 0
+                     color ... border color
+                     round ... set round bounding box corners
+
+   url:              Add link annotation for stamps only (omit https://)
+
+A color value: 3 color intensities, where 0.0 < i < 1.0, eg 1.0,
+               or the hex RGB value: #RRGGBB, eg #FF0000 = red
+
+All configuration string parameters support completion.
+
+e.g. "pos:bl, off: 20 5"   "rot:45"                    "op:0.5, scale:0.5 abs, rot:0"
+     "d:2"                 "scale:.75 abs, points:48"  "rot:-90, scale:0.75 rel"
+     "fo:Courier, scale:0.75, str: 0.5 0.0 0.0, rot:20"
+
+Usage:
+  pdfcpu stamp [command]
+
+Available Commands:
+  add         Add stamps
+  remove      Remove stamps
+  update      Update stamps
+
+Flags:
+  -h, --help           help for stamp
+  -p, --pages string   pages to process
+
+### pdfcpu stamp add --help
+Add stamps
+
+Usage:
+  pdfcpu stamp add string | file description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for add
+  -m, --mode string   stamp mode: text | image | pdf (default "text")
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu stamp remove --help
+Remove stamps
+
+Usage:
+  pdfcpu stamp remove inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu stamp update --help
+Update stamps
+
+Usage:
+  pdfcpu stamp update string | file description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for update
+  -m, --mode string   stamp mode: text | image | pdf (default "text")
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu trim --help
+Generate a trimmed version of inFile for selected pages.
+
+     pages ... Please refer to "pdfcpu selectedpages"
+    inFile ... input PDF file, use - to read from stdin
+   outFile ... output PDF file, use - to write to stdout
+
+Pipeline example:
+   aws s3 cp s3://acme-cases/filing.pdf - \
+      | pdfcpu trim -p 1-12 - - \
+      | aws s3 cp - s3://acme-cases/filing-trimmed.pdf
+
+Usage:
+  pdfcpu trim inFile [outFile] [flags]
+
+Flags:
+  -h, --help              help for trim
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process (required)
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu validate --help
+Check inFile for specification compliance.
+
+      mode ... validation mode
+     links ... check for broken links
+  optimize ... optimize resources (fonts, forms, images)
+    inFile ... input PDF file, use - to read from stdin
+
+The validation modes are:
+    strict ... validate against PDF 32000-1:2008 (PDF 1.7) and rudimentary against PDF 32000:2 (PDF 2.0)
+   relaxed ... (default) like strict but doesn't complain about common spec violations.
+
+Validation turns off optimization unless in verbose mode.
+You can enforce optimization using --opt=true (or just --opt).
+
+Pipeline example:
+   aws s3 cp s3://acme-invoices/invoice.pdf - \
+      | pdfcpu validate -
+
+Usage:
+  pdfcpu validate inFile... [flags]
+
+Flags:
+  -h, --help              help for validate
+  -l, --links             check for broken links
+  -m, --mode string       validation mode: strict|relaxed (default "relaxed")
+      --opt               optimize resources
+      --optimize          optimize resources
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --progress          print each input before validation
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu version --help
+Print the pdfcpu version & build info.
+
+Usage:
+  pdfcpu version [flags]
+
+Flags:
+  -h, --help   help for version
+
+### pdfcpu viewerpref --help
+Manage the way the document shall be displayed on the screen and shall be printed:
+
+              all ... output all (including default values)
+             json ... output JSON
+           inFile ... input PDF file, use - to read from stdin
+       inFileJSON ... input JSON file containing viewing preferences
+       JSONstring ... JSON string containing viewing preferences
+          outFile ... output PDF file, use - to write to stdout
+
+
+    The preferences are:
+
+      HideToolbar           ... Hide tool bars when the document is active (default=false).
+      HideMenubar           ... Hide the menu bar when the document is active (default=false).
+      HideWindowUI          ... Hide user interface elements in the document’s window (default=false).
+      FitWindow             ... Resize the document’s window to fit the size of the first displayed page (default=false).
+      CenterWindow          ... Position the document’s window in the centre of the screen (default=false).
+      DisplayDocTitle       ... true: The window’s title bar should display the document title taken from the dc:title element of the XMP metadata stream.
+                                false: The title bar should display the name of the PDF file containing the document (default=false).
+
+      NonFullScreenPageMode ... How to display the document on exiting full-screen mode:
+                                    UseNone     = Neither document outline nor thumbnail images visible (=default)
+                                    UseOutlines = Document outline visible
+                                    UseThumbs   = Thumbnail images visible
+                                    UseOC       = Optional content group panel visible
+
+      Direction             ... The predominant logical content order for text
+                                    L2R         = Left to right (=default)
+                                    R2L         = Right to left (including vertical writing systems, such as Chinese, Japanese, and Korean)
+
+      ViewArea              ... The name of the page boundary representing the area of a page that shall be displayed when viewing the document on the screen.
+      ViewClip              ... The name of the page boundary to which the contents of a page shall be clipped when viewing the document on the screen.
+      PrintArea             ... The name of the page boundary representing the area of a page that shall be rendered when printing the document.
+      PrintClip             ... The name of the page boundary to which the contents of a page shall be clipped when printing the document.
+                                    All 4 since PDF 1.4 and deprecated as of PDF 2.0
+                                    Page Boundaries: MediaBox, CropBox(=default), TrimBox, BleedBox, ArtBox
+
+      Duplex                ... The paper handling option that shall be used when printing the file from the print dialogue (since PDF 1.7):
+                                    Simplex             = Print single-sided
+                                    DuplexFlipShortEdge = Duplex and flip on the short edge of the sheet
+                                    DuplexFlipLongEdge  = Duplex and flip on the long edge of the sheet
+
+      PickTrayByPDFSize     ... Whether the PDF page size shall be used to select the input paper tray.
+
+      PrintPageRange        ... The page numbers used to initialize the print dialogue box when the file is printed (since PDF 1.7).
+                                The array shall contain an even number of integers to be interpreted in pairs, with each pair specifying
+                                the first and last pages in a sub-range of pages to be printed. The first page of the PDF file shall be denoted by 1.
+
+      NumCopies             ... The number of copies that shall be printed when the print dialog is opened for this file (since PDF 1.7).
+
+      Enforce               ... Array of names of Viewer preference settings that shall be enforced by PDF processors and
+                                that shall not be overridden by subsequent selections in the application user interface (since PDF 2.0).
+                                    Possible values: PrintScaling
+
+    Eg. list viewer preferences:
+         pdfcpu viewerpref list test.pdf
+         pdfcpu viewerpref list test.pdf --all
+         pdfcpu viewerpref list test.pdf --json
+         pdfcpu viewerpref list test.pdf -aj
+
+   reset viewer preferences:
+         pdfcpu viewerpref reset test.pdf
+
+   set printer preferences via JSON string (case agnostic):
+         pdfcpu viewerpref set test.pdf "{\"HideMenuBar\": true, \"CenterWindow\": true}"
+         pdfcpu viewerpref set test.pdf "{\"duplex\": \"duplexFlipShortEdge\", \"printPageRange\": [1, 4, 10, 12], \"NumCopies\": 3}"
+
+   set viewer preferences via JSON file:
+         pdfcpu viewerpref set test.pdf viewerpref.json
+
+         and eg. viewerpref.json (each preference is optional!):
+
+         {
+            "viewerPreferences": {
+               "HideToolBar": true,
+               "HideMenuBar": false,
+               "HideWindowUI": false,
+               "FitWindow": true,
+               "CenterWindow": true,
+               "DisplayDocTitle": true,
+               "NonFullScreenPageMode": "UseThumbs",
+               "Direction": "R2L",
+               "Duplex": "Simplex",
+               "PickTrayByPDFSize": false,
+               "PrintPageRange": [
+                  1, 4,
+                  10, 20
+               ],
+               "NumCopies": 3,
+               "Enforce": [
+                  "PrintScaling"
+               ]
+            }
+         }
+
+Pipeline examples:
+   aws s3 cp s3://acme-print/catalog.pdf - \
+      | pdfcpu viewerpref list -
+
+   aws s3 cp s3://acme-print/catalog.pdf - \
+      | pdfcpu viewerpref set - '{"Duplex":"DuplexFlipLongEdge","NumCopies":2}' - \
+      | aws s3 cp - s3://acme-print/catalog-print-ready.pdf
+
+   aws s3 cp s3://acme-print/catalog-print-ready.pdf - \
+      | pdfcpu viewerpref reset - - \
+      | aws s3 cp - s3://acme-print/catalog-default-viewer.pdf
+
+Usage:
+  pdfcpu viewerpref [command]
+
+Available Commands:
+  list        List viewer preferences
+  reset       Reset viewer preferences
+  set         Set viewer preferences
+
+Flags:
+  -h, --help              help for viewerpref
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu viewerpref list --help
+List viewer preferences
+
+Usage:
+  pdfcpu viewerpref list inFile [flags]
+
+Flags:
+  -a, --all    output all (including default values)
+  -h, --help   help for list
+  -j, --json   output JSON
+
+### pdfcpu viewerpref reset --help
+Reset viewer preferences
+
+Usage:
+  pdfcpu viewerpref reset inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for reset
+
+### pdfcpu viewerpref set --help
+Set viewer preferences
+
+Usage:
+  pdfcpu viewerpref set inFile ( inFileJSON | JSONstring ) [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for set
+
+### pdfcpu watermark --help
+Process watermarking for selected pages.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+       mode ... text, image, PDF
+     string ... display string for text based watermarks
+       file ... image or PDF file
+description ... fontname, points, position, offset, scalefactor, aligntext, rotation,
+                diagonal, opacity, rendermode, strokecolor, fillcolor, bgcolor, margins, border
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+
+Pipeline examples:
+   aws s3 cp s3://acme-dataroom/draft.pdf - \
+      | pdfcpu watermark add "DRAFT" "diag:1, scale:.8 rel, op:.25" - - \
+      | aws s3 cp - s3://acme-dataroom/draft-watermarked.pdf
+
+   aws s3 cp s3://acme-dataroom/draft-watermarked.pdf - \
+      | pdfcpu watermark update "REVIEW" "diag:1, scale:.8 rel, op:.25" - - \
+      | aws s3 cp - s3://acme-dataroom/draft-review.pdf
+
+   aws s3 cp s3://acme-dataroom/draft-review.pdf - \
+      | pdfcpu watermark remove - - \
+      | aws s3 cp - s3://acme-dataroom/draft-clean.pdf
+
+There are 3 different kinds of watermarks:
+
+   1) text based:
+      --mode text string
+         eg. pdfcpu watermark add 'Hello gopher!' '' in.pdf out.pdf --mode text
+         Use the following format strings:
+               %p{off} ... current page number, page number offset off defaults to 0
+               %P      ... total pages
+         eg. pdfcpu watermark add -mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
+                                                'Page %p3 of %P' will base page number on offset=3
+
+   2) image based
+      --mode image imageFileName
+         supported extensions: .jpg, .jpeg, .png, .tif, .tiff, .webp
+         eg. pdfcpu watermark add 'logo.png' '' in.pdf out.pdf --mode image
+
+   3) PDF based
+      --mode pdf PDFFileName:page#
+         Watermark selected pages of infile with one specific page of a watermark PDF file.
+         Eg: pdfcpu watermark add 'watermark.pdf:3' '' in.pdf out.pdf --mode pdf  ... watermark each page of in.pdf with page 3 of watermark.pdf
+
+      --mode pdf PDFFileName
+         Multiwatermark your file, meaning apply all pages of a watermark PDF file one by one to ascending pages of inFile.
+         Eg: pdfcpu watermark add 'watermark.pdf' '' in.pdf out.pdf --mode pdf  ... multiwatermark all pages of in.pdf with ascending pages of watermark.pdf
+
+      --mode pdf PDFFileName:startPage#Src:startPage#Dest
+         Customize your multiwatermark by starting with startPage#Src of a watermark PDF file.
+         Apply repeatedly pages of the watermark file to inFile starting at startPage#Dest.
+         Eg: pdfcpu watermark add 'watermark.pdf:2:3' '' in.pdf out.pdf --mode pdf ... multiwatermark starting with page 2 of watermark.pdf onto page 3 of in.pdf
+
+   A watermark is the first content that gets rendered for a page.
+   The visibility of the watermark depends on the transparency of all layers rendered on top.
+
+
+<description> is a comma separated configuration string containing these optional entries:
+
+      (defaults: "font:Helvetica, points:24, rtl:off, pos:c, off:0,0 scale:0.5 rel, rot:0, d:1, op:1, margins:0 and for all colors: 0.5 0.5 0.5")
+
+   fontname:         Please refer to "pdfcpu fonts list"
+
+   scriptname:       to avoid embedding of big font files
+
+                     ISO-15924 code    CID System Info
+                     Hans              UniGB-UTF16-H  / GB1
+                     Hant              UniCNS-UTF16-H / CNS1
+                     Hira, Kana, Jpan  UniJIS-UTF16-H / Japan1
+                     Hang, Kore        UniKS-UTF16-H  / KR
+
+   points:           fontsize in points, in combination with absolute scaling only.
+
+   rtl:              render right to left (on/off, true/false, t/f)
+
+   position:         one of the anchors:
+
+                           tl|top-left     tc|top-center      tr|top-right
+                            l|left          c|center           r|right
+                           bl|bottom-left  bc|bottom-center   br|bottom-right
+
+   offset:           (dx dy) in given display unit eg. '15 20'
+
+   scalefactor:      0.0 < i <= 1.0 {r|rel} | 0.0 < i {a|abs}
+
+   aligntext:        l|left, c|center, r|right, j|justified (for text watermarks only)
+
+   fillcolor:        color value to be used when rendering text, see also rendermode
+                     for backwards compatibility "color" is also accepted.
+
+   strokecolor:      color value to be used when rendering text, see also rendermode
+
+   backgroundcolor:  color value for visualization of the bounding box background for text.
+                     "bgcolor" is also accepted.
+
+   rotation:         -180.0 <= x <= 180.0
+
+   diagonal:         render along diagonal
+                     1..lower left to upper right
+                     2..upper left to lower right (if present overrules r!)
+                     Only one of rotation and diagonal is allowed!
+
+   opacity:          where 0.0 <= x <= 1.0
+
+   mode, rendermode: 0 ... fill (applies fill color)
+                     1 ... stroke (applies stroke color)
+                     2 ... fill & stroke (applies both fill and stroke colors)
+
+   margins:          Set bounding box margins for text (requires background color) i >= 0
+                     i       ... set all four margins
+                     i j     ... set top/bottom margins to i
+                                 set left/right margins to j
+                     i j k   ... set top margin to i
+                                 set left/right margins to j
+                                 set bottom margins to k
+                     i j k l ... set top, right, bottom, left margins
+
+   border:           Set bounding box border for text (requires background color)
+                     i {color} {round}
+                     i     ... border width > 0
+                     color ... border color
+                     round ... set round bounding box corners
+
+   url:              Add link annotation for stamps only (omit https://)
+
+A color value: 3 color intensities, where 0.0 < i < 1.0, eg 1.0,
+               or the hex RGB value: #RRGGBB, eg #FF0000 = red
+
+All configuration string parameters support completion.
+
+e.g. "pos:bl, off: 20 5"   "rot:45"                    "op:0.5, scale:0.5 abs, rot:0"
+     "d:2"                 "scale:.75 abs, points:48"  "rot:-90, scale:0.75 rel"
+     "fo:Courier, scale:0.75, str: 0.5 0.0 0.0, rot:20"
+
+Usage:
+  pdfcpu watermark [command]
+
+Available Commands:
+  add         Add, remove, update text, image or PDF watermarks for selected pages
+  remove      Remove watermarks
+  update      Update watermarks
+
+Flags:
+  -h, --help           help for watermark
+  -p, --pages string   pages to process
+
+### pdfcpu watermark add --help
+Add, remove, update text, image or PDF watermarks for selected pages
+
+Usage:
+  pdfcpu watermark add string | file description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for add
+  -m, --mode string   watermark mode: text | image | pdf (default "text")
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu watermark remove --help
+Remove watermarks
+
+Usage:
+  pdfcpu watermark remove inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help   help for remove
+
+### pdfcpu watermark update --help
+Update watermarks
+
+Usage:
+  pdfcpu watermark update string | file description inFile [ outFile ] [flags]
+
+Flags:
+  -h, --help          help for update
+  -m, --mode string   watermark mode: text|image|pdf (default "text")
+  -u, --unit string   display unit: po(ints) | in(ches) | cm | mm
+
+### pdfcpu zoom --help
+Zoom in/out of selected pages either by magnification factor or corresponding margin.
+
+      pages ... Please refer to "pdfcpu selectedpages"
+description ... factor, hmargin, vmargin, border, bgcolor
+     inFile ... input PDF file, use - to read from stdin
+    outFile ... output PDF file, use - to write to stdout
+
+Examples:
+   pdfcpu zoom 'factor: '   in.pdf out.pdf            ... zoom in to magnification of 200%
+   pdfcpu zoom 'factor: .5' in.pdf out.pdf            ... zoom out to magnification of 50%
+
+   pdfcpu zoom 'hmargin: -10' in.pdf out.pdf          ... zoom in to horizontal margin of -10 points
+   pdfcpu zoom 'hmargin:  10' in.pdf out.pdf          ... zoom out to horizontal margin of 10 points
+
+   pdfcpu zoom 'hmargin: -1' in.pdf out.pdf --unit cm ... zoom in to horizontal margin of -1 cm
+   pdfcpu zoom 'hmargin:  1' in.pdf out.pdf --unit cm ... zoom out to horizontal margin of 1 cm
+
+   pdfcpu zoom 'vmargin: -10' in.pdf out.pdf          ... zoom in to vertical margin of -10 points
+   pdfcpu zoom 'vmargin:  10' in.pdf out.pdf          ... zoom out to vertical margin of 10 points
+
+   pdfcpu zoom 'vmargin: -1' in.pdf out.pdf --unit cm ... zoom in to vertical margin of -1 cm
+   pdfcpu zoom 'vmargin: 1, border:true, bgcolor:lightgray' in.pdf out.pdf --unit cm ... zoom out to vertical margin of 1 cm
+
+Pipeline example:
+   aws s3 cp s3://acme-presentations/deck.pdf - \
+      | pdfcpu zoom 'hmargin: 10' - - \
+      | aws s3 cp - s3://acme-presentations/deck-with-margin.pdf
+
+Usage:
+  pdfcpu zoom description inFile [outFile] [flags]
+
+Flags:
+  -h, --help              help for zoom
+      --opw string        owner password
+      --opw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+  -p, --pages string      pages to process
+  -u, --unit string       display unit: po(ints) | in(ches) | cm | mm
+      --upw string        user password
+      --upw-file string   read password from file; one trailing line ending (LF or CRLF) is allowed and ignored
+
+### pdfcpu paper
+This is a list of predefined paper sizes:
+
+   ISO 216:1975 A:
+      4A0, 2A0, A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10
+
+   ISO 216:1975 B:
+      B0+, B0, B1+, B1, B2+, B2, B3, B4, B5, B6, B7, B8, B9, B10
+
+   ISO 269:1985 C:
+      C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10
+
+   ISO 217:2013 untrimmed:
+      RA0, RA1, RA2, RA3, RA4, SRA0, SRA1, SRA2, SRA3, SRA4, SRA1+, SRA2+, SRA3+, SRA3++
+
+   American:
+      SuperB(=B+),
+      Tabloid (=ANSIB, DobleCarta), Ledger(=ANSIB, DobleCarta),
+      Legal, GovLegal(=Oficio, Folio),
+      Letter (=ANSIA, Carta, AmericanQuarto), GovLetter, Executive,
+      HalfLetter (=Memo, Statement, Stationary),
+      JuniorLegal (=IndexCard),
+      Photo
+
+   ANSI/ASME Y14.1:
+      ANSIA (=Letter, Carta, AmericanQuarto),
+      ANSIB (=Ledger, Tabloid, DobleCarta),
+      ANSIC, ANSID, ANSIE, ANSIF
+
+   ANSI/ASME Y14.1 Architectural series:
+      ARCHA (=ARCH1),
+      ARCHB (=ARCH2, ExtraTabloide),
+      ARCHC (=ARCH3),
+      ARCHD (=ARCH4),
+      ARCHE (=ARCH6),
+      ARCHE1 (=ARCH5),
+      ARCHE2,
+      ARCHE3
+
+   American uncut:
+      Bond, Book, Cover, Index, NewsPrint (=Tissue), Offset (=Text)
+
+   English uncut:
+      Crown, DoubleCrown, Quad, Demy, DoubleDemy, Medium, Royal, SuperRoyal,
+      DoublePott, DoublePost, Foolscap, DoubleFoolscap
+
+   F4
+
+   China GB/T 148-1997 D Series:
+      D0, D1, D2, D3, D4, D5, D6,
+      RD0, RD1, RD2, RD3, RD4, RD5, RD6
+
+   Japan:
+
+   B-series variant:
+      JIS-B0, JIS-B1, JIS-B2, JIS-B3, JIS-B4, JIS-B5, JIS-B6,
+      JIS-B7, JIS-B8, JIS-B9, JIS-B10, JIS-B11, JIS-B12
+
+   Shirokuban4, Shirokuban5, Shirokuban6
+   Kiku4, Kiku5
+   AB, B40, Shikisen
+### pdfcpu selectedpages
+'-p' or '--pages' selects pages for processing and is a comma separated list of expressions:
+
+	Valid expressions are:
+
+   even ... include even pages           odd ... include odd pages
+      # ... include page #               #-# ... include page range
+     !# ... exclude page #              !#-# ... exclude page range
+     n# ... exclude page #              n#-# ... exclude page range
+
+     #- ... include page # - last page    -# ... include first page - page #
+    !#- ... exclude page # - last page   !-# ... exclude first page - page #
+    n#- ... exclude page # - last page   n-# ... exclude first page - page #
+
+   l-3- ... include last 3 pages         l-3 ... include page # last-3
+  -l-3  ... include all, but last 3    2-l-1 ... pages 2 up to "last-1"
+
+	n serves as an alternative for !, since ! needs to be escaped with single quotes on the cmd line.
+
+        e.g. -3,5,7- or 4-7,!6 or 1-,!5 or odd,n1

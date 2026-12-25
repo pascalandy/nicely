@@ -1,0 +1,3604 @@
+format_version = 1
+contract_version = 1
+domain = "pdfcpu"
+
+# pdfcpu has no version flag. The command version prints the version and exits 0.
+[programs.pdfcpu]
+version = "0.16.4"
+probe = ["version"]
+install = { brew = ["brew", "install", "pdfcpu"] }
+
+[[errors]]
+code = "PDFCPU_FILE_NOT_FOUND"
+exit = 2
+commands = ["pdfcpu info", "pdfcpu validate", "pdfcpu optimize", "pdfcpu merge", "pdfcpu split", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes list", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu import", "pdfcpu create", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu extract", "pdfcpu images list", "pdfcpu images update", "pdfcpu attachments list", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio list", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu bookmarks list", "pdfcpu bookmarks export", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations list", "pdfcpu annotations remove", "pdfcpu keywords list", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties list", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form list", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout list", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode list", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref list", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions list", "pdfcpu permissions set", "pdfcpu signatures validate", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_PERMISSION_DENIED"
+exit = 2
+commands = ["pdfcpu info", "pdfcpu validate", "pdfcpu optimize", "pdfcpu merge", "pdfcpu split", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes list", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu import", "pdfcpu create", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu extract", "pdfcpu images list", "pdfcpu images update", "pdfcpu attachments list", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio list", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu bookmarks list", "pdfcpu bookmarks export", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations list", "pdfcpu annotations remove", "pdfcpu keywords list", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties list", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form list", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout list", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode list", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref list", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions list", "pdfcpu permissions set", "pdfcpu signatures validate", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_INVALID_PDF"
+exit = 2
+commands = ["pdfcpu info", "pdfcpu validate", "pdfcpu optimize", "pdfcpu merge", "pdfcpu split", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes list", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu extract", "pdfcpu images list", "pdfcpu images update", "pdfcpu attachments list", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio list", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu bookmarks list", "pdfcpu bookmarks export", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations list", "pdfcpu annotations remove", "pdfcpu keywords list", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties list", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form list", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout list", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode list", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref list", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions list", "pdfcpu permissions set", "pdfcpu signatures validate", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_UNSUPPORTED_PDF"
+exit = 2
+commands = ["pdfcpu optimize", "pdfcpu merge", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu import", "pdfcpu create", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu images update", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations remove", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions set", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_INVALID_DATA"
+exit = 2
+commands = ["pdfcpu import", "pdfcpu create", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu images update", "pdfcpu bookmarks import", "pdfcpu properties add", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu viewerpref set"]
+
+[[errors]]
+code = "PDFCPU_INVALID_LAYOUT"
+exit = 2
+commands = ["pdfcpu pages insert", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu poster", "pdfcpu import", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu watermark add", "pdfcpu watermark update"]
+
+[[errors]]
+code = "PDFCPU_PAGE_NOT_FOUND"
+exit = 2
+commands = ["pdfcpu split", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu stamp add", "pdfcpu watermark add", "pdfcpu extract", "pdfcpu bookmarks import", "pdfcpu annotations remove"]
+
+[[errors]]
+code = "PDFCPU_PASSWORD_REQUIRED"
+exit = 2
+commands = ["pdfcpu info", "pdfcpu validate", "pdfcpu optimize", "pdfcpu merge", "pdfcpu split", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes list", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu extract", "pdfcpu images list", "pdfcpu images update", "pdfcpu attachments list", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio list", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu bookmarks list", "pdfcpu bookmarks export", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations list", "pdfcpu annotations remove", "pdfcpu keywords list", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties list", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form list", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout list", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode list", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref list", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions list", "pdfcpu permissions set", "pdfcpu signatures validate", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_PASSWORD_WRONG"
+exit = 2
+commands = ["pdfcpu info", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions list", "pdfcpu permissions set"]
+
+[[errors]]
+code = "PDFCPU_NOT_ENCRYPTED"
+exit = 2
+commands = ["pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions set"]
+
+[[errors]]
+code = "PDFCPU_ALREADY_ENCRYPTED"
+exit = 2
+commands = ["pdfcpu encrypt"]
+
+[[errors]]
+code = "PDFCPU_NOTHING_FOUND"
+exit = 2
+commands = ["pdfcpu split", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu extract", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu bookmarks export", "pdfcpu bookmarks remove", "pdfcpu annotations remove", "pdfcpu keywords remove", "pdfcpu properties remove", "pdfcpu form list", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu signatures validate", "pdfcpu signatures remove"]
+
+[[errors]]
+code = "PDFCPU_ITEM_NOT_FOUND"
+exit = 2
+commands = ["pdfcpu images update", "pdfcpu attachments remove", "pdfcpu attachments extract", "pdfcpu portfolio remove", "pdfcpu portfolio extract", "pdfcpu annotations remove", "pdfcpu keywords remove", "pdfcpu properties remove", "pdfcpu form fill", "pdfcpu form multifill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove"]
+
+[[errors]]
+code = "PDFCPU_ITEM_EXISTS"
+exit = 2
+commands = ["pdfcpu split", "pdfcpu attachments add", "pdfcpu portfolio add", "pdfcpu bookmarks import"]
+
+[[errors]]
+code = "PDFCPU_NETWORK_RESOURCE"
+exit = 2
+commands = ["pdfcpu create"]
+
+[[errors]]
+code = "PDFCPU_SIGNATURE_INVALID"
+exit = 1
+commands = ["pdfcpu signatures validate"]
+
+[[errors]]
+code = "PDFCPU_OUTPUT_EXISTS"
+exit = 2
+commands = ["pdfcpu split", "pdfcpu cut", "pdfcpu ndown", "pdfcpu poster", "pdfcpu extract", "pdfcpu attachments extract", "pdfcpu portfolio extract", "pdfcpu form multifill"]
+
+[[errors]]
+code = "PDFCPU_OUTPUT_CONFLICT"
+exit = 1
+commands = ["pdfcpu optimize", "pdfcpu merge", "pdfcpu trim", "pdfcpu collect", "pdfcpu pages insert", "pdfcpu pages remove", "pdfcpu rotate", "pdfcpu resize", "pdfcpu zoom", "pdfcpu crop", "pdfcpu boxes add", "pdfcpu boxes remove", "pdfcpu nup", "pdfcpu grid", "pdfcpu booklet", "pdfcpu import", "pdfcpu create", "pdfcpu stamp add", "pdfcpu stamp update", "pdfcpu stamp remove", "pdfcpu watermark add", "pdfcpu watermark update", "pdfcpu watermark remove", "pdfcpu images update", "pdfcpu attachments add", "pdfcpu attachments remove", "pdfcpu portfolio add", "pdfcpu portfolio remove", "pdfcpu bookmarks export", "pdfcpu bookmarks import", "pdfcpu bookmarks remove", "pdfcpu annotations remove", "pdfcpu keywords add", "pdfcpu keywords remove", "pdfcpu properties add", "pdfcpu properties remove", "pdfcpu form export", "pdfcpu form fill", "pdfcpu form lock", "pdfcpu form unlock", "pdfcpu form reset", "pdfcpu form remove", "pdfcpu pagelayout set", "pdfcpu pagelayout reset", "pdfcpu pagemode set", "pdfcpu pagemode reset", "pdfcpu viewerpref set", "pdfcpu viewerpref reset", "pdfcpu encrypt", "pdfcpu decrypt", "pdfcpu changeupw", "pdfcpu changeopw", "pdfcpu permissions set", "pdfcpu signatures remove"]
+modes = ["run"]
+
+[[commands]]
+path = "pdfcpu"
+summary = "pdfcpu.summary"
+examples = ["ncly pdfcpu info in.pdf", "ncly pdfcpu merge all.pdf one.pdf two.pdf --dry-run"]
+
+[[commands]]
+path = "pdfcpu info"
+summary = "pdfcpu.command.info"
+examples = ["ncly pdfcpu info in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+flags = [
+  { name = "password-file", value = "file", summary = "pdfcpu.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "version", "pages", "page_sizes", "size_count", "title", "author", "subject", "producer", "creator", "created", "modified", "tagged", "linearized", "watermarked", "form", "signatures", "bookmarks", "encrypted", "source_repaired", "attachment_count", "keyword_count", "property_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+version = { type = "string" }
+pages = { type = "integer" }
+page_sizes = { type = "array", items = { type = "object", required = ["width", "height"], properties = { width = { type = "number" }, height = { type = "number" } } } }
+size_count = { type = "integer" }
+title = { type = "string" }
+author = { type = "string" }
+subject = { type = "string" }
+producer = { type = "string" }
+creator = { type = "string" }
+created = { type = "string" }
+modified = { type = "string" }
+tagged = { type = "boolean" }
+linearized = { type = "boolean" }
+watermarked = { type = "boolean" }
+form = { type = "boolean" }
+signatures = { type = "boolean" }
+bookmarks = { type = "boolean" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+attachment_count = { type = "integer" }
+keyword_count = { type = "integer" }
+property_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu validate"
+summary = "pdfcpu.command.validate"
+examples = ["ncly pdfcpu validate in.pdf --strict --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+flags = [
+  { name = "strict", summary = "pdfcpu.flag.strict" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "valid", "strict", "pages", "source_repaired"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+valid = { type = "boolean" }
+strict = { type = "boolean" }
+pages = { type = "integer" }
+source_repaired = { type = "boolean" }
+
+[[commands]]
+path = "pdfcpu optimize"
+summary = "pdfcpu.command.optimize"
+examples = ["ncly pdfcpu optimize in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "images_before", "images_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+images_before = { type = "integer" }
+images_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "images_before", "images_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+images_before = { type = "integer" }
+images_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu merge"
+summary = "pdfcpu.command.merge"
+examples = ["ncly pdfcpu merge all.pdf one.pdf two.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "pdfcpu.arg.inputs" },
+]
+flags = [
+  { name = "zip", summary = "pdfcpu.flag.zip" },
+  { name = "divider", summary = "pdfcpu.flag.divider" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "input_count", "last_input_page", "content_matches", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+input_count = { type = "integer" }
+last_input_page = { type = "integer" }
+content_matches = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "input_count", "last_input_page", "content_matches", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+input_count = { type = "integer" }
+last_input_page = { type = "integer" }
+content_matches = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu split"
+summary = "pdfcpu.command.split"
+examples = ["ncly pdfcpu split in.pdf parts --span 10 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+]
+flags = [
+  { name = "span", value = "number", type = "integer", default = 1, summary = "pdfcpu.flag.span" },
+  { name = "before", value = "page", type = "integer", variadic = true, summary = "pdfcpu.flag.before" },
+  { name = "bookmarks", summary = "pdfcpu.flag.bookmarks" },
+]
+flag_groups = [{ flags = ["span", "before", "bookmarks"], min = 0, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "source_pages", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+source_pages = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "source_pages", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+source_pages = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu trim"
+summary = "pdfcpu.command.trim"
+examples = ["ncly pdfcpu trim in.pdf out.pdf --pages 2-4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", required = true, summary = "pdfcpu.flag.pages_required" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu collect"
+summary = "pdfcpu.command.collect"
+examples = ["ncly pdfcpu collect in.pdf out.pdf --pages 3,1,1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", required = true, summary = "pdfcpu.flag.pages_sequence" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pages"
+summary = "pdfcpu.command.pages"
+
+[[commands]]
+path = "pdfcpu pages insert"
+summary = "pdfcpu.command.pages_insert"
+examples = ["ncly pdfcpu pages insert in.pdf out.pdf --pages 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", required = true, summary = "pdfcpu.flag.pages_required" },
+  { name = "after", summary = "pdfcpu.flag.after" },
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_page" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "first_blank_page", "blank_width", "blank_height", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+first_blank_page = { type = "integer" }
+blank_width = { type = "number" }
+blank_height = { type = "number" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "first_blank_page", "blank_width", "blank_height", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+first_blank_page = { type = "integer" }
+blank_width = { type = "number" }
+blank_height = { type = "number" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pages remove"
+summary = "pdfcpu.command.pages_remove"
+examples = ["ncly pdfcpu pages remove in.pdf out.pdf --pages 2 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", required = true, summary = "pdfcpu.flag.pages_required" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu rotate"
+summary = "pdfcpu.command.rotate"
+examples = ["ncly pdfcpu rotate in.pdf out.pdf 90 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "degrees", required = true, type = "integer", summary = "pdfcpu.arg.degrees" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu resize"
+summary = "pdfcpu.command.resize"
+examples = ["ncly pdfcpu resize in.pdf out.pdf form:A4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_resize" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu zoom"
+summary = "pdfcpu.command.zoom"
+examples = ["ncly pdfcpu zoom in.pdf out.pdf factor:.5 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_zoom" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu crop"
+summary = "pdfcpu.command.crop"
+examples = ["ncly pdfcpu crop in.pdf out.pdf 20 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_crop" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu boxes"
+summary = "pdfcpu.command.boxes"
+
+[[commands]]
+path = "pdfcpu boxes list"
+summary = "pdfcpu.command.boxes_list"
+examples = ["ncly pdfcpu boxes list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "pages", "page_count", "box_count", "rotated_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+pages = { type = "array", items = { type = "object", required = ["page", "rotation", "boxes"], properties = { page = { type = "integer" }, rotation = { type = "integer" }, boxes = { type = "array", items = { type = "object", required = ["name", "corners", "default"], properties = { name = { type = "string" }, corners = { type = "array", items = { type = "number" } }, default = { type = "boolean" } } } } } } }
+page_count = { type = "integer" }
+box_count = { type = "integer" }
+rotated_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu boxes add"
+summary = "pdfcpu.command.boxes_add"
+examples = ["ncly pdfcpu boxes add in.pdf out.pdf trim:5 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_boxes" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu boxes remove"
+summary = "pdfcpu.command.boxes_remove"
+examples = ["ncly pdfcpu boxes remove in.pdf out.pdf trim,bleed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_names" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu nup"
+summary = "pdfcpu.command.nup"
+examples = ["ncly pdfcpu nup in.pdf out.pdf 4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "count", required = true, type = "integer", summary = "pdfcpu.arg.count" },
+]
+flags = [
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_sheet" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu grid"
+summary = "pdfcpu.command.grid"
+examples = ["ncly pdfcpu grid in.pdf out.pdf 2 3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "rows", required = true, type = "integer", summary = "pdfcpu.arg.rows" },
+  { name = "columns", required = true, type = "integer", summary = "pdfcpu.arg.columns" },
+]
+flags = [
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_sheet" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu booklet"
+summary = "pdfcpu.command.booklet"
+examples = ["ncly pdfcpu booklet in.pdf out.pdf 2 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "count", required = true, type = "integer", summary = "pdfcpu.arg.booklet" },
+]
+flags = [
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_booklet" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu cut"
+summary = "pdfcpu.command.cut"
+examples = ["ncly pdfcpu cut in.pdf parts hor:.5 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_cut" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu ndown"
+summary = "pdfcpu.command.ndown"
+examples = ["ncly pdfcpu ndown in.pdf parts 4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+  { name = "count", required = true, type = "integer", summary = "pdfcpu.arg.count" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu poster"
+summary = "pdfcpu.command.poster"
+examples = ["ncly pdfcpu poster in.pdf tiles form:A4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+  { name = "layout", required = true, summary = "pdfcpu.arg.layout_poster" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu import"
+summary = "pdfcpu.command.import"
+examples = ["ncly pdfcpu import photos.pdf one.png two.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "images", required = true, variadic = true, summary = "pdfcpu.arg.images" },
+]
+flags = [
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_import" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu create"
+summary = "pdfcpu.command.create"
+examples = ["ncly pdfcpu create page.json out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "description", required = true, summary = "pdfcpu.arg.description" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu stamp"
+summary = "pdfcpu.command.stamp"
+
+[[commands]]
+path = "pdfcpu stamp add"
+summary = "pdfcpu.command.stamp_add"
+examples = ["ncly pdfcpu stamp add in.pdf out.pdf --text DRAFT --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "pdfcpu.flag.text" },
+  { name = "image", shorthand = "i", value = "file", summary = "pdfcpu.flag.image" },
+  { name = "pdf", shorthand = "d", value = "file", summary = "pdfcpu.flag.pdf_mark" },
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_mark" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+flag_groups = [{ flags = ["text", "image", "pdf"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu stamp update"
+summary = "pdfcpu.command.stamp_update"
+examples = ["ncly pdfcpu stamp update in.pdf out.pdf --text FINAL --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "pdfcpu.flag.text" },
+  { name = "image", shorthand = "i", value = "file", summary = "pdfcpu.flag.image" },
+  { name = "pdf", shorthand = "d", value = "file", summary = "pdfcpu.flag.pdf_mark" },
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_mark" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+flag_groups = [{ flags = ["text", "image", "pdf"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu stamp remove"
+summary = "pdfcpu.command.stamp_remove"
+examples = ["ncly pdfcpu stamp remove in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu watermark"
+summary = "pdfcpu.command.watermark"
+
+[[commands]]
+path = "pdfcpu watermark add"
+summary = "pdfcpu.command.watermark_add"
+examples = ["ncly pdfcpu watermark add in.pdf out.pdf --text DRAFT --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "pdfcpu.flag.text" },
+  { name = "image", shorthand = "i", value = "file", summary = "pdfcpu.flag.image" },
+  { name = "pdf", shorthand = "d", value = "file", summary = "pdfcpu.flag.pdf_mark" },
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_mark" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+flag_groups = [{ flags = ["text", "image", "pdf"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu watermark update"
+summary = "pdfcpu.command.watermark_update"
+examples = ["ncly pdfcpu watermark update in.pdf out.pdf --text FINAL --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "text", shorthand = "t", value = "text", summary = "pdfcpu.flag.text" },
+  { name = "image", shorthand = "i", value = "file", summary = "pdfcpu.flag.image" },
+  { name = "pdf", shorthand = "d", value = "file", summary = "pdfcpu.flag.pdf_mark" },
+  { name = "layout", shorthand = "l", value = "text", summary = "pdfcpu.flag.layout_mark" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+flag_groups = [{ flags = ["text", "image", "pdf"], min = 1, max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu watermark remove"
+summary = "pdfcpu.command.watermark_remove"
+examples = ["ncly pdfcpu watermark remove in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu extract"
+summary = "pdfcpu.command.extract"
+examples = ["ncly pdfcpu extract in.pdf parts --mode image --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+]
+flags = [
+  { name = "mode", shorthand = "m", value = "kind", required = true, values = ["image", "font", "content", "page", "meta"], summary = "pdfcpu.flag.mode" },
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+pages_selected = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu images"
+summary = "pdfcpu.command.images"
+
+[[commands]]
+path = "pdfcpu images list"
+summary = "pdfcpu.command.images_list"
+examples = ["ncly pdfcpu images list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "images", "image_count", "place_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+images = { type = "array", items = { type = "object", required = ["page", "object", "id", "width", "height", "filters"], properties = { page = { type = "integer" }, object = { type = "integer" }, id = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, filters = { type = "string" } } } }
+image_count = { type = "integer" }
+place_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu images update"
+summary = "pdfcpu.command.images_update"
+examples = ["ncly pdfcpu images update in.pdf out.pdf new.png --object 3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "image", required = true, summary = "pdfcpu.arg.new_image" },
+]
+flags = [
+  { name = "object", value = "number", type = "integer", required = true, summary = "pdfcpu.flag.object" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "image_width", "image_height", "image_changed", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+image_width = { type = "integer" }
+image_height = { type = "integer" }
+image_changed = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "image_width", "image_height", "image_changed", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+image_width = { type = "integer" }
+image_height = { type = "integer" }
+image_changed = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu attachments"
+summary = "pdfcpu.command.attachments"
+
+[[commands]]
+path = "pdfcpu attachments list"
+summary = "pdfcpu.command.attachments_list"
+examples = ["ncly pdfcpu attachments list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "files", "file_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+files = { type = "array", items = { type = "object", required = ["name", "description"], properties = { name = { type = "string" }, description = { type = "string" } } } }
+file_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu attachments add"
+summary = "pdfcpu.command.attachments_add"
+examples = ["ncly pdfcpu attachments add in.pdf out.pdf notes.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "files", required = true, variadic = true, summary = "pdfcpu.arg.files" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu attachments remove"
+summary = "pdfcpu.command.attachments_remove"
+examples = ["ncly pdfcpu attachments remove in.pdf out.pdf notes.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "names", variadic = true, summary = "pdfcpu.arg.names" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu attachments extract"
+summary = "pdfcpu.command.attachments_extract"
+examples = ["ncly pdfcpu attachments extract in.pdf files --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+  { name = "names", variadic = true, summary = "pdfcpu.arg.names" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu portfolio"
+summary = "pdfcpu.command.portfolio"
+
+[[commands]]
+path = "pdfcpu portfolio list"
+summary = "pdfcpu.command.portfolio_list"
+examples = ["ncly pdfcpu portfolio list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "files", "file_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+files = { type = "array", items = { type = "object", required = ["name", "description"], properties = { name = { type = "string" }, description = { type = "string" } } } }
+file_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu portfolio add"
+summary = "pdfcpu.command.portfolio_add"
+examples = ["ncly pdfcpu portfolio add in.pdf out.pdf notes.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "files", required = true, variadic = true, summary = "pdfcpu.arg.files" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu portfolio remove"
+summary = "pdfcpu.command.portfolio_remove"
+examples = ["ncly pdfcpu portfolio remove in.pdf out.pdf notes.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "names", variadic = true, summary = "pdfcpu.arg.names" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu portfolio extract"
+summary = "pdfcpu.command.portfolio_extract"
+examples = ["ncly pdfcpu portfolio extract in.pdf files --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+  { name = "names", variadic = true, summary = "pdfcpu.arg.names" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu bookmarks"
+summary = "pdfcpu.command.bookmarks"
+
+[[commands]]
+path = "pdfcpu bookmarks list"
+summary = "pdfcpu.command.bookmarks_list"
+examples = ["ncly pdfcpu bookmarks list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "bookmarks", "bookmark_count", "top_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+bookmarks = { type = "array", items = { type = "object", required = ["title", "page"], properties = { title = { type = "string" }, page = { type = "integer" } } } }
+bookmark_count = { type = "integer" }
+top_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu bookmarks export"
+summary = "pdfcpu.command.bookmarks_export"
+examples = ["ncly pdfcpu bookmarks export in.pdf outline.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.json_output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bookmark_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bookmark_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+bookmark_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu bookmarks import"
+summary = "pdfcpu.command.bookmarks_import"
+examples = ["ncly pdfcpu bookmarks import in.pdf out.pdf outline.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "outline", required = true, summary = "pdfcpu.arg.outline" },
+]
+flags = [
+  { name = "replace", summary = "pdfcpu.flag.replace" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu bookmarks remove"
+summary = "pdfcpu.command.bookmarks_remove"
+examples = ["ncly pdfcpu bookmarks remove in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu annotations"
+summary = "pdfcpu.command.annotations"
+
+[[commands]]
+path = "pdfcpu annotations list"
+summary = "pdfcpu.command.annotations_list"
+examples = ["ncly pdfcpu annotations list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "annotations", "annotation_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+annotations = { type = "array", items = { type = "object", required = ["page", "type", "object"], properties = { page = { type = "integer" }, type = { type = "string" }, object = { type = "integer" } } } }
+annotation_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu annotations remove"
+summary = "pdfcpu.command.annotations_remove"
+examples = ["ncly pdfcpu annotations remove in.pdf out.pdf Link --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "filters", variadic = true, summary = "pdfcpu.arg.filters" },
+]
+flags = [
+  { name = "pages", shorthand = "p", value = "list", summary = "pdfcpu.flag.pages" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu keywords"
+summary = "pdfcpu.command.keywords"
+
+[[commands]]
+path = "pdfcpu keywords list"
+summary = "pdfcpu.command.keywords_list"
+examples = ["ncly pdfcpu keywords list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "keywords", "keyword_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+keywords = { type = "array", items = { type = "string" } }
+keyword_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu keywords add"
+summary = "pdfcpu.command.keywords_add"
+examples = ["ncly pdfcpu keywords add in.pdf out.pdf invoice --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "keywords", required = true, variadic = true, summary = "pdfcpu.arg.keywords" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu keywords remove"
+summary = "pdfcpu.command.keywords_remove"
+examples = ["ncly pdfcpu keywords remove in.pdf out.pdf invoice --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "keywords", variadic = true, summary = "pdfcpu.arg.keywords_removed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu properties"
+summary = "pdfcpu.command.properties"
+
+[[commands]]
+path = "pdfcpu properties list"
+summary = "pdfcpu.command.properties_list"
+examples = ["ncly pdfcpu properties list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "properties", "property_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+properties = { type = "object" }
+property_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu properties add"
+summary = "pdfcpu.command.properties_add"
+examples = ["ncly pdfcpu properties add in.pdf out.pdf Dept=Sales --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "properties", required = true, variadic = true, summary = "pdfcpu.arg.properties" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu properties remove"
+summary = "pdfcpu.command.properties_remove"
+examples = ["ncly pdfcpu properties remove in.pdf out.pdf Dept --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "properties", variadic = true, summary = "pdfcpu.arg.properties_removed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form"
+summary = "pdfcpu.command.form"
+
+[[commands]]
+path = "pdfcpu form list"
+summary = "pdfcpu.command.form_list"
+examples = ["ncly pdfcpu form list form.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "fields", "field_count", "locked_count", "filled_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+fields = { type = "array", items = { type = "object", required = ["kind", "id", "name", "label", "locked"], properties = { kind = { type = "string" }, id = { type = "string" }, name = { type = "string" }, label = { type = "string" }, locked = { type = "boolean" } } } }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu form export"
+summary = "pdfcpu.command.form_export"
+examples = ["ncly pdfcpu form export form.pdf form.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.json_output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "field_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+field_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "field_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+field_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form fill"
+summary = "pdfcpu.command.form_fill"
+examples = ["ncly pdfcpu form fill form.pdf filled.pdf form.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "data", required = true, summary = "pdfcpu.arg.data" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form multifill"
+summary = "pdfcpu.command.form_multifill"
+examples = ["ncly pdfcpu form multifill form.pdf people.csv filled --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "data", required = true, summary = "pdfcpu.arg.records" },
+  { name = "folder", required = true, summary = "pdfcpu.arg.folder" },
+]
+flags = [
+  { name = "merge", summary = "pdfcpu.flag.merge" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "record_count", "bytes_written"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+record_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["folder", "files", "file_count", "pages", "record_count", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
+file_count = { type = "integer" }
+pages = { type = "integer" }
+record_count = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form lock"
+summary = "pdfcpu.command.form_lock"
+examples = ["ncly pdfcpu form lock form.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "fields", variadic = true, summary = "pdfcpu.arg.fields" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form unlock"
+summary = "pdfcpu.command.form_unlock"
+examples = ["ncly pdfcpu form unlock form.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "fields", variadic = true, summary = "pdfcpu.arg.fields" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form reset"
+summary = "pdfcpu.command.form_reset"
+examples = ["ncly pdfcpu form reset form.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "fields", variadic = true, summary = "pdfcpu.arg.fields" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu form remove"
+summary = "pdfcpu.command.form_remove"
+examples = ["ncly pdfcpu form remove form.pdf out.pdf birthday --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "fields", required = true, variadic = true, summary = "pdfcpu.arg.fields_removed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pagelayout"
+summary = "pdfcpu.command.pagelayout"
+
+[[commands]]
+path = "pdfcpu pagelayout list"
+summary = "pdfcpu.command.pagelayout_list"
+examples = ["ncly pdfcpu pagelayout list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "value", "set"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+value = { type = "string" }
+set = { type = "boolean" }
+
+[[commands]]
+path = "pdfcpu pagelayout set"
+summary = "pdfcpu.command.pagelayout_set"
+examples = ["ncly pdfcpu pagelayout set in.pdf out.pdf OneColumn --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "value", required = true, type = "string", values = ["SinglePage", "OneColumn", "TwoColumnLeft", "TwoColumnRight", "TwoPageLeft", "TwoPageRight"], summary = "pdfcpu.arg.pagelayout" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pagelayout reset"
+summary = "pdfcpu.command.pagelayout_reset"
+examples = ["ncly pdfcpu pagelayout reset in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pagemode"
+summary = "pdfcpu.command.pagemode"
+
+[[commands]]
+path = "pdfcpu pagemode list"
+summary = "pdfcpu.command.pagemode_list"
+examples = ["ncly pdfcpu pagemode list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "value", "set"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+value = { type = "string" }
+set = { type = "boolean" }
+
+[[commands]]
+path = "pdfcpu pagemode set"
+summary = "pdfcpu.command.pagemode_set"
+examples = ["ncly pdfcpu pagemode set in.pdf out.pdf UseOutlines --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "value", required = true, type = "string", values = ["UseNone", "UseOutlines", "UseThumbs", "FullScreen", "UseOC", "UseAttachments"], summary = "pdfcpu.arg.pagemode" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu pagemode reset"
+summary = "pdfcpu.command.pagemode_reset"
+examples = ["ncly pdfcpu pagemode reset in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu viewerpref"
+summary = "pdfcpu.command.viewerpref"
+
+[[commands]]
+path = "pdfcpu viewerpref list"
+summary = "pdfcpu.command.viewerpref_list"
+examples = ["ncly pdfcpu viewerpref list in.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+flags = [
+  { name = "all", summary = "pdfcpu.flag.all" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "preferences", "preference_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+preferences = { type = "object" }
+preference_count = { type = "integer" }
+
+[[commands]]
+path = "pdfcpu viewerpref set"
+summary = "pdfcpu.command.viewerpref_set"
+examples = ["ncly pdfcpu viewerpref set in.pdf out.pdf viewer.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+  { name = "preferences", required = true, summary = "pdfcpu.arg.preferences" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu viewerpref reset"
+summary = "pdfcpu.command.viewerpref_reset"
+examples = ["ncly pdfcpu viewerpref reset in.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu encrypt"
+summary = "pdfcpu.command.encrypt"
+examples = ["ncly pdfcpu encrypt in.pdf out.pdf --owner-password-file owner.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "owner-password-file", value = "file", required = true, summary = "pdfcpu.flag.owner_password_file" },
+  { name = "user-password-file", value = "file", summary = "pdfcpu.flag.user_password_file" },
+  { name = "permissions", value = "set", values = ["none", "print", "all"], default = "none", summary = "pdfcpu.flag.permissions" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu decrypt"
+summary = "pdfcpu.command.decrypt"
+examples = ["ncly pdfcpu decrypt in.pdf out.pdf --password-file owner.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "password-file", value = "file", summary = "pdfcpu.flag.password_file" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu changeupw"
+summary = "pdfcpu.command.changeupw"
+examples = ["ncly pdfcpu changeupw in.pdf out.pdf --owner-password-file owner.txt --user-password-file user.txt --new-password-file new.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "owner-password-file", value = "file", required = true, summary = "pdfcpu.flag.owner_password_file" },
+  { name = "user-password-file", value = "file", summary = "pdfcpu.flag.user_password_file" },
+  { name = "new-password-file", value = "file", required = true, summary = "pdfcpu.flag.new_password_file" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu changeopw"
+summary = "pdfcpu.command.changeopw"
+examples = ["ncly pdfcpu changeopw in.pdf out.pdf --owner-password-file owner.txt --new-password-file new.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "owner-password-file", value = "file", required = true, summary = "pdfcpu.flag.owner_password_file" },
+  { name = "user-password-file", value = "file", summary = "pdfcpu.flag.user_password_file" },
+  { name = "new-password-file", value = "file", required = true, summary = "pdfcpu.flag.new_password_file" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu permissions"
+summary = "pdfcpu.command.permissions"
+
+[[commands]]
+path = "pdfcpu permissions list"
+summary = "pdfcpu.command.permissions_list"
+examples = ["ncly pdfcpu permissions list in.pdf --password-file owner.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+flags = [
+  { name = "password-file", value = "file", summary = "pdfcpu.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "encrypted", "permission_bits", "print", "modify", "copy", "annotate", "fill_forms", "extract_for_access", "assemble", "print_high_quality"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+encrypted = { type = "boolean" }
+permission_bits = { type = "integer" }
+print = { type = "boolean" }
+modify = { type = "boolean" }
+copy = { type = "boolean" }
+annotate = { type = "boolean" }
+fill_forms = { type = "boolean" }
+extract_for_access = { type = "boolean" }
+assemble = { type = "boolean" }
+print_high_quality = { type = "boolean" }
+
+[[commands]]
+path = "pdfcpu permissions set"
+summary = "pdfcpu.command.permissions_set"
+examples = ["ncly pdfcpu permissions set in.pdf out.pdf --owner-password-file owner.txt --permissions print --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "owner-password-file", value = "file", required = true, summary = "pdfcpu.flag.owner_password_file" },
+  { name = "user-password-file", value = "file", summary = "pdfcpu.flag.user_password_file" },
+  { name = "permissions", value = "set", required = true, values = ["none", "print", "all"], summary = "pdfcpu.flag.permissions" },
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "pdfcpu signatures"
+summary = "pdfcpu.command.signatures"
+
+[[commands]]
+path = "pdfcpu signatures validate"
+summary = "pdfcpu.command.signatures_validate"
+examples = ["ncly pdfcpu signatures validate signed.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "signatures", "signature_count", "intact"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+signatures = { type = "array", items = { type = "object", required = ["kind", "intact", "status", "reason", "signed", "signer"], properties = { kind = { type = "string" }, intact = { type = "boolean" }, status = { type = "string" }, reason = { type = "string" }, signed = { type = "string" }, signer = { type = "string" } } } }
+signature_count = { type = "integer" }
+intact = { type = "boolean" }
+
+[[commands]]
+path = "pdfcpu signatures remove"
+summary = "pdfcpu.command.signatures_remove"
+examples = ["ncly pdfcpu signatures remove signed.pdf out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["pdfcpu"] }
+args = [
+  { name = "input", required = true, summary = "pdfcpu.arg.input" },
+  { name = "output", required = true, summary = "pdfcpu.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "pdfcpu.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

@@ -810,7 +810,8 @@ command = "sudo pacman -S mupdf-tools"
 kind = "cli"
 collections = ["pdf"]
 evidence = "brew 4,848"
-status = "candidate"
+status = "distilled"
+provider = "pdfcpu"
 access = "open"
 
 [tool.pdfcpu.install.macos]
