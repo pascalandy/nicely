@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -122,7 +123,25 @@ func TestScripts(t *testing.T) {
 
 func runScripts(t *testing.T, dir string, setup func(*testscript.Env) error) {
 	setup = setupCoverage(t, dir, setup)
+	// testscript leaves its own root behind when -run selects some scenarios.
+	root, err := os.MkdirTemp(os.Getenv("GOTMPDIR"), "go-test-script")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		// A scenario that failed can leave a folder locked. The walk calls back before it reads a folder.
+		_ = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+			if err == nil && entry.IsDir() {
+				_ = os.Chmod(path, 0o700)
+			}
+			return nil
+		})
+		if err := os.RemoveAll(root); err != nil {
+			t.Error(err)
+		}
+	})
 	testscript.Run(t, testscript.Params{
+		WorkdirRoot:         root,
 		Dir:                 dir,
 		RequireExplicitExec: true,
 		RequireUniqueNames:  true,
