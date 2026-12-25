@@ -181,7 +181,10 @@ func TestUnreadablePath(t *testing.T) {
 }
 
 func TestUnreadableMountIsReported(t *testing.T) {
-	fake(t, `if [ "$1" = "-json" ]; then echo "/x/y: permission denied" >&2; echo "[]"; fi`)
+	fake(t, `if [ "$1" = "-json" ]; then echo "[]"; else echo "/x/y: permission denied" >&2; fi`)
+	if got := data(t, provider.Call{Path: "duf mounts"}); got["unreadable"] != 1 || got["count"] != 0 {
+		t.Fatalf("got %+v", got)
+	}
 	var stdout bytes.Buffer
 	out := run(provider.Call{Path: "duf list", Printer: testPrinter(t), Stdout: &stdout})
 	if got := out.Data.(fields); got["unreadable"] != 1 || got["count"] != 0 {

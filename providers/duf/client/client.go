@@ -121,36 +121,51 @@ func (c Client) List(ctx context.Context, call provider.Call, q Query, limit int
 		}
 		paths = append(paths, arg)
 	}
-	table, err := c.run(ctx, call, q.tableArgs(paths)...)
+	table, found, err := c.table(ctx, call, q, paths)
 	if err != nil {
 		return Found{}, err
 	}
-	all, err := c.Mounts(ctx, call)
+	mounts, err := c.measure(ctx, call)
 	if err != nil {
 		return Found{}, err
 	}
-	mounts, err := selected(table.Stdout, all.Mounts)
-	if err != nil {
+	if mounts, err = selected(table, mounts); err != nil {
 		return Found{}, err
 	}
-	all.Mounts = filterMounts(mounts, q.OnlyMounts, q.HideMounts)
-	if len(all.Mounts) > limit {
-		all.Mounts, all.Truncated = all.Mounts[:limit], true
+	found.Mounts = filterMounts(mounts, q.OnlyMounts, q.HideMounts)
+	if len(found.Mounts) > limit {
+		found.Mounts, found.Truncated = found.Mounts[:limit], true
 	}
-	return all, nil
+	return found, nil
 }
 
-// Mounts returns every mounted device that duf reads.
+// Mounts returns every mounted device that duf reads. duf warns with its table
+// only, so Mounts runs both.
 func (c Client) Mounts(ctx context.Context, call provider.Call) (Found, error) {
-	ended, err := c.run(ctx, call, "-json", "-warnings")
+	_, found, err := c.table(ctx, call, Query{All: true}, nil)
 	if err != nil {
 		return Found{}, err
 	}
-	mounts, err := decode(ended.Stdout)
+	found.Mounts, err = c.measure(ctx, call)
+	return found, err
+}
+
+// measure reads the exact numbers of every mount.
+func (c Client) measure(ctx context.Context, call provider.Call) ([]Mount, error) {
+	ended, err := c.run(ctx, call, "-json")
 	if err != nil {
-		return Found{}, err
+		return nil, err
 	}
-	found := Found{Mounts: mounts, UnreadableSamples: []string{}}
+	return decode(ended.Stdout)
+}
+
+// table returns the table of q, and a Found with the mounts that duf could not read.
+func (c Client) table(ctx context.Context, call provider.Call, q Query, paths []string) ([]byte, Found, error) {
+	found := Found{UnreadableSamples: []string{}}
+	ended, err := c.run(ctx, call, q.tableArgs(paths)...)
+	if err != nil {
+		return nil, found, err
+	}
 	for line := range strings.Lines(strings.ToValidUTF8(string(ended.Stderr), "\uFFFD")) {
 		if line = strings.TrimSpace(line); line == "" {
 			continue
@@ -160,5 +175,5 @@ func (c Client) Mounts(ctx context.Context, call provider.Call) (Found, error) {
 			found.UnreadableSamples = append(found.UnreadableSamples, line)
 		}
 	}
-	return found, nil
+	return ended.Stdout, found, nil
 }

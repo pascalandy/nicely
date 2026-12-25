@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/duf/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -42,6 +43,19 @@ func TestStackedMounts(t *testing.T) {
 		t.Fatalf("got %+v", entries)
 	}
 	answers(t, table("| /o | tmpfs | t |", "| /o | tmpfs | t |"), first)
+	refuses(t, provider.Call{Path: "duf list"}, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime})
+}
+
+// TestNamesThatDufChanges covers the rows of duf 0.9.1 for names with a tab, a
+// line break, or a space at the end.
+func TestNamesThatDufChanges(t *testing.T) {
+	row := table("| /tab here  | tmpfs | t |", "| /tabby     | tmpfs | t |", "| /cd e      | tmpfs | t |", "| f          |       |   |", "| /trail     | tmpfs | t |")
+	names := []client.Mount{mount("/tab\there", "tmpfs", "t"), mount("/tabby", "tmpfs", "t"), mount("/cd\te\tf", "tmpfs", "t"), mount("/trail ", "tmpfs", "t")}
+	answers(t, row, names...)
+	if got := points(data(t, provider.Call{Path: "duf list"})); got != "/tab\there /tabby /cd\te\tf /trail " {
+		t.Fatalf("got %q", got)
+	}
+	answers(t, row, append(names, mount("/tab\tother", "tmpfs", "t"))...)
 	refuses(t, provider.Call{Path: "duf list"}, contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime})
 }
 

@@ -24,14 +24,14 @@ read = "the same filters with and without -json"
 
 [[facts]]
 kind = "sourced"
-statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a mount point becomes 4 spaces, and a line break continues on a row whose other cells are empty. An empty selection prints nothing and exits 0."
+statement = "Table shape: columns keep a fixed order whatever -output says. A table wraps a cell that exceeds a share of -width, so the client sets a width that no mount reaches. A tab in a mount point becomes one space or more, or a wrap, and a line break continues on a row whose other cells are empty. The client compares such a name up to there, and gives RUNTIME when several names fit one row. An empty selection prints nothing and exits 0."
 source = "isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "tables of tmpfs mounts with unusual names in bubblewrap"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: without -warnings, duf leaves out a mount that it cannot read, and exits 0 in silence. The client always passes -warnings, and reports each stderr line in unreadable and unreadable_samples."
+statement = "Gap exit-lies: duf leaves out a mount that it cannot read, and exits 0 in silence. Only a table with -warnings names it, and -json ignores -warnings. The client passes -warnings to the table of each call, also of duf mounts, and reports each stderr line in unreadable and unreadable_samples."
 source = "sources/duf-help.txt and isolated duf 0.9.1 experiments"
 revision = "duf 0.9.1"
 read = "-warnings, and a mount below a folder of mode 000"
@@ -103,8 +103,8 @@ command = "duf -only-mp /Foo, with a tmpfs mounted on /Foo"
 result = "exit 0; empty output"
 
 [[experiments]]
-command = "duf -json -warnings, with a mount on /x/y and /x of mode 000"
-result = "exit 0; stderr: /x/y: permission denied"
+command = "duf -warnings, with a mount on /x/y and /x of mode 000"
+result = "exit 0; stderr: /x/y: permission denied. With -json too, exit 0 and an empty stderr"
 
 [[experiments]]
 command = "duf -all -only-fs proc,tmpfs -sort size"

@@ -72,15 +72,7 @@ func selected(table []byte, mounts []Mount) ([]Mount, error) {
 		case continued.MatchString(line):
 			continue
 		}
-		at := slices.IndexFunc(mounts, func(m Mount) bool { return m.shows(line) })
-		for at >= 0 && used[at] {
-			next := slices.IndexFunc(mounts[at+1:], func(m Mount) bool { return m.shows(line) })
-			if next < 0 {
-				at = -1
-				break
-			}
-			at += next + 1
-		}
+		at := match(line, mounts, used)
 		if at < 0 {
 			return nil, runtimeError()
 		}
@@ -90,19 +82,45 @@ func selected(table []byte, mounts []Mount) ([]Mount, error) {
 	return found, nil
 }
 
-// shows reports whether line is the row of m. The names of m delimit the
-// cells, so a "|" in a name stays part of it.
-func (m Mount) shows(line string) bool {
-	name, _, _ := strings.Cut(m.MountPoint, "\n")
-	rest := line
-	for _, cell := range []string{strings.ReplaceAll(name, "\t", "    "), m.Type, m.Device} {
-		after, found := strings.CutPrefix(rest, "| "+cell+" ")
-		if !found {
-			return false
+// match returns the unused mount of a row, or -1. A whole name wins. duf
+// changes a tab and a line break, so such a name is compared up to there.
+// A row that several of these names fit has no safe answer.
+func match(line string, mounts []Mount, used []bool) int {
+	at := -1
+	for i, m := range mounts {
+		name, fits := m.name(line)
+		if !fits || used[i] {
+			continue
 		}
-		rest = strings.TrimLeft(after, " ")
+		if name == strings.TrimRight(m.MountPoint, " ") {
+			return i
+		}
+		end := strings.IndexAny(m.MountPoint, "\t\n")
+		if end < 0 || !strings.HasPrefix(name+" ", m.MountPoint[:end]+" ") {
+			continue
+		}
+		if at >= 0 {
+			at = len(mounts)
+			continue
+		}
+		at = i
 	}
-	return rest == "|"
+	if at == len(mounts) {
+		return -1
+	}
+	return at
+}
+
+// name returns the first cell of a row whose other cells are those of m. It
+// reads them from the end, so a "|" in a name stays part of it.
+func (m Mount) name(line string) (string, bool) {
+	rest, fits := strings.CutSuffix(line, " |")
+	for _, cell := range []string{m.Device, m.Type} {
+		if fits {
+			rest, fits = strings.CutSuffix(strings.TrimRight(rest, " "), " | "+strings.TrimRight(cell, " "))
+		}
+	}
+	return strings.TrimRight(strings.TrimPrefix(rest, "| "), " "), fits
 }
 
 // filterMounts keeps the mounts whose mount point matches only, when it is
