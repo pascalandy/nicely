@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "65b2694eed999d2b3b545a30e7cc3c877de25386c9118a436558ab05d4072b34"
+inventory_sha256 = "375e120b882bd3ac69e7680eb6dfc02f49bd21e4a018f87a7b0259334a897f58"
+previous_sha256 = "577b55fd36c251458124a1c93fd988fa8e5faaa60c01c314c35ac634c13a154d"
+approval = "nicely ; oui, ajouter à la liste toute option oubliée si elle est déjà prouvée et si aucun contrôle ne change"
 request = "all"
 
 [[waves]]

@@ -55,6 +55,7 @@ revision = "0.8.3"
 location = "sources/ouch-experiments.txt"
 sha256 = "dc135d68e03a6d2df4a50ff052839441eab7917c4c6c9675eb32f7365b1f9ad7"
 items = [
+  "decompress-max-bytes",
 ]
 
 [[jobs]]
@@ -333,3 +334,14 @@ target = "variant"
 job = "compress"
 name = "chained-formats"
 assertion = "compress-chain"
+
+[[coverage]]
+id = "decompress-max-bytes"
+source_id = "ouch-experiments"
+kind = "example"
+source = "ouch decompress"
+flags = []
+target = "parameter"
+job = "decompress"
+name = "max-bytes"
+assertion = "decompress-too-large"
