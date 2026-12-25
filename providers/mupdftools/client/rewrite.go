@@ -5,18 +5,15 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/pdf"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
 // rewrite runs one mutool command that reads PDFs and writes one PDF.
-func (c Client) rewrite(ctx context.Context, call provider.Call, inputs []string, to Target, plan func(session, []Document) (int, error), args func(stage string) []string, loose bool) (Written, error) {
-	encrypted := loose
+func (c Client) rewrite(ctx context.Context, call provider.Call, inputs []string, to Target, plan func(session, []Document) (int, error), args func(stage string) []string) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: inputs, format: "pdf", need: session.readPDF, plan: plan, verify: verifyFor(&encrypted),
-		make: func(s session, docs []Document, stage string, w *Written) error {
-			for _, d := range docs {
-				encrypted = encrypted || d.Encrypted
-			}
+		inputs: inputs, format: "pdf", need: session.readPDF, plan: plan, verify: rewrittenPDF,
+		make: func(s session, _ []Document, stage string, w *Written) error {
 			if _, err := s.run(inputs[0], args(stage)...); err != nil {
 				return err
 			}
@@ -45,7 +42,7 @@ func (c Client) Clean(ctx context.Context, call provider.Call, input string, to 
 			}
 		}
 		return append(append(args, fileArg(input), stage), pageArgs(o.Pages)...)
-	}, o.ObjectStreams)
+	})
 }
 
 // Merge joins the pages of several PDFs in order.
@@ -56,7 +53,7 @@ func (c Client) Merge(ctx context.Context, call provider.Call, inputs []string, 
 			args = append(args, fileArg(path))
 		}
 		return args
-	}, false)
+	})
 }
 
 // Bake draws annotations and form fields into the pages.
@@ -70,7 +67,7 @@ func (c Client) Bake(ctx context.Context, call provider.Call, input string, to T
 			args = append(args, "-F")
 		}
 		return append(args, fileArg(input), stage)
-	}, true)
+	})
 }
 
 // Poster splits each page into tiles.
@@ -78,14 +75,14 @@ func (c Client) Poster(ctx context.Context, call provider.Call, input string, to
 	tiles := func(_ session, docs []Document) (int, error) { return docs[0].Pages * columns * rows, nil }
 	return c.rewrite(ctx, call, []string{input}, to, tiles, func(stage string) []string {
 		return []string{"poster", "-x", strconv.Itoa(columns), "-y", strconv.Itoa(rows), "-m", margin, fileArg(input), stage}
-	}, false)
+	})
 }
 
-// Recolor changes the color space of a PDF. mutool keeps the object streams of its input.
+// Recolor changes the color space of a PDF.
 func (c Client) Recolor(ctx context.Context, call provider.Call, input string, to Target, space string) (Written, error) {
 	return c.rewrite(ctx, call, []string{input}, to, allPages, func(stage string) []string {
 		return []string{"recolor", "-c", space, "-o", stage, fileArg(input)}
-	}, true)
+	})
 }
 
 // Trim removes the content outside a page box, or inside it.
@@ -96,13 +93,13 @@ func (c Client) Trim(ctx context.Context, call provider.Call, input string, to T
 			args = append(args, "-e")
 		}
 		return append(args, "-o", stage, fileArg(input))
-	}, false)
+	})
 }
 
 // Create makes a PDF with one page per content file.
 func (c Client) Create(ctx context.Context, call provider.Call, pages []string, to Target) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: pages, format: "pdf", verify: verifyPDF,
+		inputs: pages, format: "pdf", verify: pdf.Verify,
 		plan: func(session, []Document) (int, error) { return len(pages), nil },
 		make: func(s session, _ []Document, stage string, w *Written) error {
 			args := []string{"create", "-o", stage}

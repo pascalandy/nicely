@@ -70,15 +70,15 @@ func TestVerifiersRefuseTruncation(t *testing.T) {
 		check func([]byte) error
 		data  string
 	}{
-		"pam":   {verifyNetpbm, "P7\nWIDTH 1\nHEIGHT 2\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n12345678"},
-		"pbm":   {verifyNetpbm, "P4\n9 2\n1234"},
-		"pgm":   {verifyNetpbm, "P5\n2 2\n255\n1234"},
-		"ppm":   {verifyNetpbm, "P6\n1 1\n255\n123"},
-		"xml":   {verifyXML, "<a><b/></a>"},
-		"json":  {verifyJSON, `{"pages":[{}]}`},
-		"html":  {textCheck("html"), "<!DOCTYPE html>x</html>"},
-		"pwg":   {verifyPWG(&pages), pwg},
-		"loose": {loosePDF, "%PDF-1.7 %%EOF"},
+		"pam":  {verifyNetpbm, "P7\nWIDTH 1\nHEIGHT 2\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n12345678"},
+		"pbm":  {verifyNetpbm, "P4\n9 2\n1234"},
+		"pgm":  {verifyNetpbm, "P5\n2 2\n255\n1234"},
+		"ppm":  {verifyNetpbm, "P6\n1 1\n255\n123"},
+		"xml":  {verifyXML, "<a><b/></a>"},
+		"json": {verifyJSON, `{"pages":[{}]}`},
+		"html": {textCheck("html"), "<!DOCTYPE html>x</html>"},
+		"pwg":  {verifyPWG(&pages), pwg},
+		"pdf":  {rewrittenPDF, "%PDF-1.7 %%EOF"},
 	} {
 		if err := tc.check([]byte(tc.data)); err != nil {
 			t.Errorf("%s: %v", name, err)

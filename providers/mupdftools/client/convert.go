@@ -4,6 +4,7 @@ import (
 	"context"
 	"strconv"
 
+	"github.com/pascalandy/nicely/sdk/pdf"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -70,7 +71,7 @@ func (c Client) ExtractText(ctx context.Context, call provider.Call, input strin
 func (c Client) ReadScan(ctx context.Context, call provider.Call, input string, to Target, format, language, pages string, resolution int) (Written, error) {
 	return c.write(ctx, call, to, job{
 		inputs: []string{input}, format: format, need: session.readDocument, plan: selected(pages),
-		verify: map[string]func([]byte) error{"text": verifyText, "pdf": verifyPDF}[format],
+		verify: map[string]func([]byte) error{"text": verifyText, "pdf": pdf.Verify}[format],
 		make: func(s session, _ []Document, stage string, w *Written) error {
 			device := map[string]string{"text": "ocr.txt", "pdf": "ocr.pdf"}[format]
 			if err := draw(s, input, stage, device, pages, "-t", language, "-r", strconv.Itoa(resolution)); err != nil || format == "text" {
@@ -85,8 +86,8 @@ func (c Client) ReadScan(ctx context.Context, call provider.Call, input string, 
 func (c Client) Convert(ctx context.Context, call provider.Call, input string, to Target, format, pages string) (Written, error) {
 	count := 0
 	checks := map[string]func([]byte) error{
-		"pdf": verifyPDF, "cbz": verifyCBZ(&count), "ps": verifyEnds("%!PS", "%%EOF"),
-		"pclm": verifyPDF, "pcl": verifyEnds("\x1bE", "\x1b*rC"), "pwg": verifyPWG(&count),
+		"pdf": pdf.Verify, "cbz": verifyCBZ(&count), "ps": verifyEnds("%!PS", "%%EOF"),
+		"pclm": pdf.Verify, "pcl": verifyEnds("\x1bE", "\x1b*rC"), "pwg": verifyPWG(&count),
 	}
 	return c.write(ctx, call, to, job{
 		inputs: []string{input}, format: format, need: session.readDocument, plan: selected(pages), verify: checks[format],

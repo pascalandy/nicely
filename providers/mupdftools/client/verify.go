@@ -11,8 +11,6 @@ import (
 	"image/png"
 	"io"
 	"unicode/utf8"
-
-	"github.com/pascalandy/nicely/sdk/pdf"
 )
 
 var errFormat = errors.New("the result has another format or is incomplete")
@@ -27,22 +25,9 @@ func verifyEnds(start, end string) func([]byte) error {
 	}
 }
 
-// verifyPDF uses the shared check. loosePDF replaces it for the shapes that this check refuses.
-var verifyPDF = pdf.Verify
-
-// loosePDF fits a PDF with object streams, encryption, or an incremental update, which the shared check refuses.
-// The reopen of the run has already read its pages.
-var loosePDF = verifyEnds("%PDF-", "%%EOF")
-
-// verifyFor returns the loose check for an encrypted input, because mutool keeps its encryption.
-func verifyFor(encrypted *bool) func([]byte) error {
-	return func(data []byte) error {
-		if *encrypted {
-			return loosePDF(data)
-		}
-		return verifyPDF(data)
-	}
-}
+// rewrittenPDF checks the ends of a PDF that keeps the shape of its input, which can be encrypted or untidy.
+// The shared check refuses many such shapes. So the run also reopens the file: mutool must read it without a repair.
+var rewrittenPDF = verifyEnds("%PDF-", "%%EOF")
 
 func verifyPNG(data []byte) error {
 	if !bytes.HasSuffix(data, []byte("IEND\xaeB`\x82")) {

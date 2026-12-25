@@ -54,7 +54,7 @@ func checkPassword(path string) error {
 // Encrypt writes a PDF that asks for a password.
 func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, to Target, method, userFile, ownerFile string) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: []string{input}, support: []string{userFile, ownerFile}, format: "pdf", need: session.readPDF, verify: loosePDF,
+		inputs: []string{input}, support: []string{userFile, ownerFile}, format: "pdf", need: session.readPDF, verify: rewrittenPDF,
 		plan: func(_ session, docs []Document) (int, error) {
 			if err := checkPassword(userFile); err != nil {
 				return 0, err
@@ -91,7 +91,7 @@ func (s session) scripted(name string, w *Written, args ...string) error {
 // Decrypt writes a PDF without its encryption.
 func (c Client) Decrypt(ctx context.Context, call provider.Call, input string, to Target, passwordFile string) (Written, error) {
 	return c.write(ctx, call, to, job{
-		inputs: []string{input}, support: []string{passwordFile}, format: "pdf", verify: verifyPDF,
+		inputs: []string{input}, support: []string{passwordFile}, format: "pdf", verify: rewrittenPDF,
 		need: func(s session, path string) (Document, error) {
 			d, err := s.probe(path)
 			switch {
