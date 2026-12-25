@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "ea0cab9251578a5d7e18f067f76bf16b354290dbacec531d8eb3718048105635"
+inventory_sha256 = "42325753afceeb79c4876e82a741431065cd4a87b980b1123a281415cacdee8f"
+previous_sha256 = "46fe954fbff7627abe9e998c0e5d3d2eaff1a1ce6934b0871b56763446beaad6"
+approval = "exiftool ; oui, exclure delete-backups et livrer le reste (95 %)"
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["read", "export", "dump", "plot", "format", "extract", "compare", "set", "strip", "copy", "shift", "geotag", "import", "sidecar", "create", "rename", "list", "database", "restore", "delete-backups"]
+selected = ["read", "export", "dump", "plot", "format", "extract", "compare", "set", "strip", "copy", "shift", "geotag", "import", "sidecar", "create", "rename", "list", "database", "restore"]

@@ -180,6 +180,8 @@ depends_on = []
 id = "delete-backups"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "exiftool ; oui, exclure delete-backups et livrer le reste (95 %)"
 
 [[jobs]]
 id = "show-help"
@@ -818,7 +820,7 @@ source_id = "exiftool-manual"
 kind = "operation"
 source = "exiftool"
 flags = ["-delete_original"]
-target = "result"
+target = "exclusion"
 job = "delete-backups"
 
 [[coverage]]

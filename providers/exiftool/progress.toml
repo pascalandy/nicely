@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "46fe954fbff7627abe9e998c0e5d3d2eaff1a1ce6934b0871b56763446beaad6"
+selection_sha256 = "763e0cfdfc9ade4462bbf3eee6b25a5746e8ede7d6bc3b46c69976f73ae2a1f1"
 
 [[jobs]]
 id = "read"
@@ -10,9 +10,8 @@ flags = ["-j", "-G1"]
 class = "command"
 wave = 1
 command = "exiftool read"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "export"
@@ -21,9 +20,8 @@ flags = ["-csv"]
 class = "command"
 wave = 1
 command = "exiftool export"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "dump"
@@ -32,9 +30,8 @@ flags = ["-htmlDump"]
 class = "command"
 wave = 1
 command = "exiftool dump"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "plot"
@@ -43,9 +40,8 @@ flags = ["-plot"]
 class = "command"
 wave = 1
 command = "exiftool plot"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "format"
@@ -54,9 +50,8 @@ flags = ["-p"]
 class = "command"
 wave = 1
 command = "exiftool format"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "extract"
@@ -65,9 +60,8 @@ flags = ["-b"]
 class = "command"
 wave = 1
 command = "exiftool extract"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "compare"
@@ -76,9 +70,8 @@ flags = ["-diff"]
 class = "command"
 wave = 1
 command = "exiftool compare"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "set"
@@ -87,9 +80,8 @@ flags = ["-TAG=VALUE", "-o"]
 class = "command"
 wave = 1
 command = "exiftool set"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "strip"
@@ -98,9 +90,8 @@ flags = ["-all=", "-o"]
 class = "command"
 wave = 1
 command = "exiftool strip"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "copy"
@@ -109,9 +100,8 @@ flags = ["-tagsFromFile", "-all:all", "-o"]
 class = "command"
 wave = 1
 command = "exiftool copy"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "shift"
@@ -120,9 +110,8 @@ flags = ["-AllDates+=SHIFT", "-o"]
 class = "command"
 wave = 1
 command = "exiftool shift"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "geotag"
@@ -131,9 +120,8 @@ flags = ["-geotag", "-o"]
 class = "command"
 wave = 1
 command = "exiftool geotag"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "import"
@@ -142,9 +130,8 @@ flags = ["-json=JSONFILE", "-o"]
 class = "command"
 wave = 1
 command = "exiftool import"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "sidecar"
@@ -153,9 +140,8 @@ flags = ["-o", "FILE.xmp"]
 class = "command"
 wave = 1
 command = "exiftool sidecar"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "create"
@@ -164,9 +150,8 @@ flags = ["-o", "NEW.xmp", "-TAG=VALUE"]
 class = "command"
 wave = 1
 command = "exiftool create"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "rename"
@@ -175,9 +160,8 @@ flags = ["-FileName<TAG", "-d"]
 class = "command"
 wave = 1
 command = "exiftool rename"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "list"
@@ -186,9 +170,8 @@ flags = ["-list"]
 class = "command"
 wave = 1
 command = "exiftool list"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "database"
@@ -197,9 +180,8 @@ flags = ["-listx"]
 class = "command"
 wave = 1
 command = "exiftool database"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "restore"
@@ -208,19 +190,16 @@ flags = ["-restore_original"]
 class = "command"
 wave = 1
 command = "exiftool restore"
-status = "blocked"
-owner = "the maintainer of tools/cmd/distill/live"
-last_failure = "just distill verify: upstream executable is not the trusted local exiftool. The verifier accepts only /usr/bin or /usr/local/bin, and Arch installs /usr/bin/vendor_perl/exiftool. Its probes also lack -ver, the only one that prints the version."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "delete-backups"
 source = "exiftool"
 flags = ["-delete_original"]
-class = "command"
-wave = 1
-status = "blocked"
-owner = "the maintainer of the SDK (COR-629)"
-last_failure = "The command deletes user files. Principle 4 requires the OS trash through the SDK, and the SDK has no trash helper yet (COR-629)."
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "exiftool ; oui, exclure delete-backups et livrer le reste (95 %)"
 
 [[jobs]]
 id = "show-help"
