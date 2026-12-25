@@ -751,26 +751,28 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "encryption", "bytes_written"]
+required = ["inputs", "output", "format", "pages", "key_bits", "aes", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
-encryption = { type = "string" }
+key_bits = { type = "integer", minimum = 40 }
+aes = { type = "boolean" }
 bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "encryption", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "output", "format", "pages", "key_bits", "aes", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
-encryption = { type = "string" }
+key_bits = { type = "integer", minimum = 40 }
+aes = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

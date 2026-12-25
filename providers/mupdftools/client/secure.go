@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -51,8 +53,8 @@ func checkPassword(path string) error {
 	return nil
 }
 
-// ciphers names the end of the text that MuPDF gives for the encryption of a file.
-var ciphers = map[string]string{"aes-256": " 256-bit AES", "aes-128": " 128-bit AES", "rc4-128": " 128-bit RC4", "rc4-40": " 40-bit RC4"}
+// cipher reads what MuPDF says about an encrypted file, such as Standard V5 R6 256-bit AES.
+var cipher = regexp.MustCompile(` ([0-9]+)-bit (AES|RC4)$`)
 
 // Encrypt writes a PDF that asks for a password.
 func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, to Target, method, userFile, ownerFile string) (Written, error) {
@@ -65,11 +67,16 @@ func (c Client) Encrypt(ctx context.Context, call provider.Call, input string, t
 			return docs[0].Pages, checkPassword(ownerFile)
 		},
 		make: func(s session, _ []Document, stage string, w *Written) error {
-			err := s.scripted("encrypt.js", w, fileArg(input), stage, method, userFile, ownerFile)
-			if err == nil && !strings.HasSuffix(w.Encryption, ciphers[method]) {
-				err = &Error{CodeOutputInvalid, to.Path}
+			if err := s.scripted("encrypt.js", w, fileArg(input), stage, method, userFile, ownerFile); err != nil {
+				return err
 			}
-			return err
+			found := cipher.FindStringSubmatch(w.encryption)
+			if found == nil || strings.ToLower(found[2])+"-"+found[1] != method {
+				return &Error{CodeOutputInvalid, to.Path}
+			}
+			w.AES = found[2] == "AES"
+			w.KeyBits, _ = strconv.Atoi(found[1])
+			return nil
 		},
 	})
 }
@@ -87,7 +94,7 @@ func (s session) scripted(name string, w *Written, args ...string) error {
 	if got.WrongPassword {
 		return &Error{CodePasswordWrong, w.Inputs[0]}
 	}
-	w.Encryption = got.Encryption
+	w.encryption = got.Encryption
 	if w.Pages == 0 {
 		w.Pages = got.Pages // The page count of a locked file is known only now.
 	}
