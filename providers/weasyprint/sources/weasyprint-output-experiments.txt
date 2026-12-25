@@ -83,3 +83,23 @@ titles in the file: ['<feff00e9>']
 
 $ weasyprint --allowed-protocols=file,data --encoding=utf-8 latin.html out.pdf
 titles in the file: ['<fefffffd>']
+
+== button.html
+<!doctype html><html lang="en"><title>Button</title><form method="post" action="save"><input type="checkbox" name="a"><input type="submit"></form>
+== hide.css
+button,input[type=submit]{display:none}
+
+$ weasyprint --allowed-protocols=file,data --pdf-forms button.html out.pdf
+exit 0
+file: /AcroForm <</Fields [8 0 R None 0 R], /Annots [8 0 R None 0 R]
+
+$ weasyprint --allowed-protocols=file,data --pdf-forms -s hide.css button.html out.pdf
+exit 0
+file: /AcroForm <</Fields [8 0 R], /Annots [8 0 R]
+
+== noaction.html
+<title>B</title><form><input type="checkbox" name="a"><button>Go</button></form>
+
+$ weasyprint --allowed-protocols=file,data --pdf-forms noaction.html out.pdf
+exit 0
+file: /AcroForm <</Fields [8 0 R None 0 R]

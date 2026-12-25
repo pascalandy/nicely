@@ -78,6 +78,10 @@ other = "The file is no HTML text. Pass an HTML file in UTF-8, or in the encodin
 description = "Hint for a page with too many levels"
 other = "The elements of the page are nested too deeply. Simplify the page."
 
+["weasyprint.hint.page.button"]
+description = "Hint for a form button that breaks the PDF"
+other = "WeasyPrint writes a broken field for a button of a form with the method post, or without an action. Hide the button with the CSS display: none, or drop --pdf-forms."
+
 ["weasyprint.hint.page.accessibility"]
 description = "Hint for a page that lacks what its variant requires"
 other = "This variant requires a lang attribute on the html element, and an alt text on each image. Add them, or choose another variant."

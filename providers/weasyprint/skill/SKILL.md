@@ -13,6 +13,7 @@ WeasyPrint is free and local. It needs no account or key. Version 70.0 or newer 
 - A missing or damaged image, stylesheet, font, or attachment gives `WEASYPRINT_RESOURCE_MISSING`. A web font counts there too. WeasyPrint alone would drop it and report success
 - Print only pages that you trust. A page can place any file that you can read in its PDF, such as with a link to an attachment
 - `other_warnings` counts smaller losses that do not stop the command, such as unknown CSS or a character that no font has. When it is not 0, look at the PDF before you use it
+- With a form, hide its buttons with CSS when it uses the method post or has no action. WeasyPrint breaks the PDF there, so the command answers `WEASYPRINT_INPUT_INVALID`
 - With `form_fields` at 0 after a request for a form, the page holds no form field
 - A variant makes the PDF declare a standard, and does not prove it. When a client asks for a conforming file, check it with a validator, such as veraPDF
 - PDF/UA and the levels `a` of PDF/A need a `lang` attribute on the page and an alt text on each image. Without them, the command answers `WEASYPRINT_INPUT_INVALID`

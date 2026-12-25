@@ -38,16 +38,23 @@ read = "the call on nul.html"
 [[facts]]
 kind = "sourced"
 statement = "Encoding: a page in UTF-8 that names no encoding is read as windows-1252, so its accents come out wrong. With --encoding=utf-8 they are right, and a page in windows-1252 comes out wrong. The provider passes the option only for a valid UTF-8 page that names no encoding."
-source = "sources/weasyprint-variant-experiments.txt"
+source = "sources/weasyprint-output-experiments.txt"
 revision = "70.0"
 read = "the titles of page.html and latin.html"
 
 [[facts]]
 kind = "sourced"
 statement = "Variants: each one sets the PDF version and declares its name in the XMP metadata. The levels a of PDF/A and both PDF/UA variants add tags. The name debug fails on each page, so the provider leaves it out."
-source = "sources/weasyprint-variant-experiments.txt"
+source = "sources/weasyprint-output-experiments.txt"
 revision = "70.0"
 read = "the calls with --pdf-variant"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: with --pdf-forms, a button of a form with the method post, or without an action, gives a PDF file with the broken reference None 0 R and exit 0. The provider refuses that file. The page prints well once CSS hides the button."
+source = "sources/weasyprint-output-experiments.txt"
+revision = "70.0"
+read = "the calls on button.html and noaction.html"
 
 [[facts]]
 kind = "sourced"
@@ -90,7 +97,7 @@ kind = "inference"
 statement = "The gaps no-machine-output, prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. The provider reads the output file itself. A single output file leaves no partial batch."
 
 [[experiments]]
-command = "the commands of sources/weasyprint-experiments.txt and sources/weasyprint-variant-experiments.txt"
+command = "the commands of sources/weasyprint-experiments.txt and sources/weasyprint-output-experiments.txt"
 result = "each command stands in its file with its log, its exit, and what the PDF file holds"
 
 [[experiments]]

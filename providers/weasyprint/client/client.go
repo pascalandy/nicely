@@ -148,7 +148,11 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 		if err != nil {
 			return err
 		}
-		if res.Document, err = readDocument(raw); err != nil {
+		res.Document, err = readDocument(raw)
+		if errors.Is(err, errButton) {
+			return &PageError{r.Input, "button"}
+		}
+		if err != nil {
 			return err
 		}
 		res.Missing += res.dropped

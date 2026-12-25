@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// variant is what a PDF file of one --pdf-variant holds, as sources/weasyprint-variant-experiments.txt shows.
+// variant is what a PDF file of one --pdf-variant holds, as sources/weasyprint-output-experiments.txt shows.
 // declares joins the standard, the part, and the conformance of its metadata.
 type variant struct {
 	version, declares string

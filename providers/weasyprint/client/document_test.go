@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"slices"
 	"strings"
@@ -90,11 +91,20 @@ func TestAttachmentSums(t *testing.T) {
 	}
 }
 
+func TestMissingButton(t *testing.T) {
+	if _, err := readDocument(data(t, "button")); !errors.Is(err, errButton) {
+		t.Error(err)
+	}
+}
+
+// Damage that keeps the length of the file must fail too.
 func TestDamage(t *testing.T) {
 	for _, tc := range []struct{ file, old, new string }{
 		{"a-1b", "/Kids [", "/Kidz ["},
 		{"a-1b", "/Count 1", "/Count 2"},
 		{"a-1b", "/Size ", "/Sise "},
+		{"a-1b", "/Resources 5 0 R", "/Resources 0 0 R"},
+		{"a-1b", "/Contents 6", "/Contents 0"},
 		{"a-1b", "/Root 2", "/Root 3"},
 		{"a-1b", " 00000 n ", " 00000 f "},
 		{"a-1b", "\nendobj\n", "\nendobk\n"},

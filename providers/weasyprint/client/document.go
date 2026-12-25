@@ -18,7 +18,11 @@ type Document struct {
 	dropped int
 }
 
-var errPDF = errors.New("malformed PDF file")
+var (
+	errPDF = errors.New("malformed PDF file")
+	// errButton reports the reference that weasyprint writes for a button that it did not add to the file.
+	errButton = errors.New("the PDF file names a missing button")
+)
 
 var (
 	catalogPages = regexp.MustCompile(`^<</Type /Catalog/Pages ([0-9]+) 0 R`)
@@ -39,6 +43,9 @@ func readDocument(raw []byte) (Document, error) {
 	if err != nil {
 		return Document{}, err
 	}
+	if err := f.checkReferences(); err != nil {
+		return Document{}, err
+	}
 	d := Document{version: f.version}
 	root := f.objects[f.root].text
 	if err := d.countPages(f, root); err != nil {
@@ -50,12 +57,8 @@ func readDocument(raw []byte) (Document, error) {
 	d.Language = language.MatchString(root)
 	if form := formFields.FindStringSubmatch(root); form != nil {
 		for _, ref := range reference.FindAllStringSubmatch(form[1], -1) {
-			field, found := f.objects[number(ref[1])]
-			if !found {
-				return d, errPDF
-			}
 			// weasyprint lists the buttons of a radio group next to the group.
-			if !strings.Contains(field.text, "/Parent ") {
+			if !strings.Contains(f.objects[number(ref[1])].text, "/Parent ") {
 				d.Fields++
 			}
 		}
@@ -115,6 +118,21 @@ func (d *Document) readAttachments(f pdfFile) error {
 		d.sums = append(d.sums, hash)
 	}
 	d.Attachments = len(d.sums)
+	return nil
+}
+
+// checkReferences looks for each object that another object names.
+func (f pdfFile) checkReferences() error {
+	for _, o := range f.objects {
+		if strings.Contains(o.text, "None 0 R") {
+			return errButton
+		}
+		for _, ref := range reference.FindAllStringSubmatch(o.text, -1) {
+			if _, found := f.objects[number(ref[1])]; !found {
+				return errPDF
+			}
+		}
+	}
 	return nil
 }
 

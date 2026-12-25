@@ -69,6 +69,7 @@ func TestToolRefusals(t *testing.T) {
 		"dropped":       {`name=dropped`, flags{"pdf-variant": "pdf/a-1b"}, missing},
 		"remote":        {`echo "ERROR: Failed to load image at 'http://a': ValueError: URI uses disallowed protocol: http://a" >&2`, nil, contract.Verdict{Lead: client.CodeResourceRemote, Exit: contract.ExitUsage}},
 		"accessibility": {`echo 'ERROR: Missing required "lang" attribute at the root' >&2`, flags{"pdf-variant": "pdf/ua-1"}, bad},
+		"button":        {`name=button`, flags{"pdf-forms": "true"}, bad},
 		"traceback":     {`printf 'Traceback:\nTypeError: x\n' >&2; exit 1`, nil, failed},
 		"no file":       {`exit 0`, nil, failed},
 		"empty":         {`: > "$out"; exit 0`, nil, failed},
