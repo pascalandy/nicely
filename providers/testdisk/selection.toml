@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "25f8dc843bb5762e9dada9d76526259a39d9a517f221656a72c31b16557e0afd"
+request = "testdisk /list on an image file, with or without /log"
+
+[[waves]]
+id = 1
+chosen = "testdisk /list on an image file, with or without /log"
+selected = ["list", "log"]

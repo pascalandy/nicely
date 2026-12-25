@@ -1,0 +1,291 @@
+# Runs of TestDisk 7.2 (Arch package testdisk 7.2-6) on throwaway image files, with LC_ALL=C and an empty stdin
+# cat -v shows control bytes. The three lines of the banner are left out
+
+$ testdisk --version
+
+Version: 7.2
+Compiler: GCC 16.2
+ext2fs lib: 1.47.4, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: none, curses lib: ncurses 6.6
+iconv support: yes
+OS: Linux
+[exit 0]
+
+$ testdisk /list mbr.img
+Please wait...
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 * Linux                    0  32 33     0 162 34       8192 [root fs]
+     ext4 blocksize=1024 Large_file Sparse_SB
+ 2 P Linux Swap               0 162 35     1   5  4       6144
+
+[exit 0]
+
+$ testdisk /list gpt.img
+Please wait...
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux filesys. data         2048      10239       8192 [hello world]
+ 2 P Linux Swap                 10240      14335       4096 [swap [x]]
+
+[exit 0]
+
+$ testdisk /list logical.img
+Please wait...
+Disk logical.img - 16 MB / 16 MiB - CHS 3 255 63
+Sector size:512
+
+
+Disk logical.img - 16 MB / 16 MiB - CHS 3 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux                    0  32 33     0  97 33       4096
+ 2 E extended                 0  97 34     2  10  8      26624
+ 5 L Linux                    0 130  3     0 162 34       2048
+   X extended                 0 162 35     0 227 35       4096
+ 6 L HPFS - NTFS              0 195  4     0 227 35       2048
+
+[exit 0]
+
+$ testdisk /list fs.img
+Please wait...
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63
+Sector size:512
+
+
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63
+     Partition			Start        End    Size in sectors
+   P ext4                     0   0  1     0  32 32       2048 [my label]
+     ext4 blocksize=1024 Large_file Sparse_SB
+
+[exit 0]
+
+$ testdisk /list blank.img
+Please wait...
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+
+$ testdisk /list badmbr.img
+Please wait...
+Disk badmbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk badmbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+
+$ testdisk /list tiny.img
+Please wait...
+Disk tiny.img - 100 B - CHS 1 255 63
+Sector size:512
+
+
+Disk tiny.img - 100 B - CHS 1 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+
+$ testdisk /list -lu mbr.img
+Please wait...
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 * Linux                       2048      10239       8192 [root fs]
+     ext4 blocksize=1024 Large_file Sparse_SB
+ 2 P Linux Swap                 10240      16383       6144
+
+[exit 0]
+
+$ testdisk /list -lu gpt.img
+Please wait...
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux filesys. data         2048      10239       8192 [hello world]
+ 2 P Linux Swap                 10240      14335       4096 [swap [x]]
+
+[exit 0]
+
+$ testdisk /list -lu logical.img
+Please wait...
+Disk logical.img - 16 MB / 16 MiB - CHS 3 255 63
+Sector size:512
+
+
+Disk logical.img - 16 MB / 16 MiB - CHS 3 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux                       2048       6143       4096
+ 2 E extended                    6144      32767      26624
+ 5 L Linux                       8192      10239       2048
+   X extended                   10240      14335       4096
+ 6 L HPFS - NTFS                12288      14335       2048
+
+[exit 0]
+
+$ testdisk /list -lu fs.img
+Please wait...
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63
+Sector size:512
+
+
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63
+     Partition			Start        End    Size in sectors
+   P ext4                           0       2047       2048 [my label]
+     ext4 blocksize=1024 Large_file Sparse_SB
+
+[exit 0]
+
+$ testdisk /list -lu name.img
+Please wait...
+Disk name.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk name.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux filesys. data         2048      10239       8192 [cafM-i
+x]
+ 2 P Linux Swap                 10240      14335       4096 [swap [x]]
+
+[exit 0]
+
+$ testdisk /list -lu empty.img
+
+Unable to open file or device empty.img: Inappropriate ioctl for device
+[exit 1]
+
+$ testdisk /list -lu none.img
+
+Unable to open file or device none.img: No such file or directory
+[exit 1]
+
+$ testdisk /list -lu case.e01
+
+Unable to open file or device case.e01: Inappropriate ioctl for device
+[exit 1]
+
+$ testdisk /list -lu vm.qcow2
+Please wait...
+Disk vm.qcow2 - 4096 B - CHS 1 255 63
+Sector size:512
+
+
+Disk vm.qcow2 - 4096 B - CHS 1 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+
+$ testdisk /list -lu tiny.img
+
+Unable to open file or device tiny.img: Permission denied
+[exit 1]
+
+$ testdisk /list -lu fs.img
+Please wait...
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63 (RO)
+Sector size:512
+
+
+Disk fs.img - 1048 KB / 1024 KiB - CHS 1 255 63 (RO)
+     Partition			Start        End    Size in sectors
+   P ext4                           0       2047       2048 [my label]
+     ext4 blocksize=1024 Large_file Sparse_SB
+
+[exit 0]
+
+# Logs: /log appends to testdisk.log in the current folder, and /logname names another file
+
+$ testdisk /log /list mbr.img
+Please wait...
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 * Linux                    0  32 33     0 162 34       8192 [root fs]
+     ext4 blocksize=1024 Large_file Sparse_SB
+ 2 P Linux Swap               0 162 35     1   5  4       6144
+
+[exit 0]
+$ cat testdisk.log
+Partition table type (auto): Intel
+
+Analyse Disk mbr.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Geometry from i386 MBR: head=163 sector=34
+check_part_i386 failed for partition type 82
+
+$ testdisk /logname run.log /log /list -lu gpt.img
+Please wait...
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+ 1 P Linux filesys. data         2048      10239       8192 [hello world]
+ 2 P Linux Swap                 10240      14335       4096 [swap [x]]
+
+[exit 0]
+$ cat run.log
+Partition table type (auto): EFI GPT
+
+Analyse Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+
+$ testdisk /logname run.log /log /list -lu blank.img
+Please wait...
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+$ cat run.log
+Partition table type (auto): EFI GPT
+
+Analyse Disk gpt.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Partition table type defaults to Intel
+
+Analyse Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+
+$ testdisk /logname no/run.log /log /list -lu blank.img
+Please wait...
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+Sector size:512
+
+
+Disk blank.img - 8388 KB / 8192 KiB - CHS 2 255 63
+     Partition			Start        End    Size in sectors
+
+[exit 0]
+$ ls no/run.log
+ls: cannot access 'no/run.log': No such file or directory
+
+$ testdisk /list mbr.img > /dev/full
+[exit 0]
+
+# Interactive: with /cmd or with only an image, TestDisk starts ncurses. The first bytes on the terminal:
+$ testdisk /cmd mbr.img list
+^[[?1049h^[[22;0;0t^[[1;24r^[(B^[[m^[[4l^[[?7h^[[39;49m^[[?25l^[[?1h^[=^[[39;49m^[(B^[[m^[[39;49m^[[37m^[[40m^[[H^[[2JTestDisk 7.2, Data Recovery Utility, Febru

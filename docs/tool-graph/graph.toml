@@ -2340,7 +2340,8 @@ command = "sudo pacman -S smartmontools"
 kind = "cli"
 collections = ["disk"]
 evidence = "brew 25,045 (#566)"
-status = "candidate"
+status = "distilled"
+provider = "testdisk"
 access = "open"
 
 [tool.testdisk.install.macos]

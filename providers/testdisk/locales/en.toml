@@ -1,0 +1,114 @@
+# English catalog for ncly testdisk.
+
+["testdisk.summary"]
+description = "One-line summary of the testdisk provider"
+other = "List the partitions of a raw disk image file with TestDisk"
+
+["testdisk.command.list"]
+description = "Summary of testdisk list"
+other = "List the partitions of a raw disk image without changing it"
+
+["testdisk.command.log"]
+description = "Summary of testdisk log"
+other = "List the partitions of a raw disk image, and save the log of TestDisk"
+
+["testdisk.arg.image"]
+description = "Summary of the image argument"
+other = "Path to a raw disk image file, never a device"
+
+["testdisk.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced log file"
+
+["testdisk.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing log file without prompting"
+
+["testdisk.text.list"]
+description = "First line of a listing. Image is a quoted path, Size a file size, Count a number of partitions, and Sector a number of bytes"
+one = "{{.Image}} ({{.Size}}): {{.Count}} partition, {{.Sector}} bytes per sector"
+other = "{{.Image}} ({{.Size}}): {{.Count}} partitions, {{.Sector}} bytes per sector"
+
+["testdisk.text.partition"]
+description = "One partition of a listing. Status and Type come from TestDisk, and Names holds quoted names or nothing"
+other = "{{.Number}}  {{.Status}}  {{.Type}}  sectors {{.First}} to {{.Last}} ({{.Sectors}})  {{.Names}}"
+
+["testdisk.text.cut"]
+description = "Last line of a listing whose partition ends after the image"
+other = "A partition ends after the end of the image, so the image may be cut."
+
+["testdisk.text.log_dry_run"]
+description = "Human output for a dry run of testdisk log"
+other = "Planned log of {{.Image}} in {{.Output}}."
+
+["testdisk.text.log_detected"]
+description = "Human output after saving the log, when TestDisk found a partition table. Type is its name, such as Intel"
+other = "Partition table: {{.Type}}. Saved the log in {{.Output}}."
+
+["testdisk.text.log_default"]
+description = "Human output after saving the log, when TestDisk found no partition table"
+other = "No partition table detected. Saved the log in {{.Output}}."
+
+["testdisk.error.file_not_found"]
+description = "Error when a file does not exist"
+other = "File not found: {{.Path}}."
+
+["testdisk.hint.file_not_found"]
+description = "Hint when a file does not exist"
+other = "Check the path, and pass an existing image file."
+
+["testdisk.error.permission_denied"]
+description = "Error when a file or folder refuses access"
+other = "Permission denied for {{.Path}}."
+
+["testdisk.hint.permission_denied"]
+description = "Hint when a file or folder refuses access"
+other = "Check the permissions of the file and of its folder."
+
+["testdisk.error.invalid_image"]
+description = "Error when the image is shorter than one sector"
+other = "The file {{.Path}} is shorter than one sector, so it is no disk image."
+
+["testdisk.hint.invalid_image"]
+description = "Hint when the image is shorter than one sector"
+other = "Pass a complete raw image of at least 512 bytes."
+
+["testdisk.error.unsupported_image"]
+description = "Error when the image is not raw. Format is its format, such as QCOW"
+other = "The file {{.Path}} is a {{.Format}} image, not a raw one."
+
+["testdisk.hint.unsupported_image"]
+description = "Hint when the image is not raw"
+other = "Convert it to a raw image first, such as with qemu-img convert -O raw or ewfexport."
+
+["testdisk.error.output_conflict"]
+description = "Error when another program changed the output during the call"
+other = "The file {{.Path}} changed during the call."
+
+["testdisk.hint.output_conflict"]
+description = "Hint when another program changed the output during the call"
+other = "Look at the file, and repeat the command when no other program writes it."
+
+["testdisk.error.usage"]
+description = "Error for a wrong argument"
+other = "Invalid arguments: {{.Detail}}."
+
+["testdisk.hint.image"]
+description = "Hint for a wrong image path"
+other = "Pass the path of a regular image file."
+
+["testdisk.hint.device"]
+description = "Hint when the image is a device"
+other = "This command reads only image files. Pass a copy of the disk as a raw image file."
+
+["testdisk.hint.output"]
+description = "Hint for a wrong output path"
+other = "Pass a file path in an existing folder, other than the image."
+
+["testdisk.error.runtime"]
+description = "Error when testdisk fails or prints an unknown text"
+other = "testdisk failed, or gave an output that this version of Nicely cannot read."
+
+["testdisk.hint.runtime"]
+description = "Hint when testdisk fails or prints an unknown text"
+other = "Run ncly doctor testdisk, then check the image, the output folder, and the free disk space."

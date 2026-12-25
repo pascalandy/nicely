@@ -1,0 +1,149 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "testdisk"
+executable = "testdisk"
+public_name = "testdisk"
+version = "7.2"
+
+[[sources]]
+id = "testdisk-help"
+kind = "help"
+revision = "7.2"
+location = "sources/testdisk-help.txt"
+sha256 = "5a32b85f0c9d62b9189d3aa8ad25b464f106deaf6acae84730d6e3ba87cea00c"
+items = ["list", "log", "list-devices", "menu", "show-help", "show-version"]
+
+[[sources]]
+id = "testdisk-man"
+kind = "manual"
+revision = "7.2"
+location = "sources/testdisk-man.txt"
+sha256 = "ef5ea839fa5a9916325d0a53927d7ff33d5fbb58886af776d47d4d5796c1fe40"
+items = ["dump"]
+
+[[sources]]
+id = "testdisk-runs"
+kind = "docs"
+revision = "7.2"
+location = "sources/testdisk-runs.txt"
+sha256 = "25d82796ce8a3b56cd7999486f73899fbea98454639b93f892d4f0f20d4a7250"
+items = ["run-commands"]
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "log"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-devices"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "menu"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "run-commands"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = ["/list"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "log"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = ["/log", "/list"]
+target = "result"
+job = "log"
+
+[[coverage]]
+id = "list-devices"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = ["/list", "device"]
+target = "result"
+job = "list-devices"
+
+[[coverage]]
+id = "menu"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = []
+target = "exclusion"
+job = "menu"
+
+[[coverage]]
+id = "show-help"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = ["/help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "testdisk-help"
+kind = "operation"
+source = "testdisk"
+flags = ["/version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "dump"
+source_id = "testdisk-man"
+kind = "operation"
+source = "testdisk"
+flags = ["/dump"]
+target = "exclusion"
+job = "dump"
+
+[[coverage]]
+id = "run-commands"
+source_id = "testdisk-runs"
+kind = "operation"
+source = "testdisk"
+flags = ["/cmd"]
+target = "exclusion"
+job = "run-commands"

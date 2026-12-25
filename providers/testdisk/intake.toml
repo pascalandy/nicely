@@ -1,0 +1,95 @@
+# Intake record for TestDisk 7.2, whose executable is testdisk.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: testdisk is one executable driven by options that start with a slash. It reads disk images and disks, is free software, and needs no account or key. --version prints TestDisk 7.2 on its first line. The package testdisk comes from pacman and from brew. photorec and fidentify are other programs of the same package, and stay out."
+source = "sources/testdisk-help.txt, sources/testdisk-runs.txt, and docs/tool-graph/graph.toml"
+revision = "7.2"
+read = "the whole help, the call with --version, and the install commands of the tool"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: /list with an image prints its current partitions and ends. /log adds a log file. Without /list, or with /cmd, testdisk starts an ncurses interface that can write a partition table. /list without an image reads the disks of the machine."
+source = "sources/testdisk-help.txt, sources/testdisk-man.txt, and sources/testdisk-runs.txt"
+revision = "7.2"
+read = "the usage lines, the options, and the call with /cmd. The call without an image was read in display_disk_list of src/testdisk.c at tag v7.2, and never run"
+
+[[facts]]
+kind = "sourced"
+statement = "Sectors: /list shows a cylinder, a head, and a sector for an Intel table, and a sector number for a GPT table. -lu, which the help leaves out, is /list with sector numbers for each table. The provider passes /list -lu, so each start and end is one number."
+source = "sources/testdisk-runs.txt, and main of https://github.com/cgsecurity/testdisk/blob/v7.2/src/testdisk.c"
+revision = "7.2"
+read = "the calls on mbr.img, gpt.img, and logical.img with and without -lu"
+
+[[facts]]
+kind = "sourced"
+statement = "Rows: a row holds a number, a status letter, a type, the first sector, the last sector, the sector count, and up to two names in brackets. The letter is P for primary, * for the boot partition, E for extended, X for a link between logical partitions, L for logical, and D for deleted. A link and a file system without a table have no number. A line with five spaces after a row describes its file system. An empty line ends the table."
+source = "sources/testdisk-runs.txt, and aff_part_aux of https://github.com/cgsecurity/testdisk/blob/v7.2/src/intrf.c"
+revision = "7.2"
+read = "each call with /list -lu"
+
+[[facts]]
+kind = "sourced"
+statement = "Log: /log appends to testdisk.log in the current folder. /logname, which the help leaves out, names another file. The log holds the type of the partition table, either detected or a default, and the checks that failed. The provider gives /logname a new private file, then publishes it."
+source = "sources/testdisk-runs.txt"
+revision = "7.2"
+read = "the calls with /log and /logname, and each log"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: testdisk prints only text. The client reads fixed columns, and answers RUNTIME when the text drifts or lacks its last empty line."
+source = "sources/testdisk-runs.txt"
+revision = "7.2"
+read = "each call with /list -lu"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: testdisk exits 0 without a log when it cannot create the log file, and when it cannot write its output. It exits 0 with an empty table for a virtual disk such as qcow2, for a damaged boot record, and for a file under one sector. The provider checks the log after the call, and refuses a virtual disk and a file under 512 bytes before it. A blank image and a damaged table look the same, so an empty table is a success with a count of zero."
+source = "sources/testdisk-runs.txt"
+revision = "7.2"
+read = "the calls on vm.qcow2, badmbr.img, tiny.img, and blank.img, the call with no/run.log, and the call to /dev/full"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: testdisk exits 1 and prints Unable to open file or device, the path, and the cause on stdout. The cause is No such file or directory, Permission denied, or Inappropriate ioctl for device. The last one covers an empty file and an EWF image, because this build has no ewf library."
+source = "sources/testdisk-runs.txt"
+revision = "7.2"
+read = "the calls on none.img, tiny.img without read permission, empty.img, and case.e01, and the line ewf lib: none"
+
+[[facts]]
+kind = "sourced"
+statement = "Names come from the image, and are not to be trusted. testdisk keeps only the low byte of each character of a GPT name, so an accent is lost, and it prints a line feed inside a name as it is. The client joins such lines, and replaces each byte that is no UTF-8."
+source = "sources/testdisk-runs.txt"
+revision = "7.2"
+read = "the call on name.img, whose first name is café, a line feed, and x"
+
+[[facts]]
+kind = "inference"
+statement = "A crafted file system label of more than 58 characters with a line feed could imitate a whole row. A GPT name of 36 characters and an ext4 label of 16 are too short for that."
+
+[[facts]]
+kind = "sourced"
+statement = "Paths: testdisk cuts its line about the image near 120 characters, so the client never reads the path back. An argument such as /list or /log at the root of the disk reads as an option, so the client adds a slash to an absolute path of one element."
+source = "main of https://github.com/cgsecurity/testdisk/blob/v7.2/src/testdisk.c, and DISKDESCRIPTION_MAX of src/common.h"
+revision = "7.2"
+read = "the comparison of each argument, and the size of the description"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one raw image file per call. The provider refuses each device, each path under /dev, and each virtual disk or EWF image, on every build. It leaves out /debug, which adds detail to the log, and the options that the help leaves out: /all, /backup, /direct, /safe, /saveheader, and /nolog. /backup and /saveheader write more files."
+
+[[facts]]
+kind = "inference"
+statement = "Other gaps: create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply to a local call that reads one image and ends."
+
+[[experiments]]
+command = "sha256sum mbr.img, before and after testdisk /list mbr.img"
+result = "the same digest and the same modification time, although testdisk opens a writable image for reading and writing"
+
+[[experiments]]
+command = "testdisk /list -lu on an image under two folders of 200 characters"
+result = "exit 0. The line about the image is cut, and the table is whole"
+
+[[experiments]]
+command = "testdisk /list -lu on a sparse image of 3 TiB without a table"
+result = "exit 0 at once, with an empty table"

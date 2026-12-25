@@ -1,0 +1,141 @@
+format_version = 1
+contract_version = 1
+domain = "testdisk"
+
+[programs.testdisk]
+version = "7.2"
+install = { brew = ["brew", "install", "testdisk"], pacman = ["sudo", "pacman", "-S", "testdisk"] }
+
+[[errors]]
+code = "TESTDISK_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TESTDISK_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "TESTDISK_INVALID_IMAGE"
+exit = 2
+
+[[errors]]
+code = "TESTDISK_UNSUPPORTED_IMAGE"
+exit = 2
+
+[[errors]]
+code = "TESTDISK_OUTPUT_CONFLICT"
+exit = 1
+commands = ["testdisk log"]
+modes = ["run"]
+
+[[commands]]
+path = "testdisk"
+summary = "testdisk.summary"
+examples = [
+  "ncly testdisk list disk.img",
+  "ncly testdisk log disk.img testdisk.log --dry-run",
+]
+
+[[commands]]
+path = "testdisk list"
+summary = "testdisk.command.list"
+examples = [
+  "ncly testdisk list disk.img",
+  "ncly testdisk list disk.img --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["testdisk"] }
+args = [
+  { name = "image", required = true, summary = "testdisk.arg.image" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "size_bytes", "sector_size", "partition_count", "fits_image", "partitions"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+size_bytes = { type = "integer", minimum = 512 }
+sector_size = { type = "integer", minimum = 1 }
+partition_count = { type = "integer", minimum = 0 }
+fits_image = { type = "boolean" }
+partitions = { type = "array", items = { "$ref" = "#/$defs/partition" } }
+
+[commands.result.schema."$defs".partition]
+type = "object"
+required = ["number", "status", "type", "first_sector", "last_sector", "sectors", "names", "detail"]
+
+[commands.result.schema."$defs".partition.properties]
+number = { type = ["integer", "null"] }
+status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "none"] }
+type = { type = "string" }
+first_sector = { type = "integer", minimum = 0 }
+last_sector = { type = "integer", minimum = 0 }
+sectors = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+detail = { type = "string" }
+
+[[commands]]
+path = "testdisk log"
+summary = "testdisk.command.log"
+examples = [
+  "ncly testdisk log disk.img testdisk.log --dry-run",
+  "ncly testdisk log disk.img testdisk.log --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["testdisk"] }
+args = [
+  { name = "image", required = true, summary = "testdisk.arg.image" },
+  { name = "output", required = true, summary = "testdisk.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "testdisk.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "size_bytes", "sector_size", "partition_count", "fits_image", "partitions", "output", "bytes_written", "table_type", "table_detected"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+size_bytes = { type = "integer", minimum = 512 }
+sector_size = { type = "integer", minimum = 1 }
+partition_count = { type = "integer", minimum = 0 }
+fits_image = { type = "boolean" }
+partitions = { type = "array", items = { "$ref" = "#/$defs/partition" } }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+table_type = { type = "string" }
+table_detected = { type = "boolean" }
+
+[commands.result.schema."$defs".partition]
+type = "object"
+required = ["number", "status", "type", "first_sector", "last_sector", "sectors", "names", "detail"]
+
+[commands.result.schema."$defs".partition.properties]
+number = { type = ["integer", "null"] }
+status = { enum = ["primary", "boot", "extended", "extended-link", "logical", "deleted", "none"] }
+type = { type = "string" }
+first_sector = { type = "integer", minimum = 0 }
+last_sector = { type = "integer", minimum = 0 }
+sectors = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+detail = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "image", "output", "size_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+image = { type = "string" }
+output = { type = "string" }
+size_bytes = { type = "integer", minimum = 512 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
