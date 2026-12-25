@@ -177,7 +177,7 @@ func TestEarlyChange(t *testing.T) {
 		if err := os.WriteFile(dir+"/new.jpg", []byte("old"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		fake(t, "case \"$*\" in *--noaction*) printf raced > '"+dir+"/new.jpg';; esac\n"+answers(t, "testdata/optimal.jpg"))
+		fake(t, "[ -e '"+dir+"/done' ] || { printf raced > '"+dir+"/new.jpg'; : > '"+dir+"/done'; }\n"+answers(t, "testdata/optimal.jpg"))
 		force := map[string]string{"force": "true"}
 		maps.Copy(force, flags)
 		got, _ := run(t, call(t, command, force, dir+"/photo.jpg", dir+"/new.jpg"))
