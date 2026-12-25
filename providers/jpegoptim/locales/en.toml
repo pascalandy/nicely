@@ -64,12 +64,24 @@ other = "The output changed during the run: {{.Path}}"
 ["jpegoptim.hint.conflict"]
 description = "Choose another output"
 other = "Check the file at the output path, or choose another output path"
-["jpegoptim.error.invalid"]
-description = "Invalid request"
-other = "The paths or options are not valid for {{.Path}}"
-["jpegoptim.hint.invalid"]
-description = "Correct the request"
-other = "Give a readable input file, a different output path in an existing folder, and option values in range"
+["jpegoptim.error.invalid-input"]
+description = "The input cannot be opened"
+other = "The input is not a readable file: {{.Path}}"
+["jpegoptim.hint.invalid-input"]
+description = "Correct the input"
+other = "Check the path, and give one regular file"
+["jpegoptim.error.invalid-output"]
+description = "The output cannot be used"
+other = "The output path cannot be used: {{.Path}}"
+["jpegoptim.hint.invalid-output"]
+description = "Correct the output"
+other = "Give a .jpg file in an existing folder, which is not the input, a folder, or a link"
+["jpegoptim.error.invalid-settings"]
+description = "An option is out of its range"
+other = "An option is out of its range"
+["jpegoptim.hint.invalid-settings"]
+description = "Correct the options"
+other = "Give --quality and --threshold from 0 to 100, and --size from 1 to 999999 kilobytes or from 1% to 99%"
 ["jpegoptim.error.runtime"]
 description = "jpegoptim or the check of its output failed"
 other = "jpegoptim gave no valid result for {{.Path}}"

@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "jpegoptim optimize"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:20"
 
 [[jobs]]
 id = "compress-quality"
@@ -22,10 +20,8 @@ flags = ["--max"]
 class = "command"
 wave = 1
 command = "jpegoptim compress"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:428"
 
 [[jobs]]
 id = "compress-size"
@@ -34,10 +30,8 @@ flags = ["--size"]
 class = "command"
 wave = 1
 command = "jpegoptim compress"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:589"
 
 [[jobs]]
 id = "strip-metadata"
@@ -46,10 +40,8 @@ flags = ["--strip-all"]
 class = "command"
 wave = 1
 command = "jpegoptim strip"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:724"
 
 [[jobs]]
 id = "convert-baseline"
@@ -58,10 +50,8 @@ flags = ["--all-normal"]
 class = "command"
 wave = 1
 command = "jpegoptim convert"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:1045"
 
 [[jobs]]
 id = "convert-progressive"
@@ -70,10 +60,8 @@ flags = ["--all-progressive"]
 class = "command"
 wave = 1
 command = "jpegoptim convert"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:1127"
 
 [[jobs]]
 id = "estimate-savings"
@@ -82,10 +70,8 @@ flags = ["--noaction"]
 class = "command"
 wave = 1
 command = "jpegoptim estimate"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.5.7"
-evidence = "providers/jpegoptim/live.json:1210"
 
 [[jobs]]
 id = "show-help"

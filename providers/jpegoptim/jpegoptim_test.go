@@ -125,6 +125,9 @@ func TestRefusalsKeepEveryFile(t *testing.T) {
 	if err := os.Symlink("photo.jpg", filepath.Join(dir, "alias.jpg")); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.Symlink("optimal.jpg", filepath.Join(dir, "other.jpg")); err != nil {
+		t.Fatal(err)
+	}
 	fake(t, answers(t, "testdata/optimal.jpg"))
 	for _, tc := range []struct {
 		name, command string
@@ -141,6 +144,15 @@ func TestRefusalsKeepEveryFile(t *testing.T) {
 		{"missing output folder", "optimize", nil, "photo.jpg", "missing/new.jpg", contract.UsageInvalid},
 		{"same file", "optimize", map[string]string{"force": "true"}, "photo.jpg", "photo.jpg", contract.UsageInvalid},
 		{"alias of the input", "optimize", map[string]string{"force": "true"}, "photo.jpg", "alias.jpg", contract.UsageInvalid},
+		{"output of another type", "optimize", nil, "photo.jpg", "new.png", contract.UsageInvalid},
+		{"folder input", "optimize", nil, ".", "new.jpg", contract.UsageInvalid},
+		{"link output", "optimize", map[string]string{"force": "true"}, "photo.jpg", "other.jpg", contract.UsageInvalid},
+		{"folder output", "optimize", map[string]string{"force": "true"}, "photo.jpg", ".", contract.UsageInvalid},
+		{"negative threshold", "optimize", map[string]string{"threshold": "-1"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
+		{"negative quality", "compress", map[string]string{"quality": "-1"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
+		{"size of 0 percent", "compress", map[string]string{"size": "0%"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
+		{"size without a number", "compress", map[string]string{"size": "abc"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
+		{"size over the range", "compress", map[string]string{"size": "1000000"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
 		{"threshold over 100", "optimize", map[string]string{"threshold": "101"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
 		{"quality over 100", "compress", map[string]string{"quality": "101"}, "photo.jpg", "new.jpg", contract.UsageInvalid},
 		{"size of zero", "compress", map[string]string{"size": "0"}, "photo.jpg", "new.jpg", contract.UsageInvalid},

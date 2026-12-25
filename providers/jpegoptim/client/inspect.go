@@ -19,21 +19,25 @@ type source struct {
 	path string
 }
 
-func load(input string) (source, error) {
+// load reads an input of at most limit bytes.
+func load(input string, limit int64) (source, error) {
 	path, err := filepath.EvalSymlinks(input)
 	if err != nil {
-		return source{}, &InvalidError{err}
+		return source{}, &InvalidError{Part: "input", Path: input, Cause: err}
 	}
 	f, err := os.Open(path)
 	if err != nil {
-		return source{}, &InvalidError{err}
+		return source{}, &InvalidError{Part: "input", Path: input, Cause: err}
 	}
 	defer func() { _ = f.Close() }()
-	raw, err := io.ReadAll(io.LimitReader(f, MaxBytes+1))
+	if info, err := f.Stat(); err == nil && info.Size() > limit {
+		return source{}, &TooLargeError{input}
+	}
+	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
 	if err != nil {
 		return source{}, err
 	}
-	if len(raw) > MaxBytes {
+	if int64(len(raw)) > limit {
 		return source{}, &TooLargeError{input}
 	}
 	p, err := parse(raw)

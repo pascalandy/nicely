@@ -578,6 +578,30 @@
               }
             }
           }
+        },
+        {
+          "Job": "compress-quality",
+          "ID": "compress-no-gain",
+          "Args": [
+            "compress",
+            "optimal.jpg",
+            "out.jpg",
+            "--quality",
+            "100",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "optimized": false,
+              "bytes_written": 3537
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            }
+          }
         }
       ]
     },

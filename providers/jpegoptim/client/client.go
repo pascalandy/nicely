@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"strconv"
@@ -65,17 +66,20 @@ func percentage(value string) bool {
 }
 
 func (r Request) validate() error {
+	invalid := func(part, path, text string) error {
+		return &InvalidError{Part: part, Path: path, Cause: errors.New(text)}
+	}
 	switch {
 	case r.Input == "":
-		return errors.New("input is required")
+		return invalid("input", "", "input is required")
 	case r.Mode != Estimate && r.Output == "":
-		return errors.New("output is required")
+		return invalid("output", "", "output is required")
 	case !percentage(r.Quality) || !percentage(r.Threshold):
-		return errors.New("quality and threshold must be between 0 and 100")
+		return invalid("settings", "", "quality and threshold must be between 0 and 100")
 	case r.Size != "" && !sizeSpec.MatchString(r.Size):
-		return errors.New("size must be 1 to 999999 kilobytes or 1% to 99%")
+		return invalid("settings", "", "size must be 1 to 999999 kilobytes or 1% to 99%")
 	case r.Mode == Compress && (r.Quality == "") == (r.Size == ""):
-		return errors.New("give one of quality and size")
+		return invalid("settings", "", "give one of quality and size")
 	}
 	return nil
 }
@@ -123,40 +127,47 @@ func (c Client) program(input string, args []string) wrap.Program {
 // Run checks the call, then plans, estimates, or publishes its result.
 func (c Client) Run(ctx context.Context, call provider.Call, r Request) (Result, error) {
 	if err := r.validate(); err != nil {
-		return Result{}, &InvalidError{err}
+		return Result{}, err
 	}
 	if err := platform.CheckRegularInput(r.Input); err != nil {
-		return Result{}, &InvalidError{err}
+		return Result{}, &InvalidError{Part: "input", Path: r.Input, Cause: err}
 	}
 	out := platform.FileOutput{Path: r.Output, Replace: r.Force}
 	overwrite := false
 	if r.Mode != Estimate {
+		invalid := func(err error) error { return &InvalidError{Part: "output", Path: r.Output, Cause: err} }
+		if ext := strings.ToLower(filepath.Ext(r.Output)); !slices.Contains([]string{"", ".jpg", ".jpeg", ".jpe", ".jfif"}, ext) {
+			return Result{}, invalid(errors.New("the result is a JPEG"))
+		}
 		if err := platform.CheckDistinctPaths(r.Input, r.Output); err != nil {
-			return Result{}, &InvalidError{err}
+			return Result{}, invalid(err)
 		}
 		if err := out.Check(); err != nil {
-			return Result{}, destination(err, r.Output, &InvalidError{err})
+			return Result{}, destination(err, r.Output, invalid(err))
 		}
 		_, err := os.Lstat(r.Output)
 		overwrite = err == nil
 	}
-	if _, problem := wrap.Check(ctx, call, c.program(r.Input, nil)); problem != nil {
-		return Result{}, &WrapError{*problem}
+	var s source
+	var res Result
+	inspect := func() error {
+		var err error
+		if s, err = load(r.Input, MaxBytes); err != nil {
+			return err
+		}
+		got, err := c.probe(ctx, call, r, s)
+		if err != nil {
+			return err
+		}
+		res = r.plan(s, got)
+		res.Overwrite = overwrite
+		return nil
 	}
-	s, err := load(r.Input)
-	if err != nil {
-		return Result{}, err
-	}
-	got, err := c.probe(ctx, call, r, s)
-	if err != nil {
-		return Result{}, err
-	}
-	res := r.plan(s, got)
-	res.Overwrite = overwrite
 	if r.DryRun || r.Mode == Estimate {
-		return res, nil
+		err := inspect()
+		return res, err
 	}
-	return c.publish(ctx, call, r, s, out, res)
+	return c.publish(ctx, call, r, out, inspect, &s, &res)
 }
 
 // plan describes the result that the probe and the input predict.
@@ -181,8 +192,13 @@ func (r Request) plan(s source, got report) Result {
 	return res
 }
 
-func (c Client) publish(ctx context.Context, call provider.Call, r Request, s source, out platform.FileOutput, res Result) (Result, error) {
+// publish reads the input after the guard of the output started. So it also finds a change
+// that another program made while jpegoptim still read the input.
+func (c Client) publish(ctx context.Context, call provider.Call, r Request, out platform.FileOutput, inspect func() error, s *source, res *Result) (Result, error) {
 	produce := func(stage string) error {
+		if err := inspect(); err != nil {
+			return err
+		}
 		args := append([]string{"--csv", "--stdout"}, r.options()...)
 		ended, problem, err := wrap.StreamFile(ctx, call, c.program(r.Input, append(args, platform.FileArg(s.path))), stage)
 		if problem != nil {
@@ -217,7 +233,7 @@ func (c Client) publish(ctx context.Context, call provider.Call, r Request, s so
 	}
 	res.After = size
 	res.Sized = r.reached(size, res.Before)
-	return res, nil
+	return *res, nil
 }
 
 func always(Kind) bool { return true }

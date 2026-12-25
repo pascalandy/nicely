@@ -52,7 +52,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	data := fields{"Path": provider.Display(at(call.Args, 0))}
 	var invalid *client.InvalidError
 	if errors.As(err, &invalid) {
-		return provider.Fail(call, contract.UsageInvalid, "jpegoptim.error.invalid", "jpegoptim.hint.invalid", data)
+		return provider.Fail(call, contract.UsageInvalid, "jpegoptim.error.invalid-"+invalid.Part, "jpegoptim.hint.invalid-"+invalid.Part, fields{"Path": provider.Display(invalid.Path)})
 	}
 	return provider.Fail(call, contract.Runtime, "jpegoptim.error.runtime", "jpegoptim.hint.runtime", data)
 }

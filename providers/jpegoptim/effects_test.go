@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
 func TestFailuresNeverPublish(t *testing.T) {
@@ -114,16 +115,89 @@ func TestDryRunWritesNothing(t *testing.T) {
 	}
 }
 
+// TestStripWarnsAboutAppearance loses the rotation, the colors and the second image one by one.
 func TestStripWarnsAboutAppearance(t *testing.T) {
-	dir := place(t, "tagged.jpg", "photo.jpg")
+	dir := place(t, "tagged.jpg", "photo.jpg", "hdr.jpg")
+	raw, _ := os.ReadFile(dir + "/tagged.jpg")
+	upright := bytes.Clone(raw)
+	at := bytes.Index(raw, []byte("\x01\x12\x00\x03\x00\x00\x00\x01\x00"))
+	if at < 0 {
+		t.Fatal("the fixture has no orientation")
+	}
+	upright[at+9] = 1
+	if err := os.WriteFile(dir+"/upright.jpg", upright, 0o600); err != nil {
+		t.Fatal(err)
+	}
 	fake(t, answers(t, "testdata/optimal.jpg"))
-	for _, dry := range []string{"true", "false"} {
-		for in, want := range map[string]int{"tagged.jpg": 1, "photo.jpg": 0} {
-			c := call(t, "strip", map[string]string{"dry-run": dry}, dir+"/"+in, dir+"/new-"+in)
-			out := strip(t.Context(), c)
-			if len(out.Errors) != 0 || len(out.Warnings) != want || (want == 1 && out.Warnings[0].Code != "JPEGOPTIM_APPEARANCE_CHANGED") {
-				t.Fatalf("%s, dry run %s: got %+v", in, dry, out)
-			}
+	for _, tc := range []struct {
+		in                     string
+		keep                   []string
+		rotation, color, extra bool
+	}{
+		{"tagged.jpg", nil, true, true, false},
+		{"tagged.jpg", []string{"icc"}, true, false, false},
+		{"tagged.jpg", []string{"exif"}, false, true, false},
+		{"tagged.jpg", []string{"exif", "icc"}, false, false, false},
+		{"upright.jpg", []string{"icc"}, false, false, false},
+		{"hdr.jpg", nil, false, false, true},
+		{"photo.jpg", nil, false, false, false},
+	} {
+		c := call(t, "strip", map[string]string{"dry-run": "true"}, dir+"/"+tc.in, dir+"/new.jpg")
+		c.Lists = map[string][]string{"keep": tc.keep}
+		out := strip(t.Context(), c)
+		data, _ := out.Data.(map[string]any)
+		warned := len(out.Warnings) == 1 && out.Warnings[0].Code == "JPEGOPTIM_APPEARANCE_CHANGED"
+		if len(out.Errors) != 0 || warned != (tc.rotation || tc.color || tc.extra) || data["rotation_lost"] != tc.rotation || data["color_profile_lost"] != tc.color || data["extra_data_lost"] != tc.extra {
+			t.Errorf("%s, keep %v: got %+v", tc.in, tc.keep, out)
+		}
+	}
+	c := call(t, "strip", nil, dir+"/tagged.jpg", dir+"/new.jpg")
+	if out := strip(t.Context(), c); len(out.Errors) != 0 || len(out.Warnings) != 1 {
+		t.Errorf("run: got %+v", out)
+	}
+}
+
+// TestNoGain writes a copy when jpegoptim skips the photo.
+func TestNoGain(t *testing.T) {
+	for command, flags := range map[string]map[string]string{"optimize": nil, "compress": {"quality": "100"}} {
+		dir := place(t, "optimal.jpg")
+		fake(t, strings.ReplaceAll(answers(t, "testdata/optimal.jpg"), "optimized", "skipped"))
+		got, data := run(t, call(t, command, flags, dir+"/optimal.jpg", dir+"/new.jpg"))
+		before, _ := os.ReadFile(dir + "/optimal.jpg")
+		if after, err := os.ReadFile(dir + "/new.jpg"); got.Exit != 0 || data["optimized"] != false || err != nil || !bytes.Equal(before, after) {
+			t.Errorf("%s: got %+v, %v, %v", command, got, data, err)
+		}
+	}
+}
+
+// TestEarlyChange lets another program write the output while jpegoptim still reads the input.
+func TestEarlyChange(t *testing.T) {
+	for command, flags := range writers {
+		dir := place(t, "photo.jpg")
+		if err := os.WriteFile(dir+"/new.jpg", []byte("old"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		fake(t, "case \"$*\" in *--noaction*) printf raced > '"+dir+"/new.jpg';; esac\n"+answers(t, "testdata/optimal.jpg"))
+		force := map[string]string{"force": "true"}
+		maps.Copy(force, flags)
+		got, _ := run(t, call(t, command, force, dir+"/photo.jpg", dir+"/new.jpg"))
+		if raw, _ := os.ReadFile(dir + "/new.jpg"); got.Lead != "JPEGOPTIM_OUTPUT_CONFLICT" || string(raw) != "raced" {
+			t.Errorf("%s: got %+v, %q", command, got, raw)
+		}
+	}
+}
+
+// TestMessages names the part of the call that is wrong.
+func TestMessages(t *testing.T) {
+	dir := place(t, "photo.jpg")
+	fake(t, answers(t, "testdata/optimal.jpg"))
+	for want, c := range map[string]provider.Call{
+		"The input is not a readable file": call(t, "optimize", nil, dir+"/none.jpg", dir+"/new.jpg"),
+		"The output path cannot be used":   call(t, "optimize", nil, dir+"/photo.jpg", dir+"/none/new.jpg"),
+		"An option is out of its range":    call(t, "compress", map[string]string{"quality": "101"}, dir+"/photo.jpg", dir+"/new.jpg"),
+	} {
+		if out := Provider.Handlers[c.Path](t.Context(), c); len(out.Errors) != 1 || !strings.HasPrefix(out.Errors[0].Message, want) {
+			t.Errorf("got %+v, want %q", out.Errors, want)
 		}
 	}
 }

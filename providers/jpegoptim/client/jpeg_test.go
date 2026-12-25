@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -95,5 +96,21 @@ func TestDropSecondEnd(t *testing.T) {
 		if got, _ := os.ReadFile(path); !bytes.Equal(got, tc.want) {
 			t.Fatalf("got %d bytes, want %d", len(got), len(tc.want))
 		}
+	}
+}
+
+// TestSizeLimit accepts an input of exactly the limit, and refuses one byte more.
+func TestSizeLimit(t *testing.T) {
+	path := filepath.Join("..", "testdata", "photo.jpg")
+	size := int64(len(fixture(t, "photo.jpg")))
+	if _, err := load(path, size); err != nil {
+		t.Fatal(err)
+	}
+	var large *TooLargeError
+	if _, err := load(path, size-1); !errors.As(err, &large) {
+		t.Fatalf("got %v", err)
+	}
+	if MaxBytes != 256_000_000 {
+		t.Fatal("the hint says 256 MB")
 	}
 }

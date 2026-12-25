@@ -16,8 +16,11 @@ type WrapError struct{ Outcome contract.Outcome }
 
 func (e *WrapError) Error() string { return "jpegoptim prerequisite or process failure" }
 
-// InvalidError reports a request that no input could satisfy.
-type InvalidError struct{ Cause error }
+// InvalidError reports what the caller must correct: the "input", the "output" or the "settings".
+type InvalidError struct {
+	Part, Path string
+	Cause      error
+}
 
 func (e *InvalidError) Error() string { return e.Cause.Error() }
 
