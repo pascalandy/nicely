@@ -1,0 +1,529 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "7974d258ae37b65d4966841678d3fad08dfaefae0d66ce96ffac09dc5639ce3d"
+
+[[jobs]]
+id = "info"
+source = "xorriso"
+flags = ["-pvd_info"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso info"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "xorriso"
+flags = ["-find", "-exec", "lsdl"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso list"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "usage"
+source = "xorriso"
+flags = ["-du"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso usage"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "boot-records"
+source = "xorriso"
+flags = ["-report_el_torito", "plain"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso boot-records"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "system-area"
+source = "xorriso"
+flags = ["-report_system_area", "plain"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso system-area"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check"
+source = "xorriso"
+flags = ["-check_media"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso check"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "verify-files"
+source = "xorriso"
+flags = ["-check_md5_r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso verify-files"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "xorriso"
+flags = ["-compare_r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso compare"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "attributes"
+source = "xorriso"
+flags = ["-getfacl"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso attributes"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mount-command"
+source = "xorriso"
+flags = ["-mount_cmd"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso mount-command"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "create"
+source = "xorriso"
+flags = ["-outdev", "-map", "-commit"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso create"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mkisofs"
+source = "xorriso"
+flags = ["-as", "mkisofs", "-o"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso mkisofs"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "add"
+source = "xorriso"
+flags = ["-indev", "-map"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso add"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "add-bytes"
+source = "xorriso"
+flags = ["-cut_out"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso add-bytes"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "update"
+source = "xorriso"
+flags = ["-update_r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso update"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "remove"
+source = "xorriso"
+flags = ["-rm_r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso remove"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "move"
+source = "xorriso"
+flags = ["-move"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso move"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mkdir"
+source = "xorriso"
+flags = ["-mkdir"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso mkdir"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "link"
+source = "xorriso"
+flags = ["-lns"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso link"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "clone"
+source = "xorriso"
+flags = ["-clone"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso clone"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "set"
+source = "xorriso"
+flags = ["-chmod"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso set"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hide"
+source = "xorriso"
+flags = ["-hide"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso hide"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "filter"
+source = "xorriso"
+flags = ["-set_filter_r"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso filter"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "label"
+source = "xorriso"
+flags = ["-publisher"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso label"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "set-boot"
+source = "xorriso"
+flags = ["-boot_image", "any", "bin_path="]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso set-boot"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "remove-boot"
+source = "xorriso"
+flags = ["-boot_image", "any", "discard"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso remove-boot"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append-partition"
+source = "xorriso"
+flags = ["-append_partition"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso append-partition"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append-session"
+source = "xorriso"
+flags = ["-dev", "-map", "-commit"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso append-session"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "revert-session"
+source = "xorriso"
+flags = ["-truncate_overwritable"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso revert-session"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "blank"
+source = "xorriso"
+flags = ["-blank"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso blank"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract"
+source = "xorriso"
+flags = ["-extract"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso extract"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-file"
+source = "xorriso"
+flags = ["-extract_single"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso extract-file"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-bytes"
+source = "xorriso"
+flags = ["-extract_cut"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso extract-bytes"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extract-boot"
+source = "xorriso"
+flags = ["-extract_boot_images"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso extract-boot"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "join"
+source = "xorriso"
+flags = ["-concat"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso join"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "paste"
+source = "xorriso"
+flags = ["-paste_in"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xorriso paste"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mount-image"
+source = "xorriso"
+flags = ["-mount"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "jigdo"
+source = "xorriso"
+flags = ["-jigdo"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "as-cdrecord"
+source = "xorriso"
+flags = ["-as", "cdrecord"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "devices"
+source = "xorriso"
+flags = ["-devices"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "device-links"
+source = "xorriso"
+flags = ["-device_links"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "eject"
+source = "xorriso"
+flags = ["-eject"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "commit-eject"
+source = "xorriso"
+flags = ["-commit_eject"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "format"
+source = "xorriso"
+flags = ["-format"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "close-damaged"
+source = "xorriso"
+flags = ["-close_damaged"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-formats"
+source = "xorriso"
+flags = ["-list_formats"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-speeds"
+source = "xorriso"
+flags = ["-list_speeds"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-profiles"
+source = "xorriso"
+flags = ["-list_profiles"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "tell-media-space"
+source = "xorriso"
+flags = ["-tell_media_space"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "dialog"
+source = "xorriso"
+flags = ["-dialog"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "named-pipe-loop"
+source = "xorriso"
+flags = ["-named_pipe_loop"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "launch-frontend"
+source = "xorriso"
+flags = ["-launch_frontend"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "prompt-input"
+source = "xorriso"
+flags = ["-prompt"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "xorriso"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "xorriso"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-extras"
+source = "xorriso"
+flags = ["-list_extras"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-arg-sorting"
+source = "xorriso"
+flags = ["-list_arg_sorting"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-status"
+source = "xorriso"
+flags = ["-status"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,653 @@
+# English catalog for ncly xorriso.
+
+["xorriso.summary"]
+description = "Summary of the provider"
+other = "Create, read, change, check, and extract ISO image files"
+
+["xorriso.command.info"]
+description = "Summary of xorriso info"
+other = "Show the volume, the sessions, and the boot data of an image"
+
+["xorriso.command.list"]
+description = "Summary of xorriso list"
+other = "List what an image holds"
+
+["xorriso.command.usage"]
+description = "Summary of xorriso usage"
+other = "Sum the size of each folder in an image"
+
+["xorriso.command.boot_records"]
+description = "Summary of xorriso boot-records"
+other = "List the El Torito boot images of an image"
+
+["xorriso.command.system_area"]
+description = "Summary of xorriso system-area"
+other = "Show the partition tables at the start of an image"
+
+["xorriso.command.check"]
+description = "Summary of xorriso check"
+other = "Read every block of an image, and check its session checksums"
+
+["xorriso.command.verify_files"]
+description = "Summary of xorriso verify-files"
+other = "Compare stored files with their recorded MD5 checksums"
+
+["xorriso.command.compare"]
+description = "Summary of xorriso compare"
+other = "Compare a local file or folder with an image"
+
+["xorriso.command.attributes"]
+description = "Summary of xorriso attributes"
+other = "Show the ACL, extended attributes, and file flags of an entry"
+
+["xorriso.command.mount_command"]
+description = "Summary of xorriso mount-command"
+other = "Print a command that mounts an image, without running it"
+
+["xorriso.command.create"]
+description = "Summary of xorriso create"
+other = "Write a new image from a folder or a file"
+
+["xorriso.command.mkisofs"]
+description = "Summary of xorriso mkisofs"
+other = "Write a new image as mkisofs does, bootable if you want"
+
+["xorriso.command.add"]
+description = "Summary of xorriso add"
+other = "Write a copy of an image with one more file or folder"
+
+["xorriso.command.add_bytes"]
+description = "Summary of xorriso add-bytes"
+other = "Write a copy of an image with a part of a local file"
+
+["xorriso.command.update"]
+description = "Summary of xorriso update"
+other = "Make an entry an exact copy of a local file or folder"
+
+["xorriso.command.remove"]
+description = "Summary of xorriso remove"
+other = "Write a copy of an image without the named entries"
+
+["xorriso.command.move"]
+description = "Summary of xorriso move"
+other = "Give an entry of an image another path"
+
+["xorriso.command.mkdir"]
+description = "Summary of xorriso mkdir"
+other = "Add an empty folder to an image"
+
+["xorriso.command.link"]
+description = "Summary of xorriso link"
+other = "Add a symbolic link to an image"
+
+["xorriso.command.clone"]
+description = "Summary of xorriso clone"
+other = "Copy an entry inside an image without storing its content twice"
+
+["xorriso.command.set"]
+description = "Summary of xorriso set"
+other = "Change permissions, owner, time, ACL, or attributes of an entry"
+
+["xorriso.command.hide"]
+description = "Summary of xorriso hide"
+other = "Leave the name of an entry out of the folders of an image"
+
+["xorriso.command.filter"]
+description = "Summary of xorriso filter"
+other = "Compress or decompress files inside an image"
+
+["xorriso.command.label"]
+description = "Summary of xorriso label"
+other = "Change the volume ID and the other names of an image"
+
+["xorriso.command.set_boot"]
+description = "Summary of xorriso set-boot"
+other = "Make a stored file the boot image"
+
+["xorriso.command.remove_boot"]
+description = "Summary of xorriso remove-boot"
+other = "Remove the boot images of an image, and keep their files"
+
+["xorriso.command.append_partition"]
+description = "Summary of xorriso append-partition"
+other = "Append a file system image as a partition"
+
+["xorriso.command.append_session"]
+description = "Summary of xorriso append-session"
+other = "Add a file or folder in a new session, and keep the old ones"
+
+["xorriso.command.revert_session"]
+description = "Summary of xorriso revert-session"
+other = "Go back to an older session of an image"
+
+["xorriso.command.blank"]
+description = "Summary of xorriso blank"
+other = "Write a copy of an image that holds no file system"
+
+["xorriso.command.extract"]
+description = "Summary of xorriso extract"
+other = "Extract a folder of an image without replacing any file"
+
+["xorriso.command.extract_file"]
+description = "Summary of xorriso extract-file"
+other = "Write one stored file to a file"
+
+["xorriso.command.extract_bytes"]
+description = "Summary of xorriso extract-bytes"
+other = "Write a part of one stored file to a file"
+
+["xorriso.command.extract_boot"]
+description = "Summary of xorriso extract-boot"
+other = "Write the boot images and the boot code to a folder"
+
+["xorriso.command.join"]
+description = "Summary of xorriso join"
+other = "Write several stored files into one file"
+
+["xorriso.command.paste"]
+description = "Summary of xorriso paste"
+other = "Write a copy of a local file with a stored file at an offset"
+
+["xorriso.arg.image"]
+description = "Summary of the argument image"
+other = "Path of an ISO image file. A device is refused"
+
+["xorriso.arg.changed"]
+description = "Summary of the argument changed"
+other = "Path of the changed copy. Give the path of the image and --force to replace it"
+
+["xorriso.arg.new"]
+description = "Summary of the argument new"
+other = "Path of the image file to write"
+
+["xorriso.arg.file"]
+description = "Summary of the argument file"
+other = "Path of the file to write"
+
+["xorriso.arg.source"]
+description = "Summary of the argument source"
+other = "File or folder to store"
+
+["xorriso.arg.tree"]
+description = "Summary of the argument tree"
+other = "Folder whose content goes to the root of the image, or one file"
+
+["xorriso.arg.local"]
+description = "Summary of the argument local"
+other = "File or folder on this machine"
+
+["xorriso.arg.place"]
+description = "Summary of the argument place"
+other = "Path in the image. By default, the content of a folder goes to the root, and a file keeps its name"
+
+["xorriso.arg.root"]
+description = "Summary of the argument root"
+other = "Path in the image, / by default"
+
+["xorriso.arg.entry"]
+description = "Summary of the argument entry"
+other = "Path of an entry in the image"
+
+["xorriso.arg.newentry"]
+description = "Summary of the argument newentry"
+other = "Path of the new entry in the image. Missing folders are created"
+
+["xorriso.arg.entries"]
+description = "Summary of the argument entries"
+other = "Paths of entries in the image"
+
+["xorriso.arg.files"]
+description = "Summary of the argument files"
+other = "Paths of stored files, in the order to write them"
+
+["xorriso.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder for the entries. A missing folder is created when its parent exists"
+
+["xorriso.arg.mountpoint"]
+description = "Summary of the argument mountpoint"
+other = "Folder to name in the command. It is not used now"
+
+["xorriso.arg.offset"]
+description = "Summary of the argument offset"
+other = "Number of bytes to skip"
+
+["xorriso.arg.count"]
+description = "Summary of the argument count"
+other = "Number of bytes to take"
+
+["xorriso.arg.text"]
+description = "Summary of the argument text"
+other = "Path that the link points to. It does not need to exist"
+
+["xorriso.arg.session"]
+description = "Summary of the argument session"
+other = "Number of the session, from ncly xorriso info"
+
+["xorriso.arg.number"]
+description = "Summary of the argument number"
+other = "Number of the partition, from 1 to 4"
+
+["xorriso.arg.type"]
+description = "Summary of the argument type"
+other = "Type of the partition in hexadecimal, such as 0xef for EFI or 0x83 for Linux"
+
+["xorriso.arg.partition"]
+description = "Summary of the argument partition"
+other = "File system image to append"
+
+["xorriso.arg.base"]
+description = "Summary of the argument base"
+other = "Local file to copy. It does not change"
+
+["xorriso.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output without a question"
+
+["xorriso.flag.volume_id"]
+description = "Summary of --volume-id"
+other = "Name of the volume, at most 32 characters"
+
+["xorriso.flag.joliet"]
+description = "Summary of --joliet"
+other = "Add a Joliet tree for Windows"
+
+["xorriso.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out names that match this shell pattern, such as *.tmp. Repeat the flag for more patterns"
+
+["xorriso.flag.boot_image"]
+description = "Summary of --boot-image"
+other = "BIOS boot image such as isolinux.bin, as a path below the folder"
+
+["xorriso.flag.efi_image"]
+description = "Summary of --efi-image"
+other = "EFI boot image such as efi.img, as a path below the folder"
+
+["xorriso.flag.name"]
+description = "Summary of --name"
+other = "Show only names that match this shell pattern, such as *.txt"
+
+["xorriso.flag.session"]
+description = "Summary of --session"
+other = "Read an older session, by its number in ncly xorriso info"
+
+["xorriso.flag.mode"]
+description = "Summary of --mode"
+other = "Permissions, such as 644 or u+x"
+
+["xorriso.flag.owner"]
+description = "Summary of --owner"
+other = "Numeric user ID of the owner"
+
+["xorriso.flag.group"]
+description = "Summary of --group"
+other = "Numeric group ID"
+
+["xorriso.flag.modified"]
+description = "Summary of --modified"
+other = "Time of the last change, such as 2026-01-02T03:04:05Z"
+
+["xorriso.flag.acl"]
+description = "Summary of --acl"
+other = "Access control list that replaces the old one, such as u::rw,u:1000:r,g::r,m::r,o::-"
+
+["xorriso.flag.xattr"]
+description = "Summary of --xattr"
+other = "Extended attribute as name=value, such as user.origin=lab. Repeat the flag for more"
+
+["xorriso.flag.chattr"]
+description = "Summary of --chattr"
+other = "Linux file flags, such as +i or -a"
+
+["xorriso.flag.project"]
+description = "Summary of --project"
+other = "Project ID of XFS and ext4"
+
+["xorriso.flag.recursive"]
+description = "Summary of --recursive"
+other = "Also change what a folder holds"
+
+["xorriso.flag.with"]
+description = "Summary of --with"
+other = "gzip and gunzip add or remove .gz. zisofs keeps the name, and Linux reads it directly"
+
+["xorriso.flag.publisher"]
+description = "Summary of --publisher"
+other = "Name of the publisher, at most 128 characters"
+
+["xorriso.flag.application_id"]
+description = "Summary of --application-id"
+other = "Name of the application, at most 128 characters"
+
+["xorriso.flag.system_id"]
+description = "Summary of --system-id"
+other = "Name of the system, at most 32 characters"
+
+["xorriso.flag.volume_set_id"]
+description = "Summary of --volume-set-id"
+other = "Name of the set of volumes, at most 128 characters"
+
+["xorriso.flag.efi"]
+description = "Summary of --efi"
+other = "Boot on EFI machines instead of BIOS machines"
+
+["xorriso.text.planned"]
+description = "Human output of a dry run that writes one file"
+other = "The run would write {{.Output}}. Expected size: {{.Size}}."
+
+["xorriso.text.saved"]
+description = "Human output of a command that writes one local file"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["xorriso.text.written"]
+description = "Human output of a command that writes an image"
+other = "Wrote {{.Output}} ({{.Size}}). Entries: {{.Entries}}. Added: {{.Added}}. Removed: {{.Removed}}. Changed: {{.Changed}}."
+
+["xorriso.text.extract_planned"]
+description = "Human output of the dry run of an extraction"
+other = "The run would extract into {{.Folder}}."
+
+["xorriso.text.extracted"]
+description = "Human output of an extraction"
+other = "Extracted into {{.Folder}} ({{.Size}}). Entries: {{.Entries}}."
+
+["xorriso.text.info"]
+description = "Human output of xorriso info"
+other = "Volume {{.Volume}} ({{.Size}}). Entries: {{.Entries}}. Sessions: {{.Sessions}}."
+
+["xorriso.text.entry"]
+description = "One entry in the human output of xorriso list. Kind is an English identifier"
+other = "{{.Name}}  {{.Kind}}  {{.Size}}"
+
+["xorriso.text.listed"]
+description = "Last line of the human output of xorriso list"
+other = "Entries: {{.Entries}}. Content: {{.Size}}."
+
+["xorriso.text.usage"]
+description = "One folder in the human output of xorriso usage"
+other = "{{.Name}}  {{.Size}}"
+
+["xorriso.text.boot_image"]
+description = "One boot image in the human output of xorriso boot-records"
+other = "{{.Number}}  {{.Platform}}  {{.Name}}"
+
+["xorriso.text.boot_images"]
+description = "Last line of the human output of xorriso boot-records"
+other = "Boot images: {{.Total}}."
+
+["xorriso.text.line"]
+description = "One line that xorriso reports, unchanged"
+other = "{{.Line}}"
+
+["xorriso.text.system_area"]
+description = "Last line of the human output of xorriso system-area"
+other = "Partitions: {{.Total}}."
+
+["xorriso.text.healthy"]
+description = "Result of xorriso check for a good image"
+other = "The image is readable. Good blocks: {{.Good}}."
+
+["xorriso.text.damaged"]
+description = "Result of xorriso check for a damaged image"
+other = "The image is damaged. Good blocks: {{.Good}}. Bad: {{.Bad}}. Missing: {{.Missing}}. Failed checksums: {{.Failed}}."
+
+["xorriso.text.mismatch"]
+description = "One damaged file in the human output of xorriso verify-files"
+other = "{{.Name}}: the content differs from its checksum"
+
+["xorriso.text.files_match"]
+description = "Result of xorriso verify-files without a difference"
+other = "The files match their checksums."
+
+["xorriso.text.files_differ"]
+description = "Result of xorriso verify-files with differences"
+other = "Files that differ from their checksum: {{.Total}}."
+
+["xorriso.text.no_checksums"]
+description = "Result of xorriso verify-files when nothing is recorded"
+other = "The image records no checksum for these files."
+
+["xorriso.text.difference"]
+description = "One difference in the human output of xorriso compare. Kind is an English identifier"
+other = "{{.Name}}: {{.Kind}}"
+
+["xorriso.text.identical"]
+description = "Result of xorriso compare without a difference"
+other = "The local files match the image."
+
+["xorriso.text.same_content"]
+description = "Result of xorriso compare when only times, modes, or owners differ"
+other = "The content matches. Differences of time, mode, or owner: {{.Total}}."
+
+["xorriso.text.different"]
+description = "Result of xorriso compare when the content differs"
+other = "The local files differ from the image. Differences: {{.Total}}."
+
+["xorriso.text.attributes"]
+description = "Last line of the human output of xorriso attributes"
+other = "{{.Name}}  flags {{.Flags}}  project {{.Project}}"
+
+["xorriso.error.runtime"]
+description = "Error for a failure of xorriso that no rule knows"
+other = "xorriso did not complete the operation."
+
+["xorriso.hint.runtime"]
+description = "Hint for a failure of xorriso that no rule knows"
+other = "Check the files and the free space of the disk, then try again."
+
+["xorriso.error.file_not_found"]
+description = "Error for a missing file or folder"
+other = "{{.Subject}} does not exist."
+
+["xorriso.hint.file_not_found"]
+description = "Hint for a missing file or folder"
+other = "Check the path. A relative path starts at the current folder."
+
+["xorriso.error.permission_denied"]
+description = "Error for a path that refuses access"
+other = "Access to {{.Subject}} is denied."
+
+["xorriso.hint.permission_denied"]
+description = "Hint for a path that refuses access"
+other = "Check the permissions of the file and of its folder."
+
+["xorriso.error.device_refused"]
+description = "Error for a path that is a device"
+other = "{{.Subject}} is a device, and ncly xorriso works on files only."
+
+["xorriso.hint.device_refused"]
+description = "Hint for a path that is a device"
+other = "Give the path of a regular file outside /dev."
+
+["xorriso.error.invalid_image"]
+description = "Error for a damaged image or another kind of file"
+other = "{{.Subject}} is not a complete ISO 9660 image."
+
+["xorriso.hint.invalid_image"]
+description = "Hint for a damaged image or another kind of file"
+other = "Give a complete ISO image. For a cut image, ncly xorriso check counts the missing blocks."
+
+["xorriso.error.entry_not_found"]
+description = "Error for a path that the image does not hold"
+other = "The image holds no entry {{.Subject}}."
+
+["xorriso.hint.entry_not_found"]
+description = "Hint for a path that the image does not hold"
+other = "Copy the exact path from ncly xorriso list --json."
+
+["xorriso.error.entry_exists"]
+description = "Error for a place in the image that is taken"
+other = "The image already uses {{.Subject}}."
+
+["xorriso.hint.entry_exists"]
+description = "Hint for a place in the image that is taken"
+other = "Choose another path or number. ncly xorriso update replaces the content of an entry."
+
+["xorriso.error.session_not_found"]
+description = "Error for a session number that the image does not hold"
+other = "The image holds no session {{.Subject}}."
+
+["xorriso.hint.session_not_found"]
+description = "Hint for a session number that the image does not hold"
+other = "Copy the number from ncly xorriso info --json."
+
+["xorriso.error.unsafe_entry"]
+description = "Error for an entry that could reach outside the folder"
+other = "The entry {{.Subject}} could reach outside the folder, or is a special file."
+
+["xorriso.hint.unsafe_entry"]
+description = "Hint for an entry that could reach outside the folder"
+other = "Do not trust this image. Extract another folder of it, or take one file with ncly xorriso extract-file."
+
+["xorriso.error.unsupported_file"]
+description = "Error for a socket, a FIFO, or a device among the sources"
+other = "{{.Subject}} is not a file, a folder, or a symbolic link."
+
+["xorriso.hint.unsupported_file"]
+description = "Hint for a socket, a FIFO, or a device among the sources"
+other = "Leave this file out, or store another folder."
+
+["xorriso.error.empty_output"]
+description = "Error for stored files without content"
+other = "The chosen content of {{.Subject}} is empty, so there is nothing to write."
+
+["xorriso.hint.empty_output"]
+description = "Hint for stored files without content"
+other = "Choose another entry."
+
+["xorriso.error.output_exists"]
+description = "Error for an entry that the folder already holds"
+other = "{{.Subject}} already exists, and xorriso extract never replaces an entry."
+
+["xorriso.hint.output_exists"]
+description = "Hint for an entry that the folder already holds"
+other = "Extract into a new folder."
+
+["xorriso.error.boot_layout_lost"]
+description = "Error for a change that would damage boot data"
+other = "This change would damage the boot data or the partitions that {{.Subject}} belongs to."
+
+["xorriso.hint.boot_layout_lost"]
+description = "Hint for a change that would damage boot data"
+other = "Use ncly xorriso append-session to add files and keep the boot data, or build a new image."
+
+["xorriso.error.no_boot_data"]
+description = "Error for an image without boot data"
+other = "{{.Subject}} holds no boot data."
+
+["xorriso.hint.no_boot_data"]
+description = "Hint for an image without boot data"
+other = "Check the image with ncly xorriso boot-records and ncly xorriso system-area."
+
+["xorriso.error.input_changed"]
+description = "Error for a source that changed during the run"
+other = "{{.Subject}} changed while xorriso read it."
+
+["xorriso.hint.input_changed"]
+description = "Hint for a source that changed during the run"
+other = "Wait until no program writes to it, then try again."
+
+["xorriso.error.output_conflict"]
+description = "Error for an output that another program changed"
+other = "Another program changed {{.Subject}} during the run."
+
+["xorriso.hint.output_conflict"]
+description = "Hint for an output that another program changed"
+other = "Check that file, then try again."
+
+["xorriso.error.bad_input"]
+description = "Error for an input that is not a regular file"
+other = "{{.Subject}} is not a usable input file."
+
+["xorriso.hint.bad_input"]
+description = "Hint for an input that is not a regular file"
+other = "Give the path of a regular file that is not empty."
+
+["xorriso.error.bad_output"]
+description = "Error for an output path that cannot be used"
+other = "{{.Subject}} cannot be written."
+
+["xorriso.hint.bad_output"]
+description = "Hint for an output path that cannot be used"
+other = "Give a file name in an existing folder."
+
+["xorriso.error.bad_folder"]
+description = "Error for a folder that cannot be used"
+other = "{{.Subject}} is not a usable folder."
+
+["xorriso.hint.bad_folder"]
+description = "Hint for a folder that cannot be used"
+other = "Give an existing folder, or a new one whose parent exists."
+
+["xorriso.error.bad_entry"]
+description = "Error for a path in the image that cannot be used"
+other = "{{.Subject}} is not a usable path for this change."
+
+["xorriso.hint.bad_entry"]
+description = "Hint for a path in the image that cannot be used"
+other = "Give a path such as /docs/a.txt, without .. and not the root."
+
+["xorriso.error.bad_value"]
+description = "Error for a value with a wrong form"
+other = "{{.Subject}} is not a valid value."
+
+["xorriso.hint.bad_value"]
+description = "Hint for a value with a wrong form"
+other = "Check the form and the length in the help of the command."
+
+["xorriso.error.bad_range"]
+description = "Error for an offset or a count outside a file"
+other = "The range {{.Subject}} is outside the file."
+
+["xorriso.hint.bad_range"]
+description = "Hint for an offset or a count outside a file"
+other = "Start at 0 or more, take at least 1 byte, and end inside the file."
+
+["xorriso.error.entry_not_file"]
+description = "Error for an entry that is not a file with content"
+other = "{{.Subject}} is not a regular file with content."
+
+["xorriso.hint.entry_not_file"]
+description = "Hint for an entry that is not a file with content"
+other = "Choose a file from ncly xorriso list --json."
+
+["xorriso.error.entry_not_folder"]
+description = "Error for an entry that is not a folder"
+other = "{{.Subject}} is not a folder in the image."
+
+["xorriso.hint.entry_not_folder"]
+description = "Hint for an entry that is not a folder"
+other = "Give a folder. For one file, use ncly xorriso extract-file."
+
+["xorriso.error.output_inside"]
+description = "Error for an output inside the folder that is stored"
+other = "{{.Subject}} is inside the folder to store."
+
+["xorriso.hint.output_inside"]
+description = "Hint for an output inside the folder that is stored"
+other = "Write the image outside that folder."
+
+["xorriso.error.same_path"]
+description = "Error for an output that is also a source"
+other = "{{.Subject}} is both a source and the output."
+
+["xorriso.hint.same_path"]
+description = "Hint for an output that is also a source"
+other = "Give another output."
+
+["xorriso.error.boot_too_small"]
+description = "Error for a BIOS boot image that is too short"
+other = "{{.Subject}} is too short for a BIOS boot image."
+
+["xorriso.hint.boot_too_small"]
+description = "Hint for a BIOS boot image that is too short"
+other = "Give a boot image of at least 64 bytes, such as isolinux.bin."
+
+["xorriso.error.nothing_to_set"]
+description = "Error for a call without a change"
+other = "No change was requested."
+
+["xorriso.hint.nothing_to_set"]
+description = "Hint for a call without a change"
+other = "Give at least one value to change."

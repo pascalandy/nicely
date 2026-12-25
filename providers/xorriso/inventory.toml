@@ -1,0 +1,1620 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "xorriso"
+executable = "xorriso"
+public_name = "xorriso"
+version = "1.5.8.pl02"
+
+[[sources]]
+id = "xorriso-help"
+kind = "help"
+revision = "1.5.8.pl02"
+location = "sources/xorriso-help.txt"
+sha256 = "9f06320a7cb89186160584a4839aa5686674de77c2188617581f9494c2423763"
+items = [
+  "info",
+  "toc",
+  "assess-features",
+  "list",
+  "ls",
+  "lsd",
+  "lsl",
+  "lsdl",
+  "report-lba",
+  "show-time",
+  "list-name",
+  "list-session",
+  "usage",
+  "dus",
+  "boot-records",
+  "system-area",
+  "check",
+  "verify-files",
+  "check-md5",
+  "compare",
+  "compare-single",
+  "compare-l",
+  "attributes",
+  "getfattr",
+  "lsattrd",
+  "lsattr",
+  "get-projid",
+  "show-stream",
+  "mount-command",
+  "session-string",
+  "create",
+  "map-single",
+  "map-l",
+  "print-size",
+  "create-volume-id",
+  "create-joliet",
+  "create-exclude",
+  "mkisofs",
+  "mkisofs-volume-id",
+  "mkisofs-joliet",
+  "mkisofs-boot-image",
+  "mkisofs-efi-image",
+  "add",
+  "add-pathspec",
+  "cpr",
+  "path-list",
+  "quoted-path-list",
+  "add-bytes",
+  "update",
+  "update-single",
+  "update-l",
+  "update-li",
+  "update-lxi",
+  "remove",
+  "rm",
+  "rmdir",
+  "move",
+  "mv",
+  "mkdir",
+  "link",
+  "clone",
+  "cp-clone",
+  "set",
+  "set-mode",
+  "set-owner",
+  "set-group",
+  "set-modified",
+  "set-acl",
+  "set-xattr",
+  "set-chattr",
+  "set-project",
+  "set-recursive",
+  "hide",
+  "filter",
+  "set-filter",
+  "filter-gunzip",
+  "label",
+  "label-volume-id",
+  "label-publisher",
+  "label-application-id",
+  "label-system-id",
+  "label-volume-set-id",
+  "set-boot",
+  "set-boot-efi",
+  "remove-boot",
+  "append-partition",
+  "append-session",
+  "revert-session",
+  "blank",
+  "extract",
+  "extract-l",
+  "cpx",
+  "cpax",
+  "cp-rx",
+  "cp-rax",
+  "extract-session",
+  "extract-file",
+  "extract-bytes",
+  "extract-boot",
+  "join",
+  "paste",
+  "mount-image",
+  "jigdo",
+  "as-cdrecord",
+  "devices",
+  "device-links",
+  "eject",
+  "commit-eject",
+  "format",
+  "close-damaged",
+  "list-formats",
+  "list-speeds",
+  "list-profiles",
+  "tell-media-space",
+  "dialog",
+  "named-pipe-loop",
+  "launch-frontend",
+  "prompt-input",
+  "show-help",
+  "show-version",
+  "list-extras",
+  "list-arg-sorting",
+  "show-status",
+]
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "usage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "boot-records"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "system-area"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "verify-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attributes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mount-command"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mkisofs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-bytes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mkdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "link"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clone"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hide"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "label"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-boot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-boot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append-partition"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append-session"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "revert-session"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "blank"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-bytes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-boot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "paste"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mount-image"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "jigdo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "as-cdrecord"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "devices"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "device-links"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "eject"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "commit-eject"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "close-damaged"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-formats"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-speeds"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "list-profiles"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "tell-media-space"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out every operation on a disc drive"
+
+[[jobs]]
+id = "dialog"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "named-pipe-loop"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "launch-frontend"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "prompt-input"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-extras"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-arg-sorting"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-status"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "info"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-pvd_info"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "toc"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-toc"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "assess-features"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-assess_indev_features"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "list"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-find", "-exec", "lsdl"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "ls"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-ls"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "lsd"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lsd"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "lsl"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lsl"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "lsdl"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lsdl"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "report-lba"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-find", "-exec", "report_lba"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "show-time"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-find", "-exec", "show_time"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "list-name"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-name"]
+target = "parameter"
+job = "list"
+name = "name"
+assertion = "list-name"
+
+[[coverage]]
+id = "list-session"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-load"]
+target = "parameter"
+job = "list"
+name = "session"
+assertion = "list-session"
+
+[[coverage]]
+id = "usage"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-du"]
+target = "result"
+job = "usage"
+
+[[coverage]]
+id = "dus"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-dus"]
+target = "result"
+job = "usage"
+
+[[coverage]]
+id = "boot-records"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-report_el_torito", "plain"]
+target = "result"
+job = "boot-records"
+
+[[coverage]]
+id = "system-area"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-report_system_area", "plain"]
+target = "result"
+job = "system-area"
+
+[[coverage]]
+id = "check"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-check_media"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "verify-files"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-check_md5_r"]
+target = "result"
+job = "verify-files"
+
+[[coverage]]
+id = "check-md5"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-check_md5"]
+target = "result"
+job = "verify-files"
+
+[[coverage]]
+id = "compare"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-compare_r"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compare-single"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-compare"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "compare-l"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-compare_l"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "attributes"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-getfacl"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "getfattr"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-getfattr"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "lsattrd"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lsattrd"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "lsattr"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lsattr"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "get-projid"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-get_projid"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "show-stream"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-show_stream"]
+target = "result"
+job = "attributes"
+
+[[coverage]]
+id = "mount-command"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-mount_cmd"]
+target = "result"
+job = "mount-command"
+
+[[coverage]]
+id = "session-string"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-session_string"]
+target = "result"
+job = "mount-command"
+
+[[coverage]]
+id = "create"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-outdev", "-map", "-commit"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "map-single"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-map_single"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "map-l"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-map_l"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "print-size"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-print_size"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "create-volume-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-volid"]
+target = "parameter"
+job = "create"
+name = "volume-id"
+assertion = "create-volume-id"
+
+[[coverage]]
+id = "create-joliet"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-joliet"]
+target = "parameter"
+job = "create"
+name = "joliet"
+assertion = "create-joliet"
+
+[[coverage]]
+id = "create-exclude"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-not_leaf"]
+target = "parameter"
+job = "create"
+name = "exclude"
+assertion = "create-exclude"
+
+[[coverage]]
+id = "mkisofs"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-as", "mkisofs", "-o"]
+target = "result"
+job = "mkisofs"
+
+[[coverage]]
+id = "mkisofs-volume-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-V"]
+target = "parameter"
+job = "mkisofs"
+name = "volume-id"
+assertion = "mkisofs-volume-id"
+
+[[coverage]]
+id = "mkisofs-joliet"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-J"]
+target = "parameter"
+job = "mkisofs"
+name = "joliet"
+assertion = "mkisofs-joliet"
+
+[[coverage]]
+id = "mkisofs-boot-image"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-b"]
+target = "parameter"
+job = "mkisofs"
+name = "boot-image"
+assertion = "mkisofs-boot-image"
+
+[[coverage]]
+id = "mkisofs-efi-image"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-e"]
+target = "parameter"
+job = "mkisofs"
+name = "efi-image"
+assertion = "mkisofs-efi-image"
+
+[[coverage]]
+id = "add"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-indev", "-map"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "add-pathspec"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-add"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "cpr"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cpr"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "path-list"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-path_list"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "quoted-path-list"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-quoted_path_list"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "add-bytes"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cut_out"]
+target = "result"
+job = "add-bytes"
+
+[[coverage]]
+id = "update"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-update_r"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "update-single"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-update"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "update-l"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-update_l"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "update-li"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-update_li"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "update-lxi"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-update_lxi"]
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "remove"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-rm_r"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "rm"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-rm"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "rmdir"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-rmdir"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "move"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-move"]
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "mv"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-mv"]
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "mkdir"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-mkdir"]
+target = "result"
+job = "mkdir"
+
+[[coverage]]
+id = "link"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-lns"]
+target = "result"
+job = "link"
+
+[[coverage]]
+id = "clone"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-clone"]
+target = "result"
+job = "clone"
+
+[[coverage]]
+id = "cp-clone"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cp_clone"]
+target = "result"
+job = "clone"
+
+[[coverage]]
+id = "set"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-chmod"]
+target = "result"
+job = "set"
+
+[[coverage]]
+id = "set-mode"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-chmod"]
+target = "parameter"
+job = "set"
+name = "mode"
+assertion = "set-mode"
+
+[[coverage]]
+id = "set-owner"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-chown"]
+target = "parameter"
+job = "set"
+name = "owner"
+assertion = "set-owner"
+
+[[coverage]]
+id = "set-group"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-chgrp"]
+target = "parameter"
+job = "set"
+name = "group"
+assertion = "set-group"
+
+[[coverage]]
+id = "set-modified"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-alter_date"]
+target = "parameter"
+job = "set"
+name = "modified"
+assertion = "set-modified"
+
+[[coverage]]
+id = "set-acl"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-setfacl"]
+target = "parameter"
+job = "set"
+name = "acl"
+assertion = "set-acl"
+
+[[coverage]]
+id = "set-xattr"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-setfattr"]
+target = "parameter"
+job = "set"
+name = "xattr"
+assertion = "set-xattr"
+
+[[coverage]]
+id = "set-chattr"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-chattr"]
+target = "parameter"
+job = "set"
+name = "chattr"
+assertion = "set-chattr"
+
+[[coverage]]
+id = "set-project"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-set_projid"]
+target = "parameter"
+job = "set"
+name = "project"
+assertion = "set-project"
+
+[[coverage]]
+id = "set-recursive"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-chmod_r"]
+target = "parameter"
+job = "set"
+name = "recursive"
+assertion = "set-recursive"
+
+[[coverage]]
+id = "hide"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-hide"]
+target = "result"
+job = "hide"
+
+[[coverage]]
+id = "filter"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-set_filter_r"]
+target = "result"
+job = "filter"
+
+[[coverage]]
+id = "set-filter"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-set_filter"]
+target = "result"
+job = "filter"
+
+[[coverage]]
+id = "filter-gunzip"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["--gunzip"]
+target = "parameter"
+job = "filter"
+name = "with"
+assertion = "filter-gunzip"
+
+[[coverage]]
+id = "label"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-publisher"]
+target = "result"
+job = "label"
+
+[[coverage]]
+id = "label-volume-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-indev", "-volid"]
+target = "parameter"
+job = "label"
+name = "volume-id"
+assertion = "label-volume-id"
+
+[[coverage]]
+id = "label-publisher"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-publisher"]
+target = "parameter"
+job = "label"
+name = "publisher"
+assertion = "label-publisher"
+
+[[coverage]]
+id = "label-application-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-application_id"]
+target = "parameter"
+job = "label"
+name = "application-id"
+assertion = "label-application-id"
+
+[[coverage]]
+id = "label-system-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-system_id"]
+target = "parameter"
+job = "label"
+name = "system-id"
+assertion = "label-system-id"
+
+[[coverage]]
+id = "label-volume-set-id"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-volset_id"]
+target = "parameter"
+job = "label"
+name = "volume-set-id"
+assertion = "label-volume-set-id"
+
+[[coverage]]
+id = "set-boot"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-boot_image", "any", "bin_path="]
+target = "result"
+job = "set-boot"
+
+[[coverage]]
+id = "set-boot-efi"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["platform_id=0xef"]
+target = "parameter"
+job = "set-boot"
+name = "efi"
+assertion = "set-boot-efi"
+
+[[coverage]]
+id = "remove-boot"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-boot_image", "any", "discard"]
+target = "result"
+job = "remove-boot"
+
+[[coverage]]
+id = "append-partition"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-append_partition"]
+target = "result"
+job = "append-partition"
+
+[[coverage]]
+id = "append-session"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-dev", "-map", "-commit"]
+target = "result"
+job = "append-session"
+
+[[coverage]]
+id = "revert-session"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-truncate_overwritable"]
+target = "result"
+job = "revert-session"
+
+[[coverage]]
+id = "blank"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-blank"]
+target = "result"
+job = "blank"
+
+[[coverage]]
+id = "extract"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-extract"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-l"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-extract_l"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "cpx"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cpx"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "cpax"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cpax"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "cp-rx"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cp_rx"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "cp-rax"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-cp_rax"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-session"
+source_id = "xorriso-help"
+kind = "flag"
+source = "xorriso"
+flags = ["-load", "-extract"]
+target = "parameter"
+job = "extract"
+name = "session"
+assertion = "extract-session"
+
+[[coverage]]
+id = "extract-file"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-extract_single"]
+target = "result"
+job = "extract-file"
+
+[[coverage]]
+id = "extract-bytes"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-extract_cut"]
+target = "result"
+job = "extract-bytes"
+
+[[coverage]]
+id = "extract-boot"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-extract_boot_images"]
+target = "result"
+job = "extract-boot"
+
+[[coverage]]
+id = "join"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-concat"]
+target = "result"
+job = "join"
+
+[[coverage]]
+id = "paste"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-paste_in"]
+target = "result"
+job = "paste"
+
+[[coverage]]
+id = "mount-image"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-mount"]
+target = "result"
+job = "mount-image"
+
+[[coverage]]
+id = "jigdo"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-jigdo"]
+target = "result"
+job = "jigdo"
+
+[[coverage]]
+id = "as-cdrecord"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-as", "cdrecord"]
+target = "exclusion"
+job = "as-cdrecord"
+
+[[coverage]]
+id = "devices"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-devices"]
+target = "exclusion"
+job = "devices"
+
+[[coverage]]
+id = "device-links"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-device_links"]
+target = "exclusion"
+job = "device-links"
+
+[[coverage]]
+id = "eject"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-eject"]
+target = "exclusion"
+job = "eject"
+
+[[coverage]]
+id = "commit-eject"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-commit_eject"]
+target = "exclusion"
+job = "commit-eject"
+
+[[coverage]]
+id = "format"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-format"]
+target = "exclusion"
+job = "format"
+
+[[coverage]]
+id = "close-damaged"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-close_damaged"]
+target = "exclusion"
+job = "close-damaged"
+
+[[coverage]]
+id = "list-formats"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-list_formats"]
+target = "exclusion"
+job = "list-formats"
+
+[[coverage]]
+id = "list-speeds"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-list_speeds"]
+target = "exclusion"
+job = "list-speeds"
+
+[[coverage]]
+id = "list-profiles"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-list_profiles"]
+target = "exclusion"
+job = "list-profiles"
+
+[[coverage]]
+id = "tell-media-space"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-tell_media_space"]
+target = "exclusion"
+job = "tell-media-space"
+
+[[coverage]]
+id = "dialog"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-dialog"]
+target = "exclusion"
+job = "dialog"
+
+[[coverage]]
+id = "named-pipe-loop"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-named_pipe_loop"]
+target = "exclusion"
+job = "named-pipe-loop"
+
+[[coverage]]
+id = "launch-frontend"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-launch_frontend"]
+target = "exclusion"
+job = "launch-frontend"
+
+[[coverage]]
+id = "prompt-input"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-prompt"]
+target = "exclusion"
+job = "prompt-input"
+
+[[coverage]]
+id = "show-help"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "list-extras"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-list_extras"]
+target = "exclusion"
+job = "list-extras"
+
+[[coverage]]
+id = "list-arg-sorting"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-list_arg_sorting"]
+target = "exclusion"
+job = "list-arg-sorting"
+
+[[coverage]]
+id = "show-status"
+source_id = "xorriso-help"
+kind = "operation"
+source = "xorriso"
+flags = ["-status"]
+target = "exclusion"
+job = "show-status"

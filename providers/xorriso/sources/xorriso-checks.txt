@@ -1,0 +1,154 @@
+xorriso 1.5.8.pl02, TZ=UTC, LC_ALL=C, throwaway image files only
+B stands for: -no_rc -report_about WARNING -charset UTF-8 -local_charset UTF-8 -iso_rr_pattern off -disk_pattern off -backslash_codes encode_output -abort_on FAILURE -return_with SORRY 32 -list_delimiter :end:
+
+$ xorriso B -as mkisofs -o mk.iso -V MK -J -r -b boot.img -c boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table ./src
+libisofs: WARNING : Cannot add /s to Joliet tree. Symlinks can only be added to a Rock Ridge tree.
+libisofs: WARNING : Number of symbolic links omitted from Joliet tree: 1
+exit 0
+
+$ xorriso B -indev stdio:mk.iso -report_el_torito plain -find / -exec lsdl :end:
+El Torito catalog  : 33  1
+El Torito cat path : /boot.cat
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito img path :   1  /boot.img
+El Torito img opts :   1  boot-info-table
+dr-xr-xr-x    1 0        0               0 Jan  2  2026 '/'
+-r--r--r--    1 0        0               6 Jan  2  2026 '/a.txt'
+er--r--r--    1 0        0            2048 Dec 25 21:13 '/boot.cat'
+-r--r--r--    1 0        0            4096 Jan  2  2026 '/boot.img'
+dr-xr-xr-x    1 0        0               0 Jan  2  2026 '/d'
+-r--r--r--    1 0        0               5 Jan  2  2026 '/d/b.txt'
+-r--r--r--    1 0        0               1 Jan  2  2026 '/n'"'"'\\ \303\251\nx'
+lr-xr-xr-x    1 0        0               0 Jan  2  2026 '/s' -> 'a.txt'
+exit 0
+
+$ xorriso B -indev stdio:one.iso -outdev stdio:zf.iso -map z.bin /z -set_filter_r --zisofs /z :end: -changes_pending yes -commit -end
+exit 0
+
+$ xorriso B -indev stdio:zf.iso -find /z -exec report_lba :end: -show_stream /z :end:
+Report layout: xt , Startlba ,   Blocks , Filesize , ISO image path
+File data lba:  0 ,       61 ,        1 ,    40000 , '/z'
+'/z' < --zisofs-decode:pz:32k < image:'/z'
+exit 0
+
+$ xorriso B -dev stdio:ses.iso -map z.bin /z -commit -end
+exit 0
+
+$ xorriso B -indev stdio:ses.iso -toc
+Drive current: -indev 'stdio:ses.iso'
+Drive access : exclusive:unrestricted
+Drive type   : vendor 'YOYODYNE' product 'WARP DRIVE' revision 'FX01'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Media blocks : 160 readable , 63594702 writable , 63594862 overall
+ISO offers   : Rock_Ridge
+ISO loaded   : Rock_Ridge
+TOC layout   : Idx ,  sbsector ,       Size , Volume Id
+ISO session  :   1 ,        32 ,        33s , ONE
+ISO session  :   2 ,        96 ,        44s , ONE
+Media summary: 2 sessions, 77 data blocks,  154k data,  121g free
+Media nwa    : 160s
+exit 0
+
+$ xorriso B -md5 on -indev stdio:bad.iso -check_md5_r WARNING / :end:
+MD5 MISMATCH: '/a.txt'
+Mismatch detected between file contents and MD5 checksums.
+xorriso : WARNING : Event triggered by MD5 comparison mismatch
+exit 0
+
+$ xorriso B -md5 on -indev stdio:bad.iso -check_media :end:
+xorriso : WARNING : Found NON-MATCHING MD5 session tag: start=32 size=32
+Media checks :        lba ,       size , quality
+Media region :          0 ,         32 , + good
+Media region :         32 ,         33 , + good
+Media region :         65 ,        159 , 0 untested
+MD5 checks   :        lba ,       size , result
+MD5 tag range:          0 ,         18 , + md5_match
+MD5 tag range:         32 ,         32 , 0 md5_mismatch
+exit 0
+
+$ xorriso B -md5 on -indev stdio:one.iso -check_md5_r WARNING / :end:
+File contents and their MD5 checksums match.
+exit 0
+
+$ xorriso B -md5 on -indev stdio:h.iso -check_md5_r WARNING / :end:
+Not a single file with MD5 checksum was found. (There is no MD5 checksum array loaded.)
+exit 0
+
+$ xorriso B -indev stdio:cut.iso -check_media :end:
+libisoburn: WARNING : ISO image size 65s larger than readable size 49s
+libisoburn: WARNING : Chain of ISO session headers broken at #2, LBA 64s
+libisofs: FAILURE : Error reading dir
+libisofs: FAILURE : Operation canceled
+xorriso : FAILURE : Cannot read ISO image tree
+exit 5
+
+$ xorriso B -indev stdio:one.iso -compare_r disk /
+d '/tmp/exp/disk' (DISK) : st_mtime :  Dec 25 21:13  <>  Jan  2  2026      diff= 30910149 s
+d '/tmp/exp/disk' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+d '/tmp/exp/disk/d' (DISK) : st_mtime :  Dec 25 21:13  <>  Jan  2  2026      diff= 30910149 s
+d '/tmp/exp/disk/d' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+? '/tmp/exp/disk/d/b.txt' (DISK) : cannot lstat() : No such file or directory
+l '/tmp/exp/disk/s' (DISK) : st_mtime :  Dec 25 21:13  <>  Jan  2  2026      diff= 30910149 s
+l '/tmp/exp/disk/s' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+- '/tmp/exp/disk/a.txt' (DISK) : st_size  :  12  <>  6      diff= 6
+- '/tmp/exp/disk/a.txt' (DISK) : st_mtime :  Dec 25 21:13  <>  Jan  2  2026      diff= 30910149 s
+- '/tmp/exp/disk/a.txt' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+- '/tmp/exp/disk/a.txt' (DISK) : content  :  differs by at least 6 bytes. First at 6
+- '/tmp/exp/disk/boot.img' (DISK) : st_mode  :  0000600  <>  0000644
+- '/tmp/exp/disk/boot.img' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+- '/tmp/exp/disk/n'"'"'\\ \303\251\nx' (DISK) : st_ctime :  Dec 25 21:13  <>  Dec 25 21:13      diff= 4 s
+? '/new'  (ISO) : cannot find this file in ISO image
+Differences detected.
+exit 0
+
+$ xorriso B -acl on -xattr any -lfa_flags on -projid on -indev stdio:one.iso -outdev stdio:at.iso -setfacl_r u:7:rw,g::r,o::-,u::rw,m::rw /a.txt :end: -setfattr_r user.k v 1 /a.txt :end: -chattr_r +a /a.txt :end: -set_projid_r 42 /a.txt :end: -commit -end
+exit 0
+
+$ xorriso B -acl on -xattr any -lfa_flags on -projid on -indev stdio:at.iso -getfacl /a.txt :end: -getfattr /a.txt :end: -lsattrd /a.txt :end: -get_projid /a.txt :end: -show_stream /a.txt :end:
+# file: a.txt
+# owner: user
+# group: user
+user:7:rw-
+group::r--
+other::---
+user::rw-
+mask::rw-
+# file: a.txt
+user.k="v\0401"
+-----a---------------- '/a.txt'
+        42 '/a.txt'
+'/a.txt' < image:'/a.txt'
+exit 0
+
+$ xorriso B -indev stdio:at.iso -outdev stdio:at2.iso -mkdir /q :end: -commit -end
+exit 0
+
+$ xorriso B -acl on -xattr any -lfa_flags on -projid on -indev stdio:at2.iso -getfattr /a.txt :end:
+exit 0
+
+$ xorriso B -indev stdio:one.iso -mount_cmd indev auto  /mnt/x
+mount -t iso9660 -o loop,nodev,noexec,nosuid,ro,sbsector=32 'one.iso' '/mnt/x'
+exit 0
+
+$ xorriso B -indev stdio:one.iso -du / :end:
+      3 '/d'
+     12 '/'
+exit 0
+
+$ xorriso B -indev stdio:one.iso -toc
+xorriso : SORRY : Malformed environment variable SOURCE_DATE_EPOCH encountered
+Drive current: -indev 'stdio:one.iso'
+Drive access : exclusive:unrestricted
+Drive type   : vendor 'YOYODYNE' product 'WARP DRIVE' revision 'FX01'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Media blocks : 96 readable , 63594670 writable , 63594766 overall
+ISO offers   : Rock_Ridge
+ISO loaded   : Rock_Ridge
+TOC layout   : Idx ,  sbsector ,       Size , Volume Id
+ISO session  :   1 ,        32 ,        33s , ONE
+Media summary: 1 session, 33 data blocks, 66.0k data,  121g free
+Media nwa    : 96s
+exit 32

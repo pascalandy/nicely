@@ -1,0 +1,124 @@
+# Intake record for GNU xorriso 1.5.8.pl02.
+# Facts come from sources/xorriso-help.txt, sources/xorriso-experiments.txt, sources/xorriso-checks.txt, the manual, and the package databases.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: xorriso 1.5.8.pl02 is one executable of libisoburn. It prints its version for -version. It is free and needs no account, no network, and no root."
+source = "sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "xorriso -version"
+
+[[facts]]
+kind = "sourced"
+statement = "Installation: Arch ships it in extra/libisoburn 1.5.8.2-1, and Homebrew in the formula xorriso 1.5.8.pl02."
+source = "https://archlinux.org/packages/extra/x86_64/libisoburn/ and https://formulae.brew.sh/formula/xorriso"
+revision = "read on 2026-12-25"
+read = "version of the package and of the formula"
+
+[[facts]]
+kind = "sourced"
+statement = "Interface: xorriso has no subcommand. Its arguments are commands that run in order, so each command that gives another result is a job. Any file can stand for a drive, with the prefix stdio:."
+source = "sources/xorriso-help.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "the whole help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: the request leaves out every operation on a disc drive: -as cdrecord, -devices, -device_links, -eject, -commit_eject, -format, -close_damaged, -list_formats, -list_speeds, -list_profiles, and -tell_media_space. -dialog, -named_pipe_loop, -launch_frontend, and -prompt are interactive. -help, -version, -list_extras, -list_arg_sorting, and -status are upkeep. No command downloads anything or uses a server."
+source = "sources/xorriso-help.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "the write, dialog, and general commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Not selected: -mount starts the mount program of the system, and the manual says that it normally succeeds only for the superuser, so it is no operation on an image file. The provider prints the command of -mount_cmd instead. -jigdo needs a build with libjte, and -list_extras reports 'Jigdo files  : no' for this package."
+source = "man xorriso and sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "-mount and -jigdo in the manual, and xorriso -list_extras all"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: commands on local files alone stay out, such as -lsx, -dux, and -findx. Settings that select no result stay unexposed, such as -compliance, -padding, -external_filter, -hfsplus, the many boot settings of other platforms, and the tuning of sessions and drives."
+
+[[facts]]
+kind = "sourced"
+statement = "Devices: xorriso accepts an address such as /dev/sr0 where a file name stands. The client refuses each path that is or resolves to an address below /dev, and each device file, before xorriso starts."
+source = "sources/xorriso-help.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "Preparation commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a missing file and a file without an ISO file system look like an empty image, with exit 0. The client checks the volume descriptor and the size of each image itself."
+source = "sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "-indev of absent.iso and of z.bin"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: -hide and -set_filter_r alone do not count as a change, so -commit writes nothing and exits 0. The client adds -changes_pending yes."
+source = "sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "-hide with and without -changes_pending"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a changed copy loses an appended partition, its ACLs, and its extended attributes in silence. The commands -boot_image any replay, -acl on, -xattr any, -lfa_flags on, and -projid on keep them. After each write, the client reads the image again, and refuses a copy whose boot images or partition table changed."
+source = "sources/xorriso-experiments.txt and sources/xorriso-checks.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "lost.iso, kept.iso, at2.iso"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: xorriso prints text. Names stand in shell quotes, and -backslash_codes encode_output writes other bytes as C escapes. -exec lsdl gives the type, mode, numeric owner, and size, show_time m gives the time in seconds, and report_lba gives the blocks of each file. The client hashes these blocks itself, so it proves the content without xorriso."
+source = "sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "the three -find runs on one.iso"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment and startup: without -no_rc, xorriso runs the commands of four startup files. SOURCE_DATE_EPOCH changes times, and a wrong value gives exit 32. The client passes -no_rc first, clears SOURCE_DATE_EPOCH and MKISOFSRC, and sets LC_ALL=C and TZ=UTC."
+source = "sources/xorriso-help.txt and sources/xorriso-checks.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "-no_rc in the help, and the last experiment"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: with -return_with SORRY 32, a failure of severity SORRY exits 32, and -abort_on FAILURE exits 5. Known messages are 'Cannot find path', 'Failed to find \"session\"', and 'Cannot read ISO image tree'. The wrong values that the client cannot check give 'Malformed ACL entries', 'Unrecognizable or faulty permission mode', and 'Text too long'."
+source = "sources/xorriso-experiments.txt and isolated xorriso runs"
+revision = "xorriso 1.5.8.pl02"
+read = "the failing runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Checks: -check_media, -check_md5_r, and -compare_r exit 0 with damage or differences, and say so on stdout. A cut image cannot be loaded, so the client counts its missing blocks from the volume descriptor. -compare_r always reports another st_ctime for a copy, so the client leaves it out."
+source = "sources/xorriso-checks.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "bad.iso, cut.iso, and the comparison with disk"
+
+[[facts]]
+kind = "sourced"
+statement = "zisofs: xorriso shows the original size and decompresses such a file when it reads it. A later change of the image stores it decompressed. The client recognizes the form by its first 8 bytes, and compares only the size of such a file."
+source = "sources/xorriso-checks.txt and isolated xorriso runs"
+revision = "xorriso 1.5.8.pl02"
+read = "zf.iso, and an image that was changed after -set_filter_r --zisofs"
+
+[[facts]]
+kind = "inference"
+statement = "Hybrid images: -boot_image any replay cannot repeat every isohybrid GPT, and then reports 'Cannot make proposal'. The provider refuses such a change. A new session keeps the old system area, so append-session still works."
+
+[[experiments]]
+command = "xorriso -indev stdio:mk.iso -boot_image any keep, patch, or replay in a new session"
+result = "Each one keeps both El Torito images. Without the command, the session drops them. replay changes the load size of an EFI image, so the client uses keep"
+
+[[experiments]]
+command = "xorriso -as mkisofs -o plan.iso ./boot.bin -- -print_size -rollback_end"
+result = "The size is on stderr and stdout stays empty. No file is written"
+
+[[experiments]]
+command = "xorriso -extract_boot_images with a boot image of 256 bytes"
+result = "Exit 0 with an empty file. The client reports a failure and publishes nothing"
+
+[[experiments]]
+command = "xorriso -chmod 600 and -chmod 0600"
+result = "Only the form with the leading 0 is a number. The client adds it"

@@ -2262,8 +2262,9 @@ command = "sudo pacman -S atool"
 [tool.xorriso]
 kind = "cli"
 collections = ["archive"]
-evidence = "unverified"
-status = "candidate"
+evidence = "provider: `ncly xorriso`"
+status = "distilled"
+provider = "xorriso"
 access = "open"
 
 [tool.xorriso.install.macos]

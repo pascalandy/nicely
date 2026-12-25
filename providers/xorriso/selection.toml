@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3a626dcfcb9eb4f0be26d35fe76fd2d728290f467eb4166eeefd2be414dfffd0"
+request = "all operations on image files. Leave out every operation on a disc drive"
+
+[[waves]]
+id = 1
+chosen = "all operations on image files. Leave out every operation on a disc drive"
+selected = ["info", "list", "usage", "boot-records", "system-area", "check", "verify-files", "compare", "attributes", "mount-command", "create", "mkisofs", "add", "add-bytes", "update", "remove", "move", "mkdir", "link", "clone", "set", "hide", "filter", "label", "set-boot", "remove-boot", "append-partition", "append-session", "revert-session", "blank", "extract", "extract-file", "extract-bytes", "extract-boot", "join", "paste"]

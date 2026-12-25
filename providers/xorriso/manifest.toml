@@ -1,0 +1,1736 @@
+format_version = 1
+contract_version = 1
+domain = "xorriso"
+
+[programs.xorriso]
+version = "1.5.8"
+probe = ["-version"]
+install = { brew = ["brew", "install", "xorriso"], pacman = ["sudo", "pacman", "-S", "libisoburn"] }
+
+[[errors]]
+code = "XORRISO_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "XORRISO_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "XORRISO_DEVICE_REFUSED"
+exit = 2
+
+[[errors]]
+code = "XORRISO_INVALID_IMAGE"
+exit = 2
+commands = ["xorriso info", "xorriso list", "xorriso usage", "xorriso boot-records", "xorriso system-area", "xorriso check", "xorriso verify-files", "xorriso compare", "xorriso attributes", "xorriso mount-command", "xorriso add", "xorriso add-bytes", "xorriso update", "xorriso remove", "xorriso move", "xorriso mkdir", "xorriso link", "xorriso clone", "xorriso set", "xorriso hide", "xorriso filter", "xorriso label", "xorriso set-boot", "xorriso remove-boot", "xorriso append-partition", "xorriso append-session", "xorriso revert-session", "xorriso blank", "xorriso extract", "xorriso extract-file", "xorriso extract-bytes", "xorriso extract-boot", "xorriso join", "xorriso paste"]
+
+[[errors]]
+code = "XORRISO_ENTRY_NOT_FOUND"
+exit = 2
+commands = ["xorriso list", "xorriso usage", "xorriso verify-files", "xorriso compare", "xorriso attributes", "xorriso remove", "xorriso move", "xorriso clone", "xorriso set", "xorriso hide", "xorriso filter", "xorriso set-boot", "xorriso extract", "xorriso extract-file", "xorriso extract-bytes", "xorriso join", "xorriso paste"]
+
+[[errors]]
+code = "XORRISO_ENTRY_EXISTS"
+exit = 2
+commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso add-bytes", "xorriso update", "xorriso move", "xorriso mkdir", "xorriso link", "xorriso clone", "xorriso set-boot", "xorriso append-partition", "xorriso append-session"]
+
+[[errors]]
+code = "XORRISO_SESSION_NOT_FOUND"
+exit = 2
+commands = ["xorriso list", "xorriso extract", "xorriso revert-session"]
+
+[[errors]]
+code = "XORRISO_UNSAFE_ENTRY"
+exit = 2
+commands = ["xorriso extract"]
+
+[[errors]]
+code = "XORRISO_UNSUPPORTED_FILE"
+exit = 2
+commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso update", "xorriso append-session", "xorriso append-partition", "xorriso compare"]
+
+[[errors]]
+code = "XORRISO_EMPTY_OUTPUT"
+exit = 2
+commands = ["xorriso extract-file", "xorriso extract-bytes", "xorriso join", "xorriso paste"]
+
+[[errors]]
+code = "XORRISO_OUTPUT_EXISTS"
+exit = 2
+commands = ["xorriso extract"]
+
+[[errors]]
+code = "XORRISO_BOOT_LAYOUT_LOST"
+exit = 2
+commands = ["xorriso add", "xorriso add-bytes", "xorriso update", "xorriso remove", "xorriso move", "xorriso mkdir", "xorriso link", "xorriso clone", "xorriso set", "xorriso hide", "xorriso filter", "xorriso label", "xorriso set-boot", "xorriso remove-boot", "xorriso append-partition", "xorriso append-session"]
+
+[[errors]]
+code = "XORRISO_NO_BOOT_DATA"
+exit = 2
+commands = ["xorriso remove-boot", "xorriso extract-boot"]
+
+[[errors]]
+code = "XORRISO_INPUT_CHANGED"
+exit = 1
+commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso add-bytes", "xorriso update", "xorriso append-session"]
+modes = ["run"]
+
+[[errors]]
+code = "XORRISO_OUTPUT_CONFLICT"
+exit = 1
+commands = ["xorriso create", "xorriso mkisofs", "xorriso add", "xorriso add-bytes", "xorriso update", "xorriso remove", "xorriso move", "xorriso mkdir", "xorriso link", "xorriso clone", "xorriso set", "xorriso hide", "xorriso filter", "xorriso label", "xorriso set-boot", "xorriso remove-boot", "xorriso append-partition", "xorriso append-session", "xorriso revert-session", "xorriso blank", "xorriso extract-file", "xorriso extract-bytes", "xorriso join", "xorriso paste", "xorriso extract", "xorriso extract-boot"]
+modes = ["run"]
+
+[[commands]]
+path = "xorriso"
+summary = "xorriso.summary"
+examples = ["ncly xorriso create disk.iso docs --dry-run", "ncly xorriso list disk.iso", "ncly xorriso extract disk.iso out --dry-run"]
+
+[[commands]]
+path = "xorriso info"
+summary = "xorriso.command.info"
+examples = ["ncly xorriso info disk.iso", "ncly xorriso info disk.iso --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "bytes", "entries", "volume_id", "volume_set_id", "publisher", "preparer", "application_id", "system_id", "created", "joliet", "rock_ridge", "bios_boot_images", "efi_boot_images", "partitions", "session_count", "sessions"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+volume_id = { type = "string" }
+volume_set_id = { type = "string" }
+publisher = { type = "string" }
+preparer = { type = "string" }
+application_id = { type = "string" }
+system_id = { type = "string" }
+created = { type = "string" }
+joliet = { type = "boolean" }
+rock_ridge = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+session_count = { type = "integer", minimum = 0 }
+sessions = { type = "array", items = { "$ref" = "#/$defs/session" } }
+
+[commands.result.schema."$defs".session]
+type = "object"
+required = ["number", "start_block", "blocks", "volume_id"]
+
+[commands.result.schema."$defs".session.properties]
+number = { type = "integer", minimum = 0 }
+start_block = { type = "integer", minimum = 0 }
+blocks = { type = "integer", minimum = 0 }
+volume_id = { type = "string" }
+
+[[commands]]
+path = "xorriso list"
+summary = "xorriso.command.list"
+examples = ["ncly xorriso list disk.iso", "ncly xorriso list disk.iso /docs --name '*.txt' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", summary = "xorriso.arg.root" },
+]
+flags = [
+  { name = "name", value = "pattern", summary = "xorriso.flag.name" },
+  { name = "session", value = "number", type = "integer", summary = "xorriso.flag.session" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "entry_count", "content_bytes", "entries"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+entry_count = { type = "integer", minimum = 0 }
+content_bytes = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { "$ref" = "#/$defs/entry" } }
+
+[commands.result.schema."$defs".entry]
+type = "object"
+required = ["path", "type", "size", "mode", "owner", "group", "modified"]
+
+[commands.result.schema."$defs".entry.properties]
+path = { type = "string" }
+type = { enum = ["file", "directory", "symlink", "boot_catalog", "other"] }
+size = { type = "integer", minimum = 0 }
+mode = { type = "string" }
+owner = { type = "integer", minimum = 0 }
+group = { type = "integer", minimum = 0 }
+modified = { type = "string" }
+target = { type = "string" }
+
+[[commands]]
+path = "xorriso usage"
+summary = "xorriso.command.usage"
+examples = ["ncly xorriso usage disk.iso", "ncly xorriso usage disk.iso /docs --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", summary = "xorriso.arg.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "total_bytes", "row_count", "rows"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+total_bytes = { type = "integer", minimum = 0 }
+row_count = { type = "integer", minimum = 0 }
+rows = { type = "array", items = { "$ref" = "#/$defs/row" } }
+
+[commands.result.schema."$defs".row]
+type = "object"
+required = ["path", "bytes"]
+
+[commands.result.schema."$defs".row.properties]
+path = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "xorriso boot-records"
+summary = "xorriso.command.boot_records"
+examples = ["ncly xorriso boot-records disk.iso", "ncly xorriso boot-records disk.iso --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "bootable", "boot_image_count", "boot_images"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+bootable = { type = "boolean" }
+boot_image_count = { type = "integer", minimum = 0 }
+boot_images = { type = "array", items = { "$ref" = "#/$defs/boot_image" } }
+
+[commands.result.schema."$defs".boot_image]
+type = "object"
+required = ["number", "platform", "path", "load_sectors"]
+
+[commands.result.schema."$defs".boot_image.properties]
+number = { type = "integer", minimum = 0 }
+platform = { type = "string" }
+path = { type = "string" }
+load_sectors = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "xorriso system-area"
+summary = "xorriso.command.system_area"
+examples = ["ncly xorriso system-area disk.iso", "ncly xorriso system-area disk.iso --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "present", "partitions", "report"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+present = { type = "boolean" }
+partitions = { type = "integer", minimum = 0 }
+report = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "xorriso check"
+summary = "xorriso.command.check"
+examples = ["ncly xorriso check disk.iso", "ncly xorriso check disk.iso --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "healthy", "good_blocks", "bad_blocks", "untested_blocks", "missing_blocks", "checksums_matched", "checksums_failed"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+healthy = { type = "boolean" }
+good_blocks = { type = "integer", minimum = 0 }
+bad_blocks = { type = "integer", minimum = 0 }
+untested_blocks = { type = "integer", minimum = 0 }
+missing_blocks = { type = "integer", minimum = 0 }
+checksums_matched = { type = "integer", minimum = 0 }
+checksums_failed = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "xorriso verify-files"
+summary = "xorriso.command.verify_files"
+examples = ["ncly xorriso verify-files disk.iso", "ncly xorriso verify-files disk.iso /docs --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", summary = "xorriso.arg.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "recorded", "matches", "mismatch_count", "mismatched"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+recorded = { type = "boolean" }
+matches = { type = "boolean" }
+mismatch_count = { type = "integer", minimum = 0 }
+mismatched = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "xorriso compare"
+summary = "xorriso.command.compare"
+examples = ["ncly xorriso compare disk.iso docs /docs", "ncly xorriso compare disk.iso a.txt /a.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "local", required = true, summary = "xorriso.arg.local" },
+  { name = "path", summary = "xorriso.arg.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "local", "identical", "same_content", "difference_count", "differences"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+local = { type = "string" }
+identical = { type = "boolean" }
+same_content = { type = "boolean" }
+difference_count = { type = "integer", minimum = 0 }
+differences = { type = "array", items = { "$ref" = "#/$defs/difference" } }
+
+[commands.result.schema."$defs".difference]
+type = "object"
+required = ["path", "kind"]
+
+[commands.result.schema."$defs".difference.properties]
+path = { type = "string" }
+kind = { enum = ["mode", "owner", "group", "size", "modified", "accessed", "content", "type", "link", "missing_on_disk", "missing_in_image", "other"] }
+
+[[commands]]
+path = "xorriso attributes"
+summary = "xorriso.command.attributes"
+examples = ["ncly xorriso attributes disk.iso /a.txt", "ncly xorriso attributes disk.iso /a.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "path", "acl", "acl_count", "xattrs", "xattr_count", "chattr", "project", "filters", "filter_count"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+path = { type = "string" }
+acl = { type = "array", items = { type = "string" } }
+acl_count = { type = "integer", minimum = 0 }
+xattrs = { type = "array", items = { "$ref" = "#/$defs/xattr" } }
+xattr_count = { type = "integer", minimum = 0 }
+chattr = { type = "string" }
+project = { type = "integer", minimum = 0 }
+filters = { type = "array", items = { type = "string" } }
+filter_count = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".xattr]
+type = "object"
+required = ["name", "value"]
+
+[commands.result.schema."$defs".xattr.properties]
+name = { type = "string" }
+value = { type = "string" }
+
+[[commands]]
+path = "xorriso mount-command"
+summary = "xorriso.command.mount_command"
+examples = ["ncly xorriso mount-command disk.iso mnt", "ncly xorriso mount-command disk.iso mnt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "directory", required = true, summary = "xorriso.arg.mountpoint" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["image", "directory", "command", "mounted"]
+
+[commands.result.schema.properties]
+image = { type = "string" }
+directory = { type = "string" }
+command = { type = "string" }
+mounted = { const = false }
+
+[[commands]]
+path = "xorriso create"
+summary = "xorriso.command.create"
+examples = ["ncly xorriso create disk.iso docs --dry-run", "ncly xorriso create disk.iso docs --volume-id DOCS --joliet --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "output", required = true, summary = "xorriso.arg.new" },
+  { name = "source", required = true, summary = "xorriso.arg.tree" },
+  { name = "path", summary = "xorriso.arg.place" },
+]
+flags = [
+  { name = "volume-id", value = "text", summary = "xorriso.flag.volume_id" },
+  { name = "joliet", summary = "xorriso.flag.joliet" },
+  { name = "exclude", value = "pattern", variadic = true, summary = "xorriso.flag.exclude" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso mkisofs"
+summary = "xorriso.command.mkisofs"
+examples = ["ncly xorriso mkisofs boot.iso tree --boot-image isolinux.bin --dry-run", "ncly xorriso mkisofs boot.iso tree --efi-image efi.img --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "output", required = true, summary = "xorriso.arg.new" },
+  { name = "source", required = true, summary = "xorriso.arg.tree" },
+]
+flags = [
+  { name = "volume-id", value = "text", summary = "xorriso.flag.volume_id" },
+  { name = "joliet", summary = "xorriso.flag.joliet" },
+  { name = "boot-image", value = "path", summary = "xorriso.flag.boot_image" },
+  { name = "efi-image", value = "path", summary = "xorriso.flag.efi_image" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso add"
+summary = "xorriso.command.add"
+examples = ["ncly xorriso add disk.iso more.iso new.txt --dry-run", "ncly xorriso add disk.iso more.iso photos /photos --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "source", required = true, summary = "xorriso.arg.source" },
+  { name = "path", summary = "xorriso.arg.place" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso add-bytes"
+summary = "xorriso.command.add_bytes"
+examples = ["ncly xorriso add-bytes disk.iso more.iso big.bin 0 1000 /part1 --dry-run", "ncly xorriso add-bytes disk.iso more.iso big.bin 0 1000 /part1 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "source", required = true, summary = "xorriso.arg.local" },
+  { name = "offset", type = "integer", required = true, summary = "xorriso.arg.offset" },
+  { name = "count", type = "integer", required = true, summary = "xorriso.arg.count" },
+  { name = "path", required = true, summary = "xorriso.arg.newentry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso update"
+summary = "xorriso.command.update"
+examples = ["ncly xorriso update disk.iso next.iso docs /docs --dry-run", "ncly xorriso update disk.iso disk.iso docs /docs --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "source", required = true, summary = "xorriso.arg.source" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso remove"
+summary = "xorriso.command.remove"
+examples = ["ncly xorriso remove disk.iso fewer.iso /old --dry-run", "ncly xorriso remove disk.iso fewer.iso /old /a.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "paths", required = true, variadic = true, summary = "xorriso.arg.entries" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso move"
+summary = "xorriso.command.move"
+examples = ["ncly xorriso move disk.iso next.iso /a.txt /docs/a.txt --dry-run", "ncly xorriso move disk.iso next.iso /a.txt /docs/a.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "from", required = true, summary = "xorriso.arg.entry" },
+  { name = "to", required = true, summary = "xorriso.arg.newentry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso mkdir"
+summary = "xorriso.command.mkdir"
+examples = ["ncly xorriso mkdir disk.iso next.iso /empty --dry-run", "ncly xorriso mkdir disk.iso next.iso /empty --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "path", required = true, summary = "xorriso.arg.newentry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso link"
+summary = "xorriso.command.link"
+examples = ["ncly xorriso link disk.iso next.iso a.txt /latest --dry-run", "ncly xorriso link disk.iso next.iso a.txt /latest --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "target", required = true, summary = "xorriso.arg.text" },
+  { name = "path", required = true, summary = "xorriso.arg.newentry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso clone"
+summary = "xorriso.command.clone"
+examples = ["ncly xorriso clone disk.iso next.iso /docs /copy --dry-run", "ncly xorriso clone disk.iso next.iso /docs /copy --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "from", required = true, summary = "xorriso.arg.entry" },
+  { name = "to", required = true, summary = "xorriso.arg.newentry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso set"
+summary = "xorriso.command.set"
+examples = ["ncly xorriso set disk.iso next.iso /a.txt --mode 644 --dry-run", "ncly xorriso set disk.iso next.iso /docs --owner 0 --group 0 --recursive --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+flags = [
+  { name = "mode", value = "mode", summary = "xorriso.flag.mode" },
+  { name = "owner", value = "id", type = "integer", summary = "xorriso.flag.owner" },
+  { name = "group", value = "id", type = "integer", summary = "xorriso.flag.group" },
+  { name = "modified", value = "time", summary = "xorriso.flag.modified" },
+  { name = "acl", value = "text", summary = "xorriso.flag.acl" },
+  { name = "xattr", value = "attribute", variadic = true, summary = "xorriso.flag.xattr" },
+  { name = "chattr", value = "change", summary = "xorriso.flag.chattr" },
+  { name = "project", value = "id", type = "integer", summary = "xorriso.flag.project" },
+  { name = "recursive", shorthand = "r", summary = "xorriso.flag.recursive" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+flag_groups = [{ flags = ["mode", "owner", "group", "modified", "acl", "xattr", "chattr", "project"], min = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso hide"
+summary = "xorriso.command.hide"
+examples = ["ncly xorriso hide disk.iso next.iso /a.txt --dry-run", "ncly xorriso hide disk.iso next.iso /a.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso filter"
+summary = "xorriso.command.filter"
+examples = ["ncly xorriso filter disk.iso next.iso /docs --dry-run", "ncly xorriso filter disk.iso next.iso /docs --with zisofs --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+flags = [
+  { name = "with", value = "filter", values = ["gzip", "gunzip", "zisofs"], default = "gzip", summary = "xorriso.flag.with" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso label"
+summary = "xorriso.command.label"
+examples = ["ncly xorriso label disk.iso next.iso --volume-id BACKUP --dry-run", "ncly xorriso label disk.iso next.iso --publisher LAB --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+]
+flags = [
+  { name = "volume-id", value = "text", summary = "xorriso.flag.volume_id" },
+  { name = "publisher", value = "text", summary = "xorriso.flag.publisher" },
+  { name = "application-id", value = "text", summary = "xorriso.flag.application_id" },
+  { name = "system-id", value = "text", summary = "xorriso.flag.system_id" },
+  { name = "volume-set-id", value = "text", summary = "xorriso.flag.volume_set_id" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+flag_groups = [{ flags = ["volume-id", "publisher", "application-id", "system-id", "volume-set-id"], min = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso set-boot"
+summary = "xorriso.command.set_boot"
+examples = ["ncly xorriso set-boot disk.iso boot.iso /isolinux.bin --dry-run", "ncly xorriso set-boot disk.iso boot.iso /efi.img --efi --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+]
+flags = [
+  { name = "efi", summary = "xorriso.flag.efi" },
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso remove-boot"
+summary = "xorriso.command.remove_boot"
+examples = ["ncly xorriso remove-boot boot.iso data.iso --dry-run", "ncly xorriso remove-boot boot.iso data.iso --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso append-partition"
+summary = "xorriso.command.append_partition"
+examples = ["ncly xorriso append-partition disk.iso usb.iso efi.img 2 0xef --dry-run", "ncly xorriso append-partition disk.iso usb.iso efi.img 2 0xef --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "source", required = true, summary = "xorriso.arg.partition" },
+  { name = "number", type = "integer", required = true, summary = "xorriso.arg.number" },
+  { name = "type", required = true, summary = "xorriso.arg.type" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso append-session"
+summary = "xorriso.command.append_session"
+examples = ["ncly xorriso append-session disk.iso next.iso new.txt --dry-run", "ncly xorriso append-session disk.iso disk.iso photos /photos --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "source", required = true, summary = "xorriso.arg.source" },
+  { name = "path", summary = "xorriso.arg.place" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso revert-session"
+summary = "xorriso.command.revert_session"
+examples = ["ncly xorriso revert-session disk.iso old.iso 1 --dry-run", "ncly xorriso revert-session disk.iso old.iso 1 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+  { name = "session", type = "integer", required = true, summary = "xorriso.arg.session" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso blank"
+summary = "xorriso.command.blank"
+examples = ["ncly xorriso blank disk.iso empty.iso --dry-run", "ncly xorriso blank disk.iso empty.iso --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.changed" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "entries_added", "entries_removed", "entries_changed", "settings_verified", "joliet", "bios_boot_images", "efi_boot_images", "partitions", "sessions"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+entries = { type = "integer", minimum = 0 }
+entries_added = { type = "integer", minimum = 0 }
+entries_removed = { type = "integer", minimum = 0 }
+entries_changed = { type = "integer", minimum = 0 }
+settings_verified = { type = "integer", minimum = 0 }
+joliet = { type = "boolean" }
+bios_boot_images = { type = "integer", minimum = 0 }
+efi_boot_images = { type = "integer", minimum = 0 }
+partitions = { type = "integer", minimum = 0 }
+sessions = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso extract"
+summary = "xorriso.command.extract"
+examples = ["ncly xorriso extract disk.iso out --dry-run", "ncly xorriso extract disk.iso out /docs --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "directory", required = true, summary = "xorriso.arg.folder" },
+  { name = "path", summary = "xorriso.arg.root" },
+]
+flags = [
+  { name = "session", value = "number", type = "integer", summary = "xorriso.flag.session" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["directory", "creates_directory", "entries", "bytes_written", "names"]
+
+[commands.result.schema.properties]
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+entries = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "directory", "creates_directory", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso extract-file"
+summary = "xorriso.command.extract_file"
+examples = ["ncly xorriso extract-file disk.iso /a.txt a.txt --dry-run", "ncly xorriso extract-file disk.iso /a.txt a.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+  { name = "output", required = true, summary = "xorriso.arg.file" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso extract-bytes"
+summary = "xorriso.command.extract_bytes"
+examples = ["ncly xorriso extract-bytes disk.iso /big.bin 0 1000 part.bin --dry-run", "ncly xorriso extract-bytes disk.iso /big.bin 0 1000 part.bin --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+  { name = "offset", type = "integer", required = true, summary = "xorriso.arg.offset" },
+  { name = "count", type = "integer", required = true, summary = "xorriso.arg.count" },
+  { name = "output", required = true, summary = "xorriso.arg.file" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso extract-boot"
+summary = "xorriso.command.extract_boot"
+examples = ["ncly xorriso extract-boot boot.iso parts --dry-run", "ncly xorriso extract-boot boot.iso parts --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "directory", required = true, summary = "xorriso.arg.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["directory", "creates_directory", "entries", "bytes_written", "names"]
+
+[commands.result.schema.properties]
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+entries = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "directory", "creates_directory", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+directory = { type = "string" }
+creates_directory = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso join"
+summary = "xorriso.command.join"
+examples = ["ncly xorriso join disk.iso big.bin /part1 /part2 --dry-run", "ncly xorriso join disk.iso big.bin /part1 /part2 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "output", required = true, summary = "xorriso.arg.file" },
+  { name = "paths", required = true, variadic = true, summary = "xorriso.arg.files" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
+
+[[commands]]
+path = "xorriso paste"
+summary = "xorriso.command.paste"
+examples = ["ncly xorriso paste disk.iso /part1 big.bin fixed.bin 1000 --dry-run", "ncly xorriso paste disk.iso /part1 big.bin fixed.bin 1000 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xorriso"] }
+args = [
+  { name = "image", required = true, summary = "xorriso.arg.image" },
+  { name = "path", required = true, summary = "xorriso.arg.entry" },
+  { name = "source", required = true, summary = "xorriso.arg.base" },
+  { name = "output", required = true, summary = "xorriso.arg.file" },
+  { name = "offset", type = "integer", required = true, summary = "xorriso.arg.offset" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "xorriso.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "estimated_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+estimated_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+
+[commands.result.dry_run_schema."$defs".check.properties]
+id = { type = "string" }
+message = { type = "string" }
