@@ -216,7 +216,7 @@ func (x *extraction) occupied(all tree) error {
 			}
 		}
 		x.was[m.name] = stateOf(dst)
-		if x.was[m.name].changed > x.since {
+		if !x.DryRun && x.was[m.name].changed > x.since {
 			return fail(CodeOutputConflict, "output_conflict", dst)
 		}
 		if first == "" {

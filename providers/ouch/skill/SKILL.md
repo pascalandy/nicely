@@ -29,7 +29,7 @@ The output or the folder comes first. Run `--dry-run` before you write. The dry 
 - `7z` keeps no permission bits, and stores the content of a link instead of the link
 - Inputs and archives always stay. No command deletes them
 - `decompress` keeps a link of an archive as it is, also when it names a path outside the folder. Read `links` in the answer before you use an archive that you do not trust
-- A changed byte stays unseen in a format without a checksum: plain `tar`, and the `zst` and `lz4` that ouch writes. Data after the end stays unseen in `zip`, `7z`, `br`, and `lzma`
+- A changed byte stays unseen in a format without a checksum: plain `tar`, and the `zst` and `lz4` that ouch writes. Data after the end stays unseen in `zip`, `7z`, `rar`, `br`, and `lzma`
 - A `zip` keeps no mode of a folder, so a private folder comes back readable for others. Use a tar format for private folders
 - `decompress` follows the umask, and a replaced file keeps its own mode
 - Each command decodes to disk first. Allow free space for the content twice, in the output folder or in the temporary folder

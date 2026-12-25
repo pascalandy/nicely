@@ -112,6 +112,11 @@ func TestMessages(t *testing.T) {
 		"Invalid zip archive\n - Could not find EOCD":                                              client.CodeInvalidArchive,
 		"7z error\n - Io(Error { kind: UnexpectedEof })":                                           client.CodeInvalidArchive,
 		"Unexpected error in rar archive\n - File header damaged":                                  client.CodeInvalidArchive,
+		"numeric field did not have utf-8 text: �z when getting cksum for n":                       client.CodeInvalidArchive,
+		"archive header checksum mismatch":                                                         client.CodeInvalidArchive,
+		"numeric field was not a number: xyz7433 when getting cksum for n":                         client.CodeInvalidArchive,
+		"bzip3 error\n - Invalid file signature":                                                   client.CodeInvalidArchive,
+		"Unexpected error in zip archive\n - compression method not supported: 64":                 client.CodeInvalidArchive,
 		"unexpected EOF during skip":                                                               client.CodeInvalidArchive,
 		"failed to read entire block":                                                              client.CodeInvalidArchive,
 		"Failed to decompress a.tar\n - trying to unpack outside of destination path: /o":          client.CodeUnsafeArchive,
@@ -139,6 +144,9 @@ func TestMessages(t *testing.T) {
 	dir := inFolder(t, map[string]string{"a.zip": "text", "pass": "no\n"})
 	call := newCall(t, "decompress out a.zip", map[string]string{"password-file": "pass"})
 	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: client.CodePasswordRejected, Exit: contract.ExitUsage}, dir)
+	useFake(t, "panic:")
+	refuses(t, "decompress out a.zip", nil, client.CodeInvalidArchive, contract.ExitUsage)
+	refuses(t, "list a.zip", nil, client.CodeInvalidArchive, contract.ExitUsage)
 	for _, behavior := range []string{"fail:Something new", "silent:", "fail:Failed to decompress a.zip\n - No space left on device (os error 28)"} {
 		useFake(t, behavior)
 		refuses(t, "decompress out a.zip", nil, contract.Runtime, contract.ExitRuntime)

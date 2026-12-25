@@ -73,11 +73,13 @@ var failures = []struct {
 	// A full disk or another failure of the system says nothing about the archive.
 	{regexp.MustCompile(`(?m)\(os error \d+\)$`), contract.Runtime, "runtime"},
 	{regexp.MustCompile(`(?m)^(trying to unpack outside of destination path|refusing to )`), CodeUnsafeArchive, "leaves_folder"},
-	{regexp.MustCompile(`(?m)^(failed to decompress$|invalid zip archive|unsupported zip archive|7z error|unexpected error in rar archive|unexpected eof|failed to read entire block)`), CodeInvalidArchive, "invalid_archive"},
+	{regexp.MustCompile(`(?m)^(failed to decompress$|invalid zip archive|unsupported zip archive|7z error|bzip3 error|unexpected error in (rar|zip) archive|unexpected eof|failed to read entire block|archive header checksum mismatch|numeric field )`), CodeInvalidArchive, "invalid_archive"},
 }
 
 var (
-	quoted = regexp.MustCompile("`[^`]*`")
+	// ouch stops with a panic of Rust on some damaged bz3 files.
+	panicked = regexp.MustCompile(`(?m)^thread '[^']*' (\(\d+\) )?panicked at `)
+	quoted   = regexp.MustCompile("`[^`]*`")
 	// named holds the lines that end in a name of the caller or of the archive.
 	named  = regexp.MustCompile(`(?m)^(failed to decompress) .*$`)
 	about  = regexp.MustCompile(`(?m)^(link|entry|path|files are not archives|files with invalid paths): .*$`)
@@ -86,6 +88,9 @@ var (
 
 func mapStderr(input string, password bool, stderr []byte) error {
 	_, text, found := strings.Cut(string(stderr), "[ERROR] ")
+	if !found && panicked.Match(stderr) {
+		return fail(CodeInvalidArchive, "invalid_archive", input)
+	}
 	if !found {
 		return fail(contract.Runtime, "runtime", input)
 	}

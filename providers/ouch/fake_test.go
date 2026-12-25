@@ -60,6 +60,9 @@ func fakeOuch(args []string) error {
 		if err := os.WriteFile(detail, []byte("LATE"), 0o600); err != nil {
 			return err
 		}
+	case "panic":
+		fmt.Fprintln(os.Stderr, "\nthread 'main' (7) panicked at bzip3-0.12.0/src/read.rs:236:43:\nrange end index 9 out of range")
+		os.Exit(101)
 	case "silent":
 		os.Exit(1)
 	case "hang":
