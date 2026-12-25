@@ -127,6 +127,8 @@ func (c Client) program(args ...string) wrap.Program {
 
 // Render makes one PDF file. A dry run makes and checks the same file in a private temporary folder.
 func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	// The caller allows the replacement of the output as it is now, so its state is taken before any work.
+	was, _ := os.Lstat(r.Output)
 	p, err := r.prepare()
 	if err != nil {
 		return Result{}, err
@@ -134,10 +136,8 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 	if _, problem := wrap.Check(ctx, call, c.program()); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
-	var res Result
-	if _, err := os.Lstat(r.Output); err == nil {
-		res.Replaces = true
-	}
+	res := Result{Replaces: was != nil}
+	damaged := damagedImages(r.Input, r.Stylesheets)
 	produce := func(stage string) error {
 		var err error
 		res.Losses, err = c.draw(ctx, call, r, p, stage)
@@ -155,17 +155,34 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 		if err != nil {
 			return err
 		}
-		res.Missing += res.dropped
+		res.Missing += res.dropped + damaged
 		if err := res.accept(r, p.variant); err != nil {
 			return err
 		}
-		return res.compare(r, p)
+		if err := res.compare(r, p); err != nil {
+			return err
+		}
+		// This is the last step before the replacement, so another program has the least time to write between them.
+		return unchanged(r.Output, was)
 	}
 	if r.DryRun {
 		return res, rehearse(produce, verify)
 	}
 	res.Bytes, err = r.output().Publish(produce, verify)
 	return res, mapOutput(r.Output, err)
+}
+
+// unchanged refuses to replace a file that another program wrote during the work, also in place.
+// The publication itself refuses a file that was not there before.
+func unchanged(path string, was os.FileInfo) error {
+	if was == nil {
+		return nil
+	}
+	now, err := os.Lstat(path)
+	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+		return platform.ErrOutputChanged
+	}
+	return nil
 }
 
 func rehearse(produce func(string) error, verify func(io.Reader) error) error {

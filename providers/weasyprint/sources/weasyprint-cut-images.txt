@@ -1,0 +1,24 @@
+WeasyPrint 70.0 with images that stop before their end, or that hold a changed byte. Run on 2026-12-25.
+Each page is <html lang=en><img alt=x src=FILE>. The command is weasyprint --allowed-protocols=file,data page.html out.pdf.
+The log is all of stderr.
+
+png, whole: exit 0, stderr: empty
+png, cut to 95 %: exit 0, stderr: empty
+png, cut to 50 %: exit 0, stderr: empty
+png, one changed byte: exit 0, stderr: empty
+jpg, whole: exit 0, stderr: empty
+jpg, cut to 95 %: exit 0, stderr: empty
+jpg, cut to 50 %: exit 0, stderr: empty
+jpg, one changed byte: exit 0, stderr: empty
+gif, whole: exit 0, stderr: empty
+gif, cut to 95 %: exit 0, stderr: empty
+gif, cut to 50 %: exit 0, stderr: empty
+gif, one changed byte: exit 0, stderr: empty
+tiff, whole: exit 0, stderr: empty
+tiff, cut to 95 %: exit 0, stderr: empty
+tiff, cut to 50 %: exit 0, stderr: empty
+tiff, one changed byte: exit 0, stderr: empty
+webp, whole: exit 0, stderr: empty
+webp, cut to 95 %: exit 0, stderr: ERROR: Failed to load image at 'file://DIR/i.webp':
+webp, cut to 50 %: exit 0, stderr: ERROR: Failed to load image at 'file://DIR/i.webp':
+webp, one changed byte: exit 0, stderr: empty
