@@ -41,7 +41,8 @@ type objKey struct{ num, gen int }
 // Verify knows only the shapes of PDF that Ghostscript and Tesseract write. It
 // refuses a complete PDF of another shape: a catalog or pages in an object
 // stream, a predictor in the cross-reference stream, encryption, and
-// linearization. A rewrite by qpdf has them, so providers/qpdf does not call it.
+// linearization. A rewrite by qpdf and a drawing by librsvg have some of them,
+// so providers/qpdf and providers/librsvg do not call it.
 func Verify(data []byte) error {
 	trimmed := bytes.TrimRight(data, " \r\n\t")
 	if !bytes.HasPrefix(data, []byte("%PDF-")) || !bytes.HasSuffix(trimmed, []byte("%%EOF")) {
