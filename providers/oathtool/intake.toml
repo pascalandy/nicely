@@ -45,10 +45,10 @@ read = "the calls with bad.txt, crlf.txt, trail.txt, and the code 306183"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: oathtool exits 0 with a code of another key or mode for a blank key line, a file with several key lines, an unknown TOTP mode, a step of 0, a counter over 64 bits, a negative counter, and a time before the start time. The provider refuses each one before the run"
+statement = "Gap exit-lies: oathtool exits 0 with a code of another key or mode for a blank key line, a NUL byte in the key, a file with several key lines, an unknown TOTP mode, a step of 0, a counter over 64 bits, a negative counter, and a time before the start time. The provider refuses each one before the run"
 source = "sources/oathtool-experiments.txt"
 revision = "2.6.15"
-read = "the calls with nl.txt, blanks.txt, two.txt, --totp=MD5, -s 0s, -c, and -S after --now"
+read = "the calls with nl.txt, blanks.txt, two.txt, nul.txt, --totp=MD5, -s 0s, -c, and -S after --now"
 
 [[facts]]
 kind = "sourced"

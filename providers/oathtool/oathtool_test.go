@@ -107,10 +107,10 @@ func TestArguments(t *testing.T) {
 		args             []string
 		flags            map[string]string
 	}{
-		{"hotp generate", "echo 84755224; echo 94287082", "--hotp --counter=7 --digits=8 @KEY --base32 --window=1", []string{key}, map[string]string{"counter": "7", "count": "2", "digits": "8", "base32": "true"}},
-		{"hotp check", "echo 3", "--hotp --counter=0 @KEY 969429 --hex --window=10", []string{key, "969429"}, map[string]string{"window": "10"}},
-		{"totp generate", "echo 081804", "--totp=SHA512 --now=@1111111109 --start-time=@30 --time-step-size=60s --digits=6 @KEY --hex --window=0", []string{key}, map[string]string{"algorithm": "sha512", "now": "2005-03-18T01:58:29Z", "start-time": "@30", "step": "60"}},
-		{"totp check", "echo 0", "--totp=SHA1 --now=@1111111109 --start-time=@0 --time-step-size=30s @KEY 081804 --hex --window=0", []string{key, "081804"}, map[string]string{"now": "2005-03-17T20:58:29-05:00"}},
+		{"hotp generate", "echo 84755224; echo 94287082", "--hotp --counter=7 --digits=8 --base32 --window=1 -- @KEY", []string{key}, map[string]string{"counter": "7", "count": "2", "digits": "8", "base32": "true"}},
+		{"hotp check", "echo 3", "--hotp --counter=0 --hex --window=10 -- @KEY 969429", []string{key, "969429"}, map[string]string{"window": "10"}},
+		{"totp generate", "echo 081804", "--totp=SHA512 --now=@1111111109 --start-time=@30 --time-step-size=60s --digits=6 --hex --window=0 -- @KEY", []string{key}, map[string]string{"algorithm": "sha512", "now": "2005-03-18T01:58:29Z", "start-time": "@30", "step": "60"}},
+		{"totp check", "echo 0", "--totp=SHA1 --now=@1111111109 --start-time=@0 --time-step-size=30s --hex --window=0 -- @KEY 081804", []string{key, "081804"}, map[string]string{"now": "2005-03-17T20:58:29-05:00"}},
 	} {
 		seen := fake(t, "2.6.15", tc.body)
 		if out := run(t, tc.path, tc.args, tc.flags); len(out.Errors) != 0 {
@@ -182,13 +182,38 @@ func TestKeyPaths(t *testing.T) {
 		}
 	}
 	for _, path := range []string{"link/../key.txt", "-key.txt", "-"} {
-		seen := fake(t, "2.6.15", "echo 755224")
-		if out := run(t, "hotp generate", []string{path}, nil); len(out.Errors) != 0 {
-			t.Fatalf("%s: %+v", path, out)
+		for _, json := range []bool{true, false} {
+			seen := fake(t, "2.6.15", "echo 755224")
+			var stdout bytes.Buffer
+			name := "oathtool hotp generate"
+			out := Provider.Handlers[name](t.Context(), provider.Call{Path: name, Args: []string{path}, JSON: json, Stdout: &stdout, Printer: testPrinter(t)})
+			if len(out.Errors) != 0 || !json && stdout.String() != "755224\n" {
+				t.Fatalf("%s: %+v %q", path, out, stdout.String())
+			}
+			if got, err := os.ReadFile(seen); err != nil || !slices.Contains(strings.Fields(string(got)), "@"+path) {
+				t.Fatalf("%s: got %q %v", path, got, err)
+			}
 		}
-		if got, err := os.ReadFile(seen); err != nil || !slices.Contains(strings.Fields(string(got)), "@"+path) {
-			t.Fatalf("%s: got %q %v", path, got, err)
-		}
+	}
+}
+
+// TestLongPath proves that a long path never hides the reason of a refusal.
+func TestLongPath(t *testing.T) {
+	fake(t, "2.6.15", "echo 755224")
+	dir := filepath.Join(t.TempDir(), strings.Repeat("d", 120))
+	if err := os.Mkdir(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if out := run(t, "hotp generate", []string{dir}, nil); len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Message, "is not a regular file.") {
+		t.Fatalf("%+v", out)
+	}
+}
+
+func TestLargestCounter(t *testing.T) {
+	fake(t, "2.6.15", "echo 891307")
+	data, ok := run(t, "hotp generate", []string{write(t, rfcHex)}, map[string]string{"counter": "9007199254740991"}).Data.(fields)
+	if !ok || data["counter"] != int64(9007199254740991) || data["code"] != "891307" {
+		t.Fatalf("%+v", data)
 	}
 }
 

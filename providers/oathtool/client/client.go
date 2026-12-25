@@ -58,7 +58,7 @@ func (c Client) ready(ctx context.Context, call provider.Call) error {
 }
 
 // checkKey refuses the files that oathtool reads as another key with exit 0.
-// It uses only the first line, and a blank line is a key of no byte.
+// It uses only the first line, up to a NUL byte, and a blank line is a key of no byte.
 func checkKey(path string) error {
 	if err := platform.CheckRegularInput(path); err != nil {
 		return fileError(path, err)
@@ -73,7 +73,7 @@ func checkKey(path string) error {
 		return &RuntimeError{Reason: "the key file is unreadable"}
 	}
 	first, rest, _ := bytes.Cut(data, []byte("\n"))
-	if len(data) > keyLimit || len(bytes.Trim(first, " \t\r=")) == 0 || len(bytes.TrimSpace(rest)) != 0 {
+	if len(data) > keyLimit || bytes.IndexByte(data, 0) >= 0 || len(bytes.Trim(first, " \t\r=")) == 0 || len(bytes.TrimSpace(rest)) != 0 {
 		return &KeyFileError{Code: CodeInvalidKey, Path: path}
 	}
 	return nil
@@ -91,12 +91,14 @@ func fileError(path string, err error) error {
 }
 
 // run passes the key as @FILE, so it never shows in the list of processes.
-func (c Client) run(ctx context.Context, call provider.Call, path string, base32 bool, window int64, args ...string) ([]string, error) {
+// The options come first, because POSIXLY_CORRECT ends them at the first operand.
+func (c Client) run(ctx context.Context, call provider.Call, path string, base32 bool, window int64, options []string, code ...string) ([]string, error) {
 	encoding := "--hex"
 	if base32 {
 		encoding = "--base32"
 	}
-	args = append(args, encoding, "--window="+strconv.FormatInt(window, 10))
+	args := append(options, encoding, "--window="+strconv.FormatInt(window, 10), "--", "@"+path)
+	args = append(args, code...)
 	ended, problem := wrap.Exec(ctx, call, c.program(args, path))
 	if problem != nil {
 		return nil, &WrapOutcomeError{Outcome: *problem}
@@ -134,8 +136,8 @@ func (c Client) generate(ctx context.Context, call provider.Call, path string, o
 	if err != nil {
 		return Generated{}, err
 	}
-	if at.counter > maxCounter-count {
-		return Generated{}, &UsageError{Field: "counter", Detail: "the last counter is too large"}
+	if at.counter > maxCounter-(count-1) {
+		return Generated{}, &UsageError{Field: "last_counter", Detail: "the last counter is too large"}
 	}
 	if err := c.ready(ctx, call); err != nil {
 		return Generated{}, err
@@ -143,7 +145,7 @@ func (c Client) generate(ctx context.Context, call provider.Call, path string, o
 	if err := checkKey(path); err != nil {
 		return Generated{}, err
 	}
-	lines, err := c.run(ctx, call, path, o.Base32, count-1, append(at.args, "--digits="+strconv.FormatInt(digits, 10), "@"+path)...)
+	lines, err := c.run(ctx, call, path, o.Base32, count-1, append(at.args, "--digits="+strconv.FormatInt(digits, 10)))
 	if err != nil {
 		return Generated{}, err
 	}
@@ -190,7 +192,7 @@ func (c Client) check(ctx context.Context, call provider.Call, path, code string
 		return Matched{}, &UsageError{Field: "window_start", Detail: "the window begins before the start time"}
 	}
 	if at.counter > maxCounter-window-1 {
-		return Matched{}, &UsageError{Field: "counter", Detail: "the last counter is too large"}
+		return Matched{}, &UsageError{Field: "last_counter", Detail: "the last counter is too large"}
 	}
 	if err := c.ready(ctx, call); err != nil {
 		return Matched{}, err
@@ -198,7 +200,7 @@ func (c Client) check(ctx context.Context, call provider.Call, path, code string
 	if err := checkKey(path); err != nil {
 		return Matched{}, err
 	}
-	lines, err := c.run(ctx, call, path, o.Base32, window, append(at.args, "@"+path, code)...)
+	lines, err := c.run(ctx, call, path, o.Base32, window, at.args, code)
 	if err != nil {
 		return Matched{}, err
 	}

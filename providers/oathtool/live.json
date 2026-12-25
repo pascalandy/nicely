@@ -8,7 +8,8 @@
     "bad.txt": "enogbm90IGEga2V5Cg==",
     "blank.txt": "Cg==",
     "two.txt": "MzEzMgozMzM0Cg==",
-    "windows.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMA0K"
+    "windows.txt": "MzEzMjMzMzQzNTM2MzczODM5MzAzMTMyMzMzNDM1MzYzNzM4MzkzMA0K",
+    "nul.txt": "MzEzMgAzMzM0Cg=="
   },
   "Cases": [
     {
@@ -884,6 +885,54 @@
           "Expected": {
             "Exit": 2,
             "Code": "OATHTOOL_NO_MATCH"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-nul",
+          "Args": [
+            "hotp",
+            "generate",
+            "nul.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OATHTOOL_INVALID_KEY"
+          }
+        },
+        {
+          "Job": "hotp-generate",
+          "ID": "hotp-generate-largest-counter",
+          "Args": [
+            "hotp",
+            "generate",
+            "key.txt",
+            "--counter",
+            "9007199254740991",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "code_number": 891307,
+              "counter": 9007199254740991
+            }
+          }
+        },
+        {
+          "Job": "totp-generate",
+          "ID": "totp-generate-empty-time",
+          "Args": [
+            "totp",
+            "generate",
+            "key.txt",
+            "--now",
+            "",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         }
       ]

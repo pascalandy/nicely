@@ -10,7 +10,6 @@ import (
 
 	"github.com/pascalandy/nicely/providers/oathtool/client"
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -63,12 +62,18 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
-		return provider.Fail(call, contract.UsageInvalid, "oathtool.error.usage", "oathtool.hint."+usage.Field, fields{"Detail": i18n.Clip(usage.Detail)})
+		return provider.Fail(call, contract.UsageInvalid, "oathtool.error.usage", "oathtool.hint."+usage.Field, fields{"Detail": usage.Detail})
 	}
 	return provider.Fail(call, contract.Runtime, "oathtool.error.runtime", "oathtool.hint.runtime", nil)
 }
 
-func options(call provider.Call) client.Options {
+// options reads the flags. An empty time is a mistake of the caller, such as an unset variable, and never the current time.
+func options(call provider.Call) (client.Options, error) {
+	for _, name := range []string{"now", "start-time"} {
+		if value, given := call.Flags[name]; given && value == "" {
+			return client.Options{}, &client.UsageError{Field: "time", Detail: "--" + name + " is empty"}
+		}
+	}
 	return client.Options{
 		Counter:     call.Flags["counter"],
 		Count:       call.Flags["count"],
@@ -79,7 +84,7 @@ func options(call provider.Call) client.Options {
 		StartTime:   call.Flags["start-time"],
 		StepSeconds: call.Flags["step"],
 		Base32:      call.Flags["base32"] == "true",
-	}
+	}, nil
 }
 
 func argAt(args []string, i int) string {
@@ -103,7 +108,11 @@ func addClock(data fields, clock *client.Clock) {
 func generating(generate func(context.Context, provider.Call, string, client.Options) (client.Generated, error)) provider.Handler {
 	return func(ctx context.Context, call provider.Call) contract.Outcome {
 		path := argAt(call.Args, 0)
-		made, err := generate(ctx, call, path, options(call))
+		flags, err := options(call)
+		if err != nil {
+			return mapError(call, err)
+		}
+		made, err := generate(ctx, call, path, flags)
 		if err != nil {
 			return mapError(call, err)
 		}
@@ -129,7 +138,11 @@ func generating(generate func(context.Context, provider.Call, string, client.Opt
 func checking(check func(context.Context, provider.Call, string, string, client.Options) (client.Matched, error)) provider.Handler {
 	return func(ctx context.Context, call provider.Call) contract.Outcome {
 		path := argAt(call.Args, 0)
-		found, err := check(ctx, call, path, argAt(call.Args, 1), options(call))
+		flags, err := options(call)
+		if err != nil {
+			return mapError(call, err)
+		}
+		found, err := check(ctx, call, path, argAt(call.Args, 1), flags)
 		if err != nil {
 			return mapError(call, err)
 		}
