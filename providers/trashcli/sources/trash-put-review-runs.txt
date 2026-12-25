@@ -1,0 +1,37 @@
+# trash-cli 0.24.5.26, in a bubblewrap sandbox with its own home
+## bind mounts and paths in the trash
+# /D/src is bound on /D/work/bind. The home is /D/home. Each run stops after 5 seconds.
+$ trash-put -- bind
+trash-put: cannot trash directory 'bind' (from volume '/volume')
+trash-put:  `- failed to trash bind in /D/home/.local/share/Trash, because failed to move bind in /D/home/.local/share/Trash/files: [Errno 16] Device or resource busy: 'bind'
+trash-put:  `- failed to trash bind in /volume/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /volume/.Trash/1000, parent: /volume/.Trash
+trash-put:  `- failed to trash bind in /volume/.Trash-1000, because trash dir and file to be trashed are not in the same volume, trash-dir volume: /volume/.Trash-1000, file volume: /volume
+exit 74
+$ ls -A ../src
+exit 0
+$ ls -A ../home/.local/share/Trash/files/bind
+p
+exit 0
+$ ls -A ../home/.local/share/Trash/info
+exit 0
+$ trash-put -- bind/in
+trash-put: cannot trash directory 'bind/in' (from volume '/volume')
+trash-put:  `- failed to trash bind/in in /D/home/.local/share/Trash, because failed to move bind/in in /D/home/.local/share/Trash/files: [Errno 13] Permission denied: 'bind/in/ro'
+trash-put:  `- failed to trash bind/in in /volume/.Trash/1000, because trash dir cannot be created because its parent does not exists, trash-dir: /volume/.Trash/1000, parent: /volume/.Trash
+trash-put:  `- failed to trash bind/in in /volume/.Trash-1000, because trash dir and file to be trashed are not in the same volume, trash-dir volume: /volume/.Trash-1000, file volume: /volume
+exit 74
+$ find bind/in
+bind/in
+bind/in/ro
+bind/in/ro/r
+exit 0
+$ ls -A ../home/.local/share/Trash/info
+exit 0
+$ trash-put -- n
+exit 0
+$ trash-put -- ../home/.local/share/Trash/info
+exit 0
+$ find ../home/.local/share/Trash -name *.trashinfo
+../home/.local/share/Trash/files/info/n.trashinfo
+../home/.local/share/Trash/files/info/info.trashinfo
+exit 0

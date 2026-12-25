@@ -52,16 +52,16 @@ var failureRules = []struct {
 }
 
 // mapFailure reads the stderr of a refused operand. The operand leaves the text first,
-// so its name never matches a rule.
-func mapFailure(path, operand string, exit int, stderr []byte) error {
+// so its name never matches a rule. After a home fallback, the volume rule tells nothing new.
+func mapFailure(req Request, operand string, exit int, stderr []byte) error {
 	if exit == 74 {
 		text := bytes.ReplaceAll(stderr, []byte(operand), nil)
 		for _, rule := range failureRules {
 			if bytes.Contains(text, []byte(rule.pattern)) {
-				if rule.code == contract.Runtime {
+				if rule.code == contract.Runtime || rule.code == CodeNoTrashFolder && req.HomeFallback {
 					break
 				}
-				return &PathError{Code: rule.code, Path: path}
+				return &PathError{Code: rule.code, Path: req.Path}
 			}
 		}
 	}

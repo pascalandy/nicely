@@ -26,6 +26,13 @@ func TestRefusalsBeforeTheMove(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.Chmod(readOnly, 0o700) })
+	data := os.Getenv("XDG_DATA_HOME")
+	for _, path := range []string{filepath.Join(data, "Trash/info"), filepath.Join(data, "Trash/files"), filepath.Join(dir, ".Trash-1000/info")} {
+		if err := os.MkdirAll(path, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	record := write(t, filepath.Join(data, "Trash/info/a.trashinfo"), "a")
 	usage := contract.ExitUsage
 	for _, tc := range []struct {
 		name, path string
@@ -44,6 +51,12 @@ func TestRefusalsBeforeTheMove(t *testing.T) {
 		{"root", "/", nil, client.CodeProtectedPath},
 		{"holds the home", filepath.Dir(dir), nil, client.CodeProtectedPath},
 		{"home", os.Getenv("HOME"), nil, client.CodeProtectedPath},
+		{"holds the trash", data, nil, client.CodeProtectedPath},
+		{"home trash", filepath.Join(data, "Trash"), nil, client.CodeProtectedPath},
+		{"records of the trash", filepath.Join(data, "Trash/info"), nil, client.CodeProtectedPath},
+		{"file in the trash", record, nil, client.CodeProtectedPath},
+		{"trash of a volume", filepath.Join(dir, ".Trash-1000"), nil, client.CodeProtectedPath},
+		{"in the trash of a volume", filepath.Join(dir, ".Trash-1000/info"), nil, client.CodeProtectedPath},
 		{"read-only parent", inside, nil, client.CodePermissionDenied},
 		{"read-only folder", readOnly, nil, client.CodePermissionDenied},
 	} {
@@ -54,6 +67,31 @@ func TestRefusalsBeforeTheMove(t *testing.T) {
 			call := put(t, tc.path, append(tc.flags, "force")...)
 			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.code, Exit: usage}, dir)
 		})
+	}
+}
+
+func TestBlockedTrash(t *testing.T) {
+	dir := fake(t, "exit 9")
+	info := filepath.Join(os.Getenv("XDG_DATA_HOME"), "Trash/info")
+	if err := os.MkdirAll(info, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(info, 0o500); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(info, 0o700) })
+	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force")
+	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: client.CodePermissionDenied, Exit: contract.ExitUsage}, dir)
+	if out := handlePut(t.Context(), call); !strings.Contains(out.Errors[0].Message, "Trash/info") {
+		t.Fatalf("%+v", out)
+	}
+}
+
+func TestFailedFallback(t *testing.T) {
+	dir := fake(t, `echo "trash-put:  because trash dir and file to be trashed are not in the same volume, x" >&2; exit 74`)
+	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force", "home-fallback")
+	if v := registry(t).Decide(handlePut(t.Context(), call)); v.Lead != contract.Runtime {
+		t.Fatalf("got %+v", v)
 	}
 }
 

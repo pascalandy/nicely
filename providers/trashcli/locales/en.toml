@@ -70,19 +70,19 @@ other = "Permission denied for {{.Path}}. Nothing moved."
 
 ["trashcli.hint.permission_denied"]
 description = "Hint for a path that cannot move"
-other = "Get write access to the parent folder, and to the folder itself when you move a folder."
+other = "Get write access to the parent folder, and to the folder itself. When the path is a trash folder, it must accept new files."
 
 ["trashcli.error.protected_path"]
 description = "Error for a path that must stay"
-other = "{{.Path}} is a mount point, or it holds your home folder or your trash. Nothing moved."
+other = "{{.Path}} is a mount point, lies in a trash folder, or holds your home folder or your trash. Nothing moved."
 
 ["trashcli.hint.protected_path"]
 description = "Hint for a path that must stay"
-other = "Pass a file or a folder inside it."
+other = "Pass a file or a folder that is no mount point and is outside each trash."
 
 ["trashcli.error.no_trash_folder"]
 description = "Error when the volume of the file has no usable trash"
-other = "The volume of {{.Path}} has no usable trash folder. Nothing moved."
+other = "{{.Path}} has no usable trash folder on its own volume. Nothing moved."
 
 ["trashcli.hint.no_trash_folder"]
 description = "Hint when the volume has no usable trash"

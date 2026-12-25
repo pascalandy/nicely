@@ -48,7 +48,7 @@ func mapError(call provider.Call, path string, err error) contract.Outcome {
 	var refused *client.PathError
 	if errors.As(err, &refused) {
 		if name, ok := pathMessages[refused.Code]; ok {
-			return provider.Fail(call, refused.Code, "trashcli.error."+name, "trashcli.hint."+name, shown)
+			return provider.Fail(call, refused.Code, "trashcli.error."+name, "trashcli.hint."+name, fields{"Path": provider.Display(refused.Path)})
 		}
 	}
 	var usage *client.UsageError

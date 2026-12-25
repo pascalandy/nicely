@@ -26,7 +26,11 @@ const (
 )
 
 // Client runs trash-put through sdk/wrap.
-type Client struct{ Manifest []byte }
+type Client struct {
+	Manifest []byte
+	// Limit replaces moveLimit when it is not zero.
+	Limit time.Duration
+}
 
 // Request selects the item and how a missing item or trash folder counts.
 type Request struct {
@@ -44,7 +48,7 @@ func (c Client) Prepare(ctx context.Context, call provider.Call, req Request) (*
 	if _, problem := wrap.Check(ctx, call, wrap.Program{Name: "trash-put", Manifest: c.Manifest}); problem != nil {
 		return nil, &WrapOutcomeError{Outcome: *problem}
 	}
-	target, err := inspect(req.Path)
+	target, err := inspect(req.Path, req.HomeFallback)
 	var path *PathError
 	if errors.As(err, &path) && path.Code == CodeFileNotFound && req.IgnoreMissing {
 		return nil, nil
@@ -73,6 +77,9 @@ func (c Client) Put(ctx context.Context, call provider.Call, req Request, target
 		},
 		Timeout: moveLimit,
 	}
+	if c.Limit != 0 {
+		program.Timeout = c.Limit
+	}
 	if req.HomeFallback {
 		program.Args = append([]string{"--home-fallback"}, program.Args...)
 		program.Env["TRASH_ENABLE_HOME_FALLBACK"] = "1"
@@ -83,7 +90,7 @@ func (c Client) Put(ctx context.Context, call provider.Call, req Request, target
 		return Trashed{}, &WrapOutcomeError{Outcome: *problem}
 	}
 	if ended.Exit != 0 {
-		return Trashed{}, mapFailure(req.Path, target.Operand, ended.Exit, ended.Stderr)
+		return Trashed{}, mapFailure(req, target.Operand, ended.Exit, ended.Stderr)
 	}
 	trashed, err := parseTrashed(target.Operand, ended.Stderr)
 	if err == nil {

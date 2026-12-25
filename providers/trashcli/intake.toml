@@ -45,6 +45,20 @@ read = "the runs under failed moves, and try_trash"
 
 [[facts]]
 kind = "sourced"
+statement = "Bind mount: a bind mount has the device of its source, so trash-put does not see it. A move of the mount point copies the content, then empties the source, and leaves no record. A folder inside it is copied too, and can stay half removed. The provider reads the mount of each path with statx, and refuses both."
+source = "sources/trash-put-review-runs.txt"
+revision = "0.24.5.26"
+read = "the runs on bind and on bind/in"
+
+[[facts]]
+kind = "sourced"
+statement = "Trash in the trash: trash-put accepts the info folder of the trash itself. Every record then moves away, and no file can be restored. The provider refuses each path in a trash folder."
+source = "sources/trash-put-review-runs.txt"
+revision = "0.24.5.26"
+read = "the run on Trash/info"
+
+[[facts]]
+kind = "sourced"
 statement = "Wrong file: trash-put removes .. from the text of a path. When .. follows a link, it trashes another file than the path names. The provider resolves the parent folder first, and passes an absolute path."
 source = "sources/trash-put-runs.txt"
 revision = "0.24.5.26"

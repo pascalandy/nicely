@@ -25,4 +25,4 @@ Use `ncly trashcli put` when the user wants a file or a folder gone but recovera
 
 - `TRASHCLI_PERMISSION_DENIED` and `TRASHCLI_PROTECTED_PATH` come before any effect. Never work around them with `rm`
 - After `RUNTIME`, check that the file is still in its place before you repeat the call. A copy without a record can stay in the `files` folder of the trash
-- A call stops after 30 seconds, because trash-put never ends when the trash refuses a new record, such as on a full disk
+- A call stops after 30 seconds, because trash-put never ends on a full disk. `--home-fallback` gets more time for a large file

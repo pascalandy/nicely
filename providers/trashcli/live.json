@@ -204,6 +204,26 @@
               }
             }
           }
+        },
+        {
+          "Job": "put",
+          "ID": "put-trash-folder",
+          "Args": [
+            "put",
+            ".Trash-1000",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRASHCLI_PROTECTED_PATH",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
         }
       ]
     }

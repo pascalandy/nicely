@@ -33,7 +33,7 @@ func (t Target) Kind() string {
 
 // inspect refuses each path whose move could fail. After a failed rename, trash-put copies
 // the item and then removes the source, so a late refusal can lose the content of a folder.
-func inspect(path string) (Target, error) {
+func inspect(path string, homeFallback bool) (Target, error) {
 	if path == "" || !utf8.ValidString(path) {
 		return Target{}, &UsageError{Hint: "path", Path: path}
 	}
@@ -66,13 +66,23 @@ func inspect(path string) (Target, error) {
 			return Target{}, &UsageError{Hint: "path", Path: path}
 		}
 	}
-	if err := target.movable(parent); err != nil {
-		if errors.Is(err, errProtected) {
-			return Target{}, &PathError{Code: CodeProtectedPath, Path: path}
-		}
+	err = target.movable(parent)
+	if err == nil {
+		err = target.checkTrash(parent, homeFallback)
+	}
+	var blocked *blockedError
+	switch {
+	case err == nil:
+		return target, nil
+	case errors.Is(err, errProtected):
+		return Target{}, &PathError{Code: CodeProtectedPath, Path: path}
+	case errors.Is(err, errNoTrash):
+		return Target{}, &PathError{Code: CodeNoTrashFolder, Path: path}
+	case errors.As(err, &blocked):
+		return Target{}, &PathError{Code: CodePermissionDenied, Path: blocked.path}
+	default:
 		return Target{}, &PathError{Code: CodePermissionDenied, Path: path}
 	}
-	return target, nil
 }
 
 func pathProblem(path string, err error) error {
@@ -86,12 +96,13 @@ func pathProblem(path string, err error) error {
 	}
 }
 
-var errProtected = errors.New("protected path")
-
 // The write and search bits of access(2).
 const writeSearch = 0x2 | 0x1
 
 func (t Target) movable(parent string) error {
+	if inTrash(t.Operand) {
+		return errProtected
+	}
 	folder, err := os.Stat(parent)
 	if err != nil {
 		return err
