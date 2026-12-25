@@ -62,9 +62,6 @@ func (c Client) Plot(ctx context.Context, call provider.Call, q Query, t Target)
 }
 
 func (c Client) query(ctx context.Context, call provider.Call, q Query, t Target, f format) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	args, err := q.args(f.args...)
 	if err != nil {
 		return Written{}, err
@@ -95,9 +92,6 @@ func (c Client) Dump(ctx context.Context, call provider.Call, input, name string
 
 // Extract writes the raw bytes of one tag, such as an embedded preview image.
 func (c Client) Extract(ctx context.Context, call provider.Call, input, tag string, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	arg, err := readArg(tag)
 	if err != nil || strings.ContainsAny(tag, "*?") || strings.HasSuffix(strings.ToLower(tag), ":all") || strings.EqualFold(tag, "all") {
 		return Written{}, tagInvalid(tag)

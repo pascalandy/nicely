@@ -35,9 +35,6 @@ type job struct {
 
 // write runs one job on a private link of the input, checks the result, and publishes it.
 func (c Client) write(ctx context.Context, call provider.Call, j job, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	inputs := append([]string{j.input}, j.also...)
 	for _, path := range inputs {
 		if err := checkInput(path); err != nil {

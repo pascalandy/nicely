@@ -21,9 +21,6 @@ var listArgs = map[string]string{
 // List returns the names that this ExifTool knows. A group narrows the tags, and a
 // family from 0 to 8 chooses the kind of groups.
 func (c Client) List(ctx context.Context, call provider.Call, kind, group, family string) ([]string, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return nil, err
-	}
 	option, known := listArgs[kind]
 	switch {
 	case !known:
@@ -78,9 +75,6 @@ func parseList(kind, out string) ([]string, error) {
 
 // Database writes the details of each tag as XML, or the known places as CSV.
 func (c Client) Database(ctx context.Context, call provider.Call, kind string, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	args, verify := []string{"-listx"}, verifyXML
 	switch kind {
 	case "tags":

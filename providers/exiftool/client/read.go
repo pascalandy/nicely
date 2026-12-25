@@ -89,9 +89,6 @@ func (q Query) name() string { return strings.Join(q.Inputs, ", ") }
 
 // Read returns the metadata of each file.
 func (c Client) Read(ctx context.Context, call provider.Call, q Query) ([]File, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return nil, err
-	}
 	args, err := q.args("-j", "-G1")
 	if err != nil {
 		return nil, err
@@ -137,9 +134,6 @@ func (c Client) records(ctx context.Context, call provider.Call, input string, a
 
 // Format fills a template with the tags of each file, one line per line of the template.
 func (c Client) Format(ctx context.Context, call provider.Call, template string, q Query) ([]string, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return nil, err
-	}
 	if strings.TrimSpace(template) == "" || strings.ContainsRune(template, 0) || braceCode.MatchString(template) {
 		return nil, usage("template", template)
 	}
@@ -172,9 +166,6 @@ var differenceForm = regexp.MustCompile(`^([<>]) (?:\[([^\]]+)\] +(\S+)|) *: (.*
 // Compare lists the tags that differ between two files. Without tags, it leaves out
 // the group System, which holds the name and the dates of each file.
 func (c Client) Compare(ctx context.Context, call provider.Call, left, right string, tags []string) ([]Difference, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return nil, err
-	}
 	args, err := readArgs(tags)
 	if err != nil {
 		return nil, err

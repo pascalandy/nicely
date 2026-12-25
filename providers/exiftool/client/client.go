@@ -49,14 +49,8 @@ func (c Client) program(input string, args []string) wrap.Program {
 	}
 }
 
-func (c Client) ready(ctx context.Context, call provider.Call) error {
-	if _, problem := wrap.Check(ctx, call, c.program("", nil)); problem != nil {
-		return &WrapOutcomeError{Outcome: *problem}
-	}
-	return nil
-}
-
-// exec runs one call, and leaves the exit of ExifTool to its caller.
+// exec runs one call, and leaves the exit of ExifTool to its caller. It checks the program
+// first. A dry run also makes its result here, so it misses no missing program.
 func (c Client) exec(ctx context.Context, call provider.Call, input string, args ...string) (wrap.Ended, error) {
 	ended, problem := wrap.Exec(ctx, call, c.program(input, args))
 	if problem != nil {

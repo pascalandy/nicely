@@ -36,9 +36,6 @@ func (c Client) Create(ctx context.Context, call provider.Call, assign []string,
 }
 
 func (c Client) create(ctx context.Context, call provider.Call, j job, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	var inputs []string
 	if j.input != "" {
 		inputs = []string{j.input}
@@ -75,9 +72,6 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 
 // Rename copies a file into a folder, under a name made from one of its dates.
 func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, tag, layout string, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	if err := checkWriteTag(tag); err != nil {
 		return Written{}, err
 	}
@@ -136,9 +130,6 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 // Restore writes the original that ExifTool kept beside an edited file as FILE_original.
 // It works on private copies, so the edited file and its backup stay.
 func (c Client) Restore(ctx context.Context, call provider.Call, input string, t Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
-		return Written{}, err
-	}
 	backup := input + "_original"
 	for _, path := range []string{input, backup} {
 		if err := checkInput(path); err != nil {

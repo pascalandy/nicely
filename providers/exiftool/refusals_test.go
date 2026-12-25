@@ -102,7 +102,10 @@ func TestMissingProgramInBothModes(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	dir := t.TempDir()
 	photo := write(t, filepath.Join(dir, "photo.jpg"), "photo")
-	for path, args := range map[string][]string{"read": {photo}, "strip": {photo, filepath.Join(dir, "out.jpg")}, "list": nil} {
+	for path, args := range map[string][]string{
+		"read": {photo}, "strip": {photo, filepath.Join(dir, "out.jpg")}, "list": nil,
+		"rename": {photo, dir}, "sidecar": {photo, filepath.Join(dir, "out.xmp")}, "database": {filepath.Join(dir, "out.xml")}, "dump": {photo, filepath.Join(dir, "out.html")},
+	} {
 		call := provider.Call{Path: "exiftool " + path, Args: args, Printer: testPrinter(t)}
 		refuses(t, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
 	}
