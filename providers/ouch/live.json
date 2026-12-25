@@ -795,7 +795,7 @@
      "Expected": {
       "Exit": 0,
       "Fields": {
-       "files": 43,
+       "files": 47,
        "folders": 1,
        "skipped": 0
       },
@@ -819,7 +819,7 @@
      "Expected": {
       "Exit": 0,
       "Fields": {
-       "files": 41,
+       "files": 45,
        "folders": 1,
        "skipped": 2
       },
@@ -843,7 +843,7 @@
      "Expected": {
       "Exit": 0,
       "Fields": {
-       "files": 42,
+       "files": 46,
        "folders": 1,
        "skipped": 1
       },
