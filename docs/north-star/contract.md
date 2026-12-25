@@ -40,6 +40,7 @@ Each part is one file, in reading order.
   - [Commands that core calls](contract/commands-that-core-calls.md)
   - [Completion values](contract/completion-values.md)
   - [Status command](contract/status-command.md)
+  - [Required programs](contract/required-programs.md)
   - [Answer check](contract/answer-check.md)
   - [SDK](contract/sdk.md)
     - [Wrapped programs](contract/wrap.md)
