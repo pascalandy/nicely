@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"os"
 	"strconv"
 	"strings"
 
@@ -11,15 +12,26 @@ import (
 
 // rewrite runs one mutool command that reads PDFs and writes one PDF.
 func (c Client) rewrite(ctx context.Context, call provider.Call, inputs []string, to Target, plan func(session, []Document) (int, error), args func(stage string) []string) (Written, error) {
-	return c.write(ctx, call, to, job{
+	return c.write(ctx, call, to, rewriting(inputs, plan, args))
+}
+
+func rewriting(inputs []string, plan func(session, []Document) (int, error), args func(stage string) []string) job {
+	return job{
 		inputs: inputs, format: "pdf", need: session.readPDF, plan: plan, verify: rewrittenPDF,
 		make: func(s session, _ []Document, stage string, w *Written) error {
-			if _, err := s.run(inputs[0], args(stage)...); err != nil {
+			// Some commands take an output name without .pdf for a page range.
+			named := stage + ".pdf"
+			ended, err := s.run(inputs[0], args(named)...)
+			if err != nil {
 				return err
 			}
-			return s.reopen(stage, w)
+			w.Repaired = w.Repaired || strings.Contains(string(ended.Stderr), repairNote)
+			if err := s.reopen(named, w); err != nil {
+				return err
+			}
+			return os.Rename(named, stage)
 		},
-	})
+	}
 }
 
 // CleanOptions tunes a rewrite. Garbage is the number of -g flags.
@@ -31,7 +43,7 @@ type CleanOptions struct {
 
 // Clean rewrites or repairs a PDF, with all pages or some of them.
 func (c Client) Clean(ctx context.Context, call provider.Call, input string, to Target, o CleanOptions) (Written, error) {
-	return c.rewrite(ctx, call, []string{input}, to, selected(o.Pages), func(stage string) []string {
+	j := rewriting([]string{input}, selected(o.Pages), func(stage string) []string {
 		args := []string{"clean"}
 		if o.Garbage > 0 {
 			args = append(args, "-"+strings.Repeat("g", o.Garbage))
@@ -43,6 +55,8 @@ func (c Client) Clean(ctx context.Context, call provider.Call, input string, to 
 		}
 		return append(append(args, fileArg(input), stage), pageArgs(o.Pages)...)
 	})
+	j.repairs = true
+	return c.write(ctx, call, to, j)
 }
 
 // Merge joins the pages of several PDFs in order.
@@ -106,10 +120,17 @@ func (c Client) Create(ctx context.Context, call provider.Call, pages []string, 
 			for _, path := range pages {
 				args = append(args, fileArg(path))
 			}
-			if _, err := s.run(pages[0], args...); err != nil {
-				return err
+			_, err := s.run(pages[0], args...)
+			if err == nil {
+				return s.reopen(stage, w)
 			}
-			return s.reopen(stage, w)
+			// The error names no page file, so each one runs alone until one fails.
+			for _, path := range pages {
+				if _, alone := s.run(path, "create", "-o", stage, fileArg(path)); alone != nil {
+					return alone
+				}
+			}
+			return err
 		},
 	})
 }

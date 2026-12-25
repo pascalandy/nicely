@@ -55,7 +55,7 @@ func (c Client) ListResources(ctx context.Context, call provider.Call, input, pa
 	if _, err := countPages(pages, d); err != nil {
 		return nil, err
 	}
-	ended, err := s.run(input, append([]string{"info", fileArg(input)}, pageArgs(pages)...)...)
+	ended, err := s.run(input, append([]string{"info", fileArg(input)}, pageArgs(risingPages(pages))...)...)
 	if err != nil {
 		return nil, err
 	}
@@ -86,7 +86,7 @@ func parseResources(text string) ([]Resource, error) {
 		object, _ := strconv.Atoi(row[3])
 		list = append(list, Resource{kind, page, object, row[2]})
 	}
-	if heads == 0 || left != 0 {
+	if heads == 0 && !strings.Contains(text, "\nPages: ") || left != 0 {
 		return nil, drifted("info")
 	}
 	return list, nil
@@ -118,7 +118,7 @@ func (c Client) Search(ctx context.Context, call provider.Call, pattern, input s
 	if err != nil {
 		return nil, err
 	}
-	if err := diagnose(input, string(ended.Stderr)); err != nil {
+	if err := s.diagnose(input, string(ended.Stderr)); err != nil {
 		return nil, err
 	}
 	if ended.Exit == 1 && len(ended.Stdout) == 0 && len(ended.Stderr) == 0 {

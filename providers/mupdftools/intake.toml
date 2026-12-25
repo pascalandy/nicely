@@ -185,3 +185,14 @@ result = "exit 0; the text of the PDF is 'Hello EPUB'"
 [[experiments]]
 command = "ncly mupdftools clean broken.pdf r.pdf"
 result = "exit 0; a PDF with a wrong startxref opens again with 2 pages"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: mutool repairs a cut PDF, pads a truncated image, and skips a zlib error with exit 0, and the text or the picture can then be wrong. Only stderr tells it. The provider refuses such an input, and only clean accepts a PDF that needs a repair."
+source = "sources/mutool-damage.txt"
+revision = "1.28.7"
+read = "E-BROKEN-DATA"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: bake --keep-forms, draw-svg --page, read-scan --pages and --resolution, and trace-pages --pages have no coverage row, because the selection was frozen without them. live.json uses each of these flags and compares the output with mutool."

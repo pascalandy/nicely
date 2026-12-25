@@ -9,7 +9,7 @@ The commands run `mutool` 1.28.7 or newer from MuPDF. It is a local program with
 Install it with `brew install mupdf-tools` on macOS, or `sudo pacman -S mupdf-tools` on Arch.
 
 No command changes its input. A command that writes makes one file, and asks before it replaces one.
-Run it with `--dry-run` first.
+Run it with `--dry-run` first. The dry run makes and checks the whole result, but saves nothing. Only `run-script` does not run then.
 
 ## See and convert
 
@@ -21,7 +21,7 @@ Run it with `--dry-run` first.
 
 ## Change a PDF
 
-- `clean` repairs a damaged PDF, keeps some pages, or makes the file smaller
+- `clean` keeps some pages, or makes the file smaller. It also repairs a cut PDF, and `repaired` then warns that pages or text can be lost
 - `merge` joins PDFs, `split-poster` cuts pages into tiles, and `recolor` changes the colors
 - `trim` removes content outside a box for good, but keeps an element that lies partly inside
 - `bake` fixes annotations and form fields in the page, so nobody can edit them
@@ -42,4 +42,6 @@ Run it with `--dry-run` first.
 - `fingerprint-pages` finds color pages, and compares two renders by checksum
 
 `run-script` runs MuPDF JavaScript. Such a script can read and write any file of the user, so run only a script that the user trusts.
+`MUPDFTOOLS_DAMAGED` means a cut PDF: ask for a complete copy, because MuPDF can give wrong text after a silent repair.
+Commands that change a PDF copy its pages without reading each image, so broken image data stays in the result.
 `MUPDFTOOLS_PASSWORD_REQUIRED` means a locked PDF: use `decrypt` first.

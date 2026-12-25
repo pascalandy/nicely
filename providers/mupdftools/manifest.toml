@@ -16,6 +16,11 @@ code = "MUPDFTOOLS_PERMISSION_DENIED"
 exit = 2
 
 [[errors]]
+code = "MUPDFTOOLS_DAMAGED"
+exit = 2
+commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools list-pages", "mupdftools list-resources", "mupdftools list-layers", "mupdftools search", "mupdftools show-object", "mupdftools show-part", "mupdftools check-signatures", "mupdftools fingerprint-pages"]
+
+[[errors]]
 code = "MUPDFTOOLS_INPUT_INVALID"
 exit = 2
 commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools create", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools list-pages", "mupdftools list-resources", "mupdftools list-layers", "mupdftools search", "mupdftools show-object", "mupdftools show-part", "mupdftools check-signatures", "mupdftools fingerprint-pages"]
@@ -34,7 +39,6 @@ commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract
 code = "MUPDFTOOLS_PASSWORD_WRONG"
 exit = 2
 commands = ["mupdftools decrypt"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_NOT_ENCRYPTED"
@@ -60,7 +64,6 @@ commands = ["mupdftools search"]
 code = "MUPDFTOOLS_BOX_MISSING"
 exit = 2
 commands = ["mupdftools trim"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_SIGNATURE_MISSING"
@@ -71,19 +74,16 @@ commands = ["mupdftools sign", "mupdftools clear-signatures", "mupdftools check-
 code = "MUPDFTOOLS_CERTIFICATE_INVALID"
 exit = 2
 commands = ["mupdftools sign"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_EMPTY_OUTPUT"
 exit = 2
 commands = ["mupdftools extract-text", "mupdftools read-scan"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_LANGUAGE_MISSING"
 exit = 78
 commands = ["mupdftools read-scan"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_SCRIPT_FAILED"
@@ -95,7 +95,6 @@ modes = ["run"]
 code = "MUPDFTOOLS_OUTPUT_INVALID"
 exit = 1
 commands = ["mupdftools render-page", "mupdftools draw-svg", "mupdftools extract-text", "mupdftools read-scan", "mupdftools convert", "mupdftools trace-pages", "mupdftools audit-size", "mupdftools clean", "mupdftools merge", "mupdftools bake", "mupdftools split-poster", "mupdftools recolor", "mupdftools trim", "mupdftools create", "mupdftools encrypt", "mupdftools decrypt", "mupdftools sign", "mupdftools clear-signatures", "mupdftools extract-resource", "mupdftools extract-stream", "mupdftools run-script"]
-modes = ["run"]
 
 [[errors]]
 code = "MUPDFTOOLS_OUTPUT_CONFLICT"
@@ -444,24 +443,26 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "bytes_written"]
+required = ["inputs", "output", "format", "pages", "repaired", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
+repaired = { type = "boolean" }
 bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "output", "format", "pages", "repaired", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
+repaired = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -750,24 +751,26 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "bytes_written"]
+required = ["inputs", "output", "format", "pages", "encryption", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
+encryption = { type = "string" }
 bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "output", "format", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "output", "format", "pages", "encryption", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
 output = { type = "string" }
 format = { type = "string" }
 pages = { type = "integer", minimum = 0 }
+encryption = { type = "string" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

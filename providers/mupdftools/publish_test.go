@@ -53,6 +53,25 @@ func TestPublishesOneFile(t *testing.T) {
 	}
 }
 
+// TestRepair reads a damaged PDF. The answer tells it in both modes, and a script never runs in a dry run.
+func TestRepair(t *testing.T) {
+	dir := t.TempDir()
+	doc := write(t, dir, "doc.pdf", "%PDF-1.7")
+	for _, dry := range []string{"true", "false"} {
+		fakeTool(t, probeCut, "")
+		got := run(t, "mupdftools clean", []string{doc, filepath.Join(dir, "out.pdf")}, map[string]string{"dry-run": dry})
+		if len(got.Errors) != 1 || got.Errors[0].Code != client.CodeOutputInvalid {
+			t.Fatalf("a result that still needs a repair = %+v", got)
+		}
+	}
+	marker := filepath.Join(dir, "ran")
+	fakeTool(t, probeOK, ": > '"+marker+"'")
+	got := run(t, "mupdftools run-script", []string{doc, filepath.Join(dir, "out.txt")}, map[string]string{"dry-run": "true"})
+	if _, err := os.Stat(marker); len(got.Errors) != 0 || err == nil {
+		t.Fatalf("the dry run of a script = %+v, %v", got, err)
+	}
+}
+
 func TestCompetingWriters(t *testing.T) {
 	for _, tc := range []struct {
 		name  string

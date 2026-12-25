@@ -53,3 +53,17 @@ func pageArgs(selection string) []string {
 	}
 	return []string{selection}
 }
+
+// risingPages turns each falling range around, because mutool info skips it without a word.
+func risingPages(selection string) string {
+	parts := strings.Split(selection, ",")
+	for i, part := range parts {
+		first, last, ranged := strings.Cut(part, "-")
+		a, _ := strconv.Atoi(first)
+		b, _ := strconv.Atoi(last)
+		if ranged && last != "N" && (first == "N" || a > b) {
+			parts[i] = last + "-" + first
+		}
+	}
+	return strings.Join(parts, ",")
+}
