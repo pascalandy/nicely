@@ -10,8 +10,10 @@ flags = ["--viz", "spectrogram", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:24"
 
 [[jobs]]
 id = "mel"
@@ -20,8 +22,10 @@ flags = ["--viz", "mel", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:59"
 
 [[jobs]]
 id = "chroma"
@@ -30,8 +34,10 @@ flags = ["--viz", "chroma", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:94"
 
 [[jobs]]
 id = "hpss"
@@ -40,8 +46,10 @@ flags = ["--viz", "hpss", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:129"
 
 [[jobs]]
 id = "selfsim"
@@ -50,8 +58,10 @@ flags = ["--viz", "selfsim", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:164"
 
 [[jobs]]
 id = "loudness"
@@ -60,8 +70,10 @@ flags = ["--viz", "loudness", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:199"
 
 [[jobs]]
 id = "tempogram"
@@ -70,8 +82,10 @@ flags = ["--viz", "tempogram", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:234"
 
 [[jobs]]
 id = "mfcc"
@@ -80,8 +94,10 @@ flags = ["--viz", "mfcc", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:269"
 
 [[jobs]]
 id = "flux"
@@ -90,8 +106,10 @@ flags = ["--viz", "flux", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:304"
 
 [[jobs]]
 id = "grid"
@@ -100,8 +118,10 @@ flags = ["--viz", "mel,chroma", "-o"]
 class = "command"
 wave = 1
 command = "songsee draw"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "0.1.6"
+evidence = "providers/songsee/live.json:339"
 
 [[jobs]]
 id = "show-help"
