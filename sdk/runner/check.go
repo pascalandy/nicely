@@ -78,9 +78,9 @@ func CheckProgram(ctx context.Context, name string, r contract.Requirement, env 
 		if err != nil {
 			return ProgramCheck{}, err
 		}
-		c.Version = versionIn(string(stdout.Bytes()))
+		c.Version = versionIn(string(stdout.Bytes()), name)
 		if c.Version == "" {
-			c.Version = versionIn(string(stderr.Bytes()))
+			c.Version = versionIn(string(stderr.Bytes()), name)
 		}
 		switch {
 		case result.TimedOut || result.Signal != nil:
@@ -135,7 +135,15 @@ func isExecutable(path string) bool {
 // such as 6.1.1 in "ffmpeg version 6.1.1-3ubuntu5".
 var versionPattern = regexp.MustCompile(`[0-9]+(\.[0-9]+)+`)
 
-func versionIn(text string) string { return versionPattern.FindString(text) }
+// versionIn reads the first version of a text.
+// A program that stands in for Ispell names the version of Ispell first, as in "Ispell Version 3.2.06 (but really Hunspell 1.7.6)".
+// The text after its own name counts there.
+func versionIn(text, name string) string {
+	if at := regexp.MustCompile(`(?i)\(but really ` + regexp.QuoteMeta(name) + ` `).FindStringIndex(text); at != nil {
+		text = text[at[1]:]
+	}
+	return versionPattern.FindString(text)
+}
 
 // olderThan compares two versions number by number, where a missing number
 // counts as 0, so 3.12 meets 3.12.0. A number of any length compares by its

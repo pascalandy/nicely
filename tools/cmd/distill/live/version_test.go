@@ -52,6 +52,10 @@ func TestVersionProbe(t *testing.T) {
 		"jq-1.8.2-rc1":                                          "1.8.2-rc1",
 		"libjq-1.8.2":                                           "",
 		"other-1.8.2":                                           "",
+		"Ispell Version 3.2.06 (but really JQ 1.7.6)":           "1.7.6",
+		"Ispell 3.2.06 (but really jq version 1.7.6-rc1)":       "1.7.6-rc1",
+		"Ispell 3.2.06 (but really other 1.7.6)":                "3.2.06",
+		"jq version 1.8.2\nCopyright 2026 jq.\n2.1 is a format": "1.8.2",
 	} {
 		if got := versionIn(text, "jq"); got != want {
 			t.Errorf("%q: got %q, want %q", text, got, want)
@@ -68,6 +72,8 @@ func TestCheckVersion(t *testing.T) {
 		"stderr":     "echo 'tool 1.2.3' >&2",
 		"named":      "echo 'tool-1.2.3'",
 		"sentence":   "echo 'tool 1.2.3.'",
+		"ispell":     "echo '@(#) International Ispell Version 3.2.06 (but really Tool 1.2.3)'",
+		"ispell-rc":  "echo '@(#) International Ispell Version 1.2.3 (but really Tool 1.2.3-rc1)'",
 		"two-dots":   "echo 'tool 1.2.3..'",
 		"rc-dot":     "echo 'tool 1.2.3-rc1.'",
 		"named-rc":   "echo 'tool-1.2.3-rc1'",
@@ -85,7 +91,7 @@ func TestCheckVersion(t *testing.T) {
 		put(t, program, "#!/bin/sh\n"+script+"\n")
 		must(t, os.Chmod(program, 0o700))
 		err = checkVersion(t.Context(), w, b, stage, program)
-		if accepted := slices.Contains([]string{"same", "stderr", "named", "sentence"}, name); (err == nil) != accepted {
+		if accepted := slices.Contains([]string{"same", "stderr", "named", "sentence", "ispell"}, name); (err == nil) != accepted {
 			t.Errorf("%s: %v", name, err)
 		}
 	}

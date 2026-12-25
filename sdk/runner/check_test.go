@@ -21,3 +21,17 @@ func TestOlderThanComparesNumberByNumber(t *testing.T) {
 		}
 	}
 }
+
+func TestVersionIn(t *testing.T) {
+	for text, want := range map[string]string{
+		"@(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)": "1.7.6",
+		"Ispell 3.2.06 (but really hunspell version 1.7.6-rc1)":                "1.7.6",
+		"Ispell 3.2.06 (but really Aspell 0.60.8.1)":                           "3.2.06",
+		"hunspell version 1.7.6\ncompatible with hunspell 1.6":                 "1.7.6",
+		"hunspell 7": "",
+	} {
+		if got := versionIn(text, "hunspell"); got != want {
+			t.Errorf("%q: got %q, want %q", text, got, want)
+		}
+	}
+}

@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -40,10 +41,15 @@ func probeOf(manifest []byte, executable string) (string, error) {
 }
 
 // versionIn returns the first word that starts with two numbers joined by a dot.
+// A program that stands in for Ispell names the version of Ispell first, as in "Ispell Version 3.2.06 (but really Hunspell 1.7.6)".
+// The text after its own name counts there.
 // It accepts a leading v/V, such as v1.6.0, and the name of the approved program, such as jq-1.8.2.
 // One dot that ends a sentence is no part of it, such as in "potrace 1.16. Copyright".
 // The rest of the word is the version, so 1.2.3-rc1 never passes for 1.2.3.
 func versionIn(text, executable string) string {
+	if at := regexp.MustCompile(`(?i)\(but really ` + regexp.QuoteMeta(executable) + ` `).FindStringIndex(text); at != nil {
+		text = text[at[1]:]
+	}
 	for word := range strings.FieldsSeq(text) {
 		word = strings.Trim(strings.TrimSuffix(word, "."), "(),;:")
 		word = strings.TrimPrefix(word, executable+"-")

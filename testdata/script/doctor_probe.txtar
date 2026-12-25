@@ -1,7 +1,8 @@
 # Each installed provider is a component of doctor, which checks each program that its
 # manifest requires and does not mark conditional: it looks the program up in PATH, probes
 # the version that it declares, and names the install command of this machine's package
-# manager in a failed check. A conditional program, absent or too old, gets no check. Every
+# manager in a failed check. A conditional program, absent or too old, gets no check.
+# errtool stands in for Ispell, so its own version comes second. Every
 # stub that doctor must not start appends its name to $WORK/ran.
 chmod 755 bin/ncly-hello
 chmod 755 bin/ncly-extensions
@@ -161,7 +162,7 @@ echo "badtool 1.0"
 exit 1
 -- bin/errtool --
 #!/bin/sh
-echo "errtool version 2.1.4 (built today)" >&2
+echo '@(#) International Ispell Version 3.2.06 (but really Errtool 2.1.4)' >&2
 -- bin/hangtool --
 #!/bin/sh
 if [ "$HANG" = 1 ]; then
