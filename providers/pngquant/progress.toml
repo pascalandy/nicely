@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pngquant compress"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.0.3"
+evidence = "providers/pngquant/live.json:17"
 
 [[jobs]]
 id = "suffix"
