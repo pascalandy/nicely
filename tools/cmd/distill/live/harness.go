@@ -15,6 +15,7 @@ import (
  "fmt"
  "github.com/pascalandy/nicely/sdk/contract"
  "io/fs"
+ "maps"
  "os"
  "os/exec"
  "path"
@@ -28,7 +29,7 @@ type file struct { Exists bool; Prefix string ` + "`json:\",omitempty\"`" + `; S
 type outcome struct { Exit int; Code string; Fields map[string]any; Files map[string]file ` + "`json:\",omitempty\"`" + ` }
 type assertion struct { Job, ID string; Args []string; Expected outcome }
 type testCase struct { ID string; Skip bool; Assertions []assertion }
-type input struct { Tool, Executable, Target string; Env, Sandbox []string; Hashes, Fixtures, Commands map[string]string; Cases []testCase }
+type input struct { Tool, Executable, Target string; Env, Sandbox []string; Hashes, Fixtures, Commands, Models map[string]string; Timeout time.Duration; Cases []testCase }
 type observation struct { Job, ID string; Observed outcome; AuditSHA256 string }
 func sum(data []byte) string { return fmt.Sprintf("%x", sha256.Sum256(data)) }
 // declared returns the longest command that the manifest runs for these arguments.
@@ -69,9 +70,23 @@ func TestDistill(t *testing.T) {
     data, err := os.ReadFile(filepath.Join(in.Target, "fixtures", name)); if err != nil { t.Fatal(err) }
     if err := os.WriteFile(filepath.Join(dir, name), data, 0o600); err != nil { t.Fatal(err) }
    }
-   ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+   ctx, cancel := context.WithTimeout(t.Context(), in.Timeout)
    argv := append([]string{in.Executable}, a.Args...)
-   if len(in.Sandbox) > 0 { argv = slices.Concat(in.Sandbox, []string{"--bind", dir, dir, "--chdir", dir, "--"}, argv) }
+   // Each model covers an empty file of the folder, read-only. The command cannot write, move or remove it.
+   // Each folder above a model is a mount too. So the command can add a file there, but cannot move the folder away and fake the model.
+   var models []string
+   above := map[string]bool{}
+   for name, source := range in.Models {
+    place := filepath.Join(dir, name)
+    if err := os.MkdirAll(filepath.Dir(place), 0o700); err != nil { t.Fatal(err) }
+    if err := os.WriteFile(place, nil, 0o600); err != nil { t.Fatal(err) }
+    models = append(models, "--ro-bind", source, place)
+    for p := path.Dir(name); p != "."; p = path.Dir(p) { above[filepath.Join(dir, p)] = true }
+   }
+   var mounts []string
+   for _, p := range slices.Sorted(maps.Keys(above)) { mounts = append(mounts, "--bind", p, p) }
+   models = append(mounts, models...)
+   if len(in.Sandbox) > 0 { argv = slices.Concat(in.Sandbox, []string{"--bind", dir, dir}, models, []string{"--chdir", dir, "--"}, argv) }
    cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
    cmd.Dir, cmd.Env = dir, in.Env
    var stderr bytes.Buffer; cmd.Stderr = &stderr
@@ -107,15 +122,24 @@ func TestDistill(t *testing.T) {
     for p := path.Dir(path.Clean(name)); exists && p != "."; p = path.Dir(p) { folders[p] = true }
    }
    for name := range in.Fixtures { declare(name, true) }
+   for name := range in.Models { declare(name, true) }
    for name, want := range a.Expected.Files { declare(name, want.Exists) }
    // WalkDir follows no link, and a link is not a regular file. So no file below comes from another place.
    if err := filepath.WalkDir(dir, func(p string, e fs.DirEntry, err error) error {
     if err != nil { return err }
     name, err := filepath.Rel(dir, p); if err != nil { return err }
     _, fixture := in.Fixtures[name]; _, expected := a.Expected.Files[name]
+    if _, model := in.Models[name]; model && e.Type().IsRegular() {
+     info, err := e.Info()
+     if err == nil && info.Size() != 0 { err = errors.New("the place of a model changed") }
+     return err
+    }
     if e.IsDir() && !folders[name] || !e.IsDir() && (!e.Type().IsRegular() || !fixture && !expected) { return errors.New("undeclared entry in the assertion folder") }
     return nil
    }); err != nil { t.Fatal(err) }
+   for name := range in.Models {
+    if _, err := os.Lstat(filepath.Join(dir, name)); err != nil { t.Fatal("the place of a model changed") }
+   }
    state := func(name string, size int) file {
     if strings.HasSuffix(name, "/") {
      info, err := os.Lstat(filepath.Join(dir, name))

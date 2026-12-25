@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 // The fake provider changes folders by the name of its output, so each case shows one behavior.
@@ -81,7 +82,7 @@ func TestHarnessTree(t *testing.T) {
 				fixtures[name] = hash([]byte("fixture"))
 			}
 			a := Assertion{Job: "job", ID: test.id, Args: []string{"rewrite", "two.pdf", test.output, "--json"}, Expected: test.expected}
-			input, err := json.Marshal(harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Fixtures: fixtures, Commands: map[string]string{"job": "qpdf rewrite"}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}})
+			input, err := json.Marshal(harnessInput{Timeout: 30 * time.Second, Tool: "qpdf", Executable: provider, Target: dir, Fixtures: fixtures, Commands: map[string]string{"job": "qpdf rewrite"}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}})
 			must(t, err)
 			put(t, filepath.Join(dir, "input.json"), string(input))
 			put(t, filepath.Join(dir, "harness_test.go"), harness)

@@ -2,6 +2,7 @@
 package live
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -25,13 +26,17 @@ type Binding struct {
 
 // Plan describes work to execute. It cannot declare an observed result or successful test.
 // Public runs derive source and sidecars from the local checkout HEAD. Caller-prepared source is rejected.
-// The workspace gives Build, Go, Program, Programs and Filter. Programs maps a second program to its path. PinnedPlan reads Fixtures and Cases from the tested revision.
+// The workspace gives Build, Go, Program, Programs, ModelFiles and Filter. Programs maps a second program to its path.
+// ModelFiles maps a model to its path. PinnedPlan reads Fixtures, Models, Limits and Cases from the tested revision.
 type Plan struct {
 	Build               workspace.Build
 	Go, Program, Filter string
 	Programs            map[string]string
 	Fixtures            map[string][]byte
-	Cases               []Case
+	// Models maps a large read-only input to its SHA-256.
+	Models, ModelFiles map[string]string
+	Limits             Limits
+	Cases              []Case
 }
 
 type Case struct {
@@ -147,7 +152,10 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 			}
 		}
 	}
-	return checkFixtures(p.Fixtures)
+	if _, _, err := p.Limits.effective(); err != nil {
+		return err
+	}
+	return errors.Join(checkFixtures(p.Fixtures), checkModels(p.Models, p.Fixtures, p.Cases))
 }
 
 // trustedDirs are the only folders that hold a program of the system.

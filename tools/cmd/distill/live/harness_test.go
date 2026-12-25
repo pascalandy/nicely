@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestHarnessWireKeys(t *testing.T) {
@@ -36,7 +37,7 @@ fi
 		id := a.ID
 		target := filepath.Join(dir, id)
 		must(t, os.MkdirAll(filepath.Join(target, "fixtures"), 0o700))
-		input, err := json.Marshal(harnessInput{Tool: "qpdf", Executable: provider, Target: target, Cases: []Case{{ID: id, Assertions: []Assertion{a}}}})
+		input, err := json.Marshal(harnessInput{Timeout: 30 * time.Second, Tool: "qpdf", Executable: provider, Target: target, Cases: []Case{{ID: id, Assertions: []Assertion{a}}}})
 		must(t, err)
 		put(t, filepath.Join(dir, "input.json"), string(input))
 		cmd := exec.CommandContext(t.Context(), goPath, "test", "-json", "-count=1", filepath.Join(dir, "harness_test.go"))
@@ -131,7 +132,7 @@ func TestHarnessFiles(t *testing.T) {
 				put(t, filepath.Join(dir, "fixtures", name), "fixture")
 				fixtures[name] = hash([]byte("fixture"))
 			}
-			in := harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Fixtures: fixtures, Commands: commands, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
+			in := harnessInput{Timeout: 30 * time.Second, Tool: "qpdf", Executable: provider, Target: dir, Fixtures: fixtures, Commands: commands, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
 			input, err := json.Marshal(in)
 			must(t, err)
 			put(t, filepath.Join(dir, "input.json"), string(input))

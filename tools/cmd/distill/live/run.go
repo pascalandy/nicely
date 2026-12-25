@@ -14,6 +14,7 @@ import (
 	"reflect"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -23,6 +24,8 @@ type harnessInput struct {
 	Tool, Executable, Target   string
 	Env, Sandbox               []string
 	Hashes, Fixtures, Commands map[string]string
+	Models                     map[string]string // The path of each model, by its name in the assertion folder.
+	Timeout                    time.Duration
 	Cases                      []Case
 }
 
@@ -36,6 +39,14 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		return report, err
 	}
 	if err := sandboxReady(ctx); err != nil {
+		return report, err
+	}
+	models, err := modelFiles(p)
+	if err != nil {
+		return report, err
+	}
+	timeout, runTimeout, err := p.Limits.effective()
+	if err != nil {
 		return report, err
 	}
 	//nolint:staticcheck // Bind the compiler to the running toolchain.
@@ -143,7 +154,12 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if build.Core != "" {
 		visible = append(visible, filepath.Dir(build.Core))
 	}
-	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: confinement(w, visible...), Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
+	sandbox, err := confinement(w, visible...)
+	if err != nil {
+		return report, err
+	}
+	hashes[accountsFile(w)] = hash([]byte(accounts))
+	in := harnessInput{Tool: b.Tool, Executable: build.Executable, Target: target, Sandbox: sandbox, Models: models, Timeout: timeout, Env: env, Hashes: hashes, Fixtures: inputs, Commands: commands, Cases: p.Cases}
 	raw, err := json.Marshal(in)
 	if err != nil {
 		return report, err
@@ -157,7 +173,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if filter == "" {
 		filter = "^TestDistill$"
 	}
-	cmd := exec.CommandContext(ctx, goPath, "test", "-mod=vendor", "-json", "-count=1", "-timeout=2m", "-run", filter, "harness_test.go")
+	cmd := exec.CommandContext(ctx, goPath, "test", "-mod=vendor", "-json", "-count=1", "-timeout="+runTimeout.String(), "-run", filter, "harness_test.go")
 	cmd.Dir, cmd.Env = stage, w.Environment()
 	events, runErr := cmd.Output()
 	observed, eventErr := readEvents(bytes.NewReader(events))
@@ -169,13 +185,16 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := unchanged(list); err != nil {
 		return report, err
 	}
+	if err := modelsUnchanged(p, models); err != nil {
+		return report, err
+	}
 	if revision, err := sourceRevision(ctx, b.Repository); err != nil || revision != build.Revision {
 		return report, fmt.Errorf("source HEAD changed before credit")
 	}
 	if runErr != nil || eventErr != nil {
 		return report, fmt.Errorf("uncached live tests failed or required tests did not execute: %w", errors.Join(runErr, eventErr))
 	}
-	report = compare(b, p, build, inputs, list[0].hash, observed)
+	report = compare(b, p, build, inputsOf(p), list[0].hash, observed)
 	report.identify(list, unnamed)
 	if len(report.Missing) != 0 {
 		resultErr = errors.Join(resultErr, fmt.Errorf("missing or failed assertions: %s", strings.Join(report.Missing, ", ")))

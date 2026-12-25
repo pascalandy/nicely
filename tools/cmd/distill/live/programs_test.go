@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
@@ -123,7 +124,7 @@ echo "{\"ok\":true,\"contract_version\":1,\"first\":$(has env),\"second\":$(has 
 			hashes[list[1].path] = list[0].hash
 		}
 		a := Assertion{Job: "job", ID: "programs", Args: []string{"check", "two.pdf", "--json"}, Expected: Outcome{Fields: map[string]any{"first": true, "second": true, "other": false, "runs": float64(2)}}}
-		input, err := json.Marshal(harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Sandbox: confinement(w, dir), Env: []string{"PATH=" + programs}, Hashes: hashes, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}})
+		input, err := json.Marshal(harnessInput{Timeout: 30 * time.Second, Tool: "qpdf", Executable: provider, Target: dir, Sandbox: confine(t, w, dir), Env: []string{"PATH=" + programs}, Hashes: hashes, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}})
 		must(t, err)
 		put(t, filepath.Join(dir, "input.json"), string(input))
 		put(t, filepath.Join(dir, "harness_test.go"), harness)

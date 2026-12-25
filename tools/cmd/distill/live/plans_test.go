@@ -1,6 +1,7 @@
 package live
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -18,11 +19,15 @@ func TestCommittedPlans(t *testing.T) {
 	for _, file := range files {
 		data, err := os.ReadFile(file)
 		must(t, err)
-		fixtures, cases, err := decodePlan(data)
+		plan, err := decodePlan(data)
+		fixtures, cases := plan.Fixtures, plan.Cases
 		if err != nil || len(cases) == 0 {
 			t.Fatalf("%s: %v", file, err)
 		}
-		if err := checkFixtures(fixtures); err != nil {
+		if err := errors.Join(checkFixtures(fixtures), checkModels(plan.Models, fixtures, cases)); err != nil {
+			t.Errorf("%s: %v", file, err)
+		}
+		if _, _, err := plan.Limits.effective(); err != nil {
 			t.Errorf("%s: %v", file, err)
 		}
 		ids, keys := map[string]bool{}, map[string]bool{}
@@ -47,16 +52,16 @@ func TestCommittedPlans(t *testing.T) {
 
 func TestPlanIsOneValue(t *testing.T) {
 	const plan = `{"Cases":[{"ID":"a","Assertions":[]}]}`
-	if _, cases, err := decodePlan([]byte(plan + "\n")); err != nil || len(cases) != 1 {
+	if pinned, err := decodePlan([]byte(plan + "\n")); err != nil || len(pinned.Cases) != 1 {
 		t.Fatalf("refused a plan: %v", err)
 	}
 	for _, more := range []string{"garbage", `{"Cases":[]}`, "[]", `"x"`} {
-		if _, _, err := decodePlan([]byte(plan + more)); err == nil {
+		if _, err := decodePlan([]byte(plan + more)); err == nil {
 			t.Errorf("accepted content after the plan: %s", more)
 		}
 	}
 	for _, bad := range []string{"", "{", `{"Other":1}`} {
-		if _, _, err := decodePlan([]byte(bad)); err == nil {
+		if _, err := decodePlan([]byte(bad)); err == nil {
 			t.Errorf("accepted %q", bad)
 		}
 	}

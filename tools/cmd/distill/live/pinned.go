@@ -18,8 +18,8 @@ var revisionForm = regexp.MustCompile("^([0-9a-f]{40}|[0-9a-f]{64})$")
 // An author cannot change an assertion after the review without a new revision.
 func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 	file := "providers/" + tool + "/live.json"
-	if len(p.Cases) != 0 || len(p.Fixtures) != 0 {
-		return fmt.Errorf("live.json: keep the cases and fixtures in %s of the tested revision", file)
+	if len(p.Cases) != 0 || len(p.Fixtures) != 0 || len(p.Models) != 0 || p.Limits != (Limits{}) {
+		return fmt.Errorf("live.json: keep the cases, fixtures, models and limits in %s of the tested revision", file)
 	}
 	if !records.IsID(tool) || !revisionForm.MatchString(p.Build.Revision) {
 		return fmt.Errorf("live.json: name the tested revision in Build")
@@ -28,18 +28,24 @@ func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 	if err != nil {
 		return fmt.Errorf("%s: commit the live plan of the candidate", file)
 	}
-	if p.Fixtures, p.Cases, err = decodePlan(data); err != nil {
+	pinned, err := decodePlan(data)
+	if err != nil {
 		return fmt.Errorf("%s: %w", file, err)
 	}
+	p.Fixtures, p.Models, p.Limits, p.Cases = pinned.Fixtures, pinned.Models, pinned.Limits, pinned.Cases
 	return nil
 }
 
+type pinnedPlan struct {
+	Fixtures map[string][]byte
+	Models   map[string]string
+	Limits   Limits
+	Cases    []Case
+}
+
 // decodePlan reads the committed half of a plan and refuses any other field.
-func decodePlan(data []byte) (map[string][]byte, []Case, error) {
-	var pinned struct {
-		Fixtures map[string][]byte
-		Cases    []Case
-	}
+func decodePlan(data []byte) (pinnedPlan, error) {
+	var pinned pinnedPlan
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
 	err := decoder.Decode(&pinned)
@@ -47,7 +53,7 @@ func decodePlan(data []byte) (map[string][]byte, []Case, error) {
 	if err == nil && decoder.Decode(&struct{}{}) != io.EOF {
 		err = fmt.Errorf("unexpected content after the plan")
 	}
-	return pinned.Fixtures, pinned.Cases, err
+	return pinned, err
 }
 
 // Scoped keeps the assertions of the selected jobs, so one committed plan serves each selection.

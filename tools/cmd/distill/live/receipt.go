@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"maps"
 	"os"
@@ -44,11 +45,14 @@ func fileHash(path string) (string, error) {
 	if !info.Mode().IsRegular() {
 		return "", fmt.Errorf("artifact must be a regular file")
 	}
-	data, err := os.ReadFile(path)
+	file, err := os.Open(path)
 	if err != nil {
 		return "", err
 	}
-	return hash(data), nil
+	// A model can be larger than the memory, so the bytes pass through.
+	sum := sha256.New()
+	_, err = io.Copy(sum, file)
+	return fmt.Sprintf("%x", sum.Sum(nil)), errors.Join(err, file.Close())
 }
 
 func targetID(build workspace.Receipt) string {
@@ -148,11 +152,7 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if readErr != nil || closeErr != nil || string(data) != string(auditData(r)) {
 		return refuse("audit")
 	}
-	inputs := map[string]string{}
-	for name, data := range p.Fixtures {
-		inputs[name] = hash(data)
-	}
-	if !maps.Equal(inputs, r.Inputs) {
+	if !maps.Equal(inputsOf(p), r.Inputs) {
 		return refuse("inputs")
 	}
 	if !r.Passed || !r.Clean || !digest.MatchString(r.AuditSHA256) || !matches(r.Expected, a.Expected) || !matches(r.Observed, a.Expected) {

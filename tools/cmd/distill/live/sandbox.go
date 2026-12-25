@@ -15,6 +15,12 @@ import (
 
 const bubblewrap = "/usr/bin/bwrap"
 
+// accounts is the whole /etc/passwd of the sandbox. Some programs stop when their user has no entry.
+// It is the same on each machine and tells nothing about the caller.
+const accounts = "nicely:x:1000:1000:Nicely:/tmp:/usr/bin/sh\n"
+
+func accountsFile(w *workspace.Workspace) string { return filepath.Join(w.Dir(), "tmp", "passwd") }
+
 // sandboxReady refuses a system that cannot confine the provider. The runner never falls back to a host command.
 func sandboxReady(ctx context.Context) error {
 	if runtime.GOOS != "linux" {
@@ -31,10 +37,14 @@ func sandboxReady(ctx context.Context) error {
 // confinement starts the command line of each program that a proof runs: the version probe and the provider.
 // It gives no network. The program reads /usr and the visible paths. Its /tmp and its home folders start empty.
 // The caller adds the one folder that the program can write.
-func confinement(w *workspace.Workspace, visible ...string) []string {
+func confinement(w *workspace.Workspace, visible ...string) ([]string, error) {
+	if err := os.WriteFile(accountsFile(w), []byte(accounts), 0o600); err != nil {
+		return nil, err
+	}
 	args := []string{
 		bubblewrap, "--unshare-all", "--new-session", "--die-with-parent", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--setenv", "TMPDIR", "/tmp",
 		"--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
+		"--uid", "1000", "--gid", "1000", "--ro-bind", accountsFile(w), "/etc/passwd",
 	}
 	for _, path := range visible {
 		args = append(args, "--ro-bind", path, path)
@@ -42,7 +52,7 @@ func confinement(w *workspace.Workspace, visible ...string) []string {
 	for _, name := range []string{"home", "config", "data", "state", "cache"} {
 		args = append(args, "--tmpfs", filepath.Join(w.Dir(), name))
 	}
-	return args
+	return args, nil
 }
 
 // confined refuses a program that the sandbox cannot read. A link in a trusted folder can lead out of /usr.

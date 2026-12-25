@@ -50,7 +50,7 @@ func loadWorkspace(tool, dir string, optionalPlan bool) (*Attempt, live.Binding,
 	if settings {
 		err = live.PinnedPlan(context.Background(), b.Repository, b.Tool, &p)
 		if optionalPlan && err != nil {
-			p.Cases, p.Fixtures, err = nil, nil, nil
+			p.Cases, p.Fixtures, p.Models, p.Limits, err = nil, nil, nil, live.Limits{}, nil
 		}
 	}
 	if err != nil {

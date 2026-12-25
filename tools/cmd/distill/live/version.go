@@ -86,7 +86,11 @@ func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage,
 		return err
 	}
 	var stdout, stderr bytes.Buffer
-	args := append(confinement(w, program), "--bind", w.Target(), w.Target(), "--chdir", w.Target(), "--", program, arg)
+	args, err := confinement(w, program)
+	if err != nil {
+		return err
+	}
+	args = append(args, "--bind", w.Target(), w.Target(), "--chdir", w.Target(), "--", program, arg)
 	probe := exec.CommandContext(ctx, args[0], args[1:]...)
 	probe.Dir, probe.Env, probe.Stdout, probe.Stderr = w.Target(), append(w.Environment(), "PATH=/usr/bin"), &stdout, &stderr
 	err = probe.Run()

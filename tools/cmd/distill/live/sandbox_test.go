@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/testutil"
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
@@ -28,6 +29,13 @@ other=true; ls "$4" >/dev/null 2>&1 || other=false
 echo "{\"ok\":true,\"contract_version\":1,\"outside\":$outside,\"other\":$other,\"interfaces\":$(grep -c -v -e lo: -e '|' /proc/net/dev)}"
 `
 
+func confine(t *testing.T, w *workspace.Workspace, visible ...string) []string {
+	t.Helper()
+	args, err := confinement(w, visible...)
+	must(t, err)
+	return args
+}
+
 func TestHarnessSandbox(t *testing.T) {
 	needSandbox(t)
 	w, err := workspace.Create(testutil.TempDir(t), "first")
@@ -38,11 +46,11 @@ func TestHarnessSandbox(t *testing.T) {
 	must(t, err)
 	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
 	must(t, err)
-	for _, confine := range []bool{true, false} {
+	for _, confined := range []bool{true, false} {
 		dir, other := t.TempDir(), t.TempDir()
 		var sandbox []string
-		if confine {
-			sandbox = confinement(w, dir)
+		if confined {
+			sandbox = confine(t, w, dir)
 		}
 		provider, outside := filepath.Join(dir, "ncly-qpdf"), filepath.Join(other, "outside.txt")
 		put(t, provider, prober)
@@ -51,7 +59,7 @@ func TestHarnessSandbox(t *testing.T) {
 		put(t, filepath.Join(dir, "fixtures/two.pdf"), "fixture")
 		a := Assertion{Job: "job", ID: "reach", Args: []string{"rewrite", "two.pdf", outside, other, "--json"}}
 		a.Expected = Outcome{Fields: map[string]any{"outside": false, "other": false, "interfaces": float64(0)}, Files: map[string]File{"two.pdf": {Exists: true, Same: true}}}
-		in := harnessInput{Tool: "qpdf", Executable: provider, Target: dir, Sandbox: sandbox, Fixtures: map[string]string{"two.pdf": hash([]byte("fixture"))}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
+		in := harnessInput{Timeout: 30 * time.Second, Tool: "qpdf", Executable: provider, Target: dir, Sandbox: sandbox, Fixtures: map[string]string{"two.pdf": hash([]byte("fixture"))}, Cases: []Case{{ID: "case", Assertions: []Assertion{a}}}}
 		input, err := json.Marshal(in)
 		must(t, err)
 		put(t, filepath.Join(dir, "input.json"), string(input))
@@ -65,9 +73,9 @@ func TestHarnessSandbox(t *testing.T) {
 		}
 		got := events["TestDistill/case"][0].Observed
 		_, statErr := os.Stat(outside)
-		confined := matches(got, a.Expected) && os.IsNotExist(statErr)
+		held := matches(got, a.Expected) && os.IsNotExist(statErr)
 		// Without the sandbox, the same provider reaches the file and the folder.
-		if confined != confine {
+		if held != confined {
 			t.Fatalf("sandbox %v: observed %+v, outside file: %v", sandbox, got, statErr)
 		}
 	}
@@ -141,12 +149,16 @@ func TestPinnedPlan(t *testing.T) {
 			t.Errorf("%s: confined = %v", path, !inside)
 		}
 	}
-	for name, tool := range map[string]string{"own-cases": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
+	for name, tool := range map[string]string{"own-cases": "flac", "own-models": "flac", "own-limits": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
 		bad := Plan{}
 		bad.Build.Revision = rev
 		switch name {
 		case "own-cases":
 			bad.Cases = p.Cases
+		case "own-models":
+			bad.Models = map[string]string{"m.bin": strings.Repeat("a", 64)}
+		case "own-limits":
+			bad.Limits.RunSeconds = 60
 		case "revision":
 			bad.Build.Revision = "HEAD"
 		}
