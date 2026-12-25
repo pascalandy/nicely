@@ -180,6 +180,10 @@ other = "Pass a number in that range."
 description = "Hint for a refused length"
 other = "Pass a positive number up to 1000000, alone for pixels, or with px, in, cm, mm, pt, or pc."
 
+["librsvg.hint.scale"]
+description = "Hint for a drawing that cannot be drawn at the chosen size"
+other = "The drawing is too large or too small at this size. Change the width, the height, --zoom, or --dpi."
+
 ["librsvg.hint.side"]
 description = "Hint for an image that is too large"
 other = "A PNG image has at most 32767 pixels on each side. Lower the size, --zoom, or --dpi."

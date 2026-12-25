@@ -164,7 +164,10 @@ func TestStderr(t *testing.T) {
 		"error: invalid language tag: the given language subtag is invalid\n":                          "language",
 		"Error reading stylesheet: stream did not contain valid UTF-8\n":                               "stylesheet",
 		"The resulting image would be larger than 32767 pixels on either dimension.\n":                 "side",
-		"Error rendering SVG ./a.svg: rendering error: InvalidMatrix\n":                                "",
+		"Error rendering SVG ./a.svg: rendering error: InvalidMatrix\n":                                "scale",
+		"Error rendering SVG ./a.svg: rendering error: InvalidSize\n":                                  "scale",
+		"Error rendering SVG ./a.svg: No Memory\n":                                                     "scale",
+		"Error rendering SVG ./a.svg: other\n":                                                         "",
 		"Error reading SVG ./c.svg: XML parse error\n":                                                 "",
 		"Error saving output stdout: No space left on device\n":                                        "",
 		"": "",
@@ -191,7 +194,10 @@ func TestStderr(t *testing.T) {
 // The log arrives in pieces of any length, and a line can hold a whole image.
 func TestLog(t *testing.T) {
 	text := "(svg id=None\ncould not load image \"" + strings.Repeat("A", 5000) + "\": bad\ncould not acquire \"b\": gone\n" +
-		"Not loading stylesheet from \"c.css\": gone\nreference \"#d\" does not exist\n could not load image \"e\"\nInvalid rule; ignoring: (x)\n"
+		"Not loading stylesheet from \"c.css\": gone\nreference \"#d\" does not exist\n could not load image \"e\"\nInvalid rule; ignoring: (x)\n" +
+		"f.css not allowed for xml-stylesheet in XML processing instruction\n" + strings.Repeat("g", 5000) + ".css not allowed for xml-stylesheet in XML processing instruction\n" +
+		"could not create stylesheet from h.css in XML processing instruction\nCould not load stylesheet from \"i.css\": invalid CSS\n" +
+		" not allowed for xml-stylesheet in XML processing instruction, not at the end\ncircular reference for use id=None\n"
 	for size := 1; size < 100; size++ {
 		var r logReader
 		for rest := []byte(text); len(rest) > 0; {
@@ -201,7 +207,7 @@ func TestLog(t *testing.T) {
 			}
 			rest = rest[n:]
 		}
-		if r.losses != (losses{Missing: 3, Broken: 1, Ignored: 1}) || cap(r.line) > 4*logStart {
+		if r.losses != (losses{Missing: 7, Broken: 2, Ignored: 1}) || cap(r.line)+cap(r.end) > 1000 {
 			t.Fatalf("pieces of %d: %+v", size, r.losses)
 		}
 	}

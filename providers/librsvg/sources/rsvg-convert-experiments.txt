@@ -200,3 +200,28 @@ $ RSVG_LOG=1 rsvg-convert ok.svg -o x.png
 no loss
 $ RSVG_LOG=1 rsvg-convert sub/up.svg -o x.png
 could not load image "../red.png": invalid URL
+
+== Other lost links in the log of RSVG_LOG=1, each with exit 0 and an empty stderr
+pi.svg names its stylesheet in <?xml-stylesheet type="text/css" href="..."?>, and im.svg in @import url("...").
+pi.svg, a missing file, a web address, or a file in a folder above:
+nope.css not allowed for xml-stylesheet in XML processing instruction
+pi.svg, a file without read permission, or not in UTF-8:
+could not create stylesheet from bad8.css in XML processing instruction
+im.svg, a file without read permission, or not in UTF-8:
+Could not load stylesheet from "bad8.css": invalid CSS
+A use element inside its own target:
+circular reference for use id=None
+An xi:include element whose XML file has no read permission: no line at all
+
+== Calls at an extreme size
+$ rsvg-convert -f pdf -z 300 emoji.svg
+exit 1
+Error rendering SVG emoji.svg: rendering error: InvalidSize
+
+$ rsvg-convert -f pdf -z 0.0001 emoji-and-text.svg
+exit 1
+Error rendering SVG emoji-and-text.svg: No Memory
+
+$ rsvg-convert -f pdf -w 1000000 text.svg
+exit 0, a PDF file without a font, which shows boxes instead of the text
+(process:2373956): Pango-WARNING **: failed to create cairo scaled font, expect ugly output. the offending font is 'Liberation Serif 75000'

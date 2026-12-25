@@ -37,10 +37,17 @@ read = "the EPS call with a.svg twice"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: a linked image or stylesheet that cannot load is dropped with exit 0 and an empty stderr. With RSVG_LOG=1, rsvg-convert names each dropped resource, each broken reference, and each ignored CSS rule on stdout. The provider reads that log, and refuses the file unless --allow-missing is given."
+statement = "Gap exit-lies: a linked image or stylesheet that cannot load is dropped with exit 0 and an empty stderr. With RSVG_LOG=1, rsvg-convert names each dropped resource, each broken reference, and each ignored CSS rule on stdout. The provider reads that log, and refuses the file unless --allow-missing is given. The log does not name an xi:include file without read permission, so that loss stays silent, and the skill says so."
 source = "sources/rsvg-convert-experiments.txt"
 revision = "2.63.4"
 read = "the calls on miss.svg, and the calls with RSVG_LOG=1"
+
+[[facts]]
+kind = "sourced"
+statement = "Scale: at an extreme size, a PDF with text or with a color emoji fails with InvalidSize or No Memory, or exits 0 with a placeholder instead of the text and a Pango warning on stderr. The provider refuses each case as a size out of range."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the calls at an extreme size"
 
 [[facts]]
 kind = "sourced"

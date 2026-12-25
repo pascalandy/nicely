@@ -73,7 +73,13 @@ var optionErrors = []struct{ start, within, hint string }{
 	{"error: invalid language tag: ", "", "language"},
 	{"Error reading stylesheet: ", "", "stylesheet"},
 	{"The resulting image would be larger than 32767 pixels", "", "side"},
+	{"Error rendering SVG ", ": rendering error: InvalidSize", "scale"},
+	{"Error rendering SVG ", ": rendering error: InvalidMatrix", "scale"},
+	{"Error rendering SVG ", ": No Memory", "scale"},
 }
+
+// fontLoss is the warning of an exit 0 whose file shows a placeholder instead of the text.
+const fontLoss = "failed to create cairo scaled font"
 
 func mapStderr(inputs []string, stderr []byte) error {
 	text := string(stderr)
@@ -110,21 +116,27 @@ func mapOutput(path string, err error) error {
 type losses struct{ Missing, Broken, Ignored int }
 
 // logReader counts the lines of the log of RSVG_LOG=1, whose texts sources/rsvg-convert-experiments.txt shows.
-// It keeps only the start of a line, because a line can hold a whole embedded image.
+// It keeps only the start and the end of a line, because a line can hold a whole embedded image.
 type logReader struct {
 	losses
-	line []byte
+	line, end []byte
 }
 
-const logStart = 40
+const (
+	logStart = 40
+	// notAllowed follows the address of a stylesheet, which can have any length.
+	notAllowed = " not allowed for xml-stylesheet in XML processing instruction"
+)
 
 func (r *logReader) Write(data []byte) (int, error) {
 	for rest := data; len(rest) > 0; {
 		part, after, ended := bytes.Cut(rest, []byte("\n"))
 		r.line = append(r.line, part[:min(len(part), logStart-len(r.line))]...)
+		r.end = append(r.end, part[max(0, len(part)-len(notAllowed)):]...)
+		r.end = append(r.end[:0], r.end[max(0, len(r.end)-len(notAllowed)):]...)
 		if ended {
 			r.count()
-			r.line = r.line[:0]
+			r.line, r.end = r.line[:0], r.end[:0]
 		}
 		rest = after
 	}
@@ -132,6 +144,10 @@ func (r *logReader) Write(data []byte) (int, error) {
 }
 
 func (r *logReader) count() {
+	if string(r.end) == notAllowed {
+		r.Missing++
+		return
+	}
 	for _, row := range []struct {
 		start string
 		to    *int
@@ -139,7 +155,10 @@ func (r *logReader) count() {
 		{"could not load image ", &r.Missing},
 		{"could not acquire ", &r.Missing},
 		{"Not loading stylesheet from ", &r.Missing},
+		{"Could not load stylesheet from ", &r.Missing},
+		{"could not create stylesheet from ", &r.Missing},
 		{"reference ", &r.Broken},
+		{"circular reference ", &r.Broken},
 		{"Invalid rule; ignoring: ", &r.Ignored},
 	} {
 		if bytes.HasPrefix(r.line, []byte(row.start)) {

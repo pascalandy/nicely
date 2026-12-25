@@ -77,6 +77,8 @@ func TestToolRefusals(t *testing.T) {
 		"no size":    {`echo "The SVG $1 has no dimensions" >&2; exit 1`, bad},
 		"object":     {`echo "File $1 does not have an object with id x" >&2; exit 1`, contract.Verdict{Lead: client.CodeObjectMissing, Exit: contract.ExitUsage}},
 		"missing":    {`echo 'could not load image "b.png": gone'`, contract.Verdict{Lead: client.CodeResourceMissing, Exit: contract.ExitUsage}},
+		"scale":      {`echo "Error rendering SVG $1: rendering error: InvalidSize" >&2; exit 1`, usage},
+		"lost text":  {`echo "Pango-WARNING: failed to create cairo scaled font, expect ugly output" >&2; exit 0`, usage},
 		"language":   {`echo "error: invalid language tag: x" >&2; exit 1`, usage},
 		"panic":      {`echo "thread 'main' panicked" >&2; exit 101`, failed},
 		"no file":    {`exit 0`, failed},

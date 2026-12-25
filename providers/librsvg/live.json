@@ -22,7 +22,13 @@
   "broken.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48dXNlIHhsaW5rOmhyZWY9IiNnb25lIi8+PC9zdmc+Cg==",
   "kept.png": "a2VwdAo=",
   "kept.pdf": "a2VwdAo=",
-  "kept.svg": "a2VwdAo="
+  "kept.svg": "a2VwdAo=",
+  "sheet.svg": "PD94bWwtc3R5bGVzaGVldCB0eXBlPSJ0ZXh0L2NzcyIgaHJlZj0ibm9wZS5jc3MiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0icmVkIi8+PC9zdmc+Cg==",
+  "sheet-long.svg": "PD94bWwtc3R5bGVzaGVldCB0eXBlPSJ0ZXh0L2NzcyIgaHJlZj0ibm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5uLmNzcyI/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSJyZWQiLz48L3N2Zz4K",
+  "sheet-bad.svg": "PD94bWwtc3R5bGVzaGVldCB0eXBlPSJ0ZXh0L2NzcyIgaHJlZj0ibm90dXRmOC5jc3MiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0icmVkIi8+PC9zdmc+Cg==",
+  "import-bad.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxzdHlsZT5AaW1wb3J0IHVybCgibm90dXRmOC5jc3MiKTs8L3N0eWxlPjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0icmVkIi8+PC9zdmc+Cg==",
+  "sheet-ok.svg": "PD94bWwtc3R5bGVzaGVldCB0eXBlPSJ0ZXh0L2NzcyIgaHJlZj0iaGlkZS5jc3MiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0icmVkIi8+PC9zdmc+Cg==",
+  "above.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxpbWFnZSB3aWR0aD0iOSIgaGVpZ2h0PSI5IiB4bGluazpocmVmPSIuLi9yZWQucG5nIi8+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSJyZWQiLz48L3N2Zz4K"
  },
  "Cases": [
   {
@@ -959,6 +965,245 @@
       "Files": {
        "out.png": {
         "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet",
+     "Args": [
+      "render",
+      "sheet.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet-dry-run",
+     "Args": [
+      "render",
+      "sheet.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet-long",
+     "Args": [
+      "render",
+      "sheet-long.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet-long-dry-run",
+     "Args": [
+      "render",
+      "sheet-long.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet-bad",
+     "Args": [
+      "render",
+      "sheet-bad.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-sheet-bad-dry-run",
+     "Args": [
+      "render",
+      "sheet-bad.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-import-bad",
+     "Args": [
+      "render",
+      "import-bad.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-import-bad-dry-run",
+     "Args": [
+      "render",
+      "import-bad.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-above",
+     "Args": [
+      "render",
+      "above.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-above-dry-run",
+     "Args": [
+      "render",
+      "above.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-allow-missing-sheet",
+     "Args": [
+      "render",
+      "sheet-long.svg",
+      "out.png",
+      "--allow-missing",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "missing_resources": 1,
+       "visible_pixels": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e47"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-sheet",
+     "Args": [
+      "render",
+      "sheet-ok.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "missing_resources": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e47"
        }
       }
      }
