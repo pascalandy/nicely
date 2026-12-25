@@ -172,7 +172,8 @@ func TestSharedCodeAsksGitHubForEveryPart(t *testing.T) {
 // A deleted embedded file has no owner left, so the full tier decides.
 func TestDeletedEmbeddedFileSelectsFull(t *testing.T) {
 	root := sharedFixture(t)
-	testGit(t, root, "rm", "-q", "sdk/lone/loose.toml")
+	testGit(t, root, "rm", "-q", "sdk/lone/words.toml")
+	put(t, root, "sdk/lone/lone.go", "package lone\n\nvar Words string\n")
 	if p := planned(t, root); p.Tier != "full" {
 		t.Fatalf("a deleted shared file stayed affected: %+v", p)
 	}
