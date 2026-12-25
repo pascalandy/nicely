@@ -126,6 +126,7 @@ func TestRefusals(t *testing.T) {
 		"split open range":   {"split a.mkv x", flags{"parts": "0s-,1s-"}, usage},
 		"split late":         {"split a.mkv x", flags{"at": "2s"}, client.CodeNoContent},
 		"split no video":     {"split song.mp3 x", flags{"frames": "2"}, client.CodeNoContent},
+		"split at start":     {"split a.mkv x", flags{"chapters": "1"}, client.CodeNoContent},
 		"split chapter":      {"split a.mkv x", flags{"chapters": "3"}, client.CodeNoContent},
 		"split cut":          {"split cut.mkv x", flags{"size": "1k"}, client.CodeDamagedInput},
 	} {

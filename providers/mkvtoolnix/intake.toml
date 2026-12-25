@@ -97,10 +97,10 @@ read = "the calls with parts:50s-60s, frames:11 on song.mp3, and chapters:9"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies, key frames: a part starts at the first key frame at or after its point. Without one, mkvmerge gives fewer parts and exits 0. It numbers the chapters of all editions by their start, and drops one that starts at 0. The provider counts the parts that the call asks for, and refuses fewer."
+statement = "Gap exit-lies, key frames: a part starts at the first key frame at or after its point. Without one, mkvmerge gives fewer parts and exits 0. It numbers the chapters of all editions by their start, drops one that starts at 0, and splits twice for two that start together. So the provider reads the starts, and gives each one once as a time. It counts the parts that the call asks for, and refuses fewer."
 source = "sources/mkvmerge-key-runs.txt and sources/mkvmerge-manual.txt"
 revision = "103.0"
-read = "the calls on full.mkv, two-chapters.mkv, and late-chapters.mkv, and the text about chapters: in --split"
+read = "the calls on full.mkv, two-chapters.mkv, late-chapters.mkv, same-chapters.mkv, and chapters.opus, and the text about chapters: in --split"
 
 [[facts]]
 kind = "sourced"

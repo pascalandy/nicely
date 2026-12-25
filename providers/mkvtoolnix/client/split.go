@@ -20,7 +20,7 @@ import (
 
 // Split writes the parts of one file as <output>-001, <output>-002, and so on.
 func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Result, []string, error) {
-	mode, argument, points, err := where(r.Flags)
+	mode, argument, starts, err := where(r.Flags)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -61,20 +61,25 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 	if err != nil {
 		return nil, nil, err
 	}
-	if err := p.source[0].reachable(mode, r.Flags[mode], points, r.Inputs[0]); err != nil {
+	if err := p.source[0].reachable(mode, r.Flags[mode], starts, r.Inputs[0]); err != nil {
 		return nil, nil, err
+	}
+	points := r.Flags[mode]
+	if mode == "chapters" {
+		starts, err := c.chapters(ctx, call, r.Inputs[0], p.source[0].ChapterCount())
+		if err != nil {
+			return nil, nil, err
+		}
+		if points = chapterPoints(points, starts); points == "" {
+			return nil, nil, refused(CodeNoContent, "split-chapters", r.Inputs[0], "--chapters %s", r.Flags[mode])
+		}
+		mode, argument = "at", "timestamps:"+points
 	}
 	if r.DryRun {
 		warnings, err := c.rehearse(ctx, call, p)
 		return []Result{{Path: r.Output, Replaces: len(old) > 0, Planned: len(p.tracks), Warnings: warnings}}, warnings, err
 	}
-	var chapters []int64
-	if mode == "chapters" {
-		if chapters, err = c.chapters(ctx, call, r.Inputs[0]); err != nil {
-			return nil, nil, err
-		}
-	}
-	asked := asked(mode, r.Flags[mode], chapters)
+	asked := asked(mode, points)
 	if strings.Contains(argument, "+") {
 		// A joined range has no file of its own, so a first pass counts the same ranges as separate files.
 		made, _, err := c.make(ctx, call, r, append([]string{"--split", strings.ReplaceAll(argument, "+", "")}, p.args...), asked)
@@ -95,18 +100,32 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request) ([]Res
 	return c.cut(ctx, call, r, was, append([]string{"--split", argument}, p.args...), asked)
 }
 
-// chapters gives the start of each chapter of any input. mkvmerge writes them alone in a private Matroska file, because -J only counts them.
-func (c Client) chapters(ctx context.Context, call provider.Call, input string) ([]int64, error) {
+// chapters gives the start of each chapter of any input. -J only counts them, so mkvmerge writes them in a private Matroska file.
+// The chapters of an Ogg file stand in a track, so a file without tracks loses them, and a whole copy gives them.
+func (c Client) chapters(ctx context.Context, call provider.Call, input string, count int) ([]int64, error) {
 	stage, err := os.MkdirTemp("", "ncly-mkvtoolnix-")
 	if err != nil {
 		return nil, err
 	}
 	defer func() { _ = os.RemoveAll(stage) }()
 	path := stage + "/chapters.mkv"
-	only := []string{"--no-video", "--no-audio", "--no-subtitles", "--no-buttons", "--no-track-tags", "--no-attachments", "--no-global-tags"}
-	if _, err := c.mux(ctx, call, input, path, append(only, pathArg(input))); err != nil {
-		return nil, err
+	alone := []string{"--no-video", "--no-audio", "--no-subtitles", "--no-buttons", "--no-track-tags", "--no-attachments", "--no-global-tags"}
+	for _, options := range [][]string{alone, nil} {
+		if _, err := c.mux(ctx, call, input, path, append(options, pathArg(input))); err != nil {
+			return nil, err
+		}
+		found, err := chaptersOf(path)
+		if err != nil {
+			return nil, err
+		}
+		if len(found) == count {
+			return found, nil
+		}
 	}
+	return nil, errShape
+}
+
+func chaptersOf(path string) ([]int64, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err

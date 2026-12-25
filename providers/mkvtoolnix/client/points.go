@@ -134,23 +134,29 @@ func (m Media) reachable(mode, text string, points []int64, path string) error {
 }
 
 // asked gives the number of parts that the points ask for, and 0 when they set only the longest part.
-// Chapters holds the start of each chapter in order. mkvmerge numbers them so, and never splits at the start of the file.
-func asked(mode, text string, chapters []int64) int {
-	items := strings.Split(text, ",")
-	switch mode {
+func asked(mode, text string) int {
+	switch items := len(strings.Split(text, ",")); mode {
 	case "at", "frames":
-		return len(items) + 1
+		return items + 1
 	case "parts", "frame-parts":
-		return len(items)
-	case "chapters":
-		points := map[int64]bool{}
-		for i, start := range chapters {
-			chosen := slices.ContainsFunc(items, func(item string) bool { return strings.TrimLeft(item, "0") == strconv.Itoa(i+1) })
-			if start > 0 && (chosen || text == "all") {
-				points[start] = true
-			}
-		}
-		return len(points) + 1
+		return items
 	}
 	return 0
+}
+
+// chapterPoints turns chapter numbers, or all, into the times where the chapters start. Starts holds them in order.
+// No split falls on the start of the file, and chapters of two editions that start together give one point.
+func chapterPoints(text string, starts []int64) string {
+	var points []string
+	for _, start := range slices.Compact(slices.Clone(starts)) {
+		chosen := text == "all" || slices.ContainsFunc(strings.Split(text, ","), func(item string) bool {
+			n, err := strconv.Atoi(item)
+			return err == nil && n > 0 && n <= len(starts) && starts[n-1] == start
+		})
+		if start > 0 && chosen {
+			at := time.Duration(start)
+			points = append(points, fmt.Sprintf("%02d:%02d:%02d.%09d", at/time.Hour, at/time.Minute%60, at/time.Second%60, at%time.Second))
+		}
+	}
+	return strings.Join(points, ",")
 }

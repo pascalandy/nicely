@@ -110,7 +110,7 @@ func TestFewerParts(t *testing.T) {
 		"at": {flags{"at": "1s"}, true}, "at, missing": {flags{"at": "0.5s,1s"}, false},
 		"parts": {flags{"parts": "0s-1s,1.5s-"}, true}, "parts, missing": {flags{"parts": "0s-0.5s,1s-1.2s,1.5s-"}, false},
 		"joined": {flags{"parts": "0s-1s,+1.5s-"}, true}, "joined, missing": {flags{"parts": "0s-0.5s,+1s-1.2s,1.5s-"}, false},
-		"chapters": {flags{"chapters": "2"}, true}, "duration": {flags{"duration": "0.1s"}, true},
+		"chapters": {flags{"chapters": "2"}, true}, "all chapters": {flags{"chapters": "all"}, true}, "chapter at 0": {flags{"chapters": "1"}, false}, "duration": {flags{"duration": "0.1s"}, true},
 	} {
 		s := tool(t, "")
 		v, _ := run(t, newCall(t, "split", tc.flags, s.dir+"/a.mkv", s.dir+"/x.mkv"))

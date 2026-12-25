@@ -30,6 +30,7 @@ case "$1" in
 *)
   out="$3"
   case "$all" in
+  *" --no-buttons "*) /bin/cp "$CHAPTERS" "$out";;
   *" --split "*) base="${out%.mkv}"; /bin/cp "$COPY" "$base-001.mkv"; /bin/cp "$COPY" "$base-002.mkv";;
   *) [ "$out" = /dev/null ] || /bin/cp "$COPY" "$out";;
   esac
@@ -80,10 +81,12 @@ func tool(t *testing.T, extra string) stage {
 		t.Fatal(err)
 	}
 	s := stage{t.TempDir(), filepath.Join(aside, "copy"), filepath.Join(aside, "made")}
-	for name, value := range map[string]string{"PATH": bin, "COPY": s.copy, "MADE": s.made, "SAYS": "", "ENDS": "0", "MTX_ENGAGE": "cow", "MKVMERGE_DEBUG": "x", "LC_ALL": "C"} {
+	for name, value := range map[string]string{"PATH": bin, "COPY": s.copy, "MADE": s.made, "CHAPTERS": aside + "/chapters", "SAYS": "", "ENDS": "0", "MTX_ENGAGE": "cow", "MKVMERGE_DEBUG": "x", "LC_ALL": "C"} {
 		t.Setenv(name, value)
 	}
 	put(t, s.copy, film("matroska", 1, 2))
+	put(t, aside+"/chapters", film("matroska")+element("\x18\x53\x80\x67", element("\x10\x43\xa7\x70", element("\x45\xb9",
+		element("\xb6", element("\x91", "\x00"))+element("\xb6", element("\x91", "\x3b\x9a\xca\x00"))))))
 	put(t, s.made, described("Matroska", "video", "audio"))
 	s.input(t, "a.mkv", film("matroska", 1, 2), described("Matroska", "video", "audio"))
 	return s

@@ -390,7 +390,7 @@ other = "Use --duration, --size, --at, or --parts for a file without video."
 
 ["mkvtoolnix.hint.split-chapters"]
 description = "Hint split-chapters"
-other = "Choose a chapter that the file has. ncly mkvtoolnix inspect counts them."
+other = "Choose a chapter that the file has and that starts after 0. ncly mkvtoolnix inspect counts them."
 
 ["mkvtoolnix.hint.track"]
 description = "Hint track"

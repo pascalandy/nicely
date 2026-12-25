@@ -125,11 +125,21 @@ func TestAsked(t *testing.T) {
 	if !slices.Equal(starts, []int64{0, 0, 2, 2, 256}) {
 		t.Fatal(starts)
 	}
-	for call, want := range map[[2]string]int{
-		{"at", "1s,2s"}: 3, {"frames", "11"}: 2, {"parts", "0s-1s,+2s-"}: 2, {"frame-parts", "1-2"}: 1, {"chapters", "all"}: 3,
-		{"chapters", "2,3"}: 2, {"chapters", "1"}: 1, {"chapters", "03,4,5"}: 3, {"duration", "1s"}: 0, {"size", "1k"}: 0,
+	for text, want := range map[string]string{
+		"all": "00:00:00.000000002,00:00:00.000000256", "1": "", "1,2": "", "3": "00:00:00.000000002", "03,4": "00:00:00.000000002",
+		"4,5": "00:00:00.000000002,00:00:00.000000256", "9": "",
 	} {
-		if got := asked(call[0], call[1], starts); got != want {
+		if got := chapterPoints(text, starts); got != want {
+			t.Errorf("%s: %s", text, got)
+		}
+	}
+	if got := chapterPoints("all", []int64{3_723_500_000_000}); got != "01:02:03.500000000" {
+		t.Error(got)
+	}
+	for call, want := range map[[2]string]int{
+		{"at", "1s,2s"}: 3, {"frames", "11"}: 2, {"parts", "0s-1s,+2s-"}: 2, {"frame-parts", "1-2"}: 1, {"duration", "1s"}: 0, {"size", "1k"}: 0,
+	} {
+		if got := asked(call[0], call[1]); got != want {
 			t.Errorf("%v: %d", call, got)
 		}
 	}
