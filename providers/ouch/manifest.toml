@@ -1,0 +1,253 @@
+format_version = 1
+contract_version = 1
+domain = "ouch"
+
+[programs.ouch]
+version = "0.8.3"
+install = { brew = ["brew", "install", "ouch"], pacman = ["sudo", "pacman", "-S", "ouch"] }
+
+[[errors]]
+code = "OUCH_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "OUCH_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "OUCH_INVALID_ARCHIVE"
+exit = 2
+commands = ["ouch decompress", "ouch list", "ouch tree"]
+
+[[errors]]
+code = "OUCH_UNSAFE_ARCHIVE"
+exit = 2
+commands = ["ouch decompress"]
+
+[[errors]]
+code = "OUCH_UNKNOWN_FORMAT"
+exit = 2
+
+[[errors]]
+code = "OUCH_NOT_LISTABLE"
+exit = 2
+commands = ["ouch list", "ouch tree"]
+
+[[errors]]
+code = "OUCH_UNSUPPORTED_INPUT"
+exit = 2
+commands = ["ouch compress"]
+
+[[errors]]
+code = "OUCH_PASSWORD_REQUIRED"
+exit = 2
+commands = ["ouch decompress", "ouch list", "ouch tree"]
+
+[[errors]]
+code = "OUCH_PASSWORD_REJECTED"
+exit = 2
+commands = ["ouch decompress", "ouch list", "ouch tree"]
+
+[[errors]]
+code = "OUCH_TOO_LARGE"
+exit = 2
+commands = ["ouch decompress", "ouch list", "ouch tree"]
+
+[[errors]]
+code = "OUCH_OUTPUT_CONFLICT"
+exit = 1
+commands = ["ouch compress", "ouch decompress"]
+modes = ["run"]
+
+[[commands]]
+path = "ouch"
+summary = "ouch.summary"
+examples = [
+  "ncly ouch compress photos.tar.gz photos --dry-run",
+  "ncly ouch decompress photos photos.tar.gz --dry-run",
+  "ncly ouch list photos.zip",
+  "ncly ouch tree photos.zip",
+]
+
+[[commands]]
+path = "ouch compress"
+summary = "ouch.command.compress"
+examples = [
+  "ncly ouch compress photos.tar.gz photos --dry-run",
+  "ncly ouch compress code.tar.zst project README.md --gitignore --level 19 --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ouch"] }
+args = [
+  { name = "output", required = true, summary = "ouch.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "ouch.arg.input" },
+]
+flags = [
+  { name = "format", value = "format", summary = "ouch.flag.format" },
+  { name = "level", value = "number", type = "integer", summary = "ouch.flag.level" },
+  { name = "fast", summary = "ouch.flag.fast" },
+  { name = "slow", summary = "ouch.flag.slow" },
+  { name = "follow-symlinks", summary = "ouch.flag.follow_symlinks" },
+  { name = "skip-hidden", summary = "ouch.flag.skip_hidden" },
+  { name = "gitignore", summary = "ouch.flag.gitignore" },
+  { name = "force", shorthand = "f", summary = "ouch.flag.force" },
+]
+flag_groups = [{ flags = ["level", "fast", "slow"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "files", "folders", "links", "input_bytes", "follow_symlinks", "skipped", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+input_bytes = { type = "integer", minimum = 0 }
+follow_symlinks = { type = "boolean" }
+skipped = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "files", "folders", "links", "input_bytes", "follow_symlinks", "skipped"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+input_bytes = { type = "integer", minimum = 0 }
+follow_symlinks = { type = "boolean" }
+skipped = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ouch decompress"
+summary = "ouch.command.decompress"
+examples = [
+  "ncly ouch decompress photos photos.tar.gz --dry-run",
+  "ncly ouch decompress . notes.txt.xz --json",
+  "ncly ouch decompress vault secret.zip --password-file password.txt",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ouch"] }
+args = [
+  { name = "folder", required = true, summary = "ouch.arg.folder" },
+  { name = "archive", required = true, variadic = true, summary = "ouch.arg.archive" },
+]
+flags = [
+  { name = "format", value = "format", summary = "ouch.flag.format" },
+  { name = "password-file", value = "file", summary = "ouch.flag.password_file" },
+  { name = "max-bytes", value = "bytes", type = "integer", default = 10000000000, summary = "ouch.flag.max_bytes" },
+  { name = "force", shorthand = "f", summary = "ouch.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "formats", "items", "files", "folders", "links", "bytes", "creates_folder", "replaced"]
+
+[commands.result.schema.properties]
+folder = { type = "string" }
+formats = { type = "array", items = { type = "string" } }
+items = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+replaced = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "folder", "formats", "items", "files", "folders", "links", "bytes", "creates_folder", "replaced"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+folder = { type = "string" }
+formats = { type = "array", items = { type = "string" } }
+items = { type = "array", items = { type = "string" } }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+creates_folder = { type = "boolean" }
+replaced = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ouch list"
+summary = "ouch.command.list"
+examples = [
+  "ncly ouch list photos.zip",
+  "ncly ouch list a.tar.gz b.7z --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ouch"] }
+args = [
+  { name = "archive", required = true, variadic = true, summary = "ouch.arg.archive" },
+]
+flags = [
+  { name = "format", value = "format", summary = "ouch.flag.format" },
+  { name = "password-file", value = "file", summary = "ouch.flag.password_file" },
+  { name = "max-bytes", value = "bytes", type = "integer", default = 10000000000, summary = "ouch.flag.max_bytes" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["entries", "formats", "count", "files", "folders", "links"]
+
+[commands.result.schema.properties]
+entries = { type = "array", items = { type = "object", required = ["archive", "name", "kind"], properties = { archive = { type = "string" }, name = { type = "string" }, kind = { enum = ["file", "folder", "link", "hardlink"] }, target = { type = "string" } } } }
+formats = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "ouch tree"
+summary = "ouch.command.tree"
+examples = [
+  "ncly ouch tree photos.zip",
+  "ncly ouch tree photos.zip --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ouch"] }
+args = [
+  { name = "archive", required = true, summary = "ouch.arg.archive" },
+]
+flags = [
+  { name = "format", value = "format", summary = "ouch.flag.format" },
+  { name = "password-file", value = "file", summary = "ouch.flag.password_file" },
+  { name = "max-bytes", value = "bytes", type = "integer", default = 10000000000, summary = "ouch.flag.max_bytes" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "format", "tree", "lines", "depth"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+format = { type = "string" }
+tree = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+depth = { type = "integer", minimum = 0 }

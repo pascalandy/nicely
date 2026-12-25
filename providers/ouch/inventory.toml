@@ -1,0 +1,335 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ouch"
+executable = "ouch"
+public_name = "ouch"
+version = "0.8.3"
+
+[[sources]]
+id = "ouch-help"
+kind = "help"
+revision = "0.8.3"
+location = "sources/ouch-help.txt"
+sha256 = "011c4abb82e6fb6e654f3d54343427ba0274bdb9a355cbfed730ff4f2a6a3743"
+items = [
+  "compress",
+  "compress-level",
+  "compress-fast",
+  "compress-slow",
+  "compress-follow-symlinks",
+  "compress-hidden",
+  "compress-gitignore",
+  "compress-format",
+  "decompress",
+  "decompress-dir",
+  "decompress-here",
+  "decompress-format",
+  "decompress-password",
+  "list",
+  "list-format",
+  "list-password",
+  "list-tree",
+  "show-help",
+  "show-version",
+  "help-command",
+]
+
+[[sources]]
+id = "ouch-readme"
+kind = "docs"
+revision = "0.8.3"
+location = "sources/ouch-readme.txt"
+sha256 = "d187ac82fd8d9dc5bd8afaab2f3a37a2ee6865f54806a55fe6a66a3c14137529"
+items = [
+  "decompress-many",
+  "compress-many",
+  "compress-chain",
+]
+
+[[sources]]
+id = "ouch-experiments"
+kind = "docs"
+revision = "0.8.3"
+location = "sources/ouch-experiments.txt"
+sha256 = "dc135d68e03a6d2df4a50ff052839441eab7917c4c6c9675eb32f7365b1f9ad7"
+items = [
+]
+
+[[jobs]]
+id = "compress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decompress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-tree"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help-command"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "compress"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch compress"
+flags = []
+target = "result"
+job = "compress"
+
+[[coverage]]
+id = "compress-level"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["-l"]
+target = "parameter"
+job = "compress"
+name = "level"
+assertion = "compress-level"
+
+[[coverage]]
+id = "compress-fast"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["--fast"]
+target = "parameter"
+job = "compress"
+name = "fast"
+assertion = "compress-fast"
+
+[[coverage]]
+id = "compress-slow"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["--slow"]
+target = "parameter"
+job = "compress"
+name = "slow"
+assertion = "compress-slow"
+
+[[coverage]]
+id = "compress-follow-symlinks"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["-S"]
+target = "parameter"
+job = "compress"
+name = "follow-symlinks"
+assertion = "compress-follow-symlinks"
+
+[[coverage]]
+id = "compress-hidden"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["-H"]
+target = "parameter"
+job = "compress"
+name = "skip-hidden"
+assertion = "compress-hidden"
+
+[[coverage]]
+id = "compress-gitignore"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["-g"]
+target = "parameter"
+job = "compress"
+name = "gitignore"
+assertion = "compress-gitignore"
+
+[[coverage]]
+id = "compress-format"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch compress"
+flags = ["-f"]
+target = "parameter"
+job = "compress"
+name = "format"
+assertion = "compress-format"
+
+[[coverage]]
+id = "decompress"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch decompress"
+flags = []
+target = "result"
+job = "decompress"
+
+[[coverage]]
+id = "decompress-dir"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch decompress"
+flags = ["-d"]
+target = "parameter"
+job = "decompress"
+name = "folder"
+assertion = "decompress-dir"
+
+[[coverage]]
+id = "decompress-here"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch decompress"
+flags = ["--here"]
+target = "parameter"
+job = "decompress"
+name = "here"
+assertion = "decompress-here"
+
+[[coverage]]
+id = "decompress-format"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch decompress"
+flags = ["-f"]
+target = "parameter"
+job = "decompress"
+name = "format"
+assertion = "decompress-format"
+
+[[coverage]]
+id = "decompress-password"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch decompress"
+flags = ["-p"]
+target = "parameter"
+job = "decompress"
+name = "password-file"
+assertion = "decompress-password"
+
+[[coverage]]
+id = "list"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch list"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "list-format"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch list"
+flags = ["-f"]
+target = "parameter"
+job = "list"
+name = "format"
+assertion = "list-format"
+
+[[coverage]]
+id = "list-password"
+source_id = "ouch-help"
+kind = "flag"
+source = "ouch list"
+flags = ["-p"]
+target = "parameter"
+job = "list"
+name = "password-file"
+assertion = "list-password"
+
+[[coverage]]
+id = "list-tree"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch list"
+flags = ["-t"]
+target = "result"
+job = "list-tree"
+
+[[coverage]]
+id = "show-help"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "help-command"
+source_id = "ouch-help"
+kind = "operation"
+source = "ouch help"
+flags = []
+target = "exclusion"
+job = "help-command"
+
+[[coverage]]
+id = "decompress-many"
+source_id = "ouch-readme"
+kind = "example"
+source = "ouch decompress"
+flags = []
+target = "variant"
+job = "decompress"
+name = "several-archives"
+assertion = "decompress-many"
+
+[[coverage]]
+id = "compress-many"
+source_id = "ouch-readme"
+kind = "example"
+source = "ouch compress"
+flags = []
+target = "variant"
+job = "compress"
+name = "several-inputs"
+assertion = "compress-many"
+
+[[coverage]]
+id = "compress-chain"
+source_id = "ouch-readme"
+kind = "example"
+source = "ouch compress"
+flags = []
+target = "variant"
+job = "compress"
+name = "chained-formats"
+assertion = "compress-chain"

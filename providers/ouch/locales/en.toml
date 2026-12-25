@@ -1,0 +1,315 @@
+# English catalog for ncly ouch.
+
+["ouch.summary"]
+description = "One-line summary of the ouch provider"
+other = "Pack, unpack, and list local archives of many formats"
+
+["ouch.command.compress"]
+description = "Summary of ouch compress"
+other = "Pack files and folders into one new archive, or compress one file"
+
+["ouch.command.decompress"]
+description = "Summary of ouch decompress"
+other = "Unpack one or more whole archives into a folder"
+
+["ouch.command.list"]
+description = "Summary of ouch list"
+other = "List the files, folders, and links of one or more archives"
+
+["ouch.command.tree"]
+description = "Summary of ouch tree"
+other = "Draw the content of an archive as a tree"
+
+["ouch.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new file, whose extensions choose the format, such as photos.tar.gz"
+
+["ouch.arg.input"]
+description = "Summary of the input argument"
+other = "Path to a file or folder to pack"
+
+["ouch.arg.folder"]
+description = "Summary of the folder argument"
+other = "Folder that receives the content, created when it is missing"
+
+["ouch.arg.archive"]
+description = "Summary of the archive argument"
+other = "Path to a local archive or compressed file"
+
+["ouch.flag.format"]
+description = "Summary of --format"
+other = "Format to use instead of the file extensions, such as tar.gz"
+
+["ouch.flag.level"]
+description = "Summary of --level"
+other = "Compression level: 0 to 9 for gz, xz, lz, and lzma, 1 to 9 for bz2, 0 to 11 for br, 0 to 22 for zst"
+
+["ouch.flag.fast"]
+description = "Summary of --fast"
+other = "Use the fastest level of the format"
+
+["ouch.flag.slow"]
+description = "Summary of --slow"
+other = "Use the slowest and highest level of the format"
+
+["ouch.flag.follow_symlinks"]
+description = "Summary of --follow-symlinks"
+other = "Pack what each link names instead of the link"
+
+["ouch.flag.skip_hidden"]
+description = "Summary of --skip-hidden"
+other = "Leave out hidden files and folders inside the input folders"
+
+["ouch.flag.gitignore"]
+description = "Summary of --gitignore"
+other = "Leave out what the Git ignore files name"
+
+["ouch.flag.password_file"]
+description = "Summary of --password-file"
+other = "File whose one line is the password of the archive"
+
+["ouch.flag.max_bytes"]
+description = "Summary of --max-bytes"
+other = "Highest decoded size of one archive, in bytes"
+
+["ouch.flag.force"]
+description = "Summary of --force"
+other = "Replace existing files without a question"
+
+["ouch.text.compress_done"]
+description = "Human output after packing"
+one = "Packed {{.Count}} file into {{.Output}} ({{.Format}}, {{.Size}})."
+other = "Packed {{.Count}} files into {{.Output}} ({{.Format}}, {{.Size}})."
+
+["ouch.text.compress_plan"]
+description = "Human output for a packing dry run"
+one = "Planned {{.Output}} ({{.Format}}) with {{.Count}} file."
+other = "Planned {{.Output}} ({{.Format}}) with {{.Count}} files."
+
+["ouch.text.decompress_done"]
+description = "Human output after unpacking"
+one = "Unpacked {{.Count}} file into {{.Folder}} ({{.Size}})."
+other = "Unpacked {{.Count}} files into {{.Folder}} ({{.Size}})."
+
+["ouch.text.decompress_plan"]
+description = "Human output for an unpacking dry run"
+one = "Checked {{.Count}} file for {{.Folder}} ({{.Size}}). Nothing is written."
+other = "Checked {{.Count}} files for {{.Folder}} ({{.Size}}). Nothing is written."
+
+["ouch.text.entry"]
+description = "One member of a listing"
+other = "{{.Name}}"
+
+["ouch.text.entry_link"]
+description = "One link of a listing, with the path that it names"
+other = "{{.Name}} -> {{.Target}}"
+
+["ouch.text.list_done"]
+description = "Last line of a listing"
+one = "{{.Count}} member."
+other = "{{.Count}} members."
+
+["ouch.text.tree"]
+description = "The drawn tree of an archive, then its number of lines"
+one = "{{.Tree}}{{.Count}} line."
+other = "{{.Tree}}{{.Count}} lines."
+
+["ouch.error.usage"]
+description = "Error for an invalid argument or option"
+other = "Invalid ouch request: {{.Detail}}."
+
+["ouch.error.system"]
+description = "Error of the system during the work"
+other = "The ouch command failed: {{.Detail}}."
+
+["ouch.error.runtime"]
+description = "Error: runtime"
+other = "ouch failed on {{.Path}}, or gave a result that does not match the request."
+
+["ouch.hint.runtime"]
+description = "Hint: runtime"
+other = "Read the output folder before you repeat the call. Nothing is published before the check of the whole result."
+
+["ouch.error.file_not_found"]
+description = "Error: file not found"
+other = "File not found: {{.Path}}."
+
+["ouch.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Check the path and pass an existing file."
+
+["ouch.error.permission_denied"]
+description = "Error: permission denied"
+other = "Permission denied: {{.Path}}."
+
+["ouch.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Give read access to the inputs, or write access to the output folder."
+
+["ouch.error.invalid_archive"]
+description = "Error: invalid archive"
+other = "{{.Path}} is damaged, cut short, or of another format."
+
+["ouch.hint.invalid_archive"]
+description = "Hint: invalid archive"
+other = "Get a complete copy of the file. When its extension is wrong, name the real format with --format."
+
+["ouch.error.unsafe_archive"]
+description = "Error: unsafe archive"
+other = "{{.Path}} holds a member that ouch leaves out: {{.Detail}}."
+
+["ouch.hint.unsafe_archive"]
+description = "Hint: unsafe archive"
+other = "The name leaves the folder, or the member is no file, folder, or link. Read the names with ncly ouch list."
+
+["ouch.error.unknown_format"]
+description = "Error: unknown format"
+other = "No known archive extension in {{.Path}}."
+
+["ouch.hint.unknown_format"]
+description = "Hint: unknown format"
+other = "Use a lowercase extension such as .zip or .tar.gz, or name the format with --format."
+
+["ouch.error.not_listable"]
+description = "Error: not listable"
+other = "{{.Path}} holds one compressed stream and no list of files."
+
+["ouch.hint.not_listable"]
+description = "Hint: not listable"
+other = "Unpack it with ncly ouch decompress."
+
+["ouch.error.name_not_utf8"]
+description = "Error: name not utf8"
+other = "The name of {{.Path}} is not UTF-8, which zip and 7z require."
+
+["ouch.hint.name_not_utf8"]
+description = "Hint: name not utf8"
+other = "Rename the file, or use a tar format."
+
+["ouch.error.same_name"]
+description = "Error: same name"
+other = "Another input already has the name of {{.Path}}."
+
+["ouch.hint.same_name"]
+description = "Hint: same name"
+other = "Pack a parent folder that holds both, or rename one input."
+
+["ouch.error.folder_link"]
+description = "Error: folder link"
+other = "{{.Path}} is a link to a folder, whose content would be lost."
+
+["ouch.hint.folder_link"]
+description = "Hint: folder link"
+other = "Pass --follow-symlinks, or pass the folder itself."
+
+["ouch.error.broken_link"]
+description = "Error: broken link"
+other = "{{.Path}} is a link to nothing, which this format cannot hold."
+
+["ouch.hint.broken_link"]
+description = "Hint: broken link"
+other = "Remove the link, or use a tar or zip format without --follow-symlinks."
+
+["ouch.error.link_loop"]
+description = "Error: link loop"
+other = "{{.Path}} is a link to one of its own parent folders."
+
+["ouch.hint.link_loop"]
+description = "Hint: link loop"
+other = "Leave out --follow-symlinks, or remove the link."
+
+["ouch.error.special_file"]
+description = "Error: special file"
+other = "{{.Path}} is a pipe, a socket, or a device."
+
+["ouch.hint.special_file"]
+description = "Hint: special file"
+other = "Remove it from the input folders."
+
+["ouch.error.empty_sz"]
+description = "Error: empty sz"
+other = "{{.Path}} is empty, and an sz file cannot show that."
+
+["ouch.hint.empty_sz"]
+description = "Hint: empty sz"
+other = "Use another format, such as gz."
+
+["ouch.error.password_required"]
+description = "Error: password required"
+other = "{{.Path}} needs a password."
+
+["ouch.hint.password_required"]
+description = "Hint: password required"
+other = "Write the password in a private file, and pass it with --password-file."
+
+["ouch.error.password_rejected"]
+description = "Error: password rejected"
+other = "The password does not open {{.Path}}."
+
+["ouch.hint.password_rejected"]
+description = "Hint: password rejected"
+other = "Correct the password in the password file."
+
+["ouch.error.too_large"]
+description = "Error: too large"
+other = "The content of {{.Path}} passes the limit."
+
+["ouch.hint.too_large"]
+description = "Hint: too large"
+other = "Check that you trust the archive, then raise --max-bytes."
+
+["ouch.error.output_conflict"]
+description = "Error: output conflict"
+other = "{{.Path}} changed during the run."
+
+["ouch.hint.output_conflict"]
+description = "Hint: output conflict"
+other = "Read the output, then run the command again."
+
+["ouch.hint.input"]
+description = "Hint for an invalid request: input"
+other = "Pass existing files or folders."
+
+["ouch.hint.max_bytes"]
+description = "Hint for an invalid request: max bytes"
+other = "Pass a whole number of bytes, 1 or more."
+
+["ouch.hint.password_file"]
+description = "Hint for an invalid request: password file"
+other = "Write the password alone on the first line of the file."
+
+["ouch.hint.format"]
+description = "Hint for an invalid request: format"
+other = "Join lowercase formats with dots, the archive format first, such as zip or tar.gz."
+
+["ouch.hint.level"]
+description = "Hint for an invalid request: level"
+other = "Leave out the level, or give one that the format knows. tar, zip, 7z, bz3, lz4, and sz have none."
+
+["ouch.hint.bundle"]
+description = "Hint for an invalid request: bundle"
+other = "Put an archive format first, such as .tar.gz instead of .gz."
+
+["ouch.hint.rar"]
+description = "Hint for an invalid request: rar"
+other = "Use another archive format, such as .zip or .7z."
+
+["ouch.hint.output"]
+description = "Hint for an invalid request: output"
+other = "Choose an output path in an existing folder that is none of the inputs."
+
+["ouch.hint.inside"]
+description = "Hint for an invalid request: inside"
+other = "Choose an output outside the input folders."
+
+["ouch.hint.folder"]
+description = "Hint for an invalid request: folder"
+other = "Choose a folder that exists or whose parent folder exists, and that holds no input."
+
+["ouch.hint.archives"]
+description = "Hint for an invalid request: archives"
+other = "Unpack these archives into separate folders."
+
+["ouch.hint.kinds"]
+description = "Hint for an invalid request: kinds"
+other = "Choose another folder, or move the existing path away."

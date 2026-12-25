@@ -1,0 +1,65 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "577b55fd36c251458124a1c93fd988fa8e5faaa60c01c314c35ac634c13a154d"
+
+[[jobs]]
+id = "compress"
+source = "ouch compress"
+flags = []
+class = "command"
+wave = 1
+command = "ouch compress"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "decompress"
+source = "ouch decompress"
+flags = []
+class = "command"
+wave = 1
+command = "ouch decompress"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "list"
+source = "ouch list"
+flags = []
+class = "command"
+wave = 1
+command = "ouch list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "list-tree"
+source = "ouch list"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "ouch tree"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "show-help"
+source = "ouch"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "ouch"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help-command"
+source = "ouch help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"

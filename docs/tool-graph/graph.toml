@@ -2206,9 +2206,15 @@ command = "sudo pacman -S gzip"
 
 [tool.ouch]
 kind = "cli"
+access = "open"
 collections = ["archive"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "ouch"
+
+[tool.ouch.install.macos]
+with = "brew"
+command = "brew install ouch"
 
 [tool.ouch.install.linux]
 with = "pacman"

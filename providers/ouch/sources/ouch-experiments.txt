@@ -1,0 +1,336 @@
+# ouch 0.8.3 (Arch ouch 0.8.3-1), LC_ALL=C, empty stdin. O is stdout, E is stderr, cut to a few lines.
+## compress
+$ ouch c t t.tar
+E [INFO] Compressing "t"
+E [INFO] Compressing "t/sub"
+E [INFO] Compressing "t/sub/b.txt"
+E [INFO] Compressing "t/.git"
+exit 0
+$ ouch -q c t t.7z
+exit 0
+$ ouch -q c -H t h.tar
+exit 0
+$ ouch -q l h.tar
+O t/
+O t/sub/
+O t/sub/b.txt
+O t/a.txt
+O t/x.log
+O t/link
+exit 0
+$ ouch -q c -g t g.tar
+exit 0
+$ ouch -q l g.tar
+O t/
+O t/sub/
+O t/sub/b.txt
+O t/a.txt
+O t/.gitignore
+O t/link
+exit 0
+$ ouch -q c -S t s.tar
+exit 0
+$ ouch l s.tar
+O Archive: "s.tar"
+O t/
+O t/sub/
+O t/sub/b.txt
+O t/.git/
+O t/.git/c
+O t/a.txt
+O t/.gitignore
+O t/x.log
+O t/link
+exit 0
+$ ouch c t t.gz
+E [ERROR] Cannot compress to "t.gz"
+E  - You are trying to compress a folder.
+E  - The compression format 'gz' does not accept multiple files.
+E  - Formats that bundle files into an archive are tar, zip and 7z.
+exit 1
+$ ouch c f.txt x.rar
+E [ERROR] Recognised but unsupported format
+E  - Creating RAR archives is not allowed due to licensing restrictions.
+exit 1
+$ ouch c f.txt noext
+E [ERROR] Cannot compress to "noext"
+E  - You must supply the compression format
+E 
+E hint: Try adding supported extensions (see --help):
+exit 1
+$ ouch c f.txt f.TAR
+E [ERROR] Cannot compress to "f.TAR"
+E  - You must supply the compression format
+E 
+E hint: Try adding supported extensions (see --help):
+exit 1
+$ ouch c f.txt s/f.txt dup.tar
+E [INFO] Compressing "f.txt"
+E [INFO] Compressing "f.txt"
+E [INFO] Output file size:   3.07 kiB
+E [INFO] Successfully compressed to "dup.tar"
+exit 0
+$ ouch -q l dup.tar
+O f.txt
+O f.txt
+exit 0
+$ ouch -q c f.txt s/f.txt dup.zip
+E [ERROR] Invalid zip archive
+E  - Duplicate filename: f.txt
+exit 1
+$ ouch -q c f.txt o.weird -f tar.gz
+exit 0
+$ ouch c f.txt f.txt.gz
+E [INFO] Input file size:   4.00   B
+E [INFO] Output file size:  24.00   B
+E [INFO] Successfully compressed to "f.txt.gz"
+exit 0
+$ ouch c f.txt f.txt.gz
+E [ERROR] Cannot read input to resolve file conflict
+E  - Tried to ask: "Handle file conflict for "f.txt.gz":"
+E  - Stdin is connected to /dev/null, so the prompt cannot be answered.
+E 
+exit 1
+## level: size of a 348894 byte text
+tar 0=350720 1=350720 9=350720 11=350720 22=350720 100=350720 fast=350720 slow=350720
+zip 0=128686 1=128686 9=128686 11=128686 22=128686 100=128686 fast=128686 slow=128686
+7z 0=16238 1=16238 9=16238 11=16238 22=16238 100=16238 fast=16238 slow=16238
+bz3 0=49648 1=49648 9=49648 11=49648 22=49648 100=49648 fast=49648 slow=49648
+lz4 0=250899 1=250899 9=250899 11=250899 22=250899 100=250899 fast=250899 slow=250899
+sz 0=250752 1=250752 9=250752 11=250752 22=250752 100=250752 fast=250752 slow=250752
+gz 0=348962 1=225749 9=127441 11=127441 22=127441 100=127441 fast=225749 slow=127441
+xz 0=11196 1=9320 9=16180 11=16180 22=16180 100=16180 fast=9320 slow=16180
+lz 0=9238 1=9289 9=16146 11=16146 22=16146 100=16146 fast=9289 slow=16146
+lzma 0=9225 1=9276 9=16133 11=16133 22=16133 100=16133 fast=9276 slow=16133
+zst 0=50364 1=147343 9=47539 11=47539 22=21028 100=21028 fast=147343 slow=21028
+bz2 0=68310 1=68310 9=80835 11=80835 22=80835 100=80835 fast=68310 slow=80835
+br 0=73050 1=60181 9=29024 11=84391 22=84391 100=84391 fast=60181 slow=84391
+## list
+$ ouch l t.tar
+O Archive: "t.tar"
+O t/
+O t/sub/
+O t/sub/b.txt
+O t/.git/
+O t/.git/c
+O t/a.txt
+O t/.gitignore
+O t/x.log
+O t/link -> a.txt
+exit 0
+$ ouch -q l t.tar
+O t/
+O t/sub/
+O t/sub/b.txt
+O t/.git/
+O t/.git/c
+O t/a.txt
+O t/.gitignore
+O t/x.log
+O t/link
+exit 0
+$ ouch -q l -t t.tar
+O └── t/
+O    ├── sub/
+O    │  └── b.txt
+O    ├── .git/
+O    │  └── c
+O    ├── a.txt
+O    ├── .gitignore
+O    ├── x.log
+O    └── link -> a.txt
+exit 0
+$ ouch l t.7z
+O Archive: "t.7z"
+O t/sub/b.txt
+O t/.git/c
+O t/a.txt
+O t/.gitignore
+O t/x.log
+O t/link
+O t/
+O t/sub/
+O t/.git/
+exit 0
+$ ouch l f.txt.gz -f gz
+E [ERROR] Cannot list archive contents
+E  - Only archives can have their contents listed
+E  - Files are not archives: "f.txt.gz"
+exit 1
+$ ouch l nope.zip
+E [ERROR] failed to canonicalize path `nope.zip`: No such file or directory (os error 2)
+E  - File not found
+exit 1
+## decompress
+$ ouch d t.tar -d d1
+E [INFO] Directory "d1" created
+E [INFO] Directory "d1/t" created
+E [INFO] Directory "d1/t/sub" created
+E [INFO] extracted (  4.00   B) "d1/t/sub/b.txt"
+exit 0
+$ ouch d t.tar -d d1
+E [ERROR] Cannot read input to resolve file conflict
+E  - Tried to ask: "Handle file conflict for "d1":"
+E  - Stdin is connected to /dev/null, so the prompt cannot be answered.
+E 
+exit 1
+$ ouch d t.tar -d d1 -n
+exit 0
+$ ouch d f.txt.gz -d d2
+E [INFO] Directory "d2" created
+E [INFO] File "f.txt.gz" decompressed to "d2/f.txt"
+E [INFO] Input file size:  24.00   B
+E [INFO] Output file size:   4.00   B
+exit 0
+$ ouch d --here ../dup.tar -n
+E [INFO] extracted (  4.00   B) "f.txt"
+E [INFO] extracted (  4.00   B) "f.txt"
+E [INFO] Successfully decompressed archive to "."
+E [INFO] Files unpacked: 2
+exit 0
+$ cat f.txt
+O dup
+exit 0
+## passwords
+$ ouch -q c -p pw f.txt p.zip
+exit 0
+$ ouch d p.zip -d p1
+E [INFO] Directory "p1" created
+E [INFO] extracted (  4.00   B) "p1/f.txt"
+E [INFO] Successfully decompressed archive to "p1"
+E [INFO] Files unpacked: 1
+exit 0
+$ ouch d e.zip -d e1
+E [INFO] Directory "e1" created
+E [ERROR] Unsupported zip archive
+E  - Password required to decrypt file
+exit 1
+$ ouch l e.zip
+O Archive: "e.zip"
+E [ERROR] Unsupported zip archive
+E  - Password required to decrypt file
+exit 1
+$ env OUCH_PASSWORD=no ouch -q d e.zip -d e2
+E [ERROR] Invalid password
+E  - The provided password is incorrect
+exit 1
+$ env OUCH_PASSWORD=pw ouch -q d e.zip -d e3
+exit 0
+$ env ACCESSIBLE= ouch l t.tar
+E error: a value is required for '--accessible' but none was supplied
+E   [possible values: true, false]
+E 
+E For more information, try '--help'.
+exit 2
+## limit
+$ env OUCH_MAX_DECOMPRESSED_BYTES=3 ouch -q d t.tar -d m1
+E [ERROR] Failed to decompress t.tar
+E  - decompression output exceeded configured limit (see OUCH_MAX_DECOMPRESSED_BYTES)
+exit 1
+## damage
+$ ouch -q d c.tar -d c-tar
+E [ERROR] Failed to decompress c.tar
+E  - failed to unpack `/work/c-tar/n`
+exit 1
+$ ouch -q d c.zip -d c-zip
+E [ERROR] Invalid zip archive
+E  - Could not find EOCD
+exit 1
+$ ouch -q d c.7z -d c-7z
+E [ERROR] 7z error
+E  - Io(Error { kind: UnexpectedEof, message: "failed to fill whole buffer" }, "")
+exit 1
+$ ouch -q d c.gz -d c-gz
+E [ERROR] Failed to decompress c.gz
+E  - unexpected end of file
+exit 1
+$ ouch -q d c.xz -d c-xz
+E [ERROR] Failed to decompress c.xz
+E  - failed to fill whole buffer
+exit 1
+$ ouch -q d c.zst -d c-zst
+E [ERROR] Failed to decompress c.zst
+E  - incomplete frame
+exit 1
+$ ouch -q d c.bz2 -d c-bz2
+E [ERROR] Failed to decompress c.bz2
+E  - decompression not finished but EOF reached
+exit 1
+$ ouch -q d c.bz3 -d c-bz3
+E [ERROR] Failed to decompress c.bz3
+E  - failed to fill whole buffer
+exit 1
+$ ouch -q d c.lz4 -d c-lz4
+E [ERROR] Failed to decompress c.lz4
+E  - failed to fill whole buffer
+exit 1
+$ ouch -q d c.sz -d c-sz
+E [ERROR] Failed to decompress c.sz
+E  - failed to fill whole buffer
+exit 1
+$ ouch -q d c.lz -d c-lz
+E [ERROR] Failed to decompress c.lz
+E  - dist overflow
+exit 1
+$ ouch -q d c.lzma -d c-lzma
+E [ERROR] Failed to decompress c.lzma
+E  - dist overflow
+exit 1
+$ ouch -q d c.br -d c-br
+E [ERROR] Failed to decompress c.br
+E  - Invalid Data
+exit 1
+$ ouch -q l z.tar
+exit 0
+$ ouch -q d z.lz4 -d z4
+E [ERROR] Failed to decompress z.lz4
+E  - failed to fill whole buffer
+exit 1
+$ ouch -q d z.lz -d zl
+exit 0
+$ ouch d up.tar -d u1
+E [INFO] Directory "u1" created
+E [INFO] extracted (  2.00   B) "u1/../up.txt"
+E [INFO] Successfully decompressed archive to "u1"
+E [INFO] Files unpacked: 1
+exit 0
+$ ls -A u1
+exit 0
+$ ouch c pipe pipe.tar
+exit 124
+$ ouch -q l a.rar
+O note.txt
+O sub/two.txt
+exit 0
+$ ouch -q l cut.rar
+O note.txt
+exit 0
+## links and names
+$ env OUCH_MAX_DECOMPRESSED_BYTES=3 ouch -q d a.rar -d rl
+exit 0
+$ ouch -q c dir dir.tar
+exit 0
+$ ouch l dir.tar
+O Archive: "dir.tar"
+O dir -> t
+O dir/sub/
+O dir/sub/b.txt
+O dir/.git/
+O dir/.git/c
+O dir/a.txt
+O dir/.gitignore
+O dir/x.log
+O dir/link -> a.txt
+exit 0
+$ ouch -q c bad bad.7z
+E [ERROR] bad: IO error for operation on bad: No such file or directory (os error 2)
+exit 1
+$ ouch -q c n� nn.zip
+E [ERROR] Cannot build zip archive
+E  - Zip archives require files to have valid UTF-8 paths
+E  - Files with invalid paths: "n�"
+exit 1
+$ ouch -q c f.txt pp.gz
+E [ERROR] failed to open file `/work/f.txt`: Permission denied (os error 13)
+E  - Permission denied
+exit 1

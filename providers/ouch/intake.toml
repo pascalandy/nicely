@@ -1,0 +1,102 @@
+# Intake record for ouch 0.8.3. Facts come from the installed package and free local experiments in throwaway folders.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: ouch 0.8.3 ships one executable, ouch, with the subcommands compress, decompress, list, and help. It needs no account. Arch installs it with pacman -S ouch, and Homebrew with brew install ouch."
+source = "sources/ouch-readme.txt and sources/ouch-help.txt"
+revision = "0.8.3"
+read = "Installation, and ouch --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Formats: tar, zip, and 7z hold several files. gz, bz, bz2, bz3, lz4, xz, lzma, lz, sz, zst, and br hold one stream. rar can be read but never written. Aliases such as tgz, cbz, epub, cb7, and cbr name them. Formats chain, such as tar.gz.xz, with the archive format first. Extensions are lowercase."
+source = "sources/ouch-readme.txt and sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "Supported formats, and the compress runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Output: list writes one line per member on stdout, and with --quiet it drops the header and the link targets. Messages and errors go to stderr. A control character or an invalid byte of a name shows as U+FFFD. The provider reads both listings to tell a link from a name that holds an arrow."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "list, and links and names"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 is success, 1 is a failure of any cause, and 2 is a refused command line. The first [ERROR] line and its details give the cause. The error table of the client holds the patterns seen here."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "every run that exits 1 or 2"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on reading: ouch exits 0 on an empty tar, on text named .lz, on a rar cut between two members, and on a tar member with .. in its name, which it reports as extracted and skips. A tar chain cut in the trailer of its last stream also passes. The provider decodes the outer streams on their own, checks the end marks of tar, lz4, lz, and rar 5, and compares the extracted tree with the listing."
+source = "sources/ouch-experiments.txt, and a sweep that cut each format at up to 47 lengths"
+revision = "0.8.3"
+read = "damage"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on writing: compress accepts --password and writes a file without encryption, a tar keeps two members of one name, and a tar with a link to a folder as its input cannot be extracted again. The provider gives compress no password, refuses these inputs, and extracts each new file again to compare every byte with its source."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "passwords, compress, and links and names"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: ouch asks before it replaces a file, and stops with exit 1 on an empty stdin. With --here it replaces files without asking, even with --no. The provider runs ouch only on new private paths, and publishes the files itself."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "compress and decompress"
+
+[[facts]]
+kind = "sourced"
+statement = "Levels: --level, --fast, and --slow change gz, xz, lz, and lzma (0 to 9), bz2 (1 to 9), br (0 to 11), and zst (0 to 22). ouch clamps a higher value without a message. They change nothing for tar, zip, 7z, bz3, lz4, and sz, though the help says all formats. The provider refuses a level that has no effect."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "level"
+
+[[facts]]
+kind = "sourced"
+statement = "A named pipe among the inputs blocks ouch without end. The provider refuses each input that is no file, folder, or link."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "damage, the run on a pipe that ends with exit 124 of timeout"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: OUCH_PASSWORD gives the password, ACCESSIBLE changes the messages and stops the program when it is no boolean, and OUCH_MAX_DECOMPRESSED_BYTES bounds the decoded size, except for rar. The client removes the caller's values. It passes the password of --password-file and the bound of --max-bytes this way, so neither appears in the arguments."
+source = "sources/ouch-experiments.txt"
+revision = "0.8.3"
+read = "passwords, limit, and links and names"
+
+[[facts]]
+kind = "sourced"
+statement = "7z stores the content behind a link to a file, an empty folder for a link to a folder without --follow-symlinks, and no permission bits. zip and 7z refuse a name that is not UTF-8."
+source = "sources/ouch-experiments.txt, and further runs of the same version"
+revision = "0.8.3"
+read = "links and names"
+
+[[facts]]
+kind = "inference"
+statement = "Damage that no format can show stays unseen: changed bytes inside a plain tar member, or in a zst or lzma stream without a checksum, and an sz stream cut exactly between two chunks. The skill states this limit."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, not exposed: --threads only tunes speed. --yes, --no, --quiet, and --accessible only shape prompts and messages, and the client fixes them. --hidden and --gitignore change nothing on decompress and list. The default folder name of decompress is replaced by a required folder argument."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, not exposed: --remove deletes the source, and principle P09 allows a deletion of a user file only through the OS trash of the SDK, which COR-629 still holds. The operand - reads stdin, and a wrapped program gets an empty stdin. A saved file gives the same result."
+
+[[facts]]
+kind = "inference"
+statement = "No function of ouch 0.8.3 downloads data or contacts a server: its help shows no such option, and each live assertion passes in a sandbox without a network. So no job is excluded by the human."
+
+[[experiments]]
+command = "for each format, ouch decompress on the file cut at up to 47 lengths"
+result = "Silent success at some lengths for tar, lz4, lz, sz, lzma, and every tar chain but tar.bz3. No silent success for zip, 7z, gz, xz, zst, bz2, bz3, and br"
+
+[[experiments]]
+command = "ouch list and ouch decompress on a stored rar 5 file made by hand"
+result = "Both read it. Cut after the first member, both exit 0 with one member"
