@@ -10,8 +10,10 @@ flags = ["-n", "-v"]
 class = "command"
 wave = 1
 command = "rename preview"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:16"
 
 [[jobs]]
 id = "apply"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "rename apply"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:90"
 
 [[jobs]]
 id = "copy"
@@ -30,8 +34,10 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "rename copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:436"
 
 [[jobs]]
 id = "link"
@@ -40,8 +46,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "rename link"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:530"
 
 [[jobs]]
 id = "replace"
@@ -50,8 +58,10 @@ flags = ["-b", "-f"]
 class = "command"
 wave = 1
 command = "rename replace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:624"
 
 [[jobs]]
 id = "command"
