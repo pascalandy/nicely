@@ -10,8 +10,9 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "hunspell check"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "list-misspelled"
@@ -20,8 +21,9 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "hunspell list"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "list-accepted"
@@ -30,8 +32,9 @@ flags = ["-G"]
 class = "command"
 wave = 1
 command = "hunspell accepted"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "list-lines"
@@ -40,8 +43,9 @@ flags = ["-L"]
 class = "command"
 wave = 1
 command = "hunspell lines"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "check-entries"
@@ -50,8 +54,9 @@ flags = ["-w"]
 class = "command"
 wave = 1
 command = "hunspell entries"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "locate"
@@ -60,8 +65,9 @@ flags = ["-u3"]
 class = "command"
 wave = 1
 command = "hunspell locate"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "fix"
@@ -70,8 +76,9 @@ flags = ["-U"]
 class = "command"
 wave = 1
 command = "hunspell fix"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "sed-script"
@@ -80,8 +87,9 @@ flags = ["-u2"]
 class = "command"
 wave = 1
 command = "hunspell sed-script"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "stem"
@@ -90,8 +98,9 @@ flags = ["-s"]
 class = "command"
 wave = 1
 command = "hunspell stem"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "analyze"
@@ -100,8 +109,9 @@ flags = ["-m"]
 class = "command"
 wave = 1
 command = "hunspell analyze"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "suffixes"
@@ -110,8 +120,9 @@ flags = ["-S"]
 class = "command"
 wave = 1
 command = "hunspell suffixes"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "trace"
@@ -120,8 +131,9 @@ flags = ["--trace"]
 class = "command"
 wave = 1
 command = "hunspell trace"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "dictionaries"
@@ -130,8 +142,9 @@ flags = ["-D"]
 class = "command"
 wave = 1
 command = "hunspell dictionaries"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "learn"
@@ -140,8 +153,9 @@ flags = ["-a", "-p"]
 class = "command"
 wave = 1
 command = "hunspell learn"
-status = "implemented"
+status = "blocked"
 owner = "claude-opus-5-6"
+last_failure = "upstream version \"3.2.06\" differs from the approved inventory \"1.7.6\""
 
 [[jobs]]
 id = "interactive-editor"
