@@ -43,7 +43,7 @@ const (
 	space = " \t\r\n\f"
 )
 
-// inName reports a byte that a name of SQLite can hold, so a $ after it belongs to the name.
+// inName reports a byte that a name of SQLite can hold. A $ after it belongs to the name, but @, # and : start a variable.
 func inName(b byte) bool {
 	return b >= 0x80 || b == '_' || b == '$' || '0' <= b && b <= '9' || 'a' <= b|0x20 && b|0x20 <= 'z'
 }
@@ -76,7 +76,7 @@ func oneStatement(sql string) (string, error) {
 		if outside && variable && b == '(' {
 			return "", refused
 		}
-		variable = outside && (variable && (inName(b) || b == ':') || !name && strings.IndexByte("$@#:", b) >= 0)
+		variable = outside && (variable && (inName(b) || b == ':') || b == '$' && !name || strings.IndexByte("@#:", b) >= 0)
 		name = outside && inName(b)
 		// Both bytes that open a comment belong to it.
 		pair := sql[max(0, at-1):min(len(sql), at+2)]

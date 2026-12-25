@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"strings"
+	"unicode"
 )
 
 func countRows(path string, each func(columns []string, row map[string]any)) (int, error) {
@@ -17,10 +18,10 @@ func countRows(path string, each func(columns []string, row map[string]any)) (in
 	return decode(bufio.NewReader(f), each)
 }
 
-// broken reports a line break in a name or a value.
+// broken reports a control character in a name or a value. The markdown format breaks the line at each of them.
 func broken(names []string, row map[string]any) bool {
 	for _, name := range names {
-		if value, _ := row[name].(string); strings.Contains(name+value, "\n") {
+		if value, _ := row[name].(string); strings.ContainsFunc(name+value, unicode.IsControl) {
 			return true
 		}
 	}
@@ -45,15 +46,15 @@ func checkExport(path string, e Export, want int, breaks bool) (int, error) {
 	default:
 		got, err = countLines(r, e.Format)
 	}
+	if err == nil && got == 0 {
+		return 0, fail(CodeNoResult, "no_result", e.Output)
+	}
 	got -= headLines(e)
 	if breaks && (e.Format == "tabs" || e.Format == "markdown") {
 		got = min(got, want)
 	}
-	if err != nil || got < 0 {
+	if err != nil || got <= 0 {
 		return 0, errors.Join(errShape, err)
-	}
-	if got == 0 {
-		return 0, fail(CodeNoResult, "no_result", e.Output)
 	}
 	return got, nil
 }

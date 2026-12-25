@@ -95,13 +95,11 @@ func cell(value any) string {
 }
 
 func line(call provider.Call, cells ...string) {
-	for i, c := range cells {
-		cells[i] = strings.Map(func(r rune) rune {
-			if unicode.IsControl(r) && r != '\t' || unicode.Is(unicode.Cf, r) {
-				return unicode.ReplacementChar
-			}
-			return r
-		}, c)
-	}
-	provider.PrintLine(call, call.Printer.T("sqlite.text.line", fields{"Line": strings.Join(cells, " | ")}))
+	text := strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) && r != '\t' || unicode.Is(unicode.Cf, r) {
+			return unicode.ReplacementChar
+		}
+		return r
+	}, strings.Join(cells, " | "))
+	provider.PrintLine(call, call.Printer.T("sqlite.text.line", fields{"Line": text}))
 }

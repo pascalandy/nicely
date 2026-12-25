@@ -57,6 +57,15 @@ func TestCutText(t *testing.T) {
 	}
 }
 
+// TestLineNames gives a column name with a line break. The JSON answer and the text answer both keep its value.
+func TestLineNames(t *testing.T) {
+	tool(t, `printf %s '[{"1 +\n2":3}]'; exit 0`)
+	v, data := run(t, find(t, "query").call(t, folder(t)))
+	if raw, _ := json.Marshal(data); v.Exit != 0 || !strings.Contains(string(raw), `"columns":["1 +\n2"]`) {
+		t.Errorf("%+v %s", v, raw)
+	}
+}
+
 func TestScriptGuard(t *testing.T) {
 	tool(t, "")
 	for _, path := range []string{"execute", "changeset"} {

@@ -73,7 +73,7 @@ func TestOneStatement(t *testing.T) {
 		"SELECT 1": "SELECT 1", "SELECT 1; -- c": "SELECT 1", "; /* a; */ SELECT ';' ;;": "SELECT ';' ", "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2;": "SELECT 'a'';b', \"x;\", `y;`, [z;] -- ;\n, 2",
 		"SELECT /* ; */ 3;/* d */": "SELECT /* ; */ 3", "-- a\nSELECT 4-1/2 -- ;": "SELECT 4-1/2 -- ;", "\ufeffSELECT 5": "SELECT 5", "SELECT :a, @b, $c, '$d(;)'": "SELECT :a, @b, $c, '$d(;)'",
 		"": "", ";": "", "-- c": "", "/* c */ ;": "", "SELECT 1; SELECT 2": "", ".tables": "", " .tables": "", "SELECT 1 WHERE 0; SELECT 2": "", "SELECT '\x00'": "", "SELECT 1; '": "",
-		"SELECT $a('); SELECT $b(')": "", "SELECT @a::b(;)": "", "SELECT :é(\"": "",
+		"SELECT $a('); SELECT $b(')": "", "SELECT @a::b(;)": "", "SELECT:a(') WHERE 0; SELECT 2 -- '": "", "SELECT@a(') WHERE 0; SELECT 2 -- '": "", "SELECT 1 AND#a('); SELECT 2 -- '": "", "SELECT:a, (2)": "SELECT:a, (2)", "SELECT :é(\"": "",
 		"SELECT $α('); SELECT $β(')": "", "SELECT $" + strings.Repeat("a", 300) + "('); SELECT 2 -- '": "", "SELECT 1, \ufeff$a(')": "", "SELECT 'x'$a(')": "",
 		"WITH a$b(x) AS (SELECT 1) SELECT x FROM a$b": "WITH a$b(x) AS (SELECT 1) SELECT x FROM a$b", "SELECT é$b(1)": "SELECT é$b(1)", "SELECT max(:a,(2))": "SELECT max(:a,(2))",
 		" \ufeff/* ; */\ufeff\ufeffPRAGMA a": "PRAGMA a", "\ufeff": "", "SELECT\ufeff$a(1)": "SELECT\ufeff$a(1)",
