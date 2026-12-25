@@ -72,28 +72,50 @@ func TestVerify(t *testing.T) {
 			t.Errorf("%s: a complete PDF is refused: %v", name, err)
 		}
 	}
-	for name, data := range map[string][]byte{
-		"not a PDF":               []byte("not a pdf"),
-		"no xref":                 []byte("%PDF-1.4\n%%EOF\n"),
-		"startxref of zero":       []byte("%PDF-1.4\nstartxref\n0\n%%EOF\n"),
-		"end cut":                 complete[:len(complete)-7],
-		"middle cut":              slices.Concat(complete[:60], complete[bytes.Index(complete, []byte("xref\n")):]),
-		"xref offsets moved":      write(healthy, 7, 5),
-		"wrong size":              write(healthy, 0, 9),
-		"no page":                 write(with(2, "<< /Type /Pages /Kids [] /Count 0 >>"), 0, 5),
-		"empty kid of the pages":  write(with(3, "<< /Type /Pages /Kids [] /Count 0 >>"), 0, 5),
-		"wrong page count":        write(with(2, "<< /Type /Pages /Kids [3 0 R] /Count 2 >>"), 0, 5),
-		"no media box":            write(with(3, "<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>"), 0, 5),
-		"missing content":         write(with(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 10 10] /Contents 9 0 R >>"), 0, 5),
-		"stream shorter":          write(with(4, "<< /Length 500 >>\nstream\nBT ET\nendstream"), 0, 5),
-		"stream longer":           write(with(4, "<< /Length 2 >>\nstream\nBT ET\nendstream"), 0, 5),
-		"stream without an end":   write(with(4, "<< /Length 5 >>\nstream\nBT ET"), 0, 5),
-		"unknown indirect length": write(with(4, "<< /Length 99 0 R >>\nstream\nBT ET\nendstream"), 0, 5),
-		"Flate stream not flate":  write(with(4, "<< /Length 5 /Filter /FlateDecode >>\nstream\nabcde\nendstream"), 0, 5),
-		"Flate stream cut":        write(with(4, flate(t, "BT ET BT ET BT ET", 6)), 0, 5),
-	} {
-		if Verify(data) == nil {
-			t.Errorf("%s: a broken PDF is accepted", name)
+	predicted := strings.Replace(flate(t, "BT ET", 0), " >>", " /DecodeParms << /Predictor 15 >> >>", 1)
+	if err := Verify(write(with(4, predicted), 0, 5)); err != nil {
+		t.Errorf("a complete PDF with a predictor is refused: %v", err)
+	}
+	refuse(t, map[string]defect{
+		"not a PDF":               {[]byte("not a pdf"), "lacks header"},
+		"no xref":                 {[]byte("%PDF-1.4\n%%EOF\n"), "lacks startxref"},
+		"startxref of zero":       {[]byte("%PDF-1.4\nstartxref\n0\n%%EOF\n"), "startxref offset"},
+		"end cut":                 {complete[:len(complete)-7], "lacks header or EOF"},
+		"middle cut":              {slices.Concat(complete[:60], complete[70:]), "XRef stream header"},
+		"xref offsets moved":      {write(healthy, 7, 5), "missing header"},
+		"wrong size":              {write(healthy, 0, 9), "/Size does not match"},
+		"huge subsection":         {bytes.Replace(complete, []byte("xref\n0 5"), []byte("xref\n0 9223372036854775807"), 1), "incomplete PDF xref"},
+		"trailer without its end": {bytes.Replace(complete, []byte("/Root 1 0 R >>"), []byte("/Root 1 0 R"), 1), "trailer dictionary"},
+		"trailer without a start": {bytes.Replace(complete, []byte("<< /Size"), []byte("/Size"), 1), "trailer dictionary"},
+		"no page":                 {write(with(2, "<< /Type /Pages /Kids [] /Count 0 >>"), 0, 5), "invalid /Count"},
+		"no kids":                 {write(with(2, "<< /Type /Pages /Kids [ ] /Count 1 >>"), 0, 5), "empty /Kids"},
+		"wrong page count":        {write(with(2, "<< /Type /Pages /Kids [3 0 R] /Count 2 >>"), 0, 5), "/Count mismatch"},
+		"no media box":            {write(with(3, "<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>"), 0, 5), "/MediaBox"},
+		"missing content":         {write(with(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 10 10] /Contents 9 0 R >>"), 0, 5), "/Contents missing"},
+		"stream shorter":          {write(with(4, "<< /Length 500 >>\nstream\nBT ET\nendstream"), 0, 5), "does not match /Length"},
+		"stream longer":           {write(with(4, "<< /Length 2 >>\nstream\nBT ET\nendstream"), 0, 5), "does not match /Length"},
+		"stream without an end":   {write(with(4, "<< /Length 5 >>\nstream\nBT ET"), 0, 5), "missing endstream"},
+		"damaged stream keyword":  {write(with(4, "<< /Length 5 >>\nstrexm\nBT ET\nendstream"), 0, 5), "endstream without a stream"},
+		"damaged stream options":  {write(with(4, "<< /Length 5 >x\nstream\nBT ET\nendstream"), 0, 5), "endstream without a stream"},
+		"unknown indirect length": {write(with(4, "<< /Length 99 0 R >>\nstream\nBT ET\nendstream"), 0, 5), "/Length 99 not found"},
+		"Flate stream not flate":  {write(with(4, "<< /Length 5 /Filter /FlateDecode >>\nstream\nabcde\nendstream"), 0, 5), "flate stream invalid"},
+		"Flate stream cut":        {write(with(4, flate(t, "BT ET BT ET BT ET", 6)), 0, 5), "flate stream truncated"},
+		"page image cut": {write(with(4, strings.Replace(flate(t, "BT ET BT ET", 6), " >>",
+			" /DecodeParms << /Predictor 15 >> >>", 1)), 0, 5), "flate stream truncated"},
+	})
+}
+
+// defect is a broken PDF, with a part of the only reason that may refuse it.
+type defect struct {
+	data []byte
+	want string
+}
+
+func refuse(t *testing.T, defects map[string]defect) {
+	t.Helper()
+	for name, d := range defects {
+		if err := Verify(d.data); err == nil || !strings.Contains(err.Error(), d.want) {
+			t.Errorf("%s: Verify = %v, want a refusal with %q", name, err, d.want)
 		}
 	}
 }
@@ -128,16 +150,18 @@ func TestVerifyReadsCompressedObjects(t *testing.T) {
 	if err := Verify(complete); err != nil {
 		t.Fatalf("a complete PDF is refused: %v", err)
 	}
-	for name, data := range map[string][]byte{
-		"object stream cut": compressed(t, 6),
-		"no root":           bytes.Replace(complete, []byte("/Root 1 0 R"), []byte("/Root 9 0 R"), 1),
-		"short xref":        bytes.Replace(complete, []byte("/Size 8"), []byte("/Size 9"), 1),
-		"wrong row width":   bytes.Replace(complete, []byte("/W [1 2 1]"), []byte("/W [1 1 1]"), 1),
-	} {
-		if Verify(data) == nil {
-			t.Errorf("%s: a broken PDF is accepted", name)
-		}
+	replace := func(old, replacement string) []byte {
+		return bytes.Replace(complete, []byte(old), []byte(replacement), 1)
 	}
+	refuse(t, map[string]defect{
+		"object stream cut": {compressed(t, 6), "ObjStm flate invalid"},
+		"no root":           {replace("/Root 1 0 R", "/Root 9 0 R"), "/Root missing"},
+		"short xref":        {replace("/Size 8", "/Size 9"), "length mismatch"},
+		"wrong row width":   {replace("/W [1 2 1]", "/W [1 1 1]"), "length mismatch"},
+		"huge size":         {replace("/Size 8", "/Size 4611686018427387904"), "length mismatch"},
+		"huge index":        {replace("/Size 8", "/Size 8 /Index [0 9223372036854775807 8 9]"), "/Index range"},
+		"short index":       {replace("/Size 8", "/Size 8 /Index [0 7]"), "does not cover"},
+	})
 }
 
 func TestExtractObjStmOverflowAndIndirectLength(t *testing.T) {

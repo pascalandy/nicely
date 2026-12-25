@@ -2,9 +2,7 @@ package pdf
 
 import (
 	"bytes"
-	"compress/zlib"
 	"fmt"
-	"io"
 	"regexp"
 	"strconv"
 	"strings"
@@ -41,7 +39,7 @@ func parseClassicXref(data []byte, xrefOff, sxIdx int) (map[objKey]int, objKey, 
 		}
 		firstObj, err1 := strconv.Atoi(hdr[0])
 		count, err2 := strconv.Atoi(hdr[1])
-		if err1 != nil || err2 != nil || firstObj < 0 || count <= 0 || i+count >= len(lines) {
+		if err1 != nil || err2 != nil || firstObj < 0 || count <= 0 || count >= len(lines)-i {
 			return nil, objKey{}, fmt.Errorf("incomplete PDF xref subsection")
 		}
 		i++
@@ -69,6 +67,10 @@ func parseClassicXref(data []byte, xrefOff, sxIdx int) (map[objKey]int, objKey, 
 		return nil, objKey{}, fmt.Errorf("PDF trailer missing")
 	}
 	trailer := strings.Join(lines[i:], "\n")
+	dict := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(trailer), "trailer"))
+	if !strings.HasPrefix(dict, "<<") || !strings.HasSuffix(dict, ">>") {
+		return nil, objKey{}, fmt.Errorf("PDF trailer dictionary is malformed")
+	}
 	if err := checkSize(trailer, totalEntries); err != nil {
 		return nil, objKey{}, err
 	}
@@ -118,23 +120,19 @@ func parseXRefStream(data []byte, xrefOff, sxIdx int) (map[objKey]int, map[int]c
 		return nil, nil, objKey{}, err
 	}
 	if strings.Contains(dict, "/FlateDecode") {
-		zr, err := zlib.NewReader(bytes.NewReader(rawStream))
+		decoded, err := inflate(rawStream)
 		if err != nil {
 			return nil, nil, objKey{}, fmt.Errorf("PDF XRef flate decode failed: %w", err)
 		}
-		decoded, err := io.ReadAll(zr)
-		_ = zr.Close()
-		if err != nil {
-			return nil, nil, objKey{}, fmt.Errorf("PDF XRef flate read failed: %w", err)
-		}
 		rawStream = decoded
 	}
-	ranges, totalEntries, err := parseXRefIndex(dict, declaredSize)
+	// The rows bound the declared numbers first, so no huge /Size or /Index overflows.
+	if len(rawStream)%rowSize != 0 || declaredSize != len(rawStream)/rowSize {
+		return nil, nil, objKey{}, fmt.Errorf("PDF XRef stream length mismatch")
+	}
+	ranges, err := parseXRefIndex(dict, declaredSize)
 	if err != nil {
 		return nil, nil, objKey{}, err
-	}
-	if totalEntries != declaredSize || len(rawStream) != totalEntries*rowSize {
-		return nil, nil, objKey{}, fmt.Errorf("PDF XRef stream length mismatch")
 	}
 	objs := make(map[objKey]int)
 	objStms := make(map[int]compRef)
@@ -197,30 +195,34 @@ func extractPDFStreamBytes(afterStream []byte, dict string) ([]byte, error) {
 	return payload, nil
 }
 
-func parseXRefIndex(dict string, declaredSize int) ([][2]int, int, error) {
+// parseXRefIndex returns the ranges of object numbers, which must cover exactly the declared rows.
+func parseXRefIndex(dict string, declaredSize int) ([][2]int, error) {
 	if declaredSize < 1 {
-		return nil, 0, fmt.Errorf("PDF XRef /Size must be positive")
+		return nil, fmt.Errorf("PDF XRef /Size must be positive")
 	}
 	m := refIndex.FindStringSubmatch(dict)
 	if len(m) != 2 {
-		return [][2]int{{0, declaredSize}}, declaredSize, nil
+		return [][2]int{{0, declaredSize}}, nil
 	}
 	fields := strings.Fields(m[1])
 	if len(fields) == 0 || len(fields)%2 != 0 {
-		return nil, 0, fmt.Errorf("PDF XRef /Index is malformed")
+		return nil, fmt.Errorf("PDF XRef /Index is malformed")
 	}
 	ranges := make([][2]int, 0, len(fields)/2)
-	total := 0
+	left := declaredSize
 	for i := 0; i < len(fields); i += 2 {
 		start, err1 := strconv.Atoi(fields[i])
 		cnt, err2 := strconv.Atoi(fields[i+1])
-		if err1 != nil || err2 != nil || start < 0 || cnt <= 0 {
-			return nil, 0, fmt.Errorf("PDF XRef /Index range invalid")
+		if err1 != nil || err2 != nil || start < 0 || cnt <= 0 || cnt > left {
+			return nil, fmt.Errorf("PDF XRef /Index range invalid")
 		}
 		ranges = append(ranges, [2]int{start, cnt})
-		total += cnt
+		left -= cnt
 	}
-	return ranges, total, nil
+	if left != 0 {
+		return nil, fmt.Errorf("PDF XRef /Index does not cover /Size")
+	}
+	return ranges, nil
 }
 
 func readBigUint(b []byte) int {

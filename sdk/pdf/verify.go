@@ -1,6 +1,6 @@
 // Package pdf verifies the structure of a PDF that a provider wrote, before
-// the provider publishes it. Every provider that writes a PDF calls Verify, so
-// a defect that one provider taught this check is refused for all of them.
+// the provider publishes it. The providers of Ghostscript and Tesseract share
+// Verify, so it refuses a defect that one of them taught it for both.
 //
 // Verify reads the bytes alone. It runs no other tool, renders no page, and
 // does not judge the text or the image of a page.
@@ -35,12 +35,13 @@ type objKey struct{ num, gen int }
 //
 //   - the header, the end marker, and the cross-reference table or stream
 //   - each object of that table, with the length of its stream
-//   - the bytes of a Flate stream, unless the stream declares decode parameters
+//   - the bytes of a Flate stream, without the meaning of its decode parameters
 //   - the page tree, from the root to at least one page with a media box
 //
-// It also refuses a complete PDF whose catalog or pages lie in an object
-// stream. Ghostscript and Tesseract never write one. A provider whose tool
-// does needs this check to read them there first.
+// Verify knows only the shapes of PDF that Ghostscript and Tesseract write. It
+// refuses a complete PDF of another shape: a catalog or pages in an object
+// stream, a predictor in the cross-reference stream, encryption, and
+// linearization. A rewrite by qpdf has them, so providers/qpdf does not call it.
 func Verify(data []byte) error {
 	trimmed := bytes.TrimRight(data, " \r\n\t")
 	if !bytes.HasPrefix(data, []byte("%PDF-")) || !bytes.HasSuffix(trimmed, []byte("%%EOF")) {

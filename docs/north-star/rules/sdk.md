@@ -27,7 +27,7 @@ See [Test kit](kit.md) for S09 to S18, [Documentation](documentation.md) for S65
 | S55 | A successful dry run changes no file, and predicts the destination and the overwrite choice of its run | [Scenario commands][scenario-commands] | [predicts.go][predicts], [publication test][publication-test], [predicts test][predicts-test], partial: only Linux removes an ability of the destination, with `without` of [S61](publication.md) |
 | S66 | Every update program gets an explicit environment without any caller `GIT_*` setting, including Git that Copier starts | [Update a provider][update-contract] | [update.go][update], [poisoned update test][update-test], [callerenv scope test][callerenv-scope] |
 | S71 | A running command that sets `user_writes` to `true` offers a dry run | [Global flags][flags] | [Manifest check][dry], [manifest scenario][dry-test] |
-| S72 | A provider that writes a PDF verifies it with `pdf.Verify` before publication, and holds no PDF check of its own | [verify.go][pdf] | [PDF test][pdf-test], [Tesseract test][pdf-tesseract], partial: a review finds a private check in a new provider |
+| S72 | A provider verifies the PDFs that it writes with `pdf.Verify` before publication, and holds no PDF check of its own. `qpdf` is the exception: its files have shapes that this check refuses | [verify.go][pdf] | [PDF test][pdf-test], [Tesseract test][pdf-tesseract], partial: a review finds a private check in a new provider |
 
 [analyzers]: ../contract/analyzers.md
 [update-contract]: ../contract/update-a-provider.md

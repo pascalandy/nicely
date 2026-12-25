@@ -3,6 +3,7 @@ package pdf
 import (
 	"bytes"
 	"compress/zlib"
+	"errors"
 	"fmt"
 	"io"
 	"regexp"
@@ -17,6 +18,9 @@ var (
 	refObjStmN   = regexp.MustCompile(`/N\s+(\d+)`)
 	refObjStmFst = regexp.MustCompile(`/First\s+(\d+)`)
 )
+
+// maxInflated bounds a stream whose bytes the check keeps: an object stream or a cross-reference stream.
+const maxInflated = 256 << 20
 
 func readObjectBody(data []byte, stop int, key objKey, off int) ([]byte, error) {
 	prefix := fmt.Sprintf("%d %d obj", key.num, key.gen)
@@ -85,14 +89,9 @@ func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byt
 	}
 	payload := raw[:wantLen]
 	if filterFlate.MatchString(dict) {
-		zr, err := zlib.NewReader(bytes.NewReader(payload))
+		decoded, err := inflate(payload)
 		if err != nil {
 			return nil, fmt.Errorf("PDF ObjStm flate invalid: %w", err)
-		}
-		decoded, err := io.ReadAll(zr)
-		_ = zr.Close()
-		if err != nil {
-			return nil, fmt.Errorf("PDF ObjStm flate truncated: %w", err)
 		}
 		payload = decoded
 	}
@@ -136,9 +135,26 @@ func extractObjStmObjects(data []byte, stop int, objs map[objKey]int, body []byt
 	return out, nil
 }
 
+// inflate returns the bytes of a Flate stream, up to maxInflated: a small file can declare a huge one.
+func inflate(payload []byte) ([]byte, error) {
+	zr, err := zlib.NewReader(bytes.NewReader(payload))
+	if err != nil {
+		return nil, err
+	}
+	decoded, err := io.ReadAll(io.LimitReader(zr, maxInflated+1))
+	if err == nil && len(decoded) > maxInflated {
+		err = fmt.Errorf("it holds more than %d bytes", maxInflated)
+	}
+	return decoded, errors.Join(err, zr.Close())
+}
+
 func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int][]byte, key objKey, body []byte) error {
 	dictEnd, payloadStart, hasStream := findStreamStart(body)
 	if !hasStream {
+		// Damage to the keyword "stream", or to the dictionary before it, hides the stream.
+		if bytes.HasSuffix(bytes.TrimSpace(body), []byte("endstream")) {
+			return fmt.Errorf("PDF object %d has endstream without a stream", key.num)
+		}
 		return nil
 	}
 	afterStream := body[payloadStart:]
@@ -156,12 +172,13 @@ func verifyStream(data []byte, stop int, objs map[objKey]int, compressed map[int
 		return fmt.Errorf("PDF object %d stream length %d does not match /Length %d", key.num, len(raw), declaredLen)
 	}
 	payload := raw[:declaredLen]
-	if filterFlate.MatchString(dict) && !strings.Contains(dict, "/DecodeParms") {
+	// Decode parameters change what the inflated bytes mean, not whether they inflate.
+	if filterFlate.MatchString(dict) {
 		zr, err := zlib.NewReader(bytes.NewReader(payload))
 		if err != nil {
 			return fmt.Errorf("PDF object %d flate stream invalid: %w", key.num, err)
 		}
-		_, readErr := io.ReadAll(zr)
+		_, readErr := io.Copy(io.Discard, zr)
 		_ = zr.Close()
 		if readErr != nil {
 			return fmt.Errorf("PDF object %d flate stream truncated: %w", key.num, readErr)
