@@ -28,9 +28,10 @@ type plan struct {
 	Reasons     []string `json:"reasons"`
 	Targets     []target `json:"targets"`
 	Integration bool     `json:"integration"`
-	// Template runs the template test. Foreign lists the packages with a changed file for the other system.
-	Template bool                `json:"template,omitempty"`
-	Foreign  map[string][]string `json:"foreign,omitempty"`
+	// Shared code changed, so the whole check also runs the script tests and the template test.
+	Shared bool `json:"shared,omitempty"`
+	// Foreign names, for the other system, the packages that a changed file of that system reaches.
+	Foreign map[string][]string `json:"foreign,omitempty"`
 }
 
 func makePlan(ctx context.Context, root string, c changes, full bool) (plan, error) {
@@ -41,7 +42,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	fallback := func(reason string) (plan, error) {
 		p.Tier, p.Reasons, p.Targets = "full", []string{reason}, []target{}
 		p.Integration = true
-		p.Template, p.Foreign = false, nil
+		p.Shared, p.Foreign = false, nil
 		return p, nil
 	}
 	if full {
@@ -50,8 +51,9 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	docs, distill, broad := false, false, false
 	assertions, providers := map[string]bool{}, map[string]bool{}
 	var compiled []string
+	foreign := ""
 	for _, name := range c.Paths {
-		p.Template = p.Template || product(name)
+		p.Shared = p.Shared || shared(name)
 		parts := strings.Split(name, "/")
 		if len(parts) == 3 && parts[0] == "providers" {
 			switch parts[2] {
@@ -149,20 +151,19 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			if statErr != nil && !os.IsNotExist(statErr) {
 				return p, statErr
 			}
-			docs = docs || os.IsNotExist(statErr)
+			if os.IsNotExist(statErr) {
+				docs = true
+				if goos := systemName(filepath.Base(name)); pkg.module == "." && goos != "" {
+					foreign = goos
+				}
+			}
 			if !slices.Contains(pkg.files, filepath.Base(name)) && !os.IsNotExist(statErr) {
 				goos, err := otherSystem(ctx, root, pkg, filepath.Base(name))
 				if err != nil {
 					return p, err
 				}
 				if goos != "" {
-					if p.Foreign == nil {
-						p.Foreign = map[string][]string{}
-					}
-					if !slices.Contains(p.Foreign[goos], pkg.name) {
-						p.Foreign[goos] = append(p.Foreign[goos], pkg.name)
-					}
-					selected[pkg.name], found = true, true
+					foreign, selected[pkg.name], found = goos, true, true
 					continue
 				}
 				return fallback(fmt.Sprintf("Go input absent from active metadata: %q", name))
@@ -191,6 +192,16 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 				}
 			}
 		}
+	}
+	if foreign != "" {
+		names := []string{}
+		for _, pkg := range all {
+			if pkg.module == "." && selected[pkg.name] {
+				names = append(names, pkg.name)
+			}
+		}
+		slices.Sort(names)
+		p.Foreign = map[string][]string{foreign: names}
 	}
 	raced := map[string]bool{}
 	if len(selected) > 0 {
@@ -282,8 +293,8 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		}
 		add(pkg, true, true)
 	}
-	if p.Template {
-		p.Reasons = append(p.Reasons, "the SDK, core, or the providers skill changed, so the template test runs")
+	if p.Shared {
+		p.Reasons = append(p.Reasons, "shared code changed, so the whole check also runs the script tests and the template test")
 	}
 	if docs {
 		p.Reasons = append(p.Reasons, "documentation readers unioned with Go impact; assertions run uncached")

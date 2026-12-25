@@ -10,11 +10,14 @@ import (
 	"strings"
 )
 
-// product reports whether a file reaches the SDK or the program that a rendered provider builds with.
-// The template test proves both, and no other Go test renders a provider.
-func product(name string) bool {
-	if strings.HasPrefix(name, "providers/skill/nicely-providers/") {
-		return true
+// shared reports whether a file reaches the SDK or the program that a rendered provider and the
+// scripts run. The template test and the script tests prove both, and no Go test replaces them.
+func shared(name string) bool {
+	if strings.HasPrefix(name, "providers/skill/") {
+		// The template test reads the nicely-providers skill. The program compiles the rest in.
+		return strings.HasPrefix(name, "providers/skill/nicely-providers/") ||
+			!strings.HasSuffix(name, "_test.go") && path.Ext(name) == ".go" && !strings.Contains(name, "/testdata/") ||
+			name == "providers/skill/manifest.toml" || strings.HasPrefix(name, "providers/skill/locales/")
 	}
 	return !strings.HasSuffix(name, "_test.go") && !strings.Contains(name, "/testdata/") &&
 		(strings.HasPrefix(name, "sdk/") || strings.HasPrefix(name, "internal/") || strings.HasPrefix(name, "cmd/ncly/"))
@@ -48,12 +51,21 @@ func embedded(all []pkg, root, name string) (pkg, bool) {
 	return pkg{}, false
 }
 
-// otherSystem names the system that a Go file is for, when the package ignores it on this one.
-// Only the two systems of the releases count, and only when Go compiles the file there.
-func otherSystem(ctx context.Context, root string, owner pkg, base string) (string, error) {
+// systemName returns the system in the name of a Go file. It returns nothing for the current system,
+// and for a system without a release.
+func systemName(base string) string {
 	goos := map[string]string{"linux": "darwin", "darwin": "linux"}[runtime.GOOS]
 	stem := strings.TrimSuffix(strings.TrimSuffix(base, ".go"), "_test")
-	if goos == "" || owner.module != "." || !slices.Contains(owner.ignored, base) || !strings.HasSuffix(stem, "_"+goos) {
+	if goos == "" || !strings.HasSuffix(stem, "_"+goos) {
+		return ""
+	}
+	return goos
+}
+
+// otherSystem names the system of a Go file that this one ignores, when Go compiles the file there.
+func otherSystem(ctx context.Context, root string, owner pkg, base string) (string, error) {
+	goos := systemName(base)
+	if goos == "" || owner.module != "." || !slices.Contains(owner.ignored, base) {
 		return "", nil
 	}
 	cmd := child(ctx, root, []string{"GOOS=" + goos, "CGO_ENABLED=0"}, "go", "list", "-f",

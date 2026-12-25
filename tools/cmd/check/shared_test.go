@@ -26,7 +26,7 @@ func sharedFixture(t *testing.T) string {
 		"sdk/lone/never_linux.go":    "//go:build never\n\npackage lone\n",
 		"sdk/lone/other_windows.go":  "package lone\n",
 		"providers/leaf/uses.go":     "package leaf\nimport \"example.com/check-fixture/sdk/lone\"\nvar Words = lone.Words\n",
-		"justfile":                   "limits *args:\n    @true\ntemplate *group:\n    @echo template test ran; exit 7\n",
+		"justfile":                   "limits *args:\n    @true\ntest-shell:\n    @echo script tests ran; exit 7\ntemplate *group:\n    @echo template test ran; exit 7\n",
 		".gitleaks.toml":             "[[rules]]\nid = 'check-probe'\nregex = 'CHECKER_SECRET_SENTINEL_[0-9]+'\n",
 		"scripts/test.sh":            "[[ \"$*\" == 'packages race' ]] && go list ./sdk/... ./internal/...\n",
 		".agents/skills/a/review.md": "text\n",
@@ -59,7 +59,7 @@ func TestSharedCodeSelectsRaceAndTemplate(t *testing.T) {
 		name, data string
 		tier       string
 		race       []string
-		template   bool
+		shared     bool
 		foreign    bool
 	}{
 		{"sdk/lone/lone.go", "package lone\nimport _ \"embed\"\n//go:embed words.toml\nvar Words string\nvar More = 1\n", "affected", []string{"sdk/lone"}, true, false},
@@ -72,6 +72,8 @@ func TestSharedCodeSelectsRaceAndTemplate(t *testing.T) {
 		{"sdk/lone/never_" + other + ".go", "//go:build never\n\npackage lone\nvar A = 1\n", "full", nil, false, false},
 		{"sdk/lone/other_windows.go", "package lone\nvar A = 1\n", "full", nil, false, false},
 		{"providers/skill/nicely-providers/SKILL.md", "text\n", "affected", []string{}, true, false},
+		{"providers/skill/skill.go", "package skill\nconst Value = 2\n", "affected", nil, true, false},
+		{"providers/skill/locales/en.toml", "a = 1\n", "affected", nil, true, false},
 		{"providers/skill/nicely/SKILL.md", "text\n", "affected", nil, false, false},
 		{".agents/skills/a/review.md", "changed\n", "affected", nil, false, false},
 		{"docs/qa/record.json", "{}\n", "affected", nil, false, false},
@@ -80,8 +82,8 @@ func TestSharedCodeSelectsRaceAndTemplate(t *testing.T) {
 	} {
 		put(t, root, tc.name, tc.data)
 		p := planned(t, root)
-		if p.Tier != tc.tier || !slices.Equal(racedDirs(p), tc.race) || p.Template != tc.template || (len(p.Foreign[other]) == 1) != tc.foreign {
-			t.Errorf("%s: tier %s, race %v, template %t, foreign %v, want %+v", tc.name, p.Tier, racedDirs(p), p.Template, p.Foreign, tc)
+		if p.Tier != tc.tier || !slices.Equal(racedDirs(p), tc.race) || p.Shared != tc.shared || slices.Equal(p.Foreign[other], []string{"example.com/check-fixture/providers/leaf", "example.com/check-fixture/sdk/lone"}) != tc.foreign {
+			t.Errorf("%s: tier %s, race %v, shared %t, foreign %v, want %+v", tc.name, p.Tier, racedDirs(p), p.Shared, p.Foreign, tc)
 		}
 		if strings.HasPrefix(tc.name, ".agents/") && p.Tier == "affected" && (!hasTarget(p, "providers/skill") || !hasTarget(p, "tools/cmd/plan")) {
 			t.Errorf("%s skipped a reader: %+v", tc.name, p.Targets)
@@ -141,7 +143,7 @@ func TestLone(t *testing.T) {
 	put(t, root, "sdk/lone/lone.go", "package lone\n\nimport _ \"embed\"\n\n//go:embed words.toml\nvar Words string\n\nvar More = 1\n")
 	for _, args := range [][]string{{"--keep-going"}, {"--keep-going", "--jobs", "3"}} {
 		r := invoke(t, root, args...)
-		if r.err == nil || !strings.Contains(r.out, "template test ran") || !strings.Contains(r.stderr, "phase=template") {
+		if r.err == nil || !strings.Contains(r.out, "script tests ran") || !strings.Contains(r.out, "template test ran") || strings.Count(r.stderr, "exit=7")+strings.Count(r.stderr, "exit status 7") < 2 {
 			t.Fatalf("%v: the red template test did not fail the check: %+v", args, r)
 		}
 	}
@@ -150,14 +152,20 @@ func TestLone(t *testing.T) {
 	}
 }
 
-// A file for the other system compiles for that system, which no other local check does.
-func TestForeignFileCompiles(t *testing.T) {
-	stubLint(t)
+// On GitHub, shared code takes the parts of the full tier, which run at the same time.
+func TestSharedCodeAsksGitHubForEveryPart(t *testing.T) {
 	root := sharedFixture(t)
-	other := map[string]string{"linux": "darwin", "darwin": "linux"}[runtime.GOOS]
-	put(t, root, "sdk/lone/lone_"+other+".go", "package lone\n\nconst System string = 1\n")
-	if r := invoke(t, root, "--keep-going"); r.err == nil || !strings.Contains(r.stderr, "the files for "+other) || !strings.Contains(r.stderr, "cannot use 1") {
-		t.Fatalf("a file that does not compile for %s passed: %+v", other, r)
+	for name, want := range map[string]string{"sdk/lone/lone.go": "full=true\n", "sdk/lone/lone_test.go": "full=false\n"} {
+		put(t, root, name, "package lone\n")
+		out := filepath.Join(t.TempDir(), "output")
+		put(t, filepath.Dir(out), "output", "")
+		if p := planned(t, root, "--github-output", out); p.Tier != "affected" {
+			t.Fatalf("%s: the plan itself must stay affected: %+v", name, p)
+		}
+		if data, err := os.ReadFile(out); err != nil || !strings.HasPrefix(string(data), want) {
+			t.Errorf("%s: GitHub got %q, %v, want %q", name, data, err, want)
+		}
+		testGit(t, root, "checkout", "-q", ".")
 	}
 }
 

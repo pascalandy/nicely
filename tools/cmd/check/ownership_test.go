@@ -80,7 +80,7 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 				t.Fatalf("selection expanded or omitted owners: got %v, want %v", got, want)
 			}
 			data, err := os.ReadFile(out)
-			if err != nil || string(data) != "full=false\nintegration="+strconv.FormatBool(integration)+"\n" {
+			if err != nil || string(data) != "full="+strconv.FormatBool(p.Shared)+"\nintegration="+strconv.FormatBool(integration)+"\n" {
 				t.Fatalf("CI scope output: %q, %v", data, err)
 			}
 		})

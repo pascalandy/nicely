@@ -102,7 +102,9 @@ func run(ctx context.Context, args []string) error {
 		if err != nil {
 			return err
 		}
-		_, writeErr := fmt.Fprintf(file, "full=%t\nintegration=%t\n", p.Tier == "full", p.Integration)
+		// On GitHub, the parts of the full tier run at the same time. For shared code, they end sooner
+		// than one job with the race detector, the script tests, and the template test in order.
+		_, writeErr := fmt.Fprintf(file, "full=%t\nintegration=%t\n", p.Tier == "full" || p.Shared, p.Integration)
 		closeErr := file.Close()
 		if err := errors.Join(writeErr, closeErr); err != nil {
 			return err

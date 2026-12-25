@@ -106,8 +106,8 @@ func execute(ctx context.Context, o options, p plan) error {
 			err = security(ctx, o.root, p)
 		case "limits":
 			err = recipe(ctx, o.root, "limits", "--base", p.Base)
-		case "template":
-			err = recipe(ctx, o.root, "template")
+		case "test-shell", "template":
+			err = recipe(ctx, o.root, phase)
 		case "test":
 			err = testPhase(ctx, o, p, whole)
 		default:
@@ -116,10 +116,10 @@ func execute(ctx context.Context, o options, p plan) error {
 		timing(phase, start, err)
 		return err
 	}
-	// The template test builds and starts programs for minutes, so it runs alone, after the others.
+	// These two build and start programs for minutes, so each runs alone, after the others.
 	last := []string{}
-	if whole && p.Template {
-		last = append(last, "template")
+	if whole && p.Shared {
+		last = append(last, "test-shell", "template")
 	}
 	if o.jobs == 1 {
 		phases = append(phases, last...)
@@ -152,9 +152,7 @@ func execute(ctx context.Context, o options, p plan) error {
 	}
 	wg.Wait()
 	for _, phase := range last {
-		if ctx.Err() == nil {
-			results = append(results, runPhase(phase))
-		}
+		results = append(results, runPhase(phase))
 	}
 	return errors.Join(results...)
 }
