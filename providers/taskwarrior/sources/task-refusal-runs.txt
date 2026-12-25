@@ -1,0 +1,211 @@
+# Refusals of task 3.5.0, in a sandbox without a network. Every call also passes rc.verbose=nothing rc.confirmation=0 rc.bulk=0 rc.hooks=0 rc.gc=0 rc.recurrence=0.
+
+$ task add one
+exit 0
+
+$ task add two project:Work
+exit 0
+
+$ task 1 start
+exit 0
+
+$ task 1 start
+Task 1 'one' already started.
+exit 1
+
+$ task 2 stop
+Task 2 'two' not started.
+exit 1
+
+$ task 1 done
+exit 0
+
+$ task 1 done
+Task 1 'one' is neither pending nor waiting.
+exit 1
+
+$ task 2 delete
+exit 0
+
+$ task 2 delete
+Task 2 'two' is not deletable.
+exit 1
+
+$ task 1 purge
+exit 0
+
+$ task uuids project:Work
+39afe2cf-7ecb-4f4d-8336-2c7cacb516c5
+exit 0
+
+$ task add x due:z
+'z' is not a valid date in the 'Y-M-D' format.
+exit 2
+
+$ task add x priority:Z
+The 'priority' attribute does not allow a value of 'Z'.
+exit 2
+
+$ task add x recur:z due:tomorrow
+The duration value 'z' is not supported.
+exit 2
+
+$ task add x status:z
+The status 'z' is not valid.
+exit 2
+
+$ task add x recur:weekly
+A recurring task must also have a 'due' date.
+exit 2
+
+$ task add x +PENDING
+Virtual tags (including 'PENDING') are reserved and may not be added or removed.
+exit 2
+
+$ task add x depends:99
+Could not create a dependency on task 99 - not found.
+exit 2
+
+$ task add nosuch:3
+exit 0
+
+$ task rc.uda.size.type=numeric rc.uda.size.label=Size add x size:z
+The value 'z' is not a valid numeric value.
+exit 2
+
+$ task count ((
+Mismatched parentheses in expression
+exit 2
+
+$ task rc.report.n.columns=uuid rc.report.n.filter=delete export n
+The expression could not be evaluated.
+exit 2
+
+$ task rc.report.n.columns=uuid rc.report.n.filter=rc.hooks=1 export n
+No expression to evaluate.
+exit 2
+
+$ task count nosuch:1
+0
+exit 0
+
+$ task calc 1/0
+Cannot divide by zero
+exit 2
+
+$ task calc 1 +
+The expression could not be evaluated.
+exit 2
+
+$ task _get 1.nosuch
+'1.nosuch' is not a DOM reference.
+exit 2
+
+$ task _get 1.due.year
+1969
+exit 0
+
+$ task _get 1.due
+
+exit 0
+
+$ task _unique project status:nothing
+Work
+exit 0
+
+$ task colors zork
+Color is currently turned off in your .taskrc file.  To enable color, remove the line 'color=off', or change the 'off' to 'on'.
+exit 1
+
+$ task rc.color=1 colors zork
+Color is currently turned off in your .taskrc file.  To enable color, remove the line 'color=off', or change the 'off' to 'on'.
+exit 1
+
+$ task 2 denotate zork
+The specified task has no annotations that can be deleted.
+exit 2
+
+$ task undo
+The following 6 operations would be reverted:
+Uuid                                 Modification
+002f8b56-6fd3-4a85-a84e-ce45acfbf4ab Create task
+                                     Add property 'modified' with value
+                                     '1798228769'
+                                     Add property 'description' with value
+                                     'nosuch:3'
+                                     Add property 'entry' with value
+                                     '1798228769'
+                                     Update property 'modified' from
+                                     '1798228769' to '1798228769'
+                                     Add property 'status' with value 'pending'
+
+exit 0
+
+$ task import missing.json
+File 'missing.json' not found.
+exit 2
+
+$ task import u.json
+Importing 'u.json'
+Not a valid UUID 'z'.
+exit 2
+
+$ task list project:Nope
+exit 1
+
+$ task projects project:Nope
+No projects.
+exit 1
+
+$ task config nope
+No entry named 'nope' found.
+exit 2
+
+$ task context nope
+Context 'nope' not found.
+exit 2
+
+$ task rc.exit.on.missing.db=1 rc.data.location=x count
+unable to open database file: x/taskchampion.sqlite3: Error code 14: unable to open database file
+exit 2
+
+# With TASKRC naming a missing file
+$ task count
+Cannot proceed without rc file.
+
+
+$ task rc.color=1 rc._forcecolor=1 colors zork
+The color 'zork' is not recognized.
+exit 2
+
+$ task rc.gc=1 rc.recurrence=1 ids
+1-86
+exit 0
+
+$ task 1 delete
+This is a recurring task.  Do you want to delete all pending recurrences of this same task? (yes/no) 
+exit 0
+
+$ task 1 purge
+Task 'weekly' is a recurrence template. Its child task 17 must be deleted before it can be purged.
+exit 2
+
+# A database that holds other bytes
+$ task count
+Setting journal_mode=WAL: file is not a database: Error code 26: file is not a database
+
+# A folder and a file without the write permission
+$ task add x
+Setting journal_mode=WAL: attempt to write a readonly database: Error code 1544: attempt to write a readonly database
+
+# A data file of another format
+$ task import-v2
+Record not recognized as format 4. in v2/pending.data at line 1
+
+# A database that another process locks
+$ task count
+86
+$ task add x
+database is locked: Error code 5: database is locked
+
+exit 2

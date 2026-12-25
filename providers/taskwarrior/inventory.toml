@@ -1,0 +1,1968 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "taskwarrior"
+executable = "task"
+public_name = "taskwarrior"
+version = "3.5.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "3.5.0"
+location = "sources/task-help.txt"
+sha256 = "3ba2330abc7d22798bd4ff64907e7d5dcf84fb98f3ca06eeb9091001ca1d1601"
+items = [
+  "report-active",
+  "report-all",
+  "report-blocked",
+  "report-blocking",
+  "report-completed",
+  "report-list",
+  "report-long",
+  "report-ls",
+  "report-minimal",
+  "report-newest",
+  "report-next",
+  "report-oldest",
+  "report-overdue",
+  "report-ready",
+  "report-recurring",
+  "report-unblocked",
+  "report-waiting",
+  "count",
+  "ids",
+  "uuids",
+  "projects",
+  "tags",
+  "summary",
+  "stats",
+  "information",
+  "timesheet",
+  "calendar",
+  "calc",
+  "udas",
+  "reports",
+  "columns",
+  "show",
+  "colors",
+  "export",
+  "unique",
+  "get",
+  "diagnostics",
+  "burndown-annual",
+  "burndown-daily",
+  "burndown-monthly",
+  "burndown-weekly",
+  "history-annual",
+  "history-daily",
+  "history-monthly",
+  "history-weekly",
+  "ghistory-annual",
+  "ghistory-daily",
+  "ghistory-monthly",
+  "ghistory-weekly",
+  "add",
+  "log",
+  "duplicate",
+  "modify",
+  "append",
+  "prepend",
+  "annotate",
+  "denotate",
+  "start",
+  "stop",
+  "done",
+  "delete",
+  "purge",
+  "undo",
+  "import",
+  "import-v2",
+  "default-command",
+  "commands",
+  "help",
+  "logo",
+  "news",
+  "version",
+  "edit",
+  "execute",
+  "helper-aliases",
+  "helper-commands",
+  "helper-version",
+  "helper-zshattributes",
+  "helper-zshcommands",
+  "helper-zshids",
+  "helper-zshuuids",
+  "helper-columns",
+  "helper-config",
+  "helper-context",
+  "helper-ids",
+  "helper-projects",
+  "helper-show",
+  "helper-tags",
+  "helper-udas",
+  "helper-urgency",
+  "helper-uuids",
+  "alias-burndown",
+  "alias-ghistory",
+  "alias-history",
+  "alias-rm",
+  "attribute-project",
+  "attribute-priority",
+  "attribute-due",
+  "attribute-scheduled",
+  "attribute-wait",
+  "attribute-until",
+  "attribute-recur",
+  "attribute-depends",
+  "add-tag",
+  "remove-tag",
+]
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "3.5.0"
+location = "sources/task-manual.txt"
+sha256 = "faeca8651a74d71bbea86f0a2ead1547a3e57513b3e0ce4af15f9c9bb2a6e302"
+items = [
+  "config-set",
+  "config-remove",
+  "context-define",
+  "context-delete",
+  "context-list",
+  "context-none",
+  "context-show",
+  "context-activate",
+  "attribute-limit",
+  "colors-sample",
+  "colors-all",
+  "calendar-due",
+  "calendar-month-year",
+  "calendar-year",
+  "calendar-y",
+]
+
+[[sources]]
+id = "settings"
+kind = "manual"
+revision = "3.5.0"
+location = "sources/taskrc-excerpt.txt"
+sha256 = "a3e2d3b8237ca0e07616ba39cb48af8a31d2967030f9ace8a49a25751d95dbeb"
+items = [
+  "refresh",
+  "uda-value",
+  "recurrence-confirmation",
+  "taskdata",
+  "taskrc",
+]
+
+[[sources]]
+id = "sync"
+kind = "manual"
+revision = "3.5.0"
+location = "sources/task-sync.txt"
+sha256 = "acc085caae1634a6da3822873098f80c2246801ecfd5b61b16f7999e4677c683"
+items = [
+  "sync-local",
+  "sync-git",
+  "sync-server",
+  "sync-gcp",
+  "sync-aws",
+  "sync-git-server",
+]
+
+[[jobs]]
+id = "report-active"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-all"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-blocked"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-blocking"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-completed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-long"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-ls"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-minimal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-newest"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-next"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-oldest"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-overdue"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-ready"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-recurring"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-unblocked"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-waiting"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ids"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "uuids"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "projects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "summary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "information"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "timesheet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "calendar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "calc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "udas"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reports"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "columns"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "colors"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unique"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "diagnostics"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "burndown-annual"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "burndown-daily"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "burndown-monthly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "burndown-weekly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "history-annual"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "history-daily"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "history-monthly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "history-weekly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ghistory-annual"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ghistory-daily"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ghistory-monthly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ghistory-weekly"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "log"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "duplicate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prepend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "annotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "denotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "start"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "done"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "purge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "undo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import-v2"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-define"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-none"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context-activate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "refresh"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync-local"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync-git"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "default-command"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "commands"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "logo"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "news"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "execute"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-aliases"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-commands"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshattributes"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshcommands"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshids"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshuuids"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-columns"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-config"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-context"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-ids"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-projects"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-show"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-tags"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-udas"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-urgency"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-uuids"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-burndown"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-ghistory"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-history"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-rm"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "sync-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-gcp"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-aws"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-git-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "report-active"
+source_id = "help"
+kind = "operation"
+source = "active"
+flags = []
+target = "result"
+job = "report-active"
+
+[[coverage]]
+id = "report-all"
+source_id = "help"
+kind = "operation"
+source = "all"
+flags = []
+target = "result"
+job = "report-all"
+
+[[coverage]]
+id = "report-blocked"
+source_id = "help"
+kind = "operation"
+source = "blocked"
+flags = []
+target = "result"
+job = "report-blocked"
+
+[[coverage]]
+id = "report-blocking"
+source_id = "help"
+kind = "operation"
+source = "blocking"
+flags = []
+target = "result"
+job = "report-blocking"
+
+[[coverage]]
+id = "report-completed"
+source_id = "help"
+kind = "operation"
+source = "completed"
+flags = []
+target = "result"
+job = "report-completed"
+
+[[coverage]]
+id = "report-list"
+source_id = "help"
+kind = "operation"
+source = "list"
+flags = []
+target = "result"
+job = "report-list"
+
+[[coverage]]
+id = "report-long"
+source_id = "help"
+kind = "operation"
+source = "long"
+flags = []
+target = "result"
+job = "report-long"
+
+[[coverage]]
+id = "report-ls"
+source_id = "help"
+kind = "operation"
+source = "ls"
+flags = []
+target = "result"
+job = "report-ls"
+
+[[coverage]]
+id = "report-minimal"
+source_id = "help"
+kind = "operation"
+source = "minimal"
+flags = []
+target = "result"
+job = "report-minimal"
+
+[[coverage]]
+id = "report-newest"
+source_id = "help"
+kind = "operation"
+source = "newest"
+flags = []
+target = "result"
+job = "report-newest"
+
+[[coverage]]
+id = "report-next"
+source_id = "help"
+kind = "operation"
+source = "next"
+flags = []
+target = "result"
+job = "report-next"
+
+[[coverage]]
+id = "report-oldest"
+source_id = "help"
+kind = "operation"
+source = "oldest"
+flags = []
+target = "result"
+job = "report-oldest"
+
+[[coverage]]
+id = "report-overdue"
+source_id = "help"
+kind = "operation"
+source = "overdue"
+flags = []
+target = "result"
+job = "report-overdue"
+
+[[coverage]]
+id = "report-ready"
+source_id = "help"
+kind = "operation"
+source = "ready"
+flags = []
+target = "result"
+job = "report-ready"
+
+[[coverage]]
+id = "report-recurring"
+source_id = "help"
+kind = "operation"
+source = "recurring"
+flags = []
+target = "result"
+job = "report-recurring"
+
+[[coverage]]
+id = "report-unblocked"
+source_id = "help"
+kind = "operation"
+source = "unblocked"
+flags = []
+target = "result"
+job = "report-unblocked"
+
+[[coverage]]
+id = "report-waiting"
+source_id = "help"
+kind = "operation"
+source = "waiting"
+flags = []
+target = "result"
+job = "report-waiting"
+
+[[coverage]]
+id = "count"
+source_id = "help"
+kind = "operation"
+source = "count"
+flags = []
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "ids"
+source_id = "help"
+kind = "operation"
+source = "ids"
+flags = []
+target = "result"
+job = "ids"
+
+[[coverage]]
+id = "uuids"
+source_id = "help"
+kind = "operation"
+source = "uuids"
+flags = []
+target = "result"
+job = "uuids"
+
+[[coverage]]
+id = "projects"
+source_id = "help"
+kind = "operation"
+source = "projects"
+flags = []
+target = "result"
+job = "projects"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "tags"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "summary"
+source_id = "help"
+kind = "operation"
+source = "summary"
+flags = []
+target = "result"
+job = "summary"
+
+[[coverage]]
+id = "stats"
+source_id = "help"
+kind = "operation"
+source = "stats"
+flags = []
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "information"
+source_id = "help"
+kind = "operation"
+source = "information"
+flags = []
+target = "result"
+job = "information"
+
+[[coverage]]
+id = "timesheet"
+source_id = "help"
+kind = "operation"
+source = "timesheet"
+flags = []
+target = "result"
+job = "timesheet"
+
+[[coverage]]
+id = "calendar"
+source_id = "help"
+kind = "operation"
+source = "calendar"
+flags = []
+target = "result"
+job = "calendar"
+
+[[coverage]]
+id = "calc"
+source_id = "help"
+kind = "operation"
+source = "calc"
+flags = []
+target = "result"
+job = "calc"
+
+[[coverage]]
+id = "udas"
+source_id = "help"
+kind = "operation"
+source = "udas"
+flags = []
+target = "result"
+job = "udas"
+
+[[coverage]]
+id = "reports"
+source_id = "help"
+kind = "operation"
+source = "reports"
+flags = []
+target = "result"
+job = "reports"
+
+[[coverage]]
+id = "columns"
+source_id = "help"
+kind = "operation"
+source = "columns"
+flags = []
+target = "result"
+job = "columns"
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "show"
+flags = []
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "colors"
+source_id = "help"
+kind = "operation"
+source = "colors"
+flags = []
+target = "result"
+job = "colors"
+
+[[coverage]]
+id = "export"
+source_id = "help"
+kind = "operation"
+source = "export"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "unique"
+source_id = "help"
+kind = "operation"
+source = "_unique"
+flags = []
+target = "result"
+job = "unique"
+
+[[coverage]]
+id = "get"
+source_id = "help"
+kind = "operation"
+source = "_get"
+flags = []
+target = "result"
+job = "get"
+
+[[coverage]]
+id = "diagnostics"
+source_id = "help"
+kind = "operation"
+source = "diagnostics"
+flags = []
+target = "result"
+job = "diagnostics"
+
+[[coverage]]
+id = "burndown-annual"
+source_id = "help"
+kind = "operation"
+source = "burndown.annual"
+flags = []
+target = "result"
+job = "burndown-annual"
+
+[[coverage]]
+id = "burndown-daily"
+source_id = "help"
+kind = "operation"
+source = "burndown.daily"
+flags = []
+target = "result"
+job = "burndown-daily"
+
+[[coverage]]
+id = "burndown-monthly"
+source_id = "help"
+kind = "operation"
+source = "burndown.monthly"
+flags = []
+target = "result"
+job = "burndown-monthly"
+
+[[coverage]]
+id = "burndown-weekly"
+source_id = "help"
+kind = "operation"
+source = "burndown.weekly"
+flags = []
+target = "result"
+job = "burndown-weekly"
+
+[[coverage]]
+id = "history-annual"
+source_id = "help"
+kind = "operation"
+source = "history.annual"
+flags = []
+target = "result"
+job = "history-annual"
+
+[[coverage]]
+id = "history-daily"
+source_id = "help"
+kind = "operation"
+source = "history.daily"
+flags = []
+target = "result"
+job = "history-daily"
+
+[[coverage]]
+id = "history-monthly"
+source_id = "help"
+kind = "operation"
+source = "history.monthly"
+flags = []
+target = "result"
+job = "history-monthly"
+
+[[coverage]]
+id = "history-weekly"
+source_id = "help"
+kind = "operation"
+source = "history.weekly"
+flags = []
+target = "result"
+job = "history-weekly"
+
+[[coverage]]
+id = "ghistory-annual"
+source_id = "help"
+kind = "operation"
+source = "ghistory.annual"
+flags = []
+target = "result"
+job = "ghistory-annual"
+
+[[coverage]]
+id = "ghistory-daily"
+source_id = "help"
+kind = "operation"
+source = "ghistory.daily"
+flags = []
+target = "result"
+job = "ghistory-daily"
+
+[[coverage]]
+id = "ghistory-monthly"
+source_id = "help"
+kind = "operation"
+source = "ghistory.monthly"
+flags = []
+target = "result"
+job = "ghistory-monthly"
+
+[[coverage]]
+id = "ghistory-weekly"
+source_id = "help"
+kind = "operation"
+source = "ghistory.weekly"
+flags = []
+target = "result"
+job = "ghistory-weekly"
+
+[[coverage]]
+id = "add"
+source_id = "help"
+kind = "operation"
+source = "add"
+flags = []
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "log"
+source_id = "help"
+kind = "operation"
+source = "log"
+flags = []
+target = "result"
+job = "log"
+
+[[coverage]]
+id = "duplicate"
+source_id = "help"
+kind = "operation"
+source = "duplicate"
+flags = []
+target = "result"
+job = "duplicate"
+
+[[coverage]]
+id = "modify"
+source_id = "help"
+kind = "operation"
+source = "modify"
+flags = []
+target = "result"
+job = "modify"
+
+[[coverage]]
+id = "append"
+source_id = "help"
+kind = "operation"
+source = "append"
+flags = []
+target = "result"
+job = "append"
+
+[[coverage]]
+id = "prepend"
+source_id = "help"
+kind = "operation"
+source = "prepend"
+flags = []
+target = "result"
+job = "prepend"
+
+[[coverage]]
+id = "annotate"
+source_id = "help"
+kind = "operation"
+source = "annotate"
+flags = []
+target = "result"
+job = "annotate"
+
+[[coverage]]
+id = "denotate"
+source_id = "help"
+kind = "operation"
+source = "denotate"
+flags = []
+target = "result"
+job = "denotate"
+
+[[coverage]]
+id = "start"
+source_id = "help"
+kind = "operation"
+source = "start"
+flags = []
+target = "result"
+job = "start"
+
+[[coverage]]
+id = "stop"
+source_id = "help"
+kind = "operation"
+source = "stop"
+flags = []
+target = "result"
+job = "stop"
+
+[[coverage]]
+id = "done"
+source_id = "help"
+kind = "operation"
+source = "done"
+flags = []
+target = "result"
+job = "done"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "delete"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "purge"
+source_id = "help"
+kind = "operation"
+source = "purge"
+flags = []
+target = "result"
+job = "purge"
+
+[[coverage]]
+id = "undo"
+source_id = "help"
+kind = "operation"
+source = "undo"
+flags = []
+target = "result"
+job = "undo"
+
+[[coverage]]
+id = "import"
+source_id = "help"
+kind = "operation"
+source = "import"
+flags = []
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "import-v2"
+source_id = "help"
+kind = "operation"
+source = "import-v2"
+flags = []
+target = "result"
+job = "import-v2"
+
+[[coverage]]
+id = "config-set"
+source_id = "manual"
+kind = "operation"
+source = "config <name> <value>"
+flags = []
+target = "result"
+job = "config-set"
+
+[[coverage]]
+id = "config-remove"
+source_id = "manual"
+kind = "operation"
+source = "config <name>"
+flags = []
+target = "result"
+job = "config-remove"
+
+[[coverage]]
+id = "context-define"
+source_id = "manual"
+kind = "operation"
+source = "context define"
+flags = []
+target = "result"
+job = "context-define"
+
+[[coverage]]
+id = "context-delete"
+source_id = "manual"
+kind = "operation"
+source = "context delete"
+flags = []
+target = "result"
+job = "context-delete"
+
+[[coverage]]
+id = "context-list"
+source_id = "manual"
+kind = "operation"
+source = "context list"
+flags = []
+target = "result"
+job = "context-list"
+
+[[coverage]]
+id = "context-none"
+source_id = "manual"
+kind = "operation"
+source = "context none"
+flags = []
+target = "result"
+job = "context-none"
+
+[[coverage]]
+id = "context-show"
+source_id = "manual"
+kind = "operation"
+source = "context show"
+flags = []
+target = "result"
+job = "context-show"
+
+[[coverage]]
+id = "context-activate"
+source_id = "manual"
+kind = "operation"
+source = "context <name>"
+flags = []
+target = "result"
+job = "context-activate"
+
+[[coverage]]
+id = "refresh"
+source_id = "settings"
+kind = "operation"
+source = "_ids"
+flags = ["rc.gc=1", "rc.recurrence=1"]
+target = "result"
+job = "refresh"
+
+[[coverage]]
+id = "sync-local"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.local.server_dir"]
+target = "result"
+job = "sync-local"
+
+[[coverage]]
+id = "sync-git"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.git.local_path"]
+target = "result"
+job = "sync-git"
+
+[[coverage]]
+id = "default-command"
+source_id = "help"
+kind = "operation"
+source = "task"
+flags = []
+target = "exclusion"
+job = "default-command"
+
+[[coverage]]
+id = "commands"
+source_id = "help"
+kind = "operation"
+source = "commands"
+flags = []
+target = "exclusion"
+job = "commands"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "logo"
+source_id = "help"
+kind = "operation"
+source = "logo"
+flags = []
+target = "exclusion"
+job = "logo"
+
+[[coverage]]
+id = "news"
+source_id = "help"
+kind = "operation"
+source = "news"
+flags = []
+target = "exclusion"
+job = "news"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "version"
+flags = []
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[coverage]]
+id = "execute"
+source_id = "help"
+kind = "operation"
+source = "execute"
+flags = []
+target = "exclusion"
+job = "execute"
+
+[[coverage]]
+id = "helper-aliases"
+source_id = "help"
+kind = "operation"
+source = "_aliases"
+flags = []
+target = "exclusion"
+job = "helper-aliases"
+
+[[coverage]]
+id = "helper-commands"
+source_id = "help"
+kind = "operation"
+source = "_commands"
+flags = []
+target = "exclusion"
+job = "helper-commands"
+
+[[coverage]]
+id = "helper-version"
+source_id = "help"
+kind = "operation"
+source = "_version"
+flags = []
+target = "exclusion"
+job = "helper-version"
+
+[[coverage]]
+id = "helper-zshattributes"
+source_id = "help"
+kind = "operation"
+source = "_zshattributes"
+flags = []
+target = "exclusion"
+job = "helper-zshattributes"
+
+[[coverage]]
+id = "helper-zshcommands"
+source_id = "help"
+kind = "operation"
+source = "_zshcommands"
+flags = []
+target = "exclusion"
+job = "helper-zshcommands"
+
+[[coverage]]
+id = "helper-zshids"
+source_id = "help"
+kind = "operation"
+source = "_zshids"
+flags = []
+target = "exclusion"
+job = "helper-zshids"
+
+[[coverage]]
+id = "helper-zshuuids"
+source_id = "help"
+kind = "operation"
+source = "_zshuuids"
+flags = []
+target = "exclusion"
+job = "helper-zshuuids"
+
+[[coverage]]
+id = "helper-columns"
+source_id = "help"
+kind = "operation"
+source = "_columns"
+flags = []
+target = "exclusion"
+job = "helper-columns"
+
+[[coverage]]
+id = "helper-config"
+source_id = "help"
+kind = "operation"
+source = "_config"
+flags = []
+target = "exclusion"
+job = "helper-config"
+
+[[coverage]]
+id = "helper-context"
+source_id = "help"
+kind = "operation"
+source = "_context"
+flags = []
+target = "exclusion"
+job = "helper-context"
+
+[[coverage]]
+id = "helper-ids"
+source_id = "help"
+kind = "operation"
+source = "_ids"
+flags = []
+target = "exclusion"
+job = "helper-ids"
+
+[[coverage]]
+id = "helper-projects"
+source_id = "help"
+kind = "operation"
+source = "_projects"
+flags = []
+target = "exclusion"
+job = "helper-projects"
+
+[[coverage]]
+id = "helper-show"
+source_id = "help"
+kind = "operation"
+source = "_show"
+flags = []
+target = "exclusion"
+job = "helper-show"
+
+[[coverage]]
+id = "helper-tags"
+source_id = "help"
+kind = "operation"
+source = "_tags"
+flags = []
+target = "exclusion"
+job = "helper-tags"
+
+[[coverage]]
+id = "helper-udas"
+source_id = "help"
+kind = "operation"
+source = "_udas"
+flags = []
+target = "exclusion"
+job = "helper-udas"
+
+[[coverage]]
+id = "helper-urgency"
+source_id = "help"
+kind = "operation"
+source = "_urgency"
+flags = []
+target = "exclusion"
+job = "helper-urgency"
+
+[[coverage]]
+id = "helper-uuids"
+source_id = "help"
+kind = "operation"
+source = "_uuids"
+flags = []
+target = "exclusion"
+job = "helper-uuids"
+
+[[coverage]]
+id = "alias-burndown"
+source_id = "help"
+kind = "operation"
+source = "burndown"
+flags = []
+target = "exclusion"
+job = "alias-burndown"
+
+[[coverage]]
+id = "alias-ghistory"
+source_id = "help"
+kind = "operation"
+source = "ghistory"
+flags = []
+target = "exclusion"
+job = "alias-ghistory"
+
+[[coverage]]
+id = "alias-history"
+source_id = "help"
+kind = "operation"
+source = "history"
+flags = []
+target = "exclusion"
+job = "alias-history"
+
+[[coverage]]
+id = "alias-rm"
+source_id = "help"
+kind = "operation"
+source = "rm"
+flags = []
+target = "exclusion"
+job = "alias-rm"
+
+[[coverage]]
+id = "sync-server"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.server.url"]
+target = "exclusion"
+job = "sync-server"
+
+[[coverage]]
+id = "sync-gcp"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.gcp.bucket"]
+target = "exclusion"
+job = "sync-gcp"
+
+[[coverage]]
+id = "sync-aws"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.aws.bucket"]
+target = "exclusion"
+job = "sync-aws"
+
+[[coverage]]
+id = "sync-git-server"
+source_id = "sync"
+kind = "operation"
+source = "synchronize"
+flags = ["sync.git.remote"]
+target = "exclusion"
+job = "sync-git-server"
+
+[[coverage]]
+id = "attribute-project"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["project:"]
+target = "parameter"
+job = "add"
+name = "project"
+assertion = "add-project"
+
+[[coverage]]
+id = "attribute-priority"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["priority:"]
+target = "parameter"
+job = "add"
+name = "priority"
+assertion = "add-priority"
+
+[[coverage]]
+id = "attribute-due"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["due:"]
+target = "parameter"
+job = "add"
+name = "due"
+assertion = "add-due"
+
+[[coverage]]
+id = "attribute-scheduled"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["scheduled:"]
+target = "parameter"
+job = "add"
+name = "scheduled"
+assertion = "add-scheduled"
+
+[[coverage]]
+id = "attribute-wait"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["wait:"]
+target = "parameter"
+job = "add"
+name = "wait"
+assertion = "add-wait"
+
+[[coverage]]
+id = "attribute-until"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["until:"]
+target = "parameter"
+job = "add"
+name = "until"
+assertion = "add-until"
+
+[[coverage]]
+id = "attribute-recur"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["recur:"]
+target = "parameter"
+job = "add"
+name = "recur"
+assertion = "add-recur"
+
+[[coverage]]
+id = "attribute-depends"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["depends:"]
+target = "parameter"
+job = "add"
+name = "depends"
+assertion = "add-depends"
+
+[[coverage]]
+id = "add-tag"
+source_id = "help"
+kind = "flag"
+source = "add"
+flags = ["+tag"]
+target = "parameter"
+job = "add"
+name = "tag"
+assertion = "add-tag"
+
+[[coverage]]
+id = "remove-tag"
+source_id = "help"
+kind = "flag"
+source = "modify"
+flags = ["-tag"]
+target = "parameter"
+job = "modify"
+name = "untag"
+assertion = "modify-untag"
+
+[[coverage]]
+id = "attribute-limit"
+source_id = "manual"
+kind = "flag"
+source = "next"
+flags = ["limit:"]
+target = "parameter"
+job = "report-next"
+name = "limit"
+assertion = "next-limit"
+
+[[coverage]]
+id = "colors-sample"
+source_id = "manual"
+kind = "flag"
+source = "colors"
+flags = ["<sample>"]
+target = "variant"
+job = "colors"
+name = "sample"
+assertion = "colors-sample"
+
+[[coverage]]
+id = "colors-all"
+source_id = "manual"
+kind = "operation"
+source = "colors"
+flags = ["all"]
+target = "variant"
+job = "colors"
+name = "palette"
+assertion = "colors-palette"
+
+[[coverage]]
+id = "calendar-due"
+source_id = "manual"
+kind = "operation"
+source = "calendar"
+flags = ["due"]
+target = "variant"
+job = "calendar"
+name = "due"
+assertion = "calendar-due"
+
+[[coverage]]
+id = "calendar-month-year"
+source_id = "manual"
+kind = "operation"
+source = "calendar"
+flags = ["<month>", "<year>"]
+target = "variant"
+job = "calendar"
+name = "month-year"
+assertion = "calendar-month"
+
+[[coverage]]
+id = "calendar-year"
+source_id = "manual"
+kind = "operation"
+source = "calendar"
+flags = ["<year>"]
+target = "variant"
+job = "calendar"
+name = "year"
+assertion = "calendar-year"
+
+[[coverage]]
+id = "calendar-y"
+source_id = "manual"
+kind = "operation"
+source = "calendar"
+flags = ["y"]
+target = "variant"
+job = "calendar"
+name = "whole-year"
+assertion = "calendar-y"
+
+[[coverage]]
+id = "uda-value"
+source_id = "settings"
+kind = "flag"
+source = "modify"
+flags = ["<uda>:"]
+target = "parameter"
+job = "modify"
+name = "set"
+assertion = "modify-uda"
+
+[[coverage]]
+id = "recurrence-confirmation"
+source_id = "settings"
+kind = "flag"
+source = "delete"
+flags = ["rc.recurrence.confirmation=yes"]
+target = "parameter"
+job = "delete"
+name = "recurrences"
+assertion = "delete-recurrences"
+
+[[coverage]]
+id = "taskdata"
+source_id = "settings"
+kind = "flag"
+source = "count"
+flags = ["TASKDATA"]
+target = "parameter"
+job = "count"
+name = "data"
+assertion = "count-data"
+
+[[coverage]]
+id = "taskrc"
+source_id = "settings"
+kind = "flag"
+source = "count"
+flags = ["TASKRC"]
+target = "parameter"
+job = "count"
+name = "taskrc"
+assertion = "count-taskrc"

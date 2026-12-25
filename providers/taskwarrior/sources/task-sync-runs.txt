@@ -1,0 +1,65 @@
+# Synchronization of task, in a sandbox without a network. A server, Google Cloud, Amazon, and a git remote on a server each need one.
+
+$ task add one
+exit 0
+
+$ task rc.sync.server.url=http://127.0.0.1:9 rc.sync.server.client_id=11111111-2222-4333-8444-555555555555 rc.sync.encryption_secret=example sync
+Failed to synchronize with server: Server Error: error sending request for url (http://127.0.0.1:9/v1/client/get-child-version/00000000-0000-0000-0000-000000000000)
+exit 2
+
+$ task rc.sync.gcp.bucket=b rc.sync.encryption_secret=example sync
+GOOGLE_APPLICATION_CREDENTIALS or default credentials is required: No such file or directory (os error 2): No such file or directory (os error 2)
+exit 2
+
+$ task rc.sync.aws.region=us-east-1 rc.sync.aws.bucket=b rc.sync.aws.profile=p rc.sync.encryption_secret=example sync
+unhandled error: dispatch failure: other: the credential provider was not enabled
+exit 2
+
+$ task rc.sync.git.local_path=/work/r1 rc.sync.git.branch=b rc.sync.encryption_secret=example rc.sync.git.remote=https://127.0.0.1:9/x.git sync
+Server Error: git clone https://127.0.0.1:9/x.git r1 failed
+exit 2
+
+$ task sync
+No sync.* settings are configured. See task-sync(5).
+exit 2
+
+$ task rc.sync.local.server_dir=/work/none sync
+unable to open database file: /work/none/taskchampion-local-sync-server.sqlite3: Error code 14: unable to open database file
+exit 2
+
+$ task rc.sync.local.server_dir=/work/srv sync
+exit 0
+
+$ task _get tw.syncneeded
+0
+exit 0
+
+$ task add two
+exit 0
+
+$ task rc.sync.git.local_path=/work/r2 rc.sync.git.branch=b rc.sync.git.local_only=1 sync
+sync.encryption_secret is required
+exit 2
+
+$ task rc.sync.git.local_path=/work/r2 rc.sync.git.branch=b rc.sync.git.local_only=1 rc.sync.encryption_secret=example sync
+exit 0
+
+$ task _get tw.syncneeded
+0
+exit 0
+
+$ task add three
+exit 0
+
+$ task rc.sync.git.local_path=/work/r3 rc.sync.git.branch=b rc.sync.encryption_secret=example rc.sync.git.remote=/work/remote.git sync
+exit 0
+
+$ task _get tw.syncneeded
+0
+exit 0
+
+$ task undo
+No operations to undo.
+Could not undo: other operations have occurred.
+exit 0
+

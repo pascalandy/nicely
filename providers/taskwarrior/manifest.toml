@@ -1,0 +1,1719 @@
+format_version = 1
+contract_version = 1
+domain = "taskwarrior"
+
+[programs.task]
+version = "3.5.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "task"], pacman = ["sudo", "pacman", "-S", "task"] }
+
+[programs.git]
+conditional = true
+install = { brew = ["brew", "install", "git"], pacman = ["sudo", "pacman", "-S", "git"] }
+
+[[commands]]
+path = "taskwarrior"
+summary = "taskwarrior.summary"
+examples = ["ncly taskwarrior report next --json", "ncly doctor taskwarrior"]
+
+[[commands]]
+path = "taskwarrior report"
+summary = "taskwarrior.command.report"
+examples = ["ncly taskwarrior report next --limit 5 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "report", required = true, summary = "taskwarrior.arg.report" },
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "limit", value = "number", type = "integer", summary = "taskwarrior.flag.limit" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "total", "tasks"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+total = { type = "integer" }
+tasks = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "taskwarrior export"
+summary = "taskwarrior.command.export"
+examples = ["ncly taskwarrior export project:Home --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "limit", value = "number", type = "integer", summary = "taskwarrior.flag.limit" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "total", "tasks"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+total = { type = "integer" }
+tasks = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "taskwarrior count"
+summary = "taskwarrior.command.count"
+examples = ["ncly taskwarrior count +OVERDUE --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior ids"
+summary = "taskwarrior.command.ids"
+examples = ["ncly taskwarrior ids project:Home --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ids", "count"]
+
+[commands.result.schema.properties]
+ids = { type = "array", items = { type = "integer" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior uuids"
+summary = "taskwarrior.command.uuids"
+examples = ["ncly taskwarrior uuids status:completed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["uuids", "count"]
+
+[commands.result.schema.properties]
+uuids = { type = "array", items = { type = "string" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior values"
+summary = "taskwarrior.command.values"
+examples = ["ncly taskwarrior values project +PENDING --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "attribute", required = true, summary = "taskwarrior.arg.attribute" },
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array", items = { type = "string" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior get"
+summary = "taskwarrior.command.get"
+examples = ["ncly taskwarrior get 1.due.year --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "reference", required = true, summary = "taskwarrior.arg.reference" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["found", "value"]
+
+[commands.result.schema.properties]
+found = { type = "boolean" }
+value = { type = "string" }
+number = { type = "number" }
+
+[[commands]]
+path = "taskwarrior info"
+summary = "taskwarrior.command.info"
+examples = ["ncly taskwarrior info 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "task", "journal"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+task = { type = "object" }
+journal = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "taskwarrior projects"
+summary = "taskwarrior.command.projects"
+examples = ["ncly taskwarrior projects --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior tags"
+summary = "taskwarrior.command.tags"
+examples = ["ncly taskwarrior tags --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior summary"
+summary = "taskwarrior.command.summary"
+examples = ["ncly taskwarrior summary --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior stats"
+summary = "taskwarrior.command.stats"
+examples = ["ncly taskwarrior stats --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["pending", "waiting", "recurring", "completed", "deleted", "total", "annotations", "tags", "projects", "blocked", "blocking", "undo_transactions", "sync_backlog"]
+
+[commands.result.schema.properties]
+pending = { type = "integer" }
+waiting = { type = "integer" }
+recurring = { type = "integer" }
+completed = { type = "integer" }
+deleted = { type = "integer" }
+total = { type = "integer" }
+annotations = { type = "integer" }
+tags = { type = "integer" }
+projects = { type = "integer" }
+blocked = { type = "integer" }
+blocking = { type = "integer" }
+undo_transactions = { type = "integer" }
+sync_backlog = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior history"
+summary = "taskwarrior.command.history"
+examples = ["ncly taskwarrior history --by week --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "by", value = "period", values = ["day", "week", "month", "year"], default = "month", summary = "taskwarrior.flag.by" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count", "added", "completed", "deleted", "net"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+added = { type = "integer" }
+completed = { type = "integer" }
+deleted = { type = "integer" }
+net = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior history-chart"
+summary = "taskwarrior.command.history_chart"
+examples = ["ncly taskwarrior history-chart --by year --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "by", value = "period", values = ["day", "week", "month", "year"], default = "month", summary = "taskwarrior.flag.by" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "periods"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "string" } }
+periods = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior burndown"
+summary = "taskwarrior.command.burndown"
+examples = ["ncly taskwarrior burndown project:Home --by week --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "by", value = "period", values = ["day", "week", "month", "year"], default = "month", summary = "taskwarrior.flag.by" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "scale"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "string" } }
+scale = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior timesheet"
+summary = "taskwarrior.command.timesheet"
+examples = ["ncly taskwarrior timesheet --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count", "completed", "started"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+completed = { type = "integer" }
+started = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior calendar"
+summary = "taskwarrior.command.calendar"
+examples = ["ncly taskwarrior calendar 6 2027 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "period", variadic = true, summary = "taskwarrior.arg.period" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "months"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "string" } }
+months = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior calculate"
+summary = "taskwarrior.command.calculate"
+examples = ["ncly taskwarrior calculate \"now + 8d\" --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "expression", required = true, summary = "taskwarrior.arg.expression" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+number = { type = "number" }
+
+[[commands]]
+path = "taskwarrior check"
+summary = "taskwarrior.command.check"
+examples = ["ncly taskwarrior check --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["scanned", "broken", "details", "valid"]
+
+[commands.result.schema.properties]
+scanned = { type = "integer" }
+broken = { type = "integer" }
+details = { type = "array", items = { type = "string" } }
+valid = { type = "boolean" }
+
+[[commands]]
+path = "taskwarrior reports"
+summary = "taskwarrior.command.reports"
+examples = ["ncly taskwarrior reports --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior columns"
+summary = "taskwarrior.command.columns"
+examples = ["ncly taskwarrior columns due --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "part", summary = "taskwarrior.arg.part" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior udas"
+summary = "taskwarrior.command.udas"
+examples = ["ncly taskwarrior udas --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "count"]
+
+[commands.result.schema.properties]
+rows = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior colors"
+summary = "taskwarrior.command.colors"
+examples = ["ncly taskwarrior colors --sample \"red on blue\" --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "sample", value = "definition", summary = "taskwarrior.flag.sample" },
+  { name = "palette", summary = "taskwarrior.flag.palette" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+flag_groups = [{ flags = ["sample", "palette"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+rows = { type = "array", items = { type = "object" } }
+lines = { type = "array", items = { type = "string" } }
+codes = { type = "string" }
+
+[[commands]]
+path = "taskwarrior config"
+summary = "taskwarrior.command.config"
+examples = ["ncly taskwarrior config list --json"]
+
+[[commands]]
+path = "taskwarrior config list"
+summary = "taskwarrior.command.config_list"
+examples = ["ncly taskwarrior config list urgency --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+args = [
+  { name = "part", summary = "taskwarrior.arg.part" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["settings", "count"]
+
+[commands.result.schema.properties]
+settings = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior config set"
+summary = "taskwarrior.command.config_set"
+examples = ["ncly taskwarrior config set weekstart monday --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "name", required = true, summary = "taskwarrior.arg.name" },
+  { name = "value", required = true, summary = "taskwarrior.arg.value" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["file", "name", "value", "previous", "changed"]
+
+[commands.result.schema.properties]
+file = { type = "string" }
+name = { type = "string" }
+value = { type = "string" }
+previous = { type = "string" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "file", "name", "value", "previous", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+file = { type = "string" }
+name = { type = "string" }
+value = { type = "string" }
+previous = { type = "string" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior config unset"
+summary = "taskwarrior.command.config_unset"
+examples = ["ncly taskwarrior config unset weekstart --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "name", required = true, summary = "taskwarrior.arg.name" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["file", "name", "value", "previous", "changed"]
+
+[commands.result.schema.properties]
+file = { type = "string" }
+name = { type = "string" }
+value = { type = "string" }
+previous = { type = "string" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "file", "name", "value", "previous", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+file = { type = "string" }
+name = { type = "string" }
+value = { type = "string" }
+previous = { type = "string" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior context"
+summary = "taskwarrior.command.context"
+examples = ["ncly taskwarrior context list --json"]
+
+[[commands]]
+path = "taskwarrior context list"
+summary = "taskwarrior.command.context_list"
+examples = ["ncly taskwarrior context list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["contexts", "count"]
+
+[commands.result.schema.properties]
+contexts = { type = "array", items = { type = "object" } }
+count = { type = "integer" }
+
+[[commands]]
+path = "taskwarrior context show"
+summary = "taskwarrior.command.context_show"
+examples = ["ncly taskwarrior context show --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "read", "write", "active"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+
+[[commands]]
+path = "taskwarrior context define"
+summary = "taskwarrior.command.context_define"
+examples = ["ncly taskwarrior context define home project:Home --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "name", required = true, summary = "taskwarrior.arg.name" },
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "read", "write", "active", "changed"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "name", "read", "write", "active", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior context use"
+summary = "taskwarrior.command.context_use"
+examples = ["ncly taskwarrior context use home --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "name", required = true, summary = "taskwarrior.arg.name" },
+]
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "read", "write", "active", "changed"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "name", "read", "write", "active", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior context none"
+summary = "taskwarrior.command.context_none"
+examples = ["ncly taskwarrior context none --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "read", "write", "active", "changed"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "name", "read", "write", "active", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior context delete"
+summary = "taskwarrior.command.context_delete"
+examples = ["ncly taskwarrior context delete home --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "name", required = true, summary = "taskwarrior.arg.name" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["name", "read", "write", "active", "changed"]
+
+[commands.result.schema.properties]
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "name", "read", "write", "active", "changed", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+name = { type = "string" }
+read = { type = "string" }
+write = { type = "string" }
+active = { type = "boolean" }
+changed = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior add"
+summary = "taskwarrior.command.add"
+examples = ["ncly taskwarrior add \"Buy milk\" --project Home --due tomorrow --tag shop --run-id milk-1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true, recorded = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "description", required = true, summary = "taskwarrior.arg.description" },
+]
+flags = [
+  { name = "project", value = "name", summary = "taskwarrior.flag.project" },
+  { name = "priority", value = "level", summary = "taskwarrior.flag.priority" },
+  { name = "due", value = "date", summary = "taskwarrior.flag.due" },
+  { name = "scheduled", value = "date", summary = "taskwarrior.flag.scheduled" },
+  { name = "wait", value = "date", summary = "taskwarrior.flag.wait" },
+  { name = "until", value = "date", summary = "taskwarrior.flag.until" },
+  { name = "recur", value = "frequency", summary = "taskwarrior.flag.recur" },
+  { name = "depends", value = "ids", summary = "taskwarrior.flag.depends" },
+  { name = "tag", value = "name", variadic = true, summary = "taskwarrior.flag.tag" },
+  { name = "set", value = "assignment", variadic = true, summary = "taskwarrior.flag.set" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "run_id"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+run_id = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "pending_checks", "plan"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+plan = { type = "array", items = { type = "object", required = ["key", "output", "steps", "effects"], properties = { key = { type = "string" }, output = { type = "string" }, steps = { type = "array", items = { type = "object", required = ["id", "action"], properties = { id = { type = "string" }, action = { enum = ["run", "reuse"] } } } }, effects = { type = "object", required = ["user_writes", "network", "paid"], properties = { user_writes = { type = "boolean" }, network = { type = "boolean" }, paid = { type = "boolean" } } } } } }
+
+[[commands]]
+path = "taskwarrior log"
+summary = "taskwarrior.command.log"
+examples = ["ncly taskwarrior log \"Called Ada\" --project Work --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true, recorded = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "description", required = true, summary = "taskwarrior.arg.description" },
+]
+flags = [
+  { name = "project", value = "name", summary = "taskwarrior.flag.project" },
+  { name = "priority", value = "level", summary = "taskwarrior.flag.priority" },
+  { name = "due", value = "date", summary = "taskwarrior.flag.due" },
+  { name = "scheduled", value = "date", summary = "taskwarrior.flag.scheduled" },
+  { name = "wait", value = "date", summary = "taskwarrior.flag.wait" },
+  { name = "until", value = "date", summary = "taskwarrior.flag.until" },
+  { name = "recur", value = "frequency", summary = "taskwarrior.flag.recur" },
+  { name = "depends", value = "ids", summary = "taskwarrior.flag.depends" },
+  { name = "tag", value = "name", variadic = true, summary = "taskwarrior.flag.tag" },
+  { name = "set", value = "assignment", variadic = true, summary = "taskwarrior.flag.set" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "run_id"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+run_id = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "pending_checks", "plan"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+plan = { type = "array", items = { type = "object", required = ["key", "output", "steps", "effects"], properties = { key = { type = "string" }, output = { type = "string" }, steps = { type = "array", items = { type = "object", required = ["id", "action"], properties = { id = { type = "string" }, action = { enum = ["run", "reuse"] } } } }, effects = { type = "object", required = ["user_writes", "network", "paid"], properties = { user_writes = { type = "boolean" }, network = { type = "boolean" }, paid = { type = "boolean" } } } } } }
+
+[[commands]]
+path = "taskwarrior duplicate"
+summary = "taskwarrior.command.duplicate"
+examples = ["ncly taskwarrior duplicate 1 --due friday --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true, recorded = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "project", value = "name", summary = "taskwarrior.flag.project" },
+  { name = "priority", value = "level", summary = "taskwarrior.flag.priority" },
+  { name = "due", value = "date", summary = "taskwarrior.flag.due" },
+  { name = "scheduled", value = "date", summary = "taskwarrior.flag.scheduled" },
+  { name = "wait", value = "date", summary = "taskwarrior.flag.wait" },
+  { name = "until", value = "date", summary = "taskwarrior.flag.until" },
+  { name = "recur", value = "frequency", summary = "taskwarrior.flag.recur" },
+  { name = "depends", value = "ids", summary = "taskwarrior.flag.depends" },
+  { name = "tag", value = "name", variadic = true, summary = "taskwarrior.flag.tag" },
+  { name = "untag", value = "name", variadic = true, summary = "taskwarrior.flag.untag" },
+  { name = "set", value = "assignment", variadic = true, summary = "taskwarrior.flag.set" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "run_id"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+run_id = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "urgency", "recurring", "waiting", "expires", "pending_checks", "plan"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+urgency = { type = "number" }
+recurring = { type = "boolean" }
+waiting = { type = "boolean" }
+expires = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+plan = { type = "array", items = { type = "object", required = ["key", "output", "steps", "effects"], properties = { key = { type = "string" }, output = { type = "string" }, steps = { type = "array", items = { type = "object", required = ["id", "action"], properties = { id = { type = "string" }, action = { enum = ["run", "reuse"] } } } }, effects = { type = "object", required = ["user_writes", "network", "paid"], properties = { user_writes = { type = "boolean" }, network = { type = "boolean" }, paid = { type = "boolean" } } } } } }
+
+[[commands]]
+path = "taskwarrior modify"
+summary = "taskwarrior.command.modify"
+examples = ["ncly taskwarrior modify 1 --priority H --due friday --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "description", value = "text", summary = "taskwarrior.flag.description" },
+  { name = "project", value = "name", summary = "taskwarrior.flag.project" },
+  { name = "priority", value = "level", summary = "taskwarrior.flag.priority" },
+  { name = "due", value = "date", summary = "taskwarrior.flag.due" },
+  { name = "scheduled", value = "date", summary = "taskwarrior.flag.scheduled" },
+  { name = "wait", value = "date", summary = "taskwarrior.flag.wait" },
+  { name = "until", value = "date", summary = "taskwarrior.flag.until" },
+  { name = "recur", value = "frequency", summary = "taskwarrior.flag.recur" },
+  { name = "depends", value = "ids", summary = "taskwarrior.flag.depends" },
+  { name = "tag", value = "name", variadic = true, summary = "taskwarrior.flag.tag" },
+  { name = "untag", value = "name", variadic = true, summary = "taskwarrior.flag.untag" },
+  { name = "set", value = "assignment", variadic = true, summary = "taskwarrior.flag.set" },
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior append"
+summary = "taskwarrior.command.append"
+examples = ["ncly taskwarrior append 1 --text \"before noon\" --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "text", value = "text", required = true, summary = "taskwarrior.flag.text" },
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior prepend"
+summary = "taskwarrior.command.prepend"
+examples = ["ncly taskwarrior prepend 1 --text Urgent: --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "text", value = "text", required = true, summary = "taskwarrior.flag.text" },
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior annotate"
+summary = "taskwarrior.command.annotate"
+examples = ["ncly taskwarrior annotate 1 --text \"Ada has the key\" --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "text", value = "text", required = true, summary = "taskwarrior.flag.text" },
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior denotate"
+summary = "taskwarrior.command.denotate"
+examples = ["ncly taskwarrior denotate 1 --text \"Ada has\" --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "text", value = "text", required = true, summary = "taskwarrior.flag.text" },
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior start"
+summary = "taskwarrior.command.start"
+examples = ["ncly taskwarrior start 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior stop"
+summary = "taskwarrior.command.stop"
+examples = ["ncly taskwarrior stop 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior done"
+summary = "taskwarrior.command.done"
+examples = ["ncly taskwarrior done 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior delete"
+summary = "taskwarrior.command.delete"
+examples = ["ncly taskwarrior delete 1 --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior purge"
+summary = "taskwarrior.command.purge"
+examples = ["ncly taskwarrior purge status:deleted --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "filter", required = true, variadic = true, summary = "taskwarrior.arg.filter" },
+]
+flags = [
+  { name = "recurrences", summary = "taskwarrior.flag.recurrences" },
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior undo"
+summary = "taskwarrior.command.undo"
+examples = ["ncly taskwarrior undo --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior refresh"
+summary = "taskwarrior.command.refresh"
+examples = ["ncly taskwarrior refresh --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+flags = [
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks", "renumbered"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+renumbered = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "renumbered", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+renumbered = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior import"
+summary = "taskwarrior.command.import"
+examples = ["ncly taskwarrior import tasks.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+args = [
+  { name = "input", required = true, summary = "taskwarrior.arg.input" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior import-v2"
+summary = "taskwarrior.command.import_v2"
+examples = ["ncly taskwarrior import-v2 --data old-tasks --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task"] }
+flags = [
+  { name = "force", shorthand = "f", summary = "taskwarrior.flag.force" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "taskwarrior sync"
+summary = "taskwarrior.command.sync"
+examples = ["ncly taskwarrior sync --folder shared --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["task", "git"] }
+flags = [
+  { name = "folder", value = "folder", summary = "taskwarrior.flag.folder" },
+  { name = "data", value = "folder", summary = "taskwarrior.flag.data" },
+  { name = "taskrc", value = "file", summary = "taskwarrior.flag.taskrc" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["added", "changed", "removed", "uuids", "tasks", "backend", "sent", "backlog"]
+
+[commands.result.schema.properties]
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+backend = { type = "string" }
+sent = { type = "integer" }
+backlog = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "added", "changed", "removed", "uuids", "tasks", "backend", "sent", "backlog", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+added = { type = "integer" }
+changed = { type = "integer" }
+removed = { type = "integer" }
+uuids = { type = "array", items = { type = "string" } }
+tasks = { type = "array", items = { type = "object" } }
+backend = { type = "string" }
+sent = { type = "integer" }
+backlog = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[errors]]
+code = "TASKWARRIOR_CONFIG_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_DATA_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_DATA_INVALID"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_DATA_LOCKED"
+exit = 1
+
+[[errors]]
+code = "TASKWARRIOR_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_NO_MATCH"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_EXPRESSION_INVALID"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_VALUE_INVALID"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_STATE_CONFLICT"
+exit = 2
+
+[[errors]]
+code = "TASKWARRIOR_NOTHING_TO_UNDO"
+exit = 2
+commands = ["taskwarrior undo"]
+
+[[errors]]
+code = "TASKWARRIOR_IMPORT_INVALID"
+exit = 2
+commands = ["taskwarrior import", "taskwarrior import-v2"]
+
+[[errors]]
+code = "TASKWARRIOR_SYNC_NOT_CONFIGURED"
+exit = 2
+commands = ["taskwarrior sync"]
+
+[[errors]]
+code = "TASKWARRIOR_SYNC_NEEDS_SERVER"
+exit = 2
+commands = ["taskwarrior sync"]
+
+[[errors]]
+code = "TASKWARRIOR_SYNC_FAILED"
+exit = 1
+commands = ["taskwarrior sync"]

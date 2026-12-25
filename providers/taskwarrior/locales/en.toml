@@ -1,0 +1,653 @@
+# English catalog for ncly taskwarrior.
+
+["taskwarrior.summary"]
+description = "One-line summary of the provider"
+other = "Add, change, list, and count tasks with Taskwarrior"
+
+["taskwarrior.command.report"]
+description = "Summary of taskwarrior report"
+other = "List the tasks of one report, such as next, list, or overdue"
+
+["taskwarrior.command.export"]
+description = "Summary of taskwarrior export"
+other = "List every matching task with all its attributes"
+
+["taskwarrior.command.count"]
+description = "Summary of taskwarrior count"
+other = "Count the matching tasks"
+
+["taskwarrior.command.ids"]
+description = "Summary of taskwarrior ids"
+other = "List the working IDs of the matching tasks"
+
+["taskwarrior.command.uuids"]
+description = "Summary of taskwarrior uuids"
+other = "List the UUIDs of the matching tasks"
+
+["taskwarrior.command.values"]
+description = "Summary of taskwarrior values"
+other = "List the distinct values of one attribute"
+
+["taskwarrior.command.get"]
+description = "Summary of taskwarrior get"
+other = "Read one value of a task, of the settings, or of the system"
+
+["taskwarrior.command.info"]
+description = "Summary of taskwarrior info"
+other = "Show one task with the history of its changes"
+
+["taskwarrior.command.projects"]
+description = "Summary of taskwarrior projects"
+other = "Count the open tasks of each project"
+
+["taskwarrior.command.tags"]
+description = "Summary of taskwarrior tags"
+other = "Count the tasks of each tag"
+
+["taskwarrior.command.summary"]
+description = "Summary of taskwarrior summary"
+other = "Show the progress of each project"
+
+["taskwarrior.command.stats"]
+description = "Summary of taskwarrior stats"
+other = "Count tasks by status, and the changes that undo and sync hold"
+
+["taskwarrior.command.history"]
+description = "Summary of taskwarrior history"
+other = "Count the added, completed, and deleted tasks of each period"
+
+["taskwarrior.command.history_chart"]
+description = "Summary of taskwarrior history-chart"
+other = "Draw the added, completed, and deleted tasks of each period"
+
+["taskwarrior.command.burndown"]
+description = "Summary of taskwarrior burndown"
+other = "Draw the pending, started, and done tasks over time"
+
+["taskwarrior.command.timesheet"]
+description = "Summary of taskwarrior timesheet"
+other = "List the tasks started or completed in the last four weeks"
+
+["taskwarrior.command.calendar"]
+description = "Summary of taskwarrior calendar"
+other = "Draw months with the due tasks"
+
+["taskwarrior.command.calculate"]
+description = "Summary of taskwarrior calculate"
+other = "Evaluate a number, date, or duration expression"
+
+["taskwarrior.command.check"]
+description = "Summary of taskwarrior check"
+other = "Look for tasks that depend on a missing task"
+
+["taskwarrior.command.reports"]
+description = "Summary of taskwarrior reports"
+other = "List the available reports"
+
+["taskwarrior.command.columns"]
+description = "Summary of taskwarrior columns"
+other = "List the attributes of a task"
+
+["taskwarrior.command.udas"]
+description = "Summary of taskwarrior udas"
+other = "List the user-defined attributes and their use"
+
+["taskwarrior.command.colors"]
+description = "Summary of taskwarrior colors"
+other = "List the color rules, or show how a color definition looks"
+
+["taskwarrior.command.config_list"]
+description = "Summary of taskwarrior config list"
+other = "List the settings, with every secret hidden"
+
+["taskwarrior.command.config_set"]
+description = "Summary of taskwarrior config set"
+other = "Add or replace one setting of the config file"
+
+["taskwarrior.command.config_unset"]
+description = "Summary of taskwarrior config unset"
+other = "Remove one setting from the config file"
+
+["taskwarrior.command.context_list"]
+description = "Summary of taskwarrior context list"
+other = "List the named filters"
+
+["taskwarrior.command.context_show"]
+description = "Summary of taskwarrior context show"
+other = "Show the active context"
+
+["taskwarrior.command.context_define"]
+description = "Summary of taskwarrior context define"
+other = "Save a filter under a name"
+
+["taskwarrior.command.context_use"]
+description = "Summary of taskwarrior context use"
+other = "Apply a saved filter to later commands"
+
+["taskwarrior.command.context_none"]
+description = "Summary of taskwarrior context none"
+other = "Stop applying the active context"
+
+["taskwarrior.command.context_delete"]
+description = "Summary of taskwarrior context delete"
+other = "Remove a saved filter"
+
+["taskwarrior.command.add"]
+description = "Summary of taskwarrior add"
+other = "Add one task"
+
+["taskwarrior.command.log"]
+description = "Summary of taskwarrior log"
+other = "Add one task that is already done"
+
+["taskwarrior.command.duplicate"]
+description = "Summary of taskwarrior duplicate"
+other = "Copy the matching tasks, with other attributes when given"
+
+["taskwarrior.command.modify"]
+description = "Summary of taskwarrior modify"
+other = "Change the attributes of the matching tasks"
+
+["taskwarrior.command.append"]
+description = "Summary of taskwarrior append"
+other = "Add text after the description of the matching tasks"
+
+["taskwarrior.command.prepend"]
+description = "Summary of taskwarrior prepend"
+other = "Add text before the description of the matching tasks"
+
+["taskwarrior.command.annotate"]
+description = "Summary of taskwarrior annotate"
+other = "Add a dated note to the matching tasks"
+
+["taskwarrior.command.denotate"]
+description = "Summary of taskwarrior denotate"
+other = "Delete one note of the matching tasks"
+
+["taskwarrior.command.start"]
+description = "Summary of taskwarrior start"
+other = "Mark the matching tasks as started"
+
+["taskwarrior.command.stop"]
+description = "Summary of taskwarrior stop"
+other = "Remove the start time of the matching tasks"
+
+["taskwarrior.command.done"]
+description = "Summary of taskwarrior done"
+other = "Complete the matching tasks"
+
+["taskwarrior.command.delete"]
+description = "Summary of taskwarrior delete"
+other = "Mark the matching tasks as deleted"
+
+["taskwarrior.command.purge"]
+description = "Summary of taskwarrior purge"
+other = "Remove deleted tasks from the database for good"
+
+["taskwarrior.command.undo"]
+description = "Summary of taskwarrior undo"
+other = "Revert the last change"
+
+["taskwarrior.command.refresh"]
+description = "Summary of taskwarrior refresh"
+other = "Make due recurring tasks, delete expired tasks, and renumber the working IDs"
+
+["taskwarrior.command.import"]
+description = "Summary of taskwarrior import"
+other = "Add or update tasks from a JSON file"
+
+["taskwarrior.command.import_v2"]
+description = "Summary of taskwarrior import-v2"
+other = "Add the tasks of a Taskwarrior 2 data folder"
+
+["taskwarrior.command.sync"]
+description = "Summary of taskwarrior sync"
+other = "Synchronize with a folder or a git repository of this machine"
+
+["taskwarrior.command.config"]
+description = "Summary of the config group"
+other = "List or change the settings of Taskwarrior"
+
+["taskwarrior.command.context"]
+description = "Summary of the context group"
+other = "Manage named filters"
+
+["taskwarrior.arg.filter"]
+description = "Argument filter"
+other = "Words of a filter, such as project:Home, +shop, an ID, or a UUID"
+
+["taskwarrior.arg.report"]
+description = "Argument report"
+other = "Name of a report, as taskwarrior reports lists it"
+
+["taskwarrior.arg.attribute"]
+description = "Argument attribute"
+other = "Name of an attribute, as taskwarrior columns lists it"
+
+["taskwarrior.arg.reference"]
+description = "Argument reference"
+other = "Dotted reference, such as 1.due, rc.weekstart, or tw.syncneeded"
+
+["taskwarrior.arg.expression"]
+description = "Argument expression"
+other = "Expression in one argument, such as \"now + 8d\""
+
+["taskwarrior.arg.part"]
+description = "Argument part"
+other = "Part of the name to look for"
+
+["taskwarrior.arg.period"]
+description = "Argument period"
+other = "due, a year, a month and a year, or y for a whole year"
+
+["taskwarrior.arg.name"]
+description = "Argument name"
+other = "Name of the setting or of the context"
+
+["taskwarrior.arg.value"]
+description = "Argument value"
+other = "New value. An empty one turns the default off"
+
+["taskwarrior.arg.description"]
+description = "Argument description"
+other = "Text of the task"
+
+["taskwarrior.arg.input"]
+description = "Argument input"
+other = "JSON file: an array of tasks, or one task per line"
+
+["taskwarrior.flag.by"]
+description = "Flag --by"
+other = "Length of a period"
+
+["taskwarrior.flag.limit"]
+description = "Flag --limit"
+other = "Give at most this number of tasks"
+
+["taskwarrior.flag.force"]
+description = "Flag --force"
+other = "Do it without asking"
+
+["taskwarrior.flag.recurrences"]
+description = "Flag --recurrences"
+other = "Change the other instances of a recurring task too"
+
+["taskwarrior.flag.project"]
+description = "Flag --project"
+other = "Project name. An empty value clears it"
+
+["taskwarrior.flag.priority"]
+description = "Flag --priority"
+other = "Priority, such as H, M, or L. An empty value clears it"
+
+["taskwarrior.flag.due"]
+description = "Flag --due"
+other = "Due date, such as friday or 2027-01-31. An empty value clears it"
+
+["taskwarrior.flag.scheduled"]
+description = "Flag --scheduled"
+other = "First date to work on the task"
+
+["taskwarrior.flag.wait"]
+description = "Flag --wait"
+other = "Hide the task until this date"
+
+["taskwarrior.flag.until"]
+description = "Flag --until"
+other = "Delete the task after this date, at a refresh"
+
+["taskwarrior.flag.recur"]
+description = "Flag --recur"
+other = "Frequency of a recurring task, such as weekly. It needs a due date"
+
+["taskwarrior.flag.depends"]
+description = "Flag --depends"
+other = "IDs or UUIDs of tasks to finish first, separated by commas"
+
+["taskwarrior.flag.tag"]
+description = "Flag --tag"
+other = "Tag to add. Repeat the flag for more"
+
+["taskwarrior.flag.untag"]
+description = "Flag --untag"
+other = "Tag to remove. Repeat the flag for more"
+
+["taskwarrior.flag.set"]
+description = "Flag --set"
+other = "Any other attribute, as name=value. Repeat the flag for more"
+
+["taskwarrior.flag.text"]
+description = "Flag --text"
+other = "Text to add, or the note to delete"
+
+["taskwarrior.flag.description"]
+description = "Flag --description"
+other = "New description"
+
+["taskwarrior.flag.sample"]
+description = "Flag --sample"
+other = "Color definition, such as \"red on blue\""
+
+["taskwarrior.flag.palette"]
+description = "Flag --palette"
+other = "Draw every color"
+
+["taskwarrior.flag.folder"]
+description = "Flag --folder"
+other = "Folder that the data folders share. The default comes from the settings"
+
+["taskwarrior.flag.data"]
+description = "Flag --data"
+other = "Folder of the task database. The default comes from the settings"
+
+["taskwarrior.flag.taskrc"]
+description = "Flag --taskrc"
+other = "Config file. The default comes from Taskwarrior"
+
+["taskwarrior.error.config_not_found"]
+description = "Error config_not_found. Detail holds the cause"
+other = "Taskwarrior has no config file."
+
+["taskwarrior.hint.config_not_found"]
+description = "Hint of config_not_found"
+other = "Create an empty ~/.taskrc, or give a file with --taskrc."
+
+["taskwarrior.error.data_not_found"]
+description = "Error data_not_found. Detail holds the cause"
+other = "No task database: {{.Detail}}."
+
+["taskwarrior.hint.data_not_found"]
+description = "Hint of data_not_found"
+other = "Check --data. The command add creates a new database."
+
+["taskwarrior.error.data_invalid"]
+description = "Error data_invalid. Detail holds the cause"
+other = "The task database is damaged: {{.Detail}}."
+
+["taskwarrior.hint.data_invalid"]
+description = "Hint of data_invalid"
+other = "Restore the data folder from a backup."
+
+["taskwarrior.error.data_locked"]
+description = "Error data_locked. Detail holds the cause"
+other = "Another program uses the task database: {{.Detail}}."
+
+["taskwarrior.hint.data_locked"]
+description = "Hint of data_locked"
+other = "Wait until that program ends, then run the command again."
+
+["taskwarrior.error.permission_denied"]
+description = "Error permission_denied. Detail holds the cause"
+other = "Access denied: {{.Detail}}."
+
+["taskwarrior.hint.permission_denied"]
+description = "Hint of permission_denied"
+other = "Give this user the right to read and write the data folder and the file."
+
+["taskwarrior.error.file_not_found"]
+description = "Error file_not_found. Detail holds the cause"
+other = "File not found: {{.Detail}}."
+
+["taskwarrior.hint.file_not_found"]
+description = "Hint of file_not_found"
+other = "Check the path."
+
+["taskwarrior.error.no_match"]
+description = "Error no_match. Detail holds the cause"
+other = "No task matches {{.Detail}}."
+
+["taskwarrior.hint.no_match"]
+description = "Hint of no_match"
+other = "List the tasks with ncly taskwarrior export, then fix the filter."
+
+["taskwarrior.error.no_setting"]
+description = "Error no_setting. Detail holds the cause"
+other = "The config file has no setting {{.Detail}}."
+
+["taskwarrior.hint.no_setting"]
+description = "Hint of no_setting"
+other = "List the settings with ncly taskwarrior config list. A default is no entry of the file."
+
+["taskwarrior.error.no_context"]
+description = "Error no_context. Detail holds the cause"
+other = "No context has the name {{.Detail}}."
+
+["taskwarrior.hint.no_context"]
+description = "Hint of no_context"
+other = "List the names with ncly taskwarrior context list."
+
+["taskwarrior.error.expression_invalid"]
+description = "Error expression_invalid. Detail holds the cause"
+other = "Taskwarrior cannot evaluate the filter or the expression: {{.Detail}}."
+
+["taskwarrior.hint.expression_invalid"]
+description = "Hint of expression_invalid"
+other = "Close each parenthesis. Write a single word that names a command as /word/."
+
+["taskwarrior.error.reference_invalid"]
+description = "Error reference_invalid. Detail holds the cause"
+other = "Taskwarrior does not know the reference: {{.Detail}}."
+
+["taskwarrior.hint.reference_invalid"]
+description = "Hint of reference_invalid"
+other = "Use an ID or a UUID and an attribute, such as 1.due."
+
+["taskwarrior.error.value_invalid"]
+description = "Error value_invalid. Detail holds the cause"
+other = "Taskwarrior refuses a value: {{.Detail}}"
+
+["taskwarrior.hint.value_invalid"]
+description = "Hint of value_invalid"
+other = "Fix the value that the message names. The command columns lists the attributes."
+
+["taskwarrior.error.state_conflict"]
+description = "Error state_conflict. Detail holds the cause"
+other = "The state of a task does not allow this change: {{.Detail}}"
+
+["taskwarrior.hint.state_conflict"]
+description = "Hint of state_conflict"
+other = "Read the task with ncly taskwarrior export. A purge needs a deleted task, and a start needs a stopped one."
+
+["taskwarrior.error.nothing_to_undo"]
+description = "Error nothing_to_undo. Detail holds the cause"
+other = "No change is left to undo in {{.Detail}}."
+
+["taskwarrior.hint.nothing_to_undo"]
+description = "Hint of nothing_to_undo"
+other = "A synchronization makes earlier changes final."
+
+["taskwarrior.error.import_invalid"]
+description = "Error import_invalid. Detail holds the cause"
+other = "The file holds no valid tasks: {{.Detail}}."
+
+["taskwarrior.hint.import_invalid"]
+description = "Hint of import_invalid"
+other = "Give JSON tasks that each have a description, or the data files of Taskwarrior 2."
+
+["taskwarrior.error.sync_not_configured"]
+description = "Error sync_not_configured. Detail holds the cause"
+other = "The synchronization is not ready: {{.Detail}}."
+
+["taskwarrior.hint.sync_not_configured"]
+description = "Hint of sync_not_configured"
+other = "Give a folder with --folder, or set the sync.git settings as man task-sync says. A person sets the secret in the config file."
+
+["taskwarrior.error.sync_needs_server"]
+description = "Error sync_needs_server. Detail holds the cause"
+other = "This synchronization needs a server: {{.Detail}}."
+
+["taskwarrior.hint.sync_needs_server"]
+description = "Hint of sync_needs_server"
+other = "This provider never contacts a server. Run task sync yourself, or give a local folder with --folder. Write a git remote on this machine as a full path."
+
+["taskwarrior.error.sync_failed"]
+description = "Error sync_failed. Detail holds the cause"
+other = "The synchronization failed: {{.Detail}}."
+
+["taskwarrior.hint.sync_failed"]
+description = "Hint of sync_failed"
+other = "Check the shared folder or the git repository, then run the command again."
+
+["taskwarrior.error.invalid"]
+description = "Error of a bad value. Detail holds the value"
+other = "The value is not valid: {{.Detail}}."
+
+["taskwarrior.error.runtime"]
+description = "Error of an unknown failure"
+other = "Taskwarrior failed, or gave an answer that this provider cannot read."
+
+["taskwarrior.hint.runtime"]
+description = "Hint of an unknown failure"
+other = "Check the state of the tasks before you repeat the command."
+
+["taskwarrior.hint.file"]
+description = "Hint of a bad value: file"
+other = "Give a regular file."
+
+["taskwarrior.hint.data"]
+description = "Hint of a bad value: data"
+other = "Give a folder with --data."
+
+["taskwarrior.hint.filter"]
+description = "Hint of a bad value: filter"
+other = "Give filter words only. A word that starts with rc. or rc: or -- changes Taskwarrior itself."
+
+["taskwarrior.hint.attribute"]
+description = "Hint of a bad value: attribute"
+other = "Use an attribute that ncly taskwarrior columns lists. Write a text that holds a colon as /text/."
+
+["taskwarrior.hint.report"]
+description = "Hint of a bad value: report"
+other = "Use a report that ncly taskwarrior reports lists."
+
+["taskwarrior.hint.reference"]
+description = "Hint of a bad value: reference"
+other = "Use words joined by dots, such as 1.due or rc.weekstart."
+
+["taskwarrior.hint.secret"]
+description = "Hint of a bad value: secret"
+other = "A person reads or sets a secret in the config file. This provider never shows or takes one."
+
+["taskwarrior.hint.expression"]
+description = "Hint of a bad value: expression"
+other = "Give one expression, such as \"now + 8d\"."
+
+["taskwarrior.hint.single"]
+description = "Hint of a bad value: single"
+other = "Give a filter that finds exactly one task, such as a UUID."
+
+["taskwarrior.hint.calendar"]
+description = "Hint of a bad value: calendar"
+other = "Use due, a year, a month and a year, or y."
+
+["taskwarrior.hint.tag"]
+description = "Hint of a bad value: tag"
+other = "Use one word without a space or an operator."
+
+["taskwarrior.hint.set"]
+description = "Hint of a bad value: set"
+other = "Write name=value, with a name that ncly taskwarrior columns lists."
+
+["taskwarrior.hint.text"]
+description = "Hint of a bad value: text"
+other = "Give a text that is not empty."
+
+["taskwarrior.hint.setting"]
+description = "Hint of a bad value: setting"
+other = "Use the name of a setting, such as weekstart."
+
+["taskwarrior.hint.setting_value"]
+description = "Hint of a bad value: setting_value"
+other = "Use one line without the character #."
+
+["taskwarrior.hint.context"]
+description = "Hint of a bad value: context"
+other = "Use letters, digits, - and _, and no word such as list, show, none, define, or delete."
+
+["taskwarrior.hint.color"]
+description = "Hint of a bad value: color"
+other = "Use color words, such as red on blue."
+
+["taskwarrior.hint.folder"]
+description = "Hint of a bad value: folder"
+other = "Give an existing folder that differs from the data folder."
+
+["taskwarrior.hint.limit"]
+description = "Hint of a bad value: limit"
+other = "Give a number of at least 1."
+
+["taskwarrior.hint.nothing"]
+description = "Hint of a bad value: nothing"
+other = "Give at least one attribute to change."
+
+["taskwarrior.hint.run_id"]
+description = "Hint of a bad value: run_id"
+other = "Use 1 to 64 lowercase letters, digits, and hyphens."
+
+["taskwarrior.consent.tasks"]
+description = "What a write would do. Detail holds the verb and Total the number of tasks"
+other = "Number of tasks that {{.Detail}} would change: {{.Total}}."
+
+["taskwarrior.consent.undo"]
+description = "What undo would do"
+other = "Undo reverts the last change, and nothing restores it afterwards."
+
+["taskwarrior.consent.setting"]
+description = "What a config change would do"
+other = "The config file already holds the setting {{.Detail}}."
+
+["taskwarrior.consent.context"]
+description = "What a context change would do"
+other = "The context {{.Detail}} already exists."
+
+["taskwarrior.consent.import"]
+description = "What an import would do"
+other = "Number of existing tasks that the import would change: {{.Total}}."
+
+["taskwarrior.consent.hint"]
+description = "Hint of a missing confirmation"
+other = "Check the change with --dry-run --force, then run it with --force."
+
+["taskwarrior.consent.ask"]
+description = "Question before a risky write"
+other = "Continue?"
+
+["taskwarrior.consent.label"]
+description = "Label of the risky write"
+other = "Change"
+
+["taskwarrior.pending.write"]
+description = "Pending check of a dry run"
+other = "Only execution writes the change."
+
+["taskwarrior.text.plan"]
+description = "First line of a dry run"
+other = "Dry run: nothing changed. The result would be:"
+
+["taskwarrior.text.line"]
+description = "One line of an answer"
+other = "{{.Line}}"
+
+["taskwarrior.run.busy"]
+description = "Another process holds the run"
+other = "Another process holds the run {{.ID}}."
+
+["taskwarrior.run.unreadable"]
+description = "A record cannot be used"
+other = "The record of the run {{.ID}} cannot be read."
+
+["taskwarrior.run.other_call"]
+description = "A run ID names another call"
+other = "The run ID {{.ID}} belongs to another call."
+
+["taskwarrior.run.unknown"]
+description = "The effect of a run is unknown"
+other = "The run {{.ID}} stopped before its end, so its task may exist already."
+
+["taskwarrior.run.unsaved"]
+description = "A record cannot be written"
+other = "The record of the run {{.ID}} cannot be saved."
+
+["taskwarrior.run.hint"]
+description = "Hint that shows a run. The command is never translated"
+other = "ncly run view {{.ID}}"

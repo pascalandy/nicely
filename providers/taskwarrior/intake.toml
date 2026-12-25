@@ -1,0 +1,132 @@
+# Intake record for Taskwarrior.
+# Facts come from the installed help and manuals, and from runs in a sandbox without a network and without the real home folder.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: Taskwarrior installs the executable task. The Arch package is task 3.6.0-1, but its program prints 3.5.0 for --version, version, and diagnostics, and its ChangeLog names 3.5.0 as the current release. The records and the manifest use 3.5.0, which a call can check. brew installs the formula task."
+source = "sources/task-help.txt, pacman -Qi task, and /usr/share/doc/task/ChangeLog"
+revision = "3.5.0"
+read = "task --version, task diagnostics, and the head of the ChangeLog"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the help lists one command per line. The first word that is a command decides what runs, so a filter word that stands before the command can become the command."
+source = "sources/task-help.txt and sources/task-manual.txt"
+revision = "3.5.0"
+read = "the full help and the section SUBCOMMANDS"
+
+[[facts]]
+kind = "sourced"
+statement = "Place of the data: TASKDATA names the data folder and TASKRC the config file. Without them, task reads ~/.taskrc and ~/.task. Without a config file and without a terminal, it stops."
+source = "sources/taskrc-excerpt.txt and sources/task-refusal-runs.txt"
+revision = "3.5.0"
+read = "ENVIRONMENT VARIABLES and FILES"
+
+[[facts]]
+kind = "sourced"
+statement = "A plain report changes the database: it renumbers the working IDs, makes instances of recurring tasks, and deletes expired tasks. rc.gc=0 and rc.recurrence=0 turn this off. The provider reads with both off, and gives this work its own command, refresh."
+source = "sources/taskrc-excerpt.txt"
+revision = "3.5.0"
+read = "gc and recurrence"
+
+[[facts]]
+kind = "sourced"
+statement = "Hooks are programs of the user that task starts at each change. The provider always passes rc.hooks=0. This is a limit, and the skill names it."
+source = "sources/taskrc-excerpt.txt"
+revision = "3.5.0"
+read = "hooks and hooks.location"
+
+[[facts]]
+kind = "sourced"
+statement = "Synchronization has six ways. A folder of this machine and a git repository of this machine need no server: both ran without a network. The sync server, Google Cloud, Amazon, and a git remote on a server failed there on their first request. They are excluded by the words of the human."
+source = "sources/task-sync.txt and sources/task-sync-runs.txt"
+revision = "3.5.0"
+read = "CONFIGURATION and each run"
+
+[[facts]]
+kind = "sourced"
+statement = "A git remote can also be a bare repository on this machine, given by its path. The provider accepts such a path and refuses a URL or a named remote. The live runner cannot supply a repository as a fixture, so the live proof covers the git way with sync.git.local_only."
+source = "sources/task-sync-runs.txt"
+revision = "3.5.0"
+read = "the run with remote.git"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: task exits 0 when it purges a task that is not deleted, when undo has nothing left, when an unknown attribute becomes text of the description, when a filter names an unknown attribute, for the year of an absent date (1969), and when _unique ignores a filter after it. The provider reads the database after each write, and checks the attribute, the date, and the filter first."
+source = "sources/task-refusal-runs.txt and sources/task-sync-runs.txt"
+revision = "3.5.0"
+read = "each run with exit 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: only export gives JSON. The other answers are tables for a human. The client reads them with LC_ALL=C and a wide line, and answers RUNTIME when a row has another shape. A chart keeps 80 columns, because burndown.annual aborts with exit 134 at 200 columns."
+source = "sources/task-manual.txt and an experiment"
+revision = "3.5.0"
+read = "READ SUBCOMMANDS"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap create-repeats: add, log, and duplicate make a new task at each call, and task refuses a UUID from the caller. The three commands are recorded, with a step that is non_repeatable. An import without a UUID repeats too, so the provider derives the UUID from the content of the task."
+source = "sources/task-refusal-runs.txt and an experiment"
+revision = "3.5.0"
+read = "add and import"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: task asks before a delete, an undo, a purge, a config change, a change of three tasks or more, and a change of a recurring task. rc.confirmation=0, rc.bulk=0, and rc.recurrence.confirmation turn the questions off, and the provider asks for --force instead. edit opens an editor, and no setting turns that off."
+source = "sources/taskrc-excerpt.txt and sources/task-manual.txt"
+revision = "3.5.0"
+read = "confirmation, bulk, recurrence.confirmation, and edit"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap partial-batch: task can change some tasks of a filter and then refuse one. The provider runs each change on a private copy of the data folder first, so such a refusal changes nothing."
+source = "an experiment"
+revision = "3.5.0"
+read = "start on one started and one stopped task"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: exit 2 marks a refused value, filter, or config, and exit 1 marks a state that does not allow the change, or a report without a row. The text of the error is one line."
+source = "sources/task-refusal-runs.txt"
+revision = "3.5.0"
+read = "each run"
+
+[[facts]]
+kind = "sourced"
+statement = "execute hands its text to sh -c, reads no task, and exits 0 whatever the program does. A direct call of the program gives the same result with its true exit, so the row is a duplicate. task without a command runs another command that the config names, so it is a duplicate too."
+source = "sources/task-manual.txt and an experiment"
+revision = "3.5.0"
+read = "MISCELLANEOUS SUBCOMMANDS"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the many settings of the config, such as colors and urgency factors, are no items. config set reaches each one. The mods of done, delete, start, and stop, which add a note in the same call, stay out. annotate gives that result."
+
+[[experiments]]
+command = "task <uuid> purge, on a pending task"
+result = "exit 0, no text, and the task stays"
+
+[[experiments]]
+command = "task rc.defaultwidth=200 burndown.annual"
+result = "exit 134: Assertion `y >= 1969 && y <= 9999' failed"
+
+[[experiments]]
+command = "task context work, then task export list"
+result = "export ignores the active context, so the provider adds the filter of the context"
+
+[[experiments]]
+command = "task context home, then task 2 start, where 2 is outside the context"
+result = "exit 0. A filter with an ID leaves the context out"
+
+[[experiments]]
+command = "task import, twice, of a task without a UUID"
+result = "two tasks"
+
+[[experiments]]
+command = "task execute sh -c 'exit 3'"
+result = "exit 0"
+
+[[experiments]]
+command = "task count, on a database that another process locks"
+result = "count still answers. add waits five seconds, then exits 2: database is locked"

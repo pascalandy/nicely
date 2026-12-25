@@ -1,0 +1,98 @@
+package taskwarrior
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"testing"
+
+	"github.com/pascalandy/nicely/providers/taskwarrior/client"
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/providertest"
+	"github.com/pascalandy/nicely/sdk/record"
+)
+
+// TestPrerequisites covers each command without task on PATH.
+func TestPrerequisites(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
+	for _, e := range examples {
+		t.Run(e.path, func(t *testing.T) {
+			t.Parallel()
+			dir := folder(t)
+			refuses(t, e.call(t, dir), contract.PrereqMissing, dir)
+		})
+	}
+}
+
+// TestRecordedCreate repeats a call, gives its ID to another call, and kills the run at each boundary.
+func TestRecordedCreate(t *testing.T) {
+	tool(t, "")
+	dir := folder(t)
+	add := example{path: "add", args: []string{"bread"}, opts: flags{"run-id": "r1"}}.call(t, dir)
+	tasks := func() int { return strings.Count(state(t, filepath.Join(dir, "data")), `"uuid"`) }
+	_, first := run(t, add)
+	v, again := run(t, add)
+	if v.Exit != 0 || tasks() != 3 || first["run_id"] != "r1" || again["uuids"].([]any)[0] != first["uuids"].([]any)[0] {
+		t.Fatalf("a repeat added a task: %+v %v %v", v, first, again)
+	}
+	other := example{path: "add", args: []string{"butter"}, opts: flags{"run-id": "r1"}}.call(t, dir)
+	refuses(t, other, invalid, dir)
+	for name, tc := range map[string]struct {
+		want  contract.Verdict
+		tasks int
+	}{
+		"before-intent":     {contract.Verdict{}, 3},
+		"after-intent":      {exit(contract.ResumeUnsafe), 2},
+		"before-completion": {exit(contract.ResumeUnsafe), 3},
+		"after-completion":  {contract.Verdict{}, 3},
+	} {
+		dir = folder(t)
+		call := example{path: "add", args: []string{"bread"}, opts: flags{"run-id": name}}.call(t, dir)
+		func() {
+			defer func() { record.Boundary = nil; _ = recover() }()
+			record.Boundary = func(at string) {
+				if at == name {
+					panic(at)
+				}
+			}
+			Provider.Handlers[call.Path](t.Context(), call)
+		}()
+		if v, _ := run(t, call); v != tc.want || tasks() != tc.tasks {
+			t.Errorf("%s: %+v, %d tasks", name, v, tasks())
+		}
+	}
+}
+
+// TestCancels stops a change while it runs on the private copy.
+func TestCancels(t *testing.T) {
+	tool(t, `case "$verb" in start) : > "$HOME/started"; exec sleep 30;; esac`)
+	for sig, want := range map[os.Signal]contract.Verdict{
+		syscall.SIGINT: {Lead: contract.Interrupted, Exit: 130}, syscall.SIGTERM: {Lead: contract.Terminated, Exit: 143},
+	} {
+		dir, marker := folder(t), filepath.Join(os.Getenv("HOME"), "started")
+		_ = os.Remove(marker)
+		call := example{path: "start", args: []string{"x"}}.call(t, dir)
+		c := providertest.CancelCase{Marker: marker, Signal: sig, Want: want, Paths: []string{dir}}
+		providertest.Cancels(t, registry(t), c, func(ctx context.Context) contract.Outcome { return Provider.Handlers[call.Path](ctx, call) })
+	}
+}
+
+// TestSyncBackends covers the ways that the config names: a folder, a git repository, and a git remote on this machine.
+func TestSyncBackends(t *testing.T) {
+	tool(t, "")
+	git := "sync.git.local_path=/x\nsync.git.branch=b\nsync.encryption_secret=x\nsync.git.git_path=$D/t.json\n"
+	for name, tc := range map[string]struct{ rc, want string }{
+		"folder": {"sync.local.server_dir=$D/shared\n", client.BackendFolder}, "git": {git, client.BackendGit},
+		"near remote": {git + "sync.git.remote=/y.git\n", client.BackendGit}, "offline remote": {git + "sync.git.remote=origin\nsync.git.local_only=1\n", client.BackendGit},
+	} {
+		dir := folder(t)
+		put(t, dir, "rc", strings.ReplaceAll(tc.rc, "$D", dir))
+		call := example{path: "sync"}.call(t, dir)
+		if v, data := run(t, call); v.Exit != 0 || data["backend"] != tc.want || data["sent"] != 5.0 || data["backlog"] != 0.0 {
+			t.Errorf("%s: %+v %v", name, v, data)
+		}
+	}
+}

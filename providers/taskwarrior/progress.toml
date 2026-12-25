@@ -1,0 +1,999 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "151ef9df73181463561d09825466261fd1936013debe7d95c76dad52c3563295"
+
+[[jobs]]
+id = "report-active"
+source = "active"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-all"
+source = "all"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-blocked"
+source = "blocked"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-blocking"
+source = "blocking"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-completed"
+source = "completed"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-list"
+source = "list"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-long"
+source = "long"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-ls"
+source = "ls"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-minimal"
+source = "minimal"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-newest"
+source = "newest"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-next"
+source = "next"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-oldest"
+source = "oldest"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-overdue"
+source = "overdue"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-ready"
+source = "ready"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-recurring"
+source = "recurring"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-unblocked"
+source = "unblocked"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "report-waiting"
+source = "waiting"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior report"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count"
+source = "count"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior count"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ids"
+source = "ids"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior ids"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "uuids"
+source = "uuids"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior uuids"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "projects"
+source = "projects"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior projects"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "tags"
+source = "tags"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior tags"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "summary"
+source = "summary"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior summary"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stats"
+source = "stats"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior stats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "information"
+source = "information"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "timesheet"
+source = "timesheet"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior timesheet"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "calendar"
+source = "calendar"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior calendar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "calc"
+source = "calc"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior calculate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "udas"
+source = "udas"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior udas"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "reports"
+source = "reports"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior reports"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "columns"
+source = "columns"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior columns"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show"
+source = "show"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior config list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "colors"
+source = "colors"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior colors"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export"
+source = "export"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior export"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unique"
+source = "_unique"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior values"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "get"
+source = "_get"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior get"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "diagnostics"
+source = "diagnostics"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "burndown-annual"
+source = "burndown.annual"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior burndown"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "burndown-daily"
+source = "burndown.daily"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior burndown"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "burndown-monthly"
+source = "burndown.monthly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior burndown"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "burndown-weekly"
+source = "burndown.weekly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior burndown"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "history-annual"
+source = "history.annual"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "history-daily"
+source = "history.daily"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "history-monthly"
+source = "history.monthly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "history-weekly"
+source = "history.weekly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ghistory-annual"
+source = "ghistory.annual"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history-chart"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ghistory-daily"
+source = "ghistory.daily"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history-chart"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ghistory-monthly"
+source = "ghistory.monthly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history-chart"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "ghistory-weekly"
+source = "ghistory.weekly"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior history-chart"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "add"
+source = "add"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "log"
+source = "log"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior log"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "duplicate"
+source = "duplicate"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior duplicate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "modify"
+source = "modify"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior modify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append"
+source = "append"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior append"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "prepend"
+source = "prepend"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior prepend"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "annotate"
+source = "annotate"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior annotate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "denotate"
+source = "denotate"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior denotate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "start"
+source = "start"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior start"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stop"
+source = "stop"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior stop"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "done"
+source = "done"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior done"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delete"
+source = "delete"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior delete"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "purge"
+source = "purge"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior purge"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "undo"
+source = "undo"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior undo"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior import"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "import-v2"
+source = "import-v2"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior import-v2"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "config-set"
+source = "config <name> <value>"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior config set"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "config-remove"
+source = "config <name>"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior config unset"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-define"
+source = "context define"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context define"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-delete"
+source = "context delete"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context delete"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-list"
+source = "context list"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-none"
+source = "context none"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context none"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-show"
+source = "context show"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context show"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "context-activate"
+source = "context <name>"
+flags = []
+class = "command"
+wave = 1
+command = "taskwarrior context use"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "refresh"
+source = "_ids"
+flags = ["rc.gc=1", "rc.recurrence=1"]
+class = "command"
+wave = 1
+command = "taskwarrior refresh"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sync-local"
+source = "synchronize"
+flags = ["sync.local.server_dir"]
+class = "command"
+wave = 1
+command = "taskwarrior sync"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sync-git"
+source = "synchronize"
+flags = ["sync.git.local_path"]
+class = "command"
+wave = 1
+command = "taskwarrior sync"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "default-command"
+source = "task"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "commands"
+source = "commands"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "logo"
+source = "logo"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "news"
+source = "news"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "execute"
+source = "execute"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-aliases"
+source = "_aliases"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-commands"
+source = "_commands"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-version"
+source = "_version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshattributes"
+source = "_zshattributes"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshcommands"
+source = "_zshcommands"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshids"
+source = "_zshids"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-zshuuids"
+source = "_zshuuids"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "helper-columns"
+source = "_columns"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-config"
+source = "_config"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-context"
+source = "_context"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-ids"
+source = "_ids"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-projects"
+source = "_projects"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-show"
+source = "_show"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-tags"
+source = "_tags"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-udas"
+source = "_udas"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-urgency"
+source = "_urgency"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "helper-uuids"
+source = "_uuids"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-burndown"
+source = "burndown"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-ghistory"
+source = "ghistory"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-history"
+source = "history"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "alias-rm"
+source = "rm"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "sync-server"
+source = "synchronize"
+flags = ["sync.server.url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-gcp"
+source = "synchronize"
+flags = ["sync.gcp.bucket"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-aws"
+source = "synchronize"
+flags = ["sync.aws.bucket"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sync-git-server"
+source = "synchronize"
+flags = ["sync.git.remote"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

@@ -4498,9 +4498,12 @@ command = "uv tool install things-cli"
 
 [tool.taskwarrior]
 kind = "cli"
+executable = "task"
 collections = ["tasks"]
 evidence = "brew 6,727 (formula `task`)"
-status = "candidate"
+status = "distilled"
+provider = "taskwarrior"
+access = "open"
 
 [tool.taskwarrior.install.macos]
 with = "brew"

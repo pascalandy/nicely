@@ -1,0 +1,309 @@
+task-sync(5)                      User Manuals                     task-sync(5)
+
+NAME
+     task-sync  -  A  discussion and tutorial for the various task(1) data syn-
+     chronization capabilities.
+
+INTRODUCTION
+     Taskwarrior can synchronize your tasks to a server. This has a  few  bene-
+     fits:
+       - Makes your tasks accessible from multiple systems, called "replicas".
+       - Provides a backup of your tasks.
+       - Saves disk space.
+
+     For  example, you might want a replica of your tasks on your laptop and on
+     your phone.
+
+     NOTE: A side-effect of synchronization is that once changes have been syn-
+     chronized, they cannot be undone. This means that each  time  synchroniza-
+     tion is run, it is no longer possible to undo previous operations.
+
+MANAGING SYNCHRONIZATION
+   Adding a Replica
+     To  add  a  new replica, configure a new, empty replica identically to the
+     existing replica, and run `task sync`.
+
+   When to Synchronize
+     For synchronization to a server, a common solution is to run
+
+         $ task sync
+
+     periodically, such as via cron(8).
+
+CONFIGURATION
+     Taskwarrior provides several options for synchronizing your tasks:
+
+      - To a server specifically designed to handle Taskwarrior data.
+      + To a cloud storage provider. Currently both AWS and GCP are supported.
+      - To a local, on-disk file.
+      - Via a git repository (local or remote).
+
+     For most of these, you will need an encryption secret used to encrypt  and
+     decrypt  your tasks. This can be any secret string, and must match for all
+     replicas sharing tasks.
+
+         $ task config sync.encryption_secret <encryption_secret>
+
+     Tools such as pwgen(1) can generate suitable secret values.
+
+   Sync Server
+     To synchronize your tasks to a sync server, you will  need  the  following
+     information from the server administrator:
+
+       - The server's URL (such as "https://tw.example.com/path")
+       - A client ID ("client_id") identifying your tasks
+
+     Configure Taskwarrior with these details:
+
+         $ task config sync.server.url               <url>
+         $ task config sync.server.client_id         <client_id>
+
+     Note  that  the  URL  must  include  the  scheme,  such  as  'http://'  or
+     'https://'.
+
+         $ task config sync.server.origin            <origin>
+
+     Is a deprecated synonym for "sync.server.url".
+
+   Google Cloud Platform
+     To synchronize your tasks to GCP, use the GCP  Console  to  create  a  new
+     project,  and  within that project a new Cloud Storage bucket. The default
+     settings for the bucket are adequate.
+
+     Authenticate to the project with:
+
+         $ gcloud config set project $PROJECT_NAME
+         $ gcloud auth application-default login
+
+     Then configure Taskwarrior with:
+
+         $ task config sync.gcp.bucket               <bucket-name>
+
+     However you can bring your own service account credentials if your `appli-
+     cation-default` is already being used by some other application
+
+     To begin, navigate to the "IAM and Admin" section in the Navigation  Menu,
+     then select "Roles."
+
+     On  the top menu bar within the "Roles" section, click "CREATE ROLE." Pro-
+     vide an appropriate name and description for the new role.
+
+     Add permissions to your new role using the filter  "Service:storage"  (not
+     the "Filter permissions by role" input box).  Select the following permis-
+     sions:
+
+         - storage.buckets.create
+         - storage.buckets.get
+         - storage.buckets.update
+         - storage.objects.create
+         - storage.objects.delete
+         - storage.objects.get
+         - storage.objects.list
+         - storage.objects.update
+
+     Create your new role.
+
+     On the left sidebar, navigate to "Service accounts."
+
+     On  the  top menu bar within the "Service accounts" section, click "CREATE
+     SERVICE ACCOUNT." Provide an appropriate name and description for the  new
+     service  account.   Select the role you just created and complete the ser-
+     vice account creation process.
+
+     Now, in the Service Account dashboard, click into the new service  account
+     and  select  "keys" on the top menu bar.  Click on "ADD KEY" to create and
+     download a new key (a JSON key).
+
+     Then configure Taskwarrior with:
+
+         $ task config sync.gcp.bucket               <bucket-name>
+         $ task config sync.gcp.credential_path      <absolute-path-to-downloaded-credentials>
+
+   Amazon Web Services
+     To synchronize your tasks to AWS, select a region near you and use the AWS
+     console to create a new S3 bucket. The default settings for the bucket are
+     adequate. In particular, ensure that no lifecycle policies are enabled, as
+     they may automatically delete or transition objects, potentially impacting
+     data availability.
+
+     You will also need an AWS  IAM  user  with  the  following  policy,  where
+     BUCKETNAME  is the name of the bucket. The same user can be configured for
+     multiple Taskwarrior clients.
+
+         {
+             "Version": "2012-10-17",
+             "Statement": [
+                 {
+                     "Sid": "TaskChampion",
+                     "Effect": "Allow",
+                     "Action": [
+                         "s3:PutObject",
+                         "s3:GetObject",
+                         "s3:ListBucket",
+                         "s3:DeleteObject"
+                     ],
+                     "Resource": [
+                         "arn:aws:s3:::BUCKETNAME",
+                         "arn:aws:s3:::BUCKETNAME/*"
+                     ]
+                 }
+             ]
+         }
+
+     To create such a user, create a new policy in the IAM console, select  the
+     JSON  option  in the policy editor, and paste the policy. Click "Next" and
+     give the policy a name such as "TaskwarriorSync". Next, create a new user,
+     with a name of your choosing, select "Attach Policies Directly", and  then
+     choose the newly-created policy.
+
+     You  will  need  access keys configured for the new user. Find the user in
+     the user list, open the "Security Credentials" tab, then click "Create ac-
+     cess key" and follow the steps.
+
+     At this point, you can choose how to provide those credentials to Taskwar-
+     rior.  The simplest is to include them in the Taskwarrior configuration:
+
+         $ task config sync.aws.region              <region>
+         $ task config sync.aws.bucket              <bucket-name>
+         $ task config sync.aws.access_key_id       <access-key-id>
+         $ task config sync.aws.secret_access_key   <secret-access-key>
+
+     Alternatively, you can set up an AWS CLI profile, using a profile name  of
+     your choosing such as "taskwarrior-creds":
+
+         $ aws configure --profile taskwarrior-creds
+
+     Enter the access key ID and secret access key. The default region and for-
+     mat are not important. Then configure Taskwarrior with:
+
+         $ task config sync.aws.region              <region>
+         $ task config sync.aws.bucket              <bucket-name>
+         $ task config sync.aws.profile             taskwarrior-creds
+
+     To  use  AWS's  default credential sources, such as environment variables,
+     the default profile, or an instance profile, set
+
+         $ task config sync.aws.region              <region>
+         $ task config sync.aws.bucket              <bucket-name>
+         $ task config sync.aws.default_credentials true
+
+   Local Synchronization
+     In order to take advantage of synchronization's side effect of saving disk
+     space without setting up a remote server, it is possible to sync tasks lo-
+     cally.  To configure local sync:
+
+         $ task config sync.local.server_dir /path/to/sync
+
+     The default configuration is to sync to a database in the  task  directory
+     ("data.location").
+
+   Git Synchronization
+     To  synchronize your tasks using a git repository, configure the path to a
+     local git repository and the branch to use:
+
+         $ task config sync.git.local_path     /path/to/local/repo
+         $ task config sync.git.branch         taskchampion
+         $ task config sync.encryption_secret  <encryption_secret>
+
+     The repository will be created if it does not exist. It is recommended  to
+     use a dedicated branch.
+
+     For remote sync (push and pull), also configure a remote:
+
+         $ task config sync.git.remote         origin
+
+     The  remote  can be a named remote such as "origin" or a full git URL such
+     as "git@myserver.com:/path/to/repo.git".  Authentication  is  handled  en-
+     tirely  by the git credential system; for remote sync, "git push" and "git
+     pull" must work without prompts (use SSH keys or a credential helper).
+
+     It is possible to operate offline while  keeping  the  remote  configured.
+     WANRING:  If  another  replica also syncs with the remote, you will not be
+     able to go back to syncing from this replica.
+
+         $ task config sync.git.local_only     true
+
+     If a non-standard git binary is needed, its path can be specified:
+
+         $ task config sync.git.git_path       /path/to/git
+
+RUNNING TASKCHAMPION-SYNC-SERVER
+     The TaskChampion sync server is an HTTP server supporting multiple  users.
+     Users  are  identified by a client ID, and users with different client IDs
+     are entirely independent.  Task data is encrypted by Taskwarrior, and  the
+     sync server never sees un-encrypted data.
+
+     The    server   is   developed   in   https://github.com/GothenburgBitFac-
+     tory/taskchampion-sync-server.
+
+   Adding a New User
+     To add a new user to the server, invent a new client ID with a  tool  like
+     `uuidgen`  or  an online UUID generator. There is no need to configure the
+     server for this new client ID: the sync server will automatically create a
+     new user whenever presented with a new client ID.  Supply  the  ID,  along
+     with  the  URL, to the user for inclusion in their Taskwarrior config. The
+     user should invent their own "encryption_secret".
+
+AVOIDING DUPLICATE RECURRING TASKS
+     If you run multiple clients that sync to the same server, you will need to
+     run this command on your primary client (the one you use most often):
+
+         $ task config recurrence on
+
+     And on the other clients, run:
+
+         $ task config recurrence off
+
+     This protects you against the effects of a sync/duplication bug.
+
+ALTERNATIVE: FILE SHARING SERVICES
+     There are many file sharing services, such as DropBox, Amazon  S3,  Google
+     Drive,  SkyDrive and more.  This technique involves storing your .task di-
+     rectory in a shared directory under the control of the file  hosting  ser-
+     vices.
+
+     Syncing happens quickly, although it is possible to run into conflict sit-
+     uations  when there is no network connectivity, and the tasks are modified
+     in two separate locations.  This is because the file hosting service knows
+     only about files, and it has no idea how to merge tasks.  Avoid this prob-
+     lem by never modifying the same task on two machines, without an interven-
+     ing sync.
+
+     Setup simply involves creating the directory and modifying your data.loca-
+     tion configuration variable like this:
+
+         $ task config data.location /path/to/shared/directory
+
+     Strengths:
+       - Good client support
+       - Easy setup
+       - Transparent use
+
+     Weaknesses:
+       - Tasks are not properly merged
+
+CREDITS & COPYRIGHTS
+     Copyright (C) 2006 - 2021 T. Babej, P. Beckingham, F. Hernandez.
+
+     Taskwarrior is distributed under the MIT  license.  See  https://www.open-
+     source.org/licenses/mit-license.php for more information.
+
+SEE ALSO
+     task(1), taskrc(5), task-color(5),
+
+     For more information regarding Taskwarrior, see the following:
+
+     The official site at
+            <https://taskwarrior.org>
+
+     The official code repository at
+            <https://github.com/GothenburgBitFactory/taskwarrior>
+
+     You can contact the project by emailing
+            <support@GothenburgBitFactory.org>
+
+REPORTING BUGS
+     Bugs in Taskwarrior may be reported to the issue-tracker at
+            <https://github.com/GothenburgBitFactory/taskwarrior/issues>
+
+task 3.5.0                         2016-02-24                      task-sync(5)
