@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "ouch compress"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "0.8.3"
+evidence = "providers/ouch/live.json:57"
 
 [[jobs]]
 id = "decompress"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "ouch decompress"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "0.8.3"
+evidence = "providers/ouch/live.json:1097"
 
 [[jobs]]
 id = "list"
@@ -30,8 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "ouch list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "0.8.3"
+evidence = "providers/ouch/live.json:2162"
 
 [[jobs]]
 id = "list-tree"
@@ -40,8 +46,10 @@ flags = ["-t"]
 class = "command"
 wave = 1
 command = "ouch tree"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "0.8.3"
+evidence = "providers/ouch/live.json:2366"
 
 [[jobs]]
 id = "show-help"
