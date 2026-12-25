@@ -65,7 +65,7 @@ func TestDamagedImages(t *testing.T) {
 		write("whole."+name, string(raw))
 		write("cut (1)."+name, string(raw[:len(raw)-4]))
 	}
-	write("css/a.css", "/* url(../cut%20(1).gif) */ @import 'b.css'; p{background:url( '../cut%20(1).png' )}")
+	write("css/a.css", "@import 'b.css'; p{background:url( '../cut%20(1).png' )}")
 	write("css/b.css", "@import url(a.css); p{background:url(../whole.gif)}")
 	user := write("user.css", `li{list-style:url("cut (1).gif")}`)
 	for text, want := range map[string]int{
@@ -75,15 +75,38 @@ func TestDamagedImages(t *testing.T) {
 		`<object data="cut (1).gif"></object>`:                                     1,
 		"<link rel=stylesheet href=css/a.css>":                                     1,
 		"<style>@import url('css/b.css');</style>":                                 1,
+		`<p>/tmp/* </p><img src="cut (1).png"><style>/* x */</style>`:              1,
 		`<a href="cut (1).png">x</a><!-- <img src="cut (1).png"> -->`:              0,
 		`<img src=none.png><img src=css><img src="http://a/cut%20(1).png"><p src>`: 0,
 	} {
 		page := write("page.html", text)
-		if got := damagedImages(page, nil); got != want {
-			t.Errorf("%s: %d, want %d", text, got, want)
+		if got := damagedImages(page, nil); len(got) != want {
+			t.Errorf("%s: %s, want %d", text, got, want)
 		}
-		if got := damagedImages(page, []string{user}); want == 0 && got != 1 {
-			t.Errorf("%s with a stylesheet: %d", text, got)
+		if got := damagedImages(page, []string{user}); want == 0 && len(got) != 1 {
+			t.Errorf("%s with a stylesheet: %s", text, got)
 		}
+	}
+}
+
+func TestStylesheetBehindLink(t *testing.T) {
+	t.Chdir(t.TempDir())
+	raw := pictures(t)["png"]
+	if os.MkdirAll("real/deep", 0o700) != nil || os.Symlink("real/deep", "link") != nil || os.WriteFile("real/cut.png", raw[:40], 0o600) != nil ||
+		os.WriteFile("real/a.css", []byte("p{background:url(cut.png)}"), 0o600) != nil || os.WriteFile("page.html", []byte("<p>"), 0o600) != nil {
+		t.Fatal("no files")
+	}
+	if got := damagedImages("page.html", []string{"link/../a.css"}); len(got) != 1 {
+		t.Errorf("%s", got)
+	}
+}
+
+func TestCountSilent(t *testing.T) {
+	log := []byte("ERROR: Failed to load image at 'file:///d/a%20%C3%A9.png': \nWARNING: 'file:///d/b.png'\n")
+	if got := countSilent(log, []string{"/d/a é.png", "/d/b.png", "/d/a"}); got != 2 {
+		t.Error(got)
+	}
+	if got := countSilent(nil, nil); got != 0 {
+		t.Error(got)
 	}
 }

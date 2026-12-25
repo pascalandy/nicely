@@ -14,15 +14,19 @@ import (
 )
 
 var (
-	comment = regexp.MustCompile(`(?s)<!--.*?-->|/\*.*?\*/`)
+	comment = regexp.MustCompile(`(?s)<!--.*?-->`)
 	// linked finds the images and stylesheets that a page or a stylesheet names.
 	linked = regexp.MustCompile(`(?i)(?:\b(src|data|href)\s*=\s*|\burl\(\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'>)]+))|@import\s*(?:"([^"]*)"|'([^']*)')`)
 )
 
-// damagedImages counts the local images that stop before their end, or that hold a wrong checksum.
-// weasyprint prints them with gray or shifted parts, and its log says nothing. See sources/weasyprint-cut-images.txt.
-func damagedImages(page string, stylesheets []string) int {
-	files, count := append([]string{local(page)}, stylesheets...), 0
+// damagedImages lists the local images that stop before their end, or that hold a wrong checksum.
+// weasyprint prints most of them with gray or shifted parts, and its log says nothing. See sources/weasyprint-cut-images.txt.
+// It finds the images that the page or its CSS names directly. It counts an image in a CSS comment too.
+func damagedImages(page string, stylesheets []string) []string {
+	files, found := []string{local(page)}, []string{}
+	for _, path := range stylesheets {
+		files = append(files, local(path))
+	}
 	for i := 0; i < len(files); i++ {
 		raw, err := os.ReadFile(files[i])
 		if err != nil {
@@ -30,11 +34,14 @@ func damagedImages(page string, stylesheets []string) int {
 		}
 		if i > len(stylesheets) && !strings.EqualFold(filepath.Ext(files[i]), ".css") {
 			if damaged(raw) {
-				count++
+				found = append(found, files[i])
 			}
 			continue
 		}
-		for _, match := range linked.FindAllStringSubmatch(comment.ReplaceAllString(string(raw), ""), -1) {
+		if i == 0 {
+			raw = comment.ReplaceAll(raw, nil)
+		}
+		for _, match := range linked.FindAllStringSubmatch(string(raw), -1) {
 			target, err := url.Parse(strings.TrimSpace(html.UnescapeString(strings.Join(match[2:], ""))))
 			if err != nil || target.Path == "" || target.Host != "" || target.Scheme != "" && target.Scheme != "file" {
 				continue
@@ -50,6 +57,28 @@ func damagedImages(page string, stylesheets []string) int {
 			if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {
 				files = append(files, path)
 			}
+		}
+	}
+	return found
+}
+
+// countSilent counts the damaged images that the log of weasyprint does not name, so none counts twice.
+func countSilent(log []byte, damaged []string) int {
+	var named []string
+	for line := range bytes.Lines(log) {
+		if bytes.HasPrefix(line, []byte("ERROR: Failed to load image at ")) {
+			text := string(line)
+			if plain, err := url.PathUnescape(text); err == nil {
+				text = plain
+			}
+			named = append(named, text)
+		}
+	}
+	count := 0
+	for _, path := range damaged {
+		full, err := filepath.Abs(path)
+		if err != nil || !slices.ContainsFunc(named, func(line string) bool { return strings.Contains(line, "'file://"+full+"'") }) {
+			count++
 		}
 	}
 	return count

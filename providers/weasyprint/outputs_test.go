@@ -117,10 +117,13 @@ func TestCompetingWriter(t *testing.T) {
 	}
 	// This writer keeps the file, and changes only its text.
 	tool(t, `echo more >> '`+output+`'`)
+	if v, _ := run(t, newCall(t, flags{"force": "true", "dry-run": "true"}, nil, input, output)); v.Exit != 0 {
+		t.Errorf("a dry run saves nothing, so it has no conflict: %+v", v)
+	}
 	if v, _ := run(t, newCall(t, flags{"force": "true"}, nil, input, output)); v.Lead != client.CodeOutputConflict || v.Exit != contract.ExitRuntime {
 		t.Errorf("output changed in place: %+v", v)
 	}
-	if raw, _ := os.ReadFile(output); string(raw) != "other\nmore\n" || names(t, dir) != "x.pdf" {
+	if raw, _ := os.ReadFile(output); string(raw) != "other\nmore\nmore\n" || names(t, dir) != "x.pdf" {
 		t.Errorf("the other writer lost its text: %q", raw)
 	}
 }

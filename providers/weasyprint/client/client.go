@@ -137,7 +137,6 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 		return Result{}, &WrapError{*problem}
 	}
 	res := Result{Replaces: was != nil}
-	damaged := damagedImages(r.Input, r.Stylesheets)
 	produce := func(stage string) error {
 		var err error
 		res.Losses, err = c.draw(ctx, call, r, p, stage)
@@ -155,11 +154,11 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 		if err != nil {
 			return err
 		}
-		res.Missing += res.dropped + damaged
+		res.Missing += res.dropped
 		if err := res.accept(r, p.variant); err != nil {
 			return err
 		}
-		if err := res.compare(r, p); err != nil {
+		if err := res.compare(r, p); err != nil || r.DryRun {
 			return err
 		}
 		// This is the last step before the replacement, so another program has the least time to write between them.
@@ -214,7 +213,9 @@ func (c Client) draw(ctx context.Context, call provider.Call, r Request, p plan,
 	case len(ended.Stderr) >= logLimit:
 		return Losses{}, errors.New("the log of weasyprint is too long")
 	}
-	return countLosses(ended.Stderr), nil
+	losses := countLosses(ended.Stderr)
+	losses.Missing += countSilent(ended.Stderr, damagedImages(r.Input, r.Stylesheets))
+	return losses, nil
 }
 
 // accept refuses a PDF file that lost a part of its page, unless the caller allows it.
