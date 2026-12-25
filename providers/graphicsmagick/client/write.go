@@ -8,6 +8,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -153,6 +154,11 @@ func (s *session) finish(f *File) error {
 	if _, err := s.gm(append(args, f.format+":"+f.private)...); err != nil {
 		return err
 	}
+	if f.format == "TIFF" {
+		if err := hideName(f.private); err != nil {
+			return err
+		}
+	}
 	got, err := s.probe(f.format, f.private)
 	if err != nil {
 		return err
@@ -202,6 +208,9 @@ func (f *File) publish() error {
 	data, err := os.ReadFile(f.private)
 	if err != nil {
 		return err
+	}
+	if bytes.Contains(data, []byte(filepath.Dir(f.private))) {
+		return drift("a private path in the file")
 	}
 	_, err = platform.FileOutput{Path: f.Path, Replace: f.Replaces}.Publish(
 		func(stage string) error { return os.WriteFile(stage, data, 0o600) },

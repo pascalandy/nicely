@@ -2229,7 +2229,6 @@
      "Expected": {
       "Exit": 0,
       "Fields": {
-       "bytes_written": 666,
        "files": 1,
        "width": 4,
        "height": 2,

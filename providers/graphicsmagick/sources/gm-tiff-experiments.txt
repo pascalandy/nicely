@@ -1,0 +1,44 @@
+Runs of GraphicsMagick 1.3.49 on a TIFF output. g.pgm and k.pgm are 4x2.
+
+$ gm convert PNM:g.pgm TIFF:one.tiff
+[exit 0]
+
+$ gm identify -format %[document]\n TIFF:one.tiff
+one.tiff
+
+[exit 0]
+
+$ gm convert TIFF:one.tiff TIFF:two.tiff
+[exit 0]
+
+$ gm identify -format %[document]\n TIFF:two.tiff
+two.tiff
+
+[exit 0]
+
+$ gm convert PNM:g.pgm PNM:k.pgm -set document image TIFF:pages.tiff
+[exit 0]
+
+$ gm identify -format %[document]\n TIFF:pages.tiff
+pages.tiff
+TIFF:pages.tiff
+
+[exit 0]
+
+$ gm convert PNM:g.pgm PNM:k.pgm MIFF:both.miff
+[exit 0]
+
+$ gm convert MIFF:both.miff -set document image TIFF:pages.tiff
+[exit 0]
+
+$ gm identify -format %[document] %#\n TIFF:pages.tiff
+pages.tiff 66953bc76411840e0bc32cb2b5a4d8a29a829bbd7759e0f2ee47dcce93fb23db
+TIFF:pages.tiff 5526e9da3546911fc3158dbb281dfa4f6d71a09df8e610c3a817f06ff4b8d67c
+
+[exit 0]
+
+$ gm identify -format %#\n MIFF:both.miff
+66953bc76411840e0bc32cb2b5a4d8a29a829bbd7759e0f2ee47dcce93fb23db
+5526e9da3546911fc3158dbb281dfa4f6d71a09df8e610c3a817f06ff4b8d67c
+
+[exit 0]

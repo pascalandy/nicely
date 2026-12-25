@@ -99,6 +99,13 @@ revision = "GraphicsMagick 1.3.49"
 read = "every run"
 
 [[facts]]
+kind = "sourced"
+statement = "gm writes the path of a TIFF file into its document name, and -set does not change it. The client replaces the name on each page, because that path is private."
+source = "sources/gm-tiff-experiments.txt"
+revision = "GraphicsMagick 1.3.49"
+read = "every run"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope of the options: the provider exposes the options that the inventory lists. It leaves out the drawing and text options (such as -draw, -font, and -label), the effects (such as -charcoal, -swirl, and -wave), the color science options, and the debug and resource options. Several of them read other files or start other programs."
 
