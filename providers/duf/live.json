@@ -25,7 +25,7 @@
         {"Job": "inodes", "ID": "inodes", "Args": ["inodes", "--only-mp", "?dev", "--only-mp", "?tmp", "--json"], "Expected": {"Fields": {"count": 2, "without_inodes": 0, "unreadable": 0}}},
         {"Job": "inodes", "ID": "inodes-none", "Args": ["inodes", "--all", "--only-mp", "?proc", "--json"], "Expected": {"Fields": {"count": 1, "without_inodes": 1}}},
         {"Job": "inodes", "ID": "inodes-missing-path", "Args": ["inodes", "nope", "--json"], "Expected": {"Exit": 2, "Code": "DUF_PATH_NOT_FOUND"}},
-        {"Job": "json", "ID": "json", "Args": ["mounts", "--json"], "Expected": {"Fields": {"count": 0, "unreadable": 0}}},
+        {"Job": "json", "ID": "json", "Args": ["mounts", "--json"], "Expected": {"Fields": {"count": 21, "unreadable": 0}}},
         {"Job": "json", "ID": "json-extra-argument", "Args": ["mounts", "nope", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}}
       ]
     }
