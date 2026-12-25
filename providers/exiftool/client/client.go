@@ -103,7 +103,8 @@ func checkOutput(t Target, inputs ...string) (platform.FileOutput, bool, error) 
 	return out, err == nil, nil
 }
 
-// publish stages one file, then publishes a copy with the same bytes. A dry run makes the
+// publish stages one file, then publishes a copy with the same bytes. Each call of ExifTool
+// belongs in produce: the guard against a change by another program starts just before it. A dry run makes the
 // same file in a private folder and drops it, so it refuses what a run refuses.
 func publish(t Target, out platform.FileOutput, input string, produce func(stage string) error) (int64, error) {
 	if t.DryRun {

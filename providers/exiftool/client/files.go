@@ -42,9 +42,6 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 		if err := checkInput(j.input); err != nil {
 			return Written{}, err
 		}
-		if _, err := c.whole(ctx, call, j.input); err != nil {
-			return Written{}, err
-		}
 	}
 	ext := strings.ToLower(filepath.Ext(t.Output))
 	types, ok := sidecarTypes[ext]
@@ -57,6 +54,11 @@ func (c Client) create(ctx context.Context, call provider.Call, j job, t Target)
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, t.Output, func(stage string) error {
+		if j.input != "" {
+			if _, err := c.whole(ctx, call, j.input); err != nil {
+				return err
+			}
+		}
 		ended, err := c.stage(ctx, call, j, stage, ext)
 		if err != nil {
 			return err
@@ -84,9 +86,6 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 	if err := checkInput(input); err != nil {
 		return Written{}, err
 	}
-	if _, err := c.whole(ctx, call, input); err != nil {
-		return Written{}, err
-	}
 	name, err := c.text(ctx, call, input, "-d", layout, "-p", "${"+tag+"}\n", "--", platform.FileArg(input))
 	if err != nil {
 		return Written{}, err
@@ -105,6 +104,9 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, input, func(stage string) error {
+		if _, err := c.whole(ctx, call, input); err != nil {
+			return err
+		}
 		s, done, err := newScratch()
 		if err != nil {
 			return err
@@ -139,15 +141,15 @@ func (c Client) Restore(ctx context.Context, call provider.Call, input string, t
 			return Written{}, err
 		}
 	}
-	if _, err := c.whole(ctx, call, backup); err != nil {
-		return Written{}, err
-	}
 	out, overwrite, err := checkOutput(t, input, backup)
 	result := Written{Output: t.Output, Overwrite: overwrite}
 	if err != nil {
 		return result, err
 	}
 	result.Bytes, err = publish(t, out, input, func(stage string) error {
+		if _, err := c.whole(ctx, call, backup); err != nil {
+			return err
+		}
 		edited := filepath.Join(filepath.Dir(stage), "edited"+extension(input))
 		if copyFile(input, edited) != nil || copyFile(backup, edited+"_original") != nil {
 			return runtimeError(input)

@@ -33,6 +33,7 @@ func installFake(t *testing.T, script string) {
 	bin := t.TempDir()
 	text := `#!/bin/sh
 [ "$3" = -ver ] || [ "$1" = -ver ] && { echo 13.68; exit 0; }
+case " $* " in *" -validate "*|*" -j "*) [ -z "$FAKE_LATE" ] || [ -e late.done ] || { echo late > "$FAKE_LATE"; : > late.done; } ;; esac
 case " $* " in *" -ImageDataHash "*)
   printf 'FileType: %s\nImageDataHash: h\n' "${FAKE_KIND:-JPEG}"
   case "$*" in *-validate*) [ -z "$FAKE_WARNING" ] || printf "$FAKE_WARNING\n" ;; esac; exit 0;;

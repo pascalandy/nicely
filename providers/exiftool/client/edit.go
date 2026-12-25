@@ -129,13 +129,7 @@ func (c Client) Copy(ctx context.Context, call provider.Call, source, input stri
 		}
 		selected = append(selected, arg)
 	}
-	if err := checkInput(source); err != nil {
-		return Written{}, err
-	}
-	if _, err := c.whole(ctx, call, source); err != nil {
-		return Written{}, err
-	}
-	return c.write(ctx, call, job{input: input, also: []string{source}, args: func(s scratch) ([]string, error) {
+	return c.write(ctx, call, job{input: input, also: []string{source}, source: source, args: func(s scratch) ([]string, error) {
 		link, err := s.link("source"+extension(source), source)
 		return append([]string{"-tagsFromFile", link}, selected...), err
 	}}, t)

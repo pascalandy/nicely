@@ -17,6 +17,8 @@ type job struct {
 	input string
 	// also holds the other files that the call reads.
 	also []string
+	// source is one of them that must be a complete photo or video too.
+	source string
 	// args builds the options, with links for the paths that ExifTool would expand.
 	args func(s scratch) ([]string, error)
 	// strict refuses each warning about a tag or a value. Without it, the write counts them.
@@ -48,16 +50,21 @@ func (c Client) write(ctx context.Context, call provider.Call, j job, t Target) 
 	if err != nil {
 		return Written{}, err
 	}
-	before, err := c.whole(ctx, call, j.input)
-	if err != nil {
-		return Written{}, err
-	}
-	j.wrapJXL = before.codestream
-	if j.refusePDF && before.kind == "PDF" {
-		return Written{}, &Error{Code: CodeUnsupportedFormat, Reason: "pdf_strip", Value: j.input}
-	}
 	result := Written{Output: t.Output, Overwrite: overwrite}
 	result.Bytes, err = publish(t, out, j.input, func(stage string) error {
+		if j.source != "" {
+			if _, err := c.whole(ctx, call, j.source); err != nil {
+				return err
+			}
+		}
+		before, err := c.whole(ctx, call, j.input)
+		if err != nil {
+			return err
+		}
+		if j.refusePDF && before.kind == "PDF" {
+			return &Error{Code: CodeUnsupportedFormat, Reason: "pdf_strip", Value: j.input}
+		}
+		j.wrapJXL = before.codestream
 		ended, err := c.stage(ctx, call, j, stage, extension(j.input))
 		if err != nil {
 			return err

@@ -69,7 +69,7 @@ func (c Client) query(ctx context.Context, call provider.Call, q Query, t Target
 	if err := q.check(); err != nil {
 		return Written{}, err
 	}
-	return c.report(ctx, call, q.name(), t, q.Inputs, args, f.verify)
+	return c.report(ctx, call, q.name(), t, q.Inputs, given(args), f.verify)
 }
 
 // Dump writes the structure of the metadata of one file, as a web page or as text.
@@ -99,17 +99,23 @@ func (c Client) Extract(ctx context.Context, call provider.Call, input, tag stri
 	if err := checkInput(input); err != nil {
 		return Written{}, err
 	}
-	// ExifTool joins the values of one name in several groups, so find the only group first.
+	find := func() ([]string, error) { return c.oneTag(ctx, call, input, tag, arg) }
+	return c.report(ctx, call, input, t, []string{input}, find, func([]byte) error { return nil })
+}
+
+// oneTag gives the call that prints one tag. ExifTool joins the values of one name in several
+// groups, so this finds the only group first.
+func (c Client) oneTag(ctx context.Context, call provider.Call, input, tag, arg string) ([]string, error) {
 	files, err := c.records(ctx, call, input, []string{"-j", "-G1", arg, "-ExifTool:Error", "--", platform.FileArg(input)})
 	switch {
 	case err != nil:
-		return Written{}, err
+		return nil, err
 	case len(files) != 1:
-		return Written{}, runtimeError(input)
+		return nil, runtimeError(input)
 	case len(files[0].Tags) == 0:
-		return Written{}, tagNotFound(tag)
+		return nil, tagNotFound(tag)
 	case len(files[0].Tags) > 1:
-		return Written{}, &Error{Code: CodeTagInvalid, Reason: "tag_ambiguous", Value: tag}
+		return nil, &Error{Code: CodeTagInvalid, Reason: "tag_ambiguous", Value: tag}
 	}
 	for key := range files[0].Tags {
 		arg = "-" + key
@@ -117,5 +123,5 @@ func (c Client) Extract(ctx context.Context, call provider.Call, input, tag stri
 	if strings.HasSuffix(tag, "#") {
 		arg = strings.TrimSuffix(arg, "#") + "#"
 	}
-	return c.report(ctx, call, input, t, []string{input}, []string{"-b", arg, "--", platform.FileArg(input)}, func([]byte) error { return nil })
+	return []string{"-b", arg, "--", platform.FileArg(input)}, nil
 }

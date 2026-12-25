@@ -83,17 +83,25 @@ func (c Client) Database(ctx context.Context, call provider.Call, kind string, t
 	default:
 		return Written{}, usage("kind", kind)
 	}
-	return c.report(ctx, call, kind, t, nil, args, verify)
+	return c.report(ctx, call, kind, t, nil, given(args), verify)
+}
+
+func given(args []string) func() ([]string, error) {
+	return func() ([]string, error) { return args, nil }
 }
 
 // report streams the stdout of one call into a published file.
-func (c Client) report(ctx context.Context, call provider.Call, input string, t Target, inputs, args []string, verify func([]byte) error) (Written, error) {
+func (c Client) report(ctx context.Context, call provider.Call, input string, t Target, inputs []string, args func() ([]string, error), verify func([]byte) error) (Written, error) {
 	out, overwrite, err := checkOutput(t, inputs...)
 	if err != nil {
 		return Written{Output: t.Output, Overwrite: overwrite}, err
 	}
 	size, err := publish(t, out, input, func(stage string) error {
-		if err := c.stream(ctx, call, input, stage, args...); err != nil {
+		words, err := args()
+		if err != nil {
+			return err
+		}
+		if err := c.stream(ctx, call, input, stage, words...); err != nil {
 			return err
 		}
 		data, err := os.ReadFile(stage)

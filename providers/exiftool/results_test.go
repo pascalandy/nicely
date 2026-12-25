@@ -117,3 +117,31 @@ func TestOutputConflict(t *testing.T) {
 		t.Fatalf("got %+v %q", got, data)
 	}
 }
+
+// TestEarlyChange lets another program write the output while ExifTool still reads the input.
+func TestEarlyChange(t *testing.T) {
+	for path, words := range map[string][]string{
+		"set": {"photo.jpg", "out.jpg"}, "strip": {"photo.jpg", "out.jpg"}, "copy": {"other.jpg", "photo.jpg", "out.jpg"}, "restore": {"photo.jpg", "out.jpg"},
+		"rename": {"photo.jpg", "."}, "sidecar": {"photo.jpg", "out.xmp"}, "extract": {"photo.jpg", "ThumbnailImage", "out.jpg"},
+	} {
+		t.Run(path, func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			for _, name := range []string{"photo.jpg", "photo.jpg_original", "other.jpg", "out.jpg", "out.xmp"} {
+				write(t, name, "old")
+			}
+			target := words[len(words)-1]
+			if path == "rename" {
+				target = "out.jpg"
+			}
+			t.Setenv("FAKE_LATE", target)
+			if path == "sidecar" {
+				t.Setenv("FAKE_KIND", "XMP")
+			}
+			installFake(t, `for w in "$@"; do case "$w" in -FileName=*) printf old > "${w#-FileName=}"; exit 0;; esac; done; case "$*" in *-j*) echo '[{"SourceFile":"x","IFD1:ThumbnailImage":"(Binary)"}]';; *-p*) echo out;; *) [ -z "$out" ] || echo new > "$out"; echo "    1 image files created";; esac`)
+			got := verdict(t, provider.Call{Path: "exiftool " + path, Args: words, Flags: flags("force", "true"), Lists: map[string][]string{"assign": {"Artist=Ada"}}, JSON: true, Printer: testPrinter(t)})
+			if data, err := os.ReadFile(target); got.Lead != client.CodeOutputConflict || err != nil || string(data) != "late\n" {
+				t.Fatalf("got %+v %q %v", got, data, err)
+			}
+		})
+	}
+}
