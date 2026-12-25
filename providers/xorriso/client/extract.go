@@ -144,7 +144,7 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 	}
 	var report string
 	result.Names, err = extractInto(ctx, into, creates, func(stage string) error {
-		ended, err := c.start(ctx, call, image, "FAILURE", []string{"-osirrox", "on"}, input(image), []string{"-extract_boot_images", stage})
+		ended, err := c.start(ctx, call, image, "FAILURE", []string{"-osirrox", "on", "-report_about", "NOTE"}, input(image), []string{"-extract_boot_images", stage})
 		if err == nil && ended.Exit != 0 {
 			err = failure(image, ended.Stderr)
 		}
