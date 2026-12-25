@@ -1,0 +1,248 @@
+format_version = 1
+contract_version = 1
+domain = "librsvg"
+
+[programs.rsvg-convert]
+version = "2.63.4"
+install = { brew = ["brew", "install", "librsvg"], pacman = ["sudo", "pacman", "-S", "librsvg"] }
+
+[[errors]]
+code = "LIBRSVG_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "LIBRSVG_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "LIBRSVG_OBJECT_MISSING"
+exit = 2
+
+[[errors]]
+code = "LIBRSVG_RESOURCE_MISSING"
+exit = 2
+
+[[commands]]
+path = "librsvg"
+summary = "librsvg.summary"
+
+[[commands]]
+path = "librsvg render"
+summary = "librsvg.render"
+examples = [
+  "ncly librsvg render logo.svg logo.png --width 1024 --dry-run",
+  "ncly librsvg render icon.svg icon.png --zoom 2 --background-color white",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rsvg-convert"] }
+args = [{ name = "input", required = true, summary = "librsvg.arg.input" }, { name = "output", required = true, summary = "librsvg.arg.output.render" }]
+flag_groups = [{ flags = ["zoom", "x-zoom"], max = 1 }, { flags = ["zoom", "y-zoom"], max = 1 }]
+flags = [
+  { name = "width", value = "length", summary = "librsvg.flag.width" },
+  { name = "height", value = "length", summary = "librsvg.flag.height" },
+  { name = "keep-aspect-ratio", summary = "librsvg.flag.keep-aspect-ratio" },
+  { name = "zoom", value = "factor", type = "number", summary = "librsvg.flag.zoom" },
+  { name = "x-zoom", value = "factor", type = "number", summary = "librsvg.flag.x-zoom" },
+  { name = "y-zoom", value = "factor", type = "number", summary = "librsvg.flag.y-zoom" },
+  { name = "dpi", value = "number", type = "number", default = 96.0, summary = "librsvg.flag.dpi" },
+  { name = "page-width", value = "length", summary = "librsvg.flag.page-width" },
+  { name = "page-height", value = "length", summary = "librsvg.flag.page-height" },
+  { name = "top", value = "length", summary = "librsvg.flag.top" },
+  { name = "left", value = "length", summary = "librsvg.flag.left" },
+  { name = "background-color", value = "color", summary = "librsvg.flag.background-color" },
+  { name = "stylesheet", value = "path", summary = "librsvg.flag.stylesheet" },
+  { name = "accept-language", value = "tags", summary = "librsvg.flag.accept-language" },
+  { name = "export-id", value = "id", summary = "librsvg.flag.export-id" },
+  { name = "unlimited", summary = "librsvg.flag.unlimited" },
+  { name = "allow-missing", summary = "librsvg.flag.allow-missing" },
+  { name = "force", shorthand = "f", summary = "librsvg.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "transparent", "visible_pixels"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+transparent = { type = "boolean" }
+visible_pixels = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "transparent", "visible_pixels"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+transparent = { type = "boolean" }
+visible_pixels = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "librsvg pages"
+summary = "librsvg.pages"
+examples = [
+  "ncly librsvg pages book.pdf page-1.svg page-2.svg --dry-run",
+  "ncly librsvg pages book.pdf page-1.svg page-2.svg --page-width 210mm --page-height 297mm",
+  "ncly librsvg pages logo.eps logo.svg --width 5cm",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rsvg-convert"] }
+args = [{ name = "output", required = true, summary = "librsvg.arg.output.pages" }, { name = "input", required = true, variadic = true, summary = "librsvg.arg.inputs" }]
+flag_groups = [{ flags = ["zoom", "x-zoom"], max = 1 }, { flags = ["zoom", "y-zoom"], max = 1 }]
+flags = [
+  { name = "format", value = "format", values = ["pdf", "pdf1.4", "pdf1.5", "pdf1.6", "pdf1.7", "ps", "eps"], summary = "librsvg.flag.format" },
+  { name = "width", value = "length", summary = "librsvg.flag.width" },
+  { name = "height", value = "length", summary = "librsvg.flag.height" },
+  { name = "keep-aspect-ratio", summary = "librsvg.flag.keep-aspect-ratio" },
+  { name = "zoom", value = "factor", type = "number", summary = "librsvg.flag.zoom" },
+  { name = "x-zoom", value = "factor", type = "number", summary = "librsvg.flag.x-zoom" },
+  { name = "y-zoom", value = "factor", type = "number", summary = "librsvg.flag.y-zoom" },
+  { name = "dpi", value = "number", type = "number", default = 96.0, summary = "librsvg.flag.dpi" },
+  { name = "page-width", value = "length", summary = "librsvg.flag.page-width" },
+  { name = "page-height", value = "length", summary = "librsvg.flag.page-height" },
+  { name = "top", value = "length", summary = "librsvg.flag.top" },
+  { name = "left", value = "length", summary = "librsvg.flag.left" },
+  { name = "background-color", value = "color", summary = "librsvg.flag.background-color" },
+  { name = "stylesheet", value = "path", summary = "librsvg.flag.stylesheet" },
+  { name = "accept-language", value = "tags", summary = "librsvg.flag.accept-language" },
+  { name = "export-id", value = "id", summary = "librsvg.flag.export-id" },
+  { name = "unlimited", summary = "librsvg.flag.unlimited" },
+  { name = "allow-missing", summary = "librsvg.flag.allow-missing" },
+  { name = "force", shorthand = "f", summary = "librsvg.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "pages"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "pages"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+pages = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "librsvg flatten"
+summary = "librsvg.flatten"
+examples = [
+  "ncly librsvg flatten drawing.svg plain.svg --dry-run",
+  "ncly librsvg flatten sprite.svg icon.svg --export-id home",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rsvg-convert"] }
+args = [{ name = "input", required = true, summary = "librsvg.arg.input" }, { name = "output", required = true, summary = "librsvg.arg.output.flatten" }]
+flag_groups = [{ flags = ["zoom", "x-zoom"], max = 1 }, { flags = ["zoom", "y-zoom"], max = 1 }]
+flags = [
+  { name = "width", value = "length", summary = "librsvg.flag.width" },
+  { name = "height", value = "length", summary = "librsvg.flag.height" },
+  { name = "keep-aspect-ratio", summary = "librsvg.flag.keep-aspect-ratio" },
+  { name = "zoom", value = "factor", type = "number", summary = "librsvg.flag.zoom" },
+  { name = "x-zoom", value = "factor", type = "number", summary = "librsvg.flag.x-zoom" },
+  { name = "y-zoom", value = "factor", type = "number", summary = "librsvg.flag.y-zoom" },
+  { name = "dpi", value = "number", type = "number", default = 96.0, summary = "librsvg.flag.dpi" },
+  { name = "page-width", value = "length", summary = "librsvg.flag.page-width" },
+  { name = "page-height", value = "length", summary = "librsvg.flag.page-height" },
+  { name = "top", value = "length", summary = "librsvg.flag.top" },
+  { name = "left", value = "length", summary = "librsvg.flag.left" },
+  { name = "background-color", value = "color", summary = "librsvg.flag.background-color" },
+  { name = "stylesheet", value = "path", summary = "librsvg.flag.stylesheet" },
+  { name = "accept-language", value = "tags", summary = "librsvg.flag.accept-language" },
+  { name = "export-id", value = "id", summary = "librsvg.flag.export-id" },
+  { name = "unlimited", summary = "librsvg.flag.unlimited" },
+  { name = "allow-missing", summary = "librsvg.flag.allow-missing" },
+  { name = "force", shorthand = "f", summary = "librsvg.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "elements"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+elements = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "width", "height", "unit", "missing_resources", "broken_references", "ignored_rules", "elements"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "number", minimum = 0 }
+height = { type = "number", minimum = 0 }
+unit = { type = "string" }
+missing_resources = { type = "integer", minimum = 0 }
+broken_references = { type = "integer", minimum = 0 }
+ignored_rules = { type = "integer", minimum = 0 }
+elements = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

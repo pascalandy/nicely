@@ -431,7 +431,9 @@ command = "sudo pacman -S resvg"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 204,167 (#99)"
-status = "candidate"
+status = "distilled"
+provider = "librsvg"
+access = "open"
 
 [tool.librsvg.install.macos]
 with = "brew"

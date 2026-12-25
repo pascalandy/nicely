@@ -1,0 +1,1719 @@
+{
+ "Fixtures": {
+  "draw.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IGlkPSJyIiB4PSI1IiB5PSI1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9InJlZCIvPjxjaXJjbGUgaWQ9ImMiIGN4PSIzMCIgY3k9IjEwIiByPSI1IiBmaWxsPSJibHVlIi8+PC9zdmc+Cg==",
+  "draw.svgz": "H4sIAAAAAAAC/23OTQ7CIBAF4L2nIHOADm11QQMcRopAxGoolfb28uPChZvJJPO9l+Hr25D94ZdVgI3xNSGmlLo0ds9gcKCUYhbQyLR7t9z/wZ4xhvUKJLk5WgFnCsRqZ2wUMFCQPGgViZsFhFwn4ALkqPPr+x9f9pvzPls9A0quXFBe17QConJ8zEQdjYba0wJXv+mSKG/L0wf1q+Md3wAAAA==",
+  "cut.svgz": "H4sIAAAAAAAC/23OTQ7CIBAF4L2nIHOADm11QQMcRopAxGoolfb28uPChZvJJPO9l+Hr25D94ZdVgI3xNSGmlLo0ds9gcKCUYhbQyLR7t9z/wZ4xhvUKJLk5",
+  "cut.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IGlkPSJyIiB4PSI1IiB5PSI1IiB3aWR0aD0iMTAiIGhlaWdodD0i",
+  "empty.svg": "",
+  "note.svg": "aGVsbG8K",
+  "trail.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IGlkPSJyIiB4PSI1IiB5PSI1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9InJlZCIvPjxjaXJjbGUgaWQ9ImMiIGN4PSIzMCIgY3k9IjEwIiByPSI1IiBmaWxsPSJibHVlIi8+PC9zdmc+Cmp1bmsK",
+  "nosize.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMCIgaGVpZ2h0PSIyMCI+PC9zdmc+Cg==",
+  "inch.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMWluIiBoZWlnaHQ9IjFpbiI+PHJlY3Qgd2lkdGg9IjFpbiIgaGVpZ2h0PSIxaW4iLz48L3N2Zz4K",
+  "deep.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxnPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4K",
+  "lang.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxzd2l0Y2g+PHJlY3Qgc3lzdGVtTGFuZ3VhZ2U9ImVzIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiLz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iMjAiLz48L3N3aXRjaD48L3N2Zz4K",
+  "hide.css": "I2MgeyBkaXNwbGF5OiBub25lICFpbXBvcnRhbnQ7IH0K",
+  "bad.css": "fX19ewo=",
+  "notutf8.css": "//4A",
+  "link.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxpbWFnZSB4bGluazpocmVmPSJyZWQucG5nIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiLz48L3N2Zz4K",
+  "red.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC",
+  "miss.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48aW1hZ2UgeGxpbms6aHJlZj0iZ29uZS5wbmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjwvc3ZnPgo=",
+  "import.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxzdHlsZT5AaW1wb3J0IHVybCgiZ29uZS5jc3MiKTs8L3N0eWxlPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48L3N2Zz4K",
+  "web.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxpbWFnZSB4bGluazpocmVmPSJodHRwOi8vZXhhbXBsZS5jb20vYS5wbmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjwvc3ZnPgo=",
+  "broken.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iMjAiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz48dXNlIHhsaW5rOmhyZWY9IiNnb25lIi8+PC9zdmc+Cg==",
+  "kept.png": "a2VwdAo=",
+  "kept.pdf": "a2VwdAo=",
+  "kept.svg": "a2VwdAo="
+ },
+ "Cases": [
+  {
+   "ID": "librsvg",
+   "Assertions": [
+    {
+     "Job": "render",
+     "ID": "render",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 188,
+       "transparent": true,
+       "missing_resources": 0,
+       "broken_references": 0,
+       "ignored_rules": 0,
+       "bytes_written": 223
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-dpi",
+     "Args": [
+      "render",
+      "inch.svg",
+      "out.png",
+      "--dpi",
+      "192",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 192,
+       "height": 192,
+       "visible_pixels": 36864
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000c0000000c0"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-zoom",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--zoom",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 80,
+       "height": 40
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000005000000028"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-x-zoom",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--x-zoom",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 80,
+       "height": 20
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000005000000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-y-zoom",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--y-zoom",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 60
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000280000003c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-width",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--width",
+      "100",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 100,
+       "height": 50
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000006400000032"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-height",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--height",
+      "1in",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 192,
+       "height": 96
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d49484452000000c000000060"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-page-width",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--page-width",
+      "70",
+      "--page-height",
+      "20",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 70,
+       "height": 20,
+       "visible_pixels": 188
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000004600000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-page-height",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--page-width",
+      "40",
+      "--page-height",
+      "65",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 65,
+       "visible_pixels": 188
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000041"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-top",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--page-width",
+      "40",
+      "--page-height",
+      "20",
+      "--top",
+      "15",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-left",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--page-width",
+      "40",
+      "--page-height",
+      "20",
+      "--left",
+      "20",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-keep-aspect-ratio",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--width",
+      "100",
+      "--height",
+      "100",
+      "--keep-aspect-ratio",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 100,
+       "height": 50
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000006400000032"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-stretched",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--width",
+      "100",
+      "--height",
+      "100",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 100,
+       "height": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000006400000064"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-background-color",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--background-color",
+      "white",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "transparent": false,
+       "visible_pixels": 800
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-stylesheet",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--stylesheet",
+      "hide.css",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-accept-language",
+     "Args": [
+      "render",
+      "lang.svg",
+      "out.png",
+      "--accept-language",
+      "es",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-default-language",
+     "Args": [
+      "render",
+      "lang.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 800
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-export-id",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--export-id",
+      "r",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 10,
+       "height": 10,
+       "visible_pixels": 100
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000000a0000000a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-unlimited",
+     "Args": [
+      "render",
+      "deep.svg",
+      "out.png",
+      "--unlimited",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 16
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-zoom-limit",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--zoom",
+      "10",
+      "--width",
+      "50",
+      "--height",
+      "50",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 50,
+       "height": 50
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000003200000032"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-compressed",
+     "Args": [
+      "render",
+      "draw.svgz",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 188
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-linked-image",
+     "Args": [
+      "render",
+      "link.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 100,
+       "missing_resources": 0
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-allow-missing",
+     "Args": [
+      "render",
+      "miss.svg",
+      "out.png",
+      "--allow-missing",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 16,
+       "missing_resources": 1
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-broken-reference",
+     "Args": [
+      "render",
+      "broken.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 16,
+       "broken_references": 1
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-ignored-rule",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--stylesheet",
+      "bad.css",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "ignored_rules": 1
+      },
+      "Files": {
+       "out.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-replace",
+     "Args": [
+      "render",
+      "draw.svg",
+      "kept.png",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "bytes_written": 223
+      },
+      "Files": {
+       "kept.png": {
+        "Exists": true,
+        "Prefix": "89504e470d0a1a0a0000000d494844520000002800000014"
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-dry-run",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false,
+       "width": 40,
+       "height": 20,
+       "visible_pixels": 188
+      },
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-occupied",
+     "Args": [
+      "render",
+      "draw.svg",
+      "kept.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-occupied-dry-run",
+     "Args": [
+      "render",
+      "draw.svg",
+      "kept.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.png": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-cut",
+     "Args": [
+      "render",
+      "cut.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-cut-svgz",
+     "Args": [
+      "render",
+      "cut.svgz",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-empty",
+     "Args": [
+      "render",
+      "empty.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-text",
+     "Args": [
+      "render",
+      "note.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-trailing",
+     "Args": [
+      "render",
+      "trail.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-no-size",
+     "Args": [
+      "render",
+      "nosize.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-deep",
+     "Args": [
+      "render",
+      "deep.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-cut-dry-run",
+     "Args": [
+      "render",
+      "cut.svg",
+      "out.png",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-miss-link",
+     "Args": [
+      "render",
+      "miss.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-import-link",
+     "Args": [
+      "render",
+      "import.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-web-link",
+     "Args": [
+      "render",
+      "web.svg",
+      "out.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-object",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--export-id",
+      "gone",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_OBJECT_MISSING",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-color",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--background-color",
+      "nocolor",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-language",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--accept-language",
+      "!!",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-stylesheet",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--stylesheet",
+      "notutf8.css",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-large-zoom",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--zoom",
+      "9000",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-percent",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--width",
+      "50%",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-half-page",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--page-width",
+      "10",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-refuses-two-zooms",
+     "Args": [
+      "render",
+      "draw.svg",
+      "out.png",
+      "--zoom",
+      "2",
+      "--x-zoom",
+      "2",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.png": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 1,
+       "missing_resources": 0
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e37"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-pdf-1-4",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--format",
+      "pdf1.4",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e34"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-pdf-1-5",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--format",
+      "pdf1.5",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e35"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-pdf-1-6",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--format",
+      "pdf1.6",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e36"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-pdf-1-7",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--format",
+      "pdf1.7",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e37"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-ps",
+     "Args": [
+      "pages",
+      "out.ps",
+      "draw.svg",
+      "link.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 30,
+       "height": 15,
+       "pages": 2
+      },
+      "Files": {
+       "out.ps": {
+        "Exists": true,
+        "Prefix": "252150532d41646f62652d332e300a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-eps",
+     "Args": [
+      "pages",
+      "out.eps",
+      "draw.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 24,
+       "height": 9,
+       "pages": 1
+      },
+      "Files": {
+       "out.eps": {
+        "Exists": true,
+        "Prefix": "252150532d41646f62652d332e3020455053462d332e300a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-several",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "link.svg",
+      "inch.svg",
+      "--page-width",
+      "210mm",
+      "--page-height",
+      "297mm",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 595.28,
+       "height": 841.89,
+       "pages": 3
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e37"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-width",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--width",
+      "5cm",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 141.73,
+       "height": 70.87,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e37"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-replace",
+     "Args": [
+      "pages",
+      "kept.pdf",
+      "draw.svg",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 1,
+       "width": 30
+      },
+      "Files": {
+       "kept.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d312e37"
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-dry-run",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false,
+       "width": 30,
+       "height": 15,
+       "pages": 1
+      },
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-refuses-occupied",
+     "Args": [
+      "pages",
+      "kept.pdf",
+      "draw.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.pdf": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-refuses-several-eps",
+     "Args": [
+      "pages",
+      "out.eps",
+      "draw.svg",
+      "link.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.eps": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-refuses-several-pdf-1-4",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "link.svg",
+      "--format",
+      "pdf1.4",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-refuses-cut-page",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "cut.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "pages",
+     "ID": "pages-refuses-missing-link",
+     "Args": [
+      "pages",
+      "out.pdf",
+      "draw.svg",
+      "miss.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "out.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "elements": 2,
+       "missing_resources": 0
+      },
+      "Files": {
+       "out.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-export-id",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "out.svg",
+      "--export-id",
+      "r",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 10,
+       "height": 10,
+       "elements": 1
+      },
+      "Files": {
+       "out.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-stylesheet",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "out.svg",
+      "--stylesheet",
+      "hide.css",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "height": 20,
+       "elements": 1
+      },
+      "Files": {
+       "out.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-units",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "out.svg",
+      "--width",
+      "5cm",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 5,
+       "height": 2.5,
+       "elements": 2
+      },
+      "Files": {
+       "out.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-replace",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "kept.svg",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "width": 40,
+       "elements": 2
+      },
+      "Files": {
+       "kept.svg": {
+        "Exists": true,
+        "Prefix": "3c3f786d6c"
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-dry-run",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "out.svg",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "dry_run": true,
+       "overwrite": false,
+       "width": 40,
+       "height": 20,
+       "elements": 2
+      },
+      "Files": {
+       "out.svg": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-refuses-occupied",
+     "Args": [
+      "flatten",
+      "draw.svg",
+      "kept.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "kept.svg": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-refuses-cut",
+     "Args": [
+      "flatten",
+      "cut.svg",
+      "out.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_INPUT_INVALID",
+      "Files": {
+       "out.svg": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "flatten",
+     "ID": "flatten-refuses-missing-link",
+     "Args": [
+      "flatten",
+      "miss.svg",
+      "out.svg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "LIBRSVG_RESOURCE_MISSING",
+      "Files": {
+       "out.svg": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

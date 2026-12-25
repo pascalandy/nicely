@@ -1,0 +1,56 @@
+Convert SVG files to other image formats
+
+Usage: rsvg-convert [OPTIONS] [FILE]...
+
+Arguments:
+  [FILE]...  The input file(s) to convert, you can use - for stdin
+
+Options:
+  -?, --help
+          Display the help
+  -v, --version
+          Display the version information
+  -d, --dpi-x <number>
+          Pixels per inch [default: 96]
+  -p, --dpi-y <number>
+          Pixels per inch [default: 96]
+  -x, --x-zoom <number>
+          Horizontal zoom factor
+  -y, --y-zoom <number>
+          Vertical zoom factor
+  -z, --zoom <number>
+          Zoom factor
+  -w, --width <length>
+          Width [defaults to the width of the SVG]
+  -h, --height <length>
+          Height [defaults to the height of the SVG]
+      --top <length>
+          Distance between top edge of page and the image [defaults to 0]
+      --left <length>
+          Distance between left edge of page and the image [defaults to 0]
+      --page-width <length>
+          Width of output media [defaults to the width of the SVG]
+      --page-height <length>
+          Height of output media [defaults to the height of the SVG]
+  -f, --format <format>
+          Output format [default: png] [possible values: png, pdf, pdf1.7, pdf1.6, pdf1.5, pdf1.4, ps, eps, svg]
+  -o, --output <filename>
+          Output filename [defaults to stdout]
+  -i, --export-id <object-id>
+          SVG id of object to export [default is to export all objects]
+  -l, --accept-language <language-tags>
+          Languages to accept, for example "es-MX,de,en" [default uses language from the environment]
+  -a, --keep-aspect-ratio
+          Preserve the aspect ratio
+  -b, --background-color <color>
+          Set the background color using a CSS color spec [default: none]
+  -s, --stylesheet <filename.css>
+          Filename of CSS stylesheet to apply
+  -u, --unlimited
+          Allow huge SVG files
+      --keep-image-data
+          Keep image data
+      --no-keep-image-data
+          Do not keep image data
+      --completion <shell-name>
+          Output shell completion for the given shell [possible values: bash, elvish, fish, powershell, zsh]

@@ -1,0 +1,423 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "librsvg"
+executable = "rsvg-convert"
+public_name = "librsvg"
+version = "2.63.4"
+
+[[sources]]
+id = "rsvg-convert-help"
+kind = "help"
+revision = "2.63.4"
+location = "sources/rsvg-convert-help.txt"
+sha256 = "39e2535a249f46f271a09ab5aae0cc1e59b5ccafd379473bb33aefafa6b32f93"
+items = [
+  "render",
+  "pages",
+  "flatten",
+  "format-pdf-1-4",
+  "format-pdf-1-5",
+  "format-pdf-1-6",
+  "format-pdf-1-7",
+  "format-ps",
+  "format-eps",
+  "dpi",
+  "zoom",
+  "x-zoom",
+  "y-zoom",
+  "width",
+  "height",
+  "page-width",
+  "page-height",
+  "top",
+  "left",
+  "keep-aspect-ratio",
+  "background-color",
+  "stylesheet",
+  "accept-language",
+  "export-id",
+  "unlimited",
+  "show-help",
+  "show-version",
+  "shell-completion",
+]
+
+[[sources]]
+id = "rsvg-convert-manual"
+kind = "manual"
+revision = "2.63.4"
+location = "sources/rsvg-convert-manual.txt"
+sha256 = "1d8cda34bbe9a707a3e67bad6c34a11eba3e9ea93bdd1417dce0c4163b935c6f"
+items = [
+  "zoom-within-limits",
+  "multi-page-document",
+  "developer-testing",
+]
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flatten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shell-completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "developer-testing"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "render"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-o"]
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "pages"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "pdf", "-o"]
+target = "result"
+job = "pages"
+
+[[coverage]]
+id = "flatten"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "svg", "-o"]
+target = "result"
+job = "flatten"
+
+[[coverage]]
+id = "format-pdf-1-4"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "pdf1.4"]
+target = "variant"
+job = "pages"
+name = "format-pdf-1-4"
+assertion = "pages-pdf-1-4"
+
+[[coverage]]
+id = "format-pdf-1-5"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "pdf1.5"]
+target = "variant"
+job = "pages"
+name = "format-pdf-1-5"
+assertion = "pages-pdf-1-5"
+
+[[coverage]]
+id = "format-pdf-1-6"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "pdf1.6"]
+target = "variant"
+job = "pages"
+name = "format-pdf-1-6"
+assertion = "pages-pdf-1-6"
+
+[[coverage]]
+id = "format-pdf-1-7"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "pdf1.7"]
+target = "variant"
+job = "pages"
+name = "format-pdf-1-7"
+assertion = "pages-pdf-1-7"
+
+[[coverage]]
+id = "format-ps"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "ps"]
+target = "variant"
+job = "pages"
+name = "format-ps"
+assertion = "pages-ps"
+
+[[coverage]]
+id = "format-eps"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-f", "eps"]
+target = "variant"
+job = "pages"
+name = "format-eps"
+assertion = "pages-eps"
+
+[[coverage]]
+id = "dpi"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-d", "-p"]
+target = "parameter"
+job = "render"
+name = "dpi"
+assertion = "render-dpi"
+
+[[coverage]]
+id = "zoom"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-z"]
+target = "parameter"
+job = "render"
+name = "zoom"
+assertion = "render-zoom"
+
+[[coverage]]
+id = "x-zoom"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-x"]
+target = "parameter"
+job = "render"
+name = "x-zoom"
+assertion = "render-x-zoom"
+
+[[coverage]]
+id = "y-zoom"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-y"]
+target = "parameter"
+job = "render"
+name = "y-zoom"
+assertion = "render-y-zoom"
+
+[[coverage]]
+id = "width"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-w"]
+target = "parameter"
+job = "render"
+name = "width"
+assertion = "render-width"
+
+[[coverage]]
+id = "height"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-h"]
+target = "parameter"
+job = "render"
+name = "height"
+assertion = "render-height"
+
+[[coverage]]
+id = "page-width"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["--page-width"]
+target = "parameter"
+job = "render"
+name = "page-width"
+assertion = "render-page-width"
+
+[[coverage]]
+id = "page-height"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["--page-height"]
+target = "parameter"
+job = "render"
+name = "page-height"
+assertion = "render-page-height"
+
+[[coverage]]
+id = "top"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["--top"]
+target = "parameter"
+job = "render"
+name = "top"
+assertion = "render-top"
+
+[[coverage]]
+id = "left"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["--left"]
+target = "parameter"
+job = "render"
+name = "left"
+assertion = "render-left"
+
+[[coverage]]
+id = "keep-aspect-ratio"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-a"]
+target = "parameter"
+job = "render"
+name = "keep-aspect-ratio"
+assertion = "render-keep-aspect-ratio"
+
+[[coverage]]
+id = "background-color"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-b"]
+target = "parameter"
+job = "render"
+name = "background-color"
+assertion = "render-background-color"
+
+[[coverage]]
+id = "stylesheet"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-s"]
+target = "parameter"
+job = "render"
+name = "stylesheet"
+assertion = "render-stylesheet"
+
+[[coverage]]
+id = "accept-language"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-l"]
+target = "parameter"
+job = "render"
+name = "accept-language"
+assertion = "render-accept-language"
+
+[[coverage]]
+id = "export-id"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-i"]
+target = "parameter"
+job = "render"
+name = "export-id"
+assertion = "render-export-id"
+
+[[coverage]]
+id = "unlimited"
+source_id = "rsvg-convert-help"
+kind = "flag"
+source = "rsvg-convert"
+flags = ["-u"]
+target = "parameter"
+job = "render"
+name = "unlimited"
+assertion = "render-unlimited"
+
+[[coverage]]
+id = "show-help"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-?"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "shell-completion"
+source_id = "rsvg-convert-help"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["--completion"]
+target = "exclusion"
+job = "shell-completion"
+
+[[coverage]]
+id = "zoom-within-limits"
+source_id = "rsvg-convert-manual"
+kind = "example"
+source = "rsvg-convert"
+flags = ["-z", "-w", "-h"]
+target = "variant"
+job = "render"
+name = "zoom-within-limits"
+assertion = "render-zoom-limit"
+
+[[coverage]]
+id = "multi-page-document"
+source_id = "rsvg-convert-manual"
+kind = "example"
+source = "rsvg-convert"
+flags = ["-f", "pdf", "--page-width", "--page-height"]
+target = "variant"
+job = "pages"
+name = "multi-page-document"
+assertion = "pages-several"
+
+[[coverage]]
+id = "developer-testing"
+source_id = "rsvg-convert-manual"
+kind = "operation"
+source = "rsvg-convert"
+flags = ["--testing"]
+target = "exclusion"
+job = "developer-testing"

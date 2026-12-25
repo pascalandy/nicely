@@ -1,0 +1,94 @@
+# Intake record for librsvg 2.63.4, whose command is rsvg-convert.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package librsvg installs one executable, rsvg-convert, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/rsvg-convert-help.txt and sources/rsvg-convert-manual.txt"
+revision = "2.63.4"
+read = "the usage, NAME, and SYNOPSIS"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: --format selects a PNG image, a PDF, PostScript, or EPS document, or an SVG file. The flags --help, --version, --completion, and --testing are upkeep."
+source = "sources/rsvg-convert-help.txt and sources/rsvg-convert-manual.txt"
+revision = "2.63.4"
+read = "the options, DESCRIPTION, and MISCELLANEOUS"
+
+[[facts]]
+kind = "sourced"
+statement = "Lengths take px, in, cm, mm, pt, pc, or no unit for pixels. Zoom and resolution are positive numbers. --zoom excludes --x-zoom and --y-zoom. --page-width and --page-height go together. A PNG image has at most 32767 pixels on each side."
+source = "sources/rsvg-convert-manual.txt and sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "SPECIFYING THE RENDERED SIZE, SIZE AND POSITION, and the refused calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Several inputs: PDF and PostScript give one page per file. The formats pdf1.4 to pdf1.7 refuse several files, although pdf takes them. The provider refuses that call first."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the calls with a.svg twice"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: several inputs with the EPS format give a file of several pages with exit 0, which is no valid EPS file. The provider refuses several inputs for EPS."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the EPS call with a.svg twice"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a linked image or stylesheet that cannot load is dropped with exit 0 and an empty stderr. With RSVG_LOG=1, rsvg-convert names each dropped resource, each broken reference, and each ignored CSS rule on stdout. The provider reads that log, and refuses the file unless --allow-missing is given."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the calls on miss.svg, and the calls with RSVG_LOG=1"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: a refused option exits 1 or 2, a refused file exits 1, and stderr names the cause. The color currentColor makes the program panic with exit 101."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "each call with an exit other than 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Paths: an argument that starts like a URL, such as file:/z.svg, is read as a URL. The provider puts ./ before each relative path."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the calls on file:/z.svg"
+
+[[facts]]
+kind = "sourced"
+statement = "Environment: SOURCE_DATE_EPOCH sets the date of a PDF file, and an invalid value stops the call. LANGUAGE, LC_ALL, LC_MESSAGES, and LANG select the language of a drawing. The provider sets the current time and the C locale, so only --accept-language selects a language."
+source = "sources/rsvg-convert-manual.txt and sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "ENVIRONMENT VARIABLES, and the call with SOURCE_DATE_EPOCH=abc"
+
+[[facts]]
+kind = "sourced"
+statement = "Output sizes: a PNG image rounds up to whole pixels. A PDF file gives its page in points, PostScript rounds the page to whole points, and an SVG file gives its size in the unit of the request. An EPS file only gives the box around the drawing."
+source = "sources/rsvg-convert-manual.txt and sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "CONVERSION OF PIXELS, and the page sizes that the output declares"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: --keep-image-data and --no-keep-image-data are not exposed. Both gave the same size in each format with a linked JPEG file, so no effect can be proven."
+source = "sources/rsvg-convert-experiments.txt"
+revision = "2.63.4"
+read = "the output bytes with both flags"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: one --dpi sets --dpi-x and --dpi-y together. --top and --left need a page size, because they would only cut the drawing without one. One call writes one named file, so stdin and stdout are left out."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps no-machine-output, prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, and out-of-credit do not apply. The provider reads the output file itself. A single output file leaves no partial batch."
+
+[[experiments]]
+command = "the commands of sources/rsvg-convert-experiments.txt"
+result = "each command stands in the file with its output and its exit"
+
+[[experiments]]
+command = "rsvg-convert on a drawing of 400000 rectangles, with and without RSVG_LOG=1"
+result = "2.4 seconds with a log of 111 MB, and 1.7 seconds without it. The provider reads the log as a stream"

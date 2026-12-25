@@ -1,0 +1,195 @@
+Experiments with rsvg-convert 2.63.4 on Linux, LC_ALL=C. Every call is local and free.
+
+a.svg: <svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect id="r" x="5" y="5" width="10" height="10" fill="red"/><circle id="c" cx="30" cy="10" r="5" fill="blue"/></svg>
+
+$ rsvg-convert cut.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG cut.svg: XML parse error: Error domain 1 code 73 on line 1 column 101 of data: Couldn't find end of Start Tag rect line 1
+
+$ rsvg-convert empty.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG empty.svg: XML parse error: Input file is too short
+
+$ rsvg-convert note.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG note.svg: XML parse error: Error domain 1 code 4 on line 1 column 1 of data: Start tag expected, '<' not found
+
+$ rsvg-convert html.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG html.svg: XML does not have <svg> root
+
+$ rsvg-convert nosize.svg
+exit 1, stdout 0 bytes: empty
+The SVG nosize.svg has no dimensions
+
+$ rsvg-convert trail.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG trail.svg: XML parse error: Error domain 1 code 5 on line 2 column 1 of data: Extra content at the end of the document
+
+$ rsvg-convert cut.svgz
+exit 1, stdout 0 bytes: empty
+Error reading SVG cut.svgz: I/O error: Need more input
+
+$ rsvg-convert a.svgz
+exit 0, stdout 223 bytes: PNG image data, 40 x 20, 8-bit/color RGBA, non-interlaced
+
+$ rsvg-convert deep.svg
+exit 1, stdout 0 bytes: empty
+Error reading SVG deep.svg: XML parse error: Error domain 1 code 114 on line 1 column 832 of data: Excessive depth in document: 257 use XML_PARSE_HUGE option
+
+$ rsvg-convert bomb.svg
+exit 1, stdout 0 bytes: empty
+Error rendering SVG bomb.svg: exceeded more than 500000 referenced elements
+
+$ rsvg-convert -i nope a.svg
+exit 1, stdout 0 bytes: empty
+File a.svg does not have an object with id "#nope")
+
+$ rsvg-convert -i r a.svg
+exit 0, stdout 93 bytes: PNG image data, 10 x 10, 8-bit/color RGB, non-interlaced
+
+$ rsvg-convert a.svg a.svg
+exit 1, stdout 0 bytes: empty
+Multiple SVG files are only allowed for PDF and (E)PS output.
+
+$ rsvg-convert -f svg a.svg a.svg
+exit 1, stdout 0 bytes: empty
+Multiple SVG files are only allowed for PDF and (E)PS output.
+
+$ rsvg-convert -f pdf a.svg a.svg
+exit 0, stdout 1617 bytes: PDF document, version 1.7
+
+$ rsvg-convert -f pdf1.4 a.svg a.svg
+exit 1, stdout 0 bytes: empty
+Multiple SVG files are only allowed for PDF and (E)PS output.
+
+$ rsvg-convert -f eps a.svg a.svg
+exit 0, stdout 2996 bytes: PostScript document text conforming DSC level 3.0, type EPS, Level 2
+
+The EPS file above: %%Pages: 2. An EPS file must hold one page.
+
+$ rsvg-convert -b nocolor a.svg
+exit 1, stdout 0 bytes: empty
+error: Invalid value: The argument 'nocolor' can not be parsed as a CSS color value: parse error: unexpected token: Ident("nocolor")
+
+$ rsvg-convert -b currentColor a.svg
+exit 101, stdout 0 bytes: empty
+thread 'main' (1638588) panicked at rsvg/src/color.rs:287:14:
+not implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+$ rsvg-convert -l !! a.svg
+exit 1, stdout 0 bytes: empty
+error: invalid language tag: the given language subtag is invalid
+
+$ rsvg-convert -s red.png a.svg
+exit 1, stdout 0 bytes: empty
+Error reading stylesheet: stream did not contain valid UTF-8
+
+$ rsvg-convert -s bad.css a.svg
+exit 0, stdout 223 bytes: PNG image data, 40 x 20, 8-bit/color RGBA, non-interlaced
+
+$ rsvg-convert -w 0 a.svg
+exit 1, stdout 0 bytes: empty
+Error rendering SVG a.svg: rendering error: InvalidMatrix
+
+$ rsvg-convert -w 50% a.svg
+exit 2, stdout 0 bytes: empty
+error: invalid value '50%' for '--width <length>': Invalid value '50%': supported units are px, in, cm, mm, pt, pc
+For more information, try '--help'.
+
+$ rsvg-convert -w 32768 a.svg
+exit 1, stdout 0 bytes: empty
+The resulting image would be larger than 32767 pixels on either dimension.
+Librsvg currently cannot render to images bigger than that.
+Please specify a smaller size.
+
+$ rsvg-convert -z 0 a.svg
+exit 2, stdout 0 bytes: empty
+error: invalid value '0' for '--zoom <number>': Invalid zoom factor
+For more information, try '--help'.
+
+$ rsvg-convert -x 2 -z 3 a.svg
+exit 2, stdout 0 bytes: empty
+error: the argument '--x-zoom <number>' cannot be used with '--zoom <number>'
+Usage: rsvg-convert --x-zoom <number> <FILE>...
+For more information, try '--help'.
+
+$ rsvg-convert --page-width 100 a.svg
+exit 1, stdout 0 bytes: empty
+Please specify both the --page-width and --page-height options together.
+
+$ rsvg-convert --top 5 a.svg
+exit 0, stdout 221 bytes: PNG image data, 40 x 20, 8-bit/color RGBA, non-interlaced
+
+Without a page size, --top and --left move the drawing out of an image of the same size.
+
+$ rsvg-convert -w 100 -h 100 a.svg
+exit 0, stdout 790 bytes: PNG image data, 100 x 100, 8-bit/color RGBA, non-interlaced
+
+$ rsvg-convert -w 100 -h 100 -a a.svg
+exit 0, stdout 586 bytes: PNG image data, 100 x 50, 8-bit/color RGBA, non-interlaced
+
+$ rsvg-convert file:/z.svg
+exit 1, stdout 0 bytes: empty
+Error reading file "file:///z.svg": Error opening file /z.svg: No such file or directory
+
+$ rsvg-convert ./file:/z.svg
+exit 0, stdout 223 bytes: PNG image data, 40 x 20, 8-bit/color RGBA, non-interlaced
+
+$ env SOURCE_DATE_EPOCH=abc rsvg-convert -f pdf1.4 a.svg
+exit 1, stdout 909 bytes: PDF document, version 1.4, 1 page(s)
+Environment variable $SOURCE_DATE_EPOCH: invalid digit found in string
+
+== A linked image that cannot load leaves exit 0 and an empty stderr
+$ rsvg-convert miss.svg
+exit 0, stdout 89 bytes: PNG image data, 10 x 10, 8-bit/color RGBA, non-interlaced
+
+== RSVG_LOG=1 writes a log on stdout, and names what was dropped
+$ RSVG_LOG=1 rsvg-convert miss.svg -o x.png
+could not load image "nothere.png": invalid URL
+
+$ RSVG_LOG=1 rsvg-convert badimg.svg -o x.png
+could not load image "data:image/png;base64,AAAA": could not create image decoder: unexpected end of file
+
+$ RSVG_LOG=1 rsvg-convert refs.svg -o x.png
+could not load image "http://example.com/a.png": invalid URL
+reference "#none" does not exist, referenced from use id=None
+reference "other.svg#x" does not exist, referenced from use id=None
+reference "#zip" does not exist, referenced from rect id=None
+could not resolve paint server "#zip", no alternate color specified
+
+$ RSVG_LOG=1 rsvg-convert css.svg -o x.png
+Not loading stylesheet from "nope.css": canonicalization error
+Invalid rule; ignoring: (ParseError { kind: Custom(Parse("Could not parse selector")), location: SourceLocation { line: 0, column: 41 } }, "}}{")
+could not load image "nope.png" for feImage: invalid URL
+
+$ RSVG_LOG=1 rsvg-convert -s bad.css a.svg -o x.png
+Invalid rule; ignoring: (ParseError { kind: Custom(Parse("Could not parse selector")), location: SourceLocation { line: 0, column: 1 } }, "}}}{")
+
+== --keep-image-data and --no-keep-image-data with a linked JPEG file, output bytes
+pdf1.4 --keep-image-data: 12806
+pdf1.4 --no-keep-image-data: 12806
+ps --keep-image-data: 18568
+ps --no-keep-image-data: 18568
+eps --keep-image-data: 17599
+eps --no-keep-image-data: 17599
+svg --keep-image-data: 96120
+svg --no-keep-image-data: 96120
+
+== Page sizes that the output declares
+-f pdf1.4 : MediaBox [ 0 0 30 15 ] 
+-f ps : DocumentMedia: 11x5mm 30 15 0 () () 
+-f svg : width="40" height="20" 
+-f pdf1.4 -w 100: MediaBox [ 0 0 75 37.5 ] 
+-f ps -w 100: DocumentMedia: 26x13mm 75 38 0 () () 
+-f svg -w 100: width="100" height="50" 
+-f pdf1.4 -w 1in: MediaBox [ 0 0 72 36 ] 
+-f ps -w 1in: DocumentMedia: 25x13mm 72 36 0 () () 
+-f svg -w 1in: width="1in" height="0.5in" 
+-f pdf1.4 -w 100 -d 300 -p 300: MediaBox [ 0 0 24 12 ] 
+-f ps -w 100 -d 300 -p 300: DocumentMedia: 8x4mm 24 12 0 () () 
+-f svg -w 100 -d 300 -p 300: width="100" height="50" 
+-f pdf1.4 --page-width 5cm --page-height 3cm -w 1in: MediaBox [ 0 0 141.732283 85.03937 ] 
+-f ps --page-width 5cm --page-height 3cm -w 1in: DocumentMedia: 50x30mm 142 85 0 () () 
+-f svg --page-width 5cm --page-height 3cm -w 1in: width="1.968504in" height="1.181102in" 

@@ -1,0 +1,237 @@
+# English catalog for ncly librsvg.
+
+["librsvg.summary"]
+description = "Summary of the librsvg provider"
+other = "Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG"
+
+["librsvg.render"]
+description = "Summary of librsvg render"
+other = "Draw one SVG file as a PNG image"
+
+["librsvg.pages"]
+description = "Summary of librsvg pages"
+other = "Put SVG files on the pages of one PDF or PostScript file, or one in an EPS file"
+
+["librsvg.flatten"]
+description = "Summary of librsvg flatten"
+other = "Redraw one SVG file as plain shapes, with text as outlines and styles applied"
+
+["librsvg.arg.input"]
+description = "Summary of the input argument"
+other = "SVG file, plain or compressed as .svgz"
+
+["librsvg.arg.inputs"]
+description = "Summary of the input arguments of pages"
+other = "SVG files, in page order"
+
+["librsvg.arg.output.render"]
+description = "Summary of the output argument of render"
+other = "Path of the .png file to write"
+
+["librsvg.arg.output.pages"]
+description = "Summary of the output argument of pages"
+other = "Path of the .pdf, .ps, or .eps file to write"
+
+["librsvg.arg.output.flatten"]
+description = "Summary of the output argument of flatten"
+other = "Path of the .svg file to write"
+
+["librsvg.flag.format"]
+description = "Summary of --format"
+other = "File format, which otherwise follows the output extension. The formats pdf1.4 to pdf1.7 take one SVG file"
+
+["librsvg.flag.width"]
+description = "Summary of --width"
+other = "Width of the drawing, such as 640, 5cm, 20mm, 2in, or 90pt. One side alone keeps the proportions"
+
+["librsvg.flag.height"]
+description = "Summary of --height"
+other = "Height of the drawing, written like --width"
+
+["librsvg.flag.keep-aspect-ratio"]
+description = "Summary of --keep-aspect-ratio"
+other = "Fit the drawing inside --width and --height without stretching it"
+
+["librsvg.flag.zoom"]
+description = "Summary of --zoom"
+other = "Size factor. With --width or --height, those become upper limits"
+
+["librsvg.flag.x-zoom"]
+description = "Summary of --x-zoom"
+other = "Size factor of the width only"
+
+["librsvg.flag.y-zoom"]
+description = "Summary of --y-zoom"
+other = "Size factor of the height only"
+
+["librsvg.flag.dpi"]
+description = "Summary of --dpi"
+other = "Pixels per inch, which join pixels to units such as cm, from 1 to 10000"
+
+["librsvg.flag.page-width"]
+description = "Summary of --page-width"
+other = "Width of the page around the drawing, together with --page-height"
+
+["librsvg.flag.page-height"]
+description = "Summary of --page-height"
+other = "Height of the page around the drawing, together with --page-width"
+
+["librsvg.flag.top"]
+description = "Summary of --top"
+other = "Space above the drawing on its page"
+
+["librsvg.flag.left"]
+description = "Summary of --left"
+other = "Space left of the drawing on its page"
+
+["librsvg.flag.background-color"]
+description = "Summary of --background-color"
+other = "CSS color behind the drawing, such as white, #1a2b3c, or rgba(255,0,0,0.5)"
+
+["librsvg.flag.stylesheet"]
+description = "Summary of --stylesheet"
+other = "CSS file to apply. Add !important to a rule that must win over the drawing"
+
+["librsvg.flag.accept-language"]
+description = "Summary of --accept-language"
+other = "Languages to choose in a drawing that holds several, such as es-MX,fr"
+
+["librsvg.flag.export-id"]
+description = "Summary of --export-id"
+other = "Draw only the object with this XML id"
+
+["librsvg.flag.unlimited"]
+description = "Summary of --unlimited"
+other = "Raise the safety limits on the size of a file. Use it only for a file that you trust"
+
+["librsvg.flag.allow-missing"]
+description = "Summary of --allow-missing"
+other = "Draw a file whose linked images or stylesheets cannot load, without them"
+
+["librsvg.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["librsvg.text.done"]
+description = "Result of one written file"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}} {{.Unit}}."
+
+["librsvg.text.plan"]
+description = "Plan of one file in a dry run"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}} {{.Unit}}."
+
+["librsvg.text.losses"]
+description = "Line on what the drawing left out"
+other = "Left out of the drawing: linked files {{.Missing}}, broken references {{.Broken}}, unread CSS rules {{.Ignored}}."
+
+["librsvg.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["librsvg.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["librsvg.error.drawing"]
+description = "Error for an SVG file that cannot be drawn"
+other = "rsvg-convert cannot draw {{.Path}}."
+
+["librsvg.hint.drawing.read"]
+description = "Hint for a file that is no whole SVG file"
+other = "The file is empty, cut, or no valid SVG. Open it in an editor, or export it again."
+
+["librsvg.hint.drawing.huge"]
+description = "Hint for a file beyond the limits of the parser"
+other = "The file is nested too deeply. Pass --unlimited if you trust it, or simplify the drawing."
+
+["librsvg.hint.drawing.limit"]
+description = "Hint for a drawing with too many references"
+other = "The drawing repeats too many elements. Simplify it."
+
+["librsvg.hint.drawing.size"]
+description = "Hint for a drawing without a size"
+other = "The drawing or the chosen object is empty, or its width or height is zero. Give the svg element a width, a height, or a viewBox."
+
+["librsvg.error.object"]
+description = "Error for an unknown object"
+other = "{{.Path}} holds no object with the id of --export-id."
+
+["librsvg.hint.object"]
+description = "Hint for an unknown object"
+other = "Search the file for id= and pass one of those values."
+
+["librsvg.error.missing"]
+description = "Error for linked files that cannot load"
+other = "Linked images or stylesheets that cannot load: {{.Total}}."
+
+["librsvg.hint.missing"]
+description = "Hint for linked files that cannot load"
+other = "Put the linked files in the folder of the SVG file or below it, embed them, or pass --allow-missing. Web links never load."
+
+["librsvg.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["librsvg.hint.range"]
+description = "Hint for a number out of range"
+other = "Pass a number in that range."
+
+["librsvg.hint.length"]
+description = "Hint for a refused length"
+other = "Pass a positive number up to 1000000, alone for pixels, or with px, in, cm, mm, pt, or pc."
+
+["librsvg.hint.side"]
+description = "Hint for an image that is too large"
+other = "A PNG image has at most 32767 pixels on each side. Lower the size, --zoom, or --dpi."
+
+["librsvg.hint.zoom"]
+description = "Hint for two kinds of zoom"
+other = "Keep either --zoom, or --x-zoom and --y-zoom."
+
+["librsvg.hint.page"]
+description = "Hint for an incomplete page"
+other = "Pass both --page-width and --page-height."
+
+["librsvg.hint.color"]
+description = "Hint for a refused color"
+other = "Pass a name, #RRGGBB, rgb(), rgba(), hsl(), or hwb() color."
+
+["librsvg.hint.language"]
+description = "Hint for refused language tags"
+other = "Pass tags such as es-MX,fr,en."
+
+["librsvg.hint.stylesheet"]
+description = "Hint for a refused stylesheet"
+other = "Pass a CSS file in UTF-8."
+
+["librsvg.hint.several"]
+description = "Hint for several files in a format of one drawing"
+other = "Pass one SVG file, or choose --format pdf or ps."
+
+["librsvg.hint.format.render"]
+description = "Hint when the output of render is no PNG file"
+other = "Use the extension .png."
+
+["librsvg.hint.format.flatten"]
+description = "Hint when the output of flatten is no SVG file"
+other = "Use the extension .svg."
+
+["librsvg.hint.format.pages"]
+description = "Hint when no page format fits"
+other = "Use the extension .pdf, .ps, or .eps, or pass --format."
+
+["librsvg.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["librsvg.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the inputs."
+
+["librsvg.error.runtime"]
+description = "Error for an unexpected failure"
+other = "rsvg-convert did not give the expected result, so nothing was saved."
+
+["librsvg.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor librsvg."

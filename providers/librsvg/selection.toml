@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "f689c402ae6429125973a2fdfc992a2671f09b9124aa3d7f298f58f831c691ce"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["render", "pages", "flatten"]

@@ -1,0 +1,62 @@
+format_version = 1
+contract_version = 1
+skill = "2dda087b91914c2cafddcbbcfbd9eb34b6b6be33"
+selection_sha256 = "a909cd9813a8379555b931957e66a48de4eaad889498376248a35a323fa418f9"
+
+[[jobs]]
+id = "render"
+source = "rsvg-convert"
+flags = ["-o"]
+class = "command"
+wave = 1
+command = "librsvg render"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pages"
+source = "rsvg-convert"
+flags = ["-f", "pdf", "-o"]
+class = "command"
+wave = 1
+command = "librsvg pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "flatten"
+source = "rsvg-convert"
+flags = ["-f", "svg", "-o"]
+class = "command"
+wave = 1
+command = "librsvg flatten"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "rsvg-convert"
+flags = ["-?"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "rsvg-convert"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shell-completion"
+source = "rsvg-convert"
+flags = ["--completion"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "developer-testing"
+source = "rsvg-convert"
+flags = ["--testing"]
+status = "out-of-scope"
+reason = "tool-upkeep"
