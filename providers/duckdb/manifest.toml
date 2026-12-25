@@ -77,6 +77,10 @@ exit = 1
 commands = ["duckdb export", "duckdb build", "duckdb dump", "duckdb import"]
 modes = ["run"]
 
+[[warnings]]
+code = "DUCKDB_CSV_SKIPPED"
+commands = ["duckdb query", "duckdb export"]
+
 [[commands]]
 path = "duckdb"
 summary = "duckdb.summary"

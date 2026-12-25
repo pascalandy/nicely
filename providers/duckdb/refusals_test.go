@@ -61,7 +61,7 @@ func TestCallerRefusals(t *testing.T) {
 
 // TestNamedFiles checks the files of a query, and that only these files stay readable.
 func TestNamedFiles(t *testing.T) {
-	tool(t, `case "$all" in *"$PWD/s.sql']"*.safe_mode*"SELECT a"*) ;; *) echo 'odd' >&2; exit 1;; esac`)
+	tool(t, `case "$all" in *json_*) ;; *"$PWD/s.sql']"*.safe_mode*"SELECT a"*) ;; *) echo 'odd' >&2; exit 1;; esac`)
 	dir := folder(t)
 	call := find(t, "query").call(t, dir)
 	call.Args[0], call.Lists = client.Memory, map[string][]string{"file": {dir + "/s.sql"}}
@@ -92,7 +92,8 @@ func TestToolRefusals(t *testing.T) {
 		"dot-command":      {"build", say(".sh/.system cannot be used in -safe mode"), unsafe},
 		"extension":        {"query", say(`Catalog Error: Table Function with name "read_xlsx" is not in the catalog, but it exists in the excel extension.`), refusal(client.CodeExtensionMissing)},
 		"bad SQL":          {"query", say(`Parser Error: syntax error at or near "Permission Error: x"`), bad},
-		"user error":       {"export", say("Invalid Input Error: Data Corruption Error: x"), bad},
+		"user error":       {"export", on("*.safe_mode*", say("Invalid Input Error: Data Corruption Error: x")), bad},
+		"other kind":       {"query", say("Out of Range Error: Value out of range"), bad},
 		"transaction":      {"execute", on("*' -f '*", say("TransactionContext Error: cannot commit - no transaction is active")), bad},
 		"hidden failure":   {"build", "echo 'Catalog Error: Table with name x does not exist!' >&2; exit 0", bad},
 		"script stops":     {"execute", on("*' -f '*", "exit 0"), bad},
@@ -100,7 +101,7 @@ func TestToolRefusals(t *testing.T) {
 		"two results":      {"query", `echo '[{"a":1}]'; echo '[]'; exit 0`, refusal(contract.UsageInvalid)},
 		"same names":       {"query", `echo '[{"a":1,"a":2}]'; exit 0`, refusal(contract.UsageInvalid)},
 		"bad import":       {"import", on("*.import*", "printf '"+load+"Conversion Error: CSV Error on Line: 2\n' >&2; exit 1"), refusal(client.CodeImportInvalid)},
-		"no rows":          {"export", "echo '[]'; exit 0", refusal(client.CodeNoResult)},
+		"damaged import":   {"import", on("*.import*", "printf '"+load+"Data Corruption Error: Footer length error in file x\n' >&2; exit 1"), refusal(client.CodeImportInvalid)},
 		"no schema":        {"schema", "exit 0", refusal(client.CodeNotFound)},
 		"no function":      {"manual", "echo '[]'; exit 0", refusal(client.CodeNotFound)},
 		"dump fails":       {"dump", on("*' -f '*", say(`Binder Error: Referenced column "nan" was not found`)), refusal(client.CodeDumpIncomplete)},
@@ -110,8 +111,7 @@ func TestToolRefusals(t *testing.T) {
 		"own SQL fails":    {"tables", say("Binder Error: x"), runtime},
 		"no JSON":          {"tables", "echo t; exit 0", runtime},
 		"cut JSON":         {"query", `echo '[{"a":1'; exit 0`, runtime},
-		"cut export":       {"export", on("*'.mode csv'*", `printf 'a\r\n1\r\n"x'; exit 0`), runtime},
-		"lost row":         {"export", on("*'.mode csv'*", `printf 'a\r\n1\r\n'; exit 0`), runtime},
+		"empty dump":       {"dump", on("*.dump*", "exit 0"), runtime},
 		"cut import":       {"import", on("*.import*", "exit 0"), runtime},
 		"log stays":        {"build", on("*' -f '*", `: > "$db.wal"`), runtime},
 	} {

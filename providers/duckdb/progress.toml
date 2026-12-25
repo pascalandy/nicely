@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "e885002b2164c207d2a3151eefa0600c66845d9beeb15b4929ffcaf47e2eaf1a"
+selection_sha256 = "c2fb6cc84c6c804ee5fead822e6cbe396eff9be9a8f3596e7659934b56147a21"
 
 [[jobs]]
 id = "query"
@@ -10,10 +10,8 @@ flags = ["-readonly", "-json"]
 class = "command"
 wave = 1
 command = "duckdb query"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "export"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb export"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "execute"
@@ -34,10 +30,8 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "duckdb execute"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "build"
@@ -46,10 +40,8 @@ flags = ["-f"]
 class = "command"
 wave = 1
 command = "duckdb build"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "import"
@@ -58,10 +50,8 @@ flags = ["--csv"]
 class = "command"
 wave = 1
 command = "duckdb import"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "dump"
@@ -70,10 +60,8 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb dump"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "schema"
@@ -82,10 +70,8 @@ flags = ["--no-indent"]
 class = "command"
 wave = 1
 command = "duckdb schema"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "tables"
@@ -94,10 +80,8 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb tables"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "indexes"
@@ -106,10 +90,8 @@ flags = []
 class = "command"
 wave = 1
 command = "duckdb indexes"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "manual"
@@ -118,43 +100,32 @@ flags = ["-manual"]
 class = "command"
 wave = 1
 command = "duckdb manual"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.0.1"
-evidence = "providers/duckdb/live.json"
 
 [[jobs]]
 id = "format"
 source = "duckdb"
 flags = ["-format-file"]
-class = "command"
-wave = 1
-command = "duckdb format"
-status = "blocked"
-owner = "the human"
-last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'autocomplete. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "serve"
 source = "duckdb"
 flags = ["-serve"]
-class = "command"
-wave = 1
-command = "duckdb serve"
-status = "blocked"
-owner = "the human"
-last_failure = "Extension Autoloading Error: An error occurred while trying to automatically install the required extension 'quack. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "connect"
 source = "duckdb"
 flags = ["-connect"]
-class = "command"
-wave = 1
-command = "duckdb connect"
-status = "blocked"
-owner = "the human"
-last_failure = "IO Error: Extension \"quack.duckdb_extension\" not found. The Arch package leaves it out, and the attempt has no dependencies grant. The command is a reserved name, and the provider does not have it yet"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "show-help"

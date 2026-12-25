@@ -124,16 +124,22 @@ depends_on = []
 id = "format"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "serve"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "connect"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "duckdb ; oui, exclure format, serve et connect"
 
 [[jobs]]
 id = "show-help"
@@ -270,7 +276,7 @@ source_id = "duckdb-options"
 kind = "operation"
 source = "duckdb"
 flags = ["-format-file"]
-target = "result"
+target = "exclusion"
 job = "format"
 
 [[coverage]]
@@ -279,7 +285,7 @@ source_id = "duckdb-options"
 kind = "operation"
 source = "duckdb"
 flags = ["-format"]
-target = "result"
+target = "exclusion"
 job = "format"
 
 [[coverage]]
@@ -288,7 +294,7 @@ source_id = "duckdb-options"
 kind = "operation"
 source = "duckdb"
 flags = ["-serve"]
-target = "result"
+target = "exclusion"
 job = "serve"
 
 [[coverage]]
@@ -297,7 +303,7 @@ source_id = "duckdb-options"
 kind = "operation"
 source = "duckdb"
 flags = ["-connect"]
-target = "result"
+target = "exclusion"
 job = "connect"
 
 [[coverage]]

@@ -3,6 +3,7 @@ package client
 import (
 	"errors"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -25,6 +26,7 @@ const (
 	CodeDumpIncomplete   contract.Code = "DUCKDB_DUMP_INCOMPLETE"
 	CodeOutputInUse      contract.Code = "DUCKDB_OUTPUT_IN_USE"
 	CodeOutputConflict   contract.Code = "DUCKDB_OUTPUT_CONFLICT"
+	CodeCSVSkipped       contract.Code = "DUCKDB_CSV_SKIPPED"
 )
 
 // WrapError carries an outcome that sdk/wrap decided, such as PREREQ_MISSING or a signal.
@@ -68,7 +70,7 @@ const importHead = "Failed To Import Error: "
 
 var errorLine = regexp.MustCompile(`(?m)^[A-Z][A-Za-z -]* Error: | cannot be used in -safe mode$`)
 
-// rules maps the first line of stderr, in order. Each pattern comes from sources/duckdb-runs.txt or sources/duckdb-file-runs.txt.
+// rules maps the first line of stderr, in order. Each pattern comes from the runs in sources.
 // A message starts with the kind of its error, so text of the caller inside a message never selects a rule for a file.
 var rules = []struct {
 	pattern *regexp.Regexp
@@ -85,7 +87,7 @@ var rules = []struct {
 	{regexp.MustCompile(`^\.[a-z_./]+ cannot be used in -safe mode$`), CodeSQLUnsafe, "sql_unsafe"},
 	{regexp.MustCompile(`^Catalog Error: .* is not in the catalog, but it exists in the .* extension\.$`), CodeExtensionMissing, "extension_missing"},
 	{regexp.MustCompile(`^TransactionContext Error: `), CodeSQLInvalid, "transaction"},
-	{regexp.MustCompile(`^(?:Parser|Binder|Catalog|Conversion|Constraint|Invalid Input) Error: `), CodeSQLInvalid, "sql_invalid"},
+	{regexp.MustCompile(`^(?:Parser|Binder|Catalog|Conversion|Constraint|Invalid Input|Out of Range|Dependency|Sequence|Not implemented) Error: `), CodeSQLInvalid, "sql_invalid"},
 }
 
 func failed(stderr string) bool { return errorLine.MatchString(stderr) }
@@ -97,20 +99,36 @@ func mapStderr(input, stderr string) error {
 	if loads {
 		_, stderr, _ = strings.Cut(stderr, "\n")
 	}
-	line, _, _ := strings.Cut(strings.TrimSpace(stderr), "\n")
+	line, rest, _ := strings.Cut(strings.TrimSpace(stderr), "\n")
+	if strings.Contains(line, " CSV Error on Line: ") {
+		// The first line gives only the place. The reason follows the line of the file.
+		_, rest, _ = strings.Cut(rest, "\n")
+		reason, _, _ := strings.Cut(rest, "\n")
+		line += ". " + strings.TrimSuffix(reason, ".")
+	}
 	for _, rule := range rules {
 		if !rule.pattern.MatchString(line) {
 			continue
 		}
 		switch {
-		case loads && rule.code == CodeSQLInvalid:
+		case loads && (rule.code == CodeSQLInvalid || rule.code == CodeDatabaseInvalid):
 			return fail(CodeImportInvalid, "import_invalid", line)
+		case rule.code == CodeDatabaseInvalid && namesOther(line, input):
+			return fail(CodeSQLInvalid, "sql_invalid", line)
 		case rule.code == CodeDatabaseInvalid || rule.code == CodeDatabaseLocked:
 			return fail(rule.code, rule.reason, input)
 		}
 		return fail(rule.code, rule.reason, line)
 	}
 	return &shapeError{line}
+}
+
+var namedFile = regexp.MustCompile(` file ['"](.+?)['"]`)
+
+// namesOther reports that a message about damage names a data file, not the database.
+func namesOther(line, input string) bool {
+	found := namedFile.FindStringSubmatch(line)
+	return input == Memory || found != nil && filepath.Base(found[1]) != filepath.Base(input)
 }
 
 // ownFailure hides a SQL error behind RUNTIME when the caller gave no SQL.

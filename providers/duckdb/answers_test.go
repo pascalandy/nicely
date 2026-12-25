@@ -11,7 +11,7 @@ import (
 
 // TestNotFinite gives a value that no JSON file can hold. A query shows it as text.
 func TestNotFinite(t *testing.T) {
-	tool(t, `echo '[{"a":[NaN,-Infinity]}]'; exit 0`)
+	tool(t, `case "$all" in *'FROM "ncly rows"'* | *'SELECT a'*) echo '[{"a":[NaN,-Infinity]}]'; exit 0;; esac`)
 	dir := folder(t)
 	v, data := run(t, find(t, "query").call(t, dir))
 	if raw, _ := json.Marshal(data["rows"]); v.Exit != 0 || string(raw) != `[{"a":["NaN","-Infinity"]}]` {

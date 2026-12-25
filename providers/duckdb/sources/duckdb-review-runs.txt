@@ -1,0 +1,169 @@
+# Runs of duckdb 2.0.1 (Arch package 2.0.1-1) after the first review, in a folder of disposable files. Each block has the command, its output and its exit.
+
+## Lines that the CSV reader leaves out
+
+$ cat comment.csv
+a,b
+1,2
+#3,4
+5,6
+
+$ duckdb :memory: -c FROM\ \'comment.csv\'
+a,b
+1,2
+5,6
+[exit 0]
+
+$ duckdb :memory: -c SELECT\ Delimiter\,\ Quote\,\ Comment\,\ SkipRows\ FROM\ sniff_csv\(\'comment.csv\'\)
+Delimiter,Quote,Comment,SkipRows
+",",(empty),#,0
+[exit 0]
+
+$ cat ragged.csv
+a,b
+1,2
+3
+4,5,6
+
+$ duckdb :memory: -c FROM\ \'ragged.csv\'
+column0,column1,column2
+4,5,6
+[exit 0]
+
+$ duckdb :memory: -c SELECT\ Delimiter\,\ Quote\,\ Comment\,\ SkipRows\ FROM\ sniff_csv\(\'ragged.csv\'\)
+Delimiter,Quote,Comment,SkipRows
+",",(empty),(empty),3
+[exit 0]
+
+$ cat quote.csv
+a,b
+1,"x
+2,y
+
+$ duckdb :memory: -c FROM\ \'quote.csv\'
+a,b
+1,"""x"
+2,y
+[exit 0]
+
+$ duckdb :memory: -c SELECT\ Delimiter\,\ Quote\,\ Comment\,\ SkipRows\ FROM\ sniff_csv\(\'quote.csv\'\)
+Delimiter,Quote,Comment,SkipRows
+",",(empty),(empty),0
+[exit 0]
+
+$ duckdb :memory: -c FROM\ \'latin.csv\'
+Invalid Input Error: CSV Error on Line: 2
+Original Line: id,nom
+Invalid unicode (byte sequence mismatch) detected. This file is not utf-8 encoded.
+
+Possible Solution: Set the correct encoding, if available, to read this CSV File (e.g., encoding='UTF-16')
+Possible Solution: Enable ignore errors (ignore_errors=true) to skip this row
+
+  file = latin.csv
+  delimiter = , (Auto-Detected)
+  quote = " (Auto-Detected)
+  escape = " (Auto-Detected)
+  new_line = Single-Line File (Auto-Detected)
+  header = false (Auto-Detected)
+  skip_rows = 0 (Auto-Detected)
+  comment = (empty) (Auto-Detected)
+  strict_mode = true (Auto-Detected)
+  date_format =  (Auto-Detected)
+  timestamp_format =  (Auto-Detected)
+  null_padding = 0
+  sample_size = 20480
+  ignore_errors = false
+  all_varchar = 0
+
+
+[exit 1]
+
+## A file in allowed_paths is open for writing too
+
+$ cat p.csv
+a
+1
+
+$ duckdb :memory: -c SET\ allowed_paths=\[\'./p.csv\'\,\'p.csv\'\] -c .safe_mode -c COPY\ \(SELECT\ 9\)\ TO\ \'p.csv\'\ \(USE_TMP_FILE\ false\)
+[exit 0]
+
+$ cat p.csv
+9
+9
+
+$ duckdb :memory: -c SET\ allowed_paths=\[\'./p.csv\'\,\'p.csv\'\] -c .safe_mode -c WITH\ x\ AS\ \(COPY\ \(SELECT\ 9\)\ TO\ \'p.csv\'\ \(USE_TMP_FILE\ false\,\ RETURN_FILES\ true\)\)\ FROM\ x
+Count,Files
+1,[p.csv]
+[exit 0]
+
+$ cat p.csv
+9
+9
+
+$ duckdb :memory: -c SET\ allowed_paths=\[\'./p.csv\'\,\'p.csv\'\] -c .safe_mode -c SELECT\ \*\ FROM\ json_execute_serialized_sql\(json_serialize_sql\(\'WITH\ x\ AS\ \(COPY\ \(SELECT\ 9\)\ TO\ \'\'p.csv\'\'\ \(USE_TMP_FILE\ false\,\ RETURN_FILES\ true\)\)\ FROM\ x\'\)\)
+Count,Files
+1,[p.csv]
+[exit 0]
+
+$ cat p.csv
+9
+9
+
+$ duckdb :memory: -c SELECT\ json_serialize_sql\(\'COPY\ \(SELECT\ 9\)\ TO\ \'\'p.csv\'\'\'\)\ AS\ j
+j
+"{""error"":true,""error_type"":""not implemented"",""error_message"":""Only SELECT statements can be serialized to json!""}"
+[exit 0]
+
+$ duckdb :memory: -c SELECT\ json_serialize_sql\(\'SELECT\ nope\(\'\)\ AS\ j
+j
+"{""error"":true,""error_type"":""parser"",""error_message"":""syntax error at or near \""(\"""",""location"":""[11,1]"",""position"":""11"",""error_subtype"":""SYNTAX_ERROR""}"
+[exit 0]
+
+$ duckdb :memory: -c SELECT\ json_serialize_sql\(\'WITH\ x\ AS\ \(COPY\ \(SELECT\ 9\)\ TO\ \'\'p.csv\'\'\)\ FROM\ x\'\)-\>\'\$.statements\[0\].node.cte_map.map\[0\].value.query_node.type\'\ AS\ node
+node
+"""COPY_QUERY_NODE"""
+[exit 0]
+
+## More kinds of SQL errors
+
+$ duckdb :memory: -c SELECT\ factorial\(100\)
+Out of Range Error: Value out of range
+factorial(100)
+[exit 1]
+
+$ duckdb :memory: -c CREATE\ SEQUENCE\ s\;\ SELECT\ currval\(\'s\'\)
+Sequence Error: currval: sequence is not yet defined in this session
+"currval('s')"
+[exit 1]
+
+$ duckdb :memory: -c CREATE\ TYPE\ m\ AS\ ENUM\(\'a\'\)\;\ CREATE\ TABLE\ k\(a\ m\)\;\ DROP\ TYPE\ m
+Dependency Error: Cannot drop entry "m" because there are entries that depend on it.
+table "k" depends on type "m".
+Use DROP...CASCADE to drop all dependents.
+[exit 1]
+
+$ duckdb :memory: -c CREATE\ TABLE\ t\(a\ INT\)\;\ ALTER\ TABLE\ t\ ADD\ CONSTRAINT\ x\ CHECK\(a\>0\)
+Not implemented Error: No support for adding CHECK constraints with ALTER TABLE
+[exit 1]
+
+## A damaged Parquet file
+
+$ duckdb :memory: -c FROM\ \'bad.parquet\'
+Data Corruption Error: Footer length error in file 'bad.parquet'
+[exit 1]
+
+$ duckdb :memory: -c .import\ --parquet\ bad.parquet\ t
+Failed To Import Error: Failed to import from file 'bad.parquet'
+
+Data Corruption Error: Footer length error in file 'bad.parquet'
+
+LINE 1: CREATE TABLE t AS SELECT * FROM read_parquet('bad.parquet')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[exit 1]
+
+## A path with a link and ..
+
+$ duckdb -readonly link/../s.db -c FROM\ t
+who
+other
+[exit 0]

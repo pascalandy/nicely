@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -32,7 +33,7 @@ type session struct {
 	input string
 	write bool
 	stage string
-	// files stay readable in safe mode.
+	// files stay open in safe mode, for reading and for writing. So onlySelect checks the SQL that names them.
 	files []string
 	// setup holds SQL and dot-commands of this package. They run before safe mode starts.
 	setup []string
@@ -113,7 +114,13 @@ func text(value string) string { return "'" + strings.ReplaceAll(value, "'", "''
 func named(value string) string { return `"` + strings.ReplaceAll(value, `"`, `""`) + `"` }
 
 // local keeps duckdb from reading a relative path as an option, a URL, or :memory:.
+// duckdb removes link/.. from a path without a look at the link, so the folder of such a path is resolved first.
 func local(path string) string {
+	if at := strings.LastIndex(path, "/"); slices.Contains(strings.Split(path, "/"), "..") {
+		if dir, err := filepath.EvalSymlinks(path[:at+1]); err == nil {
+			path = filepath.Join(dir, path[at+1:])
+		}
+	}
 	if filepath.IsAbs(path) {
 		return path
 	}

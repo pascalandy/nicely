@@ -85,6 +85,41 @@ revision = "2.0.1"
 read = "the last run of the part Export modes"
 
 [[facts]]
+kind = "sourced"
+statement = "CSV guesses: the CSV reader leaves out first lines whose number of values differs from the rest, and each line that starts with a guessed comment character, with exit 0. A quote without an end makes it read each quote as text. sniff_csv gives each guess"
+source = "sources/duckdb-review-runs.txt"
+revision = "2.0.1"
+read = "the part Lines that the CSV reader leaves out"
+
+[[facts]]
+kind = "sourced"
+statement = "Named files: allowed_paths opens a file for writing too, in safe mode and in a read-only session. COPY can stand alone, inside WITH, and inside a text for json_execute_serialized_sql. json_serialize_sql refuses all but SELECT, and names each node of WITH"
+source = "sources/duckdb-review-runs.txt"
+revision = "2.0.1"
+read = "the part A file in allowed_paths is open for writing too"
+
+[[facts]]
+kind = "sourced"
+statement = "Error kinds: a mistake in the SQL can also give Out of Range, Sequence, Dependency and Not implemented Error"
+source = "sources/duckdb-review-runs.txt"
+revision = "2.0.1"
+read = "the part More kinds of SQL errors"
+
+[[facts]]
+kind = "sourced"
+statement = "Damaged Parquet: a wrong footer length gives Data Corruption Error, the kind that a damaged database gives too. The message names the file"
+source = "sources/duckdb-review-runs.txt"
+revision = "2.0.1"
+read = "the part A damaged Parquet file"
+
+[[facts]]
+kind = "sourced"
+statement = "Paths: duckdb removes link/.. from a path without a look at the link, so it can open another database than the system does"
+source = "sources/duckdb-review-runs.txt"
+revision = "2.0.1"
+read = "the part A path with a link and .."
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope: options and dot-commands that tune one session give no result of their own, so no item lists them. They include -bail, -batch, -cmd, -init, -newline, -separator, -storage-version, -unsigned, .bail, .cd, .changes, .log, .open, .output, .pager, .print, .prompt, .timer and .width"
 
@@ -106,6 +141,10 @@ id = "serve"
 kind = "unknown"
 statement = "The result of -connect with the quack extension and a server"
 id = "connect"
+
+[[experiments]]
+command = "bash review-runs.sh, in a folder of disposable files"
+result = "sources/duckdb-review-runs.txt holds each command, its output and its exit"
 
 [[experiments]]
 command = "bash runs.sh, in a folder of disposable databases"

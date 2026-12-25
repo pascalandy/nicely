@@ -1,7 +1,9 @@
 package client
 
 import (
+	"errors"
 	"io"
+	"os"
 	"reflect"
 	"strings"
 	"testing"
@@ -27,6 +29,13 @@ func TestQuotes(t *testing.T) {
 		if got := local(path); got != want {
 			t.Errorf("%s: %s", path, got)
 		}
+	}
+	t.Chdir(t.TempDir())
+	if err := errors.Join(os.MkdirAll("real/deep", 0o700), os.Symlink("real/deep", "link")); err != nil {
+		t.Fatal(err)
+	}
+	if got := local("link/../a"); !strings.HasSuffix(got, "/real/a") && got != "./real/a" {
+		t.Error(got)
 	}
 	if got := dot(".import", `a"b\c`, "x\ny"); got != `.import "a\"b\\c" "x\ny"` {
 		t.Error(got)

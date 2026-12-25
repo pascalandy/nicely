@@ -78,10 +78,7 @@ func (c Client) publish(t Target, inputs []string, produce func(dir, file string
 				return errShape
 			}
 			info, err := os.Lstat(file)
-			if errors.Is(err, fs.ErrNotExist) || err == nil && info.Mode().IsRegular() && info.Size() == 0 {
-				return fail(CodeNoResult, "no_result", t.Output)
-			}
-			if err != nil || !info.Mode().IsRegular() {
+			if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 				return errors.Join(errShape, err)
 			}
 			return done(file)

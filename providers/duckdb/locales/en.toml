@@ -323,3 +323,47 @@ other = "Pass a name that is not empty and does not start with a hyphen."
 ["duckdb.hint.glob"]
 description = "Hint about glob"
 other = "Rename the file without *, ?, [, or {."
+
+["duckdb.hint.table"]
+description = "Hint about table"
+other = "Use --format csv or json, or replace these characters in the SQL."
+
+["duckdb.warning.csv_skipped"]
+description = "Warning about lines of a CSV file that DuckDB leaves out"
+other = "DuckDB left out lines of {{.Path}}. Number of lines: {{.Lines}}."
+
+["duckdb.hint.csv_skipped"]
+description = "Hint about lines of a CSV file that DuckDB leaves out"
+other = "Check the first lines and the lines that start with a # in the file. To keep each one, use read_csv with skip = 0 and comment = ''."
+
+["duckdb.warning.csv_quote"]
+description = "Warning about a CSV file with a quote that never ends"
+other = "A quote never ends in {{.Path}}, so DuckDB reads each quote as text."
+
+["duckdb.hint.csv_quote"]
+description = "Hint about a CSV file with a quote that never ends"
+other = "The file may be cut. Correct it, or use read_csv with a quote setting."
+
+["duckdb.error.import_skips"]
+description = "Message of the error import skips"
+other = "DuckDB would leave out lines of the file. Number of lines: {{.Detail}}."
+
+["duckdb.hint.import_skips"]
+description = "Hint of the error import skips"
+other = "Give each line the same number of values. Remove each title before the header, and each line that starts with a #."
+
+["duckdb.error.import_quote"]
+description = "Message of the error import quote"
+other = "A quote never ends in the file: {{.Detail}}."
+
+["duckdb.hint.import_quote"]
+description = "Hint of the error import quote"
+other = "The file may be cut. Correct the quote, then import the file again."
+
+["duckdb.error.sql_select"]
+description = "Message of the error sql select"
+other = "With --file, the SQL must be one SELECT statement, because other statements can replace {{.Detail}}."
+
+["duckdb.hint.sql_select"]
+description = "Hint of the error sql select"
+other = "Pass one SELECT, SUMMARIZE, or DESCRIBE. Put a PIVOT with an IN list inside FROM (...)."

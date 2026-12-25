@@ -22,9 +22,13 @@ for a; do [ "$a" = -c ] && [ -z "$db" ] && db="$last"; [ "$last" = -f ] && scrip
 save() { [ -e "$db" ] && [ "$(/bin/cat "$db")" = new ] || printf new > "$db"; }
 EXTRA
 case "$all" in
+*json_serialize_sql*) echo '[{"J":{"error":false,"statements":[{"node":{"type":"SELECT_NODE"}}]}}]';;
+*json_execute_serialized_sql*) echo '[{"N":0}]';;
+*sniff_csv*) echo '[{"Delimiter":",","Quote":"\"","Comment":"(empty)","SkipRows":0}]';;
+*current_database*) echo '[{"S":"a"}]';;
 *'.import'*) save
   case "$all" in *'SELECT count(*) AS n'*'.import'*) echo '[{"n":1}]';; esac; echo '[{"n":3}]';;
-*'COPY ('*) f="${all##*) TO \'}"; printf PAR1 > "${f%%\'*}";;
+*'COPY "ncly rows"'*) f="${all##* TO \'}"; printf PAR1 > "${f%%\'*}";;
 *read_parquet*) echo '[{"N":2}]';;
 *' -f '*) save; w=$(/usr/bin/tail -n 1 "$script"); echo "${w#.print }"
   case "$all" in *'.mode json'*) echo '[{"tables":1,"rows":2}]';; esac;;
@@ -44,7 +48,9 @@ case "$all" in
 *'.mode tabs'*) printf 'a\n1\nx\n';;
 *'.mode jsonlines'*) printf '{"a":1}\n{"a":"x"}\n';;
 *'SELECT 1') echo '[{"1":1}]';;
-*.safe_mode*) printf '[{"a":1},\n{"a":"x"}]\n';;
+*'AS (
+'*) save;;
+*'FROM "ncly rows"'* | *.safe_mode*) printf '[{"a":1},\n{"a":"x"}]\n';;
 *) exit 8;;
 esac
 `

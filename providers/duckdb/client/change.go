@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -206,6 +207,16 @@ func (c Client) Import(ctx context.Context, call provider.Call, r Import) (Impor
 	res := Imported{Database: r.DB, Table: r.Table}
 	if err := r.check(); err != nil {
 		return res, err
+	}
+	if r.Format == "csv" {
+		switch skip, err := c.skip(ctx, call, r.Input); {
+		case err != nil:
+			return res, err
+		case skip != nil && skip.Quote:
+			return res, fail(CodeImportInvalid, "import_quote", r.Input)
+		case skip != nil:
+			return res, fail(CodeImportInvalid, "import_skips", strconv.Itoa(skip.Lines))
+		}
 	}
 	if _, err := os.Stat(r.DB); errors.Is(err, fs.ErrNotExist) {
 		res.CreatedTable, res.CreatedDatabase = true, true

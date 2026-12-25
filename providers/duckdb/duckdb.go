@@ -61,7 +61,7 @@ func read(work job) provider.Handler {
 			return failure(call, err)
 		}
 		show(call, res)
-		return contract.Outcome{Data: res}
+		return contract.Outcome{Data: res, Warnings: warnings(call, res)}
 	}
 }
 
@@ -112,8 +112,28 @@ func write(work job) provider.Handler {
 			return failure(call, err)
 		}
 		provider.PrintLine(call, call.Printer.T(text, fields{"Path": provider.Display(shown)}))
-		return contract.Outcome{Data: answer}
+		return contract.Outcome{Data: answer, Warnings: warnings(call, res)}
 	}
+}
+
+// warnings names each CSV file that duckdb does not read whole.
+func warnings(call provider.Call, res any) []contract.Problem {
+	var skips []client.Skip
+	switch r := res.(type) {
+	case client.Rows:
+		skips = r.Skips
+	case client.Exported:
+		skips = r.Skips
+	}
+	var found []contract.Problem
+	for _, s := range skips {
+		reason := "csv_skipped"
+		if s.Quote {
+			reason = "csv_quote"
+		}
+		found = append(found, provider.Fail(call, client.CodeCSVSkipped, "duckdb.warning."+reason, "duckdb.hint."+reason, fields{"Path": provider.Display(s.Path), "Lines": s.Lines}).Errors...)
+	}
+	return found
 }
 
 func object(value any) (map[string]json.RawMessage, error) {
