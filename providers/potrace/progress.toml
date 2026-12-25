@@ -10,8 +10,10 @@ flags = ["-s", "-o"]
 class = "command"
 wave = 1
 command = "potrace trace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.16"
+evidence = "providers/potrace/live.json:28"
 
 [[jobs]]
 id = "pages"
@@ -20,8 +22,10 @@ flags = ["-b", "pdfpage", "-o"]
 class = "command"
 wave = 1
 command = "potrace pages"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.16"
+evidence = "providers/potrace/live.json:1417"
 
 [[jobs]]
 id = "smooth"
@@ -30,8 +34,10 @@ flags = ["-g", "-o"]
 class = "command"
 wave = 1
 command = "potrace smooth"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.16"
+evidence = "providers/potrace/live.json:1784"
 
 [[jobs]]
 id = "show-help"
