@@ -98,8 +98,8 @@
      ],
      "Expected": {
       "Fields": {
-       "file_count": 5,
-       "tag_count": 2
+       "file_count": 7,
+       "tag_count": 3
       }
      }
     },
@@ -118,8 +118,8 @@
      ],
      "Expected": {
       "Fields": {
-       "file_count": 1,
-       "tag_count": 1
+       "file_count": 2,
+       "tag_count": 2
       }
      }
     },
