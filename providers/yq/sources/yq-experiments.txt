@@ -1,0 +1,392 @@
+## identity
+
+$ yq --version
+exit: 0
+stdout:
+yq (https://github.com/mikefarah/yq/) version v4.54.1
+
+## damaged inputs
+
+$ yq -o=json . bad.yaml
+exit: 1
+stderr:
+Error: bad file 'bad.yaml': go-yaml load error in parser (while parsing a flow sequence) at L1.C4-L2.C1: did not find expected ',' or ']'
+
+$ yq -o=json . bad.json
+exit: 1
+stderr:
+Error: bad file 'bad.json': json: object of object unexpected end of JSON input
+
+$ yq -o=json . bad.toml
+exit: 1
+stderr:
+Error: bad file 'bad.toml': unexpected character U+000A at start of value
+
+$ yq -o=json . bad.hcl
+exit: 1
+stderr:
+Error: hcl parse error: input.hcl:1,6-6: Missing expression; Expected the start of an expression, but found the end of the file.
+
+$ yq -o=json . short.csv
+exit: 1
+stderr:
+Error: bad file 'short.csv': record on line 2: wrong number of fields
+
+$ yq -o=json . bad.xml
+exit: 0
+stdout:
+null
+
+$ yq -o=json . mismatch.xml
+exit: 0
+stdout:
+{
+  "a": {
+    "b": "1"
+  }
+}
+
+$ yq -o=json . latin.json
+exit: 0
+stdout:
+{
+  "a": "\ufffd"
+}
+
+$ yq --xml-strict-mode -o=json . bad.xml
+exit: 0
+stdout:
+null
+
+## numbers
+
+$ yq -o=json -I0 . big.json
+exit: 0
+stdout:
+{"a":9007199254740992}
+
+$ yq -o=json . big.yaml
+exit: 1
+stderr:
+Error: json: error calling MarshalJSON for type *yqlib.CandidateNode: json: error calling MarshalJSON for type *yqlib.CandidateNode: strconv.ParseInt: parsing "12345678901234567890": value out of range
+
+## expressions
+
+$ yq '.a[' a.yaml
+exit: 1
+stderr:
+Error: bad expression, could not find matching `]`
+
+$ yq '.name | foo' a.yaml
+exit: 1
+stderr:
+Error: 1:9: lexer: invalid input text "foo"
+
+$ yq '.a ==' a.yaml
+exit: 1
+stderr:
+Error: '==' expects 2 args but there is 1
+
+$ yq select a.yaml
+exit: 1
+stderr:
+Error: 'select' expects 1 arg but received none
+
+$ yq '.name + {}' a.yaml
+exit: 1
+stderr:
+Error: !!map () cannot be added to a !!str (name)
+
+$ yq 'error("boom")' a.yaml
+exit: 1
+stderr:
+Error: boom
+
+$ yq .zz a.yaml
+exit: 0
+stdout:
+null
+
+## blocked operators
+
+$ yq --security-disable-env-ops 'env(HOME)' a.yaml
+exit: 1
+stderr:
+Error: env operations have been disabled
+
+$ yq --security-disable-file-ops 'load("b.yaml")' a.yaml
+exit: 1
+stderr:
+Error: file operations have been disabled
+
+$ yq 'system("id")' a.yaml
+exit: 1
+stderr:
+Error: system operations are disabled, use --security-enable-system-operator to enable
+
+## exit status
+
+$ yq -e .zz a.yaml
+exit: 1
+stdout:
+null
+stderr:
+Error: no matches found
+
+$ yq -e '.items[].n == 2' a.yaml
+exit: 0
+stdout:
+false
+true
+
+$ yq -e '.items[] | select(.n > 9)' a.yaml
+exit: 1
+stderr:
+Error: no matches found
+
+$ yq -e '.a[' a.yaml
+exit: 1
+stderr:
+Error: bad expression, could not find matching `]`
+
+## formats
+
+$ yq -o=csv . a.yaml
+exit: 1
+stderr:
+Error: csv encoding only works for arrays, got: !!map
+
+$ yq -o=xml .items a.yaml
+exit: 1
+stderr:
+Error: cannot encode !!seq to XML - only maps can be encoded
+
+$ yq -o=xml . a.yaml
+exit: 0
+stdout:
+<!-- top -->
+<name>Ada</name>
+<items>
+  <n>1</n>
+</items>
+<items>
+  <n>2<!-- two --></n>
+</items>
+
+$ yq -o=toml .items a.yaml
+exit: 1
+stderr:
+Error: TOML encoder expects a mapping at the root level
+
+$ yq -o=toml .name a.yaml
+exit: 0
+stdout:
+Ada
+
+$ yq -o=ini .items a.yaml
+exit: 1
+stderr:
+Error: INI encoder supports only MappingNode at the root level, got 1
+
+$ yq -o=base64 . a.yaml
+exit: 1
+stderr:
+Error: cannot encode !!map as base64, can only operate on strings
+
+$ yq -o=lua . date.yaml
+exit: 1
+stderr:
+Error: lua encoder NYI -- !!timestamp
+
+$ yq -o=hcl . a.yaml
+exit: 0
+stdout:
+name = Ada
+items = [{
+  n = 1
+  }, {
+  n = 2
+}]
+
+$ yq -o=toml . multi.yaml
+exit: 0
+stdout:
+a = 1
+a = 2
+
+## lost values
+
+$ yq -o=ini . nested.yaml
+exit: 0
+stdout:
+s = Ada
+n = null
+
+[m]
+
+$ yq -o=toml . nested.yaml
+exit: 0
+stdout:
+s = "Ada"
+
+[m.k]
+v = 1
+
+$ yq -o=csv . rows.yaml
+exit: 0
+stdout:
+a
+1
+2
+
+## nul output
+
+$ yq -0 . multi.yaml
+exit: 0
+stdout:
+a: 1\0---
+a: 2\0
+
+$ yq -0 -r=false .a block.yaml
+exit: 0
+stdout:
+|
+  x\0
+
+$ yq -0 -o=csv . rows.yaml
+exit: 0
+stdout:
+\0
+
+$ yq -0 -o=xml . one.xml
+exit: 0
+stdout:
+\0
+
+## merge anchors
+
+$ yq -o=json -I0 . merge.yaml
+exit: 0
+stdout:
+{"b":{"x":1},"c":{"x":1}}
+stderr:
+time=2026-12-25T17:23:42.570Z level=WARN msg="--yaml-fix-merge-anchor-to-spec is false; causing merge anchors to override the existing values which isn't to the yaml spec. This flag will default to true in late 2025."
+
+$ yq --yaml-fix-merge-anchor-to-spec -o=json -I0 . merge.yaml
+exit: 0
+stdout:
+{"b":{"x":1},"c":{"x":9}}
+
+## several files
+
+$ yq eval-all 'select(fileIndex == 0) * select(fileIndex == 1)' a.yaml b.yaml
+exit: 0
+stdout:
+# top
+name: Bob
+items:
+  - n: 1
+  - n: 2 # two
+extra: true
+
+$ yq . big.json b.yaml
+exit: 1
+stdout:
+{
+  "a": 9007199254740992
+}
+stderr:
+Error: bad file 'b.yaml': json: invalid character a as null
+
+## front matter
+
+$ yq --front-matter=extract . page.md
+exit: 0
+stdout:
+---
+title: T
+
+$ yq --front-matter=process '.a = 1' page.md
+exit: 0
+stdout:
+---
+title: T
+a: 1
+---
+# Body
+---
+end
+
+$ yq --front-matter=process '.a = 1' body.md
+exit: 0
+stdout:
+# Body only
+a: 1
+
+$ yq --front-matter=process '{"z": 1}' page.md
+exit: 0
+stdout:
+z: 1
+---
+# Body
+---
+end
+
+## nodes
+
+$ yq --debug-node-info '.a, .b' node.yaml
+exit: 0
+stdout:
+kind: ScalarNode
+anchor: x
+tag: '!!int'
+lineComment: '# line'
+value: "1"
+line: 1
+column: 4
+
+kind: AliasNode
+value: x
+line: 2
+column: 4
+
+
+## xml names
+
+$ yq -o=json -I0 . doc.xml
+exit: 0
+stdout:
+{"+p_xml":"version=\"1.0\"","+directive":"DOCTYPE r","r":{"+content":"t","+@x":"1"}}
+
+## split
+
+$ yq -s '"parts/same"' . multi.yaml
+exit: 0
+
+$ yq -s '"parts/x/" + .a' . multi.yaml
+exit: 0
+
+$ yq -o=csv -s '"parts/list"' . rows.yaml
+exit: 0
+
+## in place
+
+$ yq -i '.name = "Z"' b.yaml
+exit: 0
+
+$ yq -i 'select(false)' b.yaml
+exit: 0
+
+$ yq -i '.a[' a.yaml
+exit: 1
+stderr:
+Error: bad expression, could not find matching `]`
+
+## files after the runs
+
+b.yaml: ''
+parts/list.yml: 'a\n1\n2\n'
+parts/same.yml: '---\na: 2\n'
+parts/x/1.yml: 'a: 1\n'
+parts/x/2.yml: '---\na: 2\n'
+tmp/<temporary file>: 0 bytes, mode 0o644

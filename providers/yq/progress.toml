@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "d51eb24279ed8d09c735d50b726fe2817e0690e43effde6e3e2f647f06b725aa"
+
+[[jobs]]
+id = "query"
+source = "eval"
+flags = []
+class = "command"
+wave = 1
+command = "yq query"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "combine"
+source = "eval-all"
+flags = []
+class = "command"
+wave = 1
+command = "yq combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "transform"
+source = "eval"
+flags = ["--output-format"]
+class = "command"
+wave = 1
+command = "yq transform"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "edit"
+source = "eval"
+flags = ["--inplace"]
+class = "command"
+wave = 1
+command = "yq edit"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "build"
+source = "eval"
+flags = ["--null-input"]
+class = "command"
+wave = 1
+command = "yq build"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "text"
+source = "eval"
+flags = ["--unwrapScalar"]
+class = "command"
+wave = 1
+command = "yq text"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "split"
+source = "eval"
+flags = ["--split-exp"]
+class = "command"
+wave = 1
+command = "yq split"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check"
+source = "eval"
+flags = ["--exit-status"]
+class = "command"
+wave = 1
+command = "yq check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "inspect"
+source = "eval"
+flags = ["--debug-node-info"]
+class = "command"
+wave = 1
+command = "yq inspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "front-matter-query"
+source = "eval"
+flags = ["--front-matter=extract"]
+class = "command"
+wave = 1
+command = "yq front-matter query"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "front-matter-transform"
+source = "eval"
+flags = ["--front-matter=process"]
+class = "command"
+wave = 1
+command = "yq front-matter transform"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-completion"
+source = "completion"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "yq"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

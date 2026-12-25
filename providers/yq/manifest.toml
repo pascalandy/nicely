@@ -1,0 +1,529 @@
+format_version = 1
+contract_version = 1
+domain = "yq"
+
+[programs.yq]
+version = "4.54.1"
+install = { brew = ["brew", "install", "yq"], pacman = ["sudo", "pacman", "-S", "go-yq"] }
+
+[[errors]]
+code = "YQ_FILE_NOT_FOUND"
+exit = 2
+commands = ["yq query", "yq transform", "yq edit", "yq text", "yq combine", "yq split", "yq check", "yq inspect", "yq front-matter query", "yq front-matter transform"]
+
+[[errors]]
+code = "YQ_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "YQ_INVALID_INPUT"
+exit = 2
+commands = ["yq query", "yq transform", "yq edit", "yq text", "yq combine", "yq split", "yq check", "yq inspect", "yq front-matter query", "yq front-matter transform"]
+
+[[errors]]
+code = "YQ_INVALID_EXPRESSION"
+exit = 2
+
+[[errors]]
+code = "YQ_EXPRESSION_FAILED"
+exit = 2
+
+[[errors]]
+code = "YQ_UNSUPPORTED_OUTPUT"
+exit = 2
+commands = ["yq query", "yq transform", "yq edit", "yq text", "yq build", "yq combine", "yq split", "yq check", "yq front-matter query", "yq front-matter transform"]
+
+[[errors]]
+code = "YQ_EMPTY_OUTPUT"
+exit = 2
+commands = ["yq transform", "yq edit", "yq text", "yq build", "yq combine", "yq split"]
+
+[[errors]]
+code = "YQ_OUTPUT_CONFLICT"
+exit = 1
+commands = ["yq transform", "yq edit", "yq text", "yq build", "yq combine", "yq split", "yq front-matter transform"]
+modes = ["run"]
+
+[[commands]]
+path = "yq"
+summary = "yq.summary"
+examples = ["ncly yq query .name config.yaml", "ncly yq transform . config.yaml config.json --dry-run", "ncly yq edit '.port = 8080' config.yaml --force"]
+
+[[commands]]
+path = "yq front-matter"
+summary = "yq.command.front_matter"
+examples = ["ncly yq front-matter query .title page.md", "ncly yq front-matter transform '.draft = false' page.md published.md --dry-run"]
+
+[[commands]]
+path = "yq query"
+summary = "yq.command.query"
+examples = [
+  "ncly yq query .services config.yaml",
+  "ncly yq query '.[] | select(.age > 30)' people.csv --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, variadic = true, summary = "yq.arg.inputs" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "yq transform"
+summary = "yq.command.transform"
+examples = [
+  "ncly yq transform . config.yaml config.json --dry-run",
+  "ncly yq transform .items data.xml items.csv --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.input" },
+  { name = "output", required = true, summary = "yq.arg.output" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+  { name = "to", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri", "shell"], summary = "yq.flag.to" },
+  { name = "indent", value = "number", type = "integer", summary = "yq.flag.indent" },
+  { name = "pretty", summary = "yq.flag.pretty" },
+  { name = "compact-sequence", summary = "yq.flag.compact_sequence" },
+  { name = "csv-separator", value = "character", summary = "yq.flag.csv_separator" },
+  { name = "xml-attribute-prefix", value = "text", summary = "yq.flag.xml_attribute_prefix" },
+  { name = "xml-content-name", value = "text", summary = "yq.flag.xml_content_name" },
+  { name = "xml-skip-directives", summary = "yq.flag.xml_skip_directives" },
+  { name = "xml-skip-instructions", summary = "yq.flag.xml_skip_instructions" },
+  { name = "properties-separator", value = "text", summary = "yq.flag.properties_separator" },
+  { name = "properties-brackets", summary = "yq.flag.properties_brackets" },
+  { name = "lua-unquoted", summary = "yq.flag.lua_unquoted" },
+  { name = "lua-globals", summary = "yq.flag.lua_globals" },
+  { name = "ini-keep-quotes", summary = "yq.flag.ini_keep_quotes" },
+  { name = "shell-separator", value = "text", summary = "yq.flag.shell_separator" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "count", "complete"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq edit"
+summary = "yq.command.edit"
+examples = [
+  "ncly yq edit '.version = \"2.0\"' config.yaml --force --dry-run",
+  "ncly yq edit 'del(.debug)' config.toml --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "file", required = true, summary = "yq.arg.file" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+  { name = "indent", value = "number", type = "integer", summary = "yq.flag.indent" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "count", "complete", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "count", "complete", "changed", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+changed = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq text"
+summary = "yq.command.text"
+examples = [
+  "ncly yq text '.users[].name' config.yaml names.txt --dry-run",
+  "ncly yq text '.files[]' config.yaml files.bin --nul --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.input" },
+  { name = "output", required = true, summary = "yq.arg.output" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+  { name = "nul", summary = "yq.flag.nul" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "count", "complete"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq build"
+summary = "yq.command.build"
+examples = [
+  "ncly yq build '{\"name\": \"Ada\", \"port\": 8080}' config.yaml --dry-run",
+  "ncly yq build '.server.port = 8080' config.toml --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "output", required = true, summary = "yq.arg.output" },
+]
+flags = [
+  { name = "to", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri", "shell"], summary = "yq.flag.to" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "count", "complete"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq combine"
+summary = "yq.command.combine"
+examples = [
+  "ncly yq combine '. as $item ireduce ({}; . * $item)' merged.yaml base.yaml local.yaml --dry-run",
+  "ncly yq combine '[.]' all.json one.yaml two.yaml --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "output", required = true, summary = "yq.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "yq.arg.combine_inputs" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+  { name = "to", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri", "shell"], summary = "yq.flag.to" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "output", "bytes_written", "count", "complete"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "inputs", "output", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+inputs = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq split"
+summary = "yq.command.split"
+examples = [
+  "ncly yq split . manifests.yaml parts --name .metadata.name --dry-run",
+  "ncly yq split '.users[]' data.json users --name .id --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.input" },
+  { name = "folder", required = true, summary = "yq.arg.folder" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+  { name = "to", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "shell"], summary = "yq.flag.split_to" },
+  { name = "name", value = "expression", summary = "yq.flag.name" },
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "folder", "outputs", "count", "complete"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+folder = { type = "string" }
+outputs = { type = "array", minItems = 1, items = { type = "object", required = ["path", "bytes_written"], properties = { path = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } } } }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "folder", "outputs", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+folder = { type = "string" }
+outputs = { type = "array", minItems = 1, items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "yq check"
+summary = "yq.command.check"
+examples = [
+  "ncly yq check .enabled config.yaml",
+  "ncly yq check '.services | has(\"web\")' compose.yaml --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passed", "count"]
+
+[commands.result.schema.properties]
+passed = { type = "boolean" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "yq inspect"
+summary = "yq.command.inspect"
+examples = [
+  "ncly yq inspect .services config.yaml",
+  "ncly yq inspect .port config.yaml --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.input" },
+]
+flags = [
+  { name = "from", value = "format", values = ["yaml", "kyaml", "json", "props", "csv", "tsv", "xml", "toml", "hcl", "lua", "ini", "base64", "base64url", "uri"], summary = "yq.flag.from" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["nodes", "count", "node_count"]
+
+[commands.result.schema.properties]
+nodes = { type = "array", items = { "$ref" = "#/$defs/node" } }
+count = { type = "integer", minimum = 0 }
+node_count = { type = "integer", minimum = 0 }
+
+[commands.result.schema."$defs".node]
+type = "object"
+required = ["kind", "value", "line", "column"]
+
+[commands.result.schema."$defs".node.properties]
+kind = { type = "string" }
+tag = { type = "string" }
+value = { type = "string" }
+style = { type = "string" }
+anchor = { type = "string" }
+head_comment = { type = "string" }
+line_comment = { type = "string" }
+foot_comment = { type = "string" }
+line = { type = "integer", minimum = 0 }
+column = { type = "integer", minimum = 0 }
+content = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "yq front-matter query"
+summary = "yq.command.front_matter_query"
+examples = [
+  "ncly yq front-matter query .title page.md",
+  "ncly yq front-matter query '.tags[]' page.md --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.page" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["values", "count"]
+
+[commands.result.schema.properties]
+values = { type = "array" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "yq front-matter transform"
+summary = "yq.command.front_matter_transform"
+examples = [
+  "ncly yq front-matter transform '.draft = false' page.md published.md --dry-run",
+  "ncly yq front-matter transform '.tags += [\"news\"]' page.md tagged.md --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["yq"] }
+args = [
+  { name = "expression", required = true, summary = "yq.arg.expression" },
+  { name = "input", required = true, summary = "yq.arg.page" },
+  { name = "output", required = true, summary = "yq.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "yq.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written", "count", "complete"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "count", "complete", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+count = { type = "integer", minimum = 1 }
+complete = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

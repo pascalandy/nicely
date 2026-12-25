@@ -1,0 +1,113 @@
+# Intake record for yq 4.54.1 of mikefarah/yq.
+# Facts come from the saved help and from experiments on /usr/bin/yq.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the executable is yq of mikefarah/yq, and its probe prints 'version v4.54.1'. Homebrew names it yq. Arch names it go-yq, and its package yq holds another program. It needs no account and no network."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "identity"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: eval runs an expression per document and is the default command, and eval-all runs it once over all documents. Flags select the other results: --output-format, --inplace, --null-input, --unwrapScalar, --split-exp, --exit-status, --debug-node-info, and --front-matter with extract or process."
+source = "sources/yq-help.txt"
+revision = "yq 4.54.1"
+read = "Available Commands, Flags, and the examples of eval and eval-all"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 on success, and 1 for every failure. Only stderr tells the cause, so the client maps its text: 'bad file' and 'hcl parse error' for an input, 'bad expression', 'lexer: invalid input text' and 'expects ... args' for an expression, 'cannot encode' and the messages of the encoders for an output. Each other line that starts with 'Error: ' is a failure of the expression on the data."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "damaged inputs, expressions, formats"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on inputs: yq exits 0 for a cut or mismatched XML file, also with --xml-strict-mode, for invalid UTF-8 in JSON, and for a JSON integer that a 64-bit float rounds. The client reads the input first and refuses each one."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "damaged inputs, and numbers"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on outputs: INI drops a map inside a section, TOML drops null, and CSV drops each key that the first row lacks. yq writes a lone text or several documents to TOML as a damaged file, and several XML roots, all with exit 0. The client reads each output again, compares it with the results, reports a lost value in complete, and refuses a damaged file."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "formats, and lost values"
+
+[[facts]]
+kind = "sourced"
+statement = "-0 ends each result with a NUL character, so a cut result is visible. It drops the last line break of a result, and gives no CSV and no XML content. The client uses it only for YAML, JSON, and plain text."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "nul output"
+
+[[facts]]
+kind = "sourced"
+statement = "A split replaces the first of two files with one name, makes folders for a slash in a name, and gives .yml to CSV, all with exit 0. The client numbers each private file, replaces each slash, and refuses a repeated name before it publishes."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "split, and files after the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "In place, yq empties a file whose expression gives no result, and leaves a temporary file with mode 0644 in TMPDIR after a failure. The client edits a private copy, refuses an empty result, and sets TMPDIR to its private folder."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "in place, and files after the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Without a front matter, --front-matter=process reads the whole text as YAML. An expression that makes a new map drops the opening --- line. The client refuses both."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "front matter"
+
+[[facts]]
+kind = "sourced"
+statement = "By default, a YAML merge key overrides a local key, against the YAML specification, with a warning. The client always passes --yaml-fix-merge-anchor-to-spec."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "merge anchors"
+
+[[facts]]
+kind = "sourced"
+statement = "All files of one call are read in the format of the first one, so the client refuses a mix of formats."
+source = "sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "several files"
+
+[[facts]]
+kind = "sourced"
+statement = "Active content: an expression can read the environment and other files, and can start a program with --security-enable-system-operator. The client disables both reads, and never passes the system flag."
+source = "sources/yq-help.txt and sources/yq-experiments.txt"
+revision = "yq 4.54.1"
+read = "the --security flags, and blocked operators"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: these flags stay unexposed. --from-file, --split-exp-file and --expression only change how an expression arrives. --colors, --no-colors and --verbose tune a terminal. The client sets --no-doc, --string-interpolation and --header-preprocess itself or keeps their defaults. --csv-auto-parse, --tsv-auto-parse, --lua-prefix, --lua-suffix, --xml-directive-name, --xml-proc-inst-prefix, --xml-keep-namespace, --xml-raw-token and --xml-strict-mode are low-level tuning of one format. combine writes a new file, so the --inplace example of eval-all has no command."
+source = "sources/yq-help.txt"
+revision = "yq 4.54.1"
+read = "Flags, and the examples of eval-all"
+
+[[facts]]
+kind = "inference"
+statement = "A YAML file that was cut at the end of a line is still valid YAML, so neither yq nor the provider can detect it. The skill states this limit."
+
+[[facts]]
+kind = "inference"
+statement = "Gaps create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit, and partial-batch do not apply to a local expression without network."
+
+[[experiments]]
+command = "each run of sources/yq-experiments.txt, in a new folder with its own HOME and TMPDIR"
+result = "Every command, exit, stdout, and stderr is saved in that file"
+
+[[experiments]]
+command = "yq -r=false -o=props '.items' <file with the text x y>"
+result = "exit 0 with quotes inside the value, so the client passes -r=false only for YAML and JSON"
+
+[[experiments]]
+command = "yq -o=json . <properties file with the keys 0.n and 1.n>"
+result = "exit 0 and a map with the keys 0 and 1, so a list at the root of a properties file gives complete false"

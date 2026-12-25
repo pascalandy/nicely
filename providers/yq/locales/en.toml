@@ -1,0 +1,327 @@
+# English catalog for ncly yq.
+
+["yq.summary"]
+description = "One-line summary of the yq provider"
+other = "Query, change, convert, and check YAML, TOML, XML, CSV, INI, and other local data files"
+
+["yq.command.front_matter"]
+description = "Summary of yq front matter"
+other = "Read or change the YAML front matter of a text file"
+
+["yq.command.query"]
+description = "Summary of yq query"
+other = "Return each value that an expression gives for one or more files"
+
+["yq.command.transform"]
+description = "Summary of yq transform"
+other = "Convert a file to another format, or write a changed copy"
+
+["yq.command.edit"]
+description = "Summary of yq edit"
+other = "Change a file in place"
+
+["yq.command.text"]
+description = "Summary of yq text"
+other = "Write the texts that an expression gives to a plain text file, without quotes"
+
+["yq.command.build"]
+description = "Summary of yq build"
+other = "Create a file from an expression, without an input file"
+
+["yq.command.combine"]
+description = "Summary of yq combine"
+other = "Merge several files into one, with one expression over all their documents"
+
+["yq.command.split"]
+description = "Summary of yq split"
+other = "Write each result of an expression to its own file"
+
+["yq.command.check"]
+description = "Summary of yq check"
+other = "Tell if an expression gives at least one result that is neither false nor null"
+
+["yq.command.inspect"]
+description = "Summary of yq inspect"
+other = "Show the type, style, comments, line, and column of each result"
+
+["yq.command.front_matter_query"]
+description = "Summary of yq front matter query"
+other = "Return each value that an expression gives for the front matter of a text file"
+
+["yq.command.front_matter_transform"]
+description = "Summary of yq front matter transform"
+other = "Write a copy of a text file with a changed front matter and the same body"
+
+["yq.arg.expression"]
+description = "Summary of the argument expression"
+other = "Expression in the yq language, such as .items[].name"
+
+["yq.arg.input"]
+description = "Summary of the argument input"
+other = "Path to one local data file"
+
+["yq.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Paths to one or more local data files of one format, read in order"
+
+["yq.arg.combine_inputs"]
+description = "Summary of the argument combine_inputs"
+other = "Paths to the local data files of one format, in the order of the merge"
+
+["yq.arg.file"]
+description = "Summary of the argument file"
+other = "Path to the local data file to change"
+
+["yq.arg.page"]
+description = "Summary of the argument page"
+other = "Path to one local text file that starts with a front matter between --- lines"
+
+["yq.arg.output"]
+description = "Summary of the argument output"
+other = "Path for the new or replaced local output file"
+
+["yq.arg.folder"]
+description = "Summary of the argument folder"
+other = "Path to the existing folder for the new files"
+
+["yq.flag.from"]
+description = "Summary of --from"
+other = "Format of the input. Without it, the file extension gives the format"
+
+["yq.flag.to"]
+description = "Summary of --to"
+other = "Format of the output. Without it, the file extension gives the format"
+
+["yq.flag.split_to"]
+description = "Summary of --split-to"
+other = "Format of the new files. Without it, they keep the format of the input"
+
+["yq.flag.indent"]
+description = "Summary of --indent"
+other = "Number of spaces per level, from 0 to 16. JSON and XML take one line with 0"
+
+["yq.flag.pretty"]
+description = "Summary of --pretty"
+other = "Write YAML in the usual block style, whatever the style of the input"
+
+["yq.flag.compact_sequence"]
+description = "Summary of --compact-sequence"
+other = "Write the dash of a YAML list at the level of its key"
+
+["yq.flag.csv_separator"]
+description = "Summary of --csv-separator"
+other = "Character between two CSV columns, instead of a comma"
+
+["yq.flag.xml_attribute_prefix"]
+description = "Summary of --xml-attribute-prefix"
+other = "Text before the name of each XML attribute, instead of +@"
+
+["yq.flag.xml_content_name"]
+description = "Summary of --xml-content-name"
+other = "Name for the text of an XML element that has attributes, instead of +content"
+
+["yq.flag.xml_skip_directives"]
+description = "Summary of --xml-skip-directives"
+other = "Leave out XML directives, such as DOCTYPE"
+
+["yq.flag.xml_skip_instructions"]
+description = "Summary of --xml-skip-instructions"
+other = "Leave out XML processing instructions, such as the XML declaration"
+
+["yq.flag.properties_separator"]
+description = "Summary of --properties-separator"
+other = "Text between a key and its value in properties, such as ':'"
+
+["yq.flag.properties_brackets"]
+description = "Summary of --properties-brackets"
+other = "Write list positions in properties as [0] instead of .0"
+
+["yq.flag.lua_unquoted"]
+description = "Summary of --lua-unquoted"
+other = "Write Lua keys without quotes"
+
+["yq.flag.lua_globals"]
+description = "Summary of --lua-globals"
+other = "Write the top keys as Lua global variables"
+
+["yq.flag.ini_keep_quotes"]
+description = "Summary of --ini-keep-quotes"
+other = "Keep the quotes around INI values"
+
+["yq.flag.shell_separator"]
+description = "Summary of --shell-separator"
+other = "Letters, digits, or underscores between the parts of a shell variable name"
+
+["yq.flag.nul"]
+description = "Summary of --nul"
+other = "End each text with a NUL character instead of a line break"
+
+["yq.flag.name"]
+description = "Summary of --name"
+other = "Expression that gives the file name of each result, such as .id. Without it, the names are 0, 1, 2, and so on"
+
+["yq.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing file without prompting"
+
+["yq.text.no_value"]
+description = "Human output when an expression gives no value"
+other = "The expression gave no value."
+
+["yq.text.write_done"]
+description = "Human output after writing a file"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["yq.text.write_dry_run"]
+description = "Human output of a dry run that writes nothing"
+other = "Planned output {{.Output}}. The expression ran without an error."
+
+["yq.text.incomplete"]
+description = "Human output when the format of an output lost values. Output is a path"
+other = "Some values are not in {{.Output}}, because its format cannot hold them."
+
+["yq.text.split_done"]
+description = "Human output after a split"
+one = "Wrote {{.Count}} file in {{.Output}}."
+other = "Wrote {{.Count}} files in {{.Output}}."
+
+["yq.text.split_dry_run"]
+description = "Human output of the dry run of a split"
+one = "Planned {{.Count}} file in {{.Output}}."
+other = "Planned {{.Count}} files in {{.Output}}."
+
+["yq.text.check_true"]
+description = "Human output when a check passes"
+other = "The check passed."
+
+["yq.text.check_false"]
+description = "Human output when a check does not pass"
+other = "The check did not pass."
+
+["yq.text.node"]
+description = "Human output for one node. Kind is a word of yq, such as MappingNode, and Tag a YAML type"
+other = "{{.Kind}} {{.Tag}}, line {{.Line}}, column {{.Column}}."
+
+["yq.error.file_not_found"]
+description = "Error for a missing file"
+other = "File not found: {{.Path}}."
+
+["yq.hint.file_not_found"]
+description = "Hint for a missing file"
+other = "Check the path and pass an existing regular file."
+
+["yq.error.permission_denied"]
+description = "Error for a path without access"
+other = "Permission denied for {{.Path}}."
+
+["yq.hint.permission_denied"]
+description = "Hint for a path without access"
+other = "Check the file and folder permissions before you retry."
+
+["yq.error.invalid_input"]
+description = "Error for a file that cannot be read whole. Detail comes from yq or the provider, in English"
+other = "Cannot read all of {{.Path}}: {{.Detail}}."
+
+["yq.hint.invalid_input"]
+description = "Hint for a file that cannot be read whole"
+other = "Supply a complete UTF-8 file, and name its format with --from when the extension differs."
+
+["yq.error.invalid_expression"]
+description = "Error for an expression that yq cannot parse, or a blocked operator. Detail comes from yq"
+other = "Invalid yq expression: {{.Detail}}."
+
+["yq.hint.invalid_expression"]
+description = "Hint for an expression that yq cannot parse, or a blocked operator"
+other = "Correct the expression. The operators env, load, and system are not available."
+
+["yq.error.expression_failed"]
+description = "Error for an expression that stops on the data. Detail comes from yq"
+other = "The expression failed on the data: {{.Detail}}."
+
+["yq.hint.expression_failed"]
+description = "Hint for an expression that stops on the data"
+other = "Compare the expression with the types of the data, for example with the expression type."
+
+["yq.error.unsupported_output"]
+description = "Error for a result that the output format cannot hold. Detail comes from yq or the provider"
+other = "The output format cannot hold the result: {{.Detail}}."
+
+["yq.hint.unsupported_output"]
+description = "Hint for a result that the output format cannot hold"
+other = "Choose another output format, or change the expression so that its result fits."
+
+["yq.error.empty_output"]
+description = "Error for an expression without a result to write"
+other = "The expression gave no result, so no file can be written."
+
+["yq.hint.empty_output"]
+description = "Hint for an expression without a result to write"
+other = "Change the expression so that it gives at least one result."
+
+["yq.error.output_conflict"]
+description = "Error for a destination that changed during the run"
+other = "Destination {{.Path}} changed during the run."
+
+["yq.hint.output_conflict"]
+description = "Hint for a destination that changed during the run"
+other = "Inspect the destination and retry when no other writer is active."
+
+["yq.error.runtime"]
+description = "Error for an unexpected failure"
+other = "yq failed to complete the operation."
+
+["yq.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the expression, the input files, and the free disk space."
+
+["yq.error.usage"]
+description = "Error for an invalid argument or flag value"
+other = "Invalid value: {{.Detail}}."
+
+["yq.hint.input"]
+description = "Hint for an invalid value: input"
+other = "Pass an existing regular local file."
+
+["yq.hint.output"]
+description = "Hint for an invalid value: output"
+other = "Pass a file path in an existing folder that differs from every input."
+
+["yq.hint.folder"]
+description = "Hint for an invalid value: folder"
+other = "Pass an existing folder."
+
+["yq.hint.from"]
+description = "Hint for an invalid value: from"
+other = "The extension names no known format. Pass --from."
+
+["yq.hint.to"]
+description = "Hint for an invalid value: to"
+other = "The extension names no known format. Pass --to."
+
+["yq.hint.same_format"]
+description = "Hint for an invalid value: same format"
+other = "Pass files of one format, or pass --from when they share one."
+
+["yq.hint.option_format"]
+description = "Hint for an invalid value: option format"
+other = "Neither the input nor the output has the format of this flag. Remove the flag."
+
+["yq.hint.csv_separator"]
+description = "Hint for an invalid value: csv separator"
+other = "Pass one character that is neither a quote nor a control character."
+
+["yq.hint.properties_separator"]
+description = "Hint for an invalid value: properties separator"
+other = "Pass an equals sign or a colon, with optional spaces around it."
+
+["yq.hint.shell_separator"]
+description = "Hint for an invalid value: shell separator"
+other = "Pass only ASCII letters, digits, and underscores."
+
+["yq.hint.indent"]
+description = "Hint for an invalid value: indent"
+other = "Pass a number from 0 to 16."
+
+["yq.hint.split_format"]
+description = "Hint for an invalid value: split format"
+other = "Pass --to with a format that holds a map or a list, such as yaml or json."

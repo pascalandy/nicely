@@ -1,0 +1,1919 @@
+{
+  "Fixtures": {
+    "config.yaml": "IyB0b3AKbmFtZTogQWRhCnBvcnQ6IDgwODAKaXRlbXM6CiAgLSBuOiAxCiAgICBzOiB4IHkKICAtIG46IDIgIyB0d28KICAgIHM6ICIzIgo=",
+    "local.yaml": "cG9ydDogOTA5MApkZWJ1ZzogdHJ1ZQo=",
+    "plain.txt": "YTogMQo=",
+    "other.txt": "YjogMgo=",
+    "docs.yaml": "aWQ6IG9uZQotLS0KaWQ6IHR3bwo=",
+    "same.yaml": "aWQ6IG9uZQotLS0KaWQ6IG9uZQo=",
+    "flow.yaml": "Yjoge2M6IDF9CmE6ICd4Jwo=",
+    "doc.xml": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjwhRE9DVFlQRSByPgo8ciB4PSIxIj50PC9yPgo=",
+    "cut.xml": "PGE+PGI+MTwvYj4=",
+    "bad.yaml": "YTogWzEK",
+    "quoted.ini": "W3NdCmEgPSAicSIK",
+    "big.json": "eyJhIjo5MDA3MTk5MjU0NzQwOTkzfQo=",
+    "latin.json": "eyJhIjoi6SJ9Cg==",
+    "nested.yaml": "czogQWRhCm06CiAgazoKICAgIHY6IDEK",
+    "rows.yaml": "LSBhOiAxCi0gYTogMgogIGI6IDMK",
+    "people.csv": "bmFtZTthZ2UKQWRhOzM2CkJvYjs0MQo=",
+    "page.md": "LS0tCnRpdGxlOiBUCmRyYWZ0OiB0cnVlCi0tLQojIEJvZHkKLS0tCmVuZA==",
+    "body.md": "IyBCb2R5IG9ubHkK",
+    "kept.yaml": "a2VwdDogMQo=",
+    "one.yaml": "a2VwdDogMgo="
+  },
+  "Cases": [
+    {
+      "ID": "yq",
+      "Assertions": [
+        {
+          "Job": "query",
+          "ID": "query",
+          "Args": [
+            "query",
+            ".items[]",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-from",
+          "Args": [
+            "query",
+            ".a",
+            "plain.txt",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-files",
+          "Args": [
+            "query",
+            ".",
+            "config.yaml",
+            "docs.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-invalid-input",
+          "Args": [
+            "query",
+            ".",
+            "bad.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-cut-xml",
+          "Args": [
+            "query",
+            ".",
+            "cut.xml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-not-utf8",
+          "Args": [
+            "query",
+            ".",
+            "latin.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-rounded-number",
+          "Args": [
+            "query",
+            ".",
+            "big.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-invalid-expression",
+          "Args": [
+            "query",
+            ".a[",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-blocked-env",
+          "Args": [
+            "query",
+            "env(HOME)",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-blocked-load",
+          "Args": [
+            "query",
+            "load(\"local.yaml\")",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-expression-failed",
+          "Args": [
+            "query",
+            ".name + {}",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EXPRESSION_FAILED"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-missing-file",
+          "Args": [
+            "query",
+            ".",
+            "nope.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-unknown-format",
+          "Args": [
+            "query",
+            ".",
+            "plain.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020226e616d65223a2022416461222c0a202022706f7274223a20383038"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-from",
+          "Args": [
+            "transform",
+            ".",
+            "plain.txt",
+            "out.json",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b0a20202261223a20310a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-to",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out",
+            "--to",
+            "toml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022416461220a706f7274203d20383038300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-indent",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.json",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b226e616d65223a22416461222c22706f7274223a383038302c226974656d73"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-pretty",
+          "Args": [
+            "transform",
+            ".",
+            "flow.yaml",
+            "out.yaml",
+            "--pretty",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": true,
+                "Prefix": "623a0a2020633a20310a613a20780a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-compact-sequence",
+          "Args": [
+            "transform",
+            "{\"l\": .items}",
+            "config.yaml",
+            "out.yaml",
+            "--compact-sequence",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": true,
+                "Prefix": "6c3a0a2d206e3a20310a2020733a207820790a2d206e3a203220232074776f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-csv-separator",
+          "Args": [
+            "transform",
+            ".",
+            "people.csv",
+            "out.json",
+            "--csv-separator",
+            ";",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b7b226e616d65223a22416461222c22616765223a33367d2c7b226e616d6522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-xml-attribute-prefix",
+          "Args": [
+            "transform",
+            ".r",
+            "doc.xml",
+            "out.json",
+            "--xml-attribute-prefix",
+            "@",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b222b636f6e74656e74223a2274222c224078223a2231227d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-xml-content-name",
+          "Args": [
+            "transform",
+            ".r",
+            "doc.xml",
+            "out.json",
+            "--xml-content-name",
+            "text",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b2274657874223a2274222c222b4078223a2231227d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-xml-skip-directives",
+          "Args": [
+            "transform",
+            ".",
+            "doc.xml",
+            "out.json",
+            "--xml-skip-directives",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b222b705f786d6c223a2276657273696f6e3d5c22312e305c22222c2272223a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-xml-skip-instructions",
+          "Args": [
+            "transform",
+            ".",
+            "doc.xml",
+            "out.json",
+            "--xml-skip-instructions",
+            "--indent",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "7b222b646972656374697665223a22444f43545950452072222c2272223a7b22"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-properties-separator",
+          "Args": [
+            "transform",
+            ".items[0]",
+            "config.yaml",
+            "out.properties",
+            "--properties-separator",
+            ": ",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.properties": {
+                "Exists": true,
+                "Prefix": "6e3a20310a733a207820790a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-properties-brackets",
+          "Args": [
+            "transform",
+            "{\"l\": .items}",
+            "config.yaml",
+            "out.properties",
+            "--properties-brackets",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.properties": {
+                "Exists": true,
+                "Prefix": "6c5b305d2e6e203d20310a6c5b305d2e73203d207820790a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-lua-unquoted",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.lua",
+            "--lua-unquoted",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.lua": {
+                "Exists": true,
+                "Prefix": "72657475726e207b0a096e616d65203d2022416461223b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-lua-globals",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.lua",
+            "--lua-globals",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.lua": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022416461223b0a706f7274203d20383038303b0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-ini-keep-quotes",
+          "Args": [
+            "transform",
+            ".",
+            "quoted.ini",
+            "out.ini",
+            "--ini-keep-quotes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.ini": {
+                "Exists": true,
+                "Prefix": "5b735d0a61203d202271220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-shell-separator",
+          "Args": [
+            "transform",
+            ".m",
+            "nested.yaml",
+            "out.sh",
+            "--shell-separator",
+            "__",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.sh": {
+                "Exists": true,
+                "Prefix": "6b5f5f763d310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-xml",
+          "Args": [
+            "transform",
+            "{\"r\": .}",
+            "config.yaml",
+            "out.xml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.xml": {
+                "Exists": true,
+                "Prefix": "3c723e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-csv",
+          "Args": [
+            "transform",
+            ".items",
+            "config.yaml",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "6e2c730a312c7820790a322c330a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-hcl",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.hcl",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "out.hcl": {
+                "Exists": true,
+                "Prefix": "6e616d65203d2022416461220a706f7274203d20383038300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-incomplete-csv",
+          "Args": [
+            "transform",
+            ".",
+            "rows.yaml",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": false
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "610a310a320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-incomplete-ini",
+          "Args": [
+            "transform",
+            ".",
+            "nested.yaml",
+            "out.ini",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": false
+            },
+            "Files": {
+              "out.ini": {
+                "Exists": true,
+                "Prefix": "73203d204164610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-dry-run",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "complete": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-force",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "kept.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true
+            },
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Prefix": "2320746f700a6e616d653a204164610a706f72743a20383038300a6974656d73"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-occupied",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "kept.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-unsupported",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-several-results",
+          "Args": [
+            "transform",
+            ".",
+            "docs.yaml",
+            "out.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-empty",
+          "Args": [
+            "transform",
+            "select(false)",
+            "config.yaml",
+            "out.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EMPTY_OUTPUT",
+            "Files": {
+              "out.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-same-path",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "config.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "transform",
+          "ID": "transform-other-option",
+          "Args": [
+            "transform",
+            ".",
+            "config.yaml",
+            "out.json",
+            "--csv-separator",
+            ";",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine",
+          "Args": [
+            "combine",
+            ". as $item ireduce ({}; . * $item)",
+            "out.yaml",
+            "config.yaml",
+            "local.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "complete": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": true,
+                "Prefix": "2320746f700a6e616d653a204164610a706f72743a20393039300a6974656d73"
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-from",
+          "Args": [
+            "combine",
+            "[.]",
+            "out.json",
+            "plain.txt",
+            "other.txt",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a20207b0a202020202261223a20310a20207d2c0a20207b0a202020202262"
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-to",
+          "Args": [
+            "combine",
+            "[.[]]",
+            "out",
+            "local.yaml",
+            "kept.yaml",
+            "--to",
+            "json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "5b0a2020393039302c0a2020747275652c0a2020310a5d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-dry-run",
+          "Args": [
+            "combine",
+            ". as $item ireduce ({}; . * $item)",
+            "out.yaml",
+            "config.yaml",
+            "local.yaml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-mixed-formats",
+          "Args": [
+            "combine",
+            ". as $item ireduce ({}; . * $item)",
+            "out.yaml",
+            "config.yaml",
+            "quoted.ini",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "combine",
+          "ID": "combine-occupied",
+          "Args": [
+            "combine",
+            ". as $item ireduce ({}; . * $item)",
+            "kept.yaml",
+            "config.yaml",
+            "local.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit",
+          "Args": [
+            "edit",
+            ".name = \"Bob\"",
+            "config.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true,
+              "complete": true
+            },
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Prefix": "2320746f700a6e616d653a20426f620a706f72743a20383038300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-from",
+          "Args": [
+            "edit",
+            ".a = 2",
+            "plain.txt",
+            "--from",
+            "yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "plain.txt": {
+                "Exists": true,
+                "Prefix": "613a20320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-indent",
+          "Args": [
+            "edit",
+            "del(.name, .port)",
+            "config.yaml",
+            "--indent",
+            "4",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Prefix": "2320746f700a6974656d733a0a202020202d206e3a20310a202020202020733a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-unchanged",
+          "Args": [
+            "edit",
+            ".",
+            "local.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": false
+            },
+            "Files": {
+              "local.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-dry-run",
+          "Args": [
+            "edit",
+            ".name = \"Bob\"",
+            "config.yaml",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true,
+              "changed": true
+            },
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-confirmation",
+          "Args": [
+            "edit",
+            ".name = \"Bob\"",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-empty",
+          "Args": [
+            "edit",
+            "select(false)",
+            "config.yaml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EMPTY_OUTPUT",
+            "Files": {
+              "config.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-rounded-number",
+          "Args": [
+            "edit",
+            ".b = 1",
+            "big.json",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT",
+            "Files": {
+              "big.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build",
+          "Args": [
+            "build",
+            ".server.port = 8080",
+            "out.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "complete": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": true,
+                "Prefix": "7365727665723a0a2020706f72743a20383038300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-to",
+          "Args": [
+            "build",
+            "{\"a\": \"b\"}",
+            "out",
+            "--to",
+            "json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b0a20202261223a202262220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-dry-run",
+          "Args": [
+            "build",
+            "{\"a\": 1}",
+            "out.yaml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-occupied",
+          "Args": [
+            "build",
+            "{\"a\": 1}",
+            "kept.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            ".items[].s",
+            "config.yaml",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "bytes_written": 6
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "7820790a330a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-nul",
+          "Args": [
+            "text",
+            ".items[].s",
+            "config.yaml",
+            "out.txt",
+            "--nul",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "bytes_written": 6
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "782079003300"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-from",
+          "Args": [
+            "text",
+            ".a",
+            "plain.txt",
+            "out.txt",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-dry-run",
+          "Args": [
+            "text",
+            ".name",
+            "config.yaml",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-map",
+          "Args": [
+            "text",
+            ".",
+            "config.yaml",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_UNSUPPORTED_OUTPUT",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-occupied",
+          "Args": [
+            "text",
+            ".name",
+            "config.yaml",
+            "kept.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "complete": true
+            },
+            "Files": {
+              "0.yaml": {
+                "Exists": true,
+                "Prefix": "69643a206f6e650a"
+              },
+              "1.yaml": {
+                "Exists": true,
+                "Prefix": "69643a2074776f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-name",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--name",
+            ".id + \"-doc\"",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "one-doc.yaml": {
+                "Exists": true,
+                "Prefix": "69643a206f6e650a"
+              },
+              "two-doc.yaml": {
+                "Exists": true,
+                "Prefix": "69643a2074776f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-to",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--to",
+            "json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "0.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020226964223a20226f6e65220a7d0a"
+              },
+              "1.json": {
+                "Exists": true,
+                "Prefix": "7b0a2020226964223a202274776f220a7d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-from",
+          "Args": [
+            "split",
+            ".",
+            "plain.txt",
+            ".",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "0.yaml": {
+                "Exists": true,
+                "Prefix": "613a20310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-dry-run",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "count": 2,
+              "overwrite": false
+            },
+            "Files": {
+              "0.yaml": {
+                "Exists": false
+              },
+              "1.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-same-name",
+          "Args": [
+            "split",
+            ".",
+            "same.yaml",
+            ".",
+            "--name",
+            ".id",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EXPRESSION_FAILED",
+            "Files": {
+              "one.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-slash",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--name",
+            "\"a/\" + .id",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EXPRESSION_FAILED"
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-occupied",
+          "Args": [
+            "split",
+            ".",
+            "docs.yaml",
+            ".",
+            "--name",
+            ".id",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "one.yaml": {
+                "Exists": true,
+                "Same": true
+              },
+              "two.yaml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            ".port == 8080",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-false",
+          "Args": [
+            "check",
+            ".zz",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": false,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-no-result",
+          "Args": [
+            "check",
+            ".items[] | select(.n > 9)",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": false,
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-from",
+          "Args": [
+            "check",
+            ".a",
+            "plain.txt",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-invalid-expression",
+          "Args": [
+            "check",
+            ".a[",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_EXPRESSION"
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect",
+          "Args": [
+            "inspect",
+            ".items",
+            "config.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "node_count": 11
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-from",
+          "Args": [
+            "inspect",
+            ".",
+            "plain.txt",
+            "--from",
+            "yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "node_count": 3
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-invalid-input",
+          "Args": [
+            "inspect",
+            ".",
+            "bad.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "front-matter-query",
+          "ID": "front-matter-query",
+          "Args": [
+            "front-matter",
+            "query",
+            ".title, .draft",
+            "page.md",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "front-matter-query",
+          "ID": "front-matter-query-none",
+          "Args": [
+            "front-matter",
+            "query",
+            ".",
+            "body.md",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "front-matter-transform",
+          "ID": "front-matter-transform",
+          "Args": [
+            "front-matter",
+            "transform",
+            ".draft = false",
+            "page.md",
+            "out.md",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "complete": true,
+              "bytes_written": 44
+            },
+            "Files": {
+              "out.md": {
+                "Exists": true,
+                "Prefix": "2d2d2d0a7469746c653a20540a64726166743a2066616c73650a2d2d2d0a2320"
+              }
+            }
+          }
+        },
+        {
+          "Job": "front-matter-transform",
+          "ID": "front-matter-transform-dry-run",
+          "Args": [
+            "front-matter",
+            "transform",
+            ".draft = false",
+            "page.md",
+            "out.md",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "front-matter-transform",
+          "ID": "front-matter-transform-none",
+          "Args": [
+            "front-matter",
+            "transform",
+            ".a = 1",
+            "body.md",
+            "out.md",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_INVALID_INPUT",
+            "Files": {
+              "out.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "front-matter-transform",
+          "ID": "front-matter-transform-replaced",
+          "Args": [
+            "front-matter",
+            "transform",
+            "{\"z\": 1}",
+            "page.md",
+            "out.md",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "YQ_EXPRESSION_FAILED",
+            "Files": {
+              "out.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "front-matter-transform",
+          "ID": "front-matter-transform-occupied",
+          "Args": [
+            "front-matter",
+            "transform",
+            ".a = 1",
+            "page.md",
+            "kept.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.yaml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

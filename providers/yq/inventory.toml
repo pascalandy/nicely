@@ -1,0 +1,597 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "yq"
+executable = "yq"
+public_name = "yq"
+version = "4.54.1"
+
+[[sources]]
+id = "yq-help"
+kind = "help"
+revision = "4.54.1"
+location = "sources/yq-help.txt"
+sha256 = "3a1ce38b5d78c5ca51cb2aa6843ef479d07ba39f26a7f735be65572effd9f3bb"
+items = [
+  "query",
+  "query-from",
+  "combine",
+  "combine-from",
+  "combine-to",
+  "transform",
+  "transform-from",
+  "transform-to",
+  "transform-indent",
+  "transform-pretty",
+  "transform-compact-sequence",
+  "transform-csv-separator",
+  "transform-xml-attribute-prefix",
+  "transform-xml-content-name",
+  "transform-xml-skip-directives",
+  "transform-xml-skip-instructions",
+  "transform-properties-separator",
+  "transform-properties-brackets",
+  "transform-lua-unquoted",
+  "transform-lua-globals",
+  "transform-ini-keep-quotes",
+  "transform-shell-separator",
+  "edit",
+  "edit-from",
+  "edit-indent",
+  "build",
+  "build-to",
+  "text",
+  "text-from",
+  "text-nul",
+  "split",
+  "split-from",
+  "split-to",
+  "split-name",
+  "check",
+  "check-from",
+  "inspect",
+  "inspect-from",
+  "front-matter-query",
+  "front-matter-transform",
+  "default-command",
+  "show-completion",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "yq-experiments"
+kind = "docs"
+revision = "4.54.1"
+location = "sources/yq-experiments.txt"
+sha256 = "d301c3cde9f788fa155f7ccd164d418205cf843938640b4ba9e3a9a5885b122d"
+items = [
+]
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "combine"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transform"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "front-matter-query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "front-matter-transform"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "query"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = []
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "query-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--input-format"]
+target = "parameter"
+job = "query"
+name = "from"
+assertion = "query-from"
+
+[[coverage]]
+id = "combine"
+source_id = "yq-help"
+kind = "operation"
+source = "eval-all"
+flags = []
+target = "result"
+job = "combine"
+
+[[coverage]]
+id = "combine-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval-all"
+flags = ["--input-format"]
+target = "parameter"
+job = "combine"
+name = "from"
+assertion = "combine-from"
+
+[[coverage]]
+id = "combine-to"
+source_id = "yq-help"
+kind = "flag"
+source = "eval-all"
+flags = ["--output-format"]
+target = "parameter"
+job = "combine"
+name = "to"
+assertion = "combine-to"
+
+[[coverage]]
+id = "transform"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--output-format"]
+target = "result"
+job = "transform"
+
+[[coverage]]
+id = "transform-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--input-format"]
+target = "parameter"
+job = "transform"
+name = "from"
+assertion = "transform-from"
+
+[[coverage]]
+id = "transform-to"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format"]
+target = "parameter"
+job = "transform"
+name = "to"
+assertion = "transform-to"
+
+[[coverage]]
+id = "transform-indent"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--indent"]
+target = "parameter"
+job = "transform"
+name = "indent"
+assertion = "transform-indent"
+
+[[coverage]]
+id = "transform-pretty"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--prettyPrint"]
+target = "parameter"
+job = "transform"
+name = "pretty"
+assertion = "transform-pretty"
+
+[[coverage]]
+id = "transform-compact-sequence"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--yaml-compact-seq-indent"]
+target = "parameter"
+job = "transform"
+name = "compact-sequence"
+assertion = "transform-compact-sequence"
+
+[[coverage]]
+id = "transform-csv-separator"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--csv-separator"]
+target = "parameter"
+job = "transform"
+name = "csv-separator"
+assertion = "transform-csv-separator"
+
+[[coverage]]
+id = "transform-xml-attribute-prefix"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--xml-attribute-prefix"]
+target = "parameter"
+job = "transform"
+name = "xml-attribute-prefix"
+assertion = "transform-xml-attribute-prefix"
+
+[[coverage]]
+id = "transform-xml-content-name"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--xml-content-name"]
+target = "parameter"
+job = "transform"
+name = "xml-content-name"
+assertion = "transform-xml-content-name"
+
+[[coverage]]
+id = "transform-xml-skip-directives"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--xml-skip-directives"]
+target = "parameter"
+job = "transform"
+name = "xml-skip-directives"
+assertion = "transform-xml-skip-directives"
+
+[[coverage]]
+id = "transform-xml-skip-instructions"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--xml-skip-proc-inst"]
+target = "parameter"
+job = "transform"
+name = "xml-skip-instructions"
+assertion = "transform-xml-skip-instructions"
+
+[[coverage]]
+id = "transform-properties-separator"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--properties-separator"]
+target = "parameter"
+job = "transform"
+name = "properties-separator"
+assertion = "transform-properties-separator"
+
+[[coverage]]
+id = "transform-properties-brackets"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--properties-array-brackets"]
+target = "parameter"
+job = "transform"
+name = "properties-brackets"
+assertion = "transform-properties-brackets"
+
+[[coverage]]
+id = "transform-lua-unquoted"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--lua-unquoted"]
+target = "parameter"
+job = "transform"
+name = "lua-unquoted"
+assertion = "transform-lua-unquoted"
+
+[[coverage]]
+id = "transform-lua-globals"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--lua-globals"]
+target = "parameter"
+job = "transform"
+name = "lua-globals"
+assertion = "transform-lua-globals"
+
+[[coverage]]
+id = "transform-ini-keep-quotes"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--ini-preserve-quotes"]
+target = "parameter"
+job = "transform"
+name = "ini-keep-quotes"
+assertion = "transform-ini-keep-quotes"
+
+[[coverage]]
+id = "transform-shell-separator"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--output-format", "--shell-key-separator"]
+target = "parameter"
+job = "transform"
+name = "shell-separator"
+assertion = "transform-shell-separator"
+
+[[coverage]]
+id = "edit"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--inplace"]
+target = "result"
+job = "edit"
+
+[[coverage]]
+id = "edit-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--inplace", "--input-format"]
+target = "parameter"
+job = "edit"
+name = "from"
+assertion = "edit-from"
+
+[[coverage]]
+id = "edit-indent"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--inplace", "--indent"]
+target = "parameter"
+job = "edit"
+name = "indent"
+assertion = "edit-indent"
+
+[[coverage]]
+id = "build"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--null-input"]
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "build-to"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--null-input", "--output-format"]
+target = "parameter"
+job = "build"
+name = "to"
+assertion = "build-to"
+
+[[coverage]]
+id = "text"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--unwrapScalar"]
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "text-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--unwrapScalar", "--input-format"]
+target = "parameter"
+job = "text"
+name = "from"
+assertion = "text-from"
+
+[[coverage]]
+id = "text-nul"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--unwrapScalar", "--nul-output"]
+target = "parameter"
+job = "text"
+name = "nul"
+assertion = "text-nul"
+
+[[coverage]]
+id = "split"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--split-exp"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "split-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--split-exp", "--input-format"]
+target = "parameter"
+job = "split"
+name = "from"
+assertion = "split-from"
+
+[[coverage]]
+id = "split-to"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--split-exp", "--output-format"]
+target = "parameter"
+job = "split"
+name = "to"
+assertion = "split-to"
+
+[[coverage]]
+id = "split-name"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--split-exp"]
+target = "parameter"
+job = "split"
+name = "name"
+assertion = "split-name"
+
+[[coverage]]
+id = "check"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--exit-status"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "check-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--exit-status", "--input-format"]
+target = "parameter"
+job = "check"
+name = "from"
+assertion = "check-from"
+
+[[coverage]]
+id = "inspect"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--debug-node-info"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-from"
+source_id = "yq-help"
+kind = "flag"
+source = "eval"
+flags = ["--debug-node-info", "--input-format"]
+target = "parameter"
+job = "inspect"
+name = "from"
+assertion = "inspect-from"
+
+[[coverage]]
+id = "front-matter-query"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--front-matter=extract"]
+target = "result"
+job = "front-matter-query"
+
+[[coverage]]
+id = "front-matter-transform"
+source_id = "yq-help"
+kind = "operation"
+source = "eval"
+flags = ["--front-matter=process"]
+target = "result"
+job = "front-matter-transform"
+
+[[coverage]]
+id = "default-command"
+source_id = "yq-help"
+kind = "operation"
+source = "yq"
+flags = []
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "show-completion"
+source_id = "yq-help"
+kind = "operation"
+source = "completion"
+flags = []
+target = "exclusion"
+job = "show-completion"
+
+[[coverage]]
+id = "show-help"
+source_id = "yq-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "yq-help"
+kind = "operation"
+source = "yq"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6a97ac064ac6111755f0d3b819bb7f200a9cac5e634df756256c134f91bcc0de"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["query", "combine", "transform", "edit", "build", "text", "split", "check", "inspect", "front-matter-query", "front-matter-transform"]
