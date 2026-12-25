@@ -2402,6 +2402,7 @@ kind = "cli"
 collections = ["web"]
 evidence = "brew 23,882 (#581)"
 status = "candidate"
+access = "open"
 
 [tool.httrack.install.macos]
 with = "brew"
@@ -2416,6 +2417,7 @@ kind = "cli"
 collections = ["web"]
 evidence = "brew 2,622"
 status = "candidate"
+access = "open"
 
 [tool.monolith.install.macos]
 with = "brew"
@@ -2427,15 +2429,26 @@ command = "sudo pacman -S monolith"
 
 [tool.single-file-cli]
 kind = "cli"
+executable = "single-file"
 collections = ["web"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.single-file-cli.install.macos]
+with = "npm"
+command = "npm install -g single-file-cli"
+
+[tool.single-file-cli.install.linux]
+with = "npm"
+command = "npm install -g single-file-cli"
 
 [tool.gallery-dl]
 kind = "cli"
 collections = ["web"]
 evidence = "brew 35,936 (#441)"
 status = "candidate"
+access = "open"
 
 [tool.gallery-dl.install.macos]
 with = "brew"
@@ -2450,30 +2463,60 @@ kind = "cli"
 collections = ["web"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.shot-scraper.install.macos]
+with = "uv"
+command = "uv tool install shot-scraper"
+
+[tool.shot-scraper.install.linux]
+with = "uv"
+command = "uv tool install shot-scraper"
 
 [tool."chromium headless"]
 kind = "cli"
+executable = "chromium"
 collections = ["web"]
 evidence = "unverified; menu: HTML to PDF (iLovePDF, Smallpdf)"
 status = "candidate"
+access = "open"
+
+[tool."chromium headless".install.linux]
+with = "pacman"
+command = "sudo pacman -S chromium"
 
 [tool.trafilatura]
 kind = "cli"
 collections = ["web"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.trafilatura.install.macos]
+with = "brew"
+command = "brew install trafilatura"
+
+[tool.trafilatura.install.linux]
+with = "uv"
+command = "uv tool install trafilatura"
 
 [tool.sfeed]
 kind = "cli"
 collections = ["web"]
 evidence = "list"
 status = "candidate"
+access = "open"
 
 [tool.ddgr]
 kind = "cli"
 collections = ["web"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.ddgr.install.macos]
+with = "brew"
+command = "brew install ddgr"
 
 [tool.ddgr.install.linux]
 with = "pacman"
@@ -2484,12 +2527,27 @@ kind = "cli"
 collections = ["web"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.waybackpy.install.macos]
+with = "brew"
+command = "brew install waybackpy"
+
+[tool.waybackpy.install.linux]
+with = "uv"
+command = "uv tool install waybackpy"
 
 [tool.transmission-cli]
 kind = "cli"
+executable = "transmission-remote"
 collections = ["web"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.transmission-cli.install.macos]
+with = "brew"
+command = "brew install transmission-cli"
 
 [tool.transmission-cli.install.linux]
 with = "pacman"
@@ -2528,7 +2586,7 @@ kind = "api"
 collections = ["web"]
 evidence = "used"
 status = "candidate"
-access = "account"
+access = "open"
 
 [tool.Exa]
 kind = "api"
@@ -2551,22 +2609,41 @@ kind = "cli"
 collections = ["browser"]
 evidence = "unverified; raycast 631,945 (Google Chrome)"
 status = "candidate"
+access = "open"
+
+[tool.chrome-cli.install.macos]
+with = "brew"
+command = "brew install chrome-cli"
 
 [tool.agent-browser]
 kind = "cli"
 collections = ["browser"]
 evidence = "brew 52,583 (#342)"
 status = "candidate"
+access = "open"
 
 [tool.agent-browser.install.macos]
 with = "brew"
 command = "brew install agent-browser"
+
+[tool.agent-browser.install.linux]
+with = "npm"
+command = "npm install -g agent-browser"
 
 [tool.buku]
 kind = "cli"
 collections = ["browser"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.buku.install.macos]
+with = "brew"
+command = "brew install buku"
+
+[tool.buku.install.linux]
+with = "uv"
+command = "uv tool install buku"
 
 [tool.Raindrop]
 kind = "api"
@@ -2580,6 +2657,7 @@ kind = "os"
 collections = ["browser"]
 evidence = "raycast 64,675 (Safari Search)"
 status = "candidate"
+access = "open"
 
 [collection.weather]
 label = "Weather"
@@ -2595,6 +2673,15 @@ kind = "cli"
 collections = ["weather"]
 evidence = "list"
 status = "candidate"
+access = "open"
+
+[tool.wego.install.macos]
+with = "brew"
+command = "brew install wego"
+
+[tool.wego.install.linux]
+with = "go"
+command = "go install github.com/schachmat/wego@latest"
 
 [tool."wttr.in"]
 kind = "api"
@@ -2622,6 +2709,15 @@ kind = "cli"
 collections = ["map"]
 evidence = "brew 82,394 (#227)"
 status = "candidate"
+access = "paid"
+
+[tool.goplaces.install.macos]
+with = "brew"
+command = "brew install openclaw/tap/goplaces"
+
+[tool.goplaces.install.linux]
+with = "go"
+command = "go install github.com/steipete/goplaces/cmd/goplaces@latest"
 
 [tool.gpsbabel]
 kind = "cli"
@@ -2673,6 +2769,7 @@ kind = "os"
 collections = ["map"]
 evidence = "raycast 19,979 (Apple Maps Search)"
 status = "candidate"
+access = "open"
 
 [collection.security]
 label = "Security"
@@ -2891,6 +2988,7 @@ kind = "cli"
 collections = ["network"]
 evidence = "brew 15,287; raycast 199,802 (Speedtest)"
 status = "candidate"
+access = "open"
 
 [tool.speedtest-cli.install.macos]
 with = "brew"
@@ -2916,9 +3014,11 @@ command = "sudo pacman -S tailscale"
 
 [tool.wireguard-tools]
 kind = "cli"
+executable = "wg"
 collections = ["network"]
 evidence = "brew 35,110 (#448)"
 status = "candidate"
+access = "open"
 
 [tool.wireguard-tools.install.macos]
 with = "brew"
@@ -2933,6 +3033,7 @@ kind = "cli"
 collections = ["network"]
 evidence = "brew 47,359 (#367)"
 status = "candidate"
+access = "open"
 
 [tool.openvpn.install.macos]
 with = "brew"
@@ -2947,6 +3048,11 @@ kind = "cli"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.wakeonlan.install.macos]
+with = "brew"
+command = "brew install wakeonlan"
 
 [tool.wakeonlan.install.linux]
 with = "pacman"
@@ -2957,6 +3063,7 @@ kind = "cli"
 collections = ["network"]
 evidence = "brew 267,648 (#80)"
 status = "candidate"
+access = "open"
 
 [tool.nmap.install.macos]
 with = "brew"
@@ -2971,6 +3078,11 @@ kind = "cli"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool.arp-scan.install.macos]
+with = "brew"
+command = "brew install arp-scan"
 
 [tool.arp-scan.install.linux]
 with = "pacman"
@@ -2981,6 +3093,7 @@ kind = "api"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "account"
 
 [tool.Pi-hole]
 kind = "api"
@@ -3015,12 +3128,22 @@ kind = "os"
 collections = ["network"]
 evidence = "unverified"
 status = "candidate"
+access = "open"
+
+[tool."networksetup and nmcli".install.linux]
+with = "pacman"
+command = "sudo pacman -S networkmanager"
 
 [tool."dig and whois"]
 kind = "os"
 collections = ["network"]
 evidence = "raycast 16,275 (Flush DNS)"
 status = "candidate"
+access = "open"
+
+[tool."dig and whois".install.linux]
+with = "pacman"
+command = "sudo pacman -S bind whois"
 
 [collection.install]
 label = "Install"
