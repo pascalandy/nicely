@@ -149,6 +149,9 @@ func (c Client) choose(ctx context.Context, s scratch, from Source) (selected, e
 	}
 	// A preset can also come from the data folder of the user, so it gets the same checks as a config.
 	clean, err := c.shape(ctx, s, root)
+	if err == nil && from.facts && !givesFact(root) {
+		err = configError("config_no_fact")
+	}
 	if err != nil {
 		return selected{}, err
 	}

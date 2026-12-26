@@ -39,14 +39,16 @@ func (c Client) Show(ctx context.Context, from Source, timings bool) ([]Fact, er
 	if i := slices.IndexFunc(what.modules, isDrawing); i >= 0 {
 		return nil, &Error{Code: CodeModuleInvalid, Reason: "drawing_module", Value: what.modules[i]}
 	}
-	facts, err := c.facts(ctx, what.asFacts(), timings)
-	if err == nil && len(facts) == 0 {
-		err = configError("config_no_fact")
-	}
-	if err != nil {
-		return nil, err
-	}
-	return facts, nil
+	return c.facts(ctx, what.asFacts(), timings)
+}
+
+// givesFact reports whether a config names a module that has a form as data. Without a list, fastfetch takes its own.
+func givesFact(root map[string]any) bool {
+	list, given := root["modules"].([]any)
+	return !given || slices.ContainsFunc(list, func(module any) bool {
+		name, _ := typed(module)
+		return !isDrawing(name)
+	})
 }
 
 // asFacts gives each named module its form as a fact.
@@ -82,6 +84,9 @@ func (c Client) facts(ctx context.Context, what selected, timings bool) ([]Fact,
 	}
 	// A drawing has no form as data.
 	facts = slices.DeleteFunc(facts, func(f Fact) bool { return !f.Detected && isDrawing(f.Module) })
+	if len(facts) == 0 {
+		return nil, runtimeError()
+	}
 	if err := nothing(facts); err != nil {
 		return nil, err
 	}
