@@ -1,0 +1,1744 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gpsbabel"
+executable = "gpsbabel"
+public_name = "gpsbabel"
+version = "1.10.0"
+
+[[sources]]
+id = "gpsbabel-help"
+kind = "help"
+revision = "1.10.0"
+location = "sources/gpsbabel-help.txt"
+sha256 = "c321ab785a63e9f057d0ef6066b11d531d89a4100e108bd5d3074b784c6a2e78"
+items = ["convert-waypoints", "convert-tracks", "convert-routes", "convert-custom-style", "convert-shapefile", "split-text", "merge-files", "show-points", "tag-photo", "last-position", "list-formats", "list-filters", "filter-arc", "filter-bend", "filter-discard", "filter-duplicate", "filter-height", "filter-interpolate", "filter-nuketypes", "filter-polygon", "filter-position", "filter-radius", "filter-resample", "filter-reverse", "filter-simplify", "filter-sort", "filter-stack", "filter-swap", "filter-track", "filter-transform", "filter-validate", "device-download", "device-upload", "device-erase", "device-position", "show-help", "show-version", "batch-file", "short-names"]
+
+[[sources]]
+id = "gpsbabel-catalog"
+kind = "help"
+revision = "1.10.0"
+location = "sources/gpsbabel-catalog.txt"
+sha256 = "4ecc78d299cf09f72a538449f2dc29ee15066be9111dac218fc068b390570d27"
+items = ["input-option", "output-option", "photo-name", "photo-frame", "photo-offset", "output-style", "arc-file", "arc-rte", "arc-trk", "arc-distance", "arc-exclude", "arc-points", "arc-project", "bend-distance", "bend-minangle", "discard-hdop", "discard-vdop", "discard-hdopandvdop", "discard-sat", "discard-fixnone", "discard-fixunknown", "discard-elemin", "discard-elemax", "discard-matchname", "discard-matchdesc", "discard-matchcmt", "discard-matchicon", "duplicate-shortname", "duplicate-location", "duplicate-all", "duplicate-correct", "height-add", "height-wgs84tomsl", "interpolate-time", "interpolate-distance", "interpolate-route", "nuketypes-waypoints", "nuketypes-tracks", "nuketypes-routes", "polygon-file", "polygon-exclude", "position-distance", "position-all", "position-time", "radius-lat", "radius-lon", "radius-distance", "radius-exclude", "radius-nosort", "radius-maxcount", "radius-asroute", "resample-decimate", "resample-interpolate", "resample-average", "simplify-count", "simplify-error", "simplify-crosstrack", "simplify-length", "simplify-relative", "sort-description", "sort-gcid", "sort-shortname", "sort-time", "sort-rtedesc", "sort-rtename", "sort-rtenum", "sort-trkdesc", "sort-trkname", "sort-trknum", "stack-push", "stack-pop", "stack-swap", "stack-copy", "stack-append", "stack-discard", "stack-replace", "stack-depth", "track-move", "track-pack", "track-split", "track-sdistance", "track-merge", "track-name", "track-start", "track-stop", "track-title", "track-fix", "track-course", "track-speed", "track-seg2trk", "track-trk2seg", "track-segment", "track-faketime", "track-discard", "track-minimum-points", "transform-wpt", "transform-rte", "transform-trk", "transform-rptdigits", "transform-rptname", "transform-del", "transform-timeless", "validate-checkempty", "validate-debug"]
+
+[[sources]]
+id = "gpsbabel-manual"
+kind = "manual"
+revision = "1.10.0"
+location = "sources/gpsbabel-manual.txt"
+sha256 = "f8cf4497d6636cdc015e890daecfa2215ea3ca2fa2f5942cb638655aabeb6d0e"
+items = ["device-setup"]
+
+[[sources]]
+id = "gpsbabel-experiments"
+kind = "docs"
+revision = "1.10.0"
+location = "sources/gpsbabel-experiments.txt"
+sha256 = "235b71470e2ee2b44803a53a3c83455bfdfe9b0709e3b881050a87ea1e6ed415"
+items = []
+
+[[jobs]]
+id = "convert-waypoints"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-tracks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-routes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-custom-style"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-shapefile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-points"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tag-photo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "last-position"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-formats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-filters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-arc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-bend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-discard"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-duplicate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-height"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-interpolate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-nuketypes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-polygon"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-position"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-radius"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-resample"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-reverse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-simplify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-sort"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-stack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-swap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-track"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-transform"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filter-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "device-download"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "device-upload"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "device-erase"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "device-setup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "device-position"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "batch-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "convert-waypoints"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-w"]
+target = "result"
+job = "convert-waypoints"
+
+[[coverage]]
+id = "convert-tracks"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-t"]
+target = "result"
+job = "convert-tracks"
+
+[[coverage]]
+id = "convert-routes"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-r"]
+target = "result"
+job = "convert-routes"
+
+[[coverage]]
+id = "convert-custom-style"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "xcsv,style"]
+target = "result"
+job = "convert-custom-style"
+
+[[coverage]]
+id = "convert-shapefile"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-o", "shape"]
+target = "result"
+job = "convert-shapefile"
+
+[[coverage]]
+id = "split-text"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-o", "text,splitoutput"]
+target = "result"
+job = "split-text"
+
+[[coverage]]
+id = "merge-files"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-f", "-f"]
+target = "result"
+job = "merge-files"
+
+[[coverage]]
+id = "show-points"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "-f"]
+target = "result"
+job = "show-points"
+
+[[coverage]]
+id = "tag-photo"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-o", "exif"]
+target = "result"
+job = "tag-photo"
+
+[[coverage]]
+id = "last-position"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-T"]
+target = "result"
+job = "last-position"
+
+[[coverage]]
+id = "list-formats"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-h", "formats"]
+target = "result"
+job = "list-formats"
+
+[[coverage]]
+id = "list-filters"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-h", "filters"]
+target = "result"
+job = "list-filters"
+
+[[coverage]]
+id = "filter-arc"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "arc"]
+target = "result"
+job = "filter-arc"
+
+[[coverage]]
+id = "filter-bend"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "bend"]
+target = "result"
+job = "filter-bend"
+
+[[coverage]]
+id = "filter-discard"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "discard"]
+target = "result"
+job = "filter-discard"
+
+[[coverage]]
+id = "filter-duplicate"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "duplicate"]
+target = "result"
+job = "filter-duplicate"
+
+[[coverage]]
+id = "filter-height"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "height"]
+target = "result"
+job = "filter-height"
+
+[[coverage]]
+id = "filter-interpolate"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "interpolate"]
+target = "result"
+job = "filter-interpolate"
+
+[[coverage]]
+id = "filter-nuketypes"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "nuketypes"]
+target = "result"
+job = "filter-nuketypes"
+
+[[coverage]]
+id = "filter-polygon"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "polygon"]
+target = "result"
+job = "filter-polygon"
+
+[[coverage]]
+id = "filter-position"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "position"]
+target = "result"
+job = "filter-position"
+
+[[coverage]]
+id = "filter-radius"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "radius"]
+target = "result"
+job = "filter-radius"
+
+[[coverage]]
+id = "filter-resample"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "resample"]
+target = "result"
+job = "filter-resample"
+
+[[coverage]]
+id = "filter-reverse"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "reverse"]
+target = "result"
+job = "filter-reverse"
+
+[[coverage]]
+id = "filter-simplify"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "simplify"]
+target = "result"
+job = "filter-simplify"
+
+[[coverage]]
+id = "filter-sort"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "sort"]
+target = "result"
+job = "filter-sort"
+
+[[coverage]]
+id = "filter-stack"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "stack"]
+target = "result"
+job = "filter-stack"
+
+[[coverage]]
+id = "filter-swap"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "swap"]
+target = "result"
+job = "filter-swap"
+
+[[coverage]]
+id = "filter-track"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "track"]
+target = "result"
+job = "filter-track"
+
+[[coverage]]
+id = "filter-transform"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "transform"]
+target = "result"
+job = "filter-transform"
+
+[[coverage]]
+id = "filter-validate"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-x", "validate"]
+target = "result"
+job = "filter-validate"
+
+[[coverage]]
+id = "device-download"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "garmin,dg-100,dg-200,globalsat,m241,mtk,miniHomer,skytraq"]
+target = "result"
+job = "device-download"
+
+[[coverage]]
+id = "device-upload"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-o", "garmin,miniHomer"]
+target = "result"
+job = "device-upload"
+
+[[coverage]]
+id = "device-erase"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "erase,erase_only"]
+target = "result"
+job = "device-erase"
+
+[[coverage]]
+id = "device-setup"
+source_id = "gpsbabel-manual"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "log_enable,configlog,targetlocation,resettime,power_off"]
+target = "result"
+job = "device-setup"
+
+[[coverage]]
+id = "device-position"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-i", "get_posn"]
+target = "result"
+job = "device-position"
+
+[[coverage]]
+id = "show-help"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "batch-file"
+source_id = "gpsbabel-help"
+kind = "operation"
+source = "gpsbabel"
+flags = ["-b"]
+target = "exclusion"
+job = "batch-file"
+
+[[coverage]]
+id = "short-names"
+source_id = "gpsbabel-help"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-s"]
+target = "parameter"
+job = "convert-waypoints"
+name = "short-names"
+assertion = "short-names"
+
+[[coverage]]
+id = "input-option"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-i", "format,option"]
+target = "parameter"
+job = "convert-waypoints"
+name = "input-option"
+assertion = "input-option"
+
+[[coverage]]
+id = "output-option"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-o", "format,option"]
+target = "parameter"
+job = "convert-waypoints"
+name = "output-option"
+assertion = "output-option"
+
+[[coverage]]
+id = "photo-name"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-o", "exif,name"]
+target = "parameter"
+job = "tag-photo"
+name = "name"
+assertion = "photo-name"
+
+[[coverage]]
+id = "photo-frame"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-o", "exif,frame"]
+target = "parameter"
+job = "tag-photo"
+name = "frame"
+assertion = "photo-frame"
+
+[[coverage]]
+id = "photo-offset"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-o", "exif,offset"]
+target = "parameter"
+job = "tag-photo"
+name = "offset"
+assertion = "photo-offset"
+
+[[coverage]]
+id = "output-style"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-o", "xcsv,style"]
+target = "parameter"
+job = "convert-custom-style"
+name = "to-style"
+assertion = "output-style"
+
+[[coverage]]
+id = "arc-file"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,file"]
+target = "parameter"
+job = "filter-arc"
+name = "file"
+assertion = "arc-file"
+
+[[coverage]]
+id = "arc-rte"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,rte"]
+target = "parameter"
+job = "filter-arc"
+name = "rte"
+assertion = "arc-rte"
+
+[[coverage]]
+id = "arc-trk"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,trk"]
+target = "parameter"
+job = "filter-arc"
+name = "trk"
+assertion = "arc-trk"
+
+[[coverage]]
+id = "arc-distance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,distance"]
+target = "parameter"
+job = "filter-arc"
+name = "distance"
+assertion = "arc-distance"
+
+[[coverage]]
+id = "arc-exclude"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,exclude"]
+target = "parameter"
+job = "filter-arc"
+name = "exclude"
+assertion = "arc-exclude"
+
+[[coverage]]
+id = "arc-points"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,points"]
+target = "parameter"
+job = "filter-arc"
+name = "points"
+assertion = "arc-points"
+
+[[coverage]]
+id = "arc-project"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "arc,project"]
+target = "parameter"
+job = "filter-arc"
+name = "project"
+assertion = "arc-project"
+
+[[coverage]]
+id = "bend-distance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "bend,distance"]
+target = "parameter"
+job = "filter-bend"
+name = "distance"
+assertion = "bend-distance"
+
+[[coverage]]
+id = "bend-minangle"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "bend,minangle"]
+target = "parameter"
+job = "filter-bend"
+name = "minangle"
+assertion = "bend-minangle"
+
+[[coverage]]
+id = "discard-hdop"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,hdop"]
+target = "parameter"
+job = "filter-discard"
+name = "hdop"
+assertion = "discard-hdop"
+
+[[coverage]]
+id = "discard-vdop"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,vdop"]
+target = "parameter"
+job = "filter-discard"
+name = "vdop"
+assertion = "discard-vdop"
+
+[[coverage]]
+id = "discard-hdopandvdop"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,hdopandvdop"]
+target = "parameter"
+job = "filter-discard"
+name = "hdopandvdop"
+assertion = "discard-hdopandvdop"
+
+[[coverage]]
+id = "discard-sat"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,sat"]
+target = "parameter"
+job = "filter-discard"
+name = "sat"
+assertion = "discard-sat"
+
+[[coverage]]
+id = "discard-fixnone"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,fixnone"]
+target = "parameter"
+job = "filter-discard"
+name = "fixnone"
+assertion = "discard-fixnone"
+
+[[coverage]]
+id = "discard-fixunknown"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,fixunknown"]
+target = "parameter"
+job = "filter-discard"
+name = "fixunknown"
+assertion = "discard-fixunknown"
+
+[[coverage]]
+id = "discard-elemin"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,elemin"]
+target = "parameter"
+job = "filter-discard"
+name = "elemin"
+assertion = "discard-elemin"
+
+[[coverage]]
+id = "discard-elemax"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,elemax"]
+target = "parameter"
+job = "filter-discard"
+name = "elemax"
+assertion = "discard-elemax"
+
+[[coverage]]
+id = "discard-matchname"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,matchname"]
+target = "parameter"
+job = "filter-discard"
+name = "matchname"
+assertion = "discard-matchname"
+
+[[coverage]]
+id = "discard-matchdesc"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,matchdesc"]
+target = "parameter"
+job = "filter-discard"
+name = "matchdesc"
+assertion = "discard-matchdesc"
+
+[[coverage]]
+id = "discard-matchcmt"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,matchcmt"]
+target = "parameter"
+job = "filter-discard"
+name = "matchcmt"
+assertion = "discard-matchcmt"
+
+[[coverage]]
+id = "discard-matchicon"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "discard,matchicon"]
+target = "parameter"
+job = "filter-discard"
+name = "matchicon"
+assertion = "discard-matchicon"
+
+[[coverage]]
+id = "duplicate-shortname"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "duplicate,shortname"]
+target = "parameter"
+job = "filter-duplicate"
+name = "shortname"
+assertion = "duplicate-shortname"
+
+[[coverage]]
+id = "duplicate-location"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "duplicate,location"]
+target = "parameter"
+job = "filter-duplicate"
+name = "location"
+assertion = "duplicate-location"
+
+[[coverage]]
+id = "duplicate-all"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "duplicate,all"]
+target = "parameter"
+job = "filter-duplicate"
+name = "all"
+assertion = "duplicate-all"
+
+[[coverage]]
+id = "duplicate-correct"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "duplicate,correct"]
+target = "parameter"
+job = "filter-duplicate"
+name = "correct"
+assertion = "duplicate-correct"
+
+[[coverage]]
+id = "height-add"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "height,add"]
+target = "parameter"
+job = "filter-height"
+name = "add"
+assertion = "height-add"
+
+[[coverage]]
+id = "height-wgs84tomsl"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "height,wgs84tomsl"]
+target = "parameter"
+job = "filter-height"
+name = "wgs84tomsl"
+assertion = "height-wgs84tomsl"
+
+[[coverage]]
+id = "interpolate-time"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "interpolate,time"]
+target = "parameter"
+job = "filter-interpolate"
+name = "time"
+assertion = "interpolate-time"
+
+[[coverage]]
+id = "interpolate-distance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "interpolate,distance"]
+target = "parameter"
+job = "filter-interpolate"
+name = "distance"
+assertion = "interpolate-distance"
+
+[[coverage]]
+id = "interpolate-route"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "interpolate,route"]
+target = "parameter"
+job = "filter-interpolate"
+name = "route"
+assertion = "interpolate-route"
+
+[[coverage]]
+id = "nuketypes-waypoints"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "nuketypes,waypoints"]
+target = "parameter"
+job = "filter-nuketypes"
+name = "waypoints"
+assertion = "nuketypes-waypoints"
+
+[[coverage]]
+id = "nuketypes-tracks"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "nuketypes,tracks"]
+target = "parameter"
+job = "filter-nuketypes"
+name = "tracks"
+assertion = "nuketypes-tracks"
+
+[[coverage]]
+id = "nuketypes-routes"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "nuketypes,routes"]
+target = "parameter"
+job = "filter-nuketypes"
+name = "routes"
+assertion = "nuketypes-routes"
+
+[[coverage]]
+id = "polygon-file"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "polygon,file"]
+target = "parameter"
+job = "filter-polygon"
+name = "file"
+assertion = "polygon-file"
+
+[[coverage]]
+id = "polygon-exclude"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "polygon,exclude"]
+target = "parameter"
+job = "filter-polygon"
+name = "exclude"
+assertion = "polygon-exclude"
+
+[[coverage]]
+id = "position-distance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "position,distance"]
+target = "parameter"
+job = "filter-position"
+name = "distance"
+assertion = "position-distance"
+
+[[coverage]]
+id = "position-all"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "position,all"]
+target = "parameter"
+job = "filter-position"
+name = "all"
+assertion = "position-all"
+
+[[coverage]]
+id = "position-time"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "position,time"]
+target = "parameter"
+job = "filter-position"
+name = "time"
+assertion = "position-time"
+
+[[coverage]]
+id = "radius-lat"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,lat"]
+target = "parameter"
+job = "filter-radius"
+name = "lat"
+assertion = "radius-lat"
+
+[[coverage]]
+id = "radius-lon"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,lon"]
+target = "parameter"
+job = "filter-radius"
+name = "lon"
+assertion = "radius-lon"
+
+[[coverage]]
+id = "radius-distance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,distance"]
+target = "parameter"
+job = "filter-radius"
+name = "distance"
+assertion = "radius-distance"
+
+[[coverage]]
+id = "radius-exclude"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,exclude"]
+target = "parameter"
+job = "filter-radius"
+name = "exclude"
+assertion = "radius-exclude"
+
+[[coverage]]
+id = "radius-nosort"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,nosort"]
+target = "parameter"
+job = "filter-radius"
+name = "nosort"
+assertion = "radius-nosort"
+
+[[coverage]]
+id = "radius-maxcount"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,maxcount"]
+target = "parameter"
+job = "filter-radius"
+name = "maxcount"
+assertion = "radius-maxcount"
+
+[[coverage]]
+id = "radius-asroute"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "radius,asroute"]
+target = "parameter"
+job = "filter-radius"
+name = "asroute"
+assertion = "radius-asroute"
+
+[[coverage]]
+id = "resample-decimate"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "resample,decimate"]
+target = "parameter"
+job = "filter-resample"
+name = "decimate"
+assertion = "resample-decimate"
+
+[[coverage]]
+id = "resample-interpolate"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "resample,interpolate"]
+target = "parameter"
+job = "filter-resample"
+name = "interpolate"
+assertion = "resample-interpolate"
+
+[[coverage]]
+id = "resample-average"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "resample,average"]
+target = "parameter"
+job = "filter-resample"
+name = "average"
+assertion = "resample-average"
+
+[[coverage]]
+id = "simplify-count"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "simplify,count"]
+target = "parameter"
+job = "filter-simplify"
+name = "count"
+assertion = "simplify-count"
+
+[[coverage]]
+id = "simplify-error"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "simplify,error"]
+target = "parameter"
+job = "filter-simplify"
+name = "error"
+assertion = "simplify-error"
+
+[[coverage]]
+id = "simplify-crosstrack"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "simplify,crosstrack"]
+target = "parameter"
+job = "filter-simplify"
+name = "crosstrack"
+assertion = "simplify-crosstrack"
+
+[[coverage]]
+id = "simplify-length"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "simplify,length"]
+target = "parameter"
+job = "filter-simplify"
+name = "length"
+assertion = "simplify-length"
+
+[[coverage]]
+id = "simplify-relative"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "simplify,relative"]
+target = "parameter"
+job = "filter-simplify"
+name = "relative"
+assertion = "simplify-relative"
+
+[[coverage]]
+id = "sort-description"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,description"]
+target = "parameter"
+job = "filter-sort"
+name = "description"
+assertion = "sort-description"
+
+[[coverage]]
+id = "sort-gcid"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,gcid"]
+target = "parameter"
+job = "filter-sort"
+name = "gcid"
+assertion = "sort-gcid"
+
+[[coverage]]
+id = "sort-shortname"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,shortname"]
+target = "parameter"
+job = "filter-sort"
+name = "shortname"
+assertion = "sort-shortname"
+
+[[coverage]]
+id = "sort-time"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,time"]
+target = "parameter"
+job = "filter-sort"
+name = "time"
+assertion = "sort-time"
+
+[[coverage]]
+id = "sort-rtedesc"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,rtedesc"]
+target = "parameter"
+job = "filter-sort"
+name = "rtedesc"
+assertion = "sort-rtedesc"
+
+[[coverage]]
+id = "sort-rtename"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,rtename"]
+target = "parameter"
+job = "filter-sort"
+name = "rtename"
+assertion = "sort-rtename"
+
+[[coverage]]
+id = "sort-rtenum"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,rtenum"]
+target = "parameter"
+job = "filter-sort"
+name = "rtenum"
+assertion = "sort-rtenum"
+
+[[coverage]]
+id = "sort-trkdesc"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,trkdesc"]
+target = "parameter"
+job = "filter-sort"
+name = "trkdesc"
+assertion = "sort-trkdesc"
+
+[[coverage]]
+id = "sort-trkname"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,trkname"]
+target = "parameter"
+job = "filter-sort"
+name = "trkname"
+assertion = "sort-trkname"
+
+[[coverage]]
+id = "sort-trknum"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "sort,trknum"]
+target = "parameter"
+job = "filter-sort"
+name = "trknum"
+assertion = "sort-trknum"
+
+[[coverage]]
+id = "stack-push"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,push"]
+target = "parameter"
+job = "filter-stack"
+name = "push"
+assertion = "stack-push"
+
+[[coverage]]
+id = "stack-pop"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,pop"]
+target = "parameter"
+job = "filter-stack"
+name = "pop"
+assertion = "stack-pop"
+
+[[coverage]]
+id = "stack-swap"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,swap"]
+target = "parameter"
+job = "filter-stack"
+name = "swap"
+assertion = "stack-swap"
+
+[[coverage]]
+id = "stack-copy"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,copy"]
+target = "parameter"
+job = "filter-stack"
+name = "copy"
+assertion = "stack-copy"
+
+[[coverage]]
+id = "stack-append"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,append"]
+target = "parameter"
+job = "filter-stack"
+name = "append"
+assertion = "stack-append"
+
+[[coverage]]
+id = "stack-discard"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,discard"]
+target = "parameter"
+job = "filter-stack"
+name = "discard"
+assertion = "stack-discard"
+
+[[coverage]]
+id = "stack-replace"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,replace"]
+target = "parameter"
+job = "filter-stack"
+name = "replace"
+assertion = "stack-replace"
+
+[[coverage]]
+id = "stack-depth"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "stack,depth"]
+target = "parameter"
+job = "filter-stack"
+name = "depth"
+assertion = "stack-depth"
+
+[[coverage]]
+id = "track-move"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,move"]
+target = "parameter"
+job = "filter-track"
+name = "move"
+assertion = "track-move"
+
+[[coverage]]
+id = "track-pack"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,pack"]
+target = "parameter"
+job = "filter-track"
+name = "pack"
+assertion = "track-pack"
+
+[[coverage]]
+id = "track-split"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,split"]
+target = "parameter"
+job = "filter-track"
+name = "split"
+assertion = "track-split"
+
+[[coverage]]
+id = "track-sdistance"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,sdistance"]
+target = "parameter"
+job = "filter-track"
+name = "sdistance"
+assertion = "track-sdistance"
+
+[[coverage]]
+id = "track-merge"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,merge"]
+target = "parameter"
+job = "filter-track"
+name = "merge"
+assertion = "track-merge"
+
+[[coverage]]
+id = "track-name"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,name"]
+target = "parameter"
+job = "filter-track"
+name = "name"
+assertion = "track-name"
+
+[[coverage]]
+id = "track-start"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,start"]
+target = "parameter"
+job = "filter-track"
+name = "start"
+assertion = "track-start"
+
+[[coverage]]
+id = "track-stop"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,stop"]
+target = "parameter"
+job = "filter-track"
+name = "stop"
+assertion = "track-stop"
+
+[[coverage]]
+id = "track-title"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,title"]
+target = "parameter"
+job = "filter-track"
+name = "title"
+assertion = "track-title"
+
+[[coverage]]
+id = "track-fix"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,fix"]
+target = "parameter"
+job = "filter-track"
+name = "fix"
+assertion = "track-fix"
+
+[[coverage]]
+id = "track-course"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,course"]
+target = "parameter"
+job = "filter-track"
+name = "course"
+assertion = "track-course"
+
+[[coverage]]
+id = "track-speed"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,speed"]
+target = "parameter"
+job = "filter-track"
+name = "speed"
+assertion = "track-speed"
+
+[[coverage]]
+id = "track-seg2trk"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,seg2trk"]
+target = "parameter"
+job = "filter-track"
+name = "seg2trk"
+assertion = "track-seg2trk"
+
+[[coverage]]
+id = "track-trk2seg"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,trk2seg"]
+target = "parameter"
+job = "filter-track"
+name = "trk2seg"
+assertion = "track-trk2seg"
+
+[[coverage]]
+id = "track-segment"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,segment"]
+target = "parameter"
+job = "filter-track"
+name = "segment"
+assertion = "track-segment"
+
+[[coverage]]
+id = "track-faketime"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,faketime"]
+target = "parameter"
+job = "filter-track"
+name = "faketime"
+assertion = "track-faketime"
+
+[[coverage]]
+id = "track-discard"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,discard"]
+target = "parameter"
+job = "filter-track"
+name = "discard"
+assertion = "track-discard"
+
+[[coverage]]
+id = "track-minimum-points"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "track,minimum_points"]
+target = "parameter"
+job = "filter-track"
+name = "minimum_points"
+assertion = "track-minimum-points"
+
+[[coverage]]
+id = "transform-wpt"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,wpt"]
+target = "parameter"
+job = "filter-transform"
+name = "wpt"
+assertion = "transform-wpt"
+
+[[coverage]]
+id = "transform-rte"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,rte"]
+target = "parameter"
+job = "filter-transform"
+name = "rte"
+assertion = "transform-rte"
+
+[[coverage]]
+id = "transform-trk"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,trk"]
+target = "parameter"
+job = "filter-transform"
+name = "trk"
+assertion = "transform-trk"
+
+[[coverage]]
+id = "transform-rptdigits"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,rptdigits"]
+target = "parameter"
+job = "filter-transform"
+name = "rptdigits"
+assertion = "transform-rptdigits"
+
+[[coverage]]
+id = "transform-rptname"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,rptname"]
+target = "parameter"
+job = "filter-transform"
+name = "rptname"
+assertion = "transform-rptname"
+
+[[coverage]]
+id = "transform-del"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,del"]
+target = "parameter"
+job = "filter-transform"
+name = "del"
+assertion = "transform-del"
+
+[[coverage]]
+id = "transform-timeless"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "transform,timeless"]
+target = "parameter"
+job = "filter-transform"
+name = "timeless"
+assertion = "transform-timeless"
+
+[[coverage]]
+id = "validate-checkempty"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "validate,checkempty"]
+target = "parameter"
+job = "filter-validate"
+name = "checkempty"
+assertion = "validate-checkempty"
+
+[[coverage]]
+id = "validate-debug"
+source_id = "gpsbabel-catalog"
+kind = "flag"
+source = "gpsbabel"
+flags = ["-x", "validate,debug"]
+target = "parameter"
+job = "filter-validate"
+name = "debug"
+assertion = "validate-debug"

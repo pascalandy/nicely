@@ -1,0 +1,484 @@
+format_version = 1
+contract_version = 1
+domain = "gpsbabel"
+
+[programs.gpsbabel]
+version = "1.10.0"
+probe = ["-V"]
+install = { brew = ["brew", "install", "gpsbabel"], pacman = ["sudo", "pacman", "-S", "gpsbabel"] }
+
+[[errors]]
+code = "GPSBABEL_FILE_NOT_FOUND"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter", "gpsbabel show", "gpsbabel tag-photo", "gpsbabel last-position"]
+
+[[errors]]
+code = "GPSBABEL_PERMISSION_DENIED"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter", "gpsbabel show", "gpsbabel tag-photo", "gpsbabel last-position"]
+
+[[errors]]
+code = "GPSBABEL_INVALID_INPUT"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter", "gpsbabel show", "gpsbabel tag-photo", "gpsbabel last-position"]
+
+[[errors]]
+code = "GPSBABEL_INVALID_VERTICES"
+exit = 2
+commands = ["gpsbabel filter"]
+
+[[errors]]
+code = "GPSBABEL_NO_DATA"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter", "gpsbabel show", "gpsbabel tag-photo", "gpsbabel last-position"]
+
+[[errors]]
+code = "GPSBABEL_FILTER_REFUSED"
+exit = 2
+commands = ["gpsbabel filter"]
+
+[[errors]]
+code = "GPSBABEL_EMPTY_RESULT"
+exit = 2
+commands = ["gpsbabel filter"]
+
+[[errors]]
+code = "GPSBABEL_OUTPUT_REFUSED"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter"]
+
+[[errors]]
+code = "GPSBABEL_POINTS_LOST"
+exit = 2
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter"]
+
+[[errors]]
+code = "GPSBABEL_NO_MATCH"
+exit = 2
+commands = ["gpsbabel tag-photo"]
+
+[[errors]]
+code = "GPSBABEL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["gpsbabel convert", "gpsbabel merge", "gpsbabel filter", "gpsbabel tag-photo", "gpsbabel last-position"]
+modes = ["run"]
+
+[[commands]]
+path = "gpsbabel"
+summary = "gpsbabel.summary"
+examples = [
+  "ncly gpsbabel convert ride.fit ride.gpx --dry-run",
+  "ncly gpsbabel filter ride.gpx short.gpx --step simplify,count=500",
+  "ncly gpsbabel show ride.gpx --json",
+]
+
+[[commands]]
+path = "gpsbabel convert"
+summary = "gpsbabel.command.convert"
+examples = [
+  "ncly gpsbabel convert ride.fit ride.gpx --dry-run",
+  "ncly gpsbabel convert places.csv places.kml --from unicsv --json",
+  "ncly gpsbabel convert tour.gpx tour.csv --data tracks --to unicsv",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "input", required = true, summary = "gpsbabel.arg.input" },
+  { name = "output", required = true, summary = "gpsbabel.arg.output" },
+]
+flags = [
+  { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
+  { name = "from-style", value = "file", summary = "gpsbabel.flag.from_style" },
+  { name = "input-option", value = "option", variadic = true, summary = "gpsbabel.flag.input_option" },
+  { name = "data", value = "kind", default = "all", values = ["all", "waypoints", "tracks", "routes"], summary = "gpsbabel.flag.data" },
+  { name = "to", shorthand = "o", value = "format", summary = "gpsbabel.flag.to" },
+  { name = "to-style", value = "file", summary = "gpsbabel.flag.to_style" },
+  { name = "output-option", value = "option", variadic = true, summary = "gpsbabel.flag.output_option" },
+  { name = "short-names", shorthand = "s", summary = "gpsbabel.flag.short_names" },
+  { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
+  { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "gpsbabel merge"
+summary = "gpsbabel.command.merge"
+examples = [
+  "ncly gpsbabel merge all.gpx monday.gpx tuesday.kml --dry-run",
+  "ncly gpsbabel merge all.gpx monday.gpx tuesday.kml --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "output", required = true, summary = "gpsbabel.arg.output" },
+  { name = "inputs", required = true, variadic = true, summary = "gpsbabel.arg.inputs" },
+]
+flags = [
+  { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
+  { name = "from-style", value = "file", summary = "gpsbabel.flag.from_style" },
+  { name = "input-option", value = "option", variadic = true, summary = "gpsbabel.flag.input_option" },
+  { name = "data", value = "kind", default = "all", values = ["all", "waypoints", "tracks", "routes"], summary = "gpsbabel.flag.data" },
+  { name = "to", shorthand = "o", value = "format", summary = "gpsbabel.flag.to" },
+  { name = "to-style", value = "file", summary = "gpsbabel.flag.to_style" },
+  { name = "output-option", value = "option", variadic = true, summary = "gpsbabel.flag.output_option" },
+  { name = "short-names", shorthand = "s", summary = "gpsbabel.flag.short_names" },
+  { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
+  { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "gpsbabel filter"
+summary = "gpsbabel.command.filter"
+examples = [
+  "ncly gpsbabel filter ride.gpx short.gpx --step simplify,count=500 --dry-run",
+  "ncly gpsbabel filter places.gpx near.gpx --step radius,lat=45.5,lon=-73.6,distance=5km --step sort,shortname --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "input", required = true, summary = "gpsbabel.arg.input" },
+  { name = "output", required = true, summary = "gpsbabel.arg.output" },
+]
+flags = [
+  { name = "step", shorthand = "x", value = "filter", required = true, variadic = true, summary = "gpsbabel.flag.step" },
+  { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
+  { name = "from-style", value = "file", summary = "gpsbabel.flag.from_style" },
+  { name = "input-option", value = "option", variadic = true, summary = "gpsbabel.flag.input_option" },
+  { name = "data", value = "kind", default = "all", values = ["all", "waypoints", "tracks", "routes"], summary = "gpsbabel.flag.data" },
+  { name = "to", shorthand = "o", value = "format", summary = "gpsbabel.flag.to" },
+  { name = "to-style", value = "file", summary = "gpsbabel.flag.to_style" },
+  { name = "output-option", value = "option", variadic = true, summary = "gpsbabel.flag.output_option" },
+  { name = "short-names", shorthand = "s", summary = "gpsbabel.flag.short_names" },
+  { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
+  { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+
+[commands.result.schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+inputs = { type = "array", items = { type = "string" } }
+outputs = { type = "array", items = { type = "string" } }
+format = { type = "string" }
+read_waypoints = { type = "integer", minimum = 0 }
+read_routes = { type = "integer", minimum = 0 }
+read_route_points = { type = "integer", minimum = 0 }
+read_tracks = { type = "integer", minimum = 0 }
+read_track_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+lost_points = { type = "integer", minimum = 0 }
+verified = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "gpsbabel show"
+summary = "gpsbabel.command.show"
+examples = [
+  "ncly gpsbabel show ride.gpx",
+  "ncly gpsbabel show places.csv --from unicsv --limit 20 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "input", required = true, summary = "gpsbabel.arg.input" },
+]
+flags = [
+  { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
+  { name = "from-style", value = "file", summary = "gpsbabel.flag.from_style" },
+  { name = "input-option", value = "option", variadic = true, summary = "gpsbabel.flag.input_option" },
+  { name = "data", value = "kind", default = "all", values = ["all", "waypoints", "tracks", "routes"], summary = "gpsbabel.flag.data" },
+  { name = "limit", shorthand = "l", value = "number", type = "integer", default = 100, summary = "gpsbabel.flag.limit" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "points", "listed", "total_points", "waypoints", "routes", "route_points", "tracks", "track_points", "south", "north", "west", "east", "messages", "message_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+points = { type = "array", items = { type = "object", required = ["kind", "name", "latitude", "longitude", "altitude", "time"], properties = { kind = { type = "string" }, name = { type = "string" }, latitude = { type = "number" }, longitude = { type = "number" }, altitude = { type = ["number", "null"] }, time = { type = "string" } } } }
+listed = { type = "integer", minimum = 0 }
+total_points = { type = "integer", minimum = 0 }
+waypoints = { type = "integer", minimum = 0 }
+routes = { type = "integer", minimum = 0 }
+route_points = { type = "integer", minimum = 0 }
+tracks = { type = "integer", minimum = 0 }
+track_points = { type = "integer", minimum = 0 }
+south = { type = "number" }
+north = { type = "number" }
+west = { type = "number" }
+east = { type = "number" }
+messages = { type = "array", items = { type = "string" } }
+message_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "gpsbabel tag-photo"
+summary = "gpsbabel.command.tag_photo"
+examples = [
+  "ncly gpsbabel tag-photo IMG_0784.jpg hike.gpx tagged.jpg --offset=-04:00 --dry-run",
+  "ncly gpsbabel tag-photo beach.jpg places.gpx tagged.jpg --name Beach --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "photo", required = true, summary = "gpsbabel.arg.photo" },
+  { name = "data", required = true, summary = "gpsbabel.arg.photo_data" },
+  { name = "output", required = true, summary = "gpsbabel.arg.output" },
+]
+flags = [
+  { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
+  { name = "name", value = "text", summary = "gpsbabel.flag.photo_name" },
+  { name = "frame", value = "seconds", type = "integer", default = 10, summary = "gpsbabel.flag.frame" },
+  { name = "offset", value = "offset", summary = "gpsbabel.flag.offset" },
+  { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["photo", "data", "output", "latitude", "longitude", "points_read", "bytes_written"]
+
+[commands.result.schema.properties]
+photo = { type = "string" }
+data = { type = "string" }
+output = { type = "string" }
+latitude = { type = "number" }
+longitude = { type = "number" }
+points_read = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["photo", "data", "output", "latitude", "longitude", "points_read", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+photo = { type = "string" }
+data = { type = "string" }
+output = { type = "string" }
+latitude = { type = "number" }
+longitude = { type = "number" }
+points_read = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "gpsbabel last-position"
+summary = "gpsbabel.command.last_position"
+examples = [
+  "ncly gpsbabel last-position boat.nmea boat.kml --dry-run",
+  "ncly gpsbabel last-position boat.nmea boat.kml --force --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "input", required = true, summary = "gpsbabel.arg.log" },
+  { name = "output", required = true, summary = "gpsbabel.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "latitude", "longitude", "points_read", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+latitude = { type = "number" }
+longitude = { type = "number" }
+points_read = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "latitude", "longitude", "points_read", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+latitude = { type = "number" }
+longitude = { type = "number" }
+points_read = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "gpsbabel formats"
+summary = "gpsbabel.command.formats"
+examples = [
+  "ncly gpsbabel formats",
+  "ncly gpsbabel formats kml --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "name", summary = "gpsbabel.arg.format_name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["format_count", "formats"]
+
+[commands.result.schema.properties]
+format_count = { type = "integer", minimum = 0 }
+formats = { type = "array", items = { type = "object", required = ["name", "description", "extensions", "reads", "writes", "options"], properties = { name = { type = "string" }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"] } } } } }
+
+[[commands]]
+path = "gpsbabel filters"
+summary = "gpsbabel.command.filters"
+examples = [
+  "ncly gpsbabel filters",
+  "ncly gpsbabel filters track --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gpsbabel"] }
+args = [
+  { name = "name", summary = "gpsbabel.arg.filter_name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["filter_count", "filters"]
+
+[commands.result.schema.properties]
+filter_count = { type = "integer", minimum = 0 }
+filters = { type = "array", items = { type = "object", required = ["name", "description", "options"], properties = { name = { type = "string" }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"] } } } } }

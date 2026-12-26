@@ -1,0 +1,2285 @@
+=== https://www.gpsbabel.org/htmldoc-1.10.0/Invocation.html
+Invocation
+If you're using GPSBabel, you will need to know how to do at least two things:
+read data from a file, and write it to another file. There are four basic
+options you need to know to do those things:
+CommandMeaning
+-i
+format
+Set input format
+-f
+filename
+Read file
+-o
+format
+Set output format
+-F
+filename
+Write output file
+Important
+Case matters. Notably
+-f
+(lowercase) sets the
+input
+file.
+-F
+(uppercase) sets the
+output
+file.
+The
+format
+parameters in the above list
+refer to the names of formats or file types supported by GPSBabel.
+gpsbabel -?
+will always show you the supported file types. In this document, the
+various supported formats are listed in
+Chapter 3, The Formats
+. The
+name that you would use on the command line follows the format name in
+parentheses.
+Options are
+always
+processed in order from left to right.
+In practical terms, this means that things you want to read should appear
+in the command before things you want to write. This sometimes surprises
+new users as adding options to turn on debugging at the end, for example,
+doesn't work as the debugging is turned on after all the interesting work is
+done. The reason for this strict ordering becomes more apparent once you
+learn about mixing formats and filters.
+The
+filename
+parameters specify the
+name of a file to be read or written.
+To use
+GPSBabel in its simplest form, just tell it what you're reading, where to read
+it from, what you're writing, and what to write it to. For
+example:
+gpsbabel -i geo -f /tmp/geocaching.loc -o gpx -F /tmp/geocaching.gpx
+tells it to read the file
+/tmp/geocaching.loc
+in geocaching.com
+format and create a new file
+/tmp/geocaching.gpx
+in GPX format. It's important to note that the names have nothing to do with the formats actually used.
+This command will read from a Magellan unit attached
+to the first serial port on a Linux system (device names will
+vary on other OSes; typically COMx: on Windows) and write them as a geocaching loc file.
+Example 2.1. Command showing Linux download from Magellan serial and writing to .loc file
+gpsbabel -i magellan -f /dev/ttyS0 -o geo -F mag.loc
+This second command does the same on Microsoft Windows.
+Example 2.2. Command showing Windows download from Magellan serial and writing to .loc file
+gpsbabel -i magellan -f com1 -o geo -F mag.loc
+Optionally, you may specify
+-s
+in any command line. This
+causes the program to ignore any "short" names that may be
+present in the source data format and synthesize one from the
+long name. This is particularly useful if you're writing to
+a target format that isn't the lowest common denominator but
+the source data was written for the lowest common
+denominator. This is useful for writing data from geocaching.com
+to a GPS so my waypoints have "real" names instead of
+the 'GC1234' ones that are optimized for receivers of the lowest
+common denominator.
+A geocacher using Linux with a Magellan receiver may thus find commands
+like this useful.
+gpsbabel -s -i geo -f geocaching.loc -o magellan -F /dev/ttyS0
+His counterpart on Windows will find this equivalent
+gpsbabel -s -i geo -f geocaching.loc -o magellan -F com1
+Chapter 2. Usage Home Suboptions
+=== https://www.gpsbabel.org/htmldoc-1.10.0/Suboptions.html
+Suboptions
+Many of the available format options in GPSBabel can themselves
+take options. While we try to make all the formats do the most
+sensible thing possible without any extra options; this allows
+great power and flexibility in the operation of the program.
+Suboptions are comma separated and immediately follow the option
+itself. The available suboptions are listed on the individual
+format pages. We'll make an example from
+the section called “Google Earth (Keyhole) Markup Language (kml)”
+:
+gpsbabel -i gpx -f file.gpx -o kml,deficon="file://myicon.png",lines=0 -F one.kml -o kml -F two.kml
+This command will read the GPX file
+file.gpx
+and create two KML files.
+one.kml
+will
+have the given icon and no lines between track and routepoints.
+two.kml
+will be created with the defaults used
+in the KML writer.
+Suboptions for the various formats allow you to change serial speeds,
+pass arguments to filters, change the type of file written, override
+icon defaults, and lots of other things. The suboptions for each
+filetype are documented on the page in this document that describes
+the option itself.
+Invocation Home Advanced Usage
+=== https://www.gpsbabel.org/htmldoc-1.10.0/Advanced_Usage.html
+Advanced Usage
+Argument are processed in the order they appear on the command
+line and are translated internally into a pipeline that data flows
+through when executed. Normally one would:
+read from one input
+optionally apply filters
+write into one output
+but GPSBabel is flexible enough to allow more complicated
+operations such as reading from several files (potentially of
+different types), applying a filter, reading more data, then writing the
+merged data to multiple destinations.
+The input file type remains unchanged until a new
+-i
+argument is seen.
+Files are read in the order they appear. So you could merge
+three input files into one output file with:
+Example 2.3. Merging multiple files into one
+gpsbabel -i geo -f 1.loc -f 2.loc -f 3.loc -o geo -F big.loc
+You can merge files of different types:
+Example 2.4. Merging multiple files of differing types.
+gpsbabel -i geo -f 1.loc -i gpx -f 2.gpx -i pcx 3.pcx -o gpsutil -F big.gps
+Example 2.5. Writing the same data in multiple output formats.
+You can write the same data in different output formats:
+gpsbabel -i geo -f 1.loc -o gpx -F 1.gpx -o pcx -F 1.wpt
+Suboptions Home Route and Track Modes
+=== https://www.gpsbabel.org/htmldoc-1.10.0/Route_And_Track_Modes.html
+Route and Track Modes
+Most formats supported by GPSBabel will make a reasonable attempt to work
+transparently with waypoints, tracks, and routes. Some
+formats, like
+garmin
+require the
+-t
+flag to work with tracks and
+-r
+to work with
+routes.
+-w
+is for
+waypoints, and is the default. So if you wanted to read all
+data from a Magellan Meridian GPS receiver into a gpx file, you might use a command
+like:
+gpsbabel -t -r -w -i magellan -f com1: -o gpx -F backup.gpx
+Tracks and routes are advanced features and don't try
+to handle every possible hazard that can be encountered
+during a conversion. If you're merging or converting files
+of similar limitations, things work very well.
+Many of those hazards can be overcome with our filters
+but there are often compromises to be made. For example, if you
+have a GPX route that contains 150 turn points but you're sending
+the route to a GPS receiver that supports only 30 turnpoints, something has
+to go. One might use our 'simplify' filter to produce a route that
+retained the 30 most mathematically significant turnpoints but that
+may not really be the route you had in mind.
+Tracks and routes will sometimes be converted to a
+list of waypoints when necessary, One example is when writing into one
+of the CSV formats. The inverse operation is not supported
+right now, so reading the converted track back from CSV will
+always result in a list of waypoints, not the original track.
+The presence of
+-s
+on the command line tends to
+create havoc on tracks and routes since many of these formats
+rely on internal linkages between such points and renaming
+them may break those linkages. In general, don't use
+-s
+when tracks or
+routes are present.
+Advanced Usage Home Working with predefined options
+=== https://www.gpsbabel.org/htmldoc-1.10.0/inifile.html
+Working with predefined options
+GPSBabel can read a file on startup to set defaults for options. All
+module and filter options may be set this way.
+The format of the file is identical to the inifile-format often seen
+on Windows. Here is an example:
+[Common format settings]
+snupper=Y
+snlen=10
+[gpx]
+gpxver=1.1
+[magellan]
+baud=115200
+[tiger]
+[Garmin categories]
+; any # from 1 to 16
+1=fixed waypoints
+2=temporary waypoints
+Each section of the file starts with a '[section]' header followed by any
+number of lines formatted option=value. Leading and trailing whitespace
+will be
+automatically removed from header, option and value items.
+Lines starting
+with '#' or ';' will be treated as comments and ignored.
+There are three optional sections.
+Common format settings.
+Any option from any of the formats listed here will be used by
+GPSBabel unless explicitly provided on the command line.
+Common filter settings.
+As above, but for filters.
+Garmin categories
+This allows you to give readable names to the numeric categories
+used internally in some Garmin devices and the Mapsource formats
+such as GDB and MPS. This is information is also used by our GPX
+and garmin_txt formats as well.
+By default, GPSBabel tries at startup to load the file named
+gpsbabel.ini
+from the following locations:
+current working directory
+Windows: all paths "APPDATA", "WINDIR", "SYSTEMROOT" declared in environment.
+Unix like OS'ses:
+${HOME}/.gpsbabel/
+,
+/usr/local/etc/
+and
+/etc/
+If the
+-p
+option is specified, the above locations are not searched.
+Only the filename specified by that option will be used.
+There may be situations where predefined values are not usable
+(i.e. wrapper applications using GPSBabel in the background).
+The inifile mechanism can be disabled with an empty filename.
+gpsbabel -p "" -i gpx -f something.gpx -o tiger -F -
+Route and Track Modes Home Realtime tracking
+=== https://www.gpsbabel.org/htmldoc-1.10.0/tracking.html
+Realtime tracking
+Introduced in GPSBabel 1.3.1, we now have an
+experimental
+feature for realtime tracking via the new
+-T
+option. This reads position reports from selected formats and writes an output file when a position report is received.
+As of this writing,
+Garmin's PVT
+protocol
+and
+NMEA
+are supported
+inputs. KML, NMEA, and the various XCSV formats are supported on
+output. Additional formats may be added by interested parties
+later.
+Example 2.6. Read realtime positioning from Garmin USB, write to Keyhole Markup
+gpsbabel -T -i garmin -f usb: -o kml -F example.kml
+Will read the USB-connected Garmin and rewrite 'example.kml' atomically,
+suitable for a self-refreshing network link in Google Earth.
+Example 2.7. Read realtime positioning from Wintec WBT-201 via Bluetooth on Mac, write to Keyhole Markup
+gpsbabel -T -i nmea -f /dev/cu.G-Rays2-SPPslave-1 -o kml -F example.kml
+Will read the Wintec WBT-201 via Bluetooth, using the name that
+the Mac assigned it, and rewrite 'example.kml' atomically,
+suitable for a self-refreshing network link in Google Earth.
+Be sure to substitute an device name appropriate for your device
+and OS, such as
+/dev/cu.usbserial
+or
+/dev/cu.BT-GPS-37A695-BT-GPSCOM-1
+for Mac,
+COM23:
+for Windows, or
+usb:
+for
+Garmin USB
+. These names
+(except the "usb:" parlance for Garmin USB) are assigned by
+your operating system.
+Working with predefined options Home Batch mode (command files)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/batchfile.html
+Batch mode (command files)
+In addition to reading arguments from the command line, GPSBabel can
+read directions from batch (or command) files via the
+-b
+option.
+These files are ideal for holding long command lines, long file lists, complex filters
+and so on. You can use all GPSBabel options and combinations when writing
+such files. Nesting batch files by using the
+-b
+option within a batch file is supported.
+Here is an example demonstrating segmenting a large command line
+by placing the input and filtering directives in a file called 'all_my_files'.
+gpsbabel -b all_my_files -o gdb -F all_my_tracks.gdb
+'all_my_files' could look like this:
+-i gpx
+-f saxony_in_summer_2004.gpx -f austria_2005.gpx
+-i gdb
+-f croatia_2006.gdb
+-x nuketypes,waypoints,routes
+-x track,pack,split,title="LOG # %Y%m%d"
+Realtime tracking Home List of Options
+=== https://www.gpsbabel.org/htmldoc-1.10.0/Styles.html
+Appendix C. GPSBabel XCSV Style Files
+Table of Contents
+Introduction to GPSBabel Styles
+Style file overview
+Internal Constants
+Global Properties of the File
+GPSBabel Behavior Directives
+Defining the Layout of the File
+Defining Fields Within the File
+Examples
+Miscellaneous Notes
+Prev Next
+Appendix B. Garmin Icons Home Introduction to GPSBabel Styles
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_arc.html
+Include Only Points Within Distance of Arc (arc)
+This filter keeps or removes waypoints based on their proximity to an arc,
+which is a series of connected line segments similar to a route or a track
+but without any associated data other than the coordinates. Optionally, it
+can move each non-deleted waypoint over the closest segment of the arc.
+The arc may defined in a file whose name must be provided with the
+file, or the tracks or routes that have already been read. That file contains pairs of coordinates for the
+vertices of the arc, one coordinate pair per line. Comments may be
+included by preceding them with a '#' character. An arc file looks
+something like this sample:
+# Lima Road/SR3 north of Fort Wayne, Indiana
+41.150064468 -85.166207433
+41.150064468 -85.165371895
+41.149034500 -85.165157318
+41.147832870 -85.164771080
+41.146631241 -85.164384842
+41.144270897 -85.163655281
+41.141953468 -85.162882805
+An arc file may optionally contain gaps in the arc. You may specify
+such a gap by inserting a line containing "#break" either on a line by
+itself or after the coordinates of the starting point of the new arc segment.
+Example 4.3. Using the arc filter
+Assuming the arc above is in a file called
+lima_rd.txt, the following command line
+would include only points within one mile of the section of Lima Road
+covered by the arc. The output is reordered by distance to the arc,
+closest points first.
+gpsbabel -i geo -f 1.loc -x arc,file=lima_rd.txt,distance=1 -o mapsend -F 2.wpt
+file option
+File containing vertices of arc.
+This option specifies the name of the file containing the arc to use for
+filtering. The format of the file is as described above.
+GPSBabel supports converting any route or track to a file usable by this
+filter; simply read it in the normal way and write it using the
+arc file format.
+rte option
+Route(s) are vertices of arc.
+When this option is specified the routes contains the vertices of the arc.
+If there are several routes then it is assumed that there is a gap between
+each of them.
+trk option
+Track(s) are vertices of arc.
+When this option is specified the tracks contains the vertices of the arc.
+If there are several tracks then it is assumed that there is a gap between
+each of them.
+distance option
+Maximum distance from arc.
+This option is not required, but if it is not specified the distance
+defaults to zero miles, which isn't very useful.
+This option specifies the maximum distance a point may be from the arc
+without being discarded. Points that are closer to the arc are kept, while
+points that are further away are discarded.
+The units may be specified by appending a suffix to the supplied number:
+'m' for meters, e.g. 3500.0m
+'ft' or 'feet' for feet, e.g. 11483ft
+'k' or 'km' for kilometers, e.g 3.5000km
+'nm' for nautical miles, e.g. 1.8898nm
+'mi' for miles, e.g. 2.1748mi
+'fa' for fathoms, e.g. 1913.82fa
+If no units are specified, the units are assumed to be miles.
+exclude option
+Exclude points close to the arc.
+When this option is specified, the usual sense of the arc filter is reversed.
+That is, points that are closer than distance are discarded
+while points that are further away are kept.
+points option
+Use distance from vertices not lines.
+When this option is specified, only points that are within the specified
+distance of one of the vertices of the arc are kept. This differs from the
+normal mode of operation in that in the normal mode, points that are close to
+the lines between points are also kept.
+This option makes the arc filter act like a multi-point version of the
+radius filter.
+project option
+Move waypoints to its projection on lines or vertices.
+When this option is specified, each non deleted waypoint is moved over the
+closest segment, or over the nearest point if points option
+is used.
+With either the rte or trk option
+the altitude and creation_time of the projected waypoints
+are updated, if possible, by interpolation from the route or track data.
+This is most useful if you are trying to obtain the closest points in
+a road to some places. Or if you want to know the step times on some
+places over the tracks. Also to transform waypoints in Garmin course points
+(see gtrnctr and
+garmin format).
+Include Only Points Inside Polygon (polygon) Home Include Only Points Within Radius (radius)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_bend.html
+Add points before and after bends in routes (bend)
+The bend filter modifies each route replacing each point inside a
+curve with two points: one at a given distance in the direction of the
+previous point, and another at the same distance in the direction of
+the next point in the route. It only replaces points where there is a
+change in heading big enough.
+When creating a route, points are usually created inside curves or
+intersections. That means that, while navigating that route using a
+GPS unit, the course pointer would aim to the inside of that curve or
+intersection, and only when you have passed that point will the GPS
+aim to the next waypoint in the route. This behavior is useful in
+marine navigation but when biking, for instance, it may be a bit late
+to decide where to turn to in an intersection.
+This filter tries to solve that creating a waypoint before and after
+where there is a change in direction.That way, the course pointer will
+point to the direction you should turn to ahead in time.
+For this filter to work correctly, the route should be simple enough
+that there is only one waypoint inside each curve or intersection.
+Because of that, it is usually a good idea to use the simplify filter
+before this one.
+This command line reads route.gpx and replaces each point with other two
+points: one 25 meters before and another 25 meters after the original
+point. It replaces a point only if there is a change of direction
+larger than 5 degrees.
+gpsbabel -i gpx -f route.gpx -x
+bend,distance=25,interpolate,minangle=5 -o gpx -F newroute.gpx
+distance option
+Distance to the bend in meters where the new points will be added.
+Distance in meters to the original point where the new points will be added.
+The new points will be created at this distance. The first one in the
+direction of the previous point, ant the second one in the direction
+of the next point in the route.
+minangle option
+Minimum bend angle in degrees.
+Minimum curve angle in degrees.
+The substitution will only be made if the change in the heading is
+greater than this value. This avoids replacing a point if the GPS unit
+is already pointing in the correct direction, or if the route reaches
+a certain point and goes back the same road.
+Chapter 4. Data Filters Home Include Only Points Inside Polygon (polygon)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_discard.html
+Remove unreliable points with high hdop or vdop (discard)
+This filter is used to "fix" unreliable GPS data by discarding points
+that are believed to be unreliable. You may specify an
+HDOP and/or VDOP above a specified limit, a minimum number of satellites
+that must have been in view for a fix to be considered, or both.
+HDOP and VDOP are measures of the best possible horizontal or vertical precision for a given configuration of GPS satellites. Higher numbers indicate a higher dilution of precision and therefore mathematically less useful.
+Example 4.21. Using the discard filter for HDOP and VDOP.
+gpsbabel -i gpx -f in.gpx -x discard,hdop=10,vdop=20,hdopandvdop -o gpx -F out.gpx
+You may specify a minimum number of satellites.
+Example 4.22. Using the discard filter to require at least three satellites.
+gpsbabel -i gpx -f in.gpx -x discard,sat=3 -o gpx -F out.gpx
+Contributed by Tobias Minich and Serge Droz.
+hdop option
+Suppress points with higher hdop.
+This option specifies the maximum allowable Horizontal Dilution of
+Precision (HDOP). By default, any point with an HDOP in excess of
+this value will be discarded regardless of its VDOP, but see
+hdopandvdop.
+vdop option
+Suppress points with higher vdop.
+This option specifies the maximum allowable Vertical Dilution of
+Precision (VDOP). By default, any point with an VDOP in excess of
+this value will be discarded regardless of its HDOP, but see
+hdopandvdop.
+hdopandvdop option
+Link hdop and vdop suppression with AND.
+If this option is used, only points that exceed both the maximum
+allowable HDOP and the maximum allowable VDOP will be discarded. This
+option requires that both the hdop and
+vdop options be specified.
+sat option
+Minimum sats to keep points.
+This option specifies the minimum required number of satellites.
+fixnone option
+Suppress points without fix.
+This option is similar to the 'sat' option. There are times when
+some GPSes will know how many satellites are in view, but not yet computed
+a valid fix. This option allows you to discard those points.
+fixunknown option
+Suppress points with unknown fix.
+This option is similar to the 'sat' option. Some GPSes will log
+points with a fix value of 'unknown'.
+This option allows you to discard those points.
+elemin option
+Suppress points below given elevation in meters.
+This option drops waypoints with an altitude lower than the specified
+value (in meters). Although GPS altitude isn't very accurate,
+GPS devices may log faulty waypoints from time to time, such as when
+near tall buildings. Elevation values that are way off may signify such waypoints. Use this option to the filter to toss known rogue points.
+elemax option
+Suppress points above given elevation in meters.
+This option drops waypoints with an altitude higher than the specified value (in meters). See elemin for an explanation why this may be useful.
+matchname option
+Suppress points where name matches given name.
+This option discards points that have shortnames that match the
+provided regular expression.
+Example 4.23. Discarding specific point by regular expression
+For example geocaches typically have names starting with GC followed
+by an alphanumeric sequence of variable length. To remove all six character
+long IDs that between (and including) GC1000 and GC2FFF, you could use
+gpsbabel -i geo -f geocaching.loc -x discard,matchname=GC[1-2]???
+to discard all GCs followed by exactly three characters.
+matchdesc option
+Suppress points where description matches given name.
+Like matchname, but instead matches on the description.
+matchcmt option
+Suppress points where comment matches given name.
+Like matchname, but instead matches on the comment.
+matchicon option
+Suppress points where type matches given name.
+Like matchname, but instead matches on the icon description.
+Remove Points Within Distance (position) Home Resample Track (resample)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_duplicate.html
+Remove Duplicates (duplicate)
+The duplicate filter is designed to remove duplicate points based on their
+short name (traditionally a waypoint's name on the GPS receiver), and/or
+their location (to a precision of 6 decimals). This filter supports two
+options that specify how duplicates will be recognized,
+shortname and location.
+At least one of these options is required.
+Example 4.17. Using the duplicate filter to suppress points with the same
+name and location
+This command line removes points that have duplicate short names
+and duplicate locations. The result would be a
+gpx file that more than likely
+contains only unique points and point data.
+gpsbabel -i gpx -f 1.gpx -f 2.gpx -x duplicate,location,shortname -o gpx -F merged_with_no_dupes.gpx
+shortname option
+Suppress duplicate waypoints based on name.
+This option is the one most often used with the duplicate filter. This
+option instructs the duplicate filter to remove any waypoints that share
+a short name with a waypoint that has come before. This option might be
+used to remove duplicates if you are merging two datasets that were
+each created in part from a common ancestor dataset.
+location option
+Suppress duplicate waypoint based on coords.
+This option causes the duplicate filter to remove any additional waypoint
+that has the same coordinates (to six decimal degrees) as a waypoint that
+came before. This option may be used to remove duplicate waypoints if the
+names are not expected to be the same. It also might be used along with the
+shortname option to remove duplicate waypoints if the names
+of several unrelated groups of waypoints might be the same.
+all option
+Suppress all instances of duplicates.
+When this option is specified, GPSBabel will remove all instances of a
+duplicated waypoint, not just the second and subsequent instances. If
+your input file contains waypoints A, B, B, and C, the output file will
+contain waypoints A, B, and C without the all option,
+or just A and C with the all option.
+Example 4.18. Using the duplicate filter to implement an "ignore list."
+This option may be used to implement an "ignore list." In the following
+example, the duplicate filter is used to remove a list of waypoints to be
+ignored from a larger collection of waypoints:
+gpsbabel -i gpx -f waypoints.gpx -i csv -f to_ignore.csv -x duplicate,shortname,all -o gpx -F filtered.gpx
+correct option
+Use coords from duplicate points.
+This option is used to change the locations of waypoints without losing any
+of the other associated information. When this option is specified, the
+latitude and longitude from later duplicates will replace the latitude and
+longitude in the original waypoint.
+As an example, this option may be used to adjust the locations of "puzzle"
+geocaches in a Groundspeak pocket query:
+Example 4.19. Using the duplicate filter to correct the locations of "puzzle"
+geocaches
+gpsbabel -i gpx -f 43622.gpx -i csv -f corrections.csv -x duplicate,shortname,correct -o gpx -F 43622-corrected.gpx
+After this command is run, the waypoints in the output file will have all
+of the descriptive information from 43622.gpx, but
+waypoints that were also found in corrections.csv
+will have their coordinates replaced with the coordinates from that file.
+Remove all waypoints, tracks, or routes (nuketypes) Home Remove Points Within Distance (position)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_height.html
+Manipulate altitudes (height)
+The height filter allows the correction of altitude values.
+At least one popular gps logger does store the ellipsoidal height (sum of the height above mean see level and the height of the geoid above the WGS84 ellipsoid) instead of the height above sea level, as it can be found on maps.
+The height filter allows for the correction of these altitude values. This filter supports two options:
+wgs84tomsl and add.
+At least one of these options is required, both can be combined.
+Example 4.6. This option subtracts the WGS84 geoid height from every altitude. For GPS receivers like the iBlue747 the result is the height above mean see level.
+gpsbabel -i gpx -f in.gpx -x height,wgs84tomsl -o gpx -F out.gpx
+The coordinates and altitude vales must be based an the WGS84 ellipsoid for this option to produce sensible results
+Example 4.7. This options adds a constant value to every altitude.
+gpsbabel -i gpx -f in.gpx -x height,add=10.2f -o gpx -F out.gpx
+You can specify negative numbers to subtract the value. If no unit is specified meters are assumed. For feet you can attach an "f" to the value.
+add option
+Adds a constant value to every altitude.
+Adds a constant value to every altitude. You can specify negative numbers to subtract the value.
+The units may be specified by appending a suffix to the supplied number:
+'m' for meters, e.g. 3.5m
+'ft' or 'feet' for feet, e.g. 11.483ft
+'k' or 'km' for kilometers, e.g 0.0035km
+'nm' for nautical miles, e.g. 0.0018898nm
+'mi' for miles, e.g. 0.0021748mi
+'fa' for fathoms, e.g. 1.9138fa
+If no units are specified, the units are assumed to be meters.
+wgs84tomsl option
+Converts WGS84 ellipsoidal height to orthometric height (MSL).
+Subtracts the WGS84 geoid height from every altitude.
+For GPS receivers like the iBlue747 this corrects the logged altitudes to height above mean sea level.
+Interpolate between trackpoints (interpolate) Home Manipulate track lists (track)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_interpolate.html
+Interpolate between trackpoints (interpolate)
+This filter modifies any tracks so that either the distance or the time
+between consecutive points is no more than the specified interval. Where
+points are missing, the filter fills them in by following a straight
+line (actually a great circle) between the adjacent points. You
+must specify either the
+distance or the time option.
+Example 4.5. Using the interpolate filter
+This command line reads track.gpx and inserts points wherever two adjacent
+trackpoints are more than 10 seconds apart:
+gpsbabel -i gpx -f track.gpx -x interpolate,time=10 -o gpx -F newtrack.gpx
+This command reads track.gpx and inserts points wherever two adjacent
+trackpoints are more than 15 kilometers apart:
+gpsbabel -i gpx -f track.gpx -x interpolate,distance=15k -o gpx -F newtrack.gpx
+This command reads track.gpx and inserts points wherever two adjacent
+trackpoints are more than 2 miles apart:
+gpsbabel -i gpx -f track.gpx -x interpolate,distance=2m -o gpx -F newtrack.gpx
+time option
+Time interval in seconds.
+This option specifies the maximum allowable time interval between adjacent points in the
+track. If two points in the track are further apart than this value, new
+points will be inserted between them.
+This value is always specified in units of seconds. Examples: 31, 1.5.
+Either this option or the distance must be specified.
+distance option
+Distance interval.
+This option specifies the maximum allowable distance between adjacent points in the
+track. If two points in the track are further apart than this value, new
+points will be inserted between them.
+The units may be specified by appending a suffix to the supplied number:
+'m' for meters, e.g. 3500.0m
+'ft' or 'feet' for feet, e.g. 11483ft
+'k' or 'km' for kilometers, e.g 3.5000km
+'nm' for nautical miles, e.g. 1.8898nm
+'mi' for miles, e.g. 2.1748mi
+'fa' for fathoms, e.g. 1913.82fa
+If no units are specified, the units are assumed to be miles.
+Either this option or the time must be specified.
+route option
+Interpolate routes instead.
+If this option is specified, the interpolate filter interpolates routes
+rather than tracks. Because route points do not have time stamps, it is an
+error to use this option with the time option.
+Include Only Points Within Radius (radius) Home Manipulate altitudes (height)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_nuketypes.html
+Remove all waypoints, tracks, or routes (nuketypes)
+There are three main types of data that GPSBabel deals with:
+waypoints, tracks, and routes. The nuketypes filter allows
+removing all the data of any or all of those three types.
+Example 4.16. Filtering data types with nuketypes
+If you have a GPX file that contains routes, tracks, and
+waypoints and you want a GPX file that contains only tracks,
+you may use this filter to remove the waypoints and the routes
+with this command:
+gpsbabel -i gpx -f bigfile.gpx -x nuketypes,waypoints,routes -o gpx -F tracksonly.gpx
+waypoints option
+Remove all waypoints from data stream.
+This option causes the nuketypes filter to discard all waypoints that are not
+associated with a track or route.
+tracks option
+Remove all tracks from data stream.
+This option causes the nuketypes filter to discard all track data.
+routes option
+Remove all routes from data stream.
+This option causes the nuketypes filter to discard all route data.
+Rearrange waypoints, routes and/or tracks by resorting (sort) Home Remove Duplicates (duplicate)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_polygon.html
+Include Only Points Inside Polygon (polygon)
+The polygon filter includes points if they are inside
+of a polygon. A polygon file looks like an
+arc file, except
+that the arc it describes must be a closed cycle. That is,
+for a simple polygon, the first and last points must be the
+same. Here's a square:
+# A square (not really) polygon
+41.0000 -85.0000
+41.0000 -86.0000
+42.0000 -86.0000
+42.0000 -85.0000
+41.0000 -85.0000
+Polygons may include islands and holes. To include an
+island or a hole, just append it to the main polygon.
+# A square polygon with a triangular hole
+41.0000 -85.0000
+41.0000 -86.0000
+42.0000 -86.0000
+42.0000 -85.0000
+41.0000 -85.0000
+# The hole begins here
+41.5000 -85.5000
+41.6000 -85.5000
+41.6000 -85.6000
+41.5000 -85.5000
+As with the arc filter, you define a polygon by
+giving the name of the file that contains it, using
+the file option.
+Note that this filter currently will not work properly
+if your polygon contains one or both poles or if it spans the
+line of 180 degrees east or west longitude.
+Example 4.1. Using the polygon filter
+Suppose you have a polygon file that defines the border of your county,
+called mycounty.txt. This command line will give you only the points
+in your county:
+gpsbabel -i geo -f 1.loc -x polygon,file=mycounty.txt -o mapsend -F 2.wpt
+Example 4.2. Using the polygon and arc filters to find points in or nearly in a
+polygon
+Because the polygon and arc filters use
+the same file format, you can use them together to find all points that are
+"in or nearly in" a polygon. This can be useful if your waypoints or the
+boundaries of your polygon are not quite perfect, so you want to provide a
+buffer zone around it in case there are points nearby that should be in the
+polygon but aren't quite.
+gpsbabel -i gpx -f points.gpx -x stack,push -x polygon,file=mycounty.txt
+-x stack,swap -x arc,file=mycounty.txt,distance=1k -x stack,pop,append
+-x duplicate,shortname -o gpx -F nearmycounty.gpx
+This command makes a copy of the points, finds the ones that are in your
+your county, swaps that result with the copy of the original set of points,
+finds the ones from that set that are within 1 km of the border of the county,
+puts the two lists together, and then filters out any points that appear twice
+(This step is necessary because points inside the county but near the county
+line will be kept by both the polygon and the arc filter.)
+file option
+File containing vertices of polygon.
+This option is required.
+This option specifies the name of the file containing the polygon to use for
+filtering. The format of the file is as described above.
+GPSBabel supports converting any route or track to a file usable by this
+filter; simply read it in the normal way and write it using the
+arc file format. Afterward, you will
+need to make sure that the first point and the last point in the
+file are the same, as the polygon filter depends on that. You can do so
+with any text editor.
+exclude option
+Exclude points inside the polygon.
+When this option is specified, the usual sense of the polygon filter is
+reversed. That is, points that are inside the polygon are discarded
+while points that are further away are kept.
+Add points before and after bends in routes (bend) Home Include Only Points Within Distance of Arc (arc)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_position.html
+Remove Points Within Distance (position)
+This filter removes points based on their proximity to each other.
+For waypoints a point is removed if it is within the specified distance of a preceding point.
+For routes and tracks consecutive points are removed until the distance between the bracketing points is greater than the specified distance.
+Example 4.20. Using the position filter to suppress close points
+The following command removes multiple points that are within
+one foot of each other, leaving just one.
+gpsbabel -i geo -f 1.loc -f 2.loc -x position,distance=1f -o mapsend -F 3.wpt
+distance option
+Maximum positional distance.
+This option specifies the minimum allowable distance between two points. If
+two points are closer than this distance, only one of them is kept.
+The units may be specified by appending a suffix to the supplied number:
+'m' for meters, e.g. 3500.0m
+'ft' or 'feet' for feet, e.g. 11483ft
+'k' or 'km' for kilometers, e.g 3.5000km
+'nm' for nautical miles, e.g. 1.8898nm
+'mi' for miles, e.g. 2.1748mi
+'fa' for fathoms, e.g. 1913.82fa
+If no units are specified, the units are assumed to be feet.
+all option
+Suppress all points close to other points.
+This option causes the position filter to remove all points that are within
+the specified distance of one another, rather than leaving just one of them.
+This option may be used to entirely remove clusters of points.
+time option
+Maximum time in seconds between two points.
+Specifies the maximum time in seconds between any two points. If the
+time difference is larger than what's specified here, the points will
+not be discarded.
+This is useful if you have multiple tracks of the same course and you'd
+like the filter to consider the tracks the same.
+Remove Duplicates (duplicate) Home Remove unreliable points with high hdop or vdop (discard)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_radius.html
+Include Only Points Within Radius (radius)
+This filter includes or excludes waypoints based on their proximity to a
+central point. All waypoints more than the specified distance from the
+specified point will be removed from the dataset.
+By default, all remaining points are sorted so that points closer to the
+center appear earlier in the output file.
+Example 4.4. Using the radius filter to find points close to a given point
+This example command line would include only points within 1 1/2 miles
+of N30.000 W 90.000
+gpsbabel -i geo -f 1.loc -x radius,distance=1.5M,lat=30.0,lon=-90.0 -o mapsend -F 2.wpt
+lat option
+Latitude for center point (D.DDDDD).
+This option is required.
+This option specifies the latitude of the central point in decimal degrees.
+South latitudes should be expressed as a negative number. Valid values for
+this option are from -90 to 90.
+lon option
+Longitude for center point (D.DDDDD).
+This option is required.
+This option specifies the longitude of the central point in decimal degrees.
+West longitudes should be expressed as a negative number. Valid values for
+this option are from -180 to 180.
+distance option
+Maximum distance from center.
+This option is required.
+This option specifies the maximum distance a point may be from the central
+point in order to remain in the dataset. Points closer than this distance
+will be kept and points further away will be removed (unless the
+exclude option is specified.)
+The units may be specified by appending a suffix to the supplied number:
+'m' for meters, e.g. 3500.0m
+'ft' or 'feet' for feet, e.g. 11483ft
+'k' or 'km' for kilometers, e.g 3.5000km
+'nm' for nautical miles, e.g. 1.8898nm
+'mi' for miles, e.g. 2.1748mi
+'fa' for fathoms, e.g. 1913.82fa
+If no units are specified, the units are assumed to be miles.
+exclude option
+Exclude points close to center.
+If this option is included, the action of the radius filter will be reversed:
+points within the given distance will be removed, and points further away
+will be kept.
+nosort option
+Inhibit sort by distance to center.
+If this option is specified, the radius filter will not sort the remaining
+points by distance from the center. They will remain in whatever order they
+were originally.
+maxcount option
+Output no more than this number of points.
+This option specifies the maximum number of points that the radius filter may
+keep. If there are more than this number of points within the specified
+distance of the center, the more distant points will be discarded even though
+they are within the specified distance. If this option is not specified,
+all points are kept regardless of how many there are.
+Note that if the nosort option is also specified, this
+option will instead keep points based on their position within the input
+file rather than on their distance from the center. This may or may not be
+what you want.
+Note, too, that this option may be used with the exclude
+option, but the results might not be what you expect. In particular, the
+results will not be the same as if you had kept all of the points you'd
+otherwise throw away. You will still get no more than
+maxcount points, but they will all be at least
+distance away from the center. (And possibly sorted.)
+asroute option
+Put resulting waypoints in route of this name.
+This option specifies the name of a route. If this option is specified, the
+radius filter puts all points that are kept into a route with the given name.
+The order of points in the route is by distance from the center (unless the
+nosort option is also specified.)
+Note that this route is not necessarily the most efficient route to visit
+all of the points. In fact, for some data sets, it might be the least
+efficient route.
+Include Only Points Within Distance of Arc (arc) Home Interpolate between trackpoints (interpolate)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_resample.html
+Resample Track (resample)
+The resampling filter can be used to change the sample rate of a track. It is intended to be used with track points that have been sampled at a constant rate. It can be used to change the sample rate by a rational factor. It can also be used to smooth a track with or without changing the sample rate. The filter works across the antimeridian.
+Example 4.24. Interpolation with the resampling filter
+This examples doubles the sample rate. The data is filtered after interpolation regardless of the order of the options.
+gpsbabel -t -i unicsv -f data.csv -x resample,interpolate=2,average=2 -o unicsv,utc=0 -F fast.csv
+Example 4.25. Decimation with the resampling filter
+This examples reduces the sample rate by a factor of 4. The data is filtered before decimation regardless of the order of the options.
+gpsbabel -t -i unicsv -f data.csv -x resample,average=4,decimate=2 -o unicsv,utc=0 -F slow.csv
+Example 4.26. Averaging with the resampling filter
+This examples averages the adjacent points. A running average filter of length two samples is applied in the forward and reverse directions.
+gpsbabel -t -i unicsv -f data.csv -x resample,average=2 -o unicsv,utc=0 -F smooth.csv
+decimate option
+Decimate, decrease sample rate by a factor of n.
+This options is used to decrease the sample rate. The value of this option is an integer factor to decrease the sample rate by. If using this option the minimum value is two. Normally decimation would also use averaging, but it is not required. This option may be useful in the case of very long tracks that were sampled at an inappropriately high rate.
+interpolate option
+Interpolate, increase sample rate by a factor of n.
+This options is used to increase the sample rate. The value of this option is an integer factor to increase the sample rate by. If using this option the minimum value is two.
+If using this option the average option must be used with average value greater than or equal to the interpolate value. It is recommended to use an average value that is an integer multiple of the interpolate value.
+average option
+Running average of n points.
+This options is used to control the amount of filtering. The value of this option is the length of the running average filter that is used to smooth the data. The running average filter is applied once in the forward direction and once in the backwards direction. If using this option the minimum value is two.
+Remove unreliable points with high hdop or vdop (discard) Home Reverse stops within routes (reverse)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_reverse.html
+Reverse stops within routes (reverse)
+The reverse filter is used to reverse tracks and routes.
+It's mostly useful for those few formats where track/route
+sequence matters and there isn't a way to reverse them using
+the program itself.
+The reversal is performed in the laziest way possible.
+Timestamps are kept with the original waypoints so the
+resulting track or route will have the interesting
+characteristic that time runs backwards. This tends to make
+Magellan Mapsend, in particular, do a weird thing and place
+each waypoint on a separate day.
+Additionally, if you're using this to reverse a route
+that navigates, say, an exit ramp or a one way street, you
+will be in for unpleasant ride. application cares about
+timestamps
+Resample Track (resample) Home Save and restore waypoint lists (stack)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_simplify.html
+Simplify routes (simplify)
+The Simplify filter is used to simplify routes and tracks for use with
+formats that limit the number of points they can contain or just to
+reduce the complexity of a route.
+The filter attempts to remove points from each route until the number
+of points or the error is within the given bounds, while also attempting
+to preserve the shape of the original route as much as possible.
+The quality of the results will vary depending on the density of points
+in the original route and the length of the original route.
+For example, suppose you have a route from Street Atlas 2003 that you
+wish to use with a Magellan GPS receiver that only supports up to 50 points
+in a route:
+gpsbabel -r -i saroute -f RoadTrip.anr -x simplify,count=50 -o magellan -F grocery.rte
+count option
+Maximum number of points in route.
+This option specifies the maximum number of points which may appear in the
+simplified route. For example, if you specify "count=50", all resulting
+routes will contain 50 points or fewer.
+You must specify either this option or the error option.
+error option
+Maximum error.
+This option specifies the maximum allowable error that may be introduced
+by removing a single point. Used with the length
+and crosstrack methods, the value of this option is a distance,
+specified in miles by default. You may also specify the distance in
+kilometers by adding a 'k' to the end of the number, meters by adding a 'm', or
+feet by adding 'ft'.
+For the relative method it is a dimensionless quantity.
+How the error is determined depends on whether the length,
+crosstrack, or relative method is used.
+If you are using the length method, the error is the change in the length of
+the route introduced by removing a point. If you are using the crosstrack
+method, the error is the distance from the point to the line that results if
+that point is removed. If you are using the relative method, the error is the
+ratio between the crosstrack error and the horizontal accuracy (derived from
+HDOP data).
+crosstrack option
+Use cross-track error (default).
+This option instructs GPSBabel to remove points that have the smallest
+overall effect on the overall shape of the route. Using this method, the
+first point to be removed will be the one that is closest to a line drawn
+between the two points adjacent to it.
+If neither this option nor the length option is specified,
+this is the default.
+length option
+Use arclength error.
+This option instructs GPSBabel to simplify by removing points that cause the
+smallest change in the overall length of the route first.
+relative option
+Use relative error.
+Similar to the crosstrack method, but the error introduced by
+removing a point is set into relation to its associated horizontal accuracy,
+determined as 6m * HDOP. If there is timestamp information, the distance to the interpolated point between
+the two neighboring points is used instead of the distance to their connecting line.
+The effect of the relative method is similar to a combination of
+the crosstrack method with the discard filter: points are removed preserving the
+overall shape of the route (track), but preferably those that are unreliable.
+Save and restore waypoint lists (stack) Home Swap latitude and longitude of all loaded points (swap)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_sort.html
+Rearrange waypoints, routes and/or tracks by resorting (sort)
+This filter sorts waypoints, routes and/or tracks by the selected field(s).
+description option
+Sort waypoints by description.
+This option causes the waypoints to be sorted in alphabetical order by
+description.
+This option is not valid in combination with gcid, shortname, and time.
+gcid option
+Sort waypoints by numeric geocache ID.
+If the data contains Groundspeak geocache IDs, this option causes the
+waypoints to be sorted in numerical order by geocache ID.
+This option is not valid in combination with description, shortname, and time.
+shortname option
+Sort waypoints by short name.
+This option causes the waypoints to be sorted in alphabetical order by
+short name.
+This option is not valid in combination with description, gcid, and time.
+time option
+Sort waypoints by time.
+This option causes the waypoints to be sorted in chronological order by
+creation time.
+This option is not valid in combination with description, gcid, and shortname.
+rtedesc option
+Sort routes by description.
+This option causes the routes to be sorted in alphabetical order by
+description.
+This option is not valid in combination with rtename and rtenum.
+rtename option
+Sort routes by name.
+This option causes the routes to be sorted in alphabetical order by
+name.
+This option is not valid in combination with rtedesc and rtenum.
+rtenum option
+Sort routes by number.
+This option causes the routes to be sorted in numerical order by
+number.
+This option is not valid in combination with rtedesc and rtename.
+trkdesc option
+Sort tracks by description.
+This option causes the tracks to be sorted in alphabetical order by
+description.
+This option is not valid in combination with trkname and trknum.
+trkname option
+Sort tracks by name.
+This option causes the tracks to be sorted in alphabetical order by
+name.
+This option is not valid in combination with trkdesc and trknum.
+trknum option
+Sort tracks by number.
+This option causes the tracks to be sorted in numerical order by
+number.
+This option is not valid in combination with trkdesc and trkname.
+Manipulate track lists (track) Home Remove all waypoints, tracks, or routes (nuketypes)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_stack.html
+Save and restore waypoint lists (stack)
+This filter is designed to solve advanced problems that involve shuffling
+multiple lists of waypoints, tracks, or routes.
+The stack filter can be used to save the current state of the entire
+collection of data. That state is placed on top of a stack of collections,
+so you can simultaneously have as many stored collections of data as you
+can fit in your computer's memory.
+The stack filter can be used in conjunction with other
+filters to implement a "union" or "logical or" functionality.
+The basic idea is to use the stack to store copies of the
+original list of waypoints, then use the 'swap' function to
+replace each copy with a filtered list. Finally, append all
+of the filtered lists to create one big list, which is then
+output. The following example finds a list of all points
+that are either inside county A or inside county B. Any
+points that are inside both counties are duplicated (but the
+duplicates can be removed with the DUPLICATE filter; see
+above.)
+gpsbabel -i gpx -f in.gpx
+-x stack,push,copy
+-x polygon,file=county_a.txt
+-x stack,swap
+-x polygon,file=county_b.txt
+-x stack,pop,append
+-o gpx -F out.gpx
+This example reads a large list of waypoints and
+extracts the points within 20 miles of each of two cities,
+writing the waypoint descriptions into two different PalmDoc
+files and exporting all of the points to the GPS receiver:
+gpsbabel -i gpx -f indiana.gpx
+-x stack,push,copy
+-x radius,lat=41.0765,lon=-85.1365,distance=20m
+-o palmdoc,dbname=Fort\ Wayne -F fortwayne.pdb
+-x stack,swap
+-x radius,lat=39.7733,lon=-86.1433,distance=20m
+-o palmdoc,dbname=Indianapolis -F indianapolis.pdb
+-x stack,pop,append
+-o magellan -F fwaind.wpt
+push option
+Push waypoint list onto stack.
+This is one of three "primary" options to the stack filter.
+When this option is specified, the current state is pushed onto the top of
+the stack. By default, the current state is then cleared, but the
+copy option can be used to cause it to be saved.
+pop option
+Pop waypoint list from stack.
+This is one of three "primary" options to the stack filter.
+This option "pops" the collection of data from the top of the stack.
+By default, the saved state replaces the current state, but see the
+discard and append options for
+alternatives.
+swap option
+Swap waypoint list with <depth> item on stack.
+This is one of three "primary" options to the stack filter.
+When this option is specified, the current state is swapped with a saved
+state from the stack. By default, it is swapped with the top of the stack,
+but the depth can be used to specify a different saved
+state.
+copy option
+(push) Copy waypoint list.
+This option is only valid when used with the push option.
+When this option is specified, a copy of the current state is pushed onto
+the stack but the current state is left unchanged. Otherwise, the push
+operation clears the current data collection.
+append option
+(pop) Append list.
+This option is only valid in conjunction with the pop.
+When it is specified, the topmost collection of data from the stack is
+appended to the current collection of data.
+discard option
+(pop) Discard top of stack.
+This option is only valid when used with the pop option.
+When this option is specified, the popped state is discarded and the current
+state remains unchanged.
+replace option
+(pop) Replace list (default).
+This option is only valid when used with the pop option.
+This is the default behavior of the pop option, so you
+should never need to specify it, but it is included for the sake of
+readability. When this option is specified, the popped state replaces
+the current state.
+depth option
+(swap) Item to use (default=1).
+This option is only valid when used along with the swap
+option. If specified, it indicates which item on the stack should be
+swapped with the current state. The default value is 1, which corresponds
+to the top of the stack.
+Reverse stops within routes (reverse) Home Simplify routes (simplify)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_swap.html
+Swap latitude and longitude of all loaded points (swap)
+Simple filter to swap the coordinate values (latitude and longitude) of all
+points. This can be helpful for wrong defined/coded data. Or if you think, you can use
+one of our xcsv formats, but latitude and longitude are in opposite order.
+Simplify routes (simplify) Home Transform waypoints into a route, tracks into routes, ... (transform)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_track.html
+Manipulate track lists (track)
+WARNING: This filter always drops empty tracks.
+This filter performs various operations on track data.
+move option
+Correct trackpoint timestamps by a delta.
+This option changes the time of all trackpoints. This might be useful if
+your track must be moved by one or more hours because of an incorrect
+time zone.
+It can also be useful to correct tracks for week number roll over problems.
+The value of this option is a series of integer and unit pairs. Each integer may include a
+leading '+' or '-' sign. Positive integers shift the tracks later, while negative integers shift
+the tracks earlier. If no sign is provided the integer is assumed to be nonnegative.
+Possible units are w for weeks, d for days, h for hours, m for minutes, s for seconds and z for milliseconds.
+Example 4.8. Time-shifting a track with the track filter
+The following command line will shift all tracks to be one hour later.
+gpsbabel -t -i gpx -f in.gpx -x track,move=+1h -o gpx -F out.gpx
+Example 4.9. Time-shifting a track with the track filter to correct WNRO
+The following command line will shift all tracks to be 1024 weeks later. Because the GPS Week Number
+is transmitted modulo 1024 there is the possibility that the recovered timestamp will be off by
+a multiple of 1024 weeks.
+gpsbabel -t -i gpx -f in.gpx -x track,move=+1024w -o gpx -F out.gpx
+Example 4.10. Time-shifting a track with the track filter with combined units
+The following command lines will each shift all tracks to be 1 hour and 1 minute earlier, i.e. 61 minutes earlier.
+gpsbabel -t -i gpx -f in.gpx -x track,move=-1h-1m -o gpx -F out.gpx
+gpsbabel -t -i gpx -f in.gpx -x track,move=-61m -o gpx -F out.gpx
+pack option
+Pack all tracks into one.
+This option causes all tracks to be appended to one another to form a single
+track. This option does not work if any two tracks overlap in time; in that
+case, consider using the merge option.
+This option is most useful for rejoining tracks that might have
+been interrupted by an equipment malfunction or an overnight stop.
+If no other option is given to the track filter, this option is assumed.
+split option
+Split by date or time interval.
+The input track will be split into several tracks
+depending on date of track points. If there is more than one
+track, use the pack option before before using this. To
+split a single tracks into separate tracks for each day and
+name them, use this:
+gpsbabel -t -i gpx -f in.gpx -x track,split,title="ACTIVE LOG # %Y%m%d" -o gpx -F out.gpx
+If the input has multiple tracks, pack them together before
+splitting them back apart per day thusly:
+gpsbabel -t -i gpx -f in.gpx
+-x track,pack,split,title="ACTIVE LOG # %D"
+-o gpx -F out.gpx
+Additionally you can add an interval to the split
+option. With this the track will be split if the time
+between two points is greater than this parameter. The
+interval must be numeric and can be int days, hours, minutes
+or seconds, expressed as one of the character "d", "h", "m",
+or "s".
+For example, to split a track based on an four hour
+interval, use this:
+gpsbabel -t
+-i gpx -f in.gpx
+-x track,pack,split=4h,title="LOG # %c"
+-o gpx -F out.gpx
+sdistance option
+Split by distance.
+The input track will be split into several tracks
+if the distance between successive track points
+is greater than the distance given as a parameter.
+The distance must be numeric and can be in miles or kilometers,
+expressed as one of the character "k", or "m".
+If sdistance is given no parameters, this option has the same
+effect as the split option without parameters. If there is more
+than one track,
+use the pack option before before using this.
+For example, to split the track if the distance between
+points is greater than 100 meters, use this:
+gpsbabel -t
+-i gpx -f in.gpx
+-x track,pack,sdistance=0.1k
+-o gpx -F out.gpx
+The sdistance option can be combined with the split option.
+The track then will be split only if both time and distance
+interval exceeds the supplied values. This technique can be used to
+filter out gaps from
+the tracklog. The gap is kept only if the gps device is without
+signal for longer time than that given and during that time it moves
+a distance over that given.
+This example splits the track
+if the device is without signal for at least 5 minutes
+and during this time moves more than 300 meters:
+gpsbabel -t
+-i gpx -f in.gpx
+-x track,pack,sdistance=0.3k,split=5m
+-o gpx -F out.gpx
+merge option
+Merge multiple tracks for the same way.
+This option puts all track points from all tracks into a single track
+and sorts them by time stamp. Redundant points with identical time stamps will be dropped.
+Example 4.11. Merging tracks with the track filter
+Suppose you want to merge tracks recorded with two different GPS devices
+at the same time. To do that, use this command line:
+gpsbabel -t -i gpx -f john.gpx -i gpx -f doe.gpx -x track,merge,title="COMBINED LOG" -o gpx -F john_doe.gpx
+name option
+Use only track(s) where title matches given name.
+With the name option you can filter out a track by title.
+The comparison is always non-case-sensitive. Wildcards are allowed.
+start option
+Use only track points after or at this timestamp.
+This option is used along with the stop to discard
+trackpoints that were recorded outside of a specific period of time.
+This option specifies the beginning of the time period.
+If this option is not specified, the time period is assumed to begin at the
+dawn of time or January 1, 1970, whichever was later. The time for this
+option is expressed in UTC.
+The value of this option must be in the form of YYYYMMDDHHMMSS.SSS, but it is
+not necessary to specify the smaller time units if they are not needed.
+That is, if you only care about points logged between 10 AM and 6 PM on a
+given date, you need not specify the minutes or seconds.
+Example 4.12. Extracting a period of time with the track filter
+To get only the parts of a track that were mapped on 20 July 2005
+between 10 AM and 6 PM, use this command line:
+gpsbabel -t -i gpx -f in.gpx -x track,start=2005072010,stop=2005072018 -o gpx -F out.gpx
+stop option
+Use only track points before or at this timestamp.
+This option is used in conjunction with the start option to
+discard all trackpoints outside of a given period of time. This option
+defines the end of the time period.
+If this option is not specified, the time period is assumed to end at the
+end of civilization as we know it or the year 2038, whichever comes first.
+The time for this option is expressed in UTC.
+See the start option for the format of this value and an
+example of usage.
+title option
+Basic title for new track(s).
+This option specifies a title for tracks generated by the track filter.
+By default, the title of the new track is composed of the start time of
+the track appended to this value.
+If this value contains a percent (%) character, it is treated as a format
+string for the POSIX strftime function, allowing custom time-based
+track names.
+fix option
+Synthesize GPS fixes (PPS, DGPS, 3D, 2D, NONE).
+This option sets the GPS fix status for all trackpoints to the specified
+value. Valid values for this option are PPS, DGPS, 3D, 2D, or NONE.
+This option is most useful when converting from a format that doesn't
+contain GPS fix status to one that requires it.
+course option
+Synthesize course.
+This option computes (or recomputes) a value for the GPS heading at each
+trackpoint. This is most useful with trackpoints from formats that don't
+support heading information or for trackpoints synthesized by the
+interpolate
+filter. The heading at each trackpoint is simply the course from the
+previous trackpoint in the track. The first trackpoint in each track
+is arbitrarily assigned a heading of 0 degrees.
+speed option
+Synthesize speed.
+This option computes a value for the GPS speed at each trackpoint.
+This is most useful with trackpoints from formats that don't support
+speed information or for trackpoints synthesized by the
+interpolate
+filter.
+The speed at each trackpoint is the average speed from the
+previous trackpoint (distance divided by time). The first trackpoint
+in each track is assigned a speed of "unknown."
+The unit of speed is meters per second.
+seg2trk option
+Split track at segment boundaries into multiple tracks.
+This option splits tracks at segment boundaries into multiple tracks. This
+is useful to restore the behavior of GPSBabel versions up to 1.3.6 which
+didn't support track segment markers and automatically put each segment into
+a separate track.
+trk2seg option
+Merge tracks inserting segment separators at boundaries.
+This option merges multiple tracks, inserting segment separators at
+track boundaries. It expects the tracks to already be in the right order for
+merging, i.e. it does not check timestamps and reorder track points so that
+their timestamps are monotonically increasing.
+segment option
+segment tracks with abnormally long gaps.
+faketime option
+Add specified timestamp to each trackpoint.
+This option assigns a time value to each trackpoint.
+The value of this option must be in the form of fYYYYMMDDHHMMSS+SS.
+The parameter f (force) is optional and means that the time value of each trackpoint is replaced.
+If f is not specified, the time value of each trackpoint is only replaced when the trackpoint contains no time value.
+YYYYMMDDHHMMSS is the pattern for the timestamp and is required.
+The plus sign is the delimiter between the timestamp and the step time in seconds.
+The first trackpoint receives the time value of the timestamp and
+each following trackpoint receives the timestamp incremented by the step time.
+The specification of the steptime is optional.
+The parameter was added because some software products (e.g. garmin training center)
+require a time value for each trackpoint.
+Example 4.13. Replace time values of a track
+Replace all time values with new time values.
+Start at the 5 th of July, 2010 at 8 PM and
+increment 2 seconds between each trackpoint:
+gpsbabel -i kml -f in.kml -x track,faketime=f20100705200000+2 -o gtrnctr -F out.tcx
+Example 4.14. Add time values to a track
+Add a time value to a trackpoint, if the trackpoint contains no time value.
+Start at the 6 th of May, 2010 at 6 AM and
+increment 5 seconds between each trackpoint:
+gpsbabel -i kml -f in.kml -x track,faketime=20100506060000+5 -o gtrnctr -F out.tcx
+discard option
+Discard track points without timestamps during merge.
+This option is used in conjunction with the merge option to discard track points with missing
+timestamps instead of aborting with the "Found track point at lat,lon without time!" error.
+Example 4.15. Merging tracks with missing timestamps with the track filter
+Suppose you want to merge tracks that may have missing timestamps. To do that, use this command line:
+gpsbabel -t -i gpx -f john.gpx -f doe.gpx -x track,merge,discard -o gpx -F john_doe.gpx
+minimum_points option
+Discard tracks with fewer than these points.
+Eliminates any remaining tracks with fewer than this number of trackpoints.
+This step is performed last by this filter and is used to clean up earlier
+simplifications that may have left tracks with so few points as to be
+useless, such as a track taken while stationary but with GPS wander.
+Manipulate altitudes (height) Home Rearrange waypoints, routes and/or tracks by resorting (sort)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_transform.html
+Transform waypoints into a route, tracks into routes, ... (transform)
+This filter can be used to convert GPS data between different data types.
+Some GPS data formats support only some subset of waypoints, tracks,
+and routes. The transform filter allows you to convert between these
+types. For example, it can be used to convert a pile of waypoints (such
+as those from a CSV file) into a track or vice versa.
+The following example show you how to create a route from a waypoint table.
+gpsbabel -i csv -f waypts.txt -x transform,rte=wpt -o gpx -F route.gpx
+Only the first letter of option value decides which transformation will be done.
+Depending on the used option it can be only 'W' for waypoints, 'R' for routes or
+'T' for tracks.
+wpt option
+Transform track(s) or route(s) into waypoint(s) [R/T].
+This option selects the destination type of this filter to be waypoints.
+Choose this when you want to convert tracks or routes into waypoints.
+Example 4.27. Converting a track to a sequence of waypoints
+Say you you have a KML file that contains a track but you want to convert it to a CSV file that can contain only waypoints, perhaps to import into a spreadsheet. Use the following command:
+gpsbabel -i kml -f blah.kml -x transform,wpt=trk -o csv -F blah.txt
+rte option
+Transform waypoint(s) or track(s) into route(s) [W/T].
+This option selects the destination type of this filter to be routes. Choose this when you want to convert tracks into waypoints routes. A single route will be created in the sequence they appear in the input.
+Example 4.28. Converting a pile of waypoints to a GPX route
+Say you you have a data file that came from CSV file that you want to convert
+to a GPX route that can be loaded into Basecamp. Use the following command:
+gpsbabel -i csv -f blah.txt -x transform,rte=wpt -o gdb -F blah.gdb
+trk option
+Transform waypoint(s) or route(s) into tracks(s) [W/R].
+This option selects the destination type of this filter to be tracks.
+Choose this when you want to create tracks from a list of waypoints or routes.
+A single track will be created in the sequence they appear in the input.
+Example 4.29. Converting a pile of waypoints to a GPX track
+Say you you have a data file that came from CSV file that you want to convert
+to a GPX track that can be loaded into Basecamp. Use the following command:
+gpsbabel -i csv -f blah.txt -x transform,trk=wpt -o gdb -F blah.gdb
+rptdigits option
+Number of digits in generated names.
+This option lets you configure how many digits GPSBabel uses for numbering generated route point names.
+When GPSBabel creates route points during the transformation process these points are sequentially numbered and named "RPTnnn" where nnn represent the number. By default GPSBabel uses 3 digits for these numbers. Rationale: This way a large number of route points can be uniquely named while the generated names are limited to 6 characters. This limitation is imposed by specific GPS-devices.
+Using this option GPSBabel can be configured to use less or more digits for the generated names. This option is best used in conjunction with the rptname option.
+Example 4.30. Convert a GPX track to a GPX route, deleting the original track, using 2 digits for the generated numbers.
+gpsbabel -i gpx -f track.gpx -x transform,wpt=trk,del,rptdigits=2 -o gpx -F route.gpx
+rptname option
+Use source name for route point names.
+With this option you can decide to let GPSBabel name generated route points according to their source track name.
+GPSBabel creates route points during the transformation process named "RPTnnn" where nnn is a numeric part.
+Using this option GPSBabel can be configured to replace the "RPT" part of the generated names by the name of the source track during the transformation process. This is especially useful if several differently named tracks are contained in the source file which should each be transformed into routes.
+Example 4.31. Convert a GPX track to a GPX route, deleting the original track, naming the generated points like the original track name.
+gpsbabel -i gpx -f track.gpx -x transform,wpt=trk,del,rptname=y -o gpx -F route.gpx
+del option
+Delete source data after transformation.
+This option, when used in connection with the wpt, rte, or trk options, tells
+GPSBabel to delete the source data after conversion. This is most useful if
+you are trying to avoid duplicated data in the output.
+Example 4.32. Convert a GPX track to GPX waypoints, tossing the original track
+gpsbabel -i gpx -f blah.gpx -x transform,wpt=trk,del -o gpx -F converted.gpx
+timeless option
+Create transformed points without times.
+This option tells
+GPSBabel to create points without creation times instead of copying the creation time from the source points.
+Swap latitude and longitude of all loaded points (swap) Home Validate internal data structures (validate)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/filter_validate.html
+Validate internal data structures (validate)
+This filter can be used to check internal data structures for validity. The output of the filter is identical to the input, but if corruption is found a fatal error will be issued.
+checkempty option
+Check for empty input.
+This option will cause a fatal error if there are no waypoints, no route waypoints and no track waypoints, i.e. the reader didn't produce anything.
+debug option
+Output debug messages instead of possibly issuing a fatal error.
+This option will output verbose messages reporting the state of the internal data structures holding waypoints, routes and tracks. Detected problems will normally produce a fatal error, but with this option in effect no error will be thrown allowing continued processing.
+Transform waypoints into a route, tracks into routes, ... (transform) Home Appendix A. Supported Datums
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_exif.html
+Embedded Exif-GPS data (.jpg) (exif)
+This format can...
+read and write waypoints
+This format has the following options: filename, frame, name, overwrite, offset .
+This format reads and writes GPS information embedded in
+EXIF,
+the Exchangeable Image Format, data. EXIF is a standardized method
+of encoding data in pictures such as JPEG, TIFF, and WAV and is frequently
+used by mobile phones with cameras and cameras with built-in GPS.
+EXIF is frequently used for Geolocating photographs so their images can be
+correlated with time and location.
+filename option
+Set waypoint name to source filename.
+With this default option waypoint names are generated from source filename.
+gpsbabel -i exif -f "C:\Pictures\IMG_1199.JPG",filename=Y -o gpx -F OUT.GPX
+The resulting waypoint in OUT.GPX has name IMG_1199.
+frame option
+Time-frame (in seconds).
+Frame means the maximum time difference that we accept between the EXIF time information
+of a picture and the timestamp of a track-, route- and waypoint used for tagging.
+Without this option the maximum time frame is 10 seconds.
+gpsbabel -i gpx -f holiday.gpx -o exif,frame=60 -F IMG0784.JPG
+If the camera time wasn't adjusted, you should use the offset option. You may also need to use the frame option, or
+the interpolate filter.
+name option
+Locate waypoint for tagging by this name.
+When you specify a name with this option we're looking for a waypoint
+with this name. And, if found, the GPS information of this point is used
+for tagging the image file.
+gpsbabel -i gpx -f holiday.gpx -o exif,name="On the beach" -F IMG0786.JPG
+overwrite option
+!OVERWRITE! the original file. Default=N.
+In the default case GPSBabel reads the output file (the file that should be
+tagged with GPS information) and then creates a new file with an additional
+.JPG extension. With this option in a final step the original file will be
+deleted and the new file renamed as the original filename.
+offset option
+Image Offset Time (+HH:MM or -HH:MM).
+Uses the given value instead of the value from the tag OffsetTime, OffsetTimeOriginal or OffsetTimeDigitized.
+This is useful when the image doesn't contain an OffsetTime* tag and the offset is different from the local time, or when the image contains a tag that is incorrect.
+The format of this option should match that of the tag OffsetTime*, specifically it must be "+HH:MM" or "-HH:MM".
+If the camera was using China Standard Time, e.g. in the winter in Taiwan, then you should supply
+an offset of "+8:00".
+gpsbabel -i gpx -f holiday.gpx -o exif,offset=+08:00 -F IMG0784.JPG
+Data Logger iBlue757 csv (iblue757) Home ESRI shapefile (shape)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_shape.html
+ESRI shapefile (shape)
+This format can...
+read and write waypoints
+read and write tracks
+read and write routes
+This format has the following options: name, url .
+This format reads and writes ESRI shapefiles.
+When reading a shapefile Point, PointZ and PointM shapes are
+mapped to waypoints. PolyLine(Arc), PolyLineZ(ArcZ) and PolyLineM(ArcM) shapes are mapped to routes.
+When writing a shapefile waypoints are mapped to Point shapes and routes or tracks
+are mapped to PolyLine(Arc) shapes depending on the the objective given by the -w, -r or -t option.
+Because shapefiles can only contain one type of shape these options are mutually exclusive.
+The minimum shape file set for read consists of a .shp, .shx and .dbf file. A .cpg file will be checked if it exists.
+When passing a file name for a set of shape files the name of any of the files from this set can be used. The files must be unzipped.
+On read any projection format in a .prj file will be ignored. This may or may not result in a misinterpretation of the data.
+GPSBabel expects the coordinate system used in the shapefile to be a Geographic Coordinate System with units in decimal degrees measuring degrees of longitude (x-coordinates) and degrees of latitude (y-coordinates), e.g. WGS 84.
+To transform from the spatial reference system described in the .prj file to the Geographic Coordinate System WGS 84 you can use the GDAL utility ogr2ogr, e.g. "ogr2ogr -t_srs EPSG:4326 output.shp input.shp".
+On read an attempt will be made to check the code page used by the .dbf file and
+report if it is not UTF-8. However, character data within the .dbf file is always processed as if it was encoded with UTF-8.
+If the .dbf file was using a different code page this may or may not cause a problem.
+name option
+Source for name field in .dbf.
+This option specifies where to get name information for each shape. Without this option the name data will be fetched from a field named "NAME" if it exists in the .dbf file.
+It the value is a set of digits then the name is fetched from a record with that field index in the .dbf file.
+Otherwise, if the value does not start with a '+' character, the name is fetched from record with that field name in the .dbf file.
+When the value starts with a '+' character then multiple records from the .dbf file can be combined to create the name.
+The plus character should be followed by a set of digit(s) representing a field index, or a field name as above.
+This may be followed by an additional '+' character, and another set of digits or a field name.
+As many records as desired can be selected in this fashion.
+For example shape,name=+0+4 would create a name by combining records with field indices 0 and 4.
+shape,name=+osm_id+name would create a name by combining records with field names 'osm_id' and 'name'.
+url option
+Source for URL field in .dbf.
+This option specifies where to get URL information for each shape. Without this option the URL data will be fetched from a field named "URL" if it exists in the .dbf file.
+It the value is a set of digits then the URL is fetched from a record with that field index in the .dbf file.
+Otherwise, the URL is fetched from record with that field name in the .dbf file.
+Embedded Exif-GPS data (.jpg) (exif) Home FAI/IGC Flight Recorder Data Format (igc)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_xcsv.html
+? Character Separated Values (xcsv)
+This format can...
+read and write waypoints
+This format is a very flexible module that can be used to read or write
+nearly any plain-text record-based waypoint file. This flexibility is
+achieved by combining this format with "style" files that describe the
+format of the waypoint files.
+There are several formats built in to GPSBabel that use the underlying xcsv
+machinery. Each of those formats takes the same options as the xcsv format,
+with the obvious exception of the style option.
+Those formats are all based on style files that can be found in
+the "style" directory in the GPSBabel source distribution.
+style option
+Full path to XCSV style file.
+This option specifies the style file that defines the records to be read on
+input or written on output. This is not a valid option for the various
+built-in xcsv-based styles; they have prebuilt style definitions.
+For information on the format of xcsv style files, see
+Appendix C, GPSBabel XCSV Style Files.
+snlen option
+Max synthesized shortname length.
+This option specifies the maximum allowable length for a short name on
+output. This option overrides the style file.
+Valid values for this option are 0 (off) and 1 (on).
+snwhite option
+Allow whitespace synth. shortnames.
+When this option is specified, GPSBabel will allow whitespace (spaces or tabs)
+in generated short names. This option overrides the style file.
+Valid values for this option are 0 (off) and 1 (on).
+snupper option
+UPPERCASE synth. shortnames.
+When this option is specified, GPSBabel will make all short names contain
+only UPPERCASE characters. This option overrides the style file.
+Valid values for this option are 0 (off) and 1 (on).
+snunique option
+Make synth. shortnames unique.
+When this option is specified, GPSBabel will ensure that all short names are
+unique within the output file. This option overrides the style file.
+Valid values for this option are 0 (off) and 1 (on).
+urlbase option
+Basename prepended to URL on output.
+This option specifies the base name to prepend to a URL on output. This
+might be useful if an input file contains URLs in a relative format and you
+need them to be in an absolute format.
+prefer_shortnames option
+Use shortname instead of description.
+This option causes GPSBabel to use the short name of the waypoint instead
+of the description. This overrides the style file.
+Valid values for this option are 0 (off) and 1 (on).
+datum option
+GPS datum (def. WGS 84).
+This option specifies the GPS datum to be used on read or write. Valid values for this
+option are listed in Appendix A, Supported Datums.
+utc option
+Write timestamps with offset x to UTC time.
+Chapter 3. The Formats Home All database fields on one tab-separated line (tabsep)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_text.html
+Textual Output (text)
+This format can...
+write waypoints
+This format has the following options: nosep, encrypt, logs, degformat, altunits, splitoutput .
+This is a simple human readable version of the data file,
+handy for listings of any type of waypoint files.
+The following command line reads a GPX file with
+Groundspeak extensions and writes a text file with encrypted hints:
+gpsbabel -i gpx -f 12345.gpx -o text,encrypt -F 12345.txt
+nosep option
+Suppress separator lines between waypoints.
+To suppress the dashed lines between waypoints, use this option.
+encrypt option
+Encrypt hints using ROT13.
+Use this option to encrypt hints from Groundspeak GPX files.
+logs option
+Include groundspeak logs if present.
+Use this option to include Groundspeak cache logs in the created document.
+degformat option
+Degrees output as 'ddd', 'dmm'(default) or 'dms'.
+When GPSBabel writes coordinates, this option is consulted to see if it
+should write decimal degrees ('ddd') decimal minutes ('dmm') or degrees,
+minutes, seconds ('dms'). The default is 'dmm'.
+altunits option
+Units for altitude (f)eet or (m)etres.
+This option should be 'f' if you want the altitude expressed in feet and
+'m' for meters. The default is 'f'.
+splitoutput option
+Write each waypoint in a separate file.
+Splits output into separate files for each waypoint by appending a
+decimal number to the output filename.
+Example 3.38. Example for splitoutput option to text format
+If "MyPQ.gpx" contains five waypoints,
+gpsbabel -i gpx -f MyPocketQuery -o text,split -F blah
+will result in files named blah1 ... blah5, each containing info
+from one of those waypoints.
+Tab delimited fields useful for OpenOffice (openoffice) Home Universal csv with field structure in first line (unicsv)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_garmin.html
+Garmin serial/USB protocol (garmin)
+This format can...
+read and write waypoints
+read and write tracks
+read and write routes
+This format has the following options: snlen, snwhite, deficon, get_posn, power_off, erase_t, resettime, category, bitscategory, baud, codec .
+GPSBabel supports a wide variety of Garmin hardware via serial
+on most operating systems and USB on Windows, Linux, and OS X.
+For serial models, be sure the GPS is set for "Garmin
+mode" in setup and that nothing else (PDA hotsync programs, gpsd,
+getty, pppd, etc.) is using the serial port.
+Supported Garmin GPS receivers with USB include
+AstroForerunner 205GPSMAP 60CSxStreetPilot 2650
+Edge 205Forerunner 301GPSMAP 60CxStreetPilot 2720
+Edge 305Forerunner 305GPSMAP 76CStreetPilot 2730
+eTrex Legend CForetrex 201GPSMAP 76CSStreetPilot 2820
+eTrex Legend CxForetrex 301GPSMAP 76CSXStreetPilot 7200
+eTrex Legend HGPS 18[1]GPSMAP 76CxStreetPilot 7500
+eTrex Legend HCxGPSMAP 195GPSMAP 96StreetPilot c310
+eTrex Summit CxGPSMAP 276CGPSMAP 96CStreetPilot c320
+eTrex Summit HCGPSMAP 295QuestStreetPilot c330
+eTrex Venture CGPSMAP 296CQuest IIStreetPilot c340
+eTrex Venture CxGPSMAP 378Rhino 520StreetPilot i2
+eTrex Venture HCGPSMAP 396Rhino 530StreetPilot i3
+eTrex Vista CGPSMAP 478Rhino 520 HCxStreetPilot i5
+eTrex Vista CxGPSMAP 496Rhino 530 HCx
+eTrex Vista HGPSMAP 60CStreetPilot 2610
+eTrex Vista HCxGPSMAP 60CSStreetPilot 2620
+the following Bluetooth Garmin products:
+GPS 10[1]
+and most serial Garmin GPS receivers including:
+eMapeTrex HGPS 12 Rhino 110
+eTrex CamoForerunner 201GPS 12XL Rhino 120
+eTrex LegendForetrex 201GPS III Rhino 130
+eTrex SummitGeko 201GPS III+ StreetPilot III
+eTrex VentureGeko 301GPS II StreetPilot III+
+eTrex VistaGPS 12CX GPS II+
+eTrex (Basic Yellow)GPS 12Map GPS V
+The following Garmin GPS receivers are supported, but they do not
+support Garmin communication protocol and don't work with the
+garmin option. To use these receivers, read or write
+GPX files from the mass storage device as mounted on your computer.
+eTrex 10[2]Nuvi 255[2]Nuvi 770[2]Nuvi 1690T[2]
+eTrex 20[2]Nuvi 250W[2]Nuvi 775T[2]Nuvi 3750[2]
+eTrex 30[2]Nuvi 255W[2]Nuvi 780[2]Nuvi 3760T[2]
+Colorado 300[2]Nuvi 260[2]Nuvi 785T[2]Nuvi 3790T[2]
+Colorado 400c[2]Nuvi 265T[2]Nuvi 880[2]Oregon 200[2]
+Colorado 400i[2]Nuvi 265WT[2]Nuvi 885T[2]Oregon 300[2]
+Colorado 400t[2]Nuvi 260W[2]Nuvi 1200[2]Oregon 400c[2]
+Dakota 10[2]Nuvi 270[2]Nuvi 1250[2]Oregon 400i[2]
+Dakota 20[2]Nuvi 275T[2]Nuvi 1260T[2]Oregon 400t[2]
+GPSMap 62[2]Nuvi 300[2]Nuvi 1300[2]Oregon 450[2]
+GPSMap 62sc[2]Nuvi 310[2]Nuvi 1350[2]Oregon 450t[2]
+GPSMap 62stc[2]Nuvi 350[2]Nuvi 1370T[2]Oregon 550[2]
+GPSMap 78[2]Nuvi 370[2]Nuvi 1390T[2]Oregon 550t[2]
+GPSMap 78s[2]Nuvi 465T[2]Nuvi 1350[2]StreetPilot c510[2]
+GPSMap 78sc[2]Nuvi 500[2]Nuvi 1490T[2]StreetPilot c530[2]
+Montana 600[2]Nuvi 550[2]Nuvi 2250[2]StreetPilot c550[2]
+Montana 650[2]Nuvi 600[2]Nuvi 2250LT[2]StreetPilot c580[2]
+Montana 650t[2]Nuvi 650[2]Nuvi 2350[2]Road Tech Zumo[2]
+Nuvi 30[2]Nuvi 650FM[2]Nuvi 2350LT[2]Zumo 220[2]
+Nuvi 40[2]Nuvi 660[2]Nuvi 2360LT[2]Zumo 450[2]
+Nuvi 50[2]Nuvi 670[2]Nuvi 2405[2]Zumo 500[2]
+Nuvi 200[2]Nuvi 680[2]Nuvi 2450[2]Zumo 550[2]
+Nuvi 205[2]Nuvi 750[2]Nuvi 2450LM[2]Zumo 660[2]
+Nuvi 200W[2]Nuvi 755T[2]Nuvi 2450LT[2]Zumo 665[2]
+Nuvi 205W[2]Nuvi 760[2]Nuvi 2450LMT[2]Surely any Garmin product that Garmin actually sensibly designed after 2006 or so.[2]
+Nuvi 250[2]Nuvi 765T[2]Nuvi 2505[2]
+None of the GPSBabel developers has access to every model on that
+list, but we've received reports of success and/or have reasonable
+expectations that the above models work. If you succeed with
+a model that is not on that list, please send a message to the
+gpsbabel-misc mailing list with the details so that we may add it.
+Not every feature on every model is supported. For example,
+while we do extract data such as heart rate and temperature from
+tracks on the sporting models like Edge and Forerunner, GPSBabel
+is not a fitness program at its core and does not support features
+like workouts or calorie/fitness zone data. Furthermore, sporting
+models don't support track upload. When trying to upload tracks to
+these devices, GPSBabel converts them to courses on the fly and
+uploads these instead. When uploading waypoints at the same
+time, these are converted to course points by mapping them to the
+nearest track point on the track/course (no matter how far away from
+the track they are). Since course point creation requires time
+stamps for the track points, they are created automatically assuming
+a speed of 10 km/h for tracks that lack them.
+To communicate with a Garmin GPS serially, use the name of that
+serial port such as COM1 or /dev/cu.serial.
+To communicate via USB use usb: as the filename on all OSes.
+Thus, to read the waypoints from a Garmin USB receiver and write
+them to a GPX file:
+gpsbabel -i garmin -f usb: -o gpx -F blah.gpx
+If you have multiple units attached via USB, you may provide
+a unit number, with zero being the implied default. So if you
+have three USB models on your system, they can be addressed as
+usb:0, usb:1, and usb:2. To get a list of recognized devices,
+specify a negative number such as:
+gpsbabel -i garmin -f usb:-1
+When reporting problems with the Garmin format, be sure to include
+the full unit model, firmware version, and be prepared to offer
+debugging dumps by adding -D9 to the command line, like:
+gpsbabel -D9 -i garmin -f usb: -o gpx -F blah.gpx
+Custom icons are supported on units that support that.
+Neither GPSBabel nor your firmware know what is associated with any
+given slot number. They don't know that the picture you placed in the
+first slot is a happy face, they only know they're in the lowest
+numbered slot. GPSBabel names the them consistently with Mapsource,
+so they are named 'Custom 0' through 'Custom 511'.
+For models where the connection on the GPS is a serial interface,
+be sure the GPS is set for "Garmin
+mode" in setup and that nothing else (PDA hotsync programs, gpsd,
+getty, pppd, etc.) is using the serial port.
+For models connected via USB, we recommend use of the usb:
+filename. For this to work on Windows, you must install
+the Garmin driver. For Linux, this will fail if you have the garmin_gps
+kernel module loaded.
+See the Operating System Notes for details.
+This module also supports realtime tracking
+which allows realtime position reports from a Garmin GPS receiver over USB
+or serial.
+Important
+The following Garmin units do not follow the standard Garmin
+communications protocol and are not supported
+by GPSBabel.
+Marine plotters:
+GPSMap 420GPSMap 450GPSMap 530GPSMap 545
+GPSMap 430GPSMap 520GPSMap 535GPSMap 550
+GPSMap 440GPSMap 525GPSMap 540GPSMap 555
+The PDA products
+iQue 3000
+iQue 3200
+iQue 3600
+iQue M3
+iQue M4
+iQue M5
+snlen option
+Length of generated shortnames.
+This option overrides the internal logic to figure out how many
+characters an addressed Garmin GPS will support when using the '-s' smartname
+option. This should be necessary only if you have a receiver type that
+GPSBabel doesn't know about or if you want to "dumb down" one unit to match
+another, such as wanting waypoint names in a StreetPilot 2720 (which supports
+20 character names) to exactly match those in a 60CS (which supports 10).
+snwhite option
+Allow whitespace synth. shortnames.
+This options controls whether spaces are allowed in generated
+smart names when using the '-s' option.
+deficon option
+Default icon name.
+This option specifies the icon or waypoint type to write for each waypoint on
+output.
+If this option is specified, its value will be used for all waypoints, not
+just those that do not already have descriptions. That is, this option
+overrides any icon description that might be in the input file.
+Value specified may be a number from the Garmin Protocol Spec or a name
+as described in the Appendix B, Garmin Icons.
+This option has no effect on input.
+get_posn option
+Return current position as a waypoint.
+This options gets the current longitude and latitude from the attached GPS device
+and returns it as a single waypoint for further processing. For example,
+to return the current position from a USB Garmin to a KML file:
+gpsbabel -i garmin,get_posn -f usb: -o kml -F myposition.kml
+power_off option
+Command unit to power itself down.
+This command forces an immediate powerdown of the addressed Garmin
+receiver. It is ignored on hardware that does not support this command.
+Obviously, further processing once you have sent a "power off" command to
+a unit that supports it is rather futile, so place this option carefully
+in your command.
+gpsbabel -o garmin,power_off -F /dev/ttyS0
+erase_t option
+Erase existing courses when writing new ones.
+By default, GPSBabel makes effort in order to keep courses already present on
+the device, if any. This option allow to replace courses already present. If
+you don't mind to keep old courses, this option is recommended because it
+allows a faster transfer.
+This option applies only to Garmin devices that support courses such as the Edge 305 or the Forerunner 305.
+resettime option
+Sync GPS time to computer time.
+This option is experimental and was added to solve a very specific problem.
+Certain Garmin units (the original black and white Vista is known to have
+this) will sometimes scramble their clock crazy far into the future (like
+2066). When this happens, the GPS itself may or may not work and
+later conversations with GPSBabel may fail as the time overflows the
+documented range. The use of resettime brings the GPS's internal clock
+back close enough to reality that the GPS itself can then "fix" it when
+it has next a lock.
+category option
+Category number to use for written waypoints.
+This numeric option will force waypoints to be written with that
+category number when sending to a Garmin receiver that has category
+support. It is ignored on receivers without that capability.
+bitscategory option
+Bitmap of categories.
+This option is closely related to the 'category' option. While category
+allows you to choose a single category that waypoints should appear in,
+this options allows you to specify a bitmask to be used for the category.
+Options may be specified in either decimal or hex.
+Example 3.11. Example for garmin bitcategory option to put all waypoints in categories 1 and 16.
+The following two commands are equivalent. They place a the point in both the first and last of the sixteen available categories.
+gpsbabel -i gpx -f PocketQuery.gpx -o garmin,bitcategory=32769 -F usb:
+gpsbabel -i gpx -f PocketQuery.gpx -o garmin,bitcategory=0x8001 -F usb:
+baud option
+Speed in bits per second of serial port (baud=9600).
+Sets baud rate on some Garmin serial unit to the specified baud rate. Garmin protocol uses 9600 bps by default, but there is a rarely documented feature in Garmin binary protocol for switching baud rate. Highest option is 115200.
+Download track log and waypoints 12 times faster than default:
+gpsbabel -t -w -i garmin,baud=115200 -f /dev/ttyUSB0 -o gpx -F garmin-serial.gpx
+At the end of the transfer the baud rate is switched to back to the default
+of 9600. If the connection breaks and the unit is stuck at a high baud rate power
+cycling should restore the original baud rate.
+This option does not affect USB transfer.
+Because this feature uses undocumented Garmin protocols, it may or may
+not work on your device. The author reported success with
+eTrex Vista, GPSMAP 76s, and GPS V, but it seems likely to be problematic
+on older units and may be more problematic for writing to the device than
+reading data from the device.
+codec option
+override codec to use for device.
+This lets you override the default codec used for your device when reading or writing
+strings from or to your Garmin device. The default codec is device dependent, you can see
+what codec is being used with your device by adding the -vs option to the command line.
+gpsbabel -vs -w -i garmin -f usb: -o gpx -F garmin.gpx
+gpsbabel -w -i garmin,codec=windows-1251 -f usb: -o gpx -F garmin.gpx
+gpsbabel -w -i gpx -f garmin.gpx -o garmin,codec=windows-1251 -F usb:
+[1] This model does not support transfer of waypoints, tracks, or routes, but may be used with the realtime tracking feature.
+[2] This unit uses GPX format, not Garmin protocol. Therefore one should communicate with it by reading and writing GPX files instead of using this format. Members of this class of products do not support realtime positioning protocol.
+Garmin Points of Interest (.gpi) (garmin_gpi) Home Garmin Training Center (.tcx/.crs/.hst/.xml) (gtrnctr)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_mtk.html
+MTK Logger (iBlue 747,Qstarz BT-1000,...) download (mtk)
+This format can...
+read waypoints
+read tracks
+This format has the following options: erase, erase_only, log_enable, csv, block_size_kb .
+This format is the serial download protocol for the MTK chips.
+Mediatek's MT3301/3179 (MTKv1) and MT3318 (MTKv2) chips are used
+in a large number of products sold under different names.
+Many GPS products, especially of the data logger variety, expose
+the Mediatek protocol to the user via USB. Some modify Mediatek's
+protocol in minor ways, but the core protocol is very commonly
+seen in loggers.
+The Holux M-241 and GPSport 245
+are examples of a device using an incompatible variation of the MTK
+protocol.
+The following products are known or are expected to work with this module.
+As the products are typically very low cost, they tend to have a short
+product life cycle and are often imported to different areas under
+different names. Keeping
+track of the list is difficult. Often the "same" GPS is sold in different
+plastic or with different Windows software or different options such as
+compass or motion sensors or charging cables with different model numbers.
+If you can confirm success with others, please share with us.
+Table 3.16. Devices supported by MTK module
+ProductConfirmed to workNotes
+iBlue 821YesAvailable from Semsons
+iBlue 747, 747A+YesAvailable from Semsons
+QStarz BT-1000, BT-Q1000X, BT-1000eXYes
+iTrek Z1
+The Mediatek chip offers a native serial port. Data logger designers
+frequently pair this with commodity USB/Serial converter internally. So
+these devices typically look like Prolific, FTDI, or Silab usb/serial
+devices to the host OS. You'll need drivers for that whatever chip
+your product uses for your operating system. For the "A+ GPS Recorder",
+the Silicon Labs CP210x chip is used. On OS/X, you'll get
+awesome device names like /dev/cu.usbmodem1d13410 - fortunately, our GUI
+makes that multiple choice so you don't have to guess.
+Downloaded data will be stored in data.bin file in the current
+directory together with the chosen output format. This is a rather
+uncommon feature in GPSBabel's formats and is likely to change in future
+versions.
+See mtk-bin on how trackpoints/waypoints are handled
+Example 3.31. Command showing MTK download track and waypoints and erase on Linux
+gpsbabel -t -w -i mtk,erase -f /dev/ttyUSB0 -o gpx -F out.gpx
+For more info and tweaks on MTK based loggers:
+MTK Tips and Tweaks and
+iBlue 747 Logger
+For info about the used log format, see
+MTK binary format
+Most of the loggers cannot receive bluetooth commands; they can only send
+data. Since GPSBabel needs to send commands to the GPS device it won't
+work. Download the data using the USB cable instead.
+erase option
+Erase device data after download.
+This option erases the track log from the device after download.
+erase_only option
+Only erase device data, do not download anything.
+This option will only erase the logger data. No data is downloaded.
+This option is typically used as a second step after the data has been downloaded and verified.
+log_enable option
+Enable logging after download.
+This option will enable the logger after download.
+By default the logger is re-enabled when download is finished if previously were enabled.
+But if the download is aborted or failed the log functionality won't be enabled again.
+csv option
+MTK compatible CSV output file.
+This option will create an additional CSV output file.
+The CSV file is compatible with the original MTK logger application.
+block_size_kb option
+Size of blocks in KB to request from device.
+MTK Logger (iBlue 747,...) Binary File Format (mtk-bin) Home National Geographic Topo .tpg (waypoints) (tpg)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_skytraq.html
+SkyTraq Venus based loggers (download) (skytraq)
+This format can...
+read waypoints
+read tracks
+This format has the following options: erase, targetlocation, configlog, baud, initbaud, read-at-once, first-sector, last-sector, dump-file, no-output, gps-utc-offset, gps-week-rollover .
+Serial download protocol for GPS data loggers based on Skytraq Venus 5 and Venus 6 chipsets.
+This chipset is used by a number of devices from different manufacturers.
+If your logger came with the Windows software iTravelTech GPS Photo Tagger, chances are that you can
+use this format to read its memory.
+Following a list of devices which should be supported by this module
+(Note that not all of them have actually been tested, so if you can confirm that additional models work, please mail the gpsbabel-misc group with your success, tips, and any pertinent links for your model.):
+Table 3.17. Devices supported by skytraq module
+ManufacturerModelUSB (baud)Bluetooth (baud)
+SJA"3-in-1" GPS loggerup to 2304009600
+NavilockBT-455PDLuntesteduntested
+PolarisTravel Honeyup to 2304009600
+Pearl DiffusionKeymate STV-5untesteduntested
+CanmoreGT-730FL-Suntestedn/a
+CanmoreGT-750Funtesteduntested
+GisteqDPL900up to 230400untested
+Adapt MobileKeychain Prountesteduntested
+Adapt Mobile Keychain Pro96009600
+Windows users of GPSBabel version 1.5.2 or less may have to explicitly specify a bit rate of 115200 or lower.
+Example 3.32. Command showing skytraq download of tracks and erasing the logger on Linux
+gpsbabel -i skytraq,erase -f /dev/ttyUSB0 -o gpx -F out.gpx
+Example 3.33. Command showing skytraq erasing the logger without download on Linux
+gpsbabel -i skytraq,erase,no-output -f /dev/ttyUSB0
+If available, reading the logger using bluetooth should also work. However, many devices support only one
+specific baud rate over bluetooth, e.g. 9600. In that case you should use the option baud=0
+to tell GPSBabel to use that default baud rate:
+Example 3.34. Command showing skytraq download tracks via bluetooth on Linux
+rfcomm bind 0 <bdaddr>
+gpsbabel -i skytraq,baud=0 -f /dev/rfcomm0 -o gpx -F out.gpx
+erase option
+Erase device data after download.
+targetlocation option
+Set location finder target location as lat,lng.
+The device provides a location finder built from eight LEDs and can use
+those LEDs to guide you to a location. You can set the target location
+with the 'targetlocation' option. Use ':' as the delimiter between latitude
+and longitude. Note that GPSBabel terminates after writing the location info
+to the device, i.e. no logging data will be read from it.
+Example 3.35. Set the target location of the Skytraq location finder
+gpsbabel -i skytraq,targetlocation=12.34:-56.78 -f /dev/ttyUSB
+0 -o unicsv -F -
+Sets latitude and longitude of the location finder to N12.34 and
+W56.78 respectively.
+The arrows on the device will point you to this location as soon as
+it has a satellite fix.
+configlog option
+Configure logging parameter as tmin:tmax:dmin:dmax.
+Set the logging configuration as tmin:tmax:dmin:dmax.
+Here tmin and tmax are in seconds, and dmin and dmax in meters.
+With dt = time since last log, dx = distance since last log,
+and v the current speed, the device logs if
+(dt > tmin and dx >= dmin and v >= vmin) or dt > tmax or dx > dmax or v > vmax
+If you use this option, vmin is fixed at 0 and vmax at 65535 km/h.
+Example. Set the device to log every 6 seconds (or 10km, whichever
+happens first!)
+Example 3.36. Set the logging parameters for Skytraq device
+gpsbabel -i skytraq,configlog=6:3600:0:10000 -f /dev/ttyUSB0
+baud option
+Baud rate used for download.
+The following baud rates can be used: 4800, 9600, 19200, 38400, 57600, 115200, 230400.
+Note that your logger might not support all of them (especially 230400 which isn't documented
+in the chipset manual, though there are known devices that are capable of this speed).
+If baud=0 (zero) download takes place at the baud rate the
+device is currently set to. This is especially useful for Bluetooth connections since they
+often don't allow changing the baud rate.
+initbaud option
+Baud rate used to init device (0=autodetect).
+The "initbaud" option might be helpful if autodetection fails or takes too long. With this option you
+can tell GPSBabel the baud rate the device is currently set to. In contrast, the option "baud" specifies
+the rate at which the actual download should take place. If it is different than "initbaud" (or the autodetected
+rate, if initbaud wasn't given), the initial setting will be restored after finishing the download.
+read-at-once option
+Number of sectors to read at once (0=use single sector mode).
+If read-at-once >= 1, batch mode is enabled with that many sectors being read at a time.
+A value of zero disables batch mode and switches to single read mode. Not all devices support batch mode; in that case
+gpsbabel automatically switches to single read mode.
+Under normal circumstances, the larger this number the faster the transfer.
+Reducing read-at-once or even switching to single sector mode might help when you get
+transmission errors/aborts.
+first-sector option
+First sector to be read from the device.
+The logger's memory is organized in sectors, serially numbered starting at 0. Each sector takes 4096 bytes of data.
+Typical devices hold about 250 sectors. The memory is always filled from sector 0 on, until it is full or the device being
+erased again by the user.
+Normally you can safely omit this option. However, it might be useful to read data from erased devices: we observed
+that on erase, only the first two sectors are actually cleared. The following example shows how to read the remaining data:
+Example 3.37. Command showing how to read data from an erased device
+gpsbabel -i skytraq,first-sector=2 -f /dev/ttyUSB0 -o gpx -F out.gpx
+last-sector option
+Last sector to be read from the device (-1: smart read everything).
+A value of -1 (the default) enables automatic mode, i.e. reading is stopped when an empty sector is
+encountered.
+We observed that sometimes the device doesn't report the correct number of used sectors, which confuses the Windows
+software, so that it might not get all trackpoints.
+In contrast, our algorithm ensures that everything is being read (please report if it doesn't work for you).
+dump-file option
+Dump raw data to this file.
+Writes raw data as it is read from the logger to the file given as this option's argument
+(additional to decoding it as usual). The resulting binary files can be read and decoded by the skytraq-bin format.
+Mainly useful for debugging/development purposes.
+no-output option
+Disable output (useful with erase).
+If this option is given, no GPS log data will be read from the device
+(unless "dump-file" is given too; in that case only decoding will be disabled).
+gps-utc-offset option
+Seconds that GPS time tracks UTC (0: best guess).
+gps-utc-offset is used to override the built-in table of offsets of
+the offset between GPS time and UTC time. This chipset reports only
+GPS time to the host and relies on software to know every time an adjustment
+is made. Since GPS time offsets can change without a new version of GPSBabel
+is released, those that care about total accuracy can override it.
+gpsbabel
+-i skytraq.bin,gps-utc-offset=15 -f filename.bin
+Indicates that GPS is ahead of UTC by fifteen seconds, as was the case in 2009.
+Consult formal explanation of GPS time vs. UTC time if you're into that.
+gps-week-rollover option
+GPS week rollover period we're in (-1: best guess).
+gps-week-rollover is used to override the best-guessing of GPS week rollover period
+we're currently in: skytraq log data contains dates in the form of GPS weeks,
+which roll over to 0 every 1024 weeks (close to 20 years).
+Table 3.18. GPS week rollover dates
+Starting from:gps-week-rollover value:
+1980-01-06 00:00:00 UTC0
+1999-08-21 23:59:47 UTC1
+2019-04-06 23:59:42 UTC2
+The default behavior when gps-week-rollover isn't given (or is a negative number)
+is to assume the input data has been logged within the preceding 1024 weeks from the
+time gpsbabel is run, which should be perfectly fine in almost all cases.
+The following example:
+gpsbabel -i skytraq.bin,gps-week-rollover=1 -f filename.bin
+indicates that logged data is assumed to be from the period between 21/22 Aug 1999 and 6/7 April 2019.
+See You flight analysis data (cup) Home SkyTraq Venus based loggers Binary File Format (skytraq-bin)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_miniHomer.html
+MiniHomer, a skyTraq Venus 6 based logger (download tracks, waypoints and get/set POI) (miniHomer)
+This format can...
+read waypoints
+read tracks
+This format has the following options: baud, dump-file, erase, first-sector, initbaud, last-sector, no-output, read-at-once, Home, Car, Boat, Heart, Bar, gps-utc-offset, gps-week-rollover .
+Serial download protocol for GPS data loggers called "miniHomer".
+These loggers are based on Skytraq Venus 5 and Venus 6 chipsets, but with modified firmware.
+The miniHomer logger has five POI (or better: Point-to-Return, PTR?), which can be set programatically. The miniHomer module in gpsbabel is an extension of the skytraq module.
+Following a list of devices which should be supported by this module
+(Note that not all of them have actually been tested, so if you can confirm that additional models work, please mail the gpsbabel-misc group with your success, tips, and any pertinent links for your model.)
+Table 3.15. Devices supported by miniHomer module
+ManufacturerModelUSB (baud)Bluetooth (baud)
+Navin
+Z:NEX
+miniHomerup to 230400this device does not have bluetooth
+Example 3.21. Command showing miniHomer download of tracks and erasing the logger on Linux
+gpsbabel -i miniHomer,erase -f /dev/ttyUSB0 -o gpx -F out.gpx
+Example 3.22. Command showing miniHomer erasing the logger without download on Linux
+gpsbabel -i miniHomer,erase,no-output -f /dev/ttyUSB0
+miniHomer has five POI called Home, Car, Boat, Heart, Bar. You can set the lla
+(Latitude, Longitude, Altitude) for each of the POI. The format is
+<name>=<lat>:<lng>[:<alt>]
+Once the according POI symbol is selected on miniHomer, the display shows you the direction and distance to the POI.
+Example 3.23. Command showing miniHomer setting Car and Home POI
+gpsbabel -i miniHomer,Car=36.790145:-6.352898,Home=-3.066667:37.359167:5895 -f /dev/ttyUSB0 -o gpx -F out.gpx
+Sets the Car/Home symbols' latitude longitude and altitude.
+If you select the Car/Home symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+baud option
+Baud rate used for download.
+The following baud rates can be used: 4800, 9600, 19200, 38400, 57600, 115200, 230400.
+Note that your logger might not support all of them (especially 230400 which isn't documented
+in the chipset manual, though there are known devices that are capable of this speed).
+If baud=0 (zero) download takes place at the baud rate the
+device is currently set to. This is especially useful for Bluetooth connections (if available) since they
+often don't allow changing the baud rate.
+dump-file option
+Dump raw data to this file.
+This function is identical to the dump-file function of skytraq module:
+Writes raw data as it is read from the logger to the file given as this option's argument
+(additional to decoding it as usual). The resulting binary files can be read and decoded by the skytraq-bin format.
+Mainly useful for debugging/development purposes.
+erase option
+Erase device data after download.
+Erase log buffer.
+first-sector option
+First sector to be read from the device.
+This function is identical to the first-sector function of skytraq module.
+The logger's memory is organized in sectors, serially numbered starting at 0. Each sector takes 4096 bytes of data.
+Typical devices hold about 250 sectors. The memory is always filled from sector 0 on, until it is full or the device being
+erased again by the user.
+Normally you can safely omit this option. However, it might be useful to read data from erased devices: we observed
+that on erase, only the first two sectors are actually cleared. The following example shows how to read the remaining data:
+Example 3.24. Command showing how to read data from an erased device
+gpsbabel -i miniHomer,first-sector=2 -f /dev/ttyUSB0 -o gpx -F out.gpx
+initbaud option
+Baud rate used to init device (0=autodetect).
+This function is identical to the init-baud file function of skytraq module.
+The "initbaud" option might be helpful if autodetection fails or takes too long. With this option you
+can tell GPSBabel the baud rate the device is currently set to. In contrast, the option "baud" specifies
+the rate at which the actual download should take place. If it is different than "initbaud" (or the autodetected
+rate, if initbaud wasn't given), the initial setting will be restored after finishing the download.
+Please note that miniHomer by default uses 38400bps and does not autodetect the port speed. If you need autodetect, start as
+gpsbabel -i miniHomer,initbaud=0 -f /dev/ttyUSB0 -o gpx -F out.gpx
+last-sector option
+Last sector to be read from the device (-1: smart read everything).
+A value of -1 (the default) enables automatic mode, i.e. reading is stopped when an empty sector is
+encountered.
+We observed that sometimes the device doesn't report the correct number of used sectors, which confuses the Windows
+software, so that it might not get all trackpoints.
+In contrast, our algorithm ensures that everything is being read (please report if it doesn't work for you).
+no-output option
+Disable output (useful with erase).
+If this option is given, no GPS log data will be read from the device
+(unless "dump-file" is given too; in that case only decoding will be disabled).
+read-at-once option
+Number of sectors to read at once (0=use single sector mode).
+If read-at-once >= 1, batch mode is enabled with that many sectors being read at a time.
+A value of zero disables batch mode and switches to single read mode. Not all devices support batch mode; in that case
+gpsbabel automatically switches to single read mode.
+Under normal circumstances, the larger this number the faster the transfer.
+Reducing read-at-once or even switching to single sector mode might help when you get
+transmission errors/aborts.
+Home option
+POI for Home Symbol as lat:lng[:alt].
+The device provides a location finder display supporting five locations "Home", "Car", "Boat", "Heart", "Bar".
+You can program the location of each either by a keypress on the device (which uses the actual position)
+or with GPSBabel (which lets you use any position)
+You can set the location of "Home" with the 'Home' option. Use ':' as the delimiter between latitude, longitude and altitude.
+You can leave altitude out, in which case it is assumed to be zero.
+Note that GPSBabel terminates after writing the location info to the device, i.e. no logging data will be read from it.
+Example 3.25. Set the target location of the miniHomer Home POI
+gpsbabel -i miniHomer,Home=-3.066667:37.359167:5895 -f /dev/ttyUSB0 -o unicsv -F -
+Sets the Home symbols' latitude to 3.066667S longitude to 37.359167E and altitude to 5895m.
+If you select the Home symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+Car option
+POI for Car Symbol as lat:lng[:alt].
+The device provides a location finder display supporting five locations "Home", "Car", "Boat", "Heart", "Bar".
+You can program the location of each either by a keypress on the device (which uses the actual position)
+or with GPSBabel (which lets you use any position)
+You can set the location of "Car" with the 'Car' option. Use ':' as the delimiter between latitude, longitude and altitude.
+You can leave altitude out, in which case it is assumed to be zero.
+Note that GPSBabel terminates after writing the location info to the device, i.e. no logging data will be read from it.
+Example 3.26. Set the target location of the miniHomer Car POI
+gpsbabel -i miniHomer,Car=-25.272309:153.235330 -f /dev/ttyUSB0 -o unicsv -F -
+Sets the Car symbols' latitude to 25.272309S longitude to 153.235330E and altitude to 0m.
+If you select the Car symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+Boat option
+POI for Boat Symbol as lat:lng[:alt].
+The device provides a location finder display supporting five locations "Home", "Car", "Boat", "Heart", "Bar".
+You can program the location of each either by a keypress on the device (which uses the actual position)
+or with GPSBabel (which lets you use any position)
+You can set the location of "Boat" with the 'Boat' option. Use ':' as the delimiter between latitude, longitude and altitude.
+You can leave altitude out, in which case it is assumed to be zero.
+Note that GPSBabel terminates after writing the location info to the device, i.e. no logging data will be read from it.
+Example 3.27. Set the target location of the miniHomer Boat POI
+gpsbabel -i miniHomer,Boat=32.29287:-64.77527 -f /dev/ttyUSB0 -o unicsv -F -
+Sets the Boat symbols' latitude to 32.29287N longitude to 64.77527E and altitude to 0m.
+If you select the Home symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+Heart option
+POI for Heart Symbol as lat:lng[:alt].
+The device provides a location finder display supporting five locations "Home", "Car", "Boat", "Heart", "Bar".
+You can program the location of each either by a keypress on the device (which uses the actual position)
+or with GPSBabel (which lets you use any position)
+You can set the location of "Heart" with the 'Heart' option. Use ':' as the delimiter between latitude, longitude and altitude.
+You can leave altitude out, in which case it is assumed to be zero.
+Note that GPSBabel terminates after writing the location info to the device, i.e. no logging data will be read from it.
+Example 3.28. Set the target location of the miniHomer Heart POI
+gpsbabel -i miniHomer,Heart=36.1269:-115.1698 -f /dev/ttyUSB0 -o unicsv -F -
+Sets the Heart symbols' latitude to 36.1269N longitude to 115.1698W and altitude to 0m.
+If you select the Heart symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+Bar option
+POI for Bar Symbol as lat:lng[:alt].
+The device provides a location finder display supporting five locations "Home", "Car", "Boat", "Heart", "Bar".
+You can program the location of each either by a keypress on the device (which uses the actual position)
+or with GPSBabel (which lets you use any position)
+You can set the location of "Bar" with the 'Bar' option. Use ':' as the delimiter between latitude, longitude and altitude.
+You can leave altitude out, in which case it is assumed to be zero.
+Note that GPSBabel terminates after writing the location info to the device, i.e. no logging data will be read from it.
+Example 3.29. Set the target location of the miniHomer Bar POI
+gpsbabel -i miniHomer,Bar=38.99809:-86.34662 -f /dev/ttyUSB0 -o unicsv -F -
+Sets the Bar symbols' latitude to 38.99809N longitude to 86.34662W and altitude to 0m.
+If you select the Bar symbol on miniHomer, the display will show the direction and distance to
+this location as soon as it has a satellite fix.
+gps-utc-offset option
+Seconds that GPS time tracks UTC (0: best guess).
+gps-week-rollover option
+GPS week rollover period we're in (-1: best guess).
+Lowrance USR (lowranceusr) Home Mobile Garmin XT Track files (garmin_xt)
+=== https://www.gpsbabel.org/htmldoc-1.10.0/fmt_nmea.html
+NMEA 0183 sentences (nmea)
+This format can...
+read and write waypoints
+read and write tracks
+This format has the following options: snlen, gprmc, gpgga, gpvtg, gpgsa, date, get_posn, pause, append_positioning, baud, gisteq, ignore_fix .
+This format is the file representation of the NMEA
+(National Marine Electronics Association) 0183
+log and waypoint format for GPS devices. Some hardware and software
+that work with NMEA-0183 formatted data include:
+GPS Data Logger
+VisualGPS
+SparkFun GPS Datalogger
+GPS TrackMaker
+GPS Utility
+AMOD 3080 GPS
+GPSMaster
+GeoConv
+Wintec WPL-1000 GPS
+NMEAlog
+CommLinx GPS recorder
+Sony GPS_CS1
+This module also supports realtime tracking
+which allows realtime position reports from a GPS, such as one connected
+serially, over Bluetooth, or a USB module emulating a serial port, to be used
+with selected output formats. Just specify an input file that is the device
+name such as COM1: for Windows or a device-dependent name like
+/dev/cu.usbserial for Mac or /dev/ttyUSB0 for Linux. (Note that serial
+device names vary on Mac and Linux.)
+When used in realtime tracking mode, if
+GPSBabel does not sense incoming NMEA sentences arriving from the port, it
+will send Sirf "reset to NMEA" commands to the port at a variety of speeds
+in an attempt to communicate with an attached GPS. This lets devices
+like the Microsoft GPS or Pharos GPS that are Sirf chips with an integrated
+USB/Serial adapter work with this input format.
+snlen option
+Max length of waypoint name to write.
+This option specifies the maximum length to be used for waypoint names in
+the GPWPL sentence. Longer names will be shortened to no more than this
+length, but all waypoint names will remain unique.
+gprmc option
+Read/write GPRMC sentences.
+This option tells GPSBabel whether to read (on input) or write (on output)
+GPRMC sentences. The default is to read or write GPRMC sentences. To
+disable GPRMC sentences, specify gprmc=0.
+GPRMC sentences contain the "recommended minimum" positional information,
+including date and time, heading, and velocity. Note that they do not
+include altitude. For altitude, you will have to include GPGGA sentences.
+gpgga option
+Read/write GPGGA sentences.
+This option tells GPSBabel whether to read (on input) or write (on output)
+GPGGA sentences. The default is to read or write GPGGA sentences. To
+disable GPGGA sentences, specify gpgga=0.
+GPGGA sentences contain the location and quality of the GPS position fix.
+gpvtg option
+Read/write GPVTG sentences.
+This option tells GPSBabel whether to read (on input) or write (on output)
+GPVTG sentences. The default is to read or write GPVTG sentences. To
+disable GPVTG sentences, specify gpvtg=0.
+GPVTG sentences contain information about the heading and the speed at the
+time of the fix. They do not contain any location information; for that
+you will need either or both of GPGGA or GPRMC.
+gpgsa option
+Read/write GPGSA sentences.
+This option tells GPSBabel whether to read (on input) or write (on output)
+GPGSA sentences. The default is to read or write GPGSA sentences. To
+disable GPGSA sentences, specify gpgsa=0.
+GPGSA sentences contain information on the quality of the positional fix
+and the individual satellites from which it was derived. However, GPSBabel
+neither reads nor writes the individual satellite data. On input, the
+satellite fields are ignored and on output they are left blank.
+date option
+Complete date-free tracks with given date (YYYYMMDD)..
+On input, track points with times but no dates will have this date applied.
+This is necessary because some NMEA sentences contain times but no dates. If
+this option is not specified and the date cannot be determined from one or
+more of the available NMEA sentences, the tracks will be discarded.
+get_posn option
+Return current position as a waypoint.
+This options, when specified, returns the current position as a single
+waypoint.
+pause option
+Decimal seconds to pause between groups of strings.
+This option tells GPSBabel to pause between individual track records when
+used on output. This may be used with appropriate external software or
+hardware to simulate a GPS receiver for testing purposes. On Unix, for
+example, you may use a named pipe to feed the output from GPSBabel to gpsd.
+If a value for this option is specified, it is in seconds and it may be
+either a whole number of seconds or a fraction (e.g. 0.5 for a 1/2 second
+pause between trackpoints.)
+If this option is specified with a negative value, the time between adjacent
+trackpoints will be computed and used for the length of the pause. That is,
+if your trackpoints are 5 seconds apart, GPSBabel will pause 5 seconds
+between trackpoints.
+Note that very long tracks may be subject to clock drift, as GPSBabel does
+not take into account the amount of time it may take to write the NMEA
+sentences. Also, there is no guarantee that it will pause for exactly the
+specified number of seconds between samples; different operating systems
+will allow greater or lesser precision for timers, so actual precision may
+be as much as plus or minus 100 milliseconds.
+If you are using this option with compressed or simplified tracks from
+your handheld GPS receiver, you might find the
+interpolate filter useful.
+append_positioning option
+Append realtime positioning data to the output file instead of truncating.
+When writing NMEA realtime positioning data, append to the
+output file instead of truncating it on each successive position
+fix.
+baud option
+Speed in bits per second of serial port (baud=4800).
+To the "nmea" module, the "baud" option specifies the baud rate of the
+serial connection when used with the real-time tracking option.
+gisteq option
+Write tracks for Gisteq Phototracker.
+This option writes the Gisteq format - which has the extension of .GPS -
+to allow third-party GPS hardware with the Gisteq PhotoTrackr software.
+The Gisteq PhotoTrackr is a GPS data logger hardware and software package
+that allows one to easily record the locations of where the user has taken
+photos. The PhotoTrackr software works by comparing EXIF timestamps in
+digital photos with the timestamps in the tracking data. In doing so, the
+software plots the locations of the photos using Google Maps. The logging
+format used by the Gisteq hardware is very close to NMEA format, but with a
+few small quirks.
+More information can be found at the
+Gisteq site.
+ignore_fix option
+Accept position fixes in gpgga marked invalid.
+National Geographic Topo 3.x/4.x .tpo (tpo3) Home OpenStreetMap data files (osm)

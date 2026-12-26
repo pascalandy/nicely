@@ -1,0 +1,390 @@
+format_version = 1
+contract_version = 1
+skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+selection_sha256 = "406fe8ab5363a84846985d4a1c6a63ade15d8ebc4182fb661c84ce135399f33f"
+
+[[jobs]]
+id = "convert-waypoints"
+source = "gpsbabel"
+flags = ["-w"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "convert-tracks"
+source = "gpsbabel"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "convert-routes"
+source = "gpsbabel"
+flags = ["-r"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "convert-custom-style"
+source = "gpsbabel"
+flags = ["-i", "xcsv,style"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "convert-shapefile"
+source = "gpsbabel"
+flags = ["-o", "shape"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "split-text"
+source = "gpsbabel"
+flags = ["-o", "text,splitoutput"]
+class = "command"
+wave = 1
+command = "gpsbabel convert"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "merge-files"
+source = "gpsbabel"
+flags = ["-f", "-f"]
+class = "command"
+wave = 1
+command = "gpsbabel merge"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "show-points"
+source = "gpsbabel"
+flags = ["-i", "-f"]
+class = "command"
+wave = 1
+command = "gpsbabel show"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "tag-photo"
+source = "gpsbabel"
+flags = ["-o", "exif"]
+class = "command"
+wave = 1
+command = "gpsbabel tag-photo"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "last-position"
+source = "gpsbabel"
+flags = ["-T"]
+class = "command"
+wave = 1
+command = "gpsbabel last-position"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "list-formats"
+source = "gpsbabel"
+flags = ["-h", "formats"]
+class = "command"
+wave = 1
+command = "gpsbabel formats"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "list-filters"
+source = "gpsbabel"
+flags = ["-h", "filters"]
+class = "command"
+wave = 1
+command = "gpsbabel filters"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-arc"
+source = "gpsbabel"
+flags = ["-x", "arc"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-bend"
+source = "gpsbabel"
+flags = ["-x", "bend"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-discard"
+source = "gpsbabel"
+flags = ["-x", "discard"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-duplicate"
+source = "gpsbabel"
+flags = ["-x", "duplicate"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-height"
+source = "gpsbabel"
+flags = ["-x", "height"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-interpolate"
+source = "gpsbabel"
+flags = ["-x", "interpolate"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-nuketypes"
+source = "gpsbabel"
+flags = ["-x", "nuketypes"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-polygon"
+source = "gpsbabel"
+flags = ["-x", "polygon"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-position"
+source = "gpsbabel"
+flags = ["-x", "position"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-radius"
+source = "gpsbabel"
+flags = ["-x", "radius"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-resample"
+source = "gpsbabel"
+flags = ["-x", "resample"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-reverse"
+source = "gpsbabel"
+flags = ["-x", "reverse"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-simplify"
+source = "gpsbabel"
+flags = ["-x", "simplify"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-sort"
+source = "gpsbabel"
+flags = ["-x", "sort"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-stack"
+source = "gpsbabel"
+flags = ["-x", "stack"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-swap"
+source = "gpsbabel"
+flags = ["-x", "swap"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-track"
+source = "gpsbabel"
+flags = ["-x", "track"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-transform"
+source = "gpsbabel"
+flags = ["-x", "transform"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "filter-validate"
+source = "gpsbabel"
+flags = ["-x", "validate"]
+class = "command"
+wave = 1
+command = "gpsbabel filter"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "device-download"
+source = "gpsbabel"
+flags = ["-i", "garmin,dg-100,dg-200,globalsat,m241,mtk,miniHomer,skytraq"]
+class = "command"
+wave = 1
+command = "gpsbabel download"
+status = "blocked"
+owner = "the human"
+last_failure = "garmin: Found no Garmin USB devices. mtk: Can't initialise port \"port\" (No such file or directory). No GPS receiver is attached to this machine, and the live runner gives the provider no device"
+
+[[jobs]]
+id = "device-upload"
+source = "gpsbabel"
+flags = ["-o", "garmin,miniHomer"]
+class = "command"
+wave = 1
+command = "gpsbabel upload"
+status = "blocked"
+owner = "the human"
+last_failure = "garmin: Found no Garmin USB devices. No GPS receiver is attached to this machine, and the live runner gives the provider no device"
+
+[[jobs]]
+id = "device-erase"
+source = "gpsbabel"
+flags = ["-i", "erase,erase_only"]
+class = "command"
+wave = 1
+command = "gpsbabel erase"
+status = "blocked"
+owner = "the human"
+last_failure = "mtk: Can't initialise port \"port\" (No such file or directory). No disposable GPS receiver is attached to this machine, and an erase cannot be undone"
+
+[[jobs]]
+id = "device-setup"
+source = "gpsbabel"
+flags = ["-i", "log_enable,configlog,targetlocation,resettime,power_off"]
+class = "command"
+wave = 1
+command = "gpsbabel setup"
+status = "blocked"
+owner = "the human"
+last_failure = "skytraq: Can't open port 'port'. No disposable GPS receiver is attached to this machine, and the live runner gives the provider no device"
+
+[[jobs]]
+id = "device-position"
+source = "gpsbabel"
+flags = ["-i", "get_posn"]
+class = "command"
+wave = 1
+command = "gpsbabel position"
+status = "blocked"
+owner = "the human"
+last_failure = "nmea: t.nmea is not a TTY. garmin: Found no Garmin USB devices. No GPS receiver is attached to this machine"
+
+[[jobs]]
+id = "show-help"
+source = "gpsbabel"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gpsbabel"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "batch-file"
+source = "gpsbabel"
+flags = ["-b"]
+status = "out-of-scope"
+reason = "duplicate"

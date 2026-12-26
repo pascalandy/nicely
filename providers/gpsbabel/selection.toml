@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3acf24defe7f63e1c201df2af906596f73f8015ed77716df95f42cce34fa65cf"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert-waypoints", "convert-tracks", "convert-routes", "convert-custom-style", "convert-shapefile", "split-text", "merge-files", "show-points", "tag-photo", "last-position", "list-formats", "list-filters", "filter-arc", "filter-bend", "filter-discard", "filter-duplicate", "filter-height", "filter-interpolate", "filter-nuketypes", "filter-polygon", "filter-position", "filter-radius", "filter-resample", "filter-reverse", "filter-simplify", "filter-sort", "filter-stack", "filter-swap", "filter-track", "filter-transform", "filter-validate", "device-download", "device-upload", "device-erase", "device-setup", "device-position"]

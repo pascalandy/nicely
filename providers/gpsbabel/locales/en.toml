@@ -1,0 +1,325 @@
+# English catalog for ncly gpsbabel.
+
+["gpsbabel.summary"]
+description = "Summary of the gpsbabel provider"
+other = "Convert, filter, and inspect files of GPS data"
+
+["gpsbabel.command.convert"]
+description = "Summary of the command convert"
+other = "Convert waypoints, tracks, and routes from one file format to another"
+
+["gpsbabel.command.merge"]
+description = "Summary of the command merge"
+other = "Put the data of several files in one file"
+
+["gpsbabel.command.filter"]
+description = "Summary of the command filter"
+other = "Select, sort, simplify, or change points, tracks, and routes"
+
+["gpsbabel.command.show"]
+description = "Summary of the command show"
+other = "Count the points of a file and list the first ones"
+
+["gpsbabel.command.tag_photo"]
+description = "Summary of the command tag photo"
+other = "Write a copy of a photo with the position of a matching point"
+
+["gpsbabel.command.last_position"]
+description = "Summary of the command last position"
+other = "Write a KML file of the last position in an NMEA log"
+
+["gpsbabel.command.formats"]
+description = "Summary of the command formats"
+other = "List the file formats and their options"
+
+["gpsbabel.command.filters"]
+description = "Summary of the command filters"
+other = "List the filters and their options"
+
+["gpsbabel.arg.input"]
+description = "Summary of the argument input"
+other = "Path of the file to read"
+
+["gpsbabel.arg.output"]
+description = "Summary of the argument output"
+other = "Path of the new file"
+
+["gpsbabel.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Paths of two files or more to read"
+
+["gpsbabel.arg.photo"]
+description = "Summary of the argument photo"
+other = "Path of a JPEG photo with an EXIF header"
+
+["gpsbabel.arg.photo_data"]
+description = "Summary of the argument photo data"
+other = "Path of the file with the track or the waypoints"
+
+["gpsbabel.arg.log"]
+description = "Summary of the argument log"
+other = "Path of a log of NMEA sentences, up to 1 MB"
+
+["gpsbabel.arg.format_name"]
+description = "Summary of the argument format name"
+other = "Name of one format"
+
+["gpsbabel.arg.filter_name"]
+description = "Summary of the argument filter name"
+other = "Name of one filter"
+
+["gpsbabel.flag.from"]
+description = "Summary of the flag from"
+other = "Format of the input. The default comes from the file extension"
+
+["gpsbabel.flag.from_style"]
+description = "Summary of the flag from style"
+other = "Style file that describes a text input"
+
+["gpsbabel.flag.input_option"]
+description = "Summary of the flag input option"
+other = "Option of the input format. Repeat the flag for several options"
+
+["gpsbabel.flag.data"]
+description = "Summary of the flag data"
+other = "Kind of data to keep"
+
+["gpsbabel.flag.to"]
+description = "Summary of the flag to"
+other = "Format of the output. The default comes from the file extension"
+
+["gpsbabel.flag.to_style"]
+description = "Summary of the flag to style"
+other = "Style file that describes a text output"
+
+["gpsbabel.flag.output_option"]
+description = "Summary of the flag output option"
+other = "Option of the output format. Repeat the flag for several options"
+
+["gpsbabel.flag.short_names"]
+description = "Summary of the flag short names"
+other = "Make new short names from the long names"
+
+["gpsbabel.flag.allow_loss"]
+description = "Summary of the flag allow loss"
+other = "Accept an output format that cannot hold every point"
+
+["gpsbabel.flag.force"]
+description = "Summary of the flag force"
+other = "Replace the files that exist, without a question"
+
+["gpsbabel.flag.step"]
+description = "Summary of the flag step"
+other = "Filter with its options, such as radius,lat=45,lon=-73,distance=5km. Repeat the flag to chain filters"
+
+["gpsbabel.flag.limit"]
+description = "Summary of the flag limit"
+other = "Largest number of points to list, from 0 to 10000"
+
+["gpsbabel.flag.photo_name"]
+description = "Summary of the flag photo name"
+other = "Name of the point to use, instead of the time of the photo"
+
+["gpsbabel.flag.frame"]
+description = "Summary of the flag frame"
+other = "Largest time between the photo and a point, in seconds"
+
+["gpsbabel.flag.offset"]
+description = "Summary of the flag offset"
+other = "Offset of the camera clock from UTC, such as -04:00"
+
+["gpsbabel.text.convert_plan"]
+description = "Text for a person convert plan"
+other = "Plan: write {{.Waypoints}} waypoint(s), {{.RoutePoints}} route point(s), and {{.TrackPoints}} track point(s) of {{.Read}} read, as {{.Format}}, to {{.Outputs}}."
+
+["gpsbabel.text.convert_done"]
+description = "Text for a person convert done"
+other = "Wrote {{.Waypoints}} waypoint(s), {{.RoutePoints}} route point(s), and {{.TrackPoints}} track point(s) of {{.Read}} read, as {{.Format}}, to {{.Outputs}}."
+
+["gpsbabel.text.lost"]
+description = "Text for a person lost"
+other = "The format {{.Format}} leaves out {{.Lost}} of these points."
+
+["gpsbabel.text.show"]
+description = "Text for a person show"
+other = "{{.Input}} holds {{.Waypoints}} waypoint(s), {{.Routes}} route(s) with {{.RoutePoints}} point(s), and {{.Tracks}} track(s) with {{.TrackPoints}} point(s)."
+
+["gpsbabel.text.point"]
+description = "Text for a person point"
+other = "{{.Latitude}} {{.Longitude}} {{.Name}} {{.Time}}"
+
+["gpsbabel.text.photo_plan"]
+description = "Text for a person photo plan"
+other = "Plan: tag {{.Input}} with {{.Latitude}}, {{.Longitude}} in the new file {{.Output}}."
+
+["gpsbabel.text.photo_done"]
+description = "Text for a person photo done"
+other = "Tagged {{.Input}} with {{.Latitude}}, {{.Longitude}} in the new file {{.Output}}."
+
+["gpsbabel.text.last_plan"]
+description = "Text for a person last plan"
+other = "Plan: write the last position of {{.Input}}, {{.Latitude}}, {{.Longitude}}, to {{.Output}}."
+
+["gpsbabel.text.last_done"]
+description = "Text for a person last done"
+other = "Wrote the last position of {{.Input}}, {{.Latitude}}, {{.Longitude}}, to {{.Output}}."
+
+["gpsbabel.text.format"]
+description = "Text for a person format"
+other = "{{.Name}}: {{.Description}}. Reads: {{.Reads}}. Writes: {{.Writes}}."
+
+["gpsbabel.text.filter"]
+description = "Text for a person filter"
+other = "{{.Name}}: {{.Description}}."
+
+["gpsbabel.text.option"]
+description = "Text for a person option"
+other = "  {{.Name}} ({{.Type}}): {{.Description}}"
+
+["gpsbabel.error.file_not_found"]
+description = "Error message file not found"
+other = "File not found: {{.Path}}."
+
+["gpsbabel.hint.file_not_found"]
+description = "Hint of the error file not found"
+other = "Give the path of a file that exists."
+
+["gpsbabel.error.permission_denied"]
+description = "Error message permission denied"
+other = "Permission denied for {{.Path}}."
+
+["gpsbabel.hint.permission_denied"]
+description = "Hint of the error permission denied"
+other = "Check the permissions of the file and of its folder."
+
+["gpsbabel.error.invalid_input"]
+description = "Error message invalid input"
+other = "gpsbabel cannot read {{.Path}}: {{.Detail}}"
+
+["gpsbabel.hint.invalid_input"]
+description = "Hint of the error invalid input"
+other = "Check that the file is complete, and name its real format with --from. A photo needs an EXIF header with a date."
+
+["gpsbabel.error.invalid_vertices"]
+description = "Error message invalid vertices"
+other = "The vertex file {{.Path}} is invalid: {{.Detail}}."
+
+["gpsbabel.hint.invalid_vertices"]
+description = "Hint of the error invalid vertices"
+other = "Write one latitude and one longitude on each line, and close each polygon with its first vertex."
+
+["gpsbabel.error.no_data"]
+description = "Error message no data"
+other = "{{.Path}} holds no data of the selected kind."
+
+["gpsbabel.hint.no_data"]
+description = "Hint of the error no data"
+other = "Try ncly gpsbabel show on the file, check --from, and choose another kind with --data."
+
+["gpsbabel.error.filter_refused"]
+description = "Error message filter refused"
+other = "A filter cannot work on this data: {{.Detail}}"
+
+["gpsbabel.hint.filter_refused"]
+description = "Hint of the error filter refused"
+other = "Read ncly gpsbabel filters. Some filters need tracks, routes, or points with a time."
+
+["gpsbabel.error.empty_result"]
+description = "Error message empty result"
+other = "The filters leave no point, so no file was written."
+
+["gpsbabel.hint.empty_result"]
+description = "Hint of the error empty result"
+other = "Use wider limits in the steps."
+
+["gpsbabel.error.output_refused"]
+description = "Error message output refused"
+other = "The output {{.Path}} cannot take this data: {{.Detail}}"
+
+["gpsbabel.hint.output_refused"]
+description = "Hint of the error output refused"
+other = "Choose one kind with --data, another format with --to, or change the kind with ncly gpsbabel filter and the filter transform."
+
+["gpsbabel.error.points_lost"]
+description = "Error message points lost"
+other = "The output would lose {{.Lost}} point(s): {{.Detail}}."
+
+["gpsbabel.hint.points_lost"]
+description = "Hint of the error points lost"
+other = "Choose another format, choose the kinds to keep with --data, or accept the loss with --allow-loss."
+
+["gpsbabel.error.no_match"]
+description = "Error message no match"
+other = "No point matches the photo {{.Path}}: {{.Detail}}"
+
+["gpsbabel.hint.no_match"]
+description = "Hint of the error no match"
+other = "Give the camera offset with --offset, a wider --frame, or the name of a point with --name."
+
+["gpsbabel.error.output_conflict"]
+description = "Error message output conflict"
+other = "Another program changed {{.Path}} during the work."
+
+["gpsbabel.hint.output_conflict"]
+description = "Hint of the error output conflict"
+other = "Look at the outputs before a new run. Some of them can already be new."
+
+["gpsbabel.error.usage"]
+description = "Error message usage"
+other = "Invalid arguments: {{.Detail}}."
+
+["gpsbabel.hint.usage.input"]
+description = "Hint of the error usage.input"
+other = "Give a readable regular file. merge needs two files or more. Ports, folders, and pipes are refused."
+
+["gpsbabel.hint.usage.output"]
+description = "Hint of the error usage.output"
+other = "Give the output its own path, in a folder that exists, and different from every file that the call reads."
+
+["gpsbabel.hint.usage.from"]
+description = "Hint of the error usage.from"
+other = "Name a format that ncly gpsbabel formats lists, or give a style file alone."
+
+["gpsbabel.hint.usage.to"]
+description = "Hint of the error usage.to"
+other = "Name a format that ncly gpsbabel formats lists, or give a style file alone. For a photo, use ncly gpsbabel tag-photo."
+
+["gpsbabel.hint.usage.input-option"]
+description = "Hint of the error usage.input-option"
+other = "Read the options of the format with ncly gpsbabel formats."
+
+["gpsbabel.hint.usage.output-option"]
+description = "Hint of the error usage.output-option"
+other = "Read the options of the format with ncly gpsbabel formats."
+
+["gpsbabel.hint.usage.step"]
+description = "Hint of the error usage.step"
+other = "Read the options of the filter with ncly gpsbabel filters."
+
+["gpsbabel.hint.usage.name"]
+description = "Hint of the error usage.name"
+other = "Give the name of a point without a comma."
+
+["gpsbabel.hint.usage.offset"]
+description = "Hint of the error usage.offset"
+other = "Give the offset as +HH:MM or -HH:MM."
+
+["gpsbabel.hint.usage.frame"]
+description = "Hint of the error usage.frame"
+other = "Give a number of seconds from 0 to 86400."
+
+["gpsbabel.hint.usage.limit"]
+description = "Hint of the error usage.limit"
+other = "Give a number from 0 to 10000."
+
+["gpsbabel.hint.usage.format"]
+description = "Hint of the error usage.format"
+other = "Run the command without a name to list every name."
+
+["gpsbabel.error.runtime"]
+description = "Error message runtime"
+other = "gpsbabel could not finish the work: {{.Detail}}."
+
+["gpsbabel.hint.runtime"]
+description = "Hint of the error runtime"
+other = "Check the free disk space and the input. Files that existed before are kept, or are complete."

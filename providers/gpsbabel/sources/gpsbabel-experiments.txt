@@ -1,0 +1,148 @@
+# Without QT_FORCE_STDERR_LOGGING, the errors go to the journal
+$ gpsbabel -i gpx -f missing.gpx -o csv -F -
+exit 1
+$ gpsbabel -i gpx -f missing.gpx -o csv -F -
+gpx: Cannot open 'missing.gpx' for read.  Error was 'No such file or directory'.
+exit 1
+$ gpsbabel -i gpx -f bad.gpx -o csv -F -
+gpx: Read error: "Start tag expected." File: "bad.gpx" Line: 1 Column: 1
+exit 1
+$ gpsbabel -i csv -f h.csv -o csv -F -
+00.00000, 00.00000, WPT001
+exit 0
+$ gpsbabel -i gpx\,nope=1 -f w.gpx -o csv -F -
+gpx: 'nope' is an unknown option to gpx.
+45.00000, -73.00000, cdelta
+45.01000, -73.01000, calpha
+45.02000, -73.02000, ccarol
+45.03000, -73.03000, cbravo
+exit 0
+$ gpsbabel -i nope -f w.gpx -o csv -F -
+main: Input type 'nope' not recognized
+exit 1
+$ gpsbabel -i html -f w.gpx -o csv -F -
+html: Format does not support reading.
+exit 1
+$ gpsbabel -i gpx -f w.gpx -x radius\,lat=45 -o csv -F -
+exit 0
+$ gpsbabel -i gpx -f w.gpx -x reverse\,foo -o csv -F -
+reverse: 'foo' is an unknown option to reverse.
+reverse: This filter only works in track or route (-t or -r) mode.
+exit 1
+$ gpsbabel -i gpx -f w.gpx -x stack\,pop -o csv -F -
+stack: stack empty
+exit 1
+$ gpsbabel -i gpx -f w.gpx -x polygon\,file=closed.txt -o csv -F -
+45.00000, -73.00000, cdelta
+45.01000, -73.01000, calpha
+exit 0
+$ gpsbabel -i gpx -f w.gpx -x polygon\,file=open.txt -o csv -F -
+exit 0
+$ gpsbabel -i gpx -f w.gpx -x polygon\,file=badpoly.txt -o csv -F -
+polygon: Warning: Polygon file contains unusable vertex on line 1.
+45.00000, -73.00000, cdelta
+45.01000, -73.01000, calpha
+45.02000, -73.02000, ccarol
+45.03000, -73.03000, cbravo
+exit 0
+$ gpsbabel -r -i gpx -f r.gpx -o geojson -F -
+{
+    "features": [
+    ],
+    "type": "FeatureCollection"
+}
+exit 0
+$ gpsbabel -w -r -t -i gpx -f all.gpx -o unicsv -F -
+unicsv: Invalid combination of -w, -t, -r selected. Use only one.
+exit 1
+$ gpsbabel -t -i gpx -f t.gpx -o geo -F -
+<?xml version="1.0" encoding="UTF-8"?>
+<loc version="1.0" src="EasyGPS"/>
+exit 0
+$ gpsbabel -i gpx -f w.gpx -o text\,splitoutput=1 -F split
+exit 0
+$ gpsbabel -w -r -t -i gpx -f all.gpx -o ozi -F trip
+exit 0
+$ gpsbabel -i gpx -f w.gpx -o shape -F shape.shp
+exit 0
+shape.cpg
+shape.dbf
+shape.shp
+shape.shx
+split1
+split2
+split3
+split4
+trip.plt
+trip.rte
+trip.wpt
+$ gpsbabel -t -i gpx -f t.gpx -o exif -F photo.jpg
+exit 0
+$ gpsbabel -i gpx -f w.gpx -o exif\,frame=1 -F photo.jpg
+exif: No matching point found for image date 2024/05/01 10:02:03 UTC!
+exif: Best is from 2024/05/01 10:02:00 UTC, 3 second(s) away.
+exit 0
+$ gpsbabel -i gpx -f w.gpx -o exif -F plain.jpg
+exif: No EXIF header found in source file "plain.jpg".
+exit 1
+photo.jpg
+plain.jpg
+$ gpsbabel -t -i gpx -f t.gpx -o nmea -F t.nmea
+exit 0
+$ gpsbabel -T -i nmea -f - -o kml -F last.kml < t.nmea
+nmea: No data received on -.
+rc = -1, errno = 9 (Bad file descriptor)
+exit 1
+        <coordinates>-73.004000,45.004000,104.00</coordinates>
+# Receivers, without hardware
+$ gpsbabel -t -i garmin -f port -o gpx -F d.gpx
+[ERROR] XSERIAL: Cannot open serial port 'port': No such file or directory
+[ERROR] Cannot open serial port 'port'
+garmin: Can't init port
+exit 1
+$ gpsbabel -t -i dg-100 -f port -o gpx -F d.gpx
+dg-100: Failed to open port (No such file or directory)
+dg-100: Can't open port 'port'
+exit 1
+$ gpsbabel -t -i dg-200 -f port -o gpx -F d.gpx
+dg-200: Failed to open port (No such file or directory)
+dg-200: Can't open port 'port'
+exit 1
+$ gpsbabel -t -i globalsat -f port -o gpx -F d.gpx
+globalsat: Failed to open port (No such file or directory)
+globalsat: Can't open port 'port'
+exit 1
+$ gpsbabel -t -i m241 -f port -o gpx -F d.gpx
+m241: Failed to open port (No such file or directory)
+m241: Can't initialise port "port" (No such file or directory)
+exit 1
+$ gpsbabel -t -i mtk -f port -o gpx -F d.gpx
+mtk: Failed to open port (No such file or directory)
+mtk: Can't initialise port "port" (No such file or directory)
+exit 1
+$ gpsbabel -t -i miniHomer -f port -o gpx -F d.gpx
+miniHomer: Failed to open port (No such file or directory)
+miniHomer: Can't open port 'port'
+exit 1
+$ gpsbabel -t -i skytraq -f port -o gpx -F d.gpx
+skytraq: Failed to open port (No such file or directory)
+skytraq: Can't open port 'port'
+exit 1
+$ gpsbabel -i garmin -f usb: -o gpx -F d.gpx
+garmin: Found no Garmin USB devices.
+exit 1
+$ gpsbabel -i gpx -f w.gpx -o garmin -F usb:
+garmin: Found no Garmin USB devices.
+exit 1
+$ gpsbabel -i mtk\,erase_only -f port
+mtk: Failed to open port (No such file or directory)
+mtk: Can't initialise port "port" (No such file or directory)
+exit 1
+$ gpsbabel -i skytraq\,targetlocation=45:-73 -f port
+skytraq: Failed to open port (No such file or directory)
+skytraq: Can't open port 'port'
+exit 1
+$ gpsbabel -T -i nmea -f t.nmea -o kml -F d.kml
+nmea: t.nmea is not a TTY
+nmea: Could not open 't.nmea' for position tracking.
+exit 1

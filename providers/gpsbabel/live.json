@@ -1,0 +1,4009 @@
+{
+  "Fixtures": {
+    "all.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHdwdCBsYXQ9IjQ1LjAwMCIgbG9uPSItNzMuMDAwIj48ZWxlPjEwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PG5hbWU+ZGVsdGE8L25hbWU+PGNtdD5jZGVsdGE8L2NtdD48ZGVzYz5kZGVsdGE8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAxMCIgbG9uPSItNzMuMDEwIj48ZWxlPjIwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMTowMFo8L3RpbWU+PG5hbWU+YWxwaGE8L25hbWU+PGNtdD5jYWxwaGE8L2NtdD48ZGVzYz5kYWxwaGE8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAyMCIgbG9uPSItNzMuMDIwIj48ZWxlPjMwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMjowMFo8L3RpbWU+PG5hbWU+Y2Fyb2w8L25hbWU+PGNtdD5jY2Fyb2w8L2NtdD48ZGVzYz5kY2Fyb2w8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAzMCIgbG9uPSItNzMuMDMwIj48ZWxlPjQwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMzowMFo8L3RpbWU+PG5hbWU+YnJhdm88L25hbWU+PGNtdD5jYnJhdm88L2NtdD48ZGVzYz5kYnJhdm88L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHJ0ZT48bmFtZT5SMTwvbmFtZT48cnRlcHQgbGF0PSI0NS4wMDAiIGxvbj0iLTczLjAwMCI+PGVsZT41PC9lbGU+PG5hbWU+cjA8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMTAiIGxvbj0iLTcyLjk5MCI+PGVsZT41PC9lbGU+PG5hbWU+cjE8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMjAiIGxvbj0iLTczLjAwMCI+PGVsZT41PC9lbGU+PG5hbWU+cjI8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMzAiIGxvbj0iLTcyLjk5MCI+PGVsZT41PC9lbGU+PG5hbWU+cjM8L25hbWU+PC9ydGVwdD48L3J0ZT48dHJrPjxuYW1lPlQxPC9uYW1lPjx0cmtzZWc+PHRya3B0IGxhdD0iNDUuMDAwMCIgbG9uPSItNzMuMDAwMCI+PGVsZT4xMDA8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjAwOjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD40PC9zYXQ+PGhkb3A+MTwvaGRvcD48dmRvcD4yPC92ZG9wPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDAxMCIgbG9uPSItNzMuMDAxMCI+PGVsZT4xMDE8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjAxOjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD41PC9zYXQ+PGhkb3A+MjwvaGRvcD48dmRvcD4zPC92ZG9wPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDAyMCIgbG9uPSItNzMuMDAyMCI+PGVsZT4xMDI8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjAyOjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD42PC9zYXQ+PGhkb3A+MzwvaGRvcD48dmRvcD40PC92ZG9wPjwvdHJrcHQ+PC90cmtzZWc+PHRya3NlZz48dHJrcHQgbGF0PSI0NS4wMDMwIiBsb249Ii03My4wMDMwIj48ZWxlPjEwMzwvZWxlPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDM6MDBaPC90aW1lPjxmaXg+M2Q8L2ZpeD48c2F0Pjc8L3NhdD48aGRvcD40PC9oZG9wPjx2ZG9wPjU8L3Zkb3A+PC90cmtwdD48dHJrcHQgbGF0PSI0NS4wMDQwIiBsb249Ii03My4wMDQwIj48ZWxlPjEwNDwvZWxlPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDQ6MDBaPC90aW1lPjxmaXg+M2Q8L2ZpeD48c2F0Pjg8L3NhdD48aGRvcD41PC9oZG9wPjx2ZG9wPjY8L3Zkb3A+PC90cmtwdD48dHJrcHQgbGF0PSI0NS4wMDUwIiBsb249Ii03My4wMDUwIj48ZWxlPjEwNTwvZWxlPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDU6MDBaPC90aW1lPjxmaXg+M2Q8L2ZpeD48c2F0Pjk8L3NhdD48aGRvcD42PC9oZG9wPjx2ZG9wPjc8L3Zkb3A+PC90cmtwdD48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+    "w.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHdwdCBsYXQ9IjQ1LjAwMCIgbG9uPSItNzMuMDAwIj48ZWxlPjEwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PG5hbWU+ZGVsdGE8L25hbWU+PGNtdD5jZGVsdGE8L2NtdD48ZGVzYz5kZGVsdGE8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAxMCIgbG9uPSItNzMuMDEwIj48ZWxlPjIwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMTowMFo8L3RpbWU+PG5hbWU+YWxwaGE8L25hbWU+PGNtdD5jYWxwaGE8L2NtdD48ZGVzYz5kYWxwaGE8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAyMCIgbG9uPSItNzMuMDIwIj48ZWxlPjMwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMjowMFo8L3RpbWU+PG5hbWU+Y2Fyb2w8L25hbWU+PGNtdD5jY2Fyb2w8L2NtdD48ZGVzYz5kY2Fyb2w8L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PHdwdCBsYXQ9IjQ1LjAzMCIgbG9uPSItNzMuMDMwIj48ZWxlPjQwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMzowMFo8L3RpbWU+PG5hbWU+YnJhdm88L25hbWU+PGNtdD5jYnJhdm88L2NtdD48ZGVzYz5kYnJhdm88L2Rlc2M+PHN5bT5GbGFnPC9zeW0+PC93cHQ+PC9ncHg+Cg==",
+    "r.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHJ0ZT48bmFtZT5SMTwvbmFtZT48cnRlcHQgbGF0PSI0NS4wMDAiIGxvbj0iLTczLjAwMCI+PGVsZT41PC9lbGU+PG5hbWU+cjA8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMTAiIGxvbj0iLTcyLjk5MCI+PGVsZT41PC9lbGU+PG5hbWU+cjE8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMjAiIGxvbj0iLTczLjAwMCI+PGVsZT41PC9lbGU+PG5hbWU+cjI8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4wMzAiIGxvbj0iLTcyLjk5MCI+PGVsZT41PC9lbGU+PG5hbWU+cjM8L25hbWU+PC9ydGVwdD48L3J0ZT48L2dweD4K",
+    "t.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48bmFtZT5UMTwvbmFtZT48dHJrc2VnPjx0cmtwdCBsYXQ9IjQ1LjAwMDAiIGxvbj0iLTczLjAwMDAiPjxlbGU+MTAwPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PGZpeD4zZDwvZml4PjxzYXQ+NDwvc2F0PjxoZG9wPjE8L2hkb3A+PHZkb3A+MjwvdmRvcD48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMTAiIGxvbj0iLTczLjAwMTAiPjxlbGU+MTAxPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMTowMFo8L3RpbWU+PGZpeD4zZDwvZml4PjxzYXQ+NTwvc2F0PjxoZG9wPjI8L2hkb3A+PHZkb3A+MzwvdmRvcD48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMjAiIGxvbj0iLTczLjAwMjAiPjxlbGU+MTAyPC9lbGU+PHRpbWU+MjAyNC0wNS0wMVQxMDowMjowMFo8L3RpbWU+PGZpeD4zZDwvZml4PjxzYXQ+Njwvc2F0PjxoZG9wPjM8L2hkb3A+PHZkb3A+NDwvdmRvcD48L3Rya3B0PjwvdHJrc2VnPjx0cmtzZWc+PHRya3B0IGxhdD0iNDUuMDAzMCIgbG9uPSItNzMuMDAzMCI+PGVsZT4xMDM8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjAzOjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD43PC9zYXQ+PGhkb3A+NDwvaGRvcD48dmRvcD41PC92ZG9wPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDA0MCIgbG9uPSItNzMuMDA0MCI+PGVsZT4xMDQ8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjA0OjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD44PC9zYXQ+PGhkb3A+NTwvaGRvcD48dmRvcD42PC92ZG9wPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDA1MCIgbG9uPSItNzMuMDA1MCI+PGVsZT4xMDU8L2VsZT48dGltZT4yMDI0LTA1LTAxVDEwOjA1OjAwWjwvdGltZT48Zml4PjNkPC9maXg+PHNhdD45PC9zYXQ+PGhkb3A+NjwvaGRvcD48dmRvcD43PC92ZG9wPjwvdHJrcHQ+PC90cmtzZWc+PC90cms+PC9ncHg+Cg==",
+    "photo.jpg": "/9j/4QBIRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZADAAIAAAAUAAAALAAAAAAyMDI0OjA1OjAxIDEwOjAyOjAzAP/gABBKRklGAAEBAQBIAEgAAP/bAEMA///////////////////////////////////////////////////////////////////////////////////////AAAsIAAEAAQEBEQD/xAAUAAEAAAAAAAAAAAAAAAAAAAAJ/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwBU3//Z",
+    "plain.jpg": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==",
+    "poly.txt": "IyBhcmVhCjQ0LjkgLTczLjAxNQo0NS4wMTUgLTczLjAxNQo0NS4wMTUgLTcyLjkKNDQuOSAtNzIuOQo0NC45IC03My4wMTUK",
+    "open.txt": "NDQuOSAtNzMuMDE1CjQ1LjAxNSAtNzMuMDE1CjQ1LjAxNSAtNzIuOQo=",
+    "line.txt": "NDUgLTczCjQ1LjAzIC03Mwo=",
+    "dup.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHdwdCBsYXQ9IjQ1IiBsb249Ii03MyI+PG5hbWU+YTwvbmFtZT48L3dwdD48d3B0IGxhdD0iNDUiIGxvbj0iLTczIj48bmFtZT5iPC9uYW1lPjwvd3B0Pjx3cHQgbGF0PSI0NiIgbG9uPSItNzMiPjxuYW1lPmE8L25hbWU+PC93cHQ+PHdwdCBsYXQ9IjQ3IiBsb249Ii03MyI+PG5hbWU+YzwvbmFtZT48L3dwdD48L2dweD4K",
+    "near.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHdwdCBsYXQ9IjQ1IiBsb249Ii03MyI+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PG5hbWU+YTwvbmFtZT48L3dwdD48d3B0IGxhdD0iNDUuMDAwMSIgbG9uPSItNzMiPjx0aW1lPjIwMjQtMDUtMDFUMTE6MDA6MDBaPC90aW1lPjxuYW1lPmI8L25hbWU+PC93cHQ+PHdwdCBsYXQ9IjQ2IiBsb249Ii03MyI+PHRpbWU+MjAyNC0wNS0wMVQxMjowMDowMFo8L3RpbWU+PG5hbWU+YzwvbmFtZT48L3dwdD48L2dweD4K",
+    "two.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48bmFtZT5adWx1PC9uYW1lPjxkZXNjPmFhPC9kZXNjPjx0cmtzZWc+PHRya3B0IGxhdD0iNDUuMDAwMCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PC90cmtwdD48dHJrcHQgbGF0PSI0NS4wMDEwIiBsb249Ii03My4wMDAwIj48dGltZT4yMDI0LTA1LTAxVDEwOjAxOjAwWjwvdGltZT48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMjAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDI6MDBaPC90aW1lPjwvdHJrcHQ+PC90cmtzZWc+PC90cms+PHRyaz48bmFtZT5BbHBoYTwvbmFtZT48ZGVzYz5iYjwvZGVzYz48dHJrc2VnPjx0cmtwdCBsYXQ9IjQ1LjAwMzAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDJUMTA6MDM6MDBaPC90aW1lPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDA0MCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMlQxMDowNDowMFo8L3RpbWU+PC90cmtwdD48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+    "over.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48bmFtZT5BPC9uYW1lPjxkZXNjPmE8L2Rlc2M+PHRya3NlZz48dHJrcHQgbGF0PSI0NS4wMDAwIiBsb249Ii03My4wMDAwIj48dGltZT4yMDI0LTA1LTAxVDEwOjAwOjAwWjwvdGltZT48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMjAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDI6MDBaPC90aW1lPjwvdHJrcHQ+PC90cmtzZWc+PC90cms+PHRyaz48bmFtZT5CPC9uYW1lPjxkZXNjPmI8L2Rlc2M+PHRya3NlZz48dHJrcHQgbGF0PSI0NS4wMDEwIiBsb249Ii03My4wMDAwIj48dGltZT4yMDI0LTA1LTAxVDEwOjAxOjAwWjwvdGltZT48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMjAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDI6MDBaPC90aW1lPjwvdHJrcHQ+PC90cmtzZWc+PC90cms+PC9ncHg+Cg==",
+    "notime.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48bmFtZT5BPC9uYW1lPjxkZXNjPmE8L2Rlc2M+PHRya3NlZz48dHJrcHQgbGF0PSI0NS4wMDAwIiBsb249Ii03My4wMDAwIj48dGltZT4yMDI0LTA1LTAxVDEwOjAwOjAwWjwvdGltZT48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMTAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDE6MDBaPC90aW1lPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuNSIgbG9uPSItNzMiLz48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+    "routes.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHJ0ZT48bmFtZT5aZWQ8L25hbWU+PGRlc2M+YWE8L2Rlc2M+PG51bWJlcj4yPC9udW1iZXI+PHJ0ZXB0IGxhdD0iNDUiIGxvbj0iLTczIj48bmFtZT5aZWRwPC9uYW1lPjwvcnRlcHQ+PHJ0ZXB0IGxhdD0iNDUuMSIgbG9uPSItNzMiPjxuYW1lPlplZHE8L25hbWU+PC9ydGVwdD48L3J0ZT48cnRlPjxuYW1lPkFiZTwvbmFtZT48ZGVzYz5iYjwvZGVzYz48bnVtYmVyPjE8L251bWJlcj48cnRlcHQgbGF0PSI0NSIgbG9uPSItNzMiPjxuYW1lPkFiZXA8L25hbWU+PC9ydGVwdD48cnRlcHQgbGF0PSI0NS4xIiBsb249Ii03MyI+PG5hbWU+QWJlcTwvbmFtZT48L3J0ZXB0PjwvcnRlPjwvZ3B4Pgo=",
+    "fix.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48dHJrc2VnPjx0cmtwdCBsYXQ9IjQ1LjAwMDAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDA6MDBaPC90aW1lPjxmaXg+bm9uZTwvZml4PjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDAxMCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMVQxMDowMTowMFo8L3RpbWU+PGZpeD4zZDwvZml4PjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDAyMCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMVQxMDowMjowMFo8L3RpbWU+PC90cmtwdD48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+    "gc.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PGdweCB2ZXJzaW9uPSIxLjAiIGNyZWF0b3I9Ikdyb3VuZHNwZWFrIiB4bWxucz0iaHR0cDovL3d3dy50b3BvZ3JhZml4LmNvbS9HUFgvMS8wIj48d3B0IGxhdD0iNDUiIGxvbj0iLTczIj48bmFtZT5HQ0I8L25hbWU+PGdyb3VuZHNwZWFrOmNhY2hlIGlkPSI5IiB4bWxuczpncm91bmRzcGVhaz0iaHR0cDovL3d3dy5ncm91bmRzcGVhay5jb20vY2FjaGUvMS8wIj48Z3JvdW5kc3BlYWs6bmFtZT54PC9ncm91bmRzcGVhazpuYW1lPjwvZ3JvdW5kc3BlYWs6Y2FjaGU+PC93cHQ+PHdwdCBsYXQ9IjQ2IiBsb249Ii03MyI+PG5hbWU+R0NBPC9uYW1lPjxncm91bmRzcGVhazpjYWNoZSBpZD0iNSIgeG1sbnM6Z3JvdW5kc3BlYWs9Imh0dHA6Ly93d3cuZ3JvdW5kc3BlYWsuY29tL2NhY2hlLzEvMCI+PGdyb3VuZHNwZWFrOm5hbWU+eDwvZ3JvdW5kc3BlYWs6bmFtZT48L2dyb3VuZHNwZWFrOmNhY2hlPjwvd3B0PjwvZ3B4Pg==",
+    "kept.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHdwdCBsYXQ9IjEiIGxvbj0iMiI+PG5hbWU+a2VwdDwvbmFtZT48L3dwdD48L2dweD4K",
+    "bad.gpx": "PGdweD48d3B0IGxhdD0iMSI=",
+    "empty.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PC9ncHg+Cg==",
+    "hello.txt": "aGVsbG8K",
+    "name.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBTSE9SVE5BTUUsIiIsIiVzIgo=",
+    "alt.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBBTFRfTUVURVJTLCIiLCIlLjFmIgo=",
+    "time.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBJU09fVElNRSwiIiwiJXMiCg==",
+    "fix.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBHUFNfRklYLCIiLCIlcyIK",
+    "move.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBQQVRIX0NPVVJTRSwiIiwiJS4wZiIKT0ZJRUxEIFBBVEhfU1BFRUQsIiIsIiUuMmYiCg==",
+    "in.style": "REVTQ1JJUFRJT04gaW4KRklFTERfREVMSU1JVEVSIFBJUEUKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCklGSUVMRCBTSE9SVE5BTUUsIiIsIiVzIgpJRklFTEQgTEFUX0RFQ0lNQUwsIiIsIiVmIgpJRklFTEQgTE9OX0RFQ0lNQUwsIiIsIiVmIgo=",
+    "own.txt": "aG9tZXw0NS41fC03My42Cndvcmt8NDUuNnwtNzMuNwo=",
+    "log.nmea": "JEdQUk1DLDEwMDAwMCxBLDQ1MDAuMDAwLE4sMDczMDAuMDAwLFcsNS4wLDAuMCwwMTA1MjQsLCowQwokR1BSTUMsMTAwMTAwLEEsNDUwMS4wMDAsTiwwNzMwMC4wMDAsVyw1LjAsMC4wLDAxMDUyNCwsKjBDCiRHUFJNQywxMDAyMDAsQSw0NTAyLjAwMCxOLDA3MzAwLjAwMCxXLDUuMCwwLjAsMDEwNTI0LCwqMEMK"
+  },
+  "Cases": [
+    {
+      "ID": "gpsbabel",
+      "Assertions": [
+        {
+          "Job": "convert-waypoints",
+          "ID": "convert-waypoints",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.csv",
+            "--data",
+            "waypoints",
+            "--to",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 4,
+              "read_track_points": 0,
+              "waypoints": 4,
+              "lost_points": 0,
+              "verified": true
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "34352e30303030302c202d37332e30303030302c206364656c7461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-tracks",
+          "ID": "convert-tracks",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.kml",
+            "--data",
+            "tracks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "track_points": 6,
+              "tracks": 1,
+              "verified": true
+            },
+            "Files": {
+              "o.kml": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-routes",
+          "ID": "convert-routes",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.gdb",
+            "--data",
+            "routes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "route_points": 4,
+              "routes": 1,
+              "track_points": 0
+            },
+            "Files": {
+              "o.gdb": {
+                "Exists": true,
+                "Prefix": "4d73526366"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "short-names",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.txt",
+            "--short-names",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "verified": false
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "6364656c74610a63616c7068610a636361726f6c0a63627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "input-option",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.csv",
+            "--to",
+            "csv",
+            "--input-option",
+            "snlen=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "34352e30303030302c202d37332e30303030302c206364656c7461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "output-option",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.csv",
+            "--to",
+            "csv",
+            "--output-option",
+            "prefer_shortnames=1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "34352e30303030302c202d37332e30303030302c2064656c74610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "convert-dry-run",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.gpx",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "waypoints": 4,
+              "route_points": 4,
+              "track_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "convert-replace",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "kept.gpx",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "convert-allow-loss",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.geojson",
+            "--allow-loss",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lost_points": 4,
+              "waypoints": 4
+            },
+            "Files": {
+              "o.geojson": {
+                "Exists": true,
+                "Prefix": "7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-occupied",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "kept.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-loss",
+          "Args": [
+            "convert",
+            "all.gpx",
+            "o.geojson",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_POINTS_LOST",
+            "Files": {
+              "o.geojson": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-cut-input",
+          "Args": [
+            "convert",
+            "bad.gpx",
+            "o.kml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_INPUT",
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-wrong-format",
+          "Args": [
+            "convert",
+            "hello.txt",
+            "o.kml",
+            "--from",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_INPUT",
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-no-data",
+          "Args": [
+            "convert",
+            "empty.gpx",
+            "o.kml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_NO_DATA",
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-missing",
+          "Args": [
+            "convert",
+            "none.gpx",
+            "o.kml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_FILE_NOT_FOUND",
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-option",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.kml",
+            "--output-option",
+            "nope=1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "refuse-receiver",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.gpx",
+            "--from",
+            "garmin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-tracks",
+          "ID": "refuse-kind",
+          "Args": [
+            "convert",
+            "t.gpx",
+            "o.loc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_OUTPUT_REFUSED",
+            "Files": {
+              "o.loc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-custom-style",
+          "ID": "convert-custom-style",
+          "Args": [
+            "convert",
+            "own.txt",
+            "o.gpx",
+            "--from-style",
+            "in.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2,
+              "verified": true
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-custom-style",
+          "ID": "output-style",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.txt",
+            "--to-style",
+            "alt.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "31302e300a32302e300a33302e300a34302e300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-shapefile",
+          "ID": "convert-shapefile",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.shp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "verified": true
+            },
+            "Files": {
+              "o.shp": {
+                "Exists": true,
+                "Prefix": "0000270a"
+              },
+              "o.shx": {
+                "Exists": true,
+                "Prefix": "0000270a"
+              },
+              "o.dbf": {
+                "Exists": true,
+                "Prefix": "03"
+              },
+              "o.cpg": {
+                "Exists": true,
+                "Prefix": "5554462d38"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split-text",
+          "ID": "split-text",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o",
+            "--to",
+            "text",
+            "--output-option",
+            "splitoutput=1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "verified": false
+            },
+            "Files": {
+              "o1": {
+                "Exists": true
+              },
+              "o2": {
+                "Exists": true
+              },
+              "o3": {
+                "Exists": true
+              },
+              "o4": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge-files",
+          "ID": "merge-files",
+          "Args": [
+            "merge",
+            "o.gpx",
+            "w.gpx",
+            "t.gpx",
+            "r.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 4,
+              "waypoints": 4,
+              "track_points": 6,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge-files",
+          "ID": "merge-dry-run",
+          "Args": [
+            "merge",
+            "o.gpx",
+            "w.gpx",
+            "dup.gpx",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "waypoints": 8
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge-files",
+          "ID": "refuse-same",
+          "Args": [
+            "merge",
+            "w.gpx",
+            "w.gpx",
+            "t.gpx",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "w.gpx": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "show-points",
+          "ID": "show-points",
+          "Args": [
+            "show",
+            "all.gpx",
+            "--limit",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "route_points": 4,
+              "track_points": 6,
+              "total_points": 14,
+              "listed": 3,
+              "south": 45,
+              "north": 45.03,
+              "west": -73.03,
+              "east": -72.99
+            }
+          }
+        },
+        {
+          "Job": "show-points",
+          "ID": "refuse-show-cut",
+          "Args": [
+            "show",
+            "bad.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "tag-photo",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "t.gpx",
+            "o.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "latitude": 45.002,
+              "longitude": -73.002,
+              "points_read": 6
+            },
+            "Files": {
+              "o.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ffe1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "photo-name",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "w.gpx",
+            "o.jpg",
+            "--name",
+            "bravo",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "latitude": 45.03,
+              "longitude": -73.03
+            },
+            "Files": {
+              "o.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ffe1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "photo-frame",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "w.gpx",
+            "o.jpg",
+            "--frame",
+            "3",
+            "--offset",
+            "+00:00",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "latitude": 45.02,
+              "longitude": -73.02
+            },
+            "Files": {
+              "o.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ffe1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "refuse-frame",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "w.gpx",
+            "o.jpg",
+            "--frame",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_NO_MATCH",
+            "Files": {
+              "o.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "photo-offset",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "t.gpx",
+            "o.jpg",
+            "--offset",
+            "+00:01",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "latitude": 45.001,
+              "longitude": -73.001
+            },
+            "Files": {
+              "o.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ffe1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "photo-dry-run",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "t.gpx",
+            "o.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "latitude": 45.002
+            },
+            "Files": {
+              "o.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "refuse-no-exif",
+          "Args": [
+            "tag-photo",
+            "plain.jpg",
+            "t.gpx",
+            "o.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_INPUT",
+            "Files": {
+              "o.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "last-position",
+          "ID": "last-position",
+          "Args": [
+            "last-position",
+            "log.nmea",
+            "o.kml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "latitude": 45.033333,
+              "longitude": -73,
+              "points_read": 3
+            },
+            "Files": {
+              "o.kml": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "last-position",
+          "ID": "last-dry-run",
+          "Args": [
+            "last-position",
+            "log.nmea",
+            "o.kml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "points_read": 3
+            },
+            "Files": {
+              "o.kml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "list-formats",
+          "ID": "list-formats",
+          "Args": [
+            "formats",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "format_count": 50
+            }
+          }
+        },
+        {
+          "Job": "list-formats",
+          "ID": "list-one-format",
+          "Args": [
+            "formats",
+            "kml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "format_count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-formats",
+          "ID": "refuse-format",
+          "Args": [
+            "formats",
+            "garmin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "list-filters",
+          "ID": "list-filters",
+          "Args": [
+            "filters",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "filter_count": 19
+            }
+          }
+        },
+        {
+          "Job": "list-filters",
+          "ID": "list-one-filter",
+          "Args": [
+            "filters",
+            "track",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "filter_count": 1
+            }
+          }
+        },
+        {
+          "Job": "filter-polygon",
+          "ID": "filter-polygon",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "polygon,file=poly.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 4,
+              "waypoints": 2,
+              "track_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-polygon",
+          "ID": "polygon-file",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "polygon,file=poly.txt",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-polygon",
+          "ID": "polygon-exclude",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "polygon,file=poly.txt,exclude",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-polygon",
+          "ID": "refuse-open-polygon",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "polygon,file=open.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_VERTICES",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "filter-arc",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "arc,file=line.txt,distance=1km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-file",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "arc,file=line.txt,distance=1km",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-distance",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "arc,file=line.txt,distance=2km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-exclude",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "arc,file=line.txt,distance=1km,exclude",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-points",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "arc,file=line.txt,distance=1km,points",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-project",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.csv",
+            "--step",
+            "arc,file=line.txt,distance=5km,project,exclude=0",
+            "--step",
+            "sort,description",
+            "--to",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "34352e30313030302c202d37332e30303030302c2063616c706861"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-rte",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "arc,rte,distance=1km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-arc",
+          "ID": "arc-trk",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "arc,trk,distance=1km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "filter-radius",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=2km",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "627261766f0a6361726f6c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-lat",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45,lon=-73,distance=100m",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-lon",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=100m",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-distance",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=3km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-exclude",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=2km,exclude,nosort",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-nosort",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=2km,nosort",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-maxcount",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=9km,maxcount=1",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "radius-asroute",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=2km,asroute=mine",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "routes": 1,
+              "route_points": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "627261766f0a6361726f6c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "refuse-no-centre",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "radius,distance=1km",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-radius",
+          "ID": "refuse-empty",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "radius,lat=1,lon=1,distance=1km",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_EMPTY_RESULT",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-interpolate",
+          "ID": "filter-interpolate",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "interpolate,time=30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_track_points": 6,
+              "track_points": 11
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-interpolate",
+          "ID": "interpolate-time",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "interpolate,time=20",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 16
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-interpolate",
+          "ID": "interpolate-distance",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "interpolate,distance=100m",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 11
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-interpolate",
+          "ID": "interpolate-route",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "interpolate,distance=1km,route",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 7
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-height",
+          "ID": "filter-height",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "height,add=5",
+            "--to-style",
+            "alt.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "31352e300a32352e300a33352e300a34352e300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-height",
+          "ID": "height-add",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "height,add=-10m",
+            "--to-style",
+            "alt.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "302e300a31302e300a32302e300a33302e300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-height",
+          "ID": "height-wgs84tomsl",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "height,wgs84tomsl",
+            "--to-style",
+            "alt.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "34302e300a35302e300a36302e300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "filter-track",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,pack",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_tracks": 2,
+              "tracks": 1,
+              "track_points": 5
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-pack",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,pack",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-move",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "track,move=+1h",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "323032342d30352d30315431313a30303a30305a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-split",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,pack,split=2h",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-sdistance",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "track,sdistance=0.1k",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-merge",
+          "Args": [
+            "filter",
+            "over.gpx",
+            "o.gpx",
+            "--step",
+            "track,merge",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_track_points": 4,
+              "tracks": 1,
+              "track_points": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-name",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,name=alpha",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-start",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "track,start=20240501100200",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-stop",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "track,stop=20240501100100",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-title",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,pack,title=Joined%Y",
+            "--step",
+            "track,name=Joined2024",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "track_points": 5
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-fix",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "track,fix=dgps",
+            "--to-style",
+            "fix.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "646770730a646770730a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-course",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.txt",
+            "--step",
+            "track,course",
+            "--to-style",
+            "move.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 5
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "2c0a302c0a302c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-speed",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.txt",
+            "--step",
+            "track,speed",
+            "--to-style",
+            "move.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 5
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "2c0a2c312e38"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-seg2trk",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "track,seg2trk",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-trk2seg",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,trk2seg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "track_points": 5
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-segment",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,segment",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 5
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-faketime",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "track,faketime=f20100705200000+2",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "323031302d30372d30355432303a30303a30305a0a323031302d30372d303554"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-discard",
+          "Args": [
+            "filter",
+            "notime.gpx",
+            "o.gpx",
+            "--step",
+            "track,merge,discard",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_track_points": 3,
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "track-minimum-points",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.gpx",
+            "--step",
+            "track,minimum_points=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "track_points": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-track",
+          "ID": "refuse-no-time",
+          "Args": [
+            "filter",
+            "notime.gpx",
+            "o.gpx",
+            "--step",
+            "track,merge",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_FILTER_REFUSED",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "filter-sort",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "sort,shortname",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "616c7068610a627261766f0a6361726f6c0a64656c74610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-description",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "sort,description",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "616c7068610a627261766f0a6361726f6c0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-gcid",
+          "Args": [
+            "filter",
+            "gc.gpx",
+            "o.txt",
+            "--step",
+            "sort,gcid",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "4743410a4743420a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-shortname",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "sort,shortname",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "616c7068610a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-time",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "sort,shortname",
+            "--step",
+            "sort,time",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-rtedesc",
+          "Args": [
+            "filter",
+            "routes.gpx",
+            "o.txt",
+            "--step",
+            "sort,rtename",
+            "--step",
+            "sort,rtedesc",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "5a6564700a5a6564710a416265700a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-rtename",
+          "Args": [
+            "filter",
+            "routes.gpx",
+            "o.txt",
+            "--step",
+            "sort,rtename",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "416265700a416265710a5a6564700a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-rtenum",
+          "Args": [
+            "filter",
+            "routes.gpx",
+            "o.txt",
+            "--step",
+            "sort,rtenum",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "416265700a416265710a5a6564700a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-trkdesc",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.txt",
+            "--step",
+            "sort,trkname",
+            "--step",
+            "sort,trkdesc",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "323032342d30352d30315431303a30303a30305a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-trkname",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.txt",
+            "--step",
+            "sort,trkname",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "323032342d30352d30325431303a30333a30305a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-sort",
+          "ID": "sort-trknum",
+          "Args": [
+            "filter",
+            "two.gpx",
+            "o.txt",
+            "--step",
+            "sort,trknum",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 0
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "323032342d30352d30315431303a30303a30305a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-nuketypes",
+          "ID": "filter-nuketypes",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "nuketypes,waypoints,routes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "route_points": 0,
+              "track_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-nuketypes",
+          "ID": "nuketypes-waypoints",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "nuketypes,waypoints",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-nuketypes",
+          "ID": "nuketypes-tracks",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "nuketypes,tracks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 0,
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-nuketypes",
+          "ID": "nuketypes-routes",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "nuketypes,routes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 0,
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-duplicate",
+          "ID": "filter-duplicate",
+          "Args": [
+            "filter",
+            "dup.gpx",
+            "o.gpx",
+            "--step",
+            "duplicate,shortname",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 4,
+              "waypoints": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-duplicate",
+          "ID": "duplicate-shortname",
+          "Args": [
+            "filter",
+            "dup.gpx",
+            "o.txt",
+            "--step",
+            "duplicate,shortname",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "610a620a630a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-duplicate",
+          "ID": "duplicate-location",
+          "Args": [
+            "filter",
+            "dup.gpx",
+            "o.txt",
+            "--step",
+            "duplicate,location",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "610a610a630a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-duplicate",
+          "ID": "duplicate-all",
+          "Args": [
+            "filter",
+            "dup.gpx",
+            "o.txt",
+            "--step",
+            "duplicate,shortname,all",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "620a630a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-duplicate",
+          "ID": "duplicate-correct",
+          "Args": [
+            "filter",
+            "dup.gpx",
+            "o.csv",
+            "--step",
+            "duplicate,shortname,correct",
+            "--to",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "34362e30303030302c202d37332e30303030302c2061"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-position",
+          "ID": "filter-position",
+          "Args": [
+            "filter",
+            "near.gpx",
+            "o.gpx",
+            "--step",
+            "position,distance=100m",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 3,
+              "waypoints": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-position",
+          "ID": "position-distance",
+          "Args": [
+            "filter",
+            "near.gpx",
+            "o.txt",
+            "--step",
+            "position,distance=100m",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "610a630a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-position",
+          "ID": "position-all",
+          "Args": [
+            "filter",
+            "near.gpx",
+            "o.txt",
+            "--step",
+            "position,distance=100m,all",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "630a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-position",
+          "ID": "position-time",
+          "Args": [
+            "filter",
+            "near.gpx",
+            "o.gpx",
+            "--step",
+            "position,distance=100m,time=60",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "filter-discard",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "discard,hdop=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_track_points": 6,
+              "track_points": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-hdop",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "discard,hdop=4",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-vdop",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "discard,vdop=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-hdopandvdop",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "discard,hdop=2,vdop=5,hdopandvdop",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-sat",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "discard,sat=6",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-fixnone",
+          "Args": [
+            "filter",
+            "fix.gpx",
+            "o.gpx",
+            "--step",
+            "discard,fixnone",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-fixunknown",
+          "Args": [
+            "filter",
+            "fix.gpx",
+            "o.gpx",
+            "--step",
+            "discard,fixunknown",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-elemin",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "discard,elemin=25",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-elemax",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "discard,elemax=15",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 1
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-matchname",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "discard,matchname=alpha",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-matchdesc",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "discard,matchdesc=calpha",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-matchcmt",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.txt",
+            "--step",
+            "discard,matchcmt=dalpha",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 3
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-discard",
+          "ID": "discard-matchicon",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "discard,matchicon=Flag",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-resample",
+          "ID": "filter-resample",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "resample,decimate=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-resample",
+          "ID": "resample-decimate",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "resample,decimate=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-resample",
+          "ID": "resample-interpolate",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "resample,interpolate=2,average=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 11
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-resample",
+          "ID": "resample-average",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "resample,average=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "filter-stack",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,swap",
+            "--step",
+            "radius,lat=45.03,lon=-73.03,distance=100m",
+            "--step",
+            "stack,pop,append",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_waypoints": 4,
+              "waypoints": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-push",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push",
+            "--step",
+            "stack,pop",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-pop",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,pop",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-swap",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,swap",
+            "--step",
+            "stack,pop,discard",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-copy",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "stack,pop,append",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 8
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-append",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,pop,append",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-discard",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,pop,discard",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-replace",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,pop,replace",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "stack-depth",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "polygon,file=poly.txt",
+            "--step",
+            "stack,push,copy",
+            "--step",
+            "radius,lat=45,lon=-73,distance=100m",
+            "--step",
+            "stack,swap,depth=2",
+            "--step",
+            "stack,pop,discard",
+            "--step",
+            "stack,pop,discard",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-stack",
+          "ID": "refuse-empty-stack",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "stack,pop",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-reverse",
+          "ID": "filter-reverse",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.txt",
+            "--step",
+            "reverse",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 4
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "72330a72320a72310a72300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-reverse",
+          "ID": "refuse-waypoints",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "reverse",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_FILTER_REFUSED",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "filter-simplify",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,count=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-count",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,count=3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 3
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-error",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=2km",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-crosstrack",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=10m,crosstrack",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-length",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=2km,length",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-relative",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=1,relative",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-swap",
+          "ID": "filter-swap",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.csv",
+            "--step",
+            "swap",
+            "--to",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.csv": {
+                "Exists": true,
+                "Prefix": "2d37332e30303030302c2034352e30303030302c206364656c7461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "filter-transform",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "transform,rte=wpt,del",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 0,
+              "routes": 1,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-wpt",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "transform,wpt=trk",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 6,
+              "track_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-rte",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "transform,rte=wpt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-trk",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "transform,trk=rte",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "track_points": 4,
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-rptdigits",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "transform,rte=trk,del,rptdigits=2",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "52505430310a52505430320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-rptname",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "transform,rte=trk,del,rptname=y",
+            "--to-style",
+            "name.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "54313030310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-del",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "transform,wpt=trk,del",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 6,
+              "track_points": 0
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-transform",
+          "ID": "transform-timeless",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.txt",
+            "--step",
+            "transform,wpt=trk,del,timeless",
+            "--to-style",
+            "time.style",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 6
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "0a0a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-validate",
+          "ID": "filter-validate",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "validate",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4,
+              "track_points": 6,
+              "message_count": 0
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-validate",
+          "ID": "validate-checkempty",
+          "Args": [
+            "filter",
+            "all.gpx",
+            "o.gpx",
+            "--step",
+            "validate,checkempty",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "waypoints": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-validate",
+          "ID": "validate-debug",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "validate,debug",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "message_count": 11
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-validate",
+          "ID": "refuse-checkempty",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "o.gpx",
+            "--step",
+            "nuketypes,waypoints",
+            "--step",
+            "validate,checkempty",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_FILTER_REFUSED",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-bend",
+          "ID": "filter-bend",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "bend",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "read_route_points": 4,
+              "route_points": 6
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-bend",
+          "ID": "bend-distance",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "bend,distance=2000",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-bend",
+          "ID": "bend-minangle",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "bend,minangle=179",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "filter-dry-run",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,count=2",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "track_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "refuse-unknown-filter",
+          "Args": [
+            "filter",
+            "t.gpx",
+            "o.gpx",
+            "--step",
+            "nope",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "o.gpx": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

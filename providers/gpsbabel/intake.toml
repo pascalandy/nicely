@@ -1,0 +1,112 @@
+# Intake record for GPSBabel 1.10.0.
+# Every experiment used throwaway files. No GPS receiver was attached.
+
+[[facts]]
+kind = "sourced"
+statement = "GPSBabel 1.10.0 is one executable without a subcommand. It reads files with -i and -f, filters the data with -x, and writes files with -o and -F. It is free, works offline, and needs no account"
+source = "sources/gpsbabel-help.txt and sources/gpsbabel-manual.txt"
+revision = "1.10.0"
+read = "Usage, Options, Invocation, and Advanced Usage"
+
+[[facts]]
+kind = "sourced"
+statement = "The machine lists -^3 and -%1 give each format with its class (file, serial, or internal), its rights for waypoints, tracks, and routes, its extensions, and its options with their type, default, minimum, and maximum, and the same for each filter"
+source = "sources/gpsbabel-catalog.txt"
+revision = "1.10.0"
+read = "both lists"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: gpsbabel exits 0 for an unknown option, for a radius without a centre or distance, for a polygon that is not closed, for a file that is not in the named CSV format, for points that the output format cannot hold, and for a photo without a matching point. The provider checks each option with the lists, requires the options that a filter needs, checks the vertices, counts the points before and after, and reads the output again"
+source = "sources/gpsbabel-experiments.txt"
+revision = "1.10.0"
+read = "the calls with nope=1, radius, polygon, h.csv, geojson, geo, and exif"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 1 stands for every failure. Qt sends the message to the system journal when stderr is no terminal. QT_FORCE_STDERR_LOGGING=1 brings it back"
+source = "sources/gpsbabel-experiments.txt"
+revision = "1.10.0"
+read = "the two first calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: gpsbabel prints no counts. The provider asks for a private GPX copy of the data before and after the filters, and counts its points"
+source = "sources/gpsbabel-experiments.txt and sources/gpsbabel-manual.txt"
+revision = "1.10.0"
+read = "Advanced Usage, and the outputs of the conversions"
+
+[[facts]]
+kind = "sourced"
+statement = "gpsbabel.ini files in the current folder, the home folder, and /etc change the defaults of formats and filters. -p with an empty name turns them off. The provider always does so"
+source = "sources/gpsbabel-manual.txt"
+revision = "1.10.0"
+read = "Working with predefined options"
+
+[[facts]]
+kind = "sourced"
+statement = "Some outputs are several files: a shapefile is .shp, .shx, .dbf, and .cpg, OziExplorer writes .wpt, .rte, and .plt, and text with splitoutput writes one numbered file per waypoint"
+source = "sources/gpsbabel-experiments.txt"
+revision = "1.10.0"
+read = "the listing after the shape, ozi, and text calls"
+
+[[facts]]
+kind = "sourced"
+statement = "A tagged photo is a new file with one more .jpg extension. gpsbabel needs an EXIF header, and matches the photo time with the time of a point within 10 seconds, or the name of a point"
+source = "sources/gpsbabel-manual.txt and sources/gpsbabel-experiments.txt"
+revision = "1.10.0"
+read = "Embedded Exif-GPS data, and the exif calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Realtime mode refuses a file that is no terminal, but reads NMEA sentences from standard input. At the end of the data it exits 1 with 'No data received on -', after it wrote the last position. Without a position it writes no file"
+source = "sources/gpsbabel-experiments.txt and sources/gpsbabel-manual.txt"
+revision = "1.10.0"
+read = "Realtime tracking, and the calls with -T"
+
+[[facts]]
+kind = "sourced"
+statement = "The formats garmin, dg-100, dg-200, globalsat, m241, mtk, miniHomer, and skytraq talk to a GPS receiver over a serial or USB port. They need the hardware. None of them downloads a module or data from the internet, and none starts or contacts a server"
+source = "sources/gpsbabel-catalog.txt and sources/gpsbabel-experiments.txt"
+revision = "1.10.0"
+read = "the serial formats, and the calls without hardware"
+
+[[facts]]
+kind = "inference"
+statement = "Pascal approved excluded-by-human only for a function that needs a download or a server. No function of gpsbabel does: its only network addresses are links in its texts and outputs, and it links no network library. So no job uses that exclusion. The five receiver jobs stay selected and blocked, because no receiver is attached and the live runner gives the provider no device"
+
+[[facts]]
+kind = "inference"
+statement = "The device rows name the command that would expose the job. That command does not exist yet, because nobody could check it against a receiver"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: -D, -p, and the options of single formats are not items. --input-option and --output-option pass a format option after a check with the list of the tool. The provider refuses the options that write another file, replace the input, wait, or talk to a receiver: csv, dump-file, overwrite, sleep, pause, get_posn, erase, erase_only, and append_positioning. The random format makes test data and is refused"
+
+[[facts]]
+kind = "inference"
+statement = "A batch file (-b) holds the same options as the command line, so it gives no result of its own. The filter command takes several steps in one call"
+
+[[facts]]
+kind = "inference"
+statement = "The provider runs gpsbabel in UTC, so a split by day and a photo without an offset use UTC. Realtime mode writes the whole file again for each position, so the provider bounds its input to 1 MB"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: gpsbabel bills nothing, has no later job, does not update itself, creates no entity, and opens no prompt"
+
+[[facts]]
+kind = "inference"
+statement = "Limit: a text file in the wrong CSV format can give invented coordinates. The provider refuses a file whose points all lie at 0, 0. It cannot find every wrong format, so the answer gives the bounds of the data in show"
+
+[[experiments]]
+command = "bash exp.sh, whose calls and answers are in sources/gpsbabel-experiments.txt"
+result = "The exits and texts of the facts"
+
+[[experiments]]
+command = "each writable file format with waypoints, a route, a track, and all three, then a read of the output"
+result = "geojson drops routes, garmin_fit drops lone waypoints, shape keeps one kind, unicsv refuses several kinds, and html, text, vcard, and subrip cannot be read again. The CSV styles hold every kind as waypoints"
+
+[[experiments]]
+command = "gpsbabel -T -i nmea -f - -o kml -F big.kml with 2000 points (405 kB)"
+result = "10 seconds. An empty input ends after 3 seconds"

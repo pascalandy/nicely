@@ -2975,7 +2975,13 @@ command = "go install github.com/steipete/goplaces/cmd/goplaces@latest"
 kind = "cli"
 collections = ["map"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "gpsbabel"
+access = "open"
+
+[tool.gpsbabel.install.macos]
+with = "brew"
+command = "brew install gpsbabel"
 
 [tool.gpsbabel.install.linux]
 with = "pacman"
