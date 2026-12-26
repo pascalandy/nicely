@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "e92ec2f3cbe2b6fb2782ca7e04c3e71dbbe9381ba2aea981296df4dfd23ce10e"
+inventory_sha256 = "6f62502f3a9a548b657e8190c1bb0a5f1ea2de4cf707a5848f134a5fecc7ecc3"
 request = "all"
 previous_sha256 = "5374b0a111ed0e67f5994eb307188f74d5156541ff3f6aaeb78abda80696048d"
 approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

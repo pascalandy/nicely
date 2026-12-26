@@ -82,6 +82,9 @@ func (j *job) produce() (string, error) {
 			return "", err
 		}
 	}
+	if err := j.checkKey(); err != nil {
+		return "", err
+	}
 	if err := j.checkTemplate(); err != nil {
 		return "", err
 	}

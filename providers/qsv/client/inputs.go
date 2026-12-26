@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"errors"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -15,7 +16,7 @@ import (
 const cutQuote = "the last quoted text never ends, so the file looks cut"
 
 // notCSV lists the first words of the calls whose input has another format, or counts as bytes.
-var notCSV = []string{"blake3", "excel", "geoconvert", "json", "jsonl", "readstat", "snappy", "validate"}
+var notCSV = []string{"blake3", "excel", "geoconvert", "json", "jsonl", "readstat", "snappy"}
 
 // checkWhole refuses an input that qsv reads without an error although its end is missing.
 func (j *job) checkWhole(private, path string) error {
@@ -30,23 +31,48 @@ func (j *job) checkWhole(private, path string) error {
 		if word == "blake3" || word == "snappy" || j.op.Kind == Mime {
 			return nil
 		}
-		_, err := j.exec(j.program([]string{"snappy", "validate", "--quiet", "--", private}))
-		return err
+		if _, err := j.exec(j.program([]string{"snappy", "validate", "--quiet", "--", private})); err != nil {
+			return err
+		}
+		return j.refuseCut(private, path)
 	case ".dta":
 		return wholeStata(private)
 	case "", ".csv", ".tsv", ".tab", ".ssv", ".txt":
-		// A geoconvert from CSV and a validation with a schema read CSV too. The check of the form reports the end itself.
-		csv := !slices.Contains(notCSV, word) || j.req.Args["from"] == "csv" || word == "validate" && j.op.Kind != WellFormed
+		// A geoconvert can read CSV too.
+		csv := !slices.Contains(notCSV, word) || j.req.Args["from"] == "csv"
 		if !csv || j.op.Kind == Mime {
 			return nil
 		}
-		open, err := openQuote(private, delimiter(path))
-		if err == nil && open {
-			err = &InvalidInputError{Detail: cutQuote}
-		}
-		return err
+		return j.refuseCut(private, path)
 	}
 	return nil
+}
+
+func (j *job) refuseCut(private, path string) error {
+	if j.op.Kind == WellFormed {
+		return nil
+	}
+	open, err := j.cut(private, path)
+	if err == nil && open {
+		err = &InvalidInputError{Detail: cutQuote}
+	}
+	return err
+}
+
+// cut reports a CSV file that ends inside a quoted text. It reads the content of a snappy file.
+func (j *job) cut(private, path string) (bool, error) {
+	if ext := filepath.Ext(path); strings.EqualFold(ext, ".sz") {
+		path = strings.TrimSuffix(path, ext)
+		packed := private
+		private = j.ws.path("tmp", "plain.csv")
+		if err := os.Remove(private); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return false, &RuntimeError{Detail: err.Error()}
+		}
+		if _, err := j.exec(j.program([]string{"snappy", "decompress", "--quiet", "--output=" + private, "--", packed})); err != nil {
+			return false, err
+		}
+	}
+	return openQuote(private, delimiter(path))
 }
 
 // openQuote reports a file that ends inside a quoted text. A quote opens a text only at the start of a field.
@@ -97,9 +123,9 @@ func wholeStata(path string) error {
 	return nil
 }
 
-// luauEffects names the functions of a script that write a file or start a program, and those that can reach them
-// under another name (sources/qsv-failures.txt).
-var luauEffects = regexp.MustCompile(`\b(?:qsv_writefile|qsv_writejson|qsv_cmd|qsv_shellcmd|getfenv|loadstring|require)\b`)
+// luauEffects names the functions of a script that write a file, start a program, or change the environment, which holds
+// the dead proxy. It also names those that can reach them under another name (sources/qsv-failures.txt).
+var luauEffects = regexp.MustCompile(`\b(?:qsv_writefile|qsv_writejson|qsv_cmd|qsv_shellcmd|qsv_setenv|getfenv|loadstring|require)\b`)
 
 // copyStatement finds the one SQL statement of qsv that writes a file. A text such as 'copy to' counts too.
 var copyStatement = regexp.MustCompile(`(?is)\bcopy\b.*\bto\b`)

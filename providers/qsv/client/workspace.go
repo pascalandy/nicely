@@ -47,7 +47,7 @@ func (w *workspace) environment(keepCache, keepHome bool) map[string]string {
 		}
 	}
 	for name, value := range map[string]string{
-		"QSV_DOTENV_PATH": "<NONE>", "QSV_NO_UPDATE": "1", "QSV_SKIP_FORMAT_CHECK": "1", "QSV_LOG_DIR": w.path("tmp"),
+		"QSV_DOTENV_PATH": "<NONE>", "QSV_NO_UPDATE": "1", "QSV_LOG_DIR": w.path("tmp"),
 		"QSV_VIZ_NO_COMPRESS": "1", "QSV_VIZ_NO_DAEMON": "1", "QSV_CACHE_DIR": w.path("cache"), "TMPDIR": w.path("tmp"), "LC_ALL": "C.UTF-8",
 		"HTTP_PROXY": deadProxy, "HTTPS_PROXY": deadProxy, "ALL_PROXY": deadProxy, "NO_PROXY": "",
 		"http_proxy": deadProxy, "https_proxy": deadProxy, "all_proxy": deadProxy, "no_proxy": "",

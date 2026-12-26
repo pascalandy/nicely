@@ -2,7 +2,6 @@ package client
 
 import (
 	"encoding/json"
-	"errors"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -54,8 +53,8 @@ func (j *job) entry(name string) (cached, error) {
 	return cached{}, &NotCachedError{Name: name}
 }
 
-// held reports a name in the cache of the caller, also for a dry run that works on a private cache.
-func (j *job) held(name string) (bool, error) {
+// kept lists the cache of the caller, also for a dry run that works on a private cache.
+func (j *job) kept() ([]cached, error) {
 	p := j.program([]string{"get", "cache-list", "--json"})
 	p.Env["QSV_CACHE_DIR"] = os.Getenv("QSV_CACHE_DIR")
 	if p.Env["HOME"] != "" {
@@ -63,10 +62,15 @@ func (j *job) held(name string) (bool, error) {
 	}
 	end, err := j.exec(p)
 	if err != nil {
-		return false, err
+		return nil, err
 	}
 	list := []cached{}
 	err = decodeJSON(end.Stdout, &list)
+	return list, err
+}
+
+func (j *job) held(name string) (bool, error) {
+	list, err := j.kept()
 	return slices.ContainsFunc(list, func(e cached) bool { return e.Name == strings.TrimPrefix(name, "dc:") }), err
 }
 
@@ -166,8 +170,12 @@ func (j *job) cacheWrite() (Result, error) {
 	name := j.req.Args["name"]
 	adds := strings.Contains(j.op.Call, "$&in")
 	if adds && !j.req.Force {
-		if found, err := j.held(name); err != nil || found {
-			return Result{}, errors.Join(err, &OverwriteRequiredError{Path: name})
+		found, err := j.held(name)
+		if err != nil {
+			return Result{}, err
+		}
+		if found {
+			return Result{}, &OverwriteRequiredError{Path: name}
 		}
 	}
 	if j.req.DryRun {
@@ -200,15 +208,26 @@ func (j *job) cacheWrite() (Result, error) {
 }
 
 func (j *job) cacheDelete() (Result, error) {
-	if !j.req.DryRun && !j.req.Force {
+	if j.req.DryRun || !j.req.Force {
 		if err := j.checkSource(); err != nil {
 			return Result{}, err
 		}
-		list, err := j.entries()
+		list, err := j.kept()
 		if err != nil {
 			return Result{}, err
 		}
-		return Result{}, &DeleteRequiredError{Count: len(list)}
+		names := []string{}
+		for _, e := range list {
+			names = append(names, e.Name)
+		}
+		if j.req.Args["source"] != "" {
+			// The run adds this copy first.
+			names = append(names, j.sourceName())
+		}
+		if j.req.DryRun {
+			return Result{Data: facts{"cached": names}}, nil
+		}
+		return Result{}, &DeleteRequiredError{Count: len(names)}
 	}
 	if err := j.seed(); err != nil {
 		return Result{}, err
@@ -221,9 +240,6 @@ func (j *job) cacheDelete() (Result, error) {
 	for _, e := range before {
 		names = append(names, e.Name)
 		size += len(e.Name)
-	}
-	if j.req.DryRun {
-		return Result{Data: facts{"cached": names}}, nil
 	}
 	if _, err := j.start(); err != nil {
 		return Result{}, err

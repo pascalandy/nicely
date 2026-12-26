@@ -11,6 +11,16 @@ import (
 
 const geoStores = `echo '{"provider":"x","exists":true,"entry_count":1}'`
 
+// TestPlannedDeletion names the entries of the caller and the source that the run would add.
+func TestPlannedDeletion(t *testing.T) {
+	fakeQSV(t, `echo '[{"logical_name":"k"}]'`)
+	out := run(t, "cache clear", []string{put(t, t.TempDir(), "in.csv", "a\n1\n")}, map[string]string{"dry-run": "true"})
+	data, _ := out.Data.(map[string]any)
+	if names, _ := data["cached"].([]string); len(out.Errors) != 0 || strings.Join(names, " ") != "k in.csv" {
+		t.Fatalf("got %+v", out)
+	}
+}
+
 // TestValidateCSV gives the report of a bad file, which qsv writes on stderr.
 func TestValidateCSV(t *testing.T) {
 	dir := t.TempDir()
@@ -59,6 +69,7 @@ func TestRunVerdicts(t *testing.T) {
 		{"other words of geokeys", "echo hello", "viz geokeys", []string{"in", "a", "in"}, nil, contract.Runtime, contract.ExitRuntime},
 		{"other words of forget", "echo hello >&2", "describegpt forget", []string{"in", "tags"}, nil, contract.Runtime, contract.ExitRuntime},
 		{"remote schema", says("1", "Resource x: Retrieval is disabled, cannot fetch x"), "validate schema", []string{"in"}, nil, client.CodeNetworkRefused, contract.ExitUsage},
+		{"cache without an answer", "exit 1", "cache add", []string{"in", "k"}, nil, contract.Runtime, contract.ExitRuntime},
 		{"clear without force", "echo '[]'", "cache clear", nil, nil, contract.ConfirmationRequired, contract.ExitUsage},
 		{"clear with a source and without force", `case "$*" in *--name=*) echo x > seeded;; esac; echo '[]'`, "cache clear", []string{"in"}, nil, contract.ConfirmationRequired, contract.ExitUsage},
 		{"prune without force", "echo '[]'", "cache prune", []string{"1"}, nil, contract.ConfirmationRequired, contract.ExitUsage},

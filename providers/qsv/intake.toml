@@ -115,17 +115,24 @@ read = "The options of each command"
 
 [[facts]]
 kind = "sourced"
-statement = "Effects of a script or a query: qsv_writefile, qsv_writejson, qsv_cmd, and qsv_shellcmd of luau, and COPY TO of sqlp, change files outside the output, with exit 0. getfenv, loadstring, and require reach the same functions under another name. The client refuses them all"
+statement = "Effects of a script or a query: qsv_writefile, qsv_writejson, qsv_cmd, and qsv_shellcmd of luau, and COPY TO of sqlp, change files outside the output, with exit 0. getfenv, loadstring, and require reach the same functions under another name. qsv_setenv clears the proxy that keeps a script off the network. The client refuses them all"
 source = "sources/qsv-failures.txt"
 revision = "qsv 30.0.0"
 read = "The runs of luau and sqlp after the first review"
 
 [[facts]]
 kind = "sourced"
-statement = "Cut inputs that qsv reads with exit 0: a CSV file that ends inside a quoted text, a snappy file of 4 bytes, and a Stata file without its end. The client checks these three itself"
+statement = "Cut inputs that qsv reads with exit 0: a CSV file that ends inside a quoted text, a snappy file of 4 bytes, and a Stata file without its end. The client checks these three itself. With QSV_SKIP_FORMAT_CHECK, qsv also reads each cut Avro, Parquet, Arrow, or JSON Lines file as CSV, so the client never sets it"
 source = "sources/qsv-failures.txt"
 revision = "qsv 30.0.0"
 read = "The runs of open.csv, cut4.csv.sz, and cut.dta after the first review"
+
+[[facts]]
+kind = "sourced"
+statement = "qsv diff with a key that several rows of a file share loses rows, and changes its order from run to run, with exit 0. The client reads both files first and refuses such a key"
+source = "sources/qsv-failures.txt"
+revision = "qsv 30.0.0"
+read = "The run of diff --key name after the second review"
 
 [[facts]]
 kind = "inference"

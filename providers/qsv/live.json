@@ -47,7 +47,9 @@
   "survey.sav": "JEZMMkAoIykgU1BTUyBEQVRBIEZJTEUgdGVzdCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAIAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAWUAwMSBKYW4gMjQxMjowMDowMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAAACAAAAAAAAAAEAAAAAAAAAAAgFAAAIBQBJRCAgICAgIAYAAABOdW1iZXIgIAIAAAAAAAAAAQAAAAEAAAAACAUAAAgFAFNFWCAgICAgAwAAAFNleCAAAAAAAAAiQAMAAAACAAAAAAAAAAAA8D8ETWFsZSAgIAAAAAAAAABABkZlbWFsZSAEAAAAAQAAAAIAAADnAwAAAAAAAAAAAAAAAPA/AAAAAAAA8D8AAAAAAAAAQAAAAAAAAABAAAAAAAAACEAAAAAAAAAiQA==",
   "ts.csv": "dCx2LGcKMjAyNC0wMS0wMSw1LGEKMjAyNC0wMS0wMiw3LGEKMjAyNC0wMi0wMSw5LGIKMjAyNC0wMy0yMCwyLGEK",
   "cut.csv": "aWQsbmFtZQoxLEFkYQoyLCJCbw==",
-  "geo.csv": "bGF0LGxvbgo0NS41LC03My41CjQ2LjEsLTcxLjIK"
+  "geo.csv": "bGF0LGxvbgo0NS41LC03My41CjQ2LjEsLTcxLjIK",
+  "cut.avro": "T2JqAQIWYXZyby5zY2hlbWHoAXsidHlwZSI6InJlY29yZCIsIm5hbWUiOiIiLCJmaWVsZHMiOlt7Im5hbWUiOiJpZCIsInR5cGUiOlsibnVsbCIsImxvbmciXX0seyJuYW1lIjoibmFtZSIsInR5cGUiOlsibnVsbCIsInN0cmluZyJdfV19AAECAwQBAgMEAQIDBAECAwQEHAICAgZBZGECBAIGQm9iAQIDBAECAw==",
+  "whole.avro": "T2JqAQIWYXZyby5zY2hlbWHoAXsidHlwZSI6InJlY29yZCIsIm5hbWUiOiIiLCJmaWVsZHMiOlt7Im5hbWUiOiJpZCIsInR5cGUiOlsibnVsbCIsImxvbmciXX0seyJuYW1lIjoibmFtZSIsInR5cGUiOlsibnVsbCIsInN0cmluZyJdfV19AAECAwQBAgMEAQIDBAECAwQEHAICAgZBZGECBAIGQm9iAQIDBAECAwQBAgMEAQIDBA=="
  },
  "Limits": {
   "RunSeconds": 600
@@ -1704,19 +1706,40 @@
       "d.csv",
       "d2.csv",
       "out.csv",
-      "name",
+      "id,name",
       "--json"
      ],
      "Expected": {
       "Fields": {
-       "bytes_written": 51,
+       "bytes_written": 61,
        "column_count": 4,
-       "count": 3
+       "count": 4
       },
       "Files": {
        "out.csv": {
         "Exists": true,
-        "Prefix": "64696666726573756c742c69642c6e616d652c6e0a2d2c342c616c2c34300a2b"
+        "Prefix": "64696666726573756c742c69642c6e616d652c6e0a2d2c312c616c2c31300a2b"
+       }
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "diff-repeated-key",
+     "Args": [
+      "diff",
+      "d.csv",
+      "d2.csv",
+      "out.csv",
+      "name",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "QSV_INVALID_REQUEST",
+      "Files": {
+       "out.csv": {
+        "Exists": false
        }
       }
      }
@@ -1928,6 +1951,33 @@
      "Args": [
       "count",
       "cut.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "QSV_INVALID_INPUT"
+     }
+    },
+    {
+     "Job": "count",
+     "ID": "count-avro",
+     "Args": [
+      "count",
+      "whole.avro",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 2
+      }
+     }
+    },
+    {
+     "Job": "count",
+     "ID": "count-cut-avro",
+     "Args": [
+      "count",
+      "cut.avro",
       "--json"
      ],
      "Expected": {
@@ -3761,6 +3811,21 @@
      "Expected": {
       "Fields": {
        "passed": false
+      }
+     }
+    },
+    {
+     "Job": "validate-csv",
+     "ID": "validate-csv-snappy",
+     "Args": [
+      "validate",
+      "csv",
+      "d.csv.sz",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "passed": true
       }
      }
     }

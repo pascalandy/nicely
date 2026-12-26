@@ -89,7 +89,7 @@ func (j *job) wellFormed() (Result, error) {
 		return Result{Data: facts{"passed": false, "problem": problem}, Text: problem + "\n"}, nil
 	}
 	in := j.req.Args["in"]
-	if open, err := openQuote(in, delimiter(in)); err != nil || open {
+	if open, err := j.cut(in, in); err != nil || open {
 		return Result{Data: facts{"passed": false, "problem": cutQuote}, Text: cutQuote + "\n"}, err
 	}
 	return Result{Data: facts{"passed": true, "count": answer.Records, "columns": answer.Fields}}, nil
