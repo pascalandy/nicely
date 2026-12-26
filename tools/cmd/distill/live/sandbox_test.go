@@ -118,7 +118,7 @@ func TestPinnedPlan(t *testing.T) {
 		}
 	}
 	git("init", "-q")
-	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Settings":["/etc/java-openjdk"],"Fixtures":{"in.wav":"UklGRg=="},"Cases":[{"ID":"convert","Assertions":[{"Job":"convert","ID":"convert","Args":["convert","in.wav","--json"],"Expected":{"Exit":0}}]}]}`)
+	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Settings":["/etc/java-openjdk"],"SysFS":"hw","Fixtures":{"hw/value":"MQ==","in.wav":"UklGRg=="},"Cases":[{"ID":"convert","Assertions":[{"Job":"convert","ID":"convert","Args":["convert","in.wav","--json"],"Expected":{"Exit":0}}]}]}`)
 	put(t, filepath.Join(repo, "providers/lame/live.json"), `{"Cases":[],"Build":{"Revision":"x"}}`)
 	git("add", ".")
 	git("commit", "-qm", "fixture")
@@ -135,7 +135,7 @@ func TestPinnedPlan(t *testing.T) {
 	fresh := Plan{}
 	fresh.Build.Revision = rev
 	must(t, PinnedPlan(t.Context(), repo, "flac", &fresh))
-	if len(fresh.Cases) != 1 {
+	if len(fresh.Cases) != 1 || fresh.SysFS != "hw" {
 		t.Fatal("read the working tree")
 	}
 	// One committed plan serves a smaller selection. An added assertion of a selected job stays.
@@ -149,7 +149,7 @@ func TestPinnedPlan(t *testing.T) {
 			t.Errorf("%s: confined = %v", path, !inside)
 		}
 	}
-	for name, tool := range map[string]string{"own-cases": "flac", "own-models": "flac", "own-settings": "flac", "own-limits": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
+	for name, tool := range map[string]string{"own-cases": "flac", "own-models": "flac", "own-settings": "flac", "own-sys": "flac", "own-limits": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
 		bad := Plan{}
 		bad.Build.Revision = rev
 		switch name {
@@ -157,6 +157,8 @@ func TestPinnedPlan(t *testing.T) {
 			bad.Cases = p.Cases
 		case "own-models":
 			bad.Models = map[string]string{"m.bin": strings.Repeat("a", 64)}
+		case "own-sys":
+			bad.SysFS = "hw"
 		case "own-settings":
 			bad.Settings = []string{"/etc/java-openjdk"}
 		case "own-limits":

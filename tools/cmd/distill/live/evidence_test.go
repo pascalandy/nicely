@@ -77,11 +77,14 @@ func TestSavedEvidence(t *testing.T) {
 	b.Programs, p.Programs = map[string]string{"helper": "2"}, map[string]string{"helper": helper}
 	java := fakeSettings(t)
 	p.Settings = []string{java}
+	p.Fixtures["one/file"], p.Fixtures["two/file"] = []byte("same"), []byte("same")
 	given, err := inputsOf(p)
 	must(t, err)
 	o := observation{a.Job, a.ID, a.Expected, hash([]byte("private stderr"))}
 	makeReport := func() Report {
-		return compare(b, p, verified, given, tool, map[string][]observation{"TestDistill/original": {o}})
+		report := compare(b, p, verified, given, tool, map[string][]observation{"TestDistill/" + p.Cases[0].ID: {o}})
+		report.identify([]installed{{}, {name: "helper", version: "2", hash: hash([]byte("second program"))}}, nil)
+		return report
 	}
 	o.Observed.Exit = 1
 	if len(makeReport().Missing) != 1 {
@@ -89,7 +92,6 @@ func TestSavedEvidence(t *testing.T) {
 	}
 	o.Observed = a.Expected
 	report := makeReport()
-	report.identify([]installed{{}, {name: "helper", version: "2", hash: hash([]byte("second program"))}}, nil)
 	if len(report.Receipts) != 1 || len(report.Missing) != 0 {
 		t.Fatalf("invalid result: %+v", report)
 	}
@@ -108,6 +110,29 @@ func TestSavedEvidence(t *testing.T) {
 	}
 	p.Cases[0].ID = "moved"
 	must(t, Resolve(w, b, p, a, r))
+	if len(r.Inputs) != len(p.Fixtures)+len(p.Settings) {
+		t.Fatal("extra receipt inputs without SysFS")
+	}
+	p.SysFS = "one"
+	if Resolve(w, b, p, a, r) == nil {
+		t.Fatal("accepted a receipt without SysFS")
+	}
+	given, err = inputsOf(p)
+	must(t, err)
+	mounted := makeReport()
+	if len(mounted.Receipts) != 1 {
+		t.Fatal("missing SysFS receipt")
+	}
+	mounted.Clean, mounted.Receipts[0].Clean = true, true
+	must(t, saveReport(w, &mounted))
+	must(t, Resolve(w, b, p, a, mounted.Receipts[0]))
+	for _, folder := range []sysFolder{"two", ""} {
+		p.SysFS = folder
+		if Resolve(w, b, p, a, mounted.Receipts[0]) == nil {
+			t.Fatal("accepted a different SysFS")
+		}
+	}
+	p.SysFS = ""
 	must(t, os.Chmod(p.Program, 0o600))
 	if Resolve(w, b, p, a, r) == nil {
 		t.Error("accepted a tool without execution permission")

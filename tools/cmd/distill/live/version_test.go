@@ -120,6 +120,7 @@ func TestProbeSandbox(t *testing.T) {
 	put(t, filepath.Join(other, "private"), "text")
 	b := Binding{Tool: "mytool", Executable: "tool", Version: "1.2.3"}
 	for name, script := range map[string]string{
+		"sys":     "[ ! -e /sys ] && echo 'tool 1.2.3'",
 		"helper":  "echo 'tool x.2.3' | sed s/x/1/",
 		"path":    "[ \"$PATH\" = /usr/bin ] && echo 'tool 1.2.3'",
 		"network": "[ $(grep -c : /proc/net/dev) = 1 ] && echo 'tool 1.2.3'",

@@ -93,7 +93,7 @@ func modelsUnchanged(p Plan, seen map[string]string) error {
 }
 
 // inputsOf fingerprints everything that the plan gives to a command.
-// No name can be used twice: a fixture and a model have a relative name, and a setting an absolute one.
+// No name can be used twice: a fixture and a model have a relative name, and settings and /sys have absolute names.
 func inputsOf(p Plan) (map[string]string, error) {
 	inputs, err := settingsOf(p)
 	if err != nil {
@@ -102,6 +102,12 @@ func inputsOf(p Plan) (map[string]string, error) {
 	maps.Copy(inputs, p.Models)
 	for name, data := range p.Fixtures {
 		inputs[name] = hash(data)
+	}
+	if err := p.SysFS.check(p.Fixtures); err != nil {
+		return nil, err
+	}
+	if p.SysFS != "" {
+		inputs["/sys"] = hash([]byte(p.SysFS))
 	}
 	return inputs, nil
 }

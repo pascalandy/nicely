@@ -10,7 +10,7 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 | File | Fields | Content |
 |---|---|---|
 | `live.json` in the workspace | `Build`, `Program`, `Programs`, `ModelFiles` | The run settings |
-| `providers/<tool>/live.json` in the candidate | `Fixtures`, `Models`, `Limits`, `Settings`, `Cases` | What each assertion proves |
+| `providers/<tool>/live.json` in the candidate | `Fixtures`, `Models`, `Limits`, `Settings`, `SysFS`, `Cases` | What each assertion proves |
 
 `Build` gives the `Revision` of the clean checkout, the `Package` `./providers/<tool>/cmd/ncly-<tool>` and the `Name` `ncly-<tool>`.
 `Program` is the absolute path of the upstream program.
@@ -24,9 +24,13 @@ A model is a regular file that is not executable. Each command reads it in its f
 `Limits` can hold `AssertionSeconds`, 30 by default and 300 at most, and `RunSeconds`, 120 by default and 1,800 at most.
 `Settings` can name `/etc/java-openjdk`, which Java reads. The command sees that folder read-only, and nothing else of `/etc` but its account.
 The folder holds only plain files that root owns. The receipt keeps the SHA-256 of its whole tree, so other settings need a fresh run.
+Optional `"SysFS": "hardware"` names one top-level folder of `Fixtures`, such as the one containing `hardware/class/dmi/id/board_name`.
+Name it once, without a slash. It must contain at least one file and no links.
+Each command sees that folder only at `/sys`, read-only. The runner never mounts the real `/sys`.
+Without `SysFS`, the sandbox has no `/sys`. The receipt covers the folder name and all fixture bytes.
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.
 
-The runner reads the cases, fixtures, models, settings and limits from the tested revision, never from the workspace or the working tree.
+The runner reads the cases, fixtures, models, settings, SysFS and limits from the tested revision, never from the workspace or the working tree.
 Any changed assertion requires a new commit and a fresh `just distill verify` run.
 The [qpdf plan](../../../providers/qpdf/live.json) is a full example.
 
@@ -54,12 +58,13 @@ Report that as a blocker.
 
 ## Folder of an assertion
 
-Each assertion runs in a new folder that holds a fresh copy of every fixture.
+Each assertion runs in a new folder that holds a fresh copy of every fixture outside the `SysFS` folder.
 A file from one assertion never reaches the next one.
 To prove a refusal on an occupied output, supply that output as a fixture.
 
 The runner confines the provider with bubblewrap, so a live proof needs Linux.
 The version probe runs in the same sandbox, in the empty target. Its `PATH` is `/usr/bin`, because a program can be a script.
+The version probe has no `/sys` because it only identifies the program.
 The provider gets no network. It reads `/usr`, its own files and the program.
 Its `/etc/passwd` has one fixed line, for the user `nicely` with the ID 1000.
 It writes in the folder of the assertion. Its `/tmp` and its home folders start empty and vanish after the command.

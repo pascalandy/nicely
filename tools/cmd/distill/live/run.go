@@ -117,7 +117,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err != nil {
 		return report, err
 	}
-	// The harness copies these fixtures into a fresh folder for each assertion.
+	// The harness copies ordinary fixtures into a fresh folder for each assertion.
 	store := filepath.Join(target, "fixtures")
 	if err := os.Mkdir(store, 0o700); err != nil {
 		return report, err
@@ -159,6 +159,10 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		visible = append(visible, filepath.Dir(build.Core))
 	}
 	sandbox, err := confinement(w, visible...)
+	if err != nil {
+		return report, err
+	}
+	sandbox, err = p.SysFS.mount(sandbox, store, inputs)
 	if err != nil {
 		return report, err
 	}
