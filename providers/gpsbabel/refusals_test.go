@@ -83,6 +83,8 @@ func TestRefusals(t *testing.T) {
 		{"convert long.shp new.gpx", nil, "", client.CodeInvalidInput},
 		{"convert few.shp new.gpx", nil, "", client.CodeInvalidInput},
 		{"convert half.shp new.gpx", nil, "", client.CodeInvalidInput},
+		{"convert FEW2.SHP new.gpx", nil, "", client.CodeInvalidInput},
+		{"convert mixed.shp new.gpx", nil, "", client.CodeInvalidInput},
 		{"convert w.gpx new.gpx", nil, "kill -SEGV $$", client.CodeInvalidInput},
 		{"tag-photo w.gpx w.gpx new.jpg", nil, tag, client.CodeInvalidInput},
 		{"convert empty.gpx new.gpx", nil, "", client.CodeNoData},

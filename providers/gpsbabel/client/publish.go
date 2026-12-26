@@ -35,7 +35,8 @@ func newTarget(output string, consent Consent, dry bool) *target {
 	t := &target{consent: consent, dry: dry, was: map[string]os.FileInfo{}}
 	dir, name := filepath.Split(output)
 	// A folder that cannot be read fails later, with the code of its cause.
-	entries, _ := os.ReadDir(filepath.Clean(dir + "."))
+	// The path stays as it is, because a link before ".." names another folder than its cleaned form.
+	entries, _ := os.ReadDir(dir + ".")
 	for _, entry := range entries {
 		if strings.HasPrefix(entry.Name(), strings.TrimSuffix(name, filepath.Ext(name))) {
 			if info, err := entry.Info(); err == nil {

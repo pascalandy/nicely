@@ -132,7 +132,7 @@ func folder(t *testing.T) string {
 		"w.gpx": gpx(points), "t.gpx": gpx(track), "empty.gpx": gpx(""), "bad.gpx": "FAIL", "zero.gpx": gpx(`<wpt lat="0" lon="0"/>`), "kept.gpx": "kept",
 		"square.txt": "1 1\n1 2\n2 2\n1 1\n", "open.txt": "1 1\n1 2\n2 2\n", "p.jpg": photo, "cut.jpg": photo[:len(photo)-2], "short.jpg": photo[:9], "sizes.jpg": strings.Replace(photo, "\x00\x06ab", "\x00\x12ab", 1),
 		"no-table.jpg": strings.Replace(photo, "\xff\xdb", "\xff\xe2", 1), "no-frame.jpg": strings.Replace(photo, "\xff\xc0", "\xff\xc4", 1),
-		"good.shp": shp(2, 0), "good.dbf": dbf(2, 2), "cut.shp": shp(2, 0)[:120], "long.shp": shp(2, 4), "few.shp": shp(2, 0), "few.dbf": dbf(1, 2), "half.shp": shp(2, 0), "half.dbf": dbf(2, 1),
+		"good.shp": shp(2, 0), "good.dbf": dbf(2, 2), "cut.shp": shp(2, 0)[:120], "long.shp": shp(2, 4), "few.shp": shp(2, 0), "few.dbf": dbf(1, 2), "FEW2.SHP": shp(2, 0), "FEW2.DBF": dbf(1, 2), "mixed.shp": shp(2, 0), "mixed.DBF": dbf(1, 2), "half.shp": shp(2, 0), "half.dbf": dbf(2, 1),
 		"big.nmea": strings.Repeat("x", 1_000_001), "log.nmea": gpx(track), "a.style": "style",
 	} {
 		write(t, name, content)

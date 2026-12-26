@@ -173,6 +173,14 @@ func TestPaths(t *testing.T) {
 	if read(t, "far/out.gpx") != gpx(track) {
 		t.Error("the output has another place")
 	}
+	write(t, "far/out.gpx", "old")
+	write(t, "out.gpx", "other")
+	if out := run(t, call(t, "convert link/../in.gpx link/../out.gpx", flags{"force": "true"})); len(out.Errors) != 0 {
+		t.Fatalf("%+v", out)
+	}
+	if read(t, "far/out.gpx") != gpx(track) || read(t, "out.gpx") != "other" {
+		t.Error("the replaced file has another place")
+	}
 }
 
 func TestCancel(t *testing.T) {

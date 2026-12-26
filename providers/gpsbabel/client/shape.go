@@ -12,9 +12,9 @@ import (
 // .shp file, and drops names in silence when the .dbf file declares fewer records.
 func checkShape(path string) error {
 	base := strings.TrimSuffix(path, filepath.Ext(path))
-	records, err := shapeRecords(base + ".shp")
+	records, err := shapeRecords(part(base, ".shp"))
 	if err == nil {
-		err = tableRecords(base+".dbf", records)
+		err = tableRecords(part(base, ".dbf"), records)
 	}
 	if errors.Is(err, os.ErrNotExist) {
 		// gpsbabel names the missing part itself.
@@ -24,6 +24,14 @@ func checkShape(path string) error {
 		return &Refusal{Code: CodeInvalidInput, Path: path, Err: err}
 	}
 	return nil
+}
+
+// part finds one file of a shapefile as gpsbabel does: the extension in lower case first, then in upper case.
+func part(base, extension string) string {
+	if _, err := os.Stat(base + extension); err != nil {
+		return base + strings.ToUpper(extension)
+	}
+	return base + extension
 }
 
 // shapeRecords counts the records of a .shp file. Lengths in this format count words of two bytes.

@@ -118,15 +118,16 @@ func scan(data []byte) ([]byte, error) {
 	if !bytes.HasPrefix(data, []byte{0xff, 0xd8}) {
 		return nil, bad
 	}
-	first, frame, table := 0, false, false
-	for at := 2; at+4 <= len(data) || at+2 == len(data); {
+	first, frame, table, coded := 0, false, false, false
+	for at := 2; at+2 <= len(data); {
 		mark := data[at+1]
 		switch {
-		case data[at] != 0xff:
-			return nil, bad
-		case mark == 0xff:
+		case coded && (data[at] != 0xff || mark == 0), mark == 0xff && data[at] == 0xff, coded && mark >= 0xd0 && mark <= 0xd7:
+			// A coded byte, a fill byte before a mark, or a restart in the coded picture.
 			at++
 			continue
+		case data[at] != 0xff:
+			return nil, bad
 		case mark == 0xd9:
 			if first == 0 {
 				return nil, bad
@@ -142,21 +143,14 @@ func scan(data []byte) ([]byte, error) {
 		table = table || mark == 0xdb
 		// SOF0 to SOF15, without DHT, JPG and DAC.
 		frame = frame || mark >= 0xc0 && mark <= 0xcf && mark != 0xc4 && mark != 0xc8 && mark != 0xcc
-		start := at
-		at += 2 + size
-		if mark != 0xda {
-			continue
-		}
-		if !frame || !table {
+		coded = mark == 0xda
+		if coded && (!frame || !table) {
 			return nil, bad
 		}
-		if first == 0 {
-			first = start
+		if coded && first == 0 {
+			first = at
 		}
-		// The coded picture runs to the next mark. 0 follows a plain byte 255, and D0 to D7 are restarts.
-		for at+1 < len(data) && (data[at] != 0xff || data[at+1] == 0 || data[at+1] >= 0xd0 && data[at+1] <= 0xd7) {
-			at++
-		}
+		at += 2 + size
 	}
 	return nil, bad
 }
