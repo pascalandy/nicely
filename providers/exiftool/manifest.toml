@@ -7,6 +7,11 @@ version = "13.68"
 probe = ["-ver"]
 install = { brew = ["brew", "install", "exiftool"], pacman = ["sudo", "pacman", "-S", "perl-image-exiftool"] }
 
+[programs.perl]
+version = "5.4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "perl"], pacman = ["sudo", "pacman", "-S", "perl"] }
+
 [[errors]]
 code = "EXIFTOOL_FILE_NOT_FOUND"
 exit = 2
@@ -75,7 +80,7 @@ path = "exiftool read"
 summary = "exiftool.command.read"
 examples = ["ncly exiftool read photo.jpg --tag Artist --tag GPS:All --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
 ]
@@ -102,7 +107,7 @@ path = "exiftool format"
 summary = "exiftool.command.format"
 examples = ["ncly exiftool format '$FileName $DateTimeOriginal' photo.jpg --date-format %Y-%m-%d"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "template", required = true, summary = "exiftool.arg.template" },
   { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
@@ -127,7 +132,7 @@ path = "exiftool compare"
 summary = "exiftool.command.compare"
 examples = ["ncly exiftool compare before.jpg after.jpg --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "left", required = true, summary = "exiftool.arg.left" },
   { name = "right", required = true, summary = "exiftool.arg.right" },
@@ -150,7 +155,7 @@ path = "exiftool list"
 summary = "exiftool.command.list"
 examples = ["ncly exiftool list --kind writable-tags --group XMP-dc"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 flags = [
   { name = "kind", value = "kind", values = ["tags", "writable-tags", "groups", "deletable-groups", "supported-extensions", "recognized-extensions", "writable-extensions", "languages", "charsets"], default = "tags", summary = "exiftool.flag.list_kind" },
   { name = "group", value = "group", summary = "exiftool.flag.list_group" },
@@ -172,7 +177,7 @@ summary = "exiftool.command.export"
 examples = ["ncly exiftool export photo.jpg --output photo.csv --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
 ]
@@ -213,7 +218,7 @@ summary = "exiftool.command.plot"
 examples = ["ncly exiftool plot photo.jpg --tag ISO --output iso.svg --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "exiftool.arg.inputs" },
 ]
@@ -252,7 +257,7 @@ summary = "exiftool.command.dump"
 examples = ["ncly exiftool dump photo.jpg photo.html --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.output" },
@@ -288,7 +293,7 @@ summary = "exiftool.command.extract"
 examples = ["ncly exiftool extract photo.jpg ThumbnailImage thumbnail.jpg --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "tag", required = true, summary = "exiftool.arg.tag_one" },
@@ -324,7 +329,7 @@ summary = "exiftool.command.set"
 examples = ["ncly exiftool set photo.jpg tagged.jpg --assign Artist=Ada --add Keywords=lake --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.output" },
@@ -363,7 +368,7 @@ summary = "exiftool.command.strip"
 examples = ["ncly exiftool strip photo.jpg clean.jpg --keep Copyright --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.output" },
@@ -401,7 +406,7 @@ summary = "exiftool.command.copy"
 examples = ["ncly exiftool copy original.jpg edited.jpg result.jpg --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "source", required = true, summary = "exiftool.arg.source" },
   { name = "input", required = true, summary = "exiftool.arg.input" },
@@ -438,7 +443,7 @@ summary = "exiftool.command.shift"
 examples = ["ncly exiftool shift photo.jpg fixed.jpg --by 1:0:0 --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.output" },
@@ -475,7 +480,7 @@ summary = "exiftool.command.geotag"
 examples = ["ncly exiftool geotag photo.jpg walk.gpx placed.jpg --utc-offset -05:00 --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "track", required = true, summary = "exiftool.arg.track" },
@@ -513,7 +518,7 @@ summary = "exiftool.command.import"
 examples = ["ncly exiftool import photo.jpg tags.json tagged.jpg --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "table", required = true, summary = "exiftool.arg.table" },
@@ -550,7 +555,7 @@ summary = "exiftool.command.sidecar"
 examples = ["ncly exiftool sidecar photo.jpg photo.xmp --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.sidecar_output" },
@@ -585,7 +590,7 @@ summary = "exiftool.command.create"
 examples = ["ncly exiftool create new.xmp --assign XMP-dc:Title=Lake --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "output", required = true, summary = "exiftool.arg.sidecar_output" },
 ]
@@ -620,7 +625,7 @@ summary = "exiftool.command.rename"
 examples = ["ncly exiftool rename photo.jpg . --name-format %Y-%m-%d --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "folder", required = true, summary = "exiftool.arg.folder" },
@@ -657,7 +662,7 @@ summary = "exiftool.command.database"
 examples = ["ncly exiftool database places.csv --kind places --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "output", required = true, summary = "exiftool.arg.output" },
 ]
@@ -692,7 +697,7 @@ summary = "exiftool.command.restore"
 examples = ["ncly exiftool restore photo.jpg original.jpg --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["exiftool"] }
+requires = { bins = ["exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "exiftool.arg.input" },
   { name = "output", required = true, summary = "exiftool.arg.output" },

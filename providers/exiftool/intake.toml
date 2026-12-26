@@ -116,5 +116,5 @@ command = "MANWIDTH=80 man exiftool | col -bx > sources/exiftool-manual.txt"
 result = "the manual of 13.68. One example path of a home folder was replaced with /Users/me, as RULES.md asks. No other byte changed"
 
 [[experiments]]
-command = "sed -i '1s|.*|#!/usr/bin/perl|' /usr/bin/vendor_perl/exiftool, only in the throwaway container of the live proof"
-result = "The live proof ran on the Arch package perl-image-exiftool 13.68-1 with this one line changed. Its first line is #!/usr/bin/env perl, and the live runner puts only the tested program on PATH, so the untouched file exits 127. SHA-256 before: 93da021ca30e5ebed09ff611dd160ec198ed499658907970f238fd170efaceb1. After: 583f49ab3d7e293ef9d64fb3c1893bf6e3b72276b4544fc2386e4e145201c490. All other lines are equal"
+command = "env -i PATH=/x /usr/bin/vendor_perl/exiftool -ver"
+result = "exit 127: env: 'perl': No such file or directory. ExifTool is a Perl script whose first line is #!/usr/bin/env perl, and it asks for Perl 5.004 or newer. So perl is a second program of the provider. perl --version prints v5.44.0* on Arch, and the asterisk is part of that release"

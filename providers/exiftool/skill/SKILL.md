@@ -5,7 +5,7 @@ description: Read, change, copy, or remove the metadata of local photos, videos,
 
 # exiftool
 
-ExifTool 13.68 or newer is required. It is free and needs no account.
+ExifTool 13.68 or newer and Perl are required. Both are free and need no account.
 Each writing command saves a new file and keeps its input. It refuses an existing output without `--force` or a typed yes.
 
 - Use `ncly exiftool read` first, to learn which group holds a tag, such as `IFD0:Artist`

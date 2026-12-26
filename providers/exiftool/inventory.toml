@@ -7,6 +7,10 @@ executable = "exiftool"
 public_name = "exiftool"
 version = "13.68"
 
+[[programs]]
+executable = "perl"
+version = "5.44.0*"
+
 [[sources]]
 id = "exiftool-manual"
 kind = "manual"

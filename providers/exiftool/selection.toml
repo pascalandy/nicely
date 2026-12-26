@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "42325753afceeb79c4876e82a741431065cd4a87b980b1123a281415cacdee8f"
-previous_sha256 = "46fe954fbff7627abe9e998c0e5d3d2eaff1a1ce6934b0871b56763446beaad6"
+inventory_sha256 = "196315cb90b03a12f9a9499e8812c90afad4dc3faa007ebd466f5a86cad6209c"
+previous_sha256 = "763e0cfdfc9ade4462bbf3eee6b25a5746e8ede7d6bc3b46c69976f73ae2a1f1"
 approval = "exiftool ; oui, exclure delete-backups et livrer le reste (95 %)"
 request = "all"
 
