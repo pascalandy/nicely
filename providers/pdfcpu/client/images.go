@@ -2,8 +2,9 @@ package client
 
 import (
 	"bytes"
-	"encoding/binary"
+	"errors"
 	"fmt"
+	"image/jpeg"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -22,13 +23,9 @@ func isImage(path string) bool {
 }
 
 // importable lets pdfcpu decode an image before the work, and gives the PDF of this image.
-// pdfcpu copies a JPEG without a look at its end, so the client reads its frame.
+// pdfcpu copies a JPEG without a look at its picture, so the client decodes it.
 func (c *Client) importable(path, link string) (string, error) {
-	data, err := os.ReadFile(link)
-	if err != nil {
-		return "", broken(err.Error())
-	}
-	if bytes.HasPrefix(data, []byte("\xff\xd8\xff")) && !endsJPEG(data[2:]) {
+	if err := wholeJPEG(link); err != nil {
 		return "", fail(CodeInvalidData, path)
 	}
 	dir, err := c.folder()
@@ -40,23 +37,18 @@ func (c *Client) importable(path, link string) (string, error) {
 	return out, err
 }
 
-// endsJPEG skips the segments before the picture, because a preview in them has its own end mark.
-func endsJPEG(raw []byte) bool {
-	for len(raw) >= 4 && raw[0] == 0xff {
-		if raw[1] == 0xff {
-			raw = raw[1:]
-			continue
-		}
-		if raw[1] == 0xda {
-			return bytes.Contains(raw, []byte("\xff\xd9"))
-		}
-		size := 2 + int(binary.BigEndian.Uint16(raw[2:]))
-		if size > len(raw) {
-			return false
-		}
-		raw = raw[size:]
+// wholeJPEG decodes a JPEG to its end. It leaves the other formats, and the rare kinds that Go cannot decode, to pdfcpu.
+func wholeJPEG(path string) error {
+	data, err := os.ReadFile(path)
+	if err != nil || !bytes.HasPrefix(data, []byte("\xff\xd8\xff")) {
+		return err
 	}
-	return false
+	_, err = jpeg.Decode(bytes.NewReader(data))
+	var rare jpeg.UnsupportedError
+	if errors.As(err, &rare) {
+		return nil
+	}
+	return err
 }
 
 // imageSize reads the size of an image from the PDF that importable made of it.

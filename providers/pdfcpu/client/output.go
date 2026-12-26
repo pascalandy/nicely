@@ -32,7 +32,7 @@ func NewTarget(path string, force, dry bool) Target {
 	return Target{path, force, dry, was}
 }
 
-// unchanged refuses to replace a file that another program wrote during the work, also in place.
+// unchanged refuses to replace a file that another program wrote between the start of the command and Publish.
 func (t Target) unchanged() error {
 	if t.was == nil {
 		return nil
@@ -75,10 +75,15 @@ func (t Target) check(protected ...string) (platform.FileOutput, bool, error) {
 	return out, t.was != nil, nil
 }
 
-// publish copies a file that the client checked to its place. It publishes only the bytes of that file.
-func publish(out platform.FileOutput, from string, t Target) (int64, error) {
+// publish runs the work, which makes and checks a private file and gives its path. Then it copies that file to its place.
+// The work runs inside Publish, so the SDK sees each change of the old file since its start.
+func publish(out platform.FileOutput, t Target, work func() (string, error)) (int64, error) {
 	var want []byte
 	n, err := out.Publish(func(stage string) error {
+		from, err := work()
+		if err != nil {
+			return err
+		}
 		src, err := os.Open(from)
 		if err != nil {
 			return err
@@ -151,21 +156,24 @@ func (c *Client) newPDF(t Target, protected []string, auth []string, produce fun
 		return w, err
 	}
 	private := filepath.Join(dir, "out.pdf")
-	if err := produce(private); err != nil {
-		return w, err
+	work := func() error {
+		if err := produce(private); err != nil {
+			return err
+		}
+		if w.Doc, err = c.inspect(private, auth...); err != nil {
+			return err
+		}
+		pages, err := c.pages(w.Doc)
+		if err != nil {
+			return err
+		}
+		w.First = pages[0].box("media").size()
+		return verify(&w)
 	}
-	if w.Doc, err = c.inspect(private, auth...); err != nil {
-		return w, err
+	if t.DryRun {
+		return w, work()
 	}
-	pages, err := c.pages(w.Doc)
-	if err != nil {
-		return w, err
-	}
-	w.First = pages[0].box("media").size()
-	if err := verify(&w); err != nil || t.DryRun {
-		return w, err
-	}
-	w.Bytes, err = publish(out, private, t)
+	w.Bytes, err = publish(out, t, func() (string, error) { return private, work() })
 	return w, err
 }
 
@@ -239,7 +247,7 @@ func fill(folder, private string, names []string, dry bool) (total int64, err er
 	}()
 	for _, name := range names {
 		out := platform.FileOutput{Path: base + name}
-		if _, err := publish(out, filepath.Join(private, name), Target{}); err != nil {
+		if _, err := publish(out, Target{}, func() (string, error) { return filepath.Join(private, name), nil }); err != nil {
 			return 0, recode(err, contract.ConfirmationRequired, CodeOutputExists, base+name)
 		}
 		published = append(published, base+name)

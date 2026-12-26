@@ -82,11 +82,12 @@ func (c *Client) export(t Target, source, command string, value any) (Written, e
 		return w, err
 	}
 	w.Overwrite = overwrite
-	private, err := c.exported(d, command, value)
-	if err != nil || t.DryRun {
-		return w, err
+	work := func() (string, error) { return c.exported(d, command, value) }
+	if t.DryRun {
+		_, err = work()
+	} else {
+		w.Bytes, err = publish(out, t, work)
 	}
-	w.Bytes, err = publish(out, private, t)
 	return w, err
 }
 

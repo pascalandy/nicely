@@ -124,9 +124,9 @@ func sources(value any, images map[string]bool, names map[string]string) {
 			text, isText := one.(string)
 			table, isTable := one.(map[string]any)
 			switch {
-			case key == "src" && isText:
+			case strings.EqualFold(key, "src") && isText:
 				images[text] = true
-			case isTable && (key == "files" || key == "dirs"):
+			case isTable && (strings.EqualFold(key, "files") || strings.EqualFold(key, "dirs")):
 				for name, path := range table {
 					if s, ok := path.(string); ok {
 						names[key+"/"+name] = s

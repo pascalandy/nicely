@@ -1,8 +1,12 @@
 package pdfcpu
 
 import (
+	"bytes"
+	"image"
+	"image/jpeg"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/pdfcpu/client"
@@ -11,8 +15,19 @@ import (
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
-// cutJPEG has a preview with its own end mark, and no end of the picture.
-const cutJPEG = "\xff\xd8\xff\xe1\x00\x06\xff\xd8\xff\xd9\xff\xda\x00\x02ab"
+// photo gives a small JPEG, and the same one with less of its picture before the end mark.
+func photo(t *testing.T) (whole, damaged string) {
+	t.Helper()
+	img := image.NewGray(image.Rect(0, 0, 64, 64))
+	for i := range img.Pix {
+		img.Pix[i] = byte(i * i)
+	}
+	var b bytes.Buffer
+	if err := jpeg.Encode(&b, img, nil); err != nil {
+		t.Fatal(err)
+	}
+	return b.String(), b.String()[:b.Len()/2] + "\xff\xd9"
+}
 
 func TestOutputIsNoInput(t *testing.T) {
 	// The import of an image names its output first, and the last path is the image itself.
@@ -36,6 +51,7 @@ func TestOutputIsNoInput(t *testing.T) {
 		"stamp image":     {"stamp add", []string{pdf, picture}, flags{"image": picture}},
 		"watermark PDF":   {"watermark add", []string{pdf, mark}, flags{"pdf": mark}},
 		"image of create": {"create", []string{drawn, picture}, nil},
+		"capital source":  {"create", []string{put(t, at("capital.json"), `{"pages":{"1":{"content":{"image":[{"Src":"`+picture+`"}]}}}}`), picture}, nil},
 	} {
 		t.Run(name, func(t *testing.T) {
 			set := flags{"force": "true"}
@@ -49,7 +65,7 @@ func TestOutputIsNoInput(t *testing.T) {
 }
 
 func TestCompetingWriter(t *testing.T) {
-	for name, act := range map[string]string{"in place": `echo more >> "$OUT"`, "new file": `echo more > "$OUT.new"; /bin/mv -f "$OUT.new" "$OUT"`} {
+	for name, act := range map[string]string{"in place": `echo more >> "$OUT"`, "same size and time": `/usr/bin/touch -r "$OUT" t; printf 'mor\n' > "$OUT"; /usr/bin/touch -r t "$OUT"`, "new file": `echo more > "$OUT.new"; /bin/mv -f "$OUT.new" "$OUT"`} {
 		for command, args := range map[string][]string{"optimize": {"in.pdf", "old"}, "bookmarks export": {"in.pdf", "old"}} {
 			t.Run(command+" "+name, func(t *testing.T) {
 				t.Chdir(t.TempDir())
@@ -58,7 +74,7 @@ func TestCompetingWriter(t *testing.T) {
 				t.Setenv("OUT", "old")
 				tool(t, `case "$1 $2" in optimize*) `+act+`;; 'bookmarks export') `+act+`; echo '{"bookmarks":[{"title":"a","page":1}]}' > "$out"; exit 0;; esac`)
 				got := registry(t).Decide(outcome(t, provider.Call{Path: "pdfcpu " + command, Args: args, Flags: flags{"force": "true"}, JSON: true}))
-				if raw, _ := os.ReadFile("old"); got.Lead != client.CodeOutputConflict || got.Exit != contract.ExitRuntime || string(raw) == "old\n" || string(raw[len(raw)-5:]) != "more\n" {
+				if raw, _ := os.ReadFile("old"); got.Lead != client.CodeOutputConflict || got.Exit != contract.ExitRuntime || string(raw) == "old\n" || !strings.Contains(string(raw), "mor") {
 					t.Errorf("%+v %q", got, raw)
 				}
 			})
@@ -79,17 +95,20 @@ func TestCompetingWriter(t *testing.T) {
 }
 
 func TestDamagedPictures(t *testing.T) {
+	whole, damaged := photo(t)
 	dir := t.TempDir()
 	at := func(name string) string { return filepath.Join(dir, name) }
-	pdf, photo, picture := put(t, at("in.pdf"), sample), put(t, at("a.jpg"), cutJPEG), put(t, at("a.png"), "x")
-	drawn := put(t, at("page.json"), `{"pages":{"1":{"content":{"image":[{"src":"`+photo+`"}]}}}}`)
+	pdf, cut, picture := put(t, at("in.pdf"), sample), put(t, at("a.jpg"), damaged), put(t, at("a.png"), "x")
+	drawn := put(t, at("page.json"), `{"pages":{"1":{"content":{"image":[{"src":"`+cut+`"}]}}}}`)
 	for name, tc := range map[string]struct {
 		extra, path string
 		args        []string
 		flags       flags
 	}{
-		"photo":           {"", "import", []string{at("out"), photo}, nil},
-		"stamp":           {"", "stamp add", []string{pdf, at("out")}, flags{"image": photo}},
+		"photo":           {"", "import", []string{at("out"), cut}, nil},
+		"no end":          {"", "import", []string{at("out"), put(t, at("b.jpg"), whole[:len(whole)-2])}, nil},
+		"other height":    {"", "import", []string{at("out"), put(t, at("c.jpg"), strings.Replace(whole, "\x08\x00\x40\x00\x40", "\x08\x01\x90\x00\x40", 1))}, nil},
+		"stamp":           {"", "stamp add", []string{pdf, at("out")}, flags{"image": cut}},
 		"create":          {"", "create", []string{drawn, at("out")}, nil},
 		"PNG":             {says("import", "import images: create decoded image resources: unexpected EOF"), "import", []string{at("out"), picture}, nil},
 		"TIFF":            {says("import", "create TIFF image resources: decode TIFF image at offset 8: EOF"), "import", []string{at("out"), picture}, nil},
