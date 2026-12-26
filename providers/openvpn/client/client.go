@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -117,7 +118,8 @@ func (c Client) generate(ctx context.Context, call provider.Call, req KeyRequest
 	defer syscall.Umask(old)
 	written, err := out.Publish(
 		func(stage string) error {
-			if err := checkPrivate(filepath.Join(filepath.Dir(stage), "mode"), req.Output); err != nil {
+			// filepath.Dir would clean a link before "..", so only the name goes.
+			if err := checkPrivate(strings.TrimSuffix(stage, filepath.Base(stage))+"mode", req.Output); err != nil {
 				return err
 			}
 			_, err := c.run(ctx, call, input, args(stage)...)
