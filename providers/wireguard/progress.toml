@@ -9,10 +9,8 @@ source = "genkey"
 class = "command"
 wave = 1
 command = "wireguard genkey"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.0.20260223"
-evidence = "providers/wireguard/live.json:18"
 
 [[jobs]]
 id = "genpsk"
@@ -20,10 +18,8 @@ source = "genpsk"
 class = "command"
 wave = 1
 command = "wireguard genpsk"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.0.20260223"
-evidence = "providers/wireguard/live.json:142"
 
 [[jobs]]
 id = "pubkey"
@@ -31,10 +27,8 @@ source = "pubkey"
 class = "command"
 wave = 1
 command = "wireguard pubkey"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.0.20260223"
-evidence = "providers/wireguard/live.json:266"
 
 [[jobs]]
 id = "show"
