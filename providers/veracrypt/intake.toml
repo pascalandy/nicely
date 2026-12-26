@@ -9,7 +9,7 @@ read = "The usage line and the output of --version"
 
 [[facts]]
 kind = "sourced"
-statement = "Interface: -t must be the first argument. Without it, VeraCrypt starts its graphical interface when a display exists, also for --version, and always on macOS. So the manifest gives no version, because doctor would run 'veracrypt --version'. The client checks the version with -t."
+statement = "Interface: -t must be the first argument. Without it, VeraCrypt starts its graphical interface when a display exists, also for --version, and always on macOS. A manifest can declare the probe -t --version, but just distill verify accepts only a probe of one argument, so no live proof could run. The manifest gives no version, and the client checks it with -t before each command. ncly doctor finds the program, and says nothing about its version."
 source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
 revision = "1.26.31"
 read = "Main.cpp, and the two runs with DISPLAY"
@@ -100,12 +100,15 @@ kind = "inference"
 statement = "The request leaves out mounting and tokens. Their jobs stay in the inventory outside the wave, because that request is a scope and not an exclusion. The password change and the header commands need answers at a prompt."
 
 [[facts]]
-kind = "inference"
-statement = "No test opens a volume, because this work may never mount or open one. So no proof shows that the password opens the new volume, or that the headers name the chosen algorithms. The tests prove the size, the absence of empty sectors, the exact options, and the exact bytes on stdin."
+kind = "sourced"
+statement = "Header: a volume starts with 64 bytes of salt and 448 encrypted bytes, and a second header is 128 KiB before its end. The key comes from the password with PBKDF2 and 500000 rounds, checked for SHA-512 and SHA-256. The clear header starts with VERA and holds a checksum. TestRealPassword decrypts both headers of an AES volume with the Go library. So the password and the hash of the call open the volume, another password does not, and another encryption gives another header. No test mounts a volume."
+source = "TestRealPassword in header_test.go"
+revision = "1.26.31"
+read = "The header of the volumes that the test makes"
 
 [[facts]]
 kind = "inference"
-statement = "A failed self-test and a full disk during the write come from the source. No experiment produced them with the real program."
+statement = "A failed self-test comes from the source. No experiment produced it with the real program."
 
 [[experiments]]
 command = "veracrypt -t --non-interactive --create a.hc --size=299008 ... --stdin < pw"

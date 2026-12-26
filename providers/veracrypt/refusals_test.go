@@ -7,6 +7,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"github.com/pascalandy/nicely/providers/veracrypt/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -118,6 +119,12 @@ func TestPrerequisite(t *testing.T) {
 			check(t)
 		})
 	}
+	t.Run("no answer", func(t *testing.T) {
+		client.VersionRun = 50 * time.Millisecond
+		defer func() { client.VersionRun = 10 * time.Second }()
+		useFake(t, "slow-version")
+		check(t)
+	})
 	for _, answer := range []string{"VeraCrypt 1.26.31", "VeraCrypt 1.26.31.1", "VeraCrypt 1.27", "VeraCrypt 2.0"} {
 		useFake(t, "version:"+answer)
 		done(t, "test", "", nil)
@@ -133,7 +140,6 @@ func TestFailures(t *testing.T) {
 		exit     contract.ExitCode
 	}{
 		{"fail:Incorrect volume size", client.CodeNoSpace, contract.ExitUsage},
-		{"fail:No space left on device:\n/x", client.CodeNoSpace, contract.ExitUsage},
 		{"fail:The password from standard input is not valid in the character encoding of the current locale (US-ASCII)", client.CodeInvalidPassword, contract.ExitUsage},
 		{"fail:The entered password is too long: its UTF-8 representation exceeds 128 bytes.", client.CodeInvalidPassword, contract.ExitUsage},
 		{"fail:VeraCrypt::TestFailed at VeraCrypt::EncryptionTest::TestXts:1", client.CodeSelfTestFailed, contract.ExitRuntime},

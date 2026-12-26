@@ -2,7 +2,8 @@ format_version = 1
 contract_version = 1
 domain = "veracrypt"
 
-# No version here: doctor would run "veracrypt --version", which opens a window on a desktop. The client checks it with -t.
+# No version here: only the probe ["-t", "--version"] opens no window on a desktop, and just distill verify accepts
+# a probe of one argument. The client checks the version with -t, and doctor only finds the program.
 [programs.veracrypt]
 install = { brew = ["brew", "install", "--cask", "veracrypt"], pacman = ["sudo", "pacman", "-S", "veracrypt"] }
 

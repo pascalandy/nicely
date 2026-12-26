@@ -58,7 +58,6 @@ var failures = []struct {
 }{
 	// The provider checks the lower limit first, so this message means more than the free space.
 	{regexp.MustCompile(`(?m)^Error: Incorrect volume size$`), CodeNoSpace},
-	{regexp.MustCompile(`(?m)^Error: No space left on device`), CodeNoSpace},
 	{regexp.MustCompile(`(?m)^Error: The password from standard input is (not valid|too long)`), CodeInvalidPassword},
 	{regexp.MustCompile(`(?m)^Error: The entered password is too long`), CodeInvalidPassword},
 	{regexp.MustCompile(`(?m)^Error: (VeraCrypt::)?TestFailed\b`), CodeSelfTestFailed},

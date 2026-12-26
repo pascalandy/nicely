@@ -25,6 +25,9 @@ const (
 	passed   = "Self-tests of all algorithms passed"
 )
 
+// VersionRun bounds the check of the version, as sdk/wrap does for other programs.
+var VersionRun = 10 * time.Second
+
 var versionLine = regexp.MustCompile(`(?m)^VeraCrypt (\d+(?:\.\d+)*)`)
 
 // Client runs the veracrypt that the manifest declares.
@@ -49,8 +52,12 @@ func arguments(args ...string) []string {
 }
 
 func (c Client) run(ctx context.Context, call provider.Call, input string, args ...string) (wrap.Ended, error) {
+	return c.runFor(ctx, call, shortRun, input, args...)
+}
+
+func (c Client) runFor(ctx context.Context, call provider.Call, limit time.Duration, input string, args ...string) (wrap.Ended, error) {
 	ended, problem := wrap.Exec(ctx, call, wrap.Program{
-		Name: program, Args: arguments(args...), Env: environment(), Timeout: shortRun, Manifest: c.Manifest, Input: input,
+		Name: program, Args: arguments(args...), Env: environment(), Timeout: limit, Manifest: c.Manifest, Input: input,
 	})
 	if problem != nil {
 		return wrap.Ended{}, &OutcomeError{*problem}
@@ -58,15 +65,17 @@ func (c Client) run(ctx context.Context, call provider.Call, input string, args 
 	return ended, nil
 }
 
-// ready finds veracrypt and checks its version. The manifest gives no version, because the probe of doctor
-// cannot pass -t first, and "veracrypt --version" opens a window on a desktop.
+// ready finds veracrypt and checks its version. manifest.toml says why it gives no version.
 func (c Client) ready(ctx context.Context, call provider.Call) (string, error) {
 	found, problem := wrap.Check(ctx, call, wrap.Program{Name: program, Env: environment(), Manifest: c.Manifest})
 	if problem != nil {
 		return "", &OutcomeError{*problem}
 	}
-	ended, err := c.run(ctx, call, "", "--version")
+	ended, err := c.runFor(ctx, call, VersionRun, "", "--version")
 	if err != nil {
+		if ctx.Err() == nil {
+			err = &VersionError{}
+		}
 		return "", err
 	}
 	match := versionLine.FindSubmatch(ended.Stdout)

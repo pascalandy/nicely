@@ -52,6 +52,9 @@ func fakeVeraCrypt(args []string) error {
 		return fmt.Errorf("a window would open: %q", args)
 	}
 	if args[2] == "--version" {
+		if behavior == "slow-version" {
+			time.Sleep(time.Minute)
+		}
 		if behavior == "version" {
 			fmt.Println(detail)
 			return nil
