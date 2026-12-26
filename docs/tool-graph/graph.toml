@@ -3644,7 +3644,8 @@ command = "sudo pacman -S inxi"
 kind = "cli"
 collections = ["computer"]
 evidence = "brew 47,496 (#366); raycast 131,217 (System Monitor)"
-status = "candidate"
+status = "distilled"
+provider = "glances"
 access = "open"
 
 [tool.glances.install.macos]
