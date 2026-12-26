@@ -51,6 +51,9 @@ func TestBrokenScript(t *testing.T) {
 		"Big5":             {"a='\u529f'; b='<!-- <script>'", "<meta http-equiv=a content='text/html; charset=big5'><script>a='\xa5\\'; b='<!-- <script>'</script>", true},
 		"GBK frame":        {"a='\u4e0f'; b='</script>'", `<meta charset="gbk"><iframe srcdoc="<script>a='` + "\x81D" + `'; b='</script>'</script>"></iframe>`, true},
 		"Shift_JIS, whole": {"a='\u30fc\u8868'", "<meta charset=shift_jis><script>a='\x81[\x95\\'</script>", false},
+		"yen":              {"a='\u00a5100\u203e'; b='</script>'", "<meta charset=shift_jis><script>a='\\100~'; b='</script>'</script>", true},
+		"yen, open":        {"a='\u00a5100'; b='<!-- <script>'", "<meta charset=euc-jp><script>a='\\100'; b='<!-- <script>'</script>", true},
+		"yen, whole":       {"a='\u00a5100'", "<meta charset=shift_jis><script>a='\\100'</script>", false},
 		"fallback":         {"a('<!-- <script>')", "<script>// none\na('<!-- <script>')</script>", true},
 	} {
 		path := filepath.Join(dir, name)

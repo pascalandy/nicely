@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"os"
 	"regexp"
+	"slices"
+	"strings"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/charset"
@@ -13,9 +15,10 @@ var (
 	scriptEnd   = regexp.MustCompile(`^(?i)</script[\t\n\f\r />]`)
 	scriptStart = regexp.MustCompile(`^(?i)<script[\t\n\f\r />]`)
 	// changed matches what monolith can write in another way than the file: spaces, and other characters than ASCII.
-	changed = regexp.MustCompile(`&#[0-9]+;|[^!-~]+`)
+	// It also matches \ and ~, because Japanese encodings write the yen sign and the overline as these bytes.
+	changed = regexp.MustCompile(`&#[0-9]+;|[^!-\[\]-}]+`)
 	// charsetName finds the encoding of the page. monolith reads each script as UTF-8, and writes it in this encoding.
-	charsetName = regexp.MustCompile(`(?i)<meta[^>]*charset\s*=\s*["']?\s*([\w-]+)`)
+	charsetName = regexp.MustCompile(`(?i)charset\s*=\s*["']?\s*([\w-]+)`)
 )
 
 // whole reports whether an HTML page that holds the script ends it where the file ends. It follows the script data
@@ -63,7 +66,9 @@ func (c *Contents) findBroken(page []byte) {
 		return
 	}
 	for _, name := range charsetName.FindAllSubmatch(page, -1) {
-		c.charsets = append(c.charsets, string(name[1]))
+		if label := strings.ToLower(string(name[1])); !slices.Contains(c.charsets, label) {
+			c.charsets = append(c.charsets, label)
+		}
 	}
 	// A frame can lack the name of its encoding, so try those of the pages around it too.
 	for _, name := range append([]string{"utf-8"}, c.charsets...) {
