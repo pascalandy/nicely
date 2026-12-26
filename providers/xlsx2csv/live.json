@@ -1,0 +1,625 @@
+{
+  "Fixtures": {
+    "book.xlsx": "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",
+    "old.csv": "b2xk",
+    "bad.xlsx": "YmFk",
+    "edge0.xlsx": "UEsDBBQAAAAAAFMgml2t8c3SsAEAALABAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDxUeXBlcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9jb250ZW50LXR5cGVzIj48RGVmYXVsdCBFeHRlbnNpb249InJlbHMiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5yZWxhdGlvbnNoaXBzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3hsL3dvcmtib29rLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoZWV0Lm1haW4reG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvc3R5bGVzLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnN0eWxlcyt4bWwiLz48L1R5cGVzPlBLAwQUAAAAAABTIJpdAn0vlJgCAACYAgAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMSIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDEueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMiIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDIueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMyIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDMueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkNCIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDQueG1sIi8+PC9SZWxhdGlvbnNoaXBzPlBLAwQUAAAAAABTIJpdjAiAdsEBAADBAQAADwAAAHhsL3dvcmtib29rLnhtbDx3b3JrYm9vayB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIj48d29ya2Jvb2tQciBkYXRlMTkwND0iMCIvPjxzaGVldHM+PHNoZWV0IG5hbWU9Ik9uZSIgc2hlZXRJZD0iMSIgcjppZD0icklkMSIgc3RhdGU9InZpc2libGUiLz48c2hlZXQgbmFtZT0iLcOJIFsyXSIgc2hlZXRJZD0iMiIgcjppZD0icklkMiIgc3RhdGU9InZpc2libGUiLz48c2hlZXQgbmFtZT0iSGlkZSIgc2hlZXRJZD0iMyIgcjppZD0icklkMyIgc3RhdGU9ImhpZGRlbiIvPjxzaGVldCBuYW1lPSJTa2lwIiBzaGVldElkPSI0IiByOmlkPSJySWQ0IiBzdGF0ZT0idmlzaWJsZSIvPjwvc2hlZXRzPjwvd29ya2Jvb2s+UEsDBBQAAAAAAFMgml15x96Z6AAAAOgAAAANAAAAeGwvc3R5bGVzLnhtbDxzdHlsZVNoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iPjxjZWxsWGZzIGNvdW50PSI2Ij48eGYgbnVtRm10SWQ9IjAiLz48eGYgbnVtRm10SWQ9IjE0Ii8+PHhmIG51bUZtdElkPSIyMCIvPjx4ZiBudW1GbXRJZD0iMiIvPjx4ZiBudW1GbXRJZD0iMTAiLz48eGYgbnVtRm10SWQ9IjQ2Ii8+PC9jZWxsWGZzPjwvc3R5bGVTaGVldD5QSwMEFAAAAAAAUyCaXcurKKboAAAA6AAAACMAAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsczxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvaHlwZXJsaW5rIiBUYXJnZXQ9Imh0dHBzOi8veC5pbyIvPjwvUmVsYXRpb25zaGlwcz5QSwMEFAAAAAAAUyCaXe0ANS6lAwAApQMAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+T25lPC90PjwvaXM+PC9jPjxjIHI9IkIxIi8+PGMgcj0iQzEiIHM9IjEiPjx2PjQ1MjkyPC92PjwvYz48YyByPSJEMSIgcz0iMiI+PHY+MC41PC92PjwvYz48YyByPSJFMSIgcz0iMyI+PHY+MS4yNTwvdj48L2M+PC9yb3c+PHJvdyByPSIyIi8+PHJvdyByPSIzIj48YyByPSJBMyI+PHY+MTIzNDU2Nzg5MDEyMzQ1Njc4OTwvdj48L2M+PGMgcj0iQjMiPjx2PjAuMTIzNDU2Nzg5MTIzNDU2PC92PjwvYz48YyByPSJDMyIgdD0iaW5saW5lU3RyIj48aXM+PHQ+MDAwNDU8L3Q+PC9pcz48L2M+PGMgcj0iRDMiIHM9IjQiPjx2PjAuNzU8L3Y+PC9jPjxjIHI9IkUzIiBzPSI1Ij48dj4xLjc1PC92PjwvYz48L3Jvdz48cm93IHI9IjQiPjxjIHI9IkE0IiB0PSJiIj48dj4xPC92PjwvYz48YyByPSJCNCIgdD0iZSI+PHY+I0RJVi8wITwvdj48L2M+PGMgcj0iQzQiPjxmPjErMjwvZj48L2M+PGMgcj0iRDQiIHQ9ImlubGluZVN0ciI+PGlzPjxyPjx0PnJpY2g8L3Q+PC9yPjxyPjx0PiB0ZXh0PC90Pjwvcj48L2lzPjwvYz48YyByPSJFNCIgdD0iaW5saW5lU3RyIj48aXM+PHQ+b25lLCJ0d28iJiMxMDt0aHJlZTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48bWVyZ2VDZWxscyBjb3VudD0iMSI+PG1lcmdlQ2VsbCByZWY9IkExOkIxIi8+PC9tZXJnZUNlbGxzPjxoeXBlcmxpbmtzPjxoeXBlcmxpbmsgcmVmPSJBMSIgcjppZD0icklkMSIvPjwvaHlwZXJsaW5rcz48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXWiqr+8CAQAAAgEAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+LcOJIFsyXTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXZbNcSb/AAAA/wAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0My54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+SGlkZTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXbGeRa//AAAA/wAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+U2tpcDwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwECFAMUAAAAAABTIJpdrfHN0rABAACwAQAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAAAFMgml0CfS+UmAIAAJgCAAAaAAAAAAAAAAAAAACAAeEBAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAAAFMgml2MCIB2wQEAAMEBAAAPAAAAAAAAAAAAAACAAbEEAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAAAABTIJpdecfemegAAADoAAAADQAAAAAAAAAAAAAAgAGfBgAAeGwvc3R5bGVzLnhtbFBLAQIUAxQAAAAAAFMgml3Lqyim6AAAAOgAAAAjAAAAAAAAAAAAAACAAbIHAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsc1BLAQIUAxQAAAAAAFMgml3tADUupQMAAKUDAAAYAAAAAAAAAAAAAACAAdsIAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECFAMUAAAAAABTIJpdaKqv7wIBAAACAQAAGAAAAAAAAAAAAAAAgAG2DAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1sUEsBAhQDFAAAAAAAUyCaXZbNcSb/AAAA/wAAABgAAAAAAAAAAAAAAIAB7g0AAHhsL3dvcmtzaGVldHMvc2hlZXQzLnhtbFBLAQIUAxQAAAAAAFMgml2xnkWv/wAAAP8AAAAYAAAAAAAAAAAAAACAASMPAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWxQSwUGAAAAAAkACQBqAgAAWBAAAAAA",
+    "edge1.xlsx": "UEsDBBQAAAAAAFMgml2t8c3SsAEAALABAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDxUeXBlcyB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3BhY2thZ2UvMjAwNi9jb250ZW50LXR5cGVzIj48RGVmYXVsdCBFeHRlbnNpb249InJlbHMiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5yZWxhdGlvbnNoaXBzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3hsL3dvcmtib29rLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoZWV0Lm1haW4reG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIveGwvc3R5bGVzLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnN0eWxlcyt4bWwiLz48L1R5cGVzPlBLAwQUAAAAAABTIJpdAn0vlJgCAACYAgAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzPFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBJZD0icklkMSIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDEueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMiIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDIueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkMyIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDMueG1sIi8+PFJlbGF0aW9uc2hpcCBJZD0icklkNCIgVHlwZT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL29mZmljZURvY3VtZW50LzIwMDYvcmVsYXRpb25zaGlwcy93b3Jrc2hlZXQiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDQueG1sIi8+PC9SZWxhdGlvbnNoaXBzPlBLAwQUAAAAAABTIJpdORZFgcEBAADBAQAADwAAAHhsL3dvcmtib29rLnhtbDx3b3JrYm9vayB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIj48d29ya2Jvb2tQciBkYXRlMTkwND0iMSIvPjxzaGVldHM+PHNoZWV0IG5hbWU9Ik9uZSIgc2hlZXRJZD0iMSIgcjppZD0icklkMSIgc3RhdGU9InZpc2libGUiLz48c2hlZXQgbmFtZT0iLcOJIFsyXSIgc2hlZXRJZD0iMiIgcjppZD0icklkMiIgc3RhdGU9InZpc2libGUiLz48c2hlZXQgbmFtZT0iSGlkZSIgc2hlZXRJZD0iMyIgcjppZD0icklkMyIgc3RhdGU9ImhpZGRlbiIvPjxzaGVldCBuYW1lPSJTa2lwIiBzaGVldElkPSI0IiByOmlkPSJySWQ0IiBzdGF0ZT0idmlzaWJsZSIvPjwvc2hlZXRzPjwvd29ya2Jvb2s+UEsDBBQAAAAAAFMgml15x96Z6AAAAOgAAAANAAAAeGwvc3R5bGVzLnhtbDxzdHlsZVNoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iPjxjZWxsWGZzIGNvdW50PSI2Ij48eGYgbnVtRm10SWQ9IjAiLz48eGYgbnVtRm10SWQ9IjE0Ii8+PHhmIG51bUZtdElkPSIyMCIvPjx4ZiBudW1GbXRJZD0iMiIvPjx4ZiBudW1GbXRJZD0iMTAiLz48eGYgbnVtRm10SWQ9IjQ2Ii8+PC9jZWxsWGZzPjwvc3R5bGVTaGVldD5QSwMEFAAAAAAAUyCaXcurKKboAAAA6AAAACMAAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsczxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvaHlwZXJsaW5rIiBUYXJnZXQ9Imh0dHBzOi8veC5pbyIvPjwvUmVsYXRpb25zaGlwcz5QSwMEFAAAAAAAUyCaXe0ANS6lAwAApQMAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+T25lPC90PjwvaXM+PC9jPjxjIHI9IkIxIi8+PGMgcj0iQzEiIHM9IjEiPjx2PjQ1MjkyPC92PjwvYz48YyByPSJEMSIgcz0iMiI+PHY+MC41PC92PjwvYz48YyByPSJFMSIgcz0iMyI+PHY+MS4yNTwvdj48L2M+PC9yb3c+PHJvdyByPSIyIi8+PHJvdyByPSIzIj48YyByPSJBMyI+PHY+MTIzNDU2Nzg5MDEyMzQ1Njc4OTwvdj48L2M+PGMgcj0iQjMiPjx2PjAuMTIzNDU2Nzg5MTIzNDU2PC92PjwvYz48YyByPSJDMyIgdD0iaW5saW5lU3RyIj48aXM+PHQ+MDAwNDU8L3Q+PC9pcz48L2M+PGMgcj0iRDMiIHM9IjQiPjx2PjAuNzU8L3Y+PC9jPjxjIHI9IkUzIiBzPSI1Ij48dj4xLjc1PC92PjwvYz48L3Jvdz48cm93IHI9IjQiPjxjIHI9IkE0IiB0PSJiIj48dj4xPC92PjwvYz48YyByPSJCNCIgdD0iZSI+PHY+I0RJVi8wITwvdj48L2M+PGMgcj0iQzQiPjxmPjErMjwvZj48L2M+PGMgcj0iRDQiIHQ9ImlubGluZVN0ciI+PGlzPjxyPjx0PnJpY2g8L3Q+PC9yPjxyPjx0PiB0ZXh0PC90Pjwvcj48L2lzPjwvYz48YyByPSJFNCIgdD0iaW5saW5lU3RyIj48aXM+PHQ+b25lLCJ0d28iJiMxMDt0aHJlZTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48bWVyZ2VDZWxscyBjb3VudD0iMSI+PG1lcmdlQ2VsbCByZWY9IkExOkIxIi8+PC9tZXJnZUNlbGxzPjxoeXBlcmxpbmtzPjxoeXBlcmxpbmsgcmVmPSJBMSIgcjppZD0icklkMSIvPjwvaHlwZXJsaW5rcz48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXWiqr+8CAQAAAgEAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+LcOJIFsyXTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXZbNcSb/AAAA/wAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0My54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+SGlkZTwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwMEFAAAAAAAUyCaXbGeRa//AAAA/wAAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWw8d29ya3NoZWV0IHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvc3ByZWFkc2hlZXRtbC8yMDA2L21haW4iIHhtbG5zOnI9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMiPjxzaGVldERhdGE+PHJvdyByPSIxIj48YyByPSJBMSIgdD0iaW5saW5lU3RyIj48aXM+PHQ+U2tpcDwvdD48L2lzPjwvYz48L3Jvdz48L3NoZWV0RGF0YT48L3dvcmtzaGVldD5QSwECFAMUAAAAAABTIJpdrfHN0rABAACwAQAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAAAFMgml0CfS+UmAIAAJgCAAAaAAAAAAAAAAAAAACAAeEBAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAAAFMgml05FkWBwQEAAMEBAAAPAAAAAAAAAAAAAACAAbEEAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAAAABTIJpdecfemegAAADoAAAADQAAAAAAAAAAAAAAgAGfBgAAeGwvc3R5bGVzLnhtbFBLAQIUAxQAAAAAAFMgml3Lqyim6AAAAOgAAAAjAAAAAAAAAAAAAACAAbIHAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0MS54bWwucmVsc1BLAQIUAxQAAAAAAFMgml3tADUupQMAAKUDAAAYAAAAAAAAAAAAAACAAdsIAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECFAMUAAAAAABTIJpdaKqv7wIBAAACAQAAGAAAAAAAAAAAAAAAgAG2DAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1sUEsBAhQDFAAAAAAAUyCaXZbNcSb/AAAA/wAAABgAAAAAAAAAAAAAAIAB7g0AAHhsL3dvcmtzaGVldHMvc2hlZXQzLnhtbFBLAQIUAxQAAAAAAFMgml2xnkWv/wAAAP8AAAAYAAAAAAAAAAAAAACAASMPAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWxQSwUGAAAAAAkACQBqAgAAWBAAAAAA"
+  },
+  "Cases": [
+    {
+      "ID": "workbook",
+      "Assertions": [
+        {
+          "Job": "first",
+          "ID": "first",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 25,
+              "sheets": 1,
+              "review_cells": 3
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30312d32342c31323a30302c312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "plan",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 25,
+              "sheets": 1,
+              "dry_run": true,
+              "review_cells": 3
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "replace",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "old.csv",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 25,
+              "sheets": 1
+            },
+            "Files": {
+              "old.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30312d32342c31323a30302c312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "number",
+          "ID": "number",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--sheet=2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 8,
+              "sheets": 1,
+              "review_cells": 0
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2dc389205b325d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "named",
+          "ID": "named",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--name=-\u00c9 [2]",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 8,
+              "sheets": 1,
+              "review_cells": 0
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2dc389205b325d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "all",
+          "ID": "all",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 117,
+              "sheets": 4
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d2d2d2d2031202d204f6e650a4f6e652c2c30312d30312d32342c31"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filtered",
+          "ID": "filtered",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--include=[OHS]",
+            "--exclude=Skip",
+            "--visible",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 42,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d2d2d2d2031202d204f6e650a4f6e652c2c30312d30312d32342c31"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filtered",
+          "ID": "include",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--include=-\u00c9",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 29,
+              "sheets": 1,
+              "review_cells": 0
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d2d2d2d2032202d202dc389205b325d0a2dc389205b325d0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filtered",
+          "ID": "exclude",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--exclude=One",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 75,
+              "sheets": 3
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d2d2d2d2032202d202dc389205b325d0a2dc389205b325d0a2d2d2d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filtered",
+          "ID": "visible",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--visible",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 94,
+              "sheets": 3
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d2d2d2d2031202d204f6e650a4f6e652c2c30312d30312d32342c31"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dialect",
+          "ID": "dialect",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--delimiter=tab",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 25,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e65090930312d30312d32340931323a303009312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dialect",
+          "ID": "quoting",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--quoting=all",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 35,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "224f6e65222c22222c2230312d30312d3234222c2231323a3030222c22312e32"
+              }
+            }
+          }
+        },
+        {
+          "Job": "formatted",
+          "ID": "formatted",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--date=%Y",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 21,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c323032342c31323a30302c312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "formatted",
+          "ID": "time",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--time=%H",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 22,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30312d32342c31322c312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "formatted",
+          "ID": "float",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--float=%.1f",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 24,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30312d32342c31323a30302c312e320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merged",
+          "ID": "merged",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--merge",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 28,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c4f6e652c30312d30312d32342c31323a30302c312e32350a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "links",
+          "ID": "links",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--hyperlinks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 52,
+              "sheets": 1
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "3c6120687265663d2768747470733a2f2f782e696f273e4f6e653c2f613e2c2c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "broken",
+          "Args": [
+            "convert",
+            "bad.xlsx",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "XLSX2CSV_INPUT_INVALID",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "broken-plan",
+          "Args": [
+            "convert",
+            "bad.xlsx",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "XLSX2CSV_INPUT_INVALID",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "missing",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--name=Nope",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "XLSX2CSV_SHEET_MISSING",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "missing-plan",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--name=Nope",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "XLSX2CSV_SHEET_MISSING",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "occupied",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "old.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2,
+            "Files": {
+              "old.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "occupied-plan",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "old.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2,
+            "Files": {
+              "old.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "mixed",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--sheet=1",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "mixed-plan",
+          "Args": [
+            "convert",
+            "book.xlsx",
+            "out.csv",
+            "--all",
+            "--sheet=1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2,
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "epoch-0",
+          "Args": [
+            "convert",
+            "edge0.xlsx",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "review_cells": 10,
+              "bytes": 118
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30312d32342c31323a30302c312e32350a0a313233343536"
+              }
+            }
+          }
+        },
+        {
+          "Job": "first",
+          "ID": "epoch-1",
+          "Args": [
+            "convert",
+            "edge1.xlsx",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "review_cells": 10,
+              "bytes": 118
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "4f6e652c2c30312d30322d32382c31323a30302c312e32350a0a313233343536"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

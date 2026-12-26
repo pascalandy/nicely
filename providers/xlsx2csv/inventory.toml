@@ -1,0 +1,268 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "xlsx2csv"
+executable = "xlsx2csv"
+public_name = "xlsx2csv"
+version = "0.8.8"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.8.8"
+location = "sources/help.txt"
+sha256 = "229a040f53c43572962d385c03cffde62fde0749edf2d15ae82259efa8613dfc"
+items = ["first", "number", "named", "all", "filtered", "dialect", "formatted", "merged", "links", "folder", "split", "help", "version", "include", "exclude", "visible", "quoting", "time", "float"]
+
+[[jobs]]
+id = "first"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "number"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "named"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "all"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filtered"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dialect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "formatted"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merged"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "links"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "folder"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "first"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = []
+target = "result"
+job = "first"
+
+[[coverage]]
+id = "number"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-s"]
+target = "result"
+job = "number"
+
+[[coverage]]
+id = "named"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-n"]
+target = "result"
+job = "named"
+
+[[coverage]]
+id = "all"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-a"]
+target = "result"
+job = "all"
+
+[[coverage]]
+id = "filtered"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-a", "-I"]
+target = "result"
+job = "filtered"
+
+[[coverage]]
+id = "dialect"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-d"]
+target = "result"
+job = "dialect"
+
+[[coverage]]
+id = "formatted"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-f"]
+target = "result"
+job = "formatted"
+
+[[coverage]]
+id = "merged"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-m"]
+target = "result"
+job = "merged"
+
+[[coverage]]
+id = "links"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["--hyperlinks"]
+target = "result"
+job = "links"
+
+[[coverage]]
+id = "folder"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv folder"
+flags = []
+target = "exclusion"
+job = "folder"
+
+[[coverage]]
+id = "split"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["-s", "0"]
+target = "exclusion"
+job = "split"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "xlsx2csv"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "include"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["-I"]
+target = "parameter"
+job = "filtered"
+name = "include"
+assertion = "include"
+
+[[coverage]]
+id = "exclude"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["-E"]
+target = "parameter"
+job = "filtered"
+name = "exclude"
+assertion = "exclude"
+
+[[coverage]]
+id = "visible"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["--exclude_hidden_sheets"]
+target = "parameter"
+job = "filtered"
+name = "visible"
+assertion = "visible"
+
+[[coverage]]
+id = "quoting"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["-q"]
+target = "parameter"
+job = "dialect"
+name = "quoting"
+assertion = "quoting"
+
+[[coverage]]
+id = "time"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["-t"]
+target = "parameter"
+job = "formatted"
+name = "time"
+assertion = "time"
+
+[[coverage]]
+id = "float"
+source_id = "help"
+kind = "flag"
+source = "xlsx2csv"
+flags = ["--floatformat"]
+target = "parameter"
+job = "formatted"
+name = "float"
+assertion = "float"
