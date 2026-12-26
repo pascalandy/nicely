@@ -50,6 +50,9 @@
     "tabs.csv": "YSxiCiJ4CXkiLDEK",
     "hash.csv": "I2lkLGIKMSxvawo="
   },
+  "Limits": {
+    "RunSeconds": 300
+  },
   "Cases": [
     {
       "ID": "miller",
