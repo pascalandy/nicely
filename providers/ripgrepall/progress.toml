@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "ripgrepall search"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["--rga-list-adapters"]
 class = "command"
 wave = 1
 command = "ripgrepall adapters"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--rga-print-config-schema"]
 class = "command"
 wave = 1
 command = "ripgrepall schema"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -68,7 +74,9 @@ flags = ["--count"]
 class = "command"
 wave = 1
 command = "ripgrepall count"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -78,7 +86,9 @@ flags = ["--count-matches"]
 class = "command"
 wave = 1
 command = "ripgrepall occurrences"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -88,7 +98,9 @@ flags = ["--files-with-matches"]
 class = "command"
 wave = 1
 command = "ripgrepall matching"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -98,7 +110,9 @@ flags = ["--files-without-match"]
 class = "command"
 wave = 1
 command = "ripgrepall unmatched"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -108,7 +122,9 @@ flags = ["--files"]
 class = "command"
 wave = 1
 command = "ripgrepall files"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -118,7 +134,9 @@ flags = ["--type-list"]
 class = "command"
 wave = 1
 command = "ripgrepall types"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -128,7 +146,9 @@ flags = ["--quiet"]
 class = "command"
 wave = 1
 command = "ripgrepall exists"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -138,7 +158,9 @@ flags = ["--stats"]
 class = "command"
 wave = 1
 command = "ripgrepall stats"
-status = "implemented"
+status = "tested"
+tool_version = "0.10.10"
+evidence = "providers/ripgrepall/live.json"
 owner = "codex"
 
 [[jobs]]
