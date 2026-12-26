@@ -1,0 +1,140 @@
+Messages and rules read in the source of opus-tools, tag v0.2, https://github.com/xiph/opus-tools
+
+src/opusenc.c
+476: if (inopt.comments == NULL) fatal("Error: failed to allocate memory for comments\n");
+483: fatal("Error: failed to add ENCODER comment: %s\n", ope_strerror(ret));
+553: fatal("Invalid bit-depth: %s\n"
+583: fatal("Invalid expect-loss: %s\n"
+590: fatal("Invalid complexity: %s\n"
+601: fatal("Invalid framesize: %s\n"
+611: fatal("Invalid max-delay: %s\n"
+624: fatal("Invalid set-ctl-int: %s\n"
+635: fatal("Invalid set-ctl-int: %s\n", optarg);
+639: if (!opt_ctls_ctlval) fatal("Error: failed to allocate memory for ctls\n");
+650: fatal("Error: cannot open save-range file: %s\n"
+657: fatal("Invalid comment: %s\n"
+662: fatal("Error: failed to add comment: %s\n", ope_strerror(ret));
+673: fatal("Error: failed to add %s comment: %s\n", optname, ope_strerror(ret));
+699: fatal("Invalid picture type: %.*s\n"
+720: fatal("Not enough fields in picture specification:\n %s\n"
+726: fatal("Picture URLs are no longer supported.\n"
+730: fatal("Error: only one picture of type %d (%s) is allowed\n",
+744: fatal("Error: %s: %s\n", ope_strerror(ret), filename);
+803: fatal("Error: failed to add ENCODER_OPTIONS comment: %s\n", ope_strerror(ret));
+828: fatal("Error: unsupported input file: %s\n", inFile);
+833: fatal("Error: unsupported sample rate in input file: %ld Hz\n", inopt.rate);
+837: fatal("Error: unsupported channel count in input file: %d\n"
+859: if (enc == NULL) fatal("Error: failed to create encoder: %s\n", ope_strerror(ret));
+864: fatal("Error: OPUS_SET_EXPERT_FRAME_DURATION failed: %s\n", ope_strerror(ret));
+868: fatal("Error: OPE_SET_MUXING_DELAY failed: %s\n", ope_strerror(ret));
+872: fatal("Error: OPE_SET_SERIALNO failed: %s\n", ope_strerror(ret));
+876: fatal("Error: OPE_SET_HEADER_GAIN failed: %s\n", ope_strerror(ret));
+880: fatal("Error: OPE_SET_PACKET_CALLBACK failed: %s\n", ope_strerror(ret));
+884: fatal("Error: OPE_SET_COMMENT_PADDING failed: %s\n", ope_strerror(ret));
+889: fatal("Error: OPE_GET_NB_STREAMS failed: %s\n", ope_strerror(ret));
+893: fatal("Error: OPE_GET_NB_COUPLED_STREAMS failed: %s\n", ope_strerror(ret));
+903: fatal("Error: bitrate %d bits/sec is insane\n%s"
+911: fatal("Error: OPUS_SET_BITRATE %d failed: %s\n", bitrate, ope_strerror(ret));
+915: fatal("Error: OPUS_SET_VBR %d failed: %s\n", !with_hard_cbr, ope_strerror(ret));
+920: fatal("Error: OPUS_SET_VBR_CONSTRAINT %d failed: %s\n",
+926: fatal("Error: OPUS_SET_SIGNAL failed: %s\n", ope_strerror(ret));
+930: fatal("Error: OPUS_SET_COMPLEXITY %d failed: %s\n", complexity, ope_strerror(ret));
+934: fatal("Error: OPUS_SET_PACKET_LOSS_PERC %d failed: %s\n",
+961: fatal("Error: failed to set encoder ctl %d=%d: %s\n",
+968: fatal("Error: OPUS_MULTISTREAM_GET_ENCODER_STATE %d failed: %s\n",
+973: fatal("Error: failed to set stream %d encoder ctl %d=%d: %s\n",
+977: fatal("Error: --set-ctl-int stream %d is higher than the highest "
+985: fatal("Error: OPUS_GET_LOOKAHEAD failed: %s\n", ope_strerror(ret));
+1030: fatal("Error: failed to allocate sample buffer\n");
+1088: if (ret != OPE_OK) fatal("Encoding aborted: %s\n", ope_strerror(ret));
+
+src/audio-in.c and src/flac.c
+audio-in.c:346: fprintf(stderr, _("ERROR: No common chunk found in AIFF file\n"));
+audio-in.c:352: fprintf(stderr, _("ERROR: Incomplete common chunk in AIFF header\n"));
+audio-in.c:363: fprintf(stderr, _("ERROR: Invalid channel count in AIFF header\n"));
+audio-in.c:371: fprintf(stderr, _("ERROR: AIFF-C header truncated.\n"));
+audio-in.c:386: fprintf(stderr, _("ERROR: Can't handle compressed AIFF-C \"%.4s\"\n"),
+audio-in.c:394: fprintf(stderr, _("ERROR: Preposterous sample rate in AIFF header: %g Hz\n"),
+audio-in.c:401: fprintf(stderr, _("ERROR: No SSND chunk found in AIFF file\n"));
+audio-in.c:407: fprintf(stderr, _("ERROR: Corrupted SSND chunk in AIFF header\n"));
+audio-in.c:413: fprintf(stderr, _("ERROR: Unexpected EOF reading AIFF header\n"));
+audio-in.c:462: fprintf(stderr, _("ERROR: Unsupported AIFF/AIFC file.\n"
+audio-in.c:503: fprintf(stderr, _("ERROR: No format chunk found in WAV file\n"));
+audio-in.c:509: fprintf(stderr, _("ERROR: Unrecognised format chunk in WAV header\n"));
+audio-in.c:527: fprintf(stderr, _("ERROR: Incomplete format chunk in WAV header\n"));
+audio-in.c:540: fprintf(stderr, _("ERROR: Zero channels in WAV header\n"));
+audio-in.c:548: fprintf(stderr, _("ERROR: Extended WAV format header invalid (too small)\n"));
+audio-in.c:611: fprintf(stderr, _("ERROR: Unsupported WAV file type.\n"
+audio-in.c:618: fprintf(stderr, _("ERROR: Preposterous sample rate in WAV header: %u Hz\n"),
+audio-in.c:625: fprintf(stderr, _("ERROR: No data chunk found in WAV file\n"));
+audio-in.c:709: fprintf(stderr, _("ERROR: Unsupported WAV sample size.\n"
+audio-in.c:793: fprintf(stderr, _("Big endian 24 bit PCM data is not currently "
+flac.c:389: fprintf(stderr,_("ERROR: Could not open FLAC stream.\n"));
+
+src/opusinfo.c and src/info_opus.c: each warning and error of the validity check
+opusinfo.c:78:void oi_warn(char *format, ...)
+opusinfo.c:91:void oi_error(char *format, ...)
+opusinfo.c:116: oi_warn(_("WARNING: Comment %d in stream %d has invalid "
+opusinfo.c:124: oi_warn(_("WARNING: Invalid comment fieldname in "
+opusinfo.c:155: oi_warn(_("WARNING: Illegal UTF-8 sequence in "
+opusinfo.c:163: oi_warn(_("WARNING: Illegal UTF-8 sequence in comment "
+opusinfo.c:170: oi_warn(_("WARNING: Illegal UTF-8 sequence in comment "
+opusinfo.c:246: oi_warn(_("WARNING: Illegal UTF-8 sequence in comment "
+opusinfo.c:282: oi_warn(_("WARNING: Illegal Base64 length in "
+opusinfo.c:322: oi_warn(_("WARNING: Terminating '=' in illegal "
+opusinfo.c:333: oi_warn(_("WARNING: Illegal Base64 character in "
+opusinfo.c:352: oi_warn(_("WARNING: Not enough data for "
+opusinfo.c:362: oi_warn(_("WARNING: Unknown picture type in "
+opusinfo.c:369: oi_warn(_("WARNING: Duplicate picture type in "
+opusinfo.c:381: oi_warn(_("WARNING: Invalid media type length in "
+opusinfo.c:390: oi_warn(_("WARNING: Invalid character in media type of "
+opusinfo.c:398: oi_warn(_("WARNING: Invalid description length in "
+opusinfo.c:421: oi_warn(_("WARNING: Invalid picture parameters in "
+opusinfo.c:433: oi_warn(_("WARNING: Invalid image data size in "
+opusinfo.c:446: oi_warn(_("WARNING: Invalid image data in "
+opusinfo.c:459: oi_warn(_("WARNING: Invalid image data in "
+opusinfo.c:472: oi_warn(_("WARNING: Invalid image data in "
+opusinfo.c:499: oi_warn(_("WARNING: Unknown image format in "
+opusinfo.c:506: oi_warn(_("WARNING: Unknown media type in "
+opusinfo.c:533: oi_warn(_("WARNING: Could not parse image parameters in"
+opusinfo.c:539: oi_warn(_("WARNING: Mismatched picture parameters in "
+opusinfo.c:546: oi_warn(_("WARNING: Mismatched picture parameters in "
+opusinfo.c:553: oi_warn(_("WARNING: Mismatched picture parameters in "
+opusinfo.c:560: oi_warn(_("WARNING: Mismatched picture parameters in "
+opusinfo.c:570: oi_warn(_("WARNING: Invalid picture in "
+opusinfo.c:579: oi_warn(_("WARNING: Invalid picture in "
+opusinfo.c:635: oi_warn(_("WARNING: EOS not set on stream %d (normal for live streams)\n"),
+opusinfo.c:743: oi_warn(_("WARNING: Invalid header page, no packet found\n"));
+opusinfo.c:776: oi_warn(_("WARNING: Invalid header page in stream %d, "
+opusinfo.c:811: oi_warn(_("WARNING: Hole in data (%d bytes) found at approximate offset %" PRId64 " bytes. Corrupted Ogg.\n"), -ret, *written);
+opusinfo.c:839: oi_error(_("Error opening input file \"%s\": %s\n"), filename,
+opusinfo.c:853: oi_error(_("Could not find a processor for stream, bailing\n"));
+opusinfo.c:871: oi_warn(_("WARNING: illegally placed page(s) for logical stream %d\n"
+opusinfo.c:886: oi_warn(_("WARNING: stream start flag not set on stream %d\n"),
+opusinfo.c:890: oi_warn(_("WARNING: stream start flag found in mid-stream "
+opusinfo.c:895: oi_warn(_("WARNING: sequence number gap in stream %d. Got page "
+opusinfo.c:918: oi_error(_("ERROR: No Ogg data found in file \"%s\".\n"
+info_opus.c:105: oi_warn(_("WARNING: discontinuity in stream (%d)\n"), stream->num);
+info_opus.c:114: oi_warn(_("WARNING: Could not decode Opus header "
+info_opus.c:119: if(inf->oh.preskip<120)oi_warn(_("WARNING: Implausibly low preskip in Opus stream (%d)\n"),stream->num);
+info_opus.c:122: oi_warn(_("WARNING: Could not decode OpusTags header "
+info_opus.c:133: oi_warn(_("Invalid/corrupted comments in stream %d\n"),stream->num);
+info_opus.c:140: oi_warn(_("Invalid/corrupted comments in stream %d\n"),stream->num);
+info_opus.c:153: oi_warn(_("Invalid/corrupted comments in stream %d\n"),stream->num);
+info_opus.c:160: oi_warn(_("Invalid/corrupted comments in stream %d\n"),stream->num);
+info_opus.c:167: oi_warn(_("Invalid/corrupted comments in stream %d\n"),stream->num);
+info_opus.c:185: oi_warn(_("WARNING: Invalid packet or misplaced header in stream %d\n"),stream->num);
+info_opus.c:189: oi_warn(_("WARNING: Invalid zero byte packet in stream %d\n"),stream->num);
+info_opus.c:194: oi_warn(_("WARNING: Invalid packet TOC in stream %d\n"),stream->num);
+info_opus.c:199: oi_warn(_("WARNING: Invalid packet TOC in stream %d\n"),stream->num);
+info_opus.c:216: oi_warn(_("WARNING: granulepos in stream %d decreases from %"
+info_opus.c:225: if(!ogg_page_eos(page))oi_warn(_("WARNING: Samples with negative granpos in stream %d\n"),stream->num);
+info_opus.c:229: if(inf->total_samples<gp-inf->firstgranule)oi_warn(_("WARNING: Sample count behind granule (%" PRId64 "<%" PRId64 ") in stream %d\n"),
+info_opus.c:232: oi_warn(_("WARNING: Sample count ahead of granule (%" PRId64 ">%" PRId64 ") in stream %d\n"),
+info_opus.c:237: oi_warn(_("WARNING: Page with positive granpos (%" PRId64 ") on a page with no completed packets in stream %d\n"),gp,stream->num);
+info_opus.c:243: oi_warn(_("Negative or zero granulepos (%" PRId64 ") on Opus stream outside of headers. This file was created by a buggy encoder\n"), gp);
+info_opus.c:273: oi_error(_("\tERROR: stream %d has a negative duration: %" PRId64 "-%" PRId64 "-%d=%" PRId64 "\n"),stream->num,
+info_opus.c:276: oi_error(_("\tERROR: stream %d has interior holes or more than one page of end trimming\n"),stream->num);
+info_opus.c:278: oi_warn(_("\tWARNING: stream %d has more than one packet of end trimming\n"),stream->num);
+info_opus.c:280: oi_warn(_("\tWARNING: stream %d has high muxing delay\n"),stream->num);
+info_opus.c:317: oi_warn(_("\tWARNING: stream %d is empty\n"),stream->num);

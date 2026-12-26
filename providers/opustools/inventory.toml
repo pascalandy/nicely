@@ -1,0 +1,868 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "opus-tools"
+executable = "opusenc"
+public_name = "opustools"
+version = "0.2"
+
+[[programs]]
+executable = "opusdec"
+version = "0.2"
+
+[[programs]]
+executable = "opusinfo"
+version = "0.2"
+
+[[sources]]
+id = "opusenc-help"
+kind = "help"
+revision = "opus-tools 0.2"
+sha256 = "e54352a7564d79e32a1b4ebcfa6c38fac6fcde9417a32c9839370b36b03b4db4"
+location = "sources/opusenc-help.txt"
+items = [
+  "encode",
+  "encode-raw",
+  "opusenc-show-help",
+  "opusenc-show-version",
+  "opusenc-show-picture-help",
+  "encode-from-stdin",
+  "encode-to-stdout",
+  "encode-bitrate",
+  "encode-vbr",
+  "encode-cvbr",
+  "encode-hard-cbr",
+  "encode-music",
+  "encode-speech",
+  "encode-complexity",
+  "encode-frame-size",
+  "encode-expect-loss",
+  "encode-downmix-mono",
+  "encode-downmix-stereo",
+  "encode-no-phase-inversion",
+  "encode-max-delay",
+  "encode-title",
+  "encode-artist",
+  "encode-album",
+  "encode-track-number",
+  "encode-genre",
+  "encode-date",
+  "encode-comment",
+  "encode-picture",
+  "encode-padding",
+  "encode-discard-comments",
+  "encode-discard-pictures",
+  "encode-ignore-length",
+  "encode-serial",
+  "encode-save-range",
+  "encode-raw-bits",
+  "encode-raw-rate",
+  "encode-raw-channels",
+  "encode-raw-big-endian",
+]
+
+[[sources]]
+id = "opusdec-help"
+kind = "help"
+revision = "opus-tools 0.2"
+sha256 = "fde9d26e8ed4eeb1143314d3fff458242696403ce8be9c307e0251972ce9d7ff"
+location = "sources/opusdec-help.txt"
+items = [
+  "decode-wav",
+  "decode-raw",
+  "play",
+  "decode-file-url",
+  "decode-from-stdin",
+  "decode-to-stdout",
+  "opusdec-show-help",
+  "opusdec-show-version",
+  "decode-rate",
+  "decode-force-stereo",
+  "decode-gain",
+  "decode-no-dither",
+  "decode-float",
+  "decode-force-wav",
+  "decode-packet-loss",
+  "decode-save-range",
+]
+
+[[sources]]
+id = "opusinfo-help"
+kind = "help"
+revision = "opus-tools 0.2"
+sha256 = "558db5287dee9cd7bed6f406e249a94a79a0339c2574639946301423a80c0525"
+location = "sources/opusinfo-help.txt"
+items = [
+  "inspect",
+  "inspect-several-files",
+  "inspect-quiet",
+  "opusinfo-show-help",
+  "opusinfo-show-version",
+]
+
+[[sources]]
+id = "opus-tools-manuals"
+kind = "manual"
+revision = "opus-tools 0.2"
+sha256 = "bf30d7f4891cd1b8781ea95c5ce03628a5d92cc4af415570f1c0e5cd147917e1"
+location = "sources/opus-tools-manuals.txt"
+items = [
+  "decode-http-url",
+]
+
+[[sources]]
+id = "opus-tools-experiments"
+kind = "docs"
+revision = "opus-tools 0.2"
+sha256 = "55cd6f52de570240aed356232d8cd44e26f388a4a7dc54b11856574ea0c9d624"
+location = "sources/opus-tools-experiments.txt"
+items = []
+
+[[sources]]
+id = "opus-tools-source"
+kind = "docs"
+revision = "opus-tools 0.2"
+sha256 = "bc99355e47ef4868d503c30106a8d21dc6d3717e40af8bd145d1108b49043c2f"
+location = "sources/opus-tools-source.txt"
+items = []
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encode-raw"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "opusenc-show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusenc-show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusenc-show-picture-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "encode-from-stdin"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "encode-to-stdout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-wav"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decode-raw"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "play"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "decode-file-url"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-from-stdin"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-to-stdout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "opusdec-show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusdec-show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inspect-several-files"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "inspect-quiet"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "opusinfo-show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusinfo-show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "decode-http-url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "encode"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "encode-raw"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc"
+flags = ["--raw"]
+target = "result"
+job = "encode-raw"
+
+[[coverage]]
+id = "opusenc-show-help"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc"
+flags = ["--help"]
+target = "exclusion"
+job = "opusenc-show-help"
+
+[[coverage]]
+id = "opusenc-show-version"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc"
+flags = ["--version"]
+target = "exclusion"
+job = "opusenc-show-version"
+
+[[coverage]]
+id = "opusenc-show-picture-help"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc"
+flags = ["--help-picture"]
+target = "exclusion"
+job = "opusenc-show-picture-help"
+
+[[coverage]]
+id = "encode-from-stdin"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc -"
+flags = []
+target = "exclusion"
+job = "encode-from-stdin"
+
+[[coverage]]
+id = "encode-to-stdout"
+source_id = "opusenc-help"
+kind = "operation"
+source = "opusenc input -"
+flags = []
+target = "exclusion"
+job = "encode-to-stdout"
+
+[[coverage]]
+id = "encode-bitrate"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--bitrate"]
+target = "parameter"
+job = "encode"
+name = "bitrate"
+assertion = "encode-bitrate"
+
+[[coverage]]
+id = "encode-vbr"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--vbr"]
+target = "parameter"
+job = "encode"
+name = "rate-mode"
+assertion = "encode-vbr"
+
+[[coverage]]
+id = "encode-cvbr"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--cvbr"]
+target = "parameter"
+job = "encode"
+name = "rate-mode"
+assertion = "encode-cvbr"
+
+[[coverage]]
+id = "encode-hard-cbr"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--hard-cbr"]
+target = "parameter"
+job = "encode"
+name = "rate-mode"
+assertion = "encode-hard-cbr"
+
+[[coverage]]
+id = "encode-music"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--music"]
+target = "parameter"
+job = "encode"
+name = "signal"
+assertion = "encode-music"
+
+[[coverage]]
+id = "encode-speech"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--speech"]
+target = "parameter"
+job = "encode"
+name = "signal"
+assertion = "encode-speech"
+
+[[coverage]]
+id = "encode-complexity"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--comp"]
+target = "parameter"
+job = "encode"
+name = "complexity"
+assertion = "encode-complexity"
+
+[[coverage]]
+id = "encode-frame-size"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--framesize"]
+target = "parameter"
+job = "encode"
+name = "frame-size"
+assertion = "encode-frame-size"
+
+[[coverage]]
+id = "encode-expect-loss"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--expect-loss"]
+target = "parameter"
+job = "encode"
+name = "expect-loss"
+assertion = "encode-expect-loss"
+
+[[coverage]]
+id = "encode-downmix-mono"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--downmix-mono"]
+target = "parameter"
+job = "encode"
+name = "downmix"
+assertion = "encode-downmix-mono"
+
+[[coverage]]
+id = "encode-downmix-stereo"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--downmix-stereo"]
+target = "parameter"
+job = "encode"
+name = "downmix"
+assertion = "encode-downmix-stereo"
+
+[[coverage]]
+id = "encode-no-phase-inversion"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--no-phase-inv"]
+target = "parameter"
+job = "encode"
+name = "no-phase-inversion"
+assertion = "encode-no-phase-inversion"
+
+[[coverage]]
+id = "encode-max-delay"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--max-delay"]
+target = "parameter"
+job = "encode"
+name = "max-delay"
+assertion = "encode-max-delay"
+
+[[coverage]]
+id = "encode-title"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--title"]
+target = "parameter"
+job = "encode"
+name = "title"
+assertion = "encode-title"
+
+[[coverage]]
+id = "encode-artist"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--artist"]
+target = "parameter"
+job = "encode"
+name = "artist"
+assertion = "encode-artist"
+
+[[coverage]]
+id = "encode-album"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--album"]
+target = "parameter"
+job = "encode"
+name = "album"
+assertion = "encode-album"
+
+[[coverage]]
+id = "encode-track-number"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--tracknumber"]
+target = "parameter"
+job = "encode"
+name = "track-number"
+assertion = "encode-track-number"
+
+[[coverage]]
+id = "encode-genre"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--genre"]
+target = "parameter"
+job = "encode"
+name = "genre"
+assertion = "encode-genre"
+
+[[coverage]]
+id = "encode-date"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--date"]
+target = "parameter"
+job = "encode"
+name = "date"
+assertion = "encode-date"
+
+[[coverage]]
+id = "encode-comment"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--comment"]
+target = "parameter"
+job = "encode"
+name = "comment"
+assertion = "encode-comment"
+
+[[coverage]]
+id = "encode-picture"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--picture"]
+target = "parameter"
+job = "encode"
+name = "picture"
+assertion = "encode-picture"
+
+[[coverage]]
+id = "encode-padding"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--padding"]
+target = "parameter"
+job = "encode"
+name = "padding"
+assertion = "encode-padding"
+
+[[coverage]]
+id = "encode-discard-comments"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--discard-comments"]
+target = "parameter"
+job = "encode"
+name = "discard-comments"
+assertion = "encode-discard-comments"
+
+[[coverage]]
+id = "encode-discard-pictures"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--discard-pictures"]
+target = "parameter"
+job = "encode"
+name = "discard-pictures"
+assertion = "encode-discard-pictures"
+
+[[coverage]]
+id = "encode-ignore-length"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--ignorelength"]
+target = "parameter"
+job = "encode"
+name = "ignore-length"
+assertion = "encode-ignore-length"
+
+[[coverage]]
+id = "encode-serial"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--serial"]
+target = "parameter"
+job = "encode"
+name = "serial"
+assertion = "encode-serial"
+
+[[coverage]]
+id = "encode-save-range"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--save-range"]
+target = "parameter"
+job = "encode"
+name = "save-range"
+assertion = "encode-save-range"
+
+[[coverage]]
+id = "encode-raw-bits"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--raw", "--raw-bits"]
+target = "parameter"
+job = "encode-raw"
+name = "raw-bits"
+assertion = "encode-raw-bits"
+
+[[coverage]]
+id = "encode-raw-rate"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--raw", "--raw-rate"]
+target = "parameter"
+job = "encode-raw"
+name = "raw-rate"
+assertion = "encode-raw-rate"
+
+[[coverage]]
+id = "encode-raw-channels"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--raw", "--raw-chan"]
+target = "parameter"
+job = "encode-raw"
+name = "raw-channels"
+assertion = "encode-raw-channels"
+
+[[coverage]]
+id = "encode-raw-big-endian"
+source_id = "opusenc-help"
+kind = "flag"
+source = "opusenc"
+flags = ["--raw", "--raw-endianness"]
+target = "parameter"
+job = "encode-raw"
+name = "raw-big-endian"
+assertion = "encode-raw-big-endian"
+
+[[coverage]]
+id = "decode-wav"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec"
+flags = []
+target = "result"
+job = "decode-wav"
+
+[[coverage]]
+id = "decode-raw"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec input output.raw"
+flags = []
+target = "result"
+job = "decode-raw"
+
+[[coverage]]
+id = "play"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec input"
+flags = []
+target = "exclusion"
+job = "play"
+
+[[coverage]]
+id = "decode-file-url"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec file:"
+flags = []
+target = "exclusion"
+job = "decode-file-url"
+
+[[coverage]]
+id = "decode-from-stdin"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec -"
+flags = []
+target = "exclusion"
+job = "decode-from-stdin"
+
+[[coverage]]
+id = "decode-to-stdout"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec input -"
+flags = []
+target = "exclusion"
+job = "decode-to-stdout"
+
+[[coverage]]
+id = "opusdec-show-help"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec"
+flags = ["--help"]
+target = "exclusion"
+job = "opusdec-show-help"
+
+[[coverage]]
+id = "opusdec-show-version"
+source_id = "opusdec-help"
+kind = "operation"
+source = "opusdec"
+flags = ["--version"]
+target = "exclusion"
+job = "opusdec-show-version"
+
+[[coverage]]
+id = "decode-rate"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--rate"]
+target = "parameter"
+job = "decode-wav"
+name = "rate"
+assertion = "decode-rate"
+
+[[coverage]]
+id = "decode-force-stereo"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--force-stereo"]
+target = "parameter"
+job = "decode-wav"
+name = "stereo"
+assertion = "decode-force-stereo"
+
+[[coverage]]
+id = "decode-gain"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--gain"]
+target = "parameter"
+job = "decode-wav"
+name = "gain"
+assertion = "decode-gain"
+
+[[coverage]]
+id = "decode-no-dither"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--no-dither"]
+target = "parameter"
+job = "decode-wav"
+name = "no-dither"
+assertion = "decode-no-dither"
+
+[[coverage]]
+id = "decode-float"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--float"]
+target = "parameter"
+job = "decode-wav"
+name = "float"
+assertion = "decode-float"
+
+[[coverage]]
+id = "decode-force-wav"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--force-wav"]
+target = "parameter"
+job = "decode-wav"
+name = "format"
+assertion = "decode-force-wav"
+
+[[coverage]]
+id = "decode-packet-loss"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--packet-loss"]
+target = "parameter"
+job = "decode-wav"
+name = "packet-loss"
+assertion = "decode-packet-loss"
+
+[[coverage]]
+id = "decode-save-range"
+source_id = "opusdec-help"
+kind = "flag"
+source = "opusdec"
+flags = ["--save-range"]
+target = "parameter"
+job = "decode-wav"
+name = "save-range"
+assertion = "decode-save-range"
+
+[[coverage]]
+id = "inspect"
+source_id = "opusinfo-help"
+kind = "operation"
+source = "opusinfo"
+flags = []
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-several-files"
+source_id = "opusinfo-help"
+kind = "operation"
+source = "opusinfo file1 fileN"
+flags = []
+target = "exclusion"
+job = "inspect-several-files"
+
+[[coverage]]
+id = "inspect-quiet"
+source_id = "opusinfo-help"
+kind = "operation"
+source = "opusinfo"
+flags = ["-q"]
+target = "exclusion"
+job = "inspect-quiet"
+
+[[coverage]]
+id = "opusinfo-show-help"
+source_id = "opusinfo-help"
+kind = "operation"
+source = "opusinfo"
+flags = ["-h"]
+target = "exclusion"
+job = "opusinfo-show-help"
+
+[[coverage]]
+id = "opusinfo-show-version"
+source_id = "opusinfo-help"
+kind = "operation"
+source = "opusinfo"
+flags = ["-V"]
+target = "exclusion"
+job = "opusinfo-show-version"
+
+[[coverage]]
+id = "decode-http-url"
+source_id = "opus-tools-manuals"
+kind = "operation"
+source = "opusdec http://"
+flags = []
+target = "exclusion"
+job = "decode-http-url"

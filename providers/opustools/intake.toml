@@ -1,0 +1,119 @@
+# Intake record for opus-tools 0.2.
+
+[[facts]]
+kind = "sourced"
+statement = "opus-tools holds three executables: opusenc encodes, opusdec decodes, and opusinfo describes and checks. They are free and work offline, without an account. The requested name is the name of the package, so the provider covers all three"
+source = "sources/opusenc-help.txt, sources/opusdec-help.txt, sources/opusinfo-help.txt, and sources/opus-tools-manuals.txt"
+revision = "0.2"
+read = "all pages"
+
+[[facts]]
+kind = "sourced"
+statement = "opusenc reads WAV (PCM of 8, 16, or 24 bits, float of 32 bits), AIFF and AIFF-C (PCM of 8 or 16 bits), FLAC, Ogg FLAC, and raw PCM. It finds the format by content. Its other answers are 'Error: unsupported input file' and one ERROR line with the cause"
+source = "sources/opus-tools-source.txt and sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "src/audio-in.c, and the calls under encode, bad input"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: opusenc exits 0 for a WAV, AIFF, FLAC, or Ogg FLAC file that is cut or damaged, and encodes what is left. It also encodes an empty file and samples that are not numbers. The provider reads the header of the input, refuses such files, and compares the length of the result with it"
+source = "sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "the calls with cut.wav, long.wav, empty.wav, nan.wav, cut.aiff, cut.flac, bad.flac, and cut.oga"
+
+[[facts]]
+kind = "sourced"
+statement = "The result has ceil(samples * 48000 / rate) samples at 48 kHz after its pre-skip"
+source = "sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "rates and lengths"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: opusenc says that 24-bit big-endian raw data is not supported, exits 0, and writes an empty stream. The provider refuses this pair"
+source = "sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "the call with --raw-bits 24 --raw-endianness 1"
+
+[[facts]]
+kind = "sourced"
+statement = "A bitrate above 256 kbit/s per channel is lowered in silence. A file with more than two channels is downmixed in silence when the bitrate gives less than 16 kbit/s per channel. The provider refuses the first, and reports the number of channels before and after"
+source = "sources/opus-tools-experiments.txt, and src/opusenc.c of tag v0.2 of https://github.com/xiph/opus-tools"
+revision = "0.2"
+read = "the calls with --bitrate 300 and six.wav --bitrate 60, and the function main"
+
+[[facts]]
+kind = "sourced"
+statement = "opusdec writes WAV when the name of the output ends with .wav or with --force-wav, and else raw little-endian samples. It uses the sample rate of the original file, or 48 kHz when that rate is outside 8 to 192 kHz or differs between the links of a chain. A chain with several channel counts becomes stereo. A link with n samples at 48 kHz gives floor(n * rate / 48000) samples"
+source = "sources/opus-tools-experiments.txt, and src/opusdec.c of tag v0.2 of https://github.com/xiph/opus-tools"
+revision = "0.2"
+read = "the calls under decode, and the functions main and audio_write"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: opusdec exits 0 after 'Decoding error.' and 'Warning: Hole in data.', and for a rate or a gain that it cannot read. It says 'Failed to open' for every file that it refuses. The provider checks each page of the input first, and the length of the result after"
+source = "sources/opus-tools-experiments.txt, and src/opusdec.c of tag v0.2 of https://github.com/xiph/opus-tools"
+revision = "0.2"
+read = "the calls with --rate 1, --gain abc, and cut.opus, and the main decoding loop"
+
+[[facts]]
+kind = "sourced"
+statement = "opusdec contacts a server when the input starts with http:// or https://. A listener on the loopback address got 'GET /t.opus HTTP/1.0'. Pascal excluded each function that needs a server. The provider puts ./ before each relative path, so a file name never acts as a URL"
+source = "sources/opus-tools-experiments.txt and sources/opus-tools-manuals.txt"
+revision = "0.2"
+read = "play and url, and the examples of opusdec"
+
+[[facts]]
+kind = "sourced"
+statement = "Without an output, opusdec plays the sound on /dev/dsp in real time, for a person who listens and stops it with Ctrl-C. It gives no result that a program can read, so the job is interactive. Without that device it says 'Cannot open /dev/dsp' and exits 1"
+source = "sources/opus-tools-experiments.txt and sources/opus-tools-manuals.txt"
+revision = "0.2"
+read = "play and url, and the examples of opusdec"
+
+[[facts]]
+kind = "sourced"
+statement = "opusdec cannot open a file with more than eight channels, although opusenc writes one with mapping family 255"
+source = "sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "wav edge"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: opusinfo prints text. With -q it prints only warnings and errors, and never a tag. It exits 1 when it printed one of them. The provider runs it twice, reads the facts from the full text and the problems from the quiet text, and answers RUNTIME for another shape"
+source = "sources/opus-tools-experiments.txt and sources/opus-tools-source.txt"
+revision = "0.2"
+read = "opusinfo, and each warning of src/opusinfo.c and src/info_opus.c"
+
+[[facts]]
+kind = "sourced"
+statement = "--save-range writes one line for each packet, with its samples, its bytes, its mode, and the final state of the range coder. The lines of opusenc and opusdec are equal when the decoder reads the packets as the encoder made them"
+source = "sources/opus-tools-experiments.txt"
+revision = "0.2"
+read = "ranges, chain ranges, and tail"
+
+[[facts]]
+kind = "sourced"
+statement = "The programs replace an existing output without a word. The provider gives them a private path, checks the whole file, and publishes it itself. Only --force replaces a file"
+source = "src/opusenc.c and src/opusdec.c of tag v0.2 of https://github.com/xiph/opus-tools"
+revision = "0.2"
+read = "the calls of fopen_utf8 with wb"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --quiet, the -v of opusinfo, which does nothing, and --set-ctl-int, which passes a raw number to the encoder library, are not exposed. Neither are --version-short, --no-downmix, and --complexity, which the help does not name. One call of inspect reads one file"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: the programs bill nothing, ask no question, read no option from the environment, and have no later job"
+
+[[facts]]
+kind = "inference"
+statement = "Stated limit: a FLAC file without a sample count in its header, as an encoder writes it to a pipe, gives no length to compare. The answer then has length_checked false"
+
+[[facts]]
+kind = "inference"
+statement = "Stated limit: opusdec can recover sound from a damaged or cut Opus file. The provider refuses such a file, because the program does not say what it lost"
+
+[[experiments]]
+command = "bash run.sh and three more scripts, whose calls and answers are in sources/opus-tools-experiments.txt"
+result = "Each exposed option changes the result, and each damaged input that exits 0 is known"

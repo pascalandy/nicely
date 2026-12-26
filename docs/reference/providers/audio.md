@@ -10,6 +10,7 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
+| `opustools` | external | `opusenc`, `opusdec`, `opusinfo` | none | none | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files | Distilled; verified with `just distill verify` |
 | `rsgain` | external | `rsgain` | none | none | Measure the loudness of music, and write or remove ReplayGain tags | Distilled; verified with `just distill verify` |
 | `songsee` | external | `songsee` | none | none | Draw WAV and MP3 audio as spectrograms and eight other views | Distilled; verified with `just distill verify` |
 | `sox` | external | `sox` | none | none | Convert, edit, combine, split, measure, generate, play, and record audio with SoX | Distilled; verified with `just distill verify` |

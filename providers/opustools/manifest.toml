@@ -1,0 +1,265 @@
+format_version = 1
+contract_version = 1
+domain = "opustools"
+
+[programs.opusenc]
+version = "0.2"
+install = { brew = ["brew", "install", "opus-tools"], pacman = ["sudo", "pacman", "-S", "opus-tools"] }
+
+[programs.opusdec]
+version = "0.2"
+install = { brew = ["brew", "install", "opus-tools"], pacman = ["sudo", "pacman", "-S", "opus-tools"] }
+
+[programs.opusinfo]
+version = "0.2"
+probe = ["-V"]
+install = { brew = ["brew", "install", "opus-tools"], pacman = ["sudo", "pacman", "-S", "opus-tools"] }
+
+[[errors]]
+code = "OPUSTOOLS_OUTPUT_CONFLICT"
+exit = 1
+commands = ["opustools encode", "opustools decode"]
+modes = ["run"]
+
+[[errors]]
+code = "OPUSTOOLS_INPUT_INVALID"
+exit = 2
+commands = ["opustools encode", "opustools decode"]
+
+[[errors]]
+code = "OPUSTOOLS_FORMAT_UNSUPPORTED"
+exit = 2
+
+[[errors]]
+code = "OPUSTOOLS_PICTURE_INVALID"
+exit = 2
+commands = ["opustools encode"]
+
+[[commands]]
+path = "opustools"
+summary = "opustools.summary"
+
+[[commands]]
+path = "opustools encode"
+summary = "opustools.encode"
+examples = [
+  "ncly opustools encode song.flac song.opus --dry-run",
+  "ncly opustools encode song.flac song.opus --bitrate 128",
+  "ncly opustools encode talk.wav talk.opus --bitrate 24 --signal speech --downmix mono --title Interview",
+  "ncly opustools encode sound.pcm sound.opus --raw --raw-rate 44100 --raw-channels 1",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["opusenc"] }
+args = [{ name = "input", required = true, summary = "opustools.arg.encode.input" }, { name = "output", required = true, summary = "opustools.arg.encode.output" }]
+flags = [
+  { name = "bitrate", value = "kbps", type = "number", summary = "opustools.flag.bitrate" },
+  { name = "rate-mode", value = "mode", values = ["vbr", "cvbr", "cbr"], default = "vbr", summary = "opustools.flag.rate-mode" },
+  { name = "signal", value = "kind", values = ["music", "speech"], summary = "opustools.flag.signal" },
+  { name = "complexity", value = "level", type = "integer", default = 10, summary = "opustools.flag.complexity" },
+  { name = "frame-size", value = "milliseconds", values = ["2.5", "5", "10", "20", "40", "60"], default = "20", summary = "opustools.flag.frame-size" },
+  { name = "expect-loss", value = "percent", type = "integer", default = 0, summary = "opustools.flag.expect-loss" },
+  { name = "downmix", value = "layout", values = ["mono", "stereo"], summary = "opustools.flag.downmix" },
+  { name = "no-phase-inversion", summary = "opustools.flag.no-phase-inversion" },
+  { name = "max-delay", value = "milliseconds", type = "number", default = 1000.0, summary = "opustools.flag.max-delay" },
+  { name = "title", value = "text", summary = "opustools.flag.title" },
+  { name = "artist", value = "text", variadic = true, summary = "opustools.flag.artist" },
+  { name = "album", value = "text", summary = "opustools.flag.album" },
+  { name = "track-number", value = "number", summary = "opustools.flag.track-number" },
+  { name = "genre", value = "text", variadic = true, summary = "opustools.flag.genre" },
+  { name = "date", value = "date", summary = "opustools.flag.date" },
+  { name = "comment", value = "tag", variadic = true, summary = "opustools.flag.comment" },
+  { name = "picture", value = "picture", variadic = true, summary = "opustools.flag.picture" },
+  { name = "padding", value = "bytes", type = "integer", default = 512, summary = "opustools.flag.padding" },
+  { name = "discard-comments", summary = "opustools.flag.discard-comments" },
+  { name = "discard-pictures", summary = "opustools.flag.discard-pictures" },
+  { name = "raw", summary = "opustools.flag.raw" },
+  { name = "raw-bits", value = "bits", type = "integer", values = ["8", "16", "24"], default = 16, summary = "opustools.flag.raw-bits" },
+  { name = "raw-rate", value = "hertz", type = "integer", default = 48000, summary = "opustools.flag.raw-rate" },
+  { name = "raw-channels", value = "count", type = "integer", default = 2, summary = "opustools.flag.raw-channels" },
+  { name = "raw-big-endian", summary = "opustools.flag.raw-big-endian" },
+  { name = "ignore-length", summary = "opustools.flag.ignore-length" },
+  { name = "serial", value = "number", type = "integer", summary = "opustools.flag.serial" },
+  { name = "save-range", value = "file", summary = "opustools.flag.save-range" },
+  { name = "force", shorthand = "f", summary = "opustools.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+range_output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+input_format = { type = "string" }
+input_channels = { type = "integer", minimum = 1 }
+input_sample_rate = { type = "integer", minimum = 1 }
+length_checked = { type = "boolean" }
+channels = { type = "integer", minimum = 1 }
+seconds = { type = "number", minimum = 0 }
+audio_kbps = { type = "number", minimum = 0 }
+gain_db = { type = "number" }
+packets = { type = "integer", minimum = 1 }
+speech_packets = { type = "integer", minimum = 0 }
+packet_ms = { type = "number", minimum = 0 }
+smallest_packet = { type = "integer", minimum = 1 }
+largest_packet = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+comments = { type = "integer", minimum = 0 }
+pictures = { type = "integer", minimum = 0 }
+padding = { type = "integer", minimum = 0 }
+serial = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+range_output = { type = "string" }
+bytes_planned = { type = "integer", minimum = 1 }
+input_format = { type = "string" }
+input_channels = { type = "integer", minimum = 1 }
+input_sample_rate = { type = "integer", minimum = 1 }
+length_checked = { type = "boolean" }
+channels = { type = "integer", minimum = 1 }
+seconds = { type = "number", minimum = 0 }
+audio_kbps = { type = "number", minimum = 0 }
+gain_db = { type = "number" }
+packets = { type = "integer", minimum = 1 }
+speech_packets = { type = "integer", minimum = 0 }
+packet_ms = { type = "number", minimum = 0 }
+smallest_packet = { type = "integer", minimum = 1 }
+largest_packet = { type = "integer", minimum = 1 }
+pages = { type = "integer", minimum = 1 }
+comments = { type = "integer", minimum = 0 }
+pictures = { type = "integer", minimum = 0 }
+padding = { type = "integer", minimum = 0 }
+serial = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "opustools decode"
+summary = "opustools.decode"
+examples = [
+  "ncly opustools decode song.opus song.wav --dry-run",
+  "ncly opustools decode song.opus song.wav --rate 44100",
+  "ncly opustools decode song.opus song.pcm --format raw --float",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["opusdec"] }
+args = [{ name = "input", required = true, summary = "opustools.arg.decode.input" }, { name = "output", required = true, summary = "opustools.arg.decode.output" }]
+flags = [
+  { name = "format", value = "format", values = ["wav", "raw"], default = "wav", summary = "opustools.flag.format" },
+  { name = "rate", value = "hertz", type = "integer", summary = "opustools.flag.rate" },
+  { name = "stereo", summary = "opustools.flag.stereo" },
+  { name = "gain", value = "decibels", type = "number", default = 0.0, summary = "opustools.flag.gain" },
+  { name = "no-dither", summary = "opustools.flag.no-dither" },
+  { name = "float", summary = "opustools.flag.float" },
+  { name = "packet-loss", value = "percent", type = "number", default = 0.0, summary = "opustools.flag.packet-loss" },
+  { name = "save-range", value = "file", summary = "opustools.flag.save-range" },
+  { name = "force", shorthand = "f", summary = "opustools.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+range_output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+format = { type = "string" }
+sample_rate = { type = "integer", minimum = 1 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+seconds = { type = "number", minimum = 0 }
+streams = { type = "integer", minimum = 1 }
+peak = { type = "number", minimum = 0 }
+silent = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+range_output = { type = "string" }
+bytes_planned = { type = "integer", minimum = 1 }
+format = { type = "string" }
+sample_rate = { type = "integer", minimum = 1 }
+channels = { type = "integer", minimum = 1 }
+bits = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+seconds = { type = "number", minimum = 0 }
+streams = { type = "integer", minimum = 1 }
+peak = { type = "number", minimum = 0 }
+silent = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "opustools info"
+summary = "opustools.info"
+examples = ["ncly opustools info song.opus", "ncly opustools info song.opus --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["opusinfo"] }
+args = [{ name = "input", required = true, summary = "opustools.arg.info.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["valid", "warning_count", "error_count", "problems", "stream_count", "seconds", "channels", "comments", "pictures", "streams"]
+
+[commands.result.schema.properties]
+valid = { type = "boolean" }
+warning_count = { type = "integer", minimum = 0 }
+error_count = { type = "integer", minimum = 0 }
+problems = { type = "array", items = { type = "string" } }
+stream_count = { type = "integer", minimum = 1 }
+seconds = { type = "number", minimum = 0 }
+channels = { type = "integer", minimum = 0 }
+comments = { type = "integer", minimum = 0 }
+pictures = { type = "integer", minimum = 0 }
+streams = { type = "array", minItems = 1, items = { "$ref" = "#/$defs/stream" } }
+
+[commands.result.schema."$defs".stream]
+type = "object"
+required = ["number", "serial", "encoder", "tags", "empty", "pre_skip", "gain_db", "channels", "input_sample_rate", "packet_ms", "bytes", "overhead_percent", "seconds", "kbps", "constant_bitrate"]
+
+[commands.result.schema."$defs".stream.properties]
+number = { type = "integer", minimum = 1 }
+serial = { type = "integer", minimum = 0 }
+encoder = { type = "string" }
+tags = { type = "array", items = { "$ref" = "#/$defs/tag" } }
+empty = { type = "boolean" }
+pre_skip = { type = "integer", minimum = 0 }
+gain_db = { type = "number" }
+channels = { type = "integer", minimum = 0 }
+input_sample_rate = { type = "integer", minimum = 0 }
+packet_ms = { type = "number", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+overhead_percent = { type = "number", minimum = 0 }
+seconds = { type = "number", minimum = 0 }
+kbps = { type = "number", minimum = 0 }
+constant_bitrate = { type = "boolean" }
+
+[commands.result.schema."$defs".tag]
+type = "object"
+required = ["name", "value"]
+properties = { name = { type = "string" }, value = { type = "string" } }

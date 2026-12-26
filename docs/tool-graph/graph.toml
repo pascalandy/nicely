@@ -980,9 +980,16 @@ command = "sudo pacman -S lame"
 
 [tool.opus-tools]
 kind = "cli"
+executable = "opusenc"
 collections = ["audio"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "opustools"
+access = "open"
+
+[tool.opus-tools.install.macos]
+with = "brew"
+command = "brew install opus-tools"
 
 [tool.opus-tools.install.linux]
 with = "pacman"

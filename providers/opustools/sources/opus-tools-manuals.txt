@@ -1,0 +1,376 @@
+opusenc(1)                                   opus-tools                                  opusenc(1)
+
+NAME
+     opusenc - encode audio into the Opus format
+
+SYNOPSIS
+     opusenc [ -h ] [ -V ] [ --help-picture ] [ --quiet ] [ --bitrate kbit/s ] [ --vbr ] [ --cvbr ]
+     [  --hard-cbr  ]  [ --music ] [ --speech ] [ --comp complexity ] [ --framesize 2.5, 5, 10, 20,
+     40, 60 ] [ --expect-loss pct ] [ --downmix-mono ] [ --downmix-stereo ] [  --no-phase-inv  ]  [
+     --max-delay  ms  ]  [  --title 'track title' ] [ --artist author ] [ --album 'album title' ] [
+     --tracknumber 'track number' ] [ --genre genre ] [ --date YYYY-MM-DD ] [ --comment tag=value ]
+     [ --picture filename|specification ] [ --padding n ] [ --discard-comments ]  [  --discard-pic-
+     tures  ] [ --raw ] [ --raw-bits bits/sample ] [ --raw-rate Hz ] [ --raw-chan N ] [ --raw-endi-
+     anness flag ] [ --ignorelength ] [ --serial serial number ] [ --save-range file ] [ --set-ctl-
+     int ctl=value ] input.wav output.opus
+
+DESCRIPTION
+     opusenc reads audio data in Wave, AIFF, FLAC, Ogg/FLAC, or raw PCM format and encodes it  into
+     an  Ogg Opus stream. If the input file is "-" audio data is read from stdin.  Likewise, if the
+     output file is "-" the Ogg Opus stream is written to stdout.
+
+     Unless quieted opusenc displays fancy statistics about the encoding progress.
+
+OPTIONS
+   General options
+     -h, --help
+            Show command help
+
+     -V, --version
+            Show the version number
+
+     --help-picture
+            Show help on attaching album art
+
+     --quietEnable quiet mode. No messages are displayed.
+
+   Encoding options
+     --bitrate N.nnn
+            Set target bitrate in kbit/s (6-256 per channel)
+
+            In VBR mode this specifies the average rate for a large and diverse collection  of  au-
+            dio. In CVBR and Hard-CBR mode it specifies the specific output bitrate.
+
+            The  default  for  input with a sample rate of 44.1 kHz or higher is 64 kbit/s per mono
+            stream and 96 kbit/s per coupled pair.
+
+     --vbr  Use variable bitrate encoding (default)
+
+            In VBR mode the bitrate may go up and down freely depending on the content  to  achieve
+            more consistent quality.
+
+     --cvbr Use constrained variable bitrate encoding.
+
+            Outputs  to  a  specific bitrate. This mode is analogous to CBR in AAC/MP3 encoders and
+            managed mode in Vorbis coders. This delivers less consistent quality than VBR mode  but
+            consistent bitrate.
+
+     --hard-cbr
+            Use hard constant bitrate encoding.
+
+            With  hard-cbr  every frame will be exactly the same size, similar to how speech codecs
+            work. This delivers lower overall quality but is useful  where  bitrate  changes  might
+            leak data in encrypted channels or on synchronous transports.
+
+     --musicOverride  automatic detection and tune low bitrate encoding for music.  By default, mu-
+            sic is detected automatically and the classification may vary over time.
+
+            Tuning impacts lower bitrates that involve tradeoffs between speech clarity and musical
+            accuracy, and has no impact at bitrates typically used for high quality music encoding.
+
+     --speech
+            Override automatic detection and tune low bitrate encoding  for  speech.   By  default,
+            speech is detected automatically and the classification may vary over time.
+
+            Tuning impacts lower bitrates that involve tradeoffs between speech clarity and musical
+            accuracy, and has no impact at bitrates typically used for high quality music encoding.
+
+     --comp N
+            Set  encoding  computational complexity (0-10, default: 10). Zero gives the fastest en-
+            codes but lower quality, while 10 gives the highest quality but slower encoding.
+
+     --framesize N
+            Set maximum frame size in milliseconds (2.5, 5, 10, 20, 40, 60, default: 20)
+            Smaller framesizes achieve lower latency but less quality at a given bitrate.
+            Sizes greater than 20ms are only interesting at fairly low bitrates.
+
+     --expect-loss N
+            Set expected packet loss in percent (default: 0)
+
+     --downmix-mono
+            Downmix to mono
+
+     --downmix-stereo
+            Downmix to stereo (if >2 channels input)
+
+     --no-phase-inv
+            Disable use of phase inversion for intensity stereo. This trades  some  stereo  quality
+            for  a  higher  quality  mono downmix, and is useful when encoding stereo audio that is
+            likely to be downmixed to mono after decoding.
+
+     --max-delay N
+            Set maximum container delay in milliseconds (0-1000, default: 1000)
+
+   Metadata options
+     --title title
+            Set the track title comment field to title
+
+     --artist artist
+            Set the artist comment field to artist.  This may be used multiple times to  list  con-
+            tributing artists individually.  Note that some playback software does not display mul-
+            tiple artists gracefully.
+
+     --album album
+            Set the album or collection title field to album
+
+     --tracknumber N
+            Set the track number comment field to N
+
+     --date YYYY-MM-DD
+            Set the date comment field to YYYY-MM-DD.  This may be shortened to YYYY-MM or YYYY.
+
+     --genre genre
+            Set  the  genre comment field to genre.  This option may be specified multiple times to
+            tag a track with multiple overlapping genres.
+
+     --comment tag=value
+            Add an extra comment.  This may be used multiple times.  The argument should be in  the
+            form  "tag=value".   See  the  vorbis-comment  specification  for well known tag names:
+            https://www.xiph.org/vorbis/doc/v-comment.html
+
+     --picture filename|specification
+            Attach album art for the track.
+
+            Either a filename for the artwork or a more complete specification form  can  be  used.
+            The  picture is added to a METADATA_BLOCK_PICTURE comment field similar to what is used
+            in FLAC.  The specification is a string whose parts are separated by |  (pipe)  charac-
+            ters.  Some parts may be left empty to invoke default values.  Passing a plain filename
+            is just shorthand for the "||||filename" specification.
+
+            The    format    of    specification    is   [type]|[media-type]|[description]|[widthx-
+            heightxdepth[/colors]]|filename
+
+            type is an optional number describing the nature of the picture.   Defined  values  are
+            from one of:
+
+              0: Other
+              1: 32x32 pixel 'file icon' (PNG only)
+              2: Other file icon
+              3: Cover (front)
+              4: Cover (back)
+              5: Leaflet page
+              6: Media (e.g., label side of a CD)
+              7: Lead artist/lead performer/soloist
+              8: Artist/performer
+              9: Conductor
+             10: Band/Orchestra
+             11: Composer
+             12: Lyricist/text writer
+             13: Recording location
+             14: During recording
+             15: During performance
+             16: Movie/video screen capture
+             17: A bright colored fish
+             18: Illustration
+             19: Band/artist logotype
+             20: Publisher/studio logotype
+
+            The default is 3 (front cover).  More than one --picture option can be specified to at-
+            tach multiple pictures.  There may only be one picture each of type 1 and 2 in a file.
+
+            media-type is optional and is now ignored.
+
+            description is optional. The default is an empty string.
+
+            The next part specifies the resolution and color information, but is now ignored.
+
+            filename is the path to the picture file to be imported.
+
+     --padding n
+            Reserve  n  extra  bytes  for metadata tags. This can make later tag editing more effi-
+            cient. Defaults to 512.
+
+     --discard-comments
+            Don't propagate metadata tags from the input file.
+
+     --discard-pictures
+            Don't propagate pictures or art from the input file.
+
+   Input options
+     --raw  Interpret input as raw PCM data without headers
+
+     --raw-bits N
+            Set bits/sample for raw input (default: 16)
+
+     --raw-rate N
+            Set sampling rate for raw input (default: 48000)
+
+     --raw-chan N
+            Set number of channels for raw input (default: 2)
+
+     --raw-endianness [0/1]
+            Set the endianness for raw input: 1 for big endian, 0 for little (default: 0)
+
+     --ignorelength
+            Ignore the data length in Wave headers. Opusenc automatically ignores the  length  when
+            its implausible (very small or very large) but some STDIN usage may still need this op-
+            tion to avoid truncation.
+
+   Diagnostic options
+     --serial n
+            Force  use  of a specific stream serial number, rather than one that is randomly gener-
+            ated.  This is used to make the encoder deterministic for testing and is not  generally
+            recommended.
+
+     --save-range file
+            Save check values for every frame to a file
+
+     --set-ctl-int x=y
+            Pass  the encoder control x with value y (advanced).  Preface with s: to direct the ctl
+            to multistream s
+            This may be used multiple times
+
+EXAMPLES
+     Simplest usage. Take input as input.wav and produce output as output.opus:
+            opusenc input.wav output.opus
+
+     Produce a very high quality encode with a target rate of 160 kbit/s:
+            opusenc --bitrate 160 input.wav output.opus
+
+     Record and send a live stream to an Icecast HTTP streaming server using oggfwd:
+            arecord -c 2 -r 48000 -twav - | opusenc  --bitrate  96  -   -  |  oggfwd  icecast.some-
+            where.org 8000 password /stream.opus
+
+NOTES
+     While  it is possible to use opusenc for low latency streaming (e.g. with --max-delay set to 0
+     and netcat instead of Icecast) it's not really designed for this, and the  Ogg  container  and
+     TCP  transport aren't the best tools for that application. Shell pipelines themselves will of-
+     ten have high buffering. The ability to set framesizes as low as 2.5 ms in opusenc mostly  ex-
+     ists to try out the quality of the format with low latency settings, but not really for actual
+     low latency usage.
+     Interactive usage should use UDP/RTP directly.
+
+AUTHORS
+     Gregory Maxwell <greg@xiph.org>
+
+SEE ALSO
+     opusdec(1), opusinfo(1), oggfwd(1)
+
+Xiph.Org Foundation                          2012-08-31                                  opusenc(1)
+opusdec(1)                                   opus-tools                                  opusdec(1)
+
+NAME
+     opusdec - decode audio in Opus format to Wave or raw PCM
+
+SYNOPSIS
+     opusdec  [  -hV ] [ --quiet ] [ --rate Hz ] [ --force-stereo ] [ --gain dB ] [ --no-dither ] [
+     --float ] [ --force-wav ] [ --packet-loss pct ] [ --save-range file ] input.opus [  output.wav
+     ]
+
+DESCRIPTION
+     opusdec decodes Opus URLs or files to uncompressed Wave or raw PCM.
+
+     In URLs, the file , http , and https schemes are supported unless HTTP support was disabled at
+     build time.
+
+     If  the  input file is specified as - , then opusdec will read from stdin. Likewise, an output
+     filename of - will cause output to be to stdout.
+
+     If no output is specified opusdec will attempt to play the audio in realtime  if  it  supports
+     audio playback on your system.
+
+OPTIONS
+     -h, --help
+            Show help message
+
+     -V, --version
+            Show version information
+
+     --quietSuppresses program output
+
+     --rate n
+            Force decoding at sampling rate n Hz
+
+     --force-stereo
+            Force decoding to stereo
+
+     --gain n
+            Adjust the output volume n dB, negative values make the signal quieter
+
+     --no-dither
+            Do not dither 16-bit output
+
+     --floatOutput 32-bit floating-point samples instead of 16-bit integer samples
+
+     --force-wav
+            Force including a Wave header on output (e.g. for non-wav extensions and stdout)
+
+     --packet-loss n
+            Simulate n % random Opus packet loss
+
+     --save-range file
+            Save check values for every frame to a file
+
+EXAMPLES
+     Decode a file input.opus to output.wav
+            opusdec input.opus output.wav
+
+     Play a file input.opus
+            opusdec input.opus
+
+     Re-encode a high bitrate Opus file to a lower rate
+            opusdec --force-wav input.opus - | opusenc --bitrate 64 - output.opus
+
+     Play an http stream http://icecast.somwhere.org:8000/stream.opus on a system with pulseaudio
+     (press ctrl-c to quit)
+            padsp opusdec http://icecast.somwhere.org:8000/stream.opus
+
+AUTHORS
+     Jean-Marc Valin <jmvalin@jmvalin.ca>
+     Gregory Maxwell <greg@xiph.org>
+
+BUGS
+     Opusdec  does  not currently reject all invalid files which it should reject.  It also doesn't
+     provide very helpful output for the corrupted files it does reject. Use opusinfo(1) for  some-
+     what better diagnostics.
+
+SEE ALSO
+     opusenc(1), opusinfo(1)
+
+Xiph.Org Foundation                          2012-08-31                                  opusdec(1)
+opusinfo(1)                                  opus-tools                                 opusinfo(1)
+
+NAME
+     opusinfo - gives information about Opus files and does extensive validity checking
+
+SYNOPSIS
+     opusinfo [ -q | -v ] [ -h ] [ -V ] file1.opus ...  fileN.opus
+
+DESCRIPTION
+     opusinfo  reads one or more Opus files and prints information about stream contents (including
+     chained and/or multiplexed streams) to standard output. It will detect  (but  not  correct)  a
+     wide range of common defects, with many additional checks specifically for Opus streams.
+
+     For  all stream types opusinfo will print the filename being processed, the stream serial num-
+     bers, and various common error conditions.
+
+     For Opus streams, information including the version used for encoding, number of channels  and
+     other header information, the bitrate and playback length, the contents of the comment header,
+     and general statistics about the stream are printed.
+
+     Opusinfo is a fork of ogginfo(1) with the non-opus parts largely removed.
+
+OPTIONS
+     -h     Show a help and usage message.
+
+     -q     Quiet  mode.  This  may  be specified multiple times. Doing so once will remove the de-
+            tailed informative messages; twice will remove warnings as well.
+
+     -v     Verbose mode. At the current time, this does not do anything.
+
+     -V     Show program version info and exit.
+
+NOTES
+     There are many kinds of errored, invalid, non-normative, or otherwise unwise stream  construc-
+     tions  which opusinfo will not produce warnings on. Passing opusinfo with flying colors is not
+     certification of the correctness of a stream. Future versions may  detect  more  error  condi-
+     tions.
+
+AUTHORS
+     Michael Smith <msmith@xiph.org>
+     Gregory Maxwell <greg@xiph.org>
+
+SEE ALSO
+     opusdec(1), opusenc(1)
+
+Xiph.Org Foundation                          2012-08-31                                 opusinfo(1)

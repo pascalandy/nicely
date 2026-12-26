@@ -1,0 +1,33 @@
+$ opusdec --version
+opusdec opus-tools 0.2 (using libopus 1.6.1)
+Copyright (C) 2008-2018 Xiph.Org Foundation
+
+$ opusdec --help
+Usage: opusdec [options] input [output]
+
+Decode audio in Opus format to Wave or raw PCM
+
+input can be:
+  file:filename.opus   Opus URL
+  filename.opus        Opus file
+  -                    stdin
+
+output can be:
+  filename.wav         Wave file
+  filename.*           Raw PCM file (any extension other than .wav)
+  -                    stdout (raw; unless --force-wav)
+  (default)            Play audio
+
+Options:
+ -h, --help            Show this help
+ -V, --version         Show version information
+ --quiet               Suppress program output
+ --rate n              Force decoding at sampling rate n Hz
+ --force-stereo        Force decoding to stereo
+ --gain n              Adjust output volume n dB (negative is quieter)
+ --no-dither           Do not dither 16-bit output
+ --float               Output 32-bit floating-point samples
+ --force-wav           Force Wave header on output
+ --packet-loss n       Simulate n % random packet loss
+ --save-range file     Save check values for every frame to a file
+

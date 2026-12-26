@@ -1,0 +1,401 @@
+# English catalog for ncly opustools.
+
+["opustools.summary"]
+description = "Summary of the opustools provider"
+other = "Make, decode, and check Opus audio files"
+
+["opustools.encode"]
+description = "Summary of opustools encode"
+other = "Encode a WAV, AIFF, FLAC, or raw audio file as Opus"
+
+["opustools.decode"]
+description = "Summary of opustools decode"
+other = "Decode an Opus file to WAV or raw samples"
+
+["opustools.info"]
+description = "Summary of opustools info"
+other = "Describe an Opus file, show its tags, and check it for damage"
+
+["opustools.arg.encode.input"]
+description = "Summary of the input argument of encode"
+other = "WAV, AIFF, FLAC, Ogg FLAC, or raw PCM file"
+
+["opustools.arg.encode.output"]
+description = "Summary of the output argument of encode"
+other = "Path of the Opus file to write"
+
+["opustools.arg.decode.input"]
+description = "Summary of the input argument of decode"
+other = "Opus file"
+
+["opustools.arg.decode.output"]
+description = "Summary of the output argument of decode"
+other = "Path of the WAV or raw file to write"
+
+["opustools.arg.info.input"]
+description = "Summary of the input argument of info"
+other = "Opus file"
+
+["opustools.flag.bitrate"]
+description = "Summary of --bitrate"
+other = "Target bitrate in kbit/s, from 6 to 256 for each channel. The default depends on the channels and the sample rate, and is 96 for stereo music"
+
+["opustools.flag.rate-mode"]
+description = "Summary of --rate-mode"
+other = "vbr varies the bitrate freely, cvbr within limits, and cbr gives each packet the same size"
+
+["opustools.flag.signal"]
+description = "Summary of --signal"
+other = "Tune a low bitrate for music or speech, instead of the automatic choice"
+
+["opustools.flag.complexity"]
+description = "Summary of --complexity"
+other = "Effort of the encoder, from 0 (fast) to 10 (best)"
+
+["opustools.flag.frame-size"]
+description = "Summary of --frame-size"
+other = "Longest frame in milliseconds. A short frame gives less delay and lower quality"
+
+["opustools.flag.expect-loss"]
+description = "Summary of --expect-loss"
+other = "Packet loss to prepare for, in percent"
+
+["opustools.flag.downmix"]
+description = "Summary of --downmix"
+other = "Mix the channels down to mono or stereo"
+
+["opustools.flag.no-phase-inversion"]
+description = "Summary of --no-phase-inversion"
+other = "Keep stereo sound safe for a later mix to mono"
+
+["opustools.flag.max-delay"]
+description = "Summary of --max-delay"
+other = "Most sound in one page of the file, in milliseconds from 0 to 1000"
+
+["opustools.flag.title"]
+description = "Summary of --title"
+other = "Title of the track"
+
+["opustools.flag.artist"]
+description = "Summary of --artist"
+other = "Artist. Repeat the flag for several artists"
+
+["opustools.flag.album"]
+description = "Summary of --album"
+other = "Album or collection"
+
+["opustools.flag.track-number"]
+description = "Summary of --track-number"
+other = "Track number, such as 3 or 3/12"
+
+["opustools.flag.genre"]
+description = "Summary of --genre"
+other = "Genre. Repeat the flag for several genres"
+
+["opustools.flag.date"]
+description = "Summary of --date"
+other = "Date of the track, as YYYY, YYYY-MM, or YYYY-MM-DD"
+
+["opustools.flag.comment"]
+description = "Summary of --comment"
+other = "Another tag, as NAME=value. Repeat the flag for several tags"
+
+["opustools.flag.picture"]
+description = "Summary of --picture"
+other = "JPEG, PNG, or GIF file for the front cover, or TYPE||DESCRIPTION||PATH for another type. Repeat the flag for several pictures"
+
+["opustools.flag.padding"]
+description = "Summary of --padding"
+other = "Bytes to leave free for later tags"
+
+["opustools.flag.discard-comments"]
+description = "Summary of --discard-comments"
+other = "Leave out the tags and pictures of a FLAC input"
+
+["opustools.flag.discard-pictures"]
+description = "Summary of --discard-pictures"
+other = "Leave out the pictures of a FLAC input"
+
+["opustools.flag.raw"]
+description = "Summary of --raw"
+other = "Read the input as PCM samples without a header"
+
+["opustools.flag.raw-bits"]
+description = "Summary of --raw-bits"
+other = "Bits of each raw sample"
+
+["opustools.flag.raw-rate"]
+description = "Summary of --raw-rate"
+other = "Sample rate of the raw input"
+
+["opustools.flag.raw-channels"]
+description = "Summary of --raw-channels"
+other = "Channels of the raw input"
+
+["opustools.flag.raw-big-endian"]
+description = "Summary of --raw-big-endian"
+other = "Read raw samples with the high byte first"
+
+["opustools.flag.ignore-length"]
+description = "Summary of --ignore-length"
+other = "Read a WAV file to its end, whatever length its header gives"
+
+["opustools.flag.serial"]
+description = "Summary of --serial"
+other = "Serial number of the stream, from 0 to 2147483647, so that two runs give the same file. It is random by default"
+
+["opustools.flag.save-range"]
+description = "Summary of --save-range"
+other = "Also write the check values of each packet to this text file, to compare an encoder with a decoder"
+
+["opustools.flag.force"]
+description = "Summary of --force"
+other = "Replace existing outputs"
+
+["opustools.flag.format"]
+description = "Summary of --format"
+other = "wav, or raw for little-endian samples without a header"
+
+["opustools.flag.rate"]
+description = "Summary of --rate"
+other = "Sample rate of the result, from 8000 to 192000. The default is the rate of the original sound"
+
+["opustools.flag.stereo"]
+description = "Summary of --stereo"
+other = "Give the result two channels"
+
+["opustools.flag.gain"]
+description = "Summary of --gain"
+other = "Decibels to add to the volume, from -128 to 127. A negative number makes the sound quieter"
+
+["opustools.flag.no-dither"]
+description = "Summary of --no-dither"
+other = "Round 16-bit samples without added noise"
+
+["opustools.flag.float"]
+description = "Summary of --float"
+other = "Write 32-bit floating-point samples"
+
+["opustools.flag.packet-loss"]
+description = "Summary of --packet-loss"
+other = "Percent of the packets to drop, to hear how the sound survives"
+
+["opustools.error.input"]
+description = "An audio file cannot be read whole. Path is the quoted path"
+other = "{{.Path}} cannot be read whole"
+
+["opustools.error.format"]
+description = "A file has another format. Path is the quoted path"
+other = "The format of {{.Path}} is not supported"
+
+["opustools.error.picture"]
+description = "A picture for --picture was refused. Path is the quoted path"
+other = "{{.Path}} cannot be attached as a picture"
+
+["opustools.error.conflict"]
+description = "Another program changed an output. Path is the quoted path"
+other = "{{.Path}} changed while the command ran"
+
+["opustools.error.usage"]
+description = "An argument was refused. Detail says which one"
+other = "Invalid value: {{.Detail}}"
+
+["opustools.error.runtime"]
+description = "A program of opus-tools failed in an unknown way"
+other = "opus-tools failed, or wrote a file that does not match the request"
+
+["opustools.hint.runtime"]
+description = "Hint after an error"
+other = "Check that opus-tools 0.2 or newer works and that the disk has free space, then try again"
+
+["opustools.hint.file.damaged"]
+description = "Hint after an error"
+other = "The file is damaged. Get a new copy of it"
+
+["opustools.hint.file.cut"]
+description = "Hint after an error"
+other = "The file ends too early. Get a whole copy of it, or for a WAV file with a wrong length, use --ignore-length"
+
+["opustools.hint.file.empty"]
+description = "Hint after an error"
+other = "The file holds no sound. Choose another file"
+
+["opustools.hint.file.not_finite"]
+description = "Hint after an error"
+other = "The file holds samples that are not numbers. Export it again from the program that made it"
+
+["opustools.hint.file.encode"]
+description = "Hint after an error"
+other = "Give a WAV file with 8, 16, or 24 bits or 32-bit floats, an AIFF file with 8 or 16 bits, or a FLAC file. For samples without a header, use --raw. Convert other formats first, for example with ncly ffmpeg"
+
+["opustools.hint.file.decode"]
+description = "Hint after an error"
+other = "Give an Ogg Opus file with 1 to 8 channels and no other stream, such as a video"
+
+["opustools.hint.file.picture"]
+description = "Hint after an error"
+other = "Give a readable JPEG, PNG, or GIF file"
+
+["opustools.hint.file.icon"]
+description = "Hint after an error"
+other = "A picture of type 1 must be a PNG image of 32 by 32 pixels"
+
+["opustools.hint.file.conflict"]
+description = "Hint after an error"
+other = "Look at the file, then run the command again"
+
+["opustools.hint.input"]
+description = "Hint after an error"
+other = "Give the path of a readable file, not a folder"
+
+["opustools.hint.output"]
+description = "Hint after an error"
+other = "Give another path in an existing folder, never the path of an input"
+
+["opustools.hint.range_path"]
+description = "Hint after an error"
+other = "Give --save-range a path of its own"
+
+["opustools.hint.bitrate"]
+description = "Hint after an error"
+other = "Give 6 to 256 kbit/s for each channel of the result"
+
+["opustools.hint.complexity"]
+description = "Hint after an error"
+other = "Give a whole number from 0 to 10"
+
+["opustools.hint.expect_loss"]
+description = "Hint after an error"
+other = "Give a whole number from 0 to 100"
+
+["opustools.hint.padding"]
+description = "Hint after an error"
+other = "Give a whole number from 0 to 16777216"
+
+["opustools.hint.serial"]
+description = "Hint after an error"
+other = "Give a whole number from 0 to 2147483647"
+
+["opustools.hint.max_delay"]
+description = "Hint after an error"
+other = "Give a number from 0 to 1000"
+
+["opustools.hint.rate_mode"]
+description = "Hint after an error"
+other = "Give vbr, cvbr, or cbr"
+
+["opustools.hint.signal"]
+description = "Hint after an error"
+other = "Give music or speech"
+
+["opustools.hint.downmix"]
+description = "Hint after an error"
+other = "Give mono or stereo. More than 8 channels can only become mono"
+
+["opustools.hint.frame_size"]
+description = "Hint after an error"
+other = "Give 2.5, 5, 10, 20, 40, or 60"
+
+["opustools.hint.comment"]
+description = "Hint after an error"
+other = "Give NAME=value, with a name in plain letters"
+
+["opustools.hint.track_number"]
+description = "Hint after an error"
+other = "Give a number, such as 3 or 3/12"
+
+["opustools.hint.date"]
+description = "Hint after an error"
+other = "Give YYYY, YYYY-MM, or YYYY-MM-DD"
+
+["opustools.hint.picture"]
+description = "Hint after an error"
+other = "Give a path, or [TYPE]|[MEDIA-TYPE]|[DESCRIPTION]|[SIZE]|PATH with a type from 0 to 20"
+
+["opustools.hint.raw"]
+description = "Hint after an error"
+other = "Add --raw, or leave out the other --raw options"
+
+["opustools.hint.raw_bits"]
+description = "Hint after an error"
+other = "Give 8, 16, or 24"
+
+["opustools.hint.raw_rate"]
+description = "Hint after an error"
+other = "Give a whole number from 100 to 768000"
+
+["opustools.hint.raw_channels"]
+description = "Hint after an error"
+other = "Give a whole number from 1 to 255"
+
+["opustools.hint.raw_big_endian"]
+description = "Hint after an error"
+other = "Leave out --raw-big-endian, or give samples of 16 bits"
+
+["opustools.hint.raw_layout"]
+description = "Hint after an error"
+other = "Give the real --raw-bits and --raw-channels of the file"
+
+["opustools.hint.ignore_length"]
+description = "Hint after an error"
+other = "Leave out --ignore-length"
+
+["opustools.hint.rate"]
+description = "Hint after an error"
+other = "Give a whole number from 8000 to 192000"
+
+["opustools.hint.gain"]
+description = "Hint after an error"
+other = "Give a number from -128 to 127"
+
+["opustools.hint.packet_loss"]
+description = "Hint after an error"
+other = "Give a number from 0 to 100"
+
+["opustools.hint.format"]
+description = "Hint after an error"
+other = "Give wav, or raw with a name that does not end with .wav"
+
+["opustools.hint.wav_size"]
+description = "Hint after an error"
+other = "Use --format raw, a lower --rate, or 16-bit samples"
+
+["opustools.text.encoded"]
+description = "Result of encode. Output is the quoted path, Size the size, Seconds the length"
+other = "Wrote {{.Output}} ({{.Size}}): {{.Seconds}} s, channels {{.Channels}}, {{.Bitrate}} kbit/s."
+
+["opustools.text.encode_plan"]
+description = "Dry run of encode. Output is the quoted path, Size the size, Seconds the length"
+other = "Would write {{.Output}} ({{.Size}}): {{.Seconds}} s, channels {{.Channels}}, {{.Bitrate}} kbit/s."
+
+["opustools.text.downmixed"]
+description = "Line after encode when the result has fewer channels"
+other = "Mixed {{.From}} channels down to {{.To}}."
+
+["opustools.text.decoded"]
+description = "Result of decode. Output is the quoted path, Size the size, Seconds the length"
+other = "Wrote {{.Output}} ({{.Size}}): {{.Seconds}} s, channels {{.Channels}}, {{.Rate}} Hz."
+
+["opustools.text.decode_plan"]
+description = "Dry run of decode. Output is the quoted path, Size the size, Seconds the length"
+other = "Would write {{.Output}} ({{.Size}}): {{.Seconds}} s, channels {{.Channels}}, {{.Rate}} Hz."
+
+["opustools.text.valid"]
+description = "First line of info for a file without a problem"
+other = "{{.Input}}: no problem found."
+
+["opustools.text.problems"]
+description = "First line of info for a file with problems"
+other = "{{.Input}}: warnings {{.Warnings}}, errors {{.Errors}}."
+
+["opustools.text.stream"]
+description = "Line of info for one stream"
+other = "Stream {{.Number}}: {{.Seconds}} s, channels {{.Channels}}, {{.Bitrate}} kbit/s."
+
+["opustools.text.empty"]
+description = "Line of info for a stream without sound"
+other = "Stream {{.Number}}: no sound."
+
+["opustools.text.tag"]
+description = "Line of info for one tag"
+other = "  {{.Name}}: {{.Value}}"

@@ -1,0 +1,17 @@
+New logical stream (#1, serial: 00000007): type opus
+Encoded with libopus 1.6.1, libopusenc 0.3
+User comments section follows...
+	ENCODER=opusenc from opus-tools 0.2
+	title=Tone
+	ENCODER_OPTIONS=--serial 7 --padding 0
+Opus stream 1:
+	Pre-skip: 312
+	Playback gain: 0 dB
+	Channels: 1
+	Original sample rate: 8000 Hz
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    120.0ms (max),  120.0ms (avg),  120.0ms (min)
+	Total data length: 901 bytes (overhead: 27.5%)
+	Playback length: 0m:00.100s
+	Average bitrate: 72.08 kbit/s, w/o overhead: 52.24 kbit/s
+Logical stream 1 ended

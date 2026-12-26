@@ -1,0 +1,167 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "67a64c112f0dde4204c56d644db10de92bd98a9e4397acacfc549402d6d3f434"
+
+[[jobs]]
+id = "encode"
+source = "opusenc"
+flags = []
+class = "command"
+command = "opustools encode"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "encode-raw"
+source = "opusenc"
+flags = ["--raw"]
+class = "command"
+command = "opustools encode"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "opusenc-show-help"
+source = "opusenc"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusenc-show-version"
+source = "opusenc"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusenc-show-picture-help"
+source = "opusenc"
+flags = ["--help-picture"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "encode-from-stdin"
+source = "opusenc -"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "encode-to-stdout"
+source = "opusenc input -"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-wav"
+source = "opusdec"
+flags = []
+class = "command"
+command = "opustools decode"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "decode-raw"
+source = "opusdec input output.raw"
+flags = []
+class = "command"
+command = "opustools decode"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "play"
+source = "opusdec input"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "decode-file-url"
+source = "opusdec file:"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-from-stdin"
+source = "opusdec -"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "decode-to-stdout"
+source = "opusdec input -"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "opusdec-show-help"
+source = "opusdec"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusdec-show-version"
+source = "opusdec"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "inspect"
+source = "opusinfo"
+flags = []
+class = "command"
+command = "opustools info"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "inspect-several-files"
+source = "opusinfo file1 fileN"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "inspect-quiet"
+source = "opusinfo"
+flags = ["-q"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "opusinfo-show-help"
+source = "opusinfo"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "opusinfo-show-version"
+source = "opusinfo"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "decode-http-url"
+source = "opusdec http://"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

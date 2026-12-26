@@ -1,0 +1,983 @@
+Calls and answers of opus-tools 0.2 with libopus 1.6.1, on files made for this record. LC_ALL is C.
+## encode, bad input
+$ opusenc --serial 1 --quiet cut.wav b.opus
+exit 0
+	Playback length: 0m:00.559s
+size 3661
+$ opusenc --serial 1 --quiet zero.wav b.opus
+exit 0
+	Playback length: 0m:01.000s
+size 5713
+$ opusenc --serial 1 --quiet long.wav b.opus
+exit 0
+	Playback length: 0m:01.000s
+size 5713
+$ opusenc --serial 1 --quiet short.wav b.opus
+exit 0
+	Playback length: 0m:00.500s
+size 3386
+$ opusenc --serial 1 --quiet empty.wav b.opus
+exit 0
+	Playback length: 0m:00.000s
+size 872
+$ opusenc --serial 1 --quiet pcm32.wav b.opus
+ERROR: Unsupported WAV sample size.
+Must be 8, 16, or 24 bit PCM or 32 bit floating point PCM.
+Error: unsupported input file: pcm32.wav
+exit 1
+$ opusenc --serial 1 --quiet adpcm.wav b.opus
+ERROR: Unsupported WAV file type.
+Must be standard PCM or type 3 floating point PCM.
+Error: unsupported input file: adpcm.wav
+exit 1
+$ opusenc --serial 1 --quiet text.wav b.opus
+Error: unsupported input file: text.wav
+exit 1
+$ opusenc --serial 1 --quiet nothing b.opus
+Error: unsupported input file: nothing
+exit 1
+$ opusenc --serial 1 --quiet nan.wav b.opus
+exit 0
+	Playback length: 0m:01.000s
+size 1099
+$ opusenc --serial 1 --quiet cut.aiff b.opus
+exit 0
+	Playback length: 0m:00.559s
+size 3663
+$ opusenc --serial 1 --quiet cut.flac b.opus
+exit 0
+	Playback length: 0m:00.256s
+size 5986
+$ opusenc --serial 1 --quiet bad.flac b.opus
+exit 0
+	Playback length: 0m:00.414s
+size 8847
+$ opusenc --serial 1 --quiet cut.oga b.opus
+exit 0
+	Playback length: 0m:00.000s
+size 872
+$ opusenc --serial 1 --quiet none.wav b.opus
+none.wav: No such file or directory
+exit 1
+$ opusenc --serial 1 --quiet . b.opus
+Error: unsupported input file: .
+exit 1
+## encode parameters
+$ opusenc --serial 7  stereo.wav p.opus
+exit 0
+bytes 9799
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9799 bytes (overhead: 9.39%)
+	Playback length: 0m:00.500s
+	Average bitrate: 156.8 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --bitrate 48 stereo.wav p.opus
+exit 0
+bytes 5294
+	ENCODER_OPTIONS=--serial 7 --bitrate 48
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 5294 bytes (overhead: 16.9%)
+	Playback length: 0m:00.500s
+	Average bitrate: 84.7 kbit/s, w/o overhead: 70.4 kbit/s
+$ opusenc --serial 7 --bitrate 48 --cvbr stereo.wav p.opus
+exit 0
+bytes 4160
+	ENCODER_OPTIONS=--serial 7 --bitrate 48 --cvbr
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 4160 bytes (overhead: 21.5%)
+	Playback length: 0m:00.500s
+	Average bitrate: 66.56 kbit/s, w/o overhead: 52.26 kbit/s
+$ opusenc --serial 7 --bitrate 48 --hard-cbr stereo.wav p.opus
+exit 0
+bytes 4014
+	ENCODER_OPTIONS=--serial 7 --bitrate 48 --hard-cbr
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 4014 bytes (overhead: 22.3%)
+	Playback length: 0m:00.500s
+	Average bitrate: 64.22 kbit/s, w/o overhead: 49.92 kbit/s (hard-CBR)
+$ opusenc --serial 7 --comp 0 stereo.wav p.opus
+exit 0
+bytes 7493
+	ENCODER_OPTIONS=--serial 7 --comp 0
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 7493 bytes (overhead: 12.1%)
+	Playback length: 0m:00.500s
+	Average bitrate: 119.9 kbit/s, w/o overhead: 105.4 kbit/s
+$ opusenc --serial 7 --framesize 60 stereo.wav p.opus
+exit 0
+bytes 7125
+	ENCODER_OPTIONS=--serial 7 --framesize 60
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   60.0ms (max),   57.8ms (avg),   40.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 7125 bytes (overhead: 12.5%)
+	Playback length: 0m:00.500s
+	Average bitrate: 114 kbit/s, w/o overhead: 99.7 kbit/s
+$ opusenc --serial 7 --framesize 2.5 stereo.wav p.opus
+exit 0
+bytes 9973
+	ENCODER_OPTIONS=--serial 7 --framesize 2.5
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:    2.5ms (max),    2.5ms (avg),    2.5ms (min)
+	Page duration:    507.5ms (max),  507.5ms (avg),  507.5ms (min)
+	Total data length: 9973 bytes (overhead: 10.7%)
+	Playback length: 0m:00.500s
+	Average bitrate: 159.6 kbit/s, w/o overhead: 142.4 kbit/s
+$ opusenc --serial 7 --expect-loss 50 stereo.wav p.opus
+exit 0
+bytes 9868
+	ENCODER_OPTIONS=--serial 7 --expect-loss 50
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9868 bytes (overhead: 9.32%)
+	Playback length: 0m:00.500s
+	Average bitrate: 157.9 kbit/s, w/o overhead: 143.2 kbit/s
+$ opusenc --serial 7 --downmix-mono stereo.wav p.opus
+exit 0
+bytes 5816
+	ENCODER_OPTIONS=--serial 7 --downmix-mono
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 5816 bytes (overhead: 15.4%)
+	Playback length: 0m:00.500s
+	Average bitrate: 93.06 kbit/s, w/o overhead: 78.72 kbit/s
+$ opusenc --serial 7 --max-delay 0 stereo.wav p.opus
+exit 0
+bytes 9799
+	ENCODER_OPTIONS=--serial 7 --max-delay 0
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9799 bytes (overhead: 9.39%)
+	Playback length: 0m:00.500s
+	Average bitrate: 156.8 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --max-delay 100 stereo.wav p.opus
+exit 0
+bytes 9934
+	ENCODER_OPTIONS=--serial 7 --max-delay 100
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    100.0ms (max),   86.7ms (avg),   20.0ms (min)
+	Total data length: 9934 bytes (overhead: 10.6%)
+	Playback length: 0m:00.500s
+	Average bitrate: 158.9 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --padding 0 stereo.wav p.opus
+exit 0
+bytes 9159
+	ENCODER_OPTIONS=--serial 7 --padding 0
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9159 bytes (overhead: 3.06%)
+	Playback length: 0m:00.500s
+	Average bitrate: 146.5 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --padding 5000 stereo.wav p.opus
+exit 0
+bytes 14407
+	ENCODER_OPTIONS=--serial 7 --padding 5000
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 14407 bytes (overhead: 38.4%)
+	Playback length: 0m:00.500s
+	Average bitrate: 230.5 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --bitrate 32 anti.wav p.opus
+exit 0
+bytes 3596
+	ENCODER_OPTIONS=--serial 7 --bitrate 32
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 3596 bytes (overhead: 24.9%)
+	Playback length: 0m:00.500s
+	Average bitrate: 57.54 kbit/s, w/o overhead: 43.23 kbit/s
+$ opusenc --serial 7 --bitrate 32 --no-phase-inv anti.wav p.opus
+exit 0
+bytes 3599
+	ENCODER_OPTIONS=--serial 7 --bitrate 32 --no-phase-inv
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 3599 bytes (overhead: 24.8%)
+	Playback length: 0m:00.500s
+	Average bitrate: 57.58 kbit/s, w/o overhead: 43.28 kbit/s
+$ opusenc --serial 7 --downmix-stereo six.wav p.opus
+exit 0
+bytes 6192
+	ENCODER_OPTIONS=--serial 7 --downmix-stereo
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    220.0ms (max),  220.0ms (avg),  220.0ms (min)
+	Total data length: 6192 bytes (overhead: 14.4%)
+	Playback length: 0m:00.200s
+	Average bitrate: 247.7 kbit/s, w/o overhead: 212.1 kbit/s
+$ opusenc --serial 7 --bitrate 60 six.wav p.opus
+exit 0
+bytes 4206
+	ENCODER_OPTIONS=--serial 7 --bitrate 60
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    220.0ms (max),  220.0ms (avg),  220.0ms (min)
+	Total data length: 4206 bytes (overhead: 21.2%)
+	Playback length: 0m:00.200s
+	Average bitrate: 168.2 kbit/s, w/o overhead: 132.6 kbit/s
+$ opusenc --serial 7 --bitrate 12 --music tone.wav p.opus
+exit 0
+bytes 2704
+	ENCODER_OPTIONS=--serial 7 --bitrate 12 --music
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 2704 bytes (overhead: 35%)
+	Playback length: 0m:01.000s
+	Average bitrate: 21.63 kbit/s, w/o overhead: 14.06 kbit/s
+$ opusenc --serial 7 --bitrate 12 --speech tone.wav p.opus
+exit 0
+bytes 2944
+	ENCODER_OPTIONS=--serial 7 --bitrate 12 --speech
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 2944 bytes (overhead: 32.1%)
+	Playback length: 0m:01.000s
+	Average bitrate: 23.55 kbit/s, w/o overhead: 15.98 kbit/s
+$ opusenc --serial 7 --bitrate 12 --speech --expect-loss 50 tone.wav p.opus
+exit 0
+bytes 2972
+	ENCODER_OPTIONS=--serial 7 --bitrate 12 --speech --expect-loss 50
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 2972 bytes (overhead: 31.8%)
+	Playback length: 0m:01.000s
+	Average bitrate: 23.78 kbit/s, w/o overhead: 16.21 kbit/s
+$ opusenc --serial 7 --bitrate 12 --speech --expect-loss 0 tone.wav p.opus
+exit 0
+bytes 2944
+	ENCODER_OPTIONS=--serial 7 --bitrate 12 --speech --expect-loss 0
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 2944 bytes (overhead: 32.1%)
+	Playback length: 0m:01.000s
+	Average bitrate: 23.55 kbit/s, w/o overhead: 15.98 kbit/s
+$ opusenc --serial 7 --title T --artist A --artist B --album L --tracknumber 3 --genre G --date 2026-01-02 --comment X=y --picture cover.png tone.wav p.opus
+exit 0
+bytes 5969
+	title=T
+	artist=A
+	artist=B
+	album=L
+	tracknumber=3
+	genre=G
+	date=2026-01-02
+	X=y
+	METADATA_BLOCK_PICTURE=3|image/png||4x4x24|<71 bytes of image data>
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5969 bytes (overhead: 20.1%)
+	Playback length: 0m:01.000s
+	Average bitrate: 47.75 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --picture 4||back|/|cover.png tone.wav p.opus
+exit 0
+bytes 5969
+	METADATA_BLOCK_PICTURE=4|image/png|back|4x4x24|<71 bytes of image data>
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5969 bytes (overhead: 20.1%)
+	Playback length: 0m:01.000s
+	Average bitrate: 47.75 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --picture cover.txt tone.wav p.opus
+Error: invalid picture file: cover.txt
+exit 1
+$ opusenc --serial 7 --picture none.png tone.wav p.opus
+Error: cannot open file: none.png
+exit 1
+$ opusenc --serial 7 --comment novalue tone.wav p.opus
+Invalid comment: novalue
+Comments must be of the form name=value
+exit 1
+$ opusenc --serial 7 --comment =v tone.wav p.opus
+exit 0
+bytes 5713
+	=v
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --title  tone.wav p.opus
+exit 0
+bytes 5713
+	title=
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --discard-comments tags.flac p.opus
+exit 0
+bytes 9799
+	ENCODER_OPTIONS=--serial 7 --discard-comments
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9799 bytes (overhead: 9.39%)
+	Playback length: 0m:00.500s
+	Average bitrate: 156.8 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --discard-pictures tags.flac p.opus
+exit 0
+bytes 9799
+	ENCODER_OPTIONS=--serial 7 --discard-pictures
+	TITLE=Old
+	ARTIST=Someone
+	R128_TRACK_GAIN=-1541
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 9799 bytes (overhead: 9.39%)
+	Playback length: 0m:00.500s
+	Average bitrate: 156.8 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --title New tags.flac p.opus
+exit 0
+bytes 10055
+	title=New
+	ENCODER_OPTIONS=--serial 7
+	TITLE=Old
+	ARTIST=Someone
+	R128_TRACK_GAIN=-1541
+	METADATA_BLOCK_PICTURE=3|image/png||4x4x24|<71 bytes of image data>
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 10055 bytes (overhead: 11.7%)
+	Playback length: 0m:00.500s
+	Average bitrate: 160.9 kbit/s, w/o overhead: 142.1 kbit/s
+$ opusenc --serial 7 --raw --raw-rate 8000 --raw-chan 1 tone.pcm p.opus
+exit 0
+bytes 5713
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --raw --raw-rate 8000 --raw-chan 1 --raw-endianness 1 be.pcm p.opus
+exit 0
+bytes 5713
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --raw-bits 8 --raw-rate 8000 --raw-chan 1 tone.pcm p.opus
+exit 0
+bytes 8289
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  673.3ms (avg),   20.0ms (min)
+	Total data length: 8289 bytes (overhead: 12.3%)
+	Playback length: 0m:02.000s
+	Average bitrate: 33.16 kbit/s, w/o overhead: 29.06 kbit/s
+$ opusenc --serial 7 --raw-bits 24 --raw-endianness 1 tone.pcm p.opus
+Big endian 24 bit PCM data is not currently supported, aborting.
+exit 0
+bytes 872
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 2
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:     20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Total data length: 872 bytes (overhead: 99.7%)
+	Playback length: 0m:00.000s
+	Average bitrate: 0 kbit/s, w/o overhead: 0 kbit/s (hard-CBR)
+$ opusenc --serial 7 --ignorelength long.wav p.opus
+exit 0
+bytes 5713
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --ignorelength short.wav p.opus
+exit 0
+bytes 5713
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --bitrate 0 tone.wav p.opus
+Error: bitrate 0 bits/sec is insane
+--bitrate values from 6 to 256 kbit/s per channel are meaningful.
+exit 1
+$ opusenc --serial 7 --bitrate 5000 tone.wav p.opus
+Error: bitrate 5000000 bits/sec is insane
+Did you mistake bits for kilobits?
+--bitrate values from 6 to 256 kbit/s per channel are meaningful.
+exit 1
+$ opusenc --serial 7 --bitrate 300 tone.wav p.opus
+exit 0
+bytes 37079
+	ENCODER_OPTIONS=--serial 7 --bitrate 300
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 37079 bytes (overhead: 2.84%)
+	Playback length: 0m:01.000s
+	Average bitrate: 296.6 kbit/s, w/o overhead: 288.2 kbit/s
+$ opusenc --serial 7 --comp 11 tone.wav p.opus
+Invalid complexity: 11
+Complexity must be in the range 0 to 10.
+exit 1
+$ opusenc --serial 7 --framesize 7 tone.wav p.opus
+Invalid framesize: 7
+Value is in milliseconds and must be 2.5, 5, 10, 20, 40, or 60.
+exit 1
+$ opusenc --serial 7 --max-delay 2000 tone.wav p.opus
+Invalid max-delay: 2000
+Value is in milliseconds and must be in the range 0 to 1000.
+exit 1
+$ opusenc --serial 7 --expect-loss 101 tone.wav p.opus
+Invalid expect-loss: 101
+Expected loss is a percentage in the range 0 to 100.
+exit 1
+$ opusenc --serial 7 --padding -5 tone.wav p.opus
+Error: OPE_SET_COMMENT_PADDING failed: invalid argument
+exit 1
+$ opusenc --serial 7 --tracknumber x tone.wav p.opus
+exit 0
+bytes 5713
+	tracknumber=x
+	ENCODER_OPTIONS=--serial 7
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+$ opusenc --serial 7 --bitrate abc tone.wav p.opus
+Error: bitrate 0 bits/sec is insane
+--bitrate values from 6 to 256 kbit/s per channel are meaningful.
+exit 1
+$ opusenc --serial 7 --set-ctl-int 4010=3 tone.wav p.opus
+exit 0
+bytes 4753
+	ENCODER_OPTIONS=--serial 7 --set-ctl-int 4010=3
+	Playback gain: 0 dB
+	Channels: 1
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 4753 bytes (overhead: 19.9%)
+	Playback length: 0m:01.000s
+	Average bitrate: 38.02 kbit/s, w/o overhead: 30.46 kbit/s
+## ranges
+960, 1540, [[3, 594], MDCT, FB, S, 960, 1140028160], [[3, 569], MDCT, FB, S, 960, 12983145], [[3, 346], MDCT, FB, M, 960, 28439296], [[1, 21], MDCT, NB, M, 960, 279229440]
+960, 1332, [[3, 468], MDCT, FB, S, 960, 1213593856], [[3, 544], MDCT, FB, S, 960, 306952704], [[3, 288], MDCT, FB, M, 960, 15516672], [[1, 22], MDCT, NB, M, 960, 16147968]
+960, 1540, [[3, 594], MDCT, FB, S, 960, 1140028160], [[3, 569], MDCT, FB, S, 960, 12983145], [[3, 346], MDCT, FB, M, 960, 28439296], [[1, 21], MDCT, NB, M, 960, 279229440]
+960, 1332, [[3, 468], MDCT, FB, S, 960, 1213593856], [[3, 544], MDCT, FB, S, 960, 306952704], [[3, 288], MDCT, FB, M, 960, 15516672], [[1, 22], MDCT, NB, M, 960, 16147968]
+  11 enc.txt
+  11 dec.txt
+  22 total
+     11 960
+960, 480, [[1, 479], MDCT, FB, S, 960, 827406592]
+960, 480, [[1, 479], MDCT, FB, S, 960, 827406592]
+  26 enc.txt
+  26 dec.txt
+  52 total
+## decode
+$ opusdec t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 17122
+$ opusdec t.opus d.raw
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.raw 16000
+int16 samples 8000 peak 17122
+$ opusdec s.opus d.wav
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 5 --bitrate 48
+Decoding complete.        
+exit 0
+d.wav 96044
+int16 samples 48000 peak 17988
+$ opusdec --rate 16000 s.opus d.wav
+Decoding to 16000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 5 --bitrate 48
+Decoding complete.        
+exit 0
+d.wav 32044
+int16 samples 16000 peak 17991
+$ opusdec --rate 48000 t.opus d.wav
+Decoding to 48000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 96044
+int16 samples 48000 peak 17149
+$ opusdec --rate 1 t.opus d.wav
+Warning: Crazy input_rate 1, decoding to 48000 instead.
+Decoding to 48000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 96044
+int16 samples 48000 peak 17149
+$ opusdec --force-stereo t.opus d.wav
+Decoding to 8000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 32044
+int16 samples 16000 peak 17121
+$ opusdec --gain -6 t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+Manual gain: -6.000000 dB
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 8581
+$ opusdec --gain 20 t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+Manual gain: 20.000000 dB
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 32767
+$ opusdec --float t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 32068
+int16 samples 16000 peak 32760
+$ opusdec --float t.opus d.raw
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.raw 32000
+int16 samples 16000 peak 32760
+$ opusdec --force-wav t.opus d.x
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.x 16044
+int16 samples 8000 peak 17122
+$ opusdec f.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 8
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 2
+$ opusdec --no-dither f.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 8
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 1
+$ opusdec --packet-loss 100 t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 0
+$ opusdec --packet-loss 50 t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 17122
+$ opusdec six.opus d.wav
+Decoding to 48000 Hz (6 channels)
+ENCODER_OPTIONS=--serial 9
+Decoding complete.        
+exit 0
+d.wav 115268
+int16 samples 57600 peak 6805
+$ opusdec six.opus d.raw
+Decoding to 48000 Hz (6 channels)
+ENCODER_OPTIONS=--serial 9
+Decoding complete.        
+exit 0
+d.raw 115200
+int16 samples 57600 peak 6805
+$ opusdec --force-stereo six.opus d.wav
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 9
+Decoding complete.        
+exit 0
+d.wav 38444
+int16 samples 19200 peak 9896
+$ opusdec chain.opus d.wav
+Warning: Chained stream with multiple input sample rates: forcing decode to 48 kHz.
+Warning: Chained stream with multiple channel counts: forcing decode to stereo.
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 5 --bitrate 48
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 288044
+int16 samples 144000 peak 17988
+$ opusdec same.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 32044
+int16 samples 16000 peak 17151
+$ opusdec mix.opus d.wav
+Warning: Chained stream with multiple input sample rates: forcing decode to 48 kHz.
+Warning: Chained stream with multiple channel counts: forcing decode to stereo.
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 9
+Decoding complete.        
+exit 0
+d.wav 230444
+int16 samples 115200 peak 17148
+$ opusdec q.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 8
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 2
+$ opusdec --gain abc t.opus d.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+d.wav 16044
+int16 samples 8000 peak 17122
+$ opusdec cut.opus d.wav
+Failed to open 'cut.opus'.
+exit 1
+$ opusdec bad.opus d.wav
+Failed to open 'bad.opus'.
+exit 1
+$ opusdec junk.opus d.wav
+Decoding to 48000 Hz (2 channels)
+ENCODER_OPTIONS=--serial 5 --bitrate 48
+Decoding complete.        
+exit 0
+d.wav 96044
+int16 samples 48000 peak 17988
+$ opusdec text.wav d.wav
+Failed to open 'text.wav'.
+exit 1
+$ opusdec nothing d.wav
+Failed to open 'nothing'.
+exit 1
+$ opusdec tone.wav d.wav
+Failed to open 'tone.wav'.
+exit 1
+$ opusdec ogg.oga d.wav
+Failed to open 'ogg.oga'.
+exit 1
+$ opusdec none.opus d.wav
+Failed to open 'none.opus'.
+exit 1
+$ opusdec . d.wav
+Failed to open '.'.
+exit 1
+## play and url
+$ opusdec t.opus
+Cannot open /dev/dsp: No such file or directory
+exit 1
+$ opusdec file:t.opus u.wav
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+$ opusdec http://127.0.0.1:8765/t.opus u.wav
+server got: GET /t.opus HTTP/1.0
+Decoding to 8000 Hz (1 channel)
+ENCODER_OPTIONS=--serial 6 --bitrate 24
+Decoding complete.        
+exit 0
+$ opusdec http://127.0.0.1:8765/t.opus u.wav
+Failed to open 'http://127.0.0.1:8765/t.opus'.
+exit 1
+## opusinfo
+$ opusinfo chain.opus
+Processing file "chain.opus"...
+New logical stream (#1, serial: 00000005): type opus
+	ENCODER_OPTIONS=--serial 5 --bitrate 48
+Opus stream 1:
+	Pre-skip: 312
+	Playback gain: 0 dB
+	Channels: 2
+	Original sample rate: 48000 Hz
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 5294 bytes (overhead: 16.9%)
+	Playback length: 0m:00.500s
+	Average bitrate: 84.7 kbit/s, w/o overhead: 70.4 kbit/s
+Logical stream 1 ended
+New logical stream (#2, serial: 00000006): type opus
+	ENCODER_OPTIONS=--serial 6 --bitrate 24
+Opus stream 2:
+	Pre-skip: 312
+	Playback gain: 0 dB
+	Channels: 1
+	Original sample rate: 8000 Hz
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5605 bytes (overhead: 16.9%)
+	Playback length: 0m:01.000s
+	Average bitrate: 44.84 kbit/s, w/o overhead: 37.27 kbit/s
+Logical stream 2 ended
+exit 0
+$ opusinfo -q chain.opus
+Processing file "chain.opus"...
+exit 0
+$ opusinfo cut.opus
+Processing file "cut.opus"...
+New logical stream (#1, serial: 00000005): type opus
+	ENCODER_OPTIONS=--serial 5 --bitrate 48
+WARNING: EOS not set on stream 1 (normal for live streams)
+Opus stream 1:
+	WARNING: stream 1 is empty
+exit 1
+$ opusinfo -q cut.opus
+Processing file "cut.opus"...
+WARNING: EOS not set on stream 1 (normal for live streams)
+	WARNING: stream 1 is empty
+exit 1
+$ opusinfo bad.opus
+Processing file "bad.opus"...
+New logical stream (#1, serial: 00000005): type opus
+	ENCODER_OPTIONS=--serial 5 --bitrate 48
+WARNING: EOS not set on stream 1 (normal for live streams)
+Opus stream 1:
+	WARNING: stream 1 is empty
+exit 1
+$ opusinfo -q bad.opus
+Processing file "bad.opus"...
+WARNING: EOS not set on stream 1 (normal for live streams)
+	WARNING: stream 1 is empty
+exit 1
+$ opusinfo junk.opus
+Processing file "junk.opus"...
+New logical stream (#1, serial: 00000005): type opus
+	ENCODER_OPTIONS=--serial 5 --bitrate 48
+Opus stream 1:
+	Pre-skip: 312
+	Playback gain: 0 dB
+	Channels: 2
+	Original sample rate: 48000 Hz
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:    520.0ms (max),  520.0ms (avg),  520.0ms (min)
+	Total data length: 5294 bytes (overhead: 16.9%)
+	Playback length: 0m:00.500s
+	Average bitrate: 84.7 kbit/s, w/o overhead: 70.4 kbit/s
+Logical stream 1 ended
+exit 0
+$ opusinfo -q junk.opus
+Processing file "junk.opus"...
+exit 0
+$ opusinfo text.wav
+Processing file "text.wav"...
+ERROR: No Ogg data found in file "text.wav".
+Input probably not Ogg.
+exit 1
+$ opusinfo -q text.wav
+Processing file "text.wav"...
+ERROR: No Ogg data found in file "text.wav".
+Input probably not Ogg.
+exit 1
+$ opusinfo nothing
+Processing file "nothing"...
+ERROR: No Ogg data found in file "nothing".
+Input probably not Ogg.
+exit 1
+$ opusinfo -q nothing
+Processing file "nothing"...
+ERROR: No Ogg data found in file "nothing".
+Input probably not Ogg.
+exit 1
+$ opusinfo ogg.oga
+Processing file "ogg.oga"...
+New logical stream (#1, serial: 4cdfb9bc): type FLAC
+Logical stream 1 ended
+exit 0
+$ opusinfo -q ogg.oga
+Processing file "ogg.oga"...
+exit 0
+$ opusinfo none.opus
+Error opening input file "none.opus": No such file or directory
+exit 1
+$ opusinfo -q none.opus
+Error opening input file "none.opus": No such file or directory
+exit 1
+$ opusinfo .
+Processing file "."...
+ERROR: No Ogg data found in file ".".
+Input probably not Ogg.
+exit 1
+$ opusinfo -q .
+Processing file "."...
+ERROR: No Ogg data found in file ".".
+Input probably not Ogg.
+exit 1
+$ opusinfo nl.opus
+Processing file "nl.opus"...
+New logical stream (#1, serial: 00000003): type opus
+	title=one
+two
+	ENCODER_OPTIONS=--serial 3
+Opus stream 1:
+	Pre-skip: 312
+	Playback gain: 0 dB
+	Channels: 1
+	Original sample rate: 8000 Hz
+	Packet duration:   20.0ms (max),   20.0ms (avg),   20.0ms (min)
+	Page duration:   1000.0ms (max),  510.0ms (avg),   20.0ms (min)
+	Total data length: 5713 bytes (overhead: 16.6%)
+	Playback length: 0m:01.000s
+	Average bitrate: 45.7 kbit/s, w/o overhead: 38.14 kbit/s
+Logical stream 1 ended
+exit 0
+$ opusinfo -q -q cut.opus
+Processing file "cut.opus"...
+exit 1
+Processing file "cut.opus"...
+WARNING: EOS not set on stream 1 (normal for live streams)
+	WARNING: stream 1 is empty
+opusinfo from opus-tools 0.2
+0
+## rates and lengths
+r100-250.wav packets 126 pages 5 pre 312 first 0 len48 120000 eos 4
+Warning: Crazy input_rate 100, decoding to 48000 instead.
+wav 240044
+r11025-7777.wav packets 36 pages 3 pre 312 first -388 len48 33860 eos 4
+wav 15598
+r192000-50000.wav packets 14 pages 3 pre 312 first -628 len48 12500 eos 4
+wav 100044
+r22050-100.wav packets 1 pages 3 pre 312 first -430 len48 218 eos 4
+wav 244
+r44100-1.wav packets 1 pages 3 pre 312 first -646 len48 2 eos 4
+wav 46
+r44100-12345.wav packets 15 pages 3 pre 312 first -651 len48 13437 eos 4
+wav 24734
+r44100-44100.wav packets 51 pages 4 pre 312 first 0 len48 48000 eos 4
+wav 88244
+r44100-5.wav packets 1 pages 3 pre 312 first -642 len48 6 eos 4
+wav 54
+r48000-648.wav packets 1 pages 3 pre 312 first 0 len48 648 eos 4
+wav 1340
+r48000-649.wav packets 2 pages 3 pre 312 first -959 len48 649 eos 4
+wav 1342
+r48000-960.wav packets 2 pages 3 pre 312 first -648 len48 960 eos 4
+wav 1964
+r768000-99999.wav packets 7 pages 3 pre 312 first -158 len48 6250 eos 4
+Warning: Crazy input_rate 768000, decoding to 48000 instead.
+wav 12544
+r7999-8001.wav packets 51 pages 4 pre 312 first 0 len48 48013 eos 4
+Warning: Crazy input_rate 7999, decoding to 48000 instead.
+wav 96070
+r96000-96001.wav packets 51 pages 4 pre 312 first 0 len48 48001 eos 4
+wav 192048
+nine.wav packets 6 pages 3 pre 312 first -648 len48 4800 eos 4
+Failed to open 'r.opus'.
+wav 192048
+## chain ranges
+Warning: Chained stream with multiple input sample rates: forcing decode to 48 kHz.
+Warning: Chained stream with multiple channel counts: forcing decode to stereo.
+77 d.txt
+960, 236, [[1, 235], MDCT, FB, S, 960, 637597184]
+960, 238, [[1, 237], MDCT, WB, S, 960, 31090176]
+960, 119, [[1, 118], MDCT, FB, M, 960, 1564062976]
+960, 102, [[1, 101], MDCT, FB, M, 960, 651000064]
+960, 125, [[1, 124], MDCT, WB, M, 960, 21296896]
+## tail
+  2 e.txt
+  2 d.txt
+  4 total
+packets 2 pages 3 pre 312 first -959 len48 649 eos 4
+26 d.txt
+## wav edge
+	Channels: 9
+	Streams: 9, Coupled: 0
+	Channel Mapping Family: 255 Map: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+Failed to open 'n.opus'.
+stat: cannot statx 'n.wav': No such file or directory

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d1ab65b90169708b83ade8940dedecb1365fa47ac564daba7249e2884208384f"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "encode-raw", "decode-wav", "decode-raw", "inspect"]
