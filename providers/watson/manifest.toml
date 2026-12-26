@@ -1,0 +1,614 @@
+format_version = 1
+contract_version = 1
+domain = "watson"
+
+[programs.watson]
+version = "3.0.2"
+probe = ["--version"]
+install = { brew = ["brew", "install", "watson"], uv = ["uv", "tool", "install", "td-watson"] }
+
+[[errors]]
+code = "WATSON_FOLDER_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "WATSON_FILE_NOT_FOUND"
+exit = 2
+commands = ["watson merge"]
+
+[[errors]]
+code = "WATSON_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "WATSON_INVALID_DATA"
+exit = 2
+
+[[errors]]
+code = "WATSON_INVALID_CONFIG"
+exit = 2
+
+[[errors]]
+code = "WATSON_INVALID_INPUT"
+exit = 2
+commands = ["watson merge"]
+
+[[errors]]
+code = "WATSON_TIMER_RUNNING"
+exit = 2
+commands = ["watson restart", "watson start"]
+
+[[errors]]
+code = "WATSON_NO_TIMER"
+exit = 2
+commands = ["watson cancel", "watson stop"]
+
+[[errors]]
+code = "WATSON_NO_FRAMES"
+exit = 2
+commands = ["watson restart", "watson start"]
+
+[[errors]]
+code = "WATSON_TIME_CONFLICT"
+exit = 2
+commands = ["watson add", "watson restart", "watson start", "watson stop"]
+
+[[errors]]
+code = "WATSON_FRAME_NOT_FOUND"
+exit = 2
+commands = ["watson remove", "watson restart"]
+
+[[errors]]
+code = "WATSON_AMBIGUOUS_ID"
+exit = 2
+commands = ["watson remove", "watson restart"]
+
+[[errors]]
+code = "WATSON_UNKNOWN_NAME"
+exit = 2
+commands = ["watson rename"]
+
+[[errors]]
+code = "WATSON_MERGE_CONFLICT"
+exit = 2
+commands = ["watson merge"]
+
+[[errors]]
+code = "WATSON_DATA_CHANGED"
+exit = 1
+commands = ["watson add", "watson cancel", "watson merge", "watson remove", "watson rename", "watson restart", "watson start", "watson stop"]
+modes = ["run"]
+
+[[commands]]
+path = "watson"
+summary = "watson.summary"
+
+[[commands]]
+path = "watson add"
+summary = "watson.command.add"
+examples = ["ncly watson add website --tag design --from '2026-01-02 09:00' --to '2026-01-02 10:30' --dry-run", "ncly watson add website --from '2026-01-02 09:00' --to '2026-01-02 10:30' --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "project", required = true, summary = "watson.arg.project" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "tag", value = "name", variadic = true, summary = "watson.flag.tag" },
+  { name = "from", value = "time", required = true, summary = "watson.flag.begin" },
+  { name = "to", value = "time", required = true, summary = "watson.flag.end" },
+  { name = "force", shorthand = "f", summary = "watson.flag.force_add" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson aggregate"
+summary = "watson.command.aggregate"
+examples = ["ncly watson aggregate --from 2026-01-01 --to 2026-01-31", "ncly watson aggregate --project website --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "from", value = "date", summary = "watson.flag.from" },
+  { name = "to", value = "date", summary = "watson.flag.to" },
+  { name = "project", value = "name", variadic = true, summary = "watson.flag.project" },
+  { name = "tag", value = "name", variadic = true, summary = "watson.flag.with_tag" },
+  { name = "current", summary = "watson.flag.current" },
+  { name = "csv", summary = "watson.flag.csv" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "seconds", "days"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+seconds = { type = "integer" }
+days = { type = "array", items = { type = "object", required = ["date", "seconds", "projects"], properties = { date = { type = "string" }, seconds = { type = "integer" }, projects = { type = "array", items = { type = "object", required = ["name", "seconds", "tags"], properties = { name = { type = "string" }, seconds = { type = "integer" }, tags = { type = "array", items = { type = "object", required = ["name", "seconds"], properties = { name = { type = "string" }, seconds = { type = "integer" } } } } } } } } } }
+csv = { type = "string" }
+csv_bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "watson cancel"
+summary = "watson.command.cancel"
+examples = ["ncly watson cancel --force --dry-run", "ncly watson cancel --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "force", shorthand = "f", summary = "watson.flag.force_cancel" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["timer", "start_epoch", "running", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+running = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "timer", "start_epoch", "running", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+running = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson frames"
+summary = "watson.command.frames"
+examples = ["ncly watson frames", "ncly watson frames --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "ids"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+ids = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "watson log"
+summary = "watson.command.log"
+examples = ["ncly watson log --period week", "ncly watson log --from 2026-01-01 --to 2026-01-31 --project website --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "from", value = "date", summary = "watson.flag.from" },
+  { name = "to", value = "date", summary = "watson.flag.to" },
+  { name = "period", value = "name", values = ["day", "week", "month", "luna", "year", "all"], summary = "watson.flag.period" },
+  { name = "project", value = "name", variadic = true, summary = "watson.flag.project" },
+  { name = "tag", value = "name", variadic = true, summary = "watson.flag.with_tag" },
+  { name = "ignore-project", value = "name", variadic = true, summary = "watson.flag.ignore_project" },
+  { name = "ignore-tag", value = "name", variadic = true, summary = "watson.flag.ignore_tag" },
+  { name = "current", summary = "watson.flag.current" },
+  { name = "csv", summary = "watson.flag.csv" },
+]
+flag_groups = [
+  { flags = ["period", "from"], max = 1 },
+  { flags = ["period", "to"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "seconds", "frames"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+seconds = { type = "integer" }
+frames = { type = "array", items = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } } }
+csv = { type = "string" }
+csv_bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "watson merge"
+summary = "watson.command.merge"
+examples = ["ncly watson merge other-frames --dry-run", "ncly watson merge other-frames --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "input", required = true, summary = "watson.arg.input" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "merged_count", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+merged_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "merged_count", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+merged_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson projects"
+summary = "watson.command.projects"
+examples = ["ncly watson projects", "ncly watson projects --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "projects"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+projects = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "watson remove"
+summary = "watson.command.remove"
+examples = ["ncly watson remove 7f0006c --force --dry-run", "ncly watson remove 7f0006c --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "id", required = true, summary = "watson.arg.id" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "force", shorthand = "f", summary = "watson.flag.force_remove" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson rename"
+summary = "watson.command.rename"
+examples = ["ncly watson rename project website site --dry-run", "ncly watson rename tag design ui --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "type", required = true, values = ["project", "tag"], summary = "watson.arg.type" }, { name = "old", required = true, summary = "watson.arg.old" }, { name = "new", required = true, summary = "watson.arg.new" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "force", shorthand = "f", summary = "watson.flag.force_rename" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["type", "old", "new", "renamed_count", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+type = { type = "string" }
+old = { type = "string" }
+new = { type = "string" }
+renamed_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "type", "old", "new", "renamed_count", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+type = { type = "string" }
+old = { type = "string" }
+new = { type = "string" }
+renamed_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson report"
+summary = "watson.command.report"
+examples = ["ncly watson report --period month", "ncly watson report --from 2026-01-01 --to 2026-01-31 --csv --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "from", value = "date", summary = "watson.flag.from" },
+  { name = "to", value = "date", summary = "watson.flag.to" },
+  { name = "period", value = "name", values = ["day", "week", "month", "luna", "year", "all"], summary = "watson.flag.period" },
+  { name = "project", value = "name", variadic = true, summary = "watson.flag.project" },
+  { name = "tag", value = "name", variadic = true, summary = "watson.flag.with_tag" },
+  { name = "ignore-project", value = "name", variadic = true, summary = "watson.flag.ignore_project" },
+  { name = "ignore-tag", value = "name", variadic = true, summary = "watson.flag.ignore_tag" },
+  { name = "current", summary = "watson.flag.current" },
+  { name = "csv", summary = "watson.flag.csv" },
+]
+flag_groups = [
+  { flags = ["period", "from"], max = 1 },
+  { flags = ["period", "to"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["from", "to", "seconds", "count", "projects"]
+
+[commands.result.schema.properties]
+from = { type = "string" }
+to = { type = "string" }
+seconds = { type = "integer" }
+count = { type = "integer", minimum = 0 }
+projects = { type = "array", items = { type = "object", required = ["name", "seconds", "tags"], properties = { name = { type = "string" }, seconds = { type = "integer" }, tags = { type = "array", items = { type = "object", required = ["name", "seconds"], properties = { name = { type = "string" }, seconds = { type = "integer" } } } } } } }
+csv = { type = "string" }
+csv_bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "watson restart"
+summary = "watson.command.restart"
+examples = ["ncly watson restart --dry-run", "ncly watson restart 7f0006c --stop --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "id", summary = "watson.arg.restart_id" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "at", value = "time", summary = "watson.flag.at" },
+  { name = "no-gap", summary = "watson.flag.no_gap" },
+  { name = "stop", summary = "watson.flag.stop" },
+]
+flag_groups = [
+  { flags = ["at", "no-gap"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["timer", "start_epoch", "tag_count", "stopped", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+stopped = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "timer", "start_epoch", "tag_count", "stopped", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+stopped = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+
+[[commands]]
+path = "watson start"
+summary = "watson.command.start"
+examples = ["ncly watson start website --tag design --dry-run", "ncly watson start website --at 09:15 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+args = [{ name = "project", required = true, summary = "watson.arg.project" }]
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "tag", value = "name", variadic = true, summary = "watson.flag.tag" },
+  { name = "at", value = "time", summary = "watson.flag.at" },
+  { name = "no-gap", summary = "watson.flag.no_gap" },
+  { name = "force", shorthand = "f", summary = "watson.flag.force_new" },
+]
+flag_groups = [
+  { flags = ["at", "no-gap"], max = 1 },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["timer", "start_epoch", "tag_count", "stopped", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+stopped = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "timer", "start_epoch", "tag_count", "stopped", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+stopped = { type = "boolean" }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+
+[[commands]]
+path = "watson status"
+summary = "watson.command.status"
+examples = ["ncly watson status", "ncly watson status --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["running"]
+
+[commands.result.schema.properties]
+running = { type = "boolean" }
+timer = { type = "object", required = ["project", "tags", "start", "seconds"], properties = { project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, seconds = { type = "integer", minimum = 0 } } }
+start_epoch = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "watson stop"
+summary = "watson.command.stop"
+examples = ["ncly watson stop --dry-run", "ncly watson stop --at 17:30 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+  { name = "at", value = "time", summary = "watson.flag.stop_at" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count"]
+
+[commands.result.schema.properties]
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "frame", "start_epoch", "stop_epoch", "seconds", "tag_count", "folder", "created", "changed", "frame_count", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+frame = { type = "object", required = ["id", "project", "tags", "start", "stop", "seconds"], properties = { id = { type = "string" }, project = { type = "string" }, tags = { type = "array", items = { type = "string" } }, start = { type = "string" }, stop = { type = "string" }, seconds = { type = "integer" } } }
+start_epoch = { type = "integer" }
+stop_epoch = { type = "integer" }
+seconds = { type = "integer" }
+tag_count = { type = "integer", minimum = 0 }
+folder = { type = "string" }
+created = { type = "boolean" }
+changed = { type = "boolean" }
+frame_count = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "watson tags"
+summary = "watson.command.tags"
+examples = ["ncly watson tags", "ncly watson tags --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["watson"] }
+flags = [
+  { name = "data", value = "folder", shorthand = "d", summary = "watson.flag.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "tags"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+tags = { type = "array", items = { type = "string" } }

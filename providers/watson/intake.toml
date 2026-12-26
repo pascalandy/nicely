@@ -1,0 +1,116 @@
+# Intake record for Watson 3.0.2, package td-watson.
+# Facts come from the help, from runs on throwaway folders, and from the Python source of the installed package.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package td-watson ships one executable, watson. Install with uv tool install td-watson or brew install watson. No account, key, network, or payment for the selected jobs. watson --version prints Watson, version 3.0.2."
+source = "docs/tool-graph/graph.toml, https://pypi.org/project/td-watson/3.0.2/, and sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "the install commands, the release, and the part Version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: start, stop, restart, cancel, status, add, log, report, aggregate, projects, tags, frames, rename, remove, and merge each have their own subcommand."
+source = "sources/watson-help.txt"
+revision = "3.0.2"
+read = "the whole file"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: edit opens an editor, so it is interactive. sync stops without the URL and the token of a server, and a human left it out. config and help are upkeep of the tool."
+source = "sources/watson-help.txt and sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "the help of edit, sync, config, and help, and the part Sync"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: --confirm-new-project and --confirm-new-tag only ask a question. --pager, --color, --reverse, and the plain format change only what a human sees. status --project, --tags, and --elapsed print a part of status. All of these stay unexposed. --no-stop equals restart without --stop, unless the config sets stop_on_restart."
+source = "sources/watson-help.txt"
+revision = "3.0.2"
+read = "the options of each selected subcommand"
+
+[[facts]]
+kind = "sourced"
+statement = "Data: WATSON_DIR names the folder with frames, state, and config. Without it, Watson uses the application folder of click: watson in XDG_CONFIG_HOME or ~/.config on Linux, and in ~/Library/Application Support on macOS. Each write moves the old file to a .bak file beside it. New files have the mode 0600."
+source = "watson/watson.py and watson/utils.py of the package, and sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "Watson.__init__, Watson.save, create_watson, safe_save, and the part Timer"
+
+[[facts]]
+kind = "sourced"
+statement = "A stop saves the state before the frames, so a crash between them loses the time. The client runs Watson on a private copy, checks the result, and then replaces the frames before the state."
+source = "watson/watson.py of the package"
+revision = "3.0.2"
+read = "Watson.save"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: Watson drops the offset of a time without a message, and reads the rest as local time. aggregate gives an empty list with exit 0 when --from is after --to. The client reads each time itself, converts it to local time, and compares the saved time."
+source = "sources/watson-experiments.txt and watson/cli.py of the package"
+revision = "3.0.2"
+read = "the parts Adding and Reading, and DateTimeParamType.convert"
+
+[[facts]]
+kind = "sourced"
+statement = "Frame IDs: Watson takes the first frame whose ID starts with the argument, also when several do. A negative number is a position, which moves. A column name such as start crashes. The client resolves the ID itself and passes the whole ID."
+source = "watson/frames.py and watson/utils.py of the package, and sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "Frames._get_index_by_id, get_frame_from_argument, and the part Names and IDs"
+
+[[facts]]
+kind = "sourced"
+statement = "Reading: log leaves out a frame that is only partly inside the range. report and aggregate count the part inside. A part that ends at midnight is one microsecond short, so the client rounds to whole seconds."
+source = "sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "the part Reading"
+
+[[facts]]
+kind = "sourced"
+statement = "Rename: a new name that exists already joins the two names for good, and a frame with both tags then holds the tag twice. A running timer keeps the old name. The client asks for --force before it joins names."
+source = "sources/watson-experiments.txt, and rename_project and rename_tag in watson/watson.py of the package"
+revision = "3.0.2"
+read = "the part Names and IDs, and both functions"
+
+[[facts]]
+kind = "sourced"
+statement = "Merge: a frame that both files hold with any difference, also only another change time, opens a question, even with --force. The client first runs merge without --force on a private copy, reads the number of such frames, and refuses the merge when there is one."
+source = "sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "the part Merge"
+
+[[facts]]
+kind = "sourced"
+statement = "Config: confirm_new_project and confirm_new_tag open a question, which ends with Aborted! on an empty stdin. stop_on_start, stop_on_restart, default_tags, and week_start change a result, so the client copies the config. It leaves out the section backend, which can hold a token."
+source = "sources/watson-experiments.txt, and start, restart, and DateTimeParamType in watson/cli.py of the package"
+revision = "3.0.2"
+read = "the part Config, and the named functions"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures: Watson exits 1 with one line that starts with Error: on stderr, 2 for an invalid option, and 1 with a Python traceback for rows of another form."
+source = "sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "every run with an exit other than 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: exit-lies and prompt apply as the facts above say. no-machine-output applies to status, projects, tags, and frames, whose text the client compares with log --json. create-repeats applies to add: the client asks for --force before it adds a frame that exists already. A write replaces local files only, so no record is needed."
+source = "sources/watson-experiments.txt"
+revision = "3.0.2"
+read = "all runs"
+
+[[facts]]
+kind = "inference"
+statement = "No older release was tested, so the provider asks for 3.0.2 or newer."
+
+[[experiments]]
+command = "watson add --from 2026-12-01T09:00:00Z --to 2026-12-01T10:00:00+05:00 -- zoned"
+result = "exit 0 with a frame from 09:00 to 10:00 in local time"
+
+[[experiments]]
+command = "watson aggregate --json --from 2026-01-01 --to 2025-12-01"
+result = "exit 0 with an empty list"
+
+[[experiments]]
+command = "watson merge --force touched"
+result = "exit 1 after a question, for a frame that differs only in its change time"

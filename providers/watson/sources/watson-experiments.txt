@@ -1,0 +1,370 @@
+
+## Version
+$ watson '--version'
+Watson, version 3.0.2
+[exit 0]
+
+## Empty folder
+$ watson 'status'
+No project started.
+[exit 0]
+$ watson 'stop'
+Error: No project started.
+[exit 1]
+$ watson 'cancel'
+Error: No project started.
+[exit 1]
+$ watson 'restart'
+Error: No frames recorded yet. It's time to create your first one!
+[exit 1]
+$ watson 'log' '--json'
+[]
+[exit 0]
+$ watson 'start' '--no-gap' 'a'
+Traceback (most recent call last):
+    _start(watson, project, tags, start_at=at_, gap=gap_)
+    ...<3 lines>...
+    )
+IndexError: list index out of range
+[exit 1]
+
+## Adding
+$ watson 'add' '--from' '2026-12-01 09:00' '--to' '2026-12-01 10:00' '--' 'my proj' '+qa one' '+b'
+Adding project my proj [qa one, b], started a month ago and stopped a month ago. (id: 7ee5559)
+[exit 0]
+$ watson 'add' '--from' '2026-12-01T09:00:00Z' '--to' '2026-12-01T10:00:00+05:00' '--' 'zoned'
+Adding project zoned, started a month ago and stopped a month ago. (id: d708622)
+[exit 0]
+The offsets have no effect:
+$ watson 'log' '--json' '--from' '2026-12-01' '--to' '2026-12-01'
+[
+    {
+        "id": "7ee55593f8464c9eaaffcf59f35ccea8",
+        "project": "my proj",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": [
+            "qa one",
+            "b"
+        ]
+    },
+    {
+        "id": "d70862284c5847608f219e3607913f8d",
+        "project": "zoned",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": []
+    }
+]
+[exit 0]
+$ watson 'add' '--from' '2026-12-01 11:00' '--to' '2026-12-01 10:00' '--' 'rev'
+Error: Task cannot end before it starts.
+[exit 1]
+$ watson 'add' '--from' 'garbage' '--to' '2026-12-01' '--' 'rev'
+Usage: watson add [OPTIONS] [ARGS]...
+Try 'watson add --help' for help.
+
+Error: Could not match value 'garbage' to any supported date format
+[exit 2]
+$ watson 'add' '--from' '2026-12-01 23:00' '--to' '2026-12-02 01:00' '--' '-dash' '+b'
+Adding project -dash [b], started a month ago and stopped a month ago. (id: c1fcbd9)
+[exit 0]
+
+## Reading
+A frame over midnight is missing in log, and cut in report
+$ watson 'log' '--json' '--from' '2026-12-01' '--to' '2026-12-01'
+[
+    {
+        "id": "7ee55593f8464c9eaaffcf59f35ccea8",
+        "project": "my proj",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": [
+            "qa one",
+            "b"
+        ]
+    },
+    {
+        "id": "d70862284c5847608f219e3607913f8d",
+        "project": "zoned",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": []
+    }
+]
+[exit 0]
+$ watson 'report' '--json' '--from' '2026-12-01' '--to' '2026-12-01'
+{
+    "projects": [
+        {
+            "name": "-dash",
+            "tags": [
+                {
+                    "name": "b",
+                    "time": 3599.999999
+                }
+            ],
+            "time": 3599.999999
+        },
+        {
+            "name": "my proj",
+            "tags": [
+                {
+                    "name": "b",
+                    "time": 3600.0
+                },
+                {
+                    "name": "qa one",
+                    "time": 3600.0
+                }
+            ],
+            "time": 3600.0
+        },
+        {
+            "name": "zoned",
+            "tags": [],
+            "time": 3600.0
+        }
+    ],
+    "time": 10799.999999,
+    "timespan": {
+        "from": "2026-12-01T00:00:00+00:00",
+        "to": "2026-12-01T23:59:59.999999+00:00"
+    }
+}
+[exit 0]
+$ watson 'log' '--csv' '--from' '2026-12-01' '--to' '2026-12-01'
+id,start,stop,project,tags
+7ee5559,2026-12-01 09:00:00,2026-12-01 10:00:00,my proj,"qa one, b"
+d708622,2026-12-01 09:00:00,2026-12-01 10:00:00,zoned,
+
+[exit 0]
+$ watson 'report' '--csv' '--from' '2026-12-01' '--to' '2026-12-01'
+from,to,project,tag,time
+2026-12-01 00:00:00,2026-12-01 23:59:59,-dash,,3599.999999
+2026-12-01 00:00:00,2026-12-01 23:59:59,-dash,b,3599.999999
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,b,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,qa one,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,zoned,,3600.0
+
+[exit 0]
+$ watson 'aggregate' '--csv' '--from' '2026-12-01' '--to' '2026-12-02'
+from,to,project,tag,time
+2026-12-01 00:00:00,2026-12-01 23:59:59,-dash,,3599.999999
+2026-12-01 00:00:00,2026-12-01 23:59:59,-dash,b,3599.999999
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,b,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,my proj,qa one,3600.0
+2026-12-01 00:00:00,2026-12-01 23:59:59,zoned,,3600.0
+2026-12-02 00:00:00,2026-12-02 23:59:59,-dash,,3600.0
+2026-12-02 00:00:00,2026-12-02 23:59:59,-dash,b,3600.0
+
+[exit 0]
+$ watson 'aggregate' '--json' '--from' '2026-01-01' '--to' '2025-12-01'
+[]
+[exit 0]
+$ watson 'log' '--json' '--from' '2026-01-01' '--to' '2025-12-01'
+Error: 'from' must be anterior to 'to'
+[exit 1]
+$ watson 'projects'
+-dash
+my proj
+zoned
+[exit 0]
+$ watson 'tags'
+b
+qa one
+[exit 0]
+$ watson 'frames'
+7ee5559
+d708622
+c1fcbd9
+[exit 0]
+
+## Timer
+$ watson 'start' '--no-gap' 'foo' '+t'
+Starting project foo [t] at 01:00
+[exit 0]
+$ watson 'start' 'bar'
+Error: Project foo is already started.
+[exit 1]
+$ watson 'restart'
+Error: Project already started: foo [t]
+[exit 1]
+$ watson 'status'
+Project foo [t] started a month ago (2026.12.02 01:00:00+0000)
+[exit 0]
+$ watson 'restart' '--stop'
+Stopping project foo [t], started a month ago and stopped just now. (id: aa42cd8)
+Starting project foo [t] at 03:17
+[exit 0]
+total 16
+-rw------- frames
+-rw------- frames.bak
+-rw------- state
+-rw------- state.bak
+$ watson 'cancel'
+Canceling the timer for project foo [t]
+[exit 0]
+$ watson 'start' '--at' '2099-01-01' 'z'
+Error: Task cannot start in the future.
+[exit 1]
+$ watson 'start' '--at' '2020-01-01' 'z'
+Error: Task cannot start before the previous task ends.
+[exit 1]
+$ watson 'start' 'z'
+Starting project z at 03:17
+[exit 0]
+$ watson 'stop' '--at' '2099-01-01'
+Error: Task cannot end in the future.
+[exit 1]
+$ watson 'stop' '--at' '2020-01-01'
+Error: Task cannot end before it starts.
+[exit 1]
+$ watson 'stop'
+Stopping project z, started just now and stopped just now. (id: d27a4fc)
+[exit 0]
+
+## Names and IDs
+$ watson 'remove' '9'
+Error: No frame found with id 9.
+[exit 1]
+$ watson 'remove' '--' '-1'
+You are about to remove frame z from 03:17 to 03:17, continue? [y/N]: Aborted!
+[exit 1]
+$ watson 'remove' '--force' 'ffffff'
+Error: No frame found with id ffffff.
+[exit 1]
+$ watson 'remove' '--force' 'start'
+Traceback (most recent call last):
+AttributeError: 'tuple' object has no attribute 'id'
+[exit 1]
+$ watson 'rename' 'project' 'nope' 'x'
+Error: Project "nope" does not exist
+[exit 1]
+$ watson 'rename' 'project' 'my proj' 'zoned'
+Renamed project "my proj" to "zoned"
+[exit 0]
+$ watson 'rename' 'tag' 'b' 'qa one'
+Renamed tag "b" to "qa one"
+[exit 0]
+The tag is now there twice:
+$ watson 'log' '--json' '--from' '2026-12-01' '--to' '2026-12-01'
+[
+    {
+        "id": "7ee55593f8464c9eaaffcf59f35ccea8",
+        "project": "zoned",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": [
+            "qa one",
+            "qa one"
+        ]
+    },
+    {
+        "id": "d70862284c5847608f219e3607913f8d",
+        "project": "zoned",
+        "start": "2026-12-01T09:00:00+00:00",
+        "stop": "2026-12-01T10:00:00+00:00",
+        "tags": []
+    }
+]
+[exit 0]
+
+## Merge
+$ watson 'merge' 'new'
+1 frames will be left unchanged
+1 frames will be merged
+0 frames will need to be resolved
+Do you want to continue? [y/N]: Aborted!
+[exit 1]
+$ watson 'merge' '--force' 'new'
+1 frames will be left unchanged
+1 frames will be merged
+0 frames will need to be resolved
+[exit 0]
+$ watson 'merge' 'new'
+2 frames will be left unchanged
+0 frames will be merged
+0 frames will need to be resolved
+[exit 0]
+Only the change time differs:
+$ watson 'merge' '--force' 'touched'
+1 frames will be left unchanged
+0 frames will be merged
+1 frames will need to be resolved
+Will resolve conflicts:
+frame aaaa111:
+<{
+<    "project": "a",
+<    "start": "2025-12-01 09:00:00",
+<    "stop": "2025-12-01 10:00:00",
+<    "tags": [
+<        "x"
+<    ]
+<}
+---
+>{
+>    "project": "a",
+>    "start": "2025-12-01 09:00:00",
+>    "stop": "2025-12-01 10:00:00",
+>    "tags": [
+>        "x"
+>    ]
+>}
+Select the frame you want to keep: left or right? (L/r): Aborted!
+[exit 1]
+$ watson 'merge' '--force' 'broken'
+Error: Invalid JSON file broken: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[exit 1]
+$ watson 'merge' '--force' 'odd'
+Traceback (most recent call last):
+    )
+TypeError: Frame.__new__() missing 3 required positional arguments: 'stop', 'project', and 'id'
+[exit 1]
+
+## Damage
+$ watson 'frames'
+Error: Invalid JSON file data/frames: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[exit 1]
+$ watson 'frames'
+Traceback (most recent call last):
+TypeError: Frame.__new__() missing 3 required positional arguments: 'stop', 'project', and 'id'
+[exit 1]
+
+## Config
+$ watson 'start' 'new1'
+Project 'new1' does not exist yet. Create it? [y/N]: Aborted!
+[exit 1]
+$ watson 'start' 'a' '+new'
+Tag 'new' does not exist yet. Create it? [y/N]: Aborted!
+[exit 1]
+$ watson 'start' 'a'
+Starting project a at 03:17
+[exit 0]
+$ watson 'start' '--' 'a' '+x'
+Stopping project a, started just now and stopped just now. (id: 3c7002f)
+Starting project a [x] at 03:17
+[exit 0]
+$ watson 'start' 'a'
+Error: Cannot parse config file: File contains no section headers.
+file: 'data/config', line: 1
+'[options\n'
+[exit 1]
+$ watson 'cancel'
+Canceling the timer for project a [x]
+[exit 0]
+$ watson 'start' 'z' '+k1'
+Starting project z [k1, k2] at 03:17
+[exit 0]
+
+## Time zone
+$ watson 'report' '--json'
+Error: Invalid timezone Foo/Bar specified, please set the TZ environment variable with a valid timezone.
+[exit 1]
+
+## Sync
+$ watson 'sync'
+Error: You must specify a remote URL (backend.url) and a token (backend.token) using the config command.
+[exit 1]
