@@ -83,6 +83,9 @@ func (o options) snapshot(input, dest string) ([]sheet, error) {
 	if xml.Unmarshal(parts["xl/workbook.xml"], &book) != nil || len(book.Sheets) == 0 || xml.Unmarshal(parts["xl/_rels/workbook.xml.rels"], &links) != nil {
 		return nil, invalid
 	}
+	// Python looks up sheet paths literally, even when ../xl/ refers back to xl/.
+	const rels = "xl/_rels/workbook.xml.rels"
+	parts[rels] = bytes.ReplaceAll(parts[rels], []byte(`Target="../xl/`), []byte(`Target="/xl/`))
 	targets := map[string]string{}
 	for _, l := range links.Items {
 		key := l.Target
@@ -167,7 +170,7 @@ func (s *sheet) inspect(b []byte, shared []textValue, styles []string, o options
 				Cells  []struct {
 					Style   int       `xml:"s,attr"`
 					Type    string    `xml:"t,attr"`
-					Value   string    `xml:"v"`
+					Value   *string   `xml:"v"`
 					Formula *string   `xml:"f"`
 					Ref     string    `xml:"r,attr"`
 					Inline  textValue `xml:"is"`
@@ -199,22 +202,26 @@ func (s *sheet) inspect(b []byte, shared []textValue, styles []string, o options
 					col = check.width + 1
 				}
 				check.width = max(check.width, col)
+				value := ""
+				if c.Value != nil {
+					value = *c.Value
+				}
 				text := c.Inline
 				if c.Type == "s" {
-					index, err := strconv.Atoi(c.Value)
+					index, err := strconv.Atoi(value)
 					if err != nil || index < 0 || index >= len(shared) {
 						return false
 					}
 					text = shared[index]
 				}
-				v := cellCheck{col: col - 1, ref: c.Ref, value: c.Value, kind: c.Type}
+				v := cellCheck{col: col - 1, ref: c.Ref, value: value, kind: c.Type}
 				if v.ref == "" {
 					v.ref = column(col) + strconv.Itoa(max(row.Index, len(s.rows)+1))
 				}
 				if c.Style >= 0 && c.Style < len(styles) {
 					v.style = styles[c.Style]
 				}
-				if c.Formula != nil && c.Value == "" {
+				if c.Formula != nil && (c.Value == nil || value == "" && c.Type != "str") {
 					v.kind = "uncached"
 				} else if c.Type == "s" || c.Type == "inlineStr" {
 					v.value = text.Text
@@ -225,16 +232,14 @@ func (s *sheet) inspect(b []byte, shared []textValue, styles []string, o options
 						}
 						v.value = b.String()
 					}
-					if c.Type == "s" {
-						v.value = strings.ReplaceAll(v.value, "_x000D_\n", "\n")
-					}
 				} else if c.Type == "b" {
-					if c.Value == "1" {
+					if value == "1" {
 						v.value = "TRUE"
 					} else {
 						v.value = "FALSE"
 					}
 				}
+				v.value = strings.ReplaceAll(v.value, "_x000D_\n", "\n")
 				v.value = strings.ReplaceAll(v.value, "\r\n", "\n")
 				check.cells = append(check.cells, v)
 			}

@@ -23,9 +23,8 @@ func column(n int) string {
 	return name
 }
 
-// plain finds the parts of a number format that hold no date or time letters.
-// These are quoted text, escaped characters, and brackets such as [Red], but not [h], [mm] or [ss].
-var plain = regexp.MustCompile(`"[^"]*"|\\.|\[(?:[^hms\]][^\]]*|[hms]+[^hms\]][^\]]*)\]`)
+// xlsx2csv 0.8.8 literal and padding rules: sources/number-formats.tsv.
+var plain = regexp.MustCompile(`"[^"]*"|[\\_*].|\[(?:[^hms\]][^\]]*|[hms]+[^hms\]][^\]]*)\]`)
 
 func readStyles(b []byte) []string {
 	var styles struct {
@@ -50,7 +49,7 @@ func readStyles(b []byte) []string {
 		switch {
 		case f.ID == 46 || strings.Contains(code, "[h") || strings.Contains(code, "[m") || strings.Contains(code, "[s"):
 			result[i] = "duration"
-		case f.ID >= 14 && f.ID <= 22 || f.ID == 45 || f.ID == 47 || strings.ContainsAny(code, "ydhs"):
+		case f.ID >= 14 && f.ID <= 22 || f.ID == 45 || f.ID == 47 || strings.ContainsAny(code, "ymdhs"):
 			result[i] = "date"
 		}
 	}
@@ -85,30 +84,27 @@ func (l *Losses) compare(o options, name string, c cellCheck, got string) {
 		if c.value == "" || got == c.value {
 			return
 		}
-		switch c.style {
-		case "date":
-			return
-		case "duration":
-			days, err := strconv.ParseFloat(c.value, 64)
-			if err == nil && (days >= 1 || days <= -1) {
+		printed, numeric := new(big.Rat).SetString(strings.TrimSuffix(got, "%"))
+		if !numeric || strings.Contains(got, "/") {
+			days, _ := strconv.ParseFloat(c.value, 64)
+			if c.style == "duration" && (days < 0 || days >= 1) {
 				l.note(&l.Durations, "duration", name, c.ref)
 			}
 			return
 		}
-		if o["float"] != "" {
+		if o["float"] != "" || c.style == "date" && strings.Trim(got, "0123456789") == "" {
 			return
 		}
-		stored, ok := new(big.Rat).SetString(c.value)
-		printed, valid := new(big.Rat).SetString(strings.TrimSuffix(got, "%"))
-		if ok && valid {
-			if strings.HasSuffix(got, "%") {
-				printed.Quo(printed, big.NewRat(100, 1))
-			}
-			if stored.Cmp(printed) != 0 {
-				l.note(&l.Rounded, "rounded", name, c.ref)
-			}
-			return
+		if strings.HasSuffix(got, "%") {
+			printed.Quo(printed, big.NewRat(100, 1))
 		}
+		if stored, ok := new(big.Rat).SetString(c.value); ok && stored.Cmp(printed) != 0 {
+			l.note(&l.Rounded, "rounded", name, c.ref)
+		}
+		return
+	}
+	if o.on("merge") && c.value == "" {
+		return
 	}
 	if got != c.value || strings.Contains(got, "_x000D_") {
 		l.note(&l.Changed, "changed", name, c.ref)
