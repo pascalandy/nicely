@@ -3,6 +3,8 @@ package client
 import (
 	"encoding/json"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // geoStore is one stored set of answers of online geocoding.
@@ -54,19 +56,25 @@ func (j *job) geoInfo() (Result, error) {
 	return Result{Data: facts{"stores": stores, "count": len(stores), "entry_count": entryCount(stores)}, Text: string(text) + "\n"}, nil
 }
 
-// checkAge tries the call on an empty private cache, so a plan refuses an age that the run refuses.
-func (j *job) checkAge() error {
-	p := j.program(j.argv())
-	p.Env["QSV_CACHE_DIR"], p.Env["HOME"] = j.ws.path("tmp"), j.ws.path("tmp")
-	_, err := j.exec(p)
-	return err
+// rehearse tries the call on an empty private cache, with its source, so a wrong value fails before the cache of the caller changes.
+func (j *job) rehearse() error {
+	run := func(args []string) error {
+		p := j.program(args)
+		p.Env["QSV_CACHE_DIR"], p.Env["HOME"] = j.ws.path("tmp"), j.ws.path("tmp")
+		_, err := j.exec(p)
+		return err
+	}
+	if source := j.req.Args["source"]; source != "" {
+		if err := run([]string{"get", "--quiet", "--name=" + j.sourceName(), "--", platform.FileArg(source)}); err != nil {
+			return err
+		}
+	}
+	return run(j.argv())
 }
 
 func (j *job) geoDelete() (Result, error) {
-	if j.req.DryRun || !j.req.Force {
-		if err := j.checkAge(); err != nil {
-			return Result{}, err
-		}
+	if err := j.rehearse(); err != nil {
+		return Result{}, err
 	}
 	before, err := j.geoStores()
 	if err != nil {
