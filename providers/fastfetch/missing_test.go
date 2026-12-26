@@ -122,9 +122,11 @@ func TestTextNamesTheMissing(t *testing.T) {
 
 // TestReportThatVanishes fails when a module gives a value to the first run only.
 func TestReportThatVanishes(t *testing.T) {
-	fake(t, found+"exit 0")
-	if got := verdict(t, call("render", []string{"os"})); got != failed(client.CodeNothingDetected) {
-		t.Fatalf("got %+v", got)
+	for _, second := range []string{"exit 0", "echo", `printf '\033[31m\033[m\n'`} {
+		fake(t, found+second)
+		if got := verdict(t, call("render", []string{"os"})); got != failed(client.CodeNothingDetected) {
+			t.Fatalf("%s: got %+v", second, got)
+		}
 	}
 }
 
