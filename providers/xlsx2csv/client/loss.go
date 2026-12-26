@@ -3,6 +3,7 @@ package client
 import (
 	"encoding/xml"
 	"math/big"
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -22,6 +23,10 @@ func column(n int) string {
 	return name
 }
 
+// plain finds the parts of a number format that hold no date or time letters.
+// These are quoted text, escaped characters, and brackets such as [Red], but not [h], [mm] or [ss].
+var plain = regexp.MustCompile(`"[^"]*"|\\.|\[(?:[^hms\]][^\]]*|[hms]+[^hms\]][^\]]*)\]`)
+
 func readStyles(b []byte) []string {
 	var styles struct {
 		Formats []struct {
@@ -37,7 +42,7 @@ func readStyles(b []byte) []string {
 	}
 	custom := map[int]string{}
 	for _, f := range styles.Formats {
-		custom[f.ID] = strings.ToLower(f.Code)
+		custom[f.ID] = plain.ReplaceAllString(strings.ToLower(f.Code), "")
 	}
 	result := make([]string, len(styles.Cells))
 	for i, f := range styles.Cells {
@@ -85,7 +90,7 @@ func (l *Losses) compare(o options, name string, c cellCheck, got string) {
 			return
 		case "duration":
 			days, err := strconv.ParseFloat(c.value, 64)
-			if err == nil && (days >= 1 || days <= -1) && o["time"] == "" && o["date"] == "" {
+			if err == nil && (days >= 1 || days <= -1) {
 				l.note(&l.Durations, "duration", name, c.ref)
 			}
 			return
