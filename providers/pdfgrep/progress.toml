@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdfgrep search"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:31"
 
 [[jobs]]
 id = "matches"
@@ -20,8 +22,10 @@ flags = ["-o"]
 class = "command"
 wave = 1
 command = "pdfgrep matches"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:605"
 
 [[jobs]]
 id = "count"
@@ -30,8 +34,10 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "pdfgrep count"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:621"
 
 [[jobs]]
 id = "pages"
@@ -40,8 +46,10 @@ flags = ["-p"]
 class = "command"
 wave = 1
 command = "pdfgrep pages"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:639"
 
 [[jobs]]
 id = "files"
@@ -50,8 +58,10 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "pdfgrep files"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:674"
 
 [[jobs]]
 id = "without"
@@ -60,8 +70,10 @@ flags = ["-L"]
 class = "command"
 wave = 1
 command = "pdfgrep without"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:691"
 
 [[jobs]]
 id = "check"
@@ -70,8 +82,10 @@ flags = ["-q"]
 class = "command"
 wave = 1
 command = "pdfgrep check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.2.0"
+evidence = "providers/pdfgrep/live.json:726"
 
 [[jobs]]
 id = "show-help"
