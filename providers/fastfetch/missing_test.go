@@ -39,12 +39,29 @@ func TestHollowValues(t *testing.T) {
 	if got := data(t, call("show", nil)); got["undetected"] != 0 || got["count"] != 1 {
 		t.Fatalf("got %+v", got)
 	}
-	for facts, want := range map[string]contract.Verdict{
-		`[{"type":"Battery","result":[]}]`: failed(client.CodeNothingDetected), `[]`: usage(client.CodeConfigInvalid), `[{"type":"Break","error":"no JSON"}]`: usage(client.CodeConfigInvalid),
-	} {
+	for facts, want := range map[string]contract.Verdict{`[{"type":"Battery","result":[]}]`: failed(client.CodeNothingDetected), `[]`: failed(contract.Runtime)} {
 		fake(t, answers(facts, "", "", ""))
 		if got := verdict(t, call("show", nil)); got != want {
 			t.Errorf("%s: got %+v", facts, got)
+		}
+	}
+}
+
+// TestConfigWithoutFacts refuses such a config before its programs run. As text, the logo of the program is the report.
+func TestConfigWithoutFacts(t *testing.T) {
+	dir := t.TempDir()
+	for _, modules := range []string{`[]`, `["break","colors"]`} {
+		plain := write(t, dir+"/plain", `{"modules":`+modules+`}`)
+		program := write(t, dir+"/program", `{"logo":{"type":"command-raw","source":"echo HI"},"modules":`+modules+`}`)
+		for _, c := range []provider.Call{call("show", nil, "config", plain), call("run", nil, "config", program), call("run", nil, "config", program, "dry-run", "true")} {
+			fake(t, unused)
+			if got := verdict(t, c); got != usage(client.CodeConfigInvalid) {
+				t.Errorf("%s %s: got %+v", c.Path, modules, got)
+			}
+		}
+		fake(t, "echo HI")
+		if text := data(t, call("run", nil, "config", program, "text", "true"))["text"]; text != "HI\n" {
+			t.Errorf("got %q", text)
 		}
 	}
 }
@@ -66,6 +83,8 @@ func TestTextNamesTheMissing(t *testing.T) {
 		"nothing missing":     {errors: os},
 		"one missing":         {errors: battery + os, quiet: os, missing: []string{"Battery"}},
 		"red text of a user":  {errors: battery + own, quiet: own, missing: []string{"Battery"}},
+		"the same red name":   {errors: battery + red("Battery", "my own red text"), quiet: red("Battery", "my own red text"), missing: []string{"Battery"}},
+		"the same text twice": {errors: battery + battery + own, quiet: battery + own, missing: []string{"Battery"}},
 		"a hidden name":       {errors: "\x1b[m\x1b[1;31mno disk\x1b[m\n" + os, quiet: os, missing: []string{"?"}},
 		"all missing":         {errors: battery, fails: true},
 		"an empty report":     {errors: "\x1b[m\n", fails: true},
@@ -98,6 +117,14 @@ func TestTextNamesTheMissing(t *testing.T) {
 				t.Errorf("%s, %s: got %q", command, name, out)
 			}
 		}
+	}
+}
+
+// TestReportThatVanishes fails when a module gives a value to the first run only.
+func TestReportThatVanishes(t *testing.T) {
+	fake(t, found+"exit 0")
+	if got := verdict(t, call("render", []string{"os"})); got != failed(client.CodeNothingDetected) {
+		t.Fatalf("got %+v", got)
 	}
 }
 

@@ -16,8 +16,10 @@ var (
 // missing returns the modules that the text report of a source leaves out, as fastfetch itself names them.
 // Drawn is false when no other module printed something. It draws no logo, and fails when it finds errors alone.
 func (c Client) missing(ctx context.Context, what selected) (missing []Fact, drawn bool, err error) {
+	// These options win over the display settings of a config, so each error has the same form. A name that the config hides shows too.
+	form := []string{"--logo-type", logoNone, "--pipe", "false", "--stat", "false", "--bright-color", "true", "--separator", ": ", "--key-type", "string", "--show-errors"}
 	report := func(errors string) (failed []Fact, drawn bool, err error) {
-		out, err := c.run(ctx, what.config, append(slices.Clone(what.args), "--logo-type", logoNone, "--pipe", "false", "--show-errors", errors)...)
+		out, err := c.run(ctx, what.config, slices.Concat(what.args, form, []string{errors})...)
 		for _, m := range failedLine.FindAllStringSubmatch(string(out), -1) {
 			failed = append(failed, Fact{Module: nameIn(m[1]), Reason: string(plain([]byte(m[2])))})
 		}
@@ -35,7 +37,11 @@ func (c Client) missing(ctx context.Context, what selected) (missing []Fact, dra
 	}
 	all := len(missing)
 	missing = slices.DeleteFunc(missing, func(f Fact) bool {
-		return slices.ContainsFunc(own, func(o Fact) bool { return o.Module == f.Module })
+		i := slices.IndexFunc(own, func(o Fact) bool { return o.Module == f.Module && o.Reason == f.Reason })
+		if i >= 0 {
+			own = slices.Delete(own, i, i+1)
+		}
+		return i >= 0
 	})
 	drawn = drawn || len(missing) < all
 	if !drawn {
@@ -56,8 +62,9 @@ func nameIn(text string) string {
 }
 
 // blank is the error of a report that holds no character, such as one of an empty config without a logo.
+// A drawing can leave spaces alone, because plain drops its colors.
 func blank(drawn bool, text string) error {
-	if drawn || strings.TrimSpace(text) != "" {
+	if drawn && text != "" || strings.TrimSpace(text) != "" {
 		return nil
 	}
 	return &Error{Code: CodeNothingDetected, Reason: "nothing_drawn"}
