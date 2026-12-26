@@ -100,7 +100,7 @@ func readKey(path string) ([]byte, error) {
 func (c Client) save(ctx context.Context, call provider.Call, verb string, r Request, stdin []byte, valid func([]byte) bool) (Result, error) {
 	out := platform.FileOutput{Path: r.Output}
 	if err := out.Check(); err != nil {
-		return Result{}, outputError(r.Output, err)
+		return Result{}, checkError(r.Output, err)
 	}
 	found, problem := wrap.Check(ctx, call, wrap.Program{Name: program, Manifest: c.Manifest})
 	if problem != nil {
@@ -118,7 +118,7 @@ func (c Client) save(ctx context.Context, call provider.Call, verb string, r Req
 		return Result{}, &RuntimeError{Reason: "malformed key"}
 	}
 	size, err := publish(out, line)
-	return Result{Bytes: size}, outputError(r.Output, err)
+	return Result{Bytes: size}, publishError(r.Output, err)
 }
 
 // run gives the private key to wg on stdin, never in an argument, which other processes can read.

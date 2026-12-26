@@ -71,12 +71,16 @@ func TestOutputRefusals(t *testing.T) {
 	if err := os.Symlink("nowhere", filepath.Join(dir, "dangling")); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.Symlink("loop", filepath.Join(dir, "loop")); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.Mkdir(filepath.Join(dir, "sub"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	for output, code := range map[string]contract.Code{
 		"/in": client.CodeOutputExists, "/sub": contract.UsageInvalid, "/dangling": contract.UsageInvalid,
 		"/none/x": contract.UsageInvalid, "/none/../x": contract.UsageInvalid, "/": contract.UsageInvalid,
+		"/in/x": contract.UsageInvalid, "/loop/x": contract.UsageInvalid, "/" + strings.Repeat("n", 256): contract.UsageInvalid,
 	} {
 		for _, args := range [][]string{{"genkey"}, {"genpsk"}, {"pubkey", input}} {
 			call := newCall(t, args[0], append(args[1:], dir+output)...)

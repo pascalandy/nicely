@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"syscall"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 )
@@ -69,13 +70,20 @@ func inputError(path string, err error) error {
 	return &PathError{Path: path}
 }
 
-// outputError maps a refusal of the destination. Any other failure of the publication stays as it is.
-func outputError(path string, err error) error {
-	switch {
-	case errors.Is(err, fs.ErrExist):
+// checkError maps a refusal of the destination before the run, when no work was done.
+func checkError(path string, err error) error {
+	if errors.Is(err, fs.ErrExist) {
 		return &FileError{Code: CodeOutputExists, Path: path}
-	case errors.Is(err, fs.ErrNotExist), errors.Is(err, fs.ErrPermission), errors.Is(err, fs.ErrInvalid):
-		return &PathError{Path: path, Output: true}
+	}
+	return &PathError{Path: path, Output: true}
+}
+
+// publishError maps a destination that the publication cannot use. Any other failure, such as a full disk, stays as it is.
+func publishError(path string, err error) error {
+	for _, refusal := range []error{fs.ErrExist, fs.ErrNotExist, fs.ErrPermission, fs.ErrInvalid, syscall.ENOTDIR, syscall.ELOOP, syscall.ENAMETOOLONG} {
+		if errors.Is(err, refusal) {
+			return checkError(path, err)
+		}
 	}
 	return err
 }
