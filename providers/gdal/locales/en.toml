@@ -1,0 +1,1649 @@
+# English catalog for ncly gdal.
+
+["gdal.summary"]
+description = "Summary of the gdal provider"
+other = "Convert, reproject, clip, analyze, and inspect maps, elevation models, and vector data with GDAL"
+
+["gdal.dataset.group"]
+description = "Summary of gdal dataset"
+other = "Check, identify, copy, and rename datasets"
+
+["gdal.dataset.check"]
+description = "Summary of gdal dataset check"
+other = "Check that a dataset reads without an error"
+
+["gdal.dataset.copy"]
+description = "Summary of gdal dataset copy"
+other = "Copy a dataset with all its files, such as a shapefile"
+
+["gdal.dataset.identify"]
+description = "Summary of gdal dataset identify"
+other = "Say which format each file has"
+
+["gdal.dataset.rename"]
+description = "Summary of gdal dataset rename"
+other = "Rename a dataset with all its files, such as a shapefile"
+
+["gdal.driver.group"]
+description = "Summary of gdal driver"
+other = "Repair or index files of one format"
+
+["gdal.driver.gpkg.group"]
+description = "Summary of gdal driver gpkg"
+other = "Work on a GeoPackage"
+
+["gdal.driver.gpkg.repack"]
+description = "Summary of gdal driver gpkg repack"
+other = "Write a compact copy of a GeoPackage"
+
+["gdal.driver.gti.group"]
+description = "Summary of gdal driver gti"
+other = "Work on raster tile indexes"
+
+["gdal.driver.gti.create"]
+description = "Summary of gdal driver gti create"
+other = "Make one tile index that opens as one raster"
+
+["gdal.flag.output-crs"]
+description = "Summary of --output-crs"
+other = "CRS of the result, such as EPSG:4326"
+
+["gdal.flag.metadata"]
+description = "Summary of --metadata"
+other = "Metadata item as NAME=VALUE"
+
+["gdal.driver.openfilegdb.group"]
+description = "Summary of gdal driver openfilegdb"
+other = "Work on a File Geodatabase"
+
+["gdal.driver.openfilegdb.repack"]
+description = "Summary of gdal driver openfilegdb repack"
+other = "Write a compact copy of a File Geodatabase folder"
+
+["gdal.driver.rpftoc.group"]
+description = "Summary of gdal driver rpftoc"
+other = "Work on CADRG map frames"
+
+["gdal.driver.rpftoc.create"]
+description = "Summary of gdal driver rpftoc create"
+other = "Make the A.TOC index of a folder of CADRG map frames"
+
+["gdal.flag.scale"]
+description = "Summary of --scale"
+other = "Scale of the maps, such as 1000000"
+
+["gdal.drivers"]
+description = "Summary of gdal drivers"
+other = "List the formats that this GDAL reads and writes"
+
+["gdal.mdim.group"]
+description = "Summary of gdal mdim"
+other = "Work on multidimensional data, such as Zarr"
+
+["gdal.mdim.convert"]
+description = "Summary of gdal mdim convert"
+other = "Convert a multidimensional dataset to a Zarr folder"
+
+["gdal.flag.array"]
+description = "Summary of --array"
+other = "Name of the array to keep"
+
+["gdal.flag.subset"]
+description = "Summary of --subset"
+other = "Part to keep, such as \"time(10)\" or \"x(0,5)\""
+
+["gdal.flag.scale-axes"]
+description = "Summary of --scale-axes"
+other = "Keep one value in N of a dimension, such as \"x(2)\""
+
+["gdal.mdim.info"]
+description = "Summary of gdal mdim info"
+other = "Describe a multidimensional dataset, such as Zarr"
+
+["gdal.flag.mdim-info.array"]
+description = "Summary of --array"
+other = "Name of the array to describe"
+
+["gdal.mdim.mosaic"]
+description = "Summary of gdal mdim mosaic"
+other = "Join multidimensional datasets along a dimension"
+
+["gdal.pipeline"]
+description = "Summary of gdal pipeline"
+other = "Run several steps in one pass, from raster to vector or back"
+
+["gdal.flag.step"]
+description = "Summary of --step"
+other = "One step with its options, such as \"buffer 0.1\". Repeat it in order"
+
+["gdal.raster.group"]
+description = "Summary of gdal raster"
+other = "Work on images, elevation models, and other grids"
+
+["gdal.raster.as-features"]
+description = "Summary of gdal raster as-features"
+other = "Turn each pixel into a feature"
+
+["gdal.flag.band"]
+description = "Summary of --band"
+other = "Input band(s) (1-based index)"
+
+["gdal.flag.geometry-type"]
+description = "Summary of --geometry-type"
+other = "Geometry type"
+
+["gdal.flag.skip-nodata"]
+description = "Summary of --skip-nodata"
+other = "Omit NoData pixels from the result"
+
+["gdal.flag.include-xy"]
+description = "Summary of --include-xy"
+other = "Include fields for cell center coordinates"
+
+["gdal.flag.include-row-col"]
+description = "Summary of --include-row-col"
+other = "Include columns for row and column"
+
+["gdal.raster.aspect"]
+description = "Summary of gdal raster aspect"
+other = "Map the direction that each slope faces"
+
+["gdal.flag.raster-aspect.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.convention"]
+description = "Summary of --convention"
+other = "Convention for output angles"
+
+["gdal.flag.gradient-alg"]
+description = "Summary of --gradient-alg"
+other = "Algorithm used to compute terrain gradient"
+
+["gdal.flag.zero-for-flat"]
+description = "Summary of --zero-for-flat"
+other = "Whether to output zero for flat areas"
+
+["gdal.flag.no-edges"]
+description = "Summary of --no-edges"
+other = "Do not try to interpolate values at dataset edges or close to nodata values"
+
+["gdal.raster.blend"]
+description = "Summary of gdal raster blend"
+other = "Blend one raster over another"
+
+["gdal.flag.overlay"]
+description = "Summary of --overlay"
+other = "Raster to put on top"
+
+["gdal.flag.operator"]
+description = "Summary of --operator"
+other = "Composition operator"
+
+["gdal.flag.opacity"]
+description = "Summary of --opacity"
+other = "Opacity percentage to apply to the overlay dataset (0=fully transparent, 100=full use of overlay opacity)"
+
+["gdal.raster.calc"]
+description = "Summary of gdal raster calc"
+other = "Compute a new raster from a formula, where A is the first input"
+
+["gdal.flag.calc"]
+description = "Summary of --calc"
+other = "Formula, such as \"(A-B)/(A+B)\". Each value makes one band"
+
+["gdal.flag.nodata"]
+description = "Summary of --nodata"
+other = "Value that means no data"
+
+["gdal.flag.propagate-nodata"]
+description = "Summary of --propagate-nodata"
+other = "Whether to set pixels to the output NoData value if any of the input pixels is NoData"
+
+["gdal.flag.output-data-type"]
+description = "Summary of --output-data-type"
+other = "Output data type"
+
+["gdal.flag.flatten"]
+description = "Summary of --flatten"
+other = "Generate a single band output raster per expression, even if input datasets are multiband"
+
+["gdal.raster.clean-collar"]
+description = "Summary of gdal raster clean-collar"
+other = "Make the noisy black or white border of a scan uniform"
+
+["gdal.flag.color"]
+description = "Summary of --color"
+other = "Transparent color(s): tuple of integer (like 'r,g,b'), 'black', 'white'"
+
+["gdal.flag.color-threshold"]
+description = "Summary of --color-threshold"
+other = "Select how far from specified transparent colors the pixel values are considered transparent"
+
+["gdal.flag.pixel-distance"]
+description = "Summary of --pixel-distance"
+other = "Number of consecutive transparent pixels that can be encountered before the giving up search inwards"
+
+["gdal.flag.add-alpha"]
+description = "Summary of --add-alpha"
+other = "Adds an alpha band to the output dataset"
+
+["gdal.flag.add-mask"]
+description = "Summary of --add-mask"
+other = "Adds a mask band to the output dataset"
+
+["gdal.raster.clip"]
+description = "Summary of gdal raster clip"
+other = "Cut out a part of a raster"
+
+["gdal.flag.window"]
+description = "Summary of --window"
+other = "Pixels to keep as column,line,width,height"
+
+["gdal.flag.bbox"]
+description = "Summary of --bbox"
+other = "Box as xmin,ymin,xmax,ymax"
+
+["gdal.flag.bbox-crs"]
+description = "Summary of --bbox-crs"
+other = "CRS of clipping bounding box"
+
+["gdal.flag.like"]
+description = "Summary of --like"
+other = "Local file whose extent sets the result"
+
+["gdal.flag.raster-clip.add-alpha"]
+description = "Summary of --add-alpha"
+other = "Adds an alpha mask band to the destination when the source raster have none"
+
+["gdal.flag.allow-bbox-outside-source"]
+description = "Summary of --allow-bbox-outside-source"
+other = "Allow clipping box to include pixels outside input dataset"
+
+["gdal.raster.color-map"]
+description = "Summary of gdal raster color-map"
+other = "Color one band with a table of values and colors"
+
+["gdal.flag.color-map"]
+description = "Summary of --color-map"
+other = "Text file with a value and its red, green, and blue on each line"
+
+["gdal.flag.raster-color-map.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.raster-color-map.add-alpha"]
+description = "Summary of --add-alpha"
+other = "Adds an alpha mask band to the destination"
+
+["gdal.flag.color-selection"]
+description = "Summary of --color-selection"
+other = "How to compute output colors from input values"
+
+["gdal.raster.compare"]
+description = "Summary of gdal raster compare"
+other = "Compare two rasters, and count the pixels that differ"
+
+["gdal.flag.skip-binary"]
+description = "Summary of --skip-binary"
+other = "Skip binary file comparison"
+
+["gdal.flag.skip-crs"]
+description = "Summary of --skip-crs"
+other = "Skip CRS comparison"
+
+["gdal.flag.skip-geotransform"]
+description = "Summary of --skip-geotransform"
+other = "Skip geotransform comparison"
+
+["gdal.flag.skip-metadata"]
+description = "Summary of --skip-metadata"
+other = "Skip metadata comparison"
+
+["gdal.flag.skip-overview"]
+description = "Summary of --skip-overview"
+other = "Skip overview comparison"
+
+["gdal.raster.contour"]
+description = "Summary of gdal raster contour"
+other = "Draw contour lines or bands from an elevation model"
+
+["gdal.flag.interval"]
+description = "Summary of --interval"
+other = "Elevation interval between contours"
+
+["gdal.flag.levels"]
+description = "Summary of --levels"
+other = "Values separated by commas, such as 2,4,8"
+
+["gdal.flag.raster-contour.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.elevation-name"]
+description = "Summary of --elevation-name"
+other = "Name of the elevation field"
+
+["gdal.flag.min-name"]
+description = "Summary of --min-name"
+other = "Name of the minimum elevation field"
+
+["gdal.flag.max-name"]
+description = "Summary of --max-name"
+other = "Name of the maximum elevation field"
+
+["gdal.flag.with-height"]
+description = "Summary of --with-height"
+other = "Write the height in each point"
+
+["gdal.flag.offset"]
+description = "Summary of --offset"
+other = "Offset to apply to contour levels"
+
+["gdal.flag.exp-base"]
+description = "Summary of --exp-base"
+other = "Base for exponential contour level generation"
+
+["gdal.flag.input-nodata"]
+description = "Summary of --input-nodata"
+other = "Value of the input that means no data"
+
+["gdal.flag.polygonize"]
+description = "Summary of --polygonize"
+other = "Create polygons instead of lines"
+
+["gdal.raster.convert"]
+description = "Summary of gdal raster convert"
+other = "Convert a raster to another format, such as GeoTIFF or PNG"
+
+["gdal.flag.creation-option"]
+description = "Summary of --creation-option"
+other = "Option of the output format, such as COMPRESS=DEFLATE or TILED=YES"
+
+["gdal.raster.create"]
+description = "Summary of gdal raster create"
+other = "Create an empty raster"
+
+["gdal.flag.size"]
+description = "Summary of --size"
+other = "Width and height in pixels, such as 800,600"
+
+["gdal.flag.band-count"]
+description = "Summary of --band-count"
+other = "Number of bands"
+
+["gdal.flag.burn"]
+description = "Summary of --burn"
+other = "Value to write, one for each band"
+
+["gdal.flag.crs"]
+description = "Summary of --crs"
+other = "CRS to set, such as EPSG:4326"
+
+["gdal.flag.raster-create.like"]
+description = "Summary of --like"
+other = "Raster whose size, position, and CRS the new one takes"
+
+["gdal.raster.edit"]
+description = "Summary of gdal raster edit"
+other = "Write a copy with another CRS, position, nodata value, or metadata"
+
+["gdal.flag.raster-edit.scale"]
+description = "Summary of --scale"
+other = "Override band scale factor"
+
+["gdal.flag.raster-edit.offset"]
+description = "Summary of --offset"
+other = "Override band offset constant"
+
+["gdal.flag.gcp"]
+description = "Summary of --gcp"
+other = "Ground control point as pixel,line,x,y"
+
+["gdal.flag.unset-metadata"]
+description = "Summary of --unset-metadata"
+other = "Metadata item to remove"
+
+["gdal.flag.color-interpretation"]
+description = "Summary of --color-interpretation"
+other = "Set band color interpretation"
+
+["gdal.raster.fill-nodata"]
+description = "Summary of gdal raster fill-nodata"
+other = "Fill the holes of a raster from their edges"
+
+["gdal.flag.max-distance"]
+description = "Summary of --max-distance"
+other = "The maximum distance (in pixels) that the algorithm will search out for values to interpolate"
+
+["gdal.flag.smoothing-iterations"]
+description = "Summary of --smoothing-iterations"
+other = "The number of 3x3 average filter smoothing iterations to run after the interpolation to dampen artifacts. The default is zero smoothing iterations"
+
+["gdal.flag.strategy"]
+description = "Summary of --strategy"
+other = "By default, pixels are interpolated using an inverse distance weighting (invdist). It is also possible to choose a nearest neighbour (nearest) strategy"
+
+["gdal.flag.mask"]
+description = "Summary of --mask"
+other = "Raster whose zero pixels are left out"
+
+["gdal.raster.footprint"]
+description = "Summary of gdal raster footprint"
+other = "Outline the area of a raster that holds data"
+
+["gdal.flag.coordinate-system"]
+description = "Summary of --coordinate-system"
+other = "Target coordinate system"
+
+["gdal.flag.convex-hull"]
+description = "Summary of --convex-hull"
+other = "Whether to compute the convex hull of the footprint"
+
+["gdal.flag.split-multipolygons"]
+description = "Summary of --split-multipolygons"
+other = "Whether to split multipolygons as several features each with one single polygon"
+
+["gdal.flag.densify-distance"]
+description = "Summary of --densify-distance"
+other = "Maximum distance between 2 consecutive points of the output geometry"
+
+["gdal.flag.simplify-tolerance"]
+description = "Summary of --simplify-tolerance"
+other = "Tolerance used to merge consecutive points of the output geometry"
+
+["gdal.flag.min-ring-area"]
+description = "Summary of --min-ring-area"
+other = "Minimum value for the area of a ring"
+
+["gdal.flag.max-points"]
+description = "Summary of --max-points"
+other = "Maximum number of points of each output geometry"
+
+["gdal.flag.no-location-field"]
+description = "Summary of --no-location-field"
+other = "Disable creating a field with the path of the input dataset"
+
+["gdal.raster.hillshade"]
+description = "Summary of gdal raster hillshade"
+other = "Shade a relief map from an elevation model"
+
+["gdal.flag.raster-hillshade.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.azimuth"]
+description = "Summary of --azimuth"
+other = "Azimuth of the light, in degrees"
+
+["gdal.flag.altitude"]
+description = "Summary of --altitude"
+other = "Altitude of the light, in degrees"
+
+["gdal.flag.zfactor"]
+description = "Summary of --zfactor"
+other = "Vertical exaggeration used to pre-multiply the elevations"
+
+["gdal.flag.xscale"]
+description = "Summary of --xscale"
+other = "Ratio of vertical units to horizontal X axis units"
+
+["gdal.flag.yscale"]
+description = "Summary of --yscale"
+other = "Ratio of vertical units to horizontal Y axis units"
+
+["gdal.flag.variant"]
+description = "Summary of --variant"
+other = "Variant of the hillshading algorithm"
+
+["gdal.raster.index"]
+description = "Summary of gdal raster index"
+other = "List rasters in one vector file, with the outline of each"
+
+["gdal.flag.source-crs-field-name"]
+description = "Summary of --source-crs-field-name"
+other = "Name of the field to store the CRS of each dataset"
+
+["gdal.raster.info"]
+description = "Summary of gdal raster info"
+other = "Describe a raster: size, bands, position, and values"
+
+["gdal.raster.mosaic"]
+description = "Summary of gdal raster mosaic"
+other = "Join rasters side by side into one"
+
+["gdal.flag.resolution"]
+description = "Summary of --resolution"
+other = "Pixel size as x,y in units of the CRS"
+
+["gdal.flag.target-aligned-pixels"]
+description = "Summary of --target-aligned-pixels"
+other = "Round target extent to target resolution"
+
+["gdal.flag.output-nodata"]
+description = "Summary of --output-nodata"
+other = "Value that means no data in the output"
+
+["gdal.flag.raster-mosaic.add-alpha"]
+description = "Summary of --add-alpha"
+other = "Adds an alpha mask band to the destination when the source raster have none"
+
+["gdal.flag.pixel-function"]
+description = "Summary of --pixel-function"
+other = "Specify a pixel function to calculate output value from overlapping inputs"
+
+["gdal.raster.neighbors"]
+description = "Summary of gdal raster neighbors"
+other = "Compute each pixel from its neighbors, such as a blur or an edge filter"
+
+["gdal.flag.kernel"]
+description = "Summary of --kernel"
+other = "Convolution kernel(s) to apply"
+
+["gdal.flag.raster-neighbors.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.method"]
+description = "Summary of --method"
+other = "Method to combine weighed source pixels"
+
+["gdal.raster.nodata-to-alpha"]
+description = "Summary of gdal raster nodata-to-alpha"
+other = "Turn the nodata value into transparency"
+
+["gdal.raster.overview.group"]
+description = "Summary of gdal raster overview"
+other = "Add, refresh, or remove the smaller versions inside a raster"
+
+["gdal.raster.overview.add"]
+description = "Summary of gdal raster overview add"
+other = "Write a copy with smaller versions inside, for a faster display"
+
+["gdal.flag.resampling"]
+description = "Summary of --resampling"
+other = "Resampling method"
+
+["gdal.flag.min-size"]
+description = "Summary of --min-size"
+other = "Maximum width or height of the smallest overview level"
+
+["gdal.raster.overview.delete"]
+description = "Summary of gdal raster overview delete"
+other = "Write a copy without its smaller versions"
+
+["gdal.raster.overview.refresh"]
+description = "Summary of gdal raster overview refresh"
+other = "Write a copy whose smaller versions match its pixels again"
+
+["gdal.raster.pansharpen"]
+description = "Summary of gdal raster pansharpen"
+other = "Sharpen color bands with a finer gray band"
+
+["gdal.flag.spectral"]
+description = "Summary of --spectral"
+other = "Raster with the color bands"
+
+["gdal.flag.raster-pansharpen.resampling"]
+description = "Summary of --resampling"
+other = "Resampling algorithm"
+
+["gdal.flag.weights"]
+description = "Summary of --weights"
+other = "Weight of each color band, such as 0.7,0.2,0.1"
+
+["gdal.raster.pipeline"]
+description = "Summary of gdal raster pipeline"
+other = "Run several raster steps in one pass"
+
+["gdal.raster.pixel-info"]
+description = "Summary of gdal raster pixel-info"
+other = "Read the value of one pixel"
+
+["gdal.flag.position"]
+description = "Summary of --position"
+other = "Place as x,y"
+
+["gdal.flag.position-crs"]
+description = "Summary of --position-crs"
+other = "CRS of position"
+
+["gdal.flag.raster-pixel-info.resampling"]
+description = "Summary of --resampling"
+other = "Resampling algorithm for interpolation"
+
+["gdal.flag.overview"]
+description = "Summary of --overview"
+other = "Which overview level of source file must be used"
+
+["gdal.raster.polygonize"]
+description = "Summary of gdal raster polygonize"
+other = "Turn areas of equal pixels into polygons"
+
+["gdal.flag.raster-polygonize.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.connect-diagonal-pixels"]
+description = "Summary of --connect-diagonal-pixels"
+other = "Consider diagonal pixels as connected"
+
+["gdal.raster.proximity"]
+description = "Summary of gdal raster proximity"
+other = "Map the distance to the nearest target pixel"
+
+["gdal.flag.target-values"]
+description = "Summary of --target-values"
+other = "Pixel values to measure from, such as 1,2"
+
+["gdal.flag.raster-proximity.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.distance-units"]
+description = "Summary of --distance-units"
+other = "Distance units"
+
+["gdal.flag.raster-proximity.max-distance"]
+description = "Summary of --max-distance"
+other = "Maximum distance. The nodata value will be used for pixels beyond this distance"
+
+["gdal.flag.fixed-value"]
+description = "Summary of --fixed-value"
+other = "Fixed value for the pixels that are within the maximum distance (instead of the actual distance)"
+
+["gdal.raster.reclassify"]
+description = "Summary of gdal raster reclassify"
+other = "Replace pixel values with new classes"
+
+["gdal.flag.mapping"]
+description = "Summary of --mapping"
+other = "New value of each class, such as \"1=10; 2=20; DEFAULT=0\""
+
+["gdal.raster.reproject"]
+description = "Summary of gdal raster reproject"
+other = "Change the map projection of a raster"
+
+["gdal.flag.input-crs"]
+description = "Summary of --input-crs"
+other = "CRS of the input when it has none or a wrong one"
+
+["gdal.flag.raster-reproject.bbox-crs"]
+description = "Summary of --bbox-crs"
+other = "CRS of target bounding box"
+
+["gdal.flag.raster-reproject.add-alpha"]
+description = "Summary of --add-alpha"
+other = "Adds an alpha mask band to the destination when the source raster have none"
+
+["gdal.raster.resize"]
+description = "Summary of gdal raster resize"
+other = "Change the number of pixels of a raster"
+
+["gdal.raster.rgb-to-palette"]
+description = "Summary of gdal raster rgb-to-palette"
+other = "Turn a color image into one band with a palette"
+
+["gdal.flag.color-count"]
+description = "Summary of --color-count"
+other = "Select the number of colors in the generated color table"
+
+["gdal.flag.no-dither"]
+description = "Summary of --no-dither"
+other = "Disable Floyd-Steinberg dithering"
+
+["gdal.raster.roughness"]
+description = "Summary of gdal raster roughness"
+other = "Map how much the height changes around each pixel"
+
+["gdal.flag.raster-roughness.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.raster.scale"]
+description = "Summary of gdal raster scale"
+other = "Stretch pixel values to another range"
+
+["gdal.flag.raster-scale.band"]
+description = "Summary of --band"
+other = "Select band to restrict the scaling (1-based index)"
+
+["gdal.flag.input-min"]
+description = "Summary of --input-min"
+other = "Minimum value of the source range"
+
+["gdal.flag.input-max"]
+description = "Summary of --input-max"
+other = "Maximum value of the source range"
+
+["gdal.flag.output-min"]
+description = "Summary of --output-min"
+other = "Minimum value of the destination range"
+
+["gdal.flag.output-max"]
+description = "Summary of --output-max"
+other = "Maximum value of the destination range"
+
+["gdal.flag.exponent"]
+description = "Summary of --exponent"
+other = "Exponent to apply non-linear scaling with a power function"
+
+["gdal.flag.no-clip"]
+description = "Summary of --no-clip"
+other = "Do not clip input values to [innput-min, input-max]"
+
+["gdal.raster.select"]
+description = "Summary of gdal raster select"
+other = "Keep or drop bands"
+
+["gdal.flag.raster-select.band"]
+description = "Summary of --band"
+other = "Band(s) (1-based index, 'mask', 'mask:<band>' or color interpretation such as 'red')"
+
+["gdal.flag.exclude"]
+description = "Summary of --exclude"
+other = "Exclude specified bands"
+
+["gdal.raster.set-type"]
+description = "Summary of gdal raster set-type"
+other = "Change the number type of the pixels"
+
+["gdal.raster.sieve"]
+description = "Summary of gdal raster sieve"
+other = "Remove small areas from a classified raster"
+
+["gdal.flag.size-threshold"]
+description = "Summary of --size-threshold"
+other = "Minimum size of polygons to keep"
+
+["gdal.flag.raster-sieve.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.raster.slope"]
+description = "Summary of gdal raster slope"
+other = "Map how steep each pixel is"
+
+["gdal.flag.raster-slope.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.unit"]
+description = "Summary of --unit"
+other = "Unit in which to express slopes"
+
+["gdal.raster.stack"]
+description = "Summary of gdal raster stack"
+other = "Put the bands of several rasters into one"
+
+["gdal.raster.tile"]
+description = "Summary of gdal raster tile"
+other = "Cut a raster into map tiles for a web map"
+
+["gdal.flag.min-zoom"]
+description = "Summary of --min-zoom"
+other = "Minimum zoom level"
+
+["gdal.flag.max-zoom"]
+description = "Summary of --max-zoom"
+other = "Maximum zoom level"
+
+["gdal.flag.tiling-scheme"]
+description = "Summary of --tiling-scheme"
+other = "Tiling scheme"
+
+["gdal.flag.raster-tile.convention"]
+description = "Summary of --convention"
+other = "Tile numbering convention: xyz (from top) or tms (from bottom)"
+
+["gdal.raster.tpi"]
+description = "Summary of gdal raster tpi"
+other = "Map the height of each pixel against its neighbors"
+
+["gdal.flag.raster-tpi.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.raster.tri"]
+description = "Summary of gdal raster tri"
+other = "Map how rugged the ground is"
+
+["gdal.flag.raster-tri.band"]
+description = "Summary of --band"
+other = "Input band (1-based index)"
+
+["gdal.flag.algorithm"]
+description = "Summary of --algorithm"
+other = "Algorithm to compute TRI"
+
+["gdal.raster.unscale"]
+description = "Summary of gdal raster unscale"
+other = "Apply the scale and offset of a raster to its pixels"
+
+["gdal.raster.update"]
+description = "Summary of gdal raster update"
+other = "Write a copy of one raster with the pixels of another on top"
+
+["gdal.flag.geometry"]
+description = "Summary of --geometry"
+other = "Shape to use as WKT, such as a POLYGON"
+
+["gdal.raster.viewshed"]
+description = "Summary of gdal raster viewshed"
+other = "Map what an observer can see"
+
+["gdal.flag.height"]
+description = "Summary of --height"
+other = "Observer height"
+
+["gdal.flag.target-height"]
+description = "Summary of --target-height"
+other = "Height of the target above the DEM surface in the height unit of the DEM"
+
+["gdal.flag.mode"]
+description = "Summary of --mode"
+other = "Sets what information the output contains"
+
+["gdal.flag.raster-viewshed.max-distance"]
+description = "Summary of --max-distance"
+other = "Maximum distance from observer to compute visibility. It is also used to clamp the extent of the output raster"
+
+["gdal.flag.min-distance"]
+description = "Summary of --min-distance"
+other = "Mask all cells less than this distance from the observer. Must be less than 'max-distance'"
+
+["gdal.flag.start-angle"]
+description = "Summary of --start-angle"
+other = "Mask all cells outside of the arc ('start-angle', 'end-angle'). Clockwise degrees from north. Also used to clamp the extent of the output raster"
+
+["gdal.flag.end-angle"]
+description = "Summary of --end-angle"
+other = "Mask all cells outside of the arc ('start-angle', 'end-angle'). Clockwise degrees from north. Also used to clamp the extent of the output raster"
+
+["gdal.flag.visible-value"]
+description = "Summary of --visible-value"
+other = "Pixel value to set for visible areas"
+
+["gdal.flag.invisible-value"]
+description = "Summary of --invisible-value"
+other = "Pixel value to set for invisible areas"
+
+["gdal.flag.out-of-range-value"]
+description = "Summary of --out-of-range-value"
+other = "Pixel value to set for the cells that fall outside of the range specified by the observer location and the maximum distance"
+
+["gdal.raster.zonal-stats"]
+description = "Summary of gdal raster zonal-stats"
+other = "Summarize the pixels inside each zone"
+
+["gdal.flag.zones"]
+description = "Summary of --zones"
+other = "Vector or raster file with the zones"
+
+["gdal.flag.stat"]
+description = "Summary of --stat"
+other = "Statistic(s) to compute for each zone"
+
+["gdal.flag.pixels"]
+description = "Summary of --pixels"
+other = "Method to determine which pixels are included in stat calculation"
+
+["gdal.flag.include-field"]
+description = "Summary of --include-field"
+other = "Fields from polygon zones to include in output"
+
+["gdal.flag.include-geom"]
+description = "Summary of --include-geom"
+other = "Include polygon zone geometry in the output"
+
+["gdal.vector.group"]
+description = "Summary of gdal vector"
+other = "Work on points, lines, and polygons"
+
+["gdal.vector.buffer"]
+description = "Summary of gdal vector buffer"
+other = "Grow or shrink shapes by a distance"
+
+["gdal.flag.distance"]
+description = "Summary of --distance"
+other = "Distance to which to extend the geometry"
+
+["gdal.flag.endcap-style"]
+description = "Summary of --endcap-style"
+other = "Endcap style"
+
+["gdal.flag.join-style"]
+description = "Summary of --join-style"
+other = "Join style"
+
+["gdal.flag.mitre-limit"]
+description = "Summary of --mitre-limit"
+other = "Mitre ratio limit (only affects mitered join style)"
+
+["gdal.flag.quadrant-segments"]
+description = "Summary of --quadrant-segments"
+other = "Number of line segments used to approximate a quarter circle"
+
+["gdal.flag.side"]
+description = "Summary of --side"
+other = "Sets whether the computed buffer should be single-sided or not"
+
+["gdal.vector.check-coverage"]
+description = "Summary of gdal vector check-coverage"
+other = "Find overlaps and gaps between neighbor polygons"
+
+["gdal.flag.include-valid"]
+description = "Summary of --include-valid"
+other = "Include valid inputs in output, with empty geometry"
+
+["gdal.flag.maximum-gap-width"]
+description = "Summary of --maximum-gap-width"
+other = "Maximum width of a gap to be flagged"
+
+["gdal.vector.check-geometry"]
+description = "Summary of gdal vector check-geometry"
+other = "Find invalid shapes, and say what is wrong"
+
+["gdal.flag.vector-check-geometry.include-field"]
+description = "Summary of --include-field"
+other = "Fields from input layer to include in output (special values: ALL and NONE)"
+
+["gdal.vector.clean-coverage"]
+description = "Summary of gdal vector clean-coverage"
+other = "Close gaps and overlaps between neighbor polygons"
+
+["gdal.flag.vector-clean-coverage.maximum-gap-width"]
+description = "Summary of --maximum-gap-width"
+other = "Maximum width of a gap to be closed"
+
+["gdal.vector.clip"]
+description = "Summary of gdal vector clip"
+other = "Cut shapes to a box or to another shape"
+
+["gdal.vector.combine"]
+description = "Summary of gdal vector combine"
+other = "Collect shapes into one feature per group"
+
+["gdal.flag.group-by"]
+description = "Summary of --group-by"
+other = "Names of field(s) by which inputs should be grouped"
+
+["gdal.vector.concat"]
+description = "Summary of gdal vector concat"
+other = "Join vector files into one"
+
+["gdal.flag.vector-concat.mode"]
+description = "Summary of --mode"
+other = "Determine the strategy to create output layers from source layers"
+
+["gdal.flag.source-layer-field-name"]
+description = "Summary of --source-layer-field-name"
+other = "Name of the new field to add to contain identification of the source layer, with value determined from 'source-layer-field-content'"
+
+["gdal.flag.field-strategy"]
+description = "Summary of --field-strategy"
+other = "How to determine target fields from source fields"
+
+["gdal.vector.concave-hull"]
+description = "Summary of gdal vector concave-hull"
+other = "Outline shapes closely"
+
+["gdal.flag.ratio"]
+description = "Summary of --ratio"
+other = "Ratio controlling the concavity"
+
+["gdal.vector.convert"]
+description = "Summary of gdal vector convert"
+other = "Convert a vector file, such as GeoJSON, GeoPackage, CSV, or KML"
+
+["gdal.vector.convex-hull"]
+description = "Summary of gdal vector convex-hull"
+other = "Draw the smallest convex outline around each shape"
+
+["gdal.vector.create"]
+description = "Summary of gdal vector create"
+other = "Create an empty vector file with its fields"
+
+["gdal.flag.field"]
+description = "Summary of --field"
+other = "Field to add as NAME:TYPE, such as name:String"
+
+["gdal.flag.vector-create.geometry-type"]
+description = "Summary of --geometry-type"
+other = "Layer geometry type"
+
+["gdal.flag.vector-create.like"]
+description = "Summary of --like"
+other = "Vector file whose fields the new one takes"
+
+["gdal.vector.dissolve"]
+description = "Summary of gdal vector dissolve"
+other = "Merge the parts of each shape that touch"
+
+["gdal.vector.edit"]
+description = "Summary of gdal vector edit"
+other = "Change the CRS, shape type, or metadata of a vector file"
+
+["gdal.flag.layer-metadata"]
+description = "Summary of --layer-metadata"
+other = "Metadata item of the layer as NAME=VALUE"
+
+["gdal.vector.explode-collections"]
+description = "Summary of gdal vector explode-collections"
+other = "Turn each part of a shape into a feature"
+
+["gdal.vector.export-schema"]
+description = "Summary of gdal vector export-schema"
+other = "Show the layers and fields of a vector file as a schema"
+
+["gdal.vector.filter"]
+description = "Summary of gdal vector filter"
+other = "Keep the features that match a condition or a box"
+
+["gdal.flag.where"]
+description = "Summary of --where"
+other = "Condition on the fields, such as \"population > 1000\""
+
+["gdal.vector.grid"]
+description = "Summary of gdal vector grid"
+other = "Interpolate scattered points into a raster"
+
+["gdal.flag.vector-grid.method"]
+description = "Summary of --method"
+other = "Way to interpolate the points"
+
+["gdal.flag.zfield"]
+description = "Summary of --zfield"
+other = "Field name from which to get Z values"
+
+["gdal.flag.extent"]
+description = "Summary of --extent"
+other = "Box of the result as xmin,ymin,xmax,ymax"
+
+["gdal.flag.sql"]
+description = "Summary of --sql"
+other = "One SELECT statement that picks the features"
+
+["gdal.flag.zoffset"]
+description = "Summary of --zoffset"
+other = "Value to add to the Z field value (applied before zmultiply)"
+
+["gdal.flag.zmultiply"]
+description = "Summary of --zmultiply"
+other = "Multiplication factor for the Z field value (applied after zoffset)"
+
+["gdal.flag.power"]
+description = "Summary of --power"
+other = "Weighting power"
+
+["gdal.flag.smoothing"]
+description = "Summary of --smoothing"
+other = "Smoothing parameter"
+
+["gdal.flag.radius"]
+description = "Summary of --radius"
+other = "Radius of the search circle"
+
+["gdal.flag.vector-grid.max-points"]
+description = "Summary of --max-points"
+other = "Maximum number of data points to use"
+
+["gdal.flag.min-points"]
+description = "Summary of --min-points"
+other = "Minimum number of data points to use"
+
+["gdal.vector.index"]
+description = "Summary of gdal vector index"
+other = "List vector files in one file, with the box of each"
+
+["gdal.flag.accept-different-schemas"]
+description = "Summary of --accept-different-schemas"
+other = "Also list files whose fields differ from the first one"
+
+["gdal.vector.info"]
+description = "Summary of gdal vector info"
+other = "Describe a vector file: layers, fields, features, and extent"
+
+["gdal.flag.limit"]
+description = "Summary of --limit"
+other = "Limit the number of features per layer (implies --features)"
+
+["gdal.flag.fid"]
+description = "Summary of --fid"
+other = "Feature identifier"
+
+["gdal.vector.layer-algebra"]
+description = "Summary of gdal vector layer-algebra"
+other = "Intersect, erase, or unite two layers"
+
+["gdal.flag.operation"]
+description = "Summary of --operation"
+other = "What to do with the two layers"
+
+["gdal.flag.layer-file"]
+description = "Summary of --layer-file"
+other = "Vector file with the other layer"
+
+["gdal.flag.no-input-field"]
+description = "Summary of --no-input-field"
+other = "Do not add any input field to output layer"
+
+["gdal.flag.no-method-field"]
+description = "Summary of --no-method-field"
+other = "Do not add any method field to output layer"
+
+["gdal.vector.make-point"]
+description = "Summary of gdal vector make-point"
+other = "Make points from columns of numbers"
+
+["gdal.flag.x"]
+description = "Summary of --x"
+other = "Field from which X coordinate should be read"
+
+["gdal.flag.y"]
+description = "Summary of --y"
+other = "Field from which Y coordinate should be read"
+
+["gdal.flag.z"]
+description = "Summary of --z"
+other = "Optional field from which Z coordinate should be read"
+
+["gdal.vector.make-valid"]
+description = "Summary of gdal vector make-valid"
+other = "Repair invalid shapes"
+
+["gdal.flag.vector-make-valid.method"]
+description = "Summary of --method"
+other = "Algorithm to use when repairing invalid geometries"
+
+["gdal.vector.partition"]
+description = "Summary of gdal vector partition"
+other = "Split a vector file into one file per value"
+
+["gdal.flag.vector-partition.field"]
+description = "Summary of --field"
+other = "Field whose values split the file"
+
+["gdal.flag.feature-limit"]
+description = "Summary of --feature-limit"
+other = "Maximum number of features per file"
+
+["gdal.vector.pipeline"]
+description = "Summary of gdal vector pipeline"
+other = "Run several vector steps in one pass"
+
+["gdal.vector.rasterize"]
+description = "Summary of gdal vector rasterize"
+other = "Burn shapes into a raster"
+
+["gdal.flag.attribute-name"]
+description = "Summary of --attribute-name"
+other = "Attribute name"
+
+["gdal.flag.init"]
+description = "Summary of --init"
+other = "Value of the pixels before the shapes"
+
+["gdal.flag.all-touched"]
+description = "Summary of --all-touched"
+other = "Enables the ALL_TOUCHED rasterization option"
+
+["gdal.flag.invert"]
+description = "Summary of --invert"
+other = "Invert the rasterization"
+
+["gdal.vector.rename-layer"]
+description = "Summary of gdal vector rename-layer"
+other = "Give a layer another name"
+
+["gdal.flag.output-layer"]
+description = "Summary of --output-layer"
+other = "Name of the new layer"
+
+["gdal.vector.reproject"]
+description = "Summary of gdal vector reproject"
+other = "Change the coordinates of shapes to another CRS"
+
+["gdal.vector.segmentize"]
+description = "Summary of gdal vector segmentize"
+other = "Add points so that no segment is longer than a length"
+
+["gdal.flag.max-length"]
+description = "Summary of --max-length"
+other = "Maximum length of a segment"
+
+["gdal.vector.select"]
+description = "Summary of gdal vector select"
+other = "Keep or drop fields"
+
+["gdal.flag.fields"]
+description = "Summary of --fields"
+other = "Field to keep. Add _ogr_geometry_ to keep the shapes too"
+
+["gdal.flag.vector-select.exclude"]
+description = "Summary of --exclude"
+other = "Exclude specified fields"
+
+["gdal.vector.set-field-type"]
+description = "Summary of gdal vector set-field-type"
+other = "Change the type of a field, such as text to a number"
+
+["gdal.flag.field-name"]
+description = "Summary of --field-name"
+other = "Field name"
+
+["gdal.flag.field-type"]
+description = "Summary of --field-type"
+other = "Target field type or subtype"
+
+["gdal.vector.set-geom-type"]
+description = "Summary of gdal vector set-geom-type"
+other = "Change the kind of shapes, such as to multi or 3D"
+
+["gdal.flag.multi"]
+description = "Summary of --multi"
+other = "Force geometries to MULTI geometry types"
+
+["gdal.flag.dim"]
+description = "Summary of --dim"
+other = "Force geometries to the specified dimension"
+
+["gdal.flag.single"]
+description = "Summary of --single"
+other = "Force geometries to non-MULTI geometry types"
+
+["gdal.vector.simplify"]
+description = "Summary of gdal vector simplify"
+other = "Draw shapes with fewer points"
+
+["gdal.flag.tolerance"]
+description = "Summary of --tolerance"
+other = "Distance tolerance for simplification"
+
+["gdal.vector.simplify-coverage"]
+description = "Summary of gdal vector simplify-coverage"
+other = "Simplify neighbor polygons without opening gaps"
+
+["gdal.flag.preserve-boundary"]
+description = "Summary of --preserve-boundary"
+other = "Whether the exterior boundary should be preserved"
+
+["gdal.vector.sort"]
+description = "Summary of gdal vector sort"
+other = "Put near features next to each other"
+
+["gdal.vector.sql"]
+description = "Summary of gdal vector sql"
+other = "Run one SELECT statement on a vector file"
+
+["gdal.flag.vector-sql.sql"]
+description = "Summary of --sql"
+other = "The SELECT statement. The layer has the name of its file"
+
+["gdal.vector.swap-xy"]
+description = "Summary of gdal vector swap-xy"
+other = "Exchange the X and Y coordinates"
+
+["gdal.vector.update"]
+description = "Summary of gdal vector update"
+other = "Write a copy of one vector file with the features of another merged in"
+
+["gdal.flag.key"]
+description = "Summary of --key"
+other = "Field that says which features are the same"
+
+["gdal.flag.vector-update.mode"]
+description = "Summary of --mode"
+other = "Set update mode"
+
+["gdal.vsi.group"]
+description = "Summary of gdal vsi"
+other = "List, copy, move, and synchronize local files"
+
+["gdal.vsi.copy"]
+description = "Summary of gdal vsi copy"
+other = "Copy a file, or a folder with --recursive, and compare the copy"
+
+["gdal.flag.recursive"]
+description = "Summary of --recursive"
+other = "Take a folder with everything inside"
+
+["gdal.vsi.list"]
+description = "Summary of gdal vsi list"
+other = "List the files of a folder"
+
+["gdal.vsi.move"]
+description = "Summary of gdal vsi move"
+other = "Move or rename one file"
+
+["gdal.vsi.sozip.group"]
+description = "Summary of gdal vsi sozip"
+other = "Make and check zip files with a seek index"
+
+["gdal.vsi.sozip.create"]
+description = "Summary of gdal vsi sozip create"
+other = "Make a zip file that opens fast at any place inside"
+
+["gdal.flag.enable-sozip"]
+description = "Summary of --enable-sozip"
+other = "Whether to automatically/systematically/never apply the SOZIP optimization"
+
+["gdal.flag.sozip-chunk-size"]
+description = "Summary of --sozip-chunk-size"
+other = "Bytes between two entry points of the seek index"
+
+["gdal.vsi.sozip.list"]
+description = "Summary of gdal vsi sozip list"
+other = "List a zip file with its seek indexes"
+
+["gdal.vsi.sozip.optimize"]
+description = "Summary of gdal vsi sozip optimize"
+other = "Rewrite a zip file so that it opens fast at any place inside"
+
+["gdal.vsi.sozip.validate"]
+description = "Summary of gdal vsi sozip validate"
+other = "Check a zip file and its seek indexes"
+
+["gdal.vsi.sync"]
+description = "Summary of gdal vsi sync"
+other = "Copy only the files that changed, into a file or folder"
+
+["gdal.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output"
+
+["gdal.arg.input"]
+description = "Summary of the argument input"
+other = "Local file to read"
+
+["gdal.arg.inputs"]
+description = "Summary of the argument inputs"
+other = "Local files to read"
+
+["gdal.arg.output"]
+description = "Summary of the argument output"
+other = "File to write. Its extension picks the format"
+
+["gdal.arg.folder-output"]
+description = "Summary of the argument folder-output"
+other = "New folder to write"
+
+["gdal.arg.base"]
+description = "Summary of the argument base"
+other = "File whose copy takes the changes"
+
+["gdal.arg.reference"]
+description = "Summary of the argument reference"
+other = "Raster to compare with"
+
+["gdal.arg.frames"]
+description = "Summary of the argument frames"
+other = "Folder that holds the map frames"
+
+["gdal.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder to list"
+
+["gdal.arg.zip"]
+description = "Summary of the argument zip"
+other = "Zip file to read"
+
+["gdal.arg.geodatabase"]
+description = "Summary of the argument geodatabase"
+other = "File Geodatabase folder, such as data.gdb"
+
+["gdal.error.conflict"]
+description = "Message of an error (conflict)"
+other = "{{.Path}} changed during the work, so nothing replaced it"
+
+["gdal.hint.conflict"]
+description = "What to do about an error (conflict)"
+other = "Look at the file, then run the command again"
+
+["gdal.error.folder"]
+description = "Message of an error (folder)"
+other = "The folder {{.Path}} exists"
+
+["gdal.hint.folder"]
+description = "What to do about an error (folder)"
+other = "Give the name of a new folder"
+
+["gdal.error.dataset"]
+description = "Message of an error (dataset)"
+other = "GDAL cannot read the input: {{.Detail}}"
+
+["gdal.hint.dataset"]
+description = "What to do about an error (dataset)"
+other = "Check that the file is complete, and find its format with ncly gdal dataset identify"
+
+["gdal.error.refused"]
+description = "Message of an error (refused)"
+other = "GDAL refused the request: {{.Detail}}"
+
+["gdal.hint.refused"]
+description = "What to do about an error (refused)"
+other = "Change the value that the message names, or look at the input with ncly gdal raster info or ncly gdal vector info"
+
+["gdal.error.invalid"]
+description = "Message of an error (invalid)"
+other = "The request is not valid: {{.Detail}}"
+
+["gdal.error.runtime"]
+description = "Message of an error (runtime)"
+other = "GDAL failed: {{.Detail}}"
+
+["gdal.hint.runtime"]
+description = "What to do about an error (runtime)"
+other = "Check the input, then run the command again"
+
+["gdal.hint.input"]
+description = "What to do about an error (input)"
+other = "Give a local file that exists and that you can read"
+
+["gdal.hint.output"]
+description = "What to do about an error (output)"
+other = "Give another output path in a folder that you can write to"
+
+["gdal.hint.recursive"]
+description = "What to do about an error (recursive)"
+other = "Add --recursive for a folder, and remove it for a file"
+
+["gdal.hint.text"]
+description = "What to do about an error (text)"
+other = "Give plain text without a line break, a network address, a /vsi path, or a leading @"
+
+["gdal.hint.numbers"]
+description = "What to do about an error (numbers)"
+other = "Give numbers separated by commas, such as 10,20.5"
+
+["gdal.hint.crs"]
+description = "What to do about an error (crs)"
+other = "Give a code such as EPSG:4326"
+
+["gdal.hint.sql"]
+description = "What to do about an error (sql)"
+other = "Give one SELECT statement without a semicolon or ogr_geocode"
+
+["gdal.hint.step"]
+description = "What to do about an error (step)"
+other = "Give a step that transforms data, such as \"hillshade --azimuth=100\" or \"buffer 0.1\""
+
+["gdal.hint.same-format"]
+description = "What to do about an error (same-format)"
+other = "Give the output the same extension as the file it comes from"
+
+["gdal.hint.raster-format"]
+description = "What to do about an error (raster-format)"
+other = "Use .tif, .png, .jpg, or .img"
+
+["gdal.hint.vector-format"]
+description = "What to do about an error (vector-format)"
+other = "Use .geojson, .geojsonl, .gpkg, .fgb, .csv, .kml, or .sqlite"
+
+["gdal.hint.any-format"]
+description = "What to do about an error (any-format)"
+other = "Use a raster extension such as .tif, or a vector extension such as .gpkg"
+
+["gdal.hint.cube-format"]
+description = "What to do about an error (cube-format)"
+other = "Use a folder name that ends in .zarr"
+
+["gdal.hint.contents"]
+description = "What to do about an error (contents)"
+other = "Give A.TOC in the folder of the frames, such as RPF and RPF/A.TOC"
+
+["gdal.hint.sync-folder"]
+description = "What to do about an error (sync-folder)"
+other = "Create the folder first, or copy the source with ncly gdal vsi copy --recursive"
+
+["gdal.hint.formula"]
+description = "What to do about an error (formula)"
+other = "Give at most 26 inputs"
+
+["gdal.text.write.plan"]
+description = "Line for people (write.plan)"
+other = "Would write {{.Output}}: files {{.Files}}, {{.Size}}"
+
+["gdal.text.write.done"]
+description = "Line for people (write.done)"
+other = "Wrote {{.Output}}: files {{.Files}}, {{.Size}}"
+
+["gdal.text.read"]
+description = "Line for people (read)"
+other = "{{.Path}}:"
+
+["gdal.text.raster"]
+description = "Line for people (raster)"
+other = "{{.format}}, {{.width}} x {{.height}} pixels, bands {{.bands}}"
+
+["gdal.text.vector"]
+description = "Line for people (vector)"
+other = "{{.format}}, layers {{.layers}}, features {{.features}}, fields {{.fields}}"
+
+["gdal.text.cube"]
+description = "Line for people (cube)"
+other = "Arrays {{.arrays}}, values {{.values}}"
+
+["gdal.text.zip"]
+description = "Line for people (zip)"
+other = "Files {{.members}}, with a seek index {{.optimized_members}}"
+
+["gdal.text.tiles"]
+description = "Line for people (tiles)"
+other = "Tiles {{.tiles}}"
+
+["gdal.text.parts"]
+description = "Line for people (parts)"
+other = "Parts {{.parts}}, features {{.features}}"
+
+["gdal.text.compare"]
+description = "Line for people (compare)"
+other = "Differences {{.differences}}, pixels that differ {{.pixels_differing}}"
+
+["gdal.text.identify"]
+description = "Line for people (identify)"
+other = "Known formats {{.identified}} of {{.count}}"
+
+["gdal.text.pixel"]
+description = "Line for people (pixel)"
+other = "Column {{.column}}, line {{.line}}, value {{.value}}"
+
+["gdal.text.schema"]
+description = "Line for people (schema)"
+other = "Layers {{.layers}}, fields {{.fields}}"
+
+["gdal.text.list"]
+description = "Line for people (list)"
+other = "Entries {{.count}}, folders {{.folders}}"
+
+["gdal.text.sozip"]
+description = "Line for people (sozip)"
+other = "Valid zip file, files with a seek index {{.optimized_members}}"
+
+["gdal.text.readable"]
+description = "Line for people (readable)"
+other = "Every pixel or feature reads without an error"
+
+["gdal.text.drivers"]
+description = "Line for people (drivers)"
+other = "Formats {{.count}}, of which {{.writable}} can be written"
+
+["gdal.text.frames"]
+description = "Line for people (frames)"
+other = "Map frames {{.frames}}"
+
+["gdal.text.entry"]
+description = "Line for people (entry)"
+other = "- {{.Name}}: {{.Detail}}"
+
+["gdal.text.warning"]
+description = "Line for people (warning)"
+other = "GDAL says: {{.Text}}"
+
+["gdal.error.package"]
+description = "Message of an error (package)"
+other = "This GDAL lacks a part that comes with {{.Package}}"
+
+["gdal.hint.package"]
+description = "What to do about an error (package)"
+other = "Ask the user to install {{.Package}} with the package manager of the system, such as pacman on Arch Linux"
+
+["gdal.hint.busy"]
+description = "What to do about an error (busy)"
+other = "Close the program that uses the file, then run the command again"
+
+["gdal.hint.parts"]
+description = "What to do about an error (parts)"
+other = "Give _metadata in the folder of the Parquet files, such as set/_metadata with set/a.parquet"
+
+["gdal.text.sidecar"]
+description = "Warning about an ignored file"
+other = "{{.Path}} is not read, so its CRS, position, or nodata value is missing here"
+
+["gdal.text.no-position"]
+description = "Warning about an output format"
+other = "PNG and JPEG files hold no CRS, no position, and no nodata value. Use .tif or .img to keep them"
+
+["gdal.text.no-crs"]
+description = "Warning about an output format"
+other = "A CSV file holds no CRS. The shapes are in its WKT column"
+
+["gdal.text.verdict"]
+description = "Line for people (verdict)"
+other = "Valid: {{.valid}}, problems {{.problem_count}}"
+
+["gdal.text.pdf"]
+description = "Line for people (pdf)"
+other = "Layers {{.layer_count}}"
+
+["gdal.text.index"]
+description = "Line for people (index)"
+other = "Indexed files {{.indexed_files}}, features {{.features}}"
+
+["gdal.driver.cog.group"]
+description = "Summary of gdal driver cog"
+other = "Check cloud optimized GeoTIFF files"
+
+["gdal.driver.cog.validate"]
+description = "Summary of gdal driver cog validate"
+other = "Check that a GeoTIFF is cloud optimized, and read all its pixels"
+
+["gdal.driver.gpkg.validate"]
+description = "Summary of gdal driver gpkg validate"
+other = "Check a GeoPackage against its standard"
+
+["gdal.driver.pdf.group"]
+description = "Summary of gdal driver pdf"
+other = "Look into maps in PDF files"
+
+["gdal.driver.pdf.list-layers"]
+description = "Summary of gdal driver pdf list-layers"
+other = "List the layers of a PDF"
+
+["gdal.driver.parquet.group"]
+description = "Summary of gdal driver parquet"
+other = "Work with sets of Parquet files"
+
+["gdal.driver.parquet.create-metadata-file"]
+description = "Summary of gdal driver parquet create-metadata-file"
+other = "Make the _metadata index of a folder of Parquet files"

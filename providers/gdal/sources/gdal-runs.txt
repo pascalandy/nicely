@@ -1,0 +1,135 @@
+Runs of gdal 3.13.4 on small files, for exits, messages, and defects. Progress bars and usage lines are left out.
+
+$ gdal raster info none.tif
+ERROR 4: none.tif: No such file or directory
+exit 1
+
+$ gdal raster info ./junk.tif
+ERROR 4: `./junk.tif' not recognized as being in a supported file format.
+exit 1
+
+$ gdal raster convert cut.tif /tmp/t/a.tif
+0ERROR 1: TIFFFillStrip:Read error at scanline 4294967295; got 30 bytes, expected 343
+ERROR 1: TIFFReadEncodedStrip() failed.
+ERROR 1: cut.tif, band 1: IReadBlock failed at X offset 0, Y offset 0: TIFFReadEncodedStrip() failed.
+exit 1
+
+$ gdal dataset check cut.tif
+ERROR 1: TIFFFillStrip:Read error at scanline 4294967295; got 30 bytes, expected 343
+ERROR 1: TIFFReadEncodedStrip() failed.
+ERROR 1: cut.tif, band 1: IReadBlock failed at X offset 0, Y offset 0: TIFFReadEncodedStrip() failed.
+exit 1
+
+$ gdal raster hillshade dem.tif /tmp/t/a.tif --azimuth=x
+ERROR 5: hillshade: Expected real value for argument '--azimuth', but got 'x'.
+exit 1
+
+$ gdal raster hillshade dem.tif /tmp/t/a.tif --xscale 2
+ERROR 1: When one of -xscale or -yscale is specified, both must be specified.
+exit 1
+
+$ gdal raster reproject dem.tif /tmp/t/a.tif --output-crs EPSG:99999999
+ERROR 1: PROJ: proj_create_from_database: crs not found: EPSG:99999999
+ERROR 1: reproject: Invalid value for 'output-crs' argument
+exit 1
+
+$ gdal raster scale dem.tif /tmp/t/a.tif --input-min 5
+ERROR 1: scale: Argument(s) 'input-min' require(s) that the following argument(s) are also specified: input-max.
+exit 1
+
+$ gdal raster compare dem.tif dem8.tif
+
+Reference file has size 733 bytes, whereas input file has size 521 bytes.
+Reference band 1 has data type Float32, but input band has data type Byte
+1: pixels differing: 119
+1: maximum pixel value difference: 9999.000000
+Reference band 1 has mask flags = 8 , but input band has mask flags = 1
+exit 5
+
+$ gdal raster compare dem.tif dem.tif
+exit 0
+
+$ gdal vsi sozip validate junk.tif
+ERROR 1: validate: junk.tif is not a valid .zip file
+exit 1
+
+$ gdal vsi sozip optimize plain.zip /tmp/t/o.zip
+Adding plain.zip... (1/3)
+Adding /vsizip/{plain.zip}/pts.geojson... (2/3)
+...Adding /vsizip/{plain.zip}/ab.txt... (3/3)
+..
+exit 0
+
+$ gdal vsi sozip list /tmp/t/o.zip
+  Length          DateTime        Seek-optimized / chunk size  Name               Properties
+-----------  -------------------  ---------------------------  -----------------  --------------
+        429  2026-12-26 01:49:52                               plain.zip               
+        639  2026-12-26 01:49:52                               pts.geojson               
+        361  2026-12-26 01:49:52                               ab.txt               
+exit 0
+
+$ gdal raster create /tmp/t/nd.tif --size 2,2 --nodata 0
+exit 0
+
+$ gdal raster info /tmp/t/nd.tif --min-max --format json
+ERROR 1: nd.tif, band 1: Failed to compute min/max, no valid pixels found in sampling.
+exit 0
+
+$ gdal vector create /tmp/t/c.gpkg --like pts.gpkg
+ERROR 3: Cannot open file '{
+exit 0
+
+$ gdal mdim info /tmp/t/c.zarr --stats --array time
+{
+  "type": "array",
+  "name": "time",
+  "datatype": "Float64",
+  "dimensions": [
+    {
+      "name": "time",
+      "full_name": "/time",
+      "size": 2,
+      "indexing_variable": {
+        "time": {
+          "full_name": "/time",
+          "datatype": "Float64",
+          "dimensions": [
+exit 0
+
+$ ls -A /tmp/t/c.zarr
+.zgroup
+.zmetadata
+pam.aux.xml
+temp
+time
+exit 0
+
+$ gdal driver cog validate dem.tif
+ERROR 1: Traceback (most recent call last):
+  File "cog_validate_module_0x0", line 1, in <module>
+ModuleNotFoundError: No module named 'osgeo_utils'
+
+exit 1
+
+$ gdal driver gpkg validate pts.gpkg
+ERROR 1: Traceback (most recent call last):
+  File "gpkg_validate_module_0x0", line 1, in <module>
+ModuleNotFoundError: No module named 'osgeo_utils'
+
+exit 1
+
+$ gdal driver pdf
+ERROR 1: libpoppler.so.167: cannot open shared object file: No such file or directory
+ERROR 1: libpoppler.so.167: cannot open shared object file: No such file or directory
+exit 1
+
+$ gdal driver parquet
+ERROR 1: libarrow_dataset.so.2600: cannot open shared object file: No such file or directory
+ERROR 1: libarrow_dataset.so.2600: cannot open shared object file: No such file or directory
+exit 1
+
+$ strings /usr/lib/gdalplugins/gdal_PDF.so | grep -x list-layers
+list-layers
+
+$ strings /usr/lib/gdalplugins/ogr_Parquet.so | grep -o create-metadata-file
+create-metadata-file

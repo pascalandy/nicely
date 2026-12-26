@@ -794,9 +794,12 @@ command = "sudo pacman -S poppler"
 
 [tool.mupdf-tools]
 kind = "cli"
+executable = "mutool"
 collections = ["pdf"]
 evidence = "brew 11,268"
-status = "candidate"
+status = "distilled"
+provider = "mupdftools"
+access = "open"
 
 [tool.mupdf-tools.install.macos]
 with = "brew"
@@ -2899,7 +2902,8 @@ command = "npm install -g agent-browser"
 kind = "cli"
 collections = ["browser"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "buku"
 access = "open"
 
 [tool.buku.install.macos]
@@ -3004,7 +3008,9 @@ command = "sudo pacman -S gpsbabel"
 kind = "cli"
 collections = ["map"]
 evidence = "brew 56,173 (#329)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "gdal"
 
 [tool.gdal.install.macos]
 with = "brew"
@@ -4620,7 +4626,8 @@ command = "sudo pacman -S timew"
 kind = "cli"
 collections = ["tasks"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "watson"
 access = "open"
 
 [tool.watson.install.macos]
