@@ -56,6 +56,9 @@ func (c Client) Inspect(ctx context.Context, call provider.Call, path string) (I
 	if err := s.add(path); err != nil {
 		return Info{}, err
 	}
+	if err := s.decode(); err != nil {
+		return Info{}, err
+	}
 	p := s.list[0]
 	ended, err := s.run(ctx, []string{"--color-info", "--extension-info", "--size-info", s.copies[0]})
 	if err != nil {
@@ -122,6 +125,11 @@ func (i *Info) read(text string, p *picture) error {
 	}
 	if !ok {
 		return errReport
+	}
+	// gifsicle prints each byte outside ASCII as an octal number, so the texts come from the file.
+	i.Comments = p.texts
+	for n, f := range p.frames {
+		i.List[n].Name = strings.ToValidUTF8(f.name, "\uFFFD")
 	}
 	return nil
 }

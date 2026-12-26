@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -88,6 +89,23 @@ func TestRefusesInBothModes(t *testing.T) {
 		{name: "too many colors", verb: "colors", flags: flags{"force": "true", "count": "2"}, args: []string{in, old}, want: runtime},
 		{name: "color outside the palette", verb: "palette", flags: flags{"force": "true", "palette": "gray"}, args: []string{in, old}, want: runtime},
 	}
+	// A frame name stands in an extension before its frame, and the first frame starts after the color table and the loop.
+	named := func(names ...string) string {
+		data, at := bytes.Clone(raw[:len(raw)-1]), 0
+		for _, name := range names {
+			at += bytes.Index(data[at:], []byte("\x21\xf9"))
+			block := append([]byte{0x21, 0xce, byte(len(name))}, name+"\x00"...)
+			data = append(data[:at:at], append(block, data[at:]...)...)
+			at += len(block) + 2
+		}
+		return put(t, filepath.Join(dir, strings.ReplaceAll(strings.Join(names, "+"), " ", "_")+" named.gif"), append(data, 0x3b))
+	}
+	rows = append(rows,
+		row{name: "used frame name", verb: "name", flags: flags{"frame": "0", "name": "b"}, args: []string{named("a", "b"), out}, want: usage},
+		row{name: "unsafe frame name", verb: "explode", flags: flags{"by-name": "true"}, args: []string{named("a b"), out}, want: usage},
+		row{name: "same frame names", verb: "explode", flags: flags{"by-name": "true"}, args: []string{named("a", "a"), out}, want: usage},
+		row{name: "too many pixels", args: []string{put(t, at("wide.gif"), narrowed(raw)), out}, want: own("GIFSICLE_INVALID_IMAGE")},
+	)
 	for name, path := range bad {
 		rows = append(rows, row{name: "damaged, " + name, args: []string{path, out}, want: own("GIFSICLE_INVALID_IMAGE")})
 	}
@@ -97,7 +115,7 @@ func TestRefusesInBothModes(t *testing.T) {
 			r.args = []string{out, in}
 		}
 		if tc.list != "" {
-			r.lists = map[string][]string{"change": {tc.list}}
+			r.lists = map[string][]string{"change": strings.Fields(tc.list)}
 		}
 		rows = append(rows, r)
 	}
@@ -121,6 +139,12 @@ func TestRefusesInBothModes(t *testing.T) {
 		})
 	}
 	tool(t, save, raw)
+	for _, tc := range []flags{{"fit": "60000x60000"}, {"geometry": "60000x60000>"}, {"geometry": "320x>"}, {"geometry": "x4"}, {"geometry": "5x4!"}} {
+		tc["force"] = "true"
+		if v, _ := run(t, call(t, "resize", tc, in, at("sized.gif"))); v.Exit != 0 {
+			t.Errorf("%v: got %+v", tc, v)
+		}
+	}
 	if v, _ := run(t, call(t, "optimize", nil, put(t, at("small.gif"), small), out)); v.Exit != 0 {
 		t.Fatalf("a GIF without a screen width: got %+v", v)
 	}

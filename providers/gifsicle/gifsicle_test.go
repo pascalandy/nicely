@@ -87,6 +87,19 @@ func TestExplode(t *testing.T) {
 	}
 }
 
+// TestExplodeManyFrames uses the width that gifsicle gives to the numbers of 1001 frames or more.
+func TestExplodeManyFrames(t *testing.T) {
+	dir := t.TempDir()
+	in := put(t, filepath.Join(dir, "in.gif"), animation(t, 5, make([]int, 1001)...))
+	tool(t, "for last; do :; done\n/bin/cat \"$MADE\" > \"$last.0007\"\n", animation(t, 5, 0))
+	if v, _ := run(t, call(t, "explode", map[string]string{"frames": "7"}, in, filepath.Join(dir, "f.gif"))); v.Exit != 0 {
+		t.Fatalf("got %+v", v)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "f-0007.gif")); err != nil {
+		t.Fatal(err)
+	}
+}
+
 const report = `cat <<'END'
 * in-0.gif 2 images
   logical screen 5x4
@@ -116,6 +129,17 @@ func TestInfo(t *testing.T) {
 		if v, _ := run(t, call(t, "info", nil, in)); v.Lead != contract.Runtime || v.Exit != contract.ExitRuntime {
 			t.Errorf("%v: got %+v", change, v)
 		}
+	}
+}
+
+// TestInfoComments skips an empty comment as gifsicle does, and reads the text from the file.
+func TestInfoComments(t *testing.T) {
+	raw := animation(t, 5, 0, 1)
+	in := put(t, filepath.Join(t.TempDir(), "in.gif"), append(raw[:len(raw)-1:len(raw)-1], "\x21\xfe\x00\x21\xfe\x03\xc3\xa9!\x00\x3b"...))
+	tool(t, strings.Replace(strings.Replace(report, "cat ", "/bin/cat ", 1), "\nEND", "\n  end comment \\303\\251!\nEND", 1), nil)
+	v, data := run(t, call(t, "info", nil, in))
+	if texts, _ := data["comment_texts"].([]string); v.Exit != 0 || len(texts) != 1 || texts[0] != "é!" {
+		t.Fatalf("got %+v, %v", v, data["comment_texts"])
 	}
 }
 
@@ -155,6 +179,26 @@ func TestPublishesUnderTheUmask(t *testing.T) {
 	info, err := os.Stat(out)
 	if v.Exit != 0 || err != nil || info.Mode().Perm()&0o077 != 0 {
 		t.Fatalf("got %+v, %v, %v", v, info, err)
+	}
+}
+
+// TestChangeDuringTheWork writes into an output while gifsicle runs, with an output that already stood there.
+func TestChangeDuringTheWork(t *testing.T) {
+	dir := t.TempDir()
+	in := put(t, filepath.Join(dir, "in.gif"), animation(t, 5, 1, 1))
+	for verb, name := range map[string]string{"optimize": "o.gif", "explode": "o-001.gif"} {
+		target := put(t, filepath.Join(dir, name), []byte("keep"))
+		saves := save
+		if verb == "explode" {
+			saves = "for last; do :; done\nfor n in 000 001; do /bin/cat \"$MADE\" > \"$last.$n\"; done\n"
+		}
+		tool(t, "echo late >> '"+target+"'\n"+saves, animation(t, 5, map[string][]int{"optimize": {1, 1}, "explode": {1}}[verb]...))
+		if v, _ := run(t, call(t, verb, map[string]string{"force": "true"}, in, filepath.Join(dir, "o.gif"))); v.Lead != "GIFSICLE_OUTPUT_CONFLICT" {
+			t.Errorf("%s: got %+v", verb, v)
+		}
+		if got, _ := os.ReadFile(target); string(got) != "keeplate\n" {
+			t.Errorf("%s: output holds %q", verb, got)
+		}
 	}
 }
 

@@ -16,8 +16,6 @@ type task struct {
 	join bool
 	// check compares the result with the request.
 	check func(out *picture, f Facts, m measured) error
-	// read holds the other files that the command reads.
-	read []string
 	// parts holds the frames to save apart. It is nil for one result.
 	parts  []int
 	byName bool

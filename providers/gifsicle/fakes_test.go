@@ -83,6 +83,13 @@ func animation(t *testing.T, w int, frames ...int) []byte {
 	return b.Bytes()
 }
 
+// narrowed makes the last frame one pixel narrower than its data.
+func narrowed(raw []byte) []byte {
+	data := bytes.Clone(raw)
+	data[bytes.LastIndex(data, []byte("\x2c\x00\x00\x00\x00"))+5]--
+	return data
+}
+
 func call(t *testing.T, verb string, flags map[string]string, args ...string) provider.Call {
 	t.Helper()
 	return provider.Call{Path: "gifsicle " + verb, Args: args, Flags: flags, JSON: true, Printer: printer(t)}

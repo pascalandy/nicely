@@ -98,7 +98,11 @@ func change(s *session, r Request) (task, error) {
 			return task{}, err
 		}
 		from, to = list[0], list[len(list)-1]+1
-		if to-from != len(list) || r.Verb == "insert" && len(list) != 1 {
+		inOrder := true
+		for i, n := range list {
+			inOrder = inOrder && n == from+i
+		}
+		if !inOrder || r.Verb == "insert" && len(list) != 1 {
 			return task{}, invalid("run", "%q is not one frame, or one run of frames in order", text)
 		}
 		words = []string{"--insert-before", number(from)}

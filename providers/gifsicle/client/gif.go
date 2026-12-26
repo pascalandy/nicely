@@ -5,6 +5,7 @@ import (
 	"compress/lzw"
 	"errors"
 	"io"
+	"strings"
 )
 
 // Budgets of one image. gifsicle and the checks both hold whole frames in memory.
@@ -36,6 +37,7 @@ type picture struct {
 	table                []rgb
 	loop                 int // -1 without a loop, and 0 for an endless one.
 	comments, extensions int
+	texts                []string // The comments.
 	frames               []frame
 }
 
@@ -146,8 +148,11 @@ func (p *picture) extension(c *cursor, next *frame) {
 			next.transparent = int(b[3])
 		}
 	case labelComment:
-		c.blocks()
-		p.comments++
+		// gifsicle drops an empty comment.
+		if text := c.blocks(); len(text) > 0 {
+			p.comments++
+			p.texts = append(p.texts, strings.ToValidUTF8(string(text), "\uFFFD"))
+		}
 	case labelName:
 		next.name = string(c.blocks())
 	case labelApp:
@@ -195,6 +200,10 @@ func (f *frame) pixels() ([]byte, error) {
 	defer func() { _ = r.Close() }()
 	data := make([]byte, f.width*f.height)
 	if _, err := io.ReadFull(r, data); err != nil {
+		return nil, errGIF
+	}
+	// More pixels than the frame holds are a mark of damage, and gifsicle only warns about them.
+	if n, _ := r.Read(make([]byte, 1)); n > 0 {
 		return nil, errGIF
 	}
 	if !f.interlaced {

@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	geometry = regexp.MustCompile(`^([0-9]{1,5}|_)(?:x([0-9]{1,5}|_))?([%!^<>]{0,4})$`)
+	geometry = regexp.MustCompile(`^([0-9]{1,5}|_)?(?:x([0-9]{1,5}|_)?)?([%!^<>]{0,4})$`)
 	factor   = regexp.MustCompile(`^[0-9]{1,5}(\.[0-9]{1,6})?$`)
 	area     = regexp.MustCompile(`^([0-9]{1,5}),([0-9]{1,5})(?:\+(-?[0-9]{1,5})x(-?[0-9]{1,5})|-([0-9]{1,5}),([0-9]{1,5}))$`)
 )
@@ -24,12 +24,15 @@ func resize(s *session, r Request) (task, error) {
 	var ways [][]string
 	limit := [2]float64{}
 	check := func(Facts) bool { return true }
-	// scaled bounds a size that keeps the proportions. A side of 0 is free.
-	scaled := func(x, y int, grow bool) {
+	// scaled bounds a size that keeps the proportions. A side of 0 is free, and shrink never makes the picture larger.
+	scaled := func(x, y int, grow, shrink bool) {
 		a, b := float64(x)/float64(w), float64(y)/float64(h)
 		f := math.Min(a, b)
 		if x == 0 || y == 0 || grow {
 			f = math.Max(a, b)
+		}
+		if shrink {
+			f = math.Min(f, 1)
 		}
 		limit = [2]float64{f*float64(w) + 1, f*float64(h) + 1}
 	}
@@ -42,7 +45,7 @@ func resize(s *session, r Request) (task, error) {
 		if err != nil {
 			return task{}, err
 		}
-		scaled(x, y, false)
+		scaled(x, y, false, false)
 		option := "--resize=" + side(x) + "x" + side(y)
 		switch {
 		case x > 0 && y > 0:
@@ -61,7 +64,7 @@ func resize(s *session, r Request) (task, error) {
 			if err != nil {
 				return task{}, err
 			}
-			scaled(x, y, false)
+			scaled(x, y, false, name == "fit")
 			ways = append(ways, []string{"--resize-" + name + "=" + side(x) + "x" + side(y)})
 			check = func(f Facts) bool {
 				inside := (x == 0 || f.Width <= x) && (y == 0 || f.Height <= y)
@@ -76,13 +79,17 @@ func resize(s *session, r Request) (task, error) {
 		}
 		x, y := atoi(m[1]), atoi(m[2])
 		if strings.Contains(m[3], "%") {
-			if m[2] == "" {
-				y = x
+			// One number counts for both sides.
+			if x == 0 || y == 0 {
+				x, y = max(x, y), max(x, y)
 			}
 			x, y = (x*w+99)/100, (y*h+99)/100
 		}
 		// The free form can grow to either side, so its bound is the larger one.
-		scaled(x, y, true)
+		scaled(x, y, true, strings.Contains(m[3], ">"))
+		if strings.Contains(m[3], "!") && x > 0 && y > 0 {
+			limit = [2]float64{float64(x), float64(y)}
+		}
 		ways = append(ways, []string{"--resize-geometry=" + text})
 	}
 	if text := r.Flags["scale"]; text != "" {

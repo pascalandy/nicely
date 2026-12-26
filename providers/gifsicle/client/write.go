@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -38,28 +39,51 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		return Result{}, err
 	}
 	defer s.close()
-	if err := s.load(append(append([]string{}, r.Inputs...), r.Lists["add"]...)); err != nil {
-		return Result{}, err
+	res, t := Result{Files: []File{{Path: r.Output}}}, task{}
+	prepare := func() error {
+		if err := s.load(append(append([]string{}, r.Inputs...), r.Lists["add"]...)); err != nil {
+			return err
+		}
+		for _, n := range s.bytes {
+			res.InputBytes += n
+		}
+		t, err = plans[r.Verb](s, r)
+		return err
 	}
-	t, err := plans[r.Verb](s, r)
-	if err != nil {
-		return Result{}, err
+	work := func() error {
+		if err := prepare(); err != nil {
+			return err
+		}
+		return s.make(ctx, t, r, &res)
 	}
-	res := Result{}
-	for _, n := range s.bytes {
-		res.InputBytes += n
-	}
-	read := append(append([]string{}, s.names...), t.read...)
-	for _, n := range t.parts {
-		res.Files = append(res.Files, File{Path: s.partPath(t, r.Output, n), Frame: n})
-	}
-	if t.parts == nil {
-		res.Files = []File{{Path: r.Output}}
-	}
-	for i := range res.Files {
-		if err := r.reserve(&res.Files[i], read); err != nil {
+	if r.Verb == "explode" {
+		// The input gives the number of outputs, so it is read before their paths are known.
+		if err := prepare(); err != nil {
 			return Result{}, err
 		}
+		res.Files = nil
+		for _, n := range t.parts {
+			res.Files = append(res.Files, File{Path: s.partPath(t, r.Output, n), Frame: n})
+		}
+		work = func() error { return s.make(ctx, t, r, &res) }
+	}
+	for i := range res.Files {
+		if err := r.reserve(&res.Files[i]); err != nil {
+			return Result{}, err
+		}
+	}
+	if r.DryRun {
+		err = work()
+	} else {
+		err = publish(res.Files, r.Force, work)
+	}
+	return res, err
+}
+
+// make decodes the inputs, runs gifsicle, and decodes and checks what it made.
+func (s *session) make(ctx context.Context, t task, r Request, res *Result) error {
+	if err := s.decode(); err != nil {
+		return err
 	}
 	stage := filepath.Join(s.dir, "out")
 	ended, err := s.run(ctx, append(t.args, "--output", stage))
@@ -68,23 +92,13 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		lost.Color = r.Flags["color"]
 	}
 	if err != nil {
-		return Result{}, err
+		return err
 	}
 	res.Messages = messages(string(ended.Stderr))
 	if t.parts != nil {
-		err = s.parts(t, stage, &res)
-	} else {
-		err = s.single(t, stage, &res)
+		return s.parts(t, stage, res)
 	}
-	if err != nil || r.DryRun {
-		return res, err
-	}
-	for i := range res.Files {
-		if err := res.Files[i].publish(r.Force); err != nil {
-			return res, err
-		}
-	}
-	return res, nil
+	return s.single(t, stage, res)
 }
 
 // messages keeps the warnings of gifsicle, without its own name in front.
@@ -149,8 +163,8 @@ func (s *session) suffix(t task, n int) string {
 	if name := s.list[0].frames[n].name; t.byName && name != "" {
 		return name
 	}
-	text := strconv.Itoa(n)
-	return strings.Repeat("0", max(0, 3-len(text))) + text
+	// gifsicle gives each number the width of the last one, and at least 3 digits.
+	return fmt.Sprintf("%0*d", max(3, len(strconv.Itoa(len(s.list[0].frames)-1))), n)
 }
 
 // partPath puts the number or the name of a frame before the extension.

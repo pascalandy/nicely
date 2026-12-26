@@ -71,7 +71,7 @@ func (s *session) read(path, name string) ([]byte, string, error) {
 	return raw, copied, os.WriteFile(copied, raw, 0o600)
 }
 
-// add reads one GIF.
+// add reads one GIF, without its pixels.
 func (s *session) add(path string) error {
 	raw, copied, err := s.read(path, "in-"+strconv.Itoa(len(s.list))+".gif")
 	if err != nil {
@@ -84,13 +84,20 @@ func (s *session) add(path string) error {
 	if !p.fits() {
 		return &LargeError{path}
 	}
-	for i := range p.frames {
-		if _, err := p.frames[i].pixels(); err != nil {
-			return &ImageError{path}
-		}
-	}
 	s.names, s.copies = append(s.names, path), append(s.copies, copied)
 	s.list, s.bytes = append(s.list, p), append(s.bytes, int64(len(raw)))
+	return nil
+}
+
+// decode refuses a GIF with a damaged frame. gifsicle repairs one with exit 0.
+func (s *session) decode() error {
+	for i, p := range s.list {
+		for n := range p.frames {
+			if _, err := p.frames[n].pixels(); err != nil {
+				return &ImageError{s.names[i]}
+			}
+		}
+	}
 	return nil
 }
 

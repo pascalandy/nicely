@@ -170,3 +170,16 @@ $ gifsicle --xinfo o.gif
   + image #2 8x6
     delay 0.30s
 [exit 0]
+
+## Pixels, comments, and numbers
+
+narrow.gif has one frame that is a pixel narrower than its data. accent.gif has an empty comment and one with an accent.
+
+$ gifsicle narrow.gif -o out.gif
+gifsicle:narrow.gif:#2: warning: 6 superfluous pixels of image data
+exit 0
+$ gifsicle --cinfo --xinfo --sinfo accent.gif | grep comment
+  end comment \303\251!
+$ gifsicle --explode long.gif "#0" "#1000" -o f    (1001 frames)
+f.0000
+f.1000

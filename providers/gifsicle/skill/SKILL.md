@@ -21,6 +21,6 @@ Read these keys of the answer:
 - `same_frames` is true when a viewer shows the wanted frames, pixel by pixel. After a lossy command, false is normal. After another command, look at the result before you use it
 - `messages` holds the warnings of gifsicle
 
-Each call reads its inputs and writes to a new path, never in place. An existing output needs `--force`. Run `--dry-run` first: it makes the same GIF in a private folder, so it gives the size and the refusals of the real run.
+Each call reads its inputs and writes to a new path, never in place. An existing output needs `--force`. A file that another program changes during the work is kept, with `GIFSICLE_OUTPUT_CONFLICT`. After that error, `explode` can have written its other files. Run `--dry-run` first: it makes the same GIF in a private folder, so it gives the size and the refusals of the real run.
 
 `GIFSICLE_TOO_COMPLEX` means that the frames have too many colors to become whole pictures. Lower them with `colors` to 255, then try again.

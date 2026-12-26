@@ -126,13 +126,12 @@ func palette(s *session, r Request) (task, error) {
 		return task{}, err
 	}
 	allowed := fixed[kind]
-	var read []string
 	if path != "" {
 		table, copied, err := s.colormap(path)
 		if err != nil {
 			return task{}, err
 		}
-		kind, read = copied, []string{path}
+		kind = copied
 		allowed = func(c rgb) bool { return slices.Contains(table, c) }
 	} else if allowed == nil {
 		return task{}, invalid("palette", "%q is no palette", kind)
@@ -146,7 +145,6 @@ func palette(s *session, r Request) (task, error) {
 		args = append(args, "--colors="+strconv.Itoa(count))
 	}
 	t := s.edit(args...)
-	t.read = read
 	t.check = func(_ *picture, f Facts, m measured) error {
 		for p := range m.colors {
 			if !allowed(rgb{byte(p >> 16), byte(p >> 8), byte(p)}) {
@@ -248,7 +246,6 @@ func remap(s *session, r Request) (task, error) {
 	}
 	// gifsicle takes the new table from a shell command. This one only prints the checked copy, by full path because PATH may hold only gifsicle.
 	t := s.edit("--transform-colormap=/bin/cat '" + strings.ReplaceAll(copied, "'", `'\''`) + "'")
-	t.read = []string{path}
 	t.view.color = func(p paint) paint {
 		if to, ok := swap[p]; ok {
 			return to
