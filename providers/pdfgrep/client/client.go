@@ -47,11 +47,7 @@ func (r Request) checkPaths() error {
 			if !r.Recursive {
 				return invalid("folder", "folder", "Path", path)
 			}
-			special, err := r.special(path)
-			if err != nil {
-				return err
-			}
-			if special != "" {
+			if special := r.special(path); special != "" {
 				return invalid("special", "special", "Path", special)
 			}
 			continue
