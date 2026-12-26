@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "855b538a8f29372b304e6d7e65a3563c31ed7a316c0d2f386820c5391f49ee7d"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encrypt", "encrypt-passphrase", "decrypt", "decrypt-passphrase"]

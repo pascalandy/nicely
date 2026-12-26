@@ -1,0 +1,157 @@
+Runs of 2026-12-26 with age 1.4.0. The keys a, b (post-quantum), c (classic), and the SSH keys were made for these runs. Long public keys are cut, and the last line of age, which asks for a report, is left out.
+
+## Keys
+$ age -r age1invalidchecksum1234567890 -o x s
+age: error: invalid recipient encoding: invalid checksum
+exit 1
+
+$ age -R small.pub -o x s
+age: warning: recipients file "small.pub": ignoring unsupported SSH key of type "ssh-rsa" at line 1
+age: error: failed to parse recipient file "small.pub": "small.pub": no recipients found
+exit 1
+
+$ age -d -i pem -o x c.age
+age: error: reading "pem": failed to obtain public key for "pem" SSH key: open pem.pub: no such file or directory
+
+Ensure "pem.pub" exists, or convert the private key "pem" to a modern format with "ssh-keygen -p -m RFC4716"
+exit 1
+
+$ age -e -i pem -o x s
+age: error: reading "pem": failed to obtain public key for "pem" SSH key: open pem.pub: no such file or directory
+
+Ensure "pem.pub" exists, or convert the private key "pem" to a modern format with "ssh-keygen -p -m RFC4716"
+exit 1
+
+$ age -r "$(cat a.pub)" -r "$(cat a.pub)" -o two.age s; grep -ac "^-> " two.age
+2
+age: warning: duplicate recipient "age1pq1na3..."
+exit 0
+
+$ cat a.pub b.pub a.pub a.pub >list; age -R list -r "$(cat b.pub)" -o x s
+exit 0
+
+$ cat c.pub c.pub >cc; age -R cc -o x s
+age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0
+
+$ cat ed.pub ed.pub >ee; age -R ee -o x s
+age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0
+
+$ age -i a.key -r "$(cat a.pub)" -o x s
+age: error: -i/--identity and -j can't be used in encryption mode unless symmetric encryption is explicitly selected with -e/--encrypt
+age: hint: did you forget to specify -d/--decrypt?
+exit 1
+
+## AGE_PQC_REQUIRED
+$ AGE_PQC_REQUIRED=YES age -r "$(cat c.pub)" -o x s
+age: error: refusing to encrypt to recipients that are not post-quantum
+age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
+age: hint:     age1h7wx7g...
+age: hint: see https://age-encryption.org/pq-warning for further guidance
+age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_INSECURE
+exit 1
+
+$ AGE_PQC_REQUIRED=YES age -d -i c.key c.age
+age: error: refusing to decrypt a file that is not encrypted to post-quantum recipients
+age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
+age: hint:     native X25519 recipient (age1...)
+age: hint: see https://age-encryption.org/pq-warning for further guidance
+age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT
+exit 1
+
+$ AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT age -r "$(cat c.pub)" -o x s
+age: error: refusing to encrypt to recipients that are not post-quantum
+age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
+age: hint:     age1h7wx7g...
+age: hint: see https://age-encryption.org/pq-warning for further guidance
+age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_INSECURE
+exit 1
+
+$ AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT age -d -i c.key c.age
+text
+age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0
+
+$ AGE_PQC_REQUIRED=1 age -r "$(cat c.pub)" -o x s
+age: error: invalid AGE_PQC_REQUIRED value "1"
+age: hint: the valid values are YES, ALLOW_ONLY_DECRYPT, and ALLOW_INSECURE
+exit 1
+
+$ AGE_PQC_REQUIRED=1 age -d -i c.key c.age
+age: error: invalid AGE_PQC_REQUIRED value "1"
+age: hint: the valid values are YES, ALLOW_ONLY_DECRYPT, and ALLOW_INSECURE
+exit 1
+
+## A damaged block of a recipient
+$ age -d -i a.key bad.age    (a.age, one letter of the body is a !)
+age: error: failed to read header: failed to parse header: parsing age header: malformed body line "nh91x!r+uAZ5m/s8rkWS5B5MM7mdOQYek14uzc8QhEY\n": illegal base64 data at input byte 5
+exit 1
+
+$ age -d -i a.key bad.age    (a.age, the body lost 64 letters)
+age: error: failed to read header: failed to parse header: failed to read line: EOF
+exit 1
+
+$ age -d -i a.key bad.age    (a.age, one letter of the arguments is a !)
+age: error: failed to parse mlkem768x25519 recipient: illegal base64 data at input byte 1489
+exit 1
+
+$ age -d -i a.key bad.age    (a.age, an added word in the arguments)
+age: error: invalid mlkem768x25519 recipient block
+exit 1
+
+$ age -d -i a.key bad.age    (a.age, the arguments lost 4 letters)
+age: error: failed to parse mlkem768x25519 recipient: illegal base64 data at input byte 1488
+exit 1
+
+$ age -d -i a.key bad.age    (a.age, a line added at the start of the body)
+age: error: encrypted value has unexpected length
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, one letter of the body is a !)
+age: error: failed to read header: failed to parse header: parsing age header: malformed body line "WASL4!fk4bOVyuN3L8SjML8MiO7Vad2cBxLPq6WwtHM\n": illegal base64 data at input byte 5
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, the body lost 64 letters)
+age: error: failed to read header: failed to parse header: failed to read line: EOF
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, one letter of the arguments is a !)
+age: error: failed to parse X25519 recipient: illegal base64 data at input byte 38
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, an added word in the arguments)
+age: error: invalid X25519 recipient block
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, the arguments lost 4 letters)
+age: error: invalid X25519 recipient block
+exit 1
+
+$ age -d -i c.key bad.age    (c.age, a line added at the start of the body)
+age: error: invalid X25519 recipient block: incorrect file key size
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, one letter of the body is a !)
+age: error: failed to read header: failed to parse header: parsing age header: malformed body line "wAPXm!cl+1i8ou3Nq0gKLv+Fl1A2dAEqD4TuGTB3eOE\n": illegal base64 data at input byte 5
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, the body lost 64 letters)
+age: error: failed to read header: failed to parse header: failed to read line: EOF
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, one letter of the arguments is a !)
+age: error: failed to parse ssh-ed25519 recipient: illegal base64 data at input byte 38
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, an added word in the arguments)
+age: error: invalid ssh-ed25519 recipient block
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, the arguments lost 4 letters)
+age: error: failed to parse ssh-ed25519 recipient: illegal base64 data at input byte 38
+exit 1
+
+$ age -d -i ed bad.age    (ed.age, a line added at the start of the body)
+age: error: no identity matched any of the recipients
+exit 1

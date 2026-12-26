@@ -1,0 +1,66 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "2eeb3c444cd14e573b0abf7f2f73e5d681ae21e44320b58680ea56ff8d7a0c8e"
+
+[[jobs]]
+id = "encrypt"
+source = "age"
+flags = ["--encrypt"]
+class = "command"
+wave = 1
+command = "age encrypt"
+status = "tested"
+owner = "claude-opus-5.6"
+tool_version = "1.4.0"
+evidence = "providers/age/live.json:33"
+
+[[jobs]]
+id = "encrypt-passphrase"
+source = "age"
+flags = ["--encrypt", "--passphrase"]
+class = "command"
+wave = 1
+command = "age passphrase encrypt"
+status = "tested"
+owner = "claude-opus-5.6"
+tool_version = "1.4.0"
+evidence = "providers/age/live.json:583"
+
+[[jobs]]
+id = "decrypt"
+source = "age"
+flags = ["--decrypt", "--identity"]
+class = "command"
+wave = 1
+command = "age decrypt"
+status = "tested"
+owner = "claude-opus-5.6"
+tool_version = "1.4.0"
+evidence = "providers/age/live.json:770"
+
+[[jobs]]
+id = "decrypt-passphrase"
+source = "age"
+flags = ["--decrypt"]
+class = "command"
+wave = 1
+command = "age passphrase decrypt"
+status = "tested"
+owner = "claude-opus-5.6"
+tool_version = "1.4.0"
+evidence = "providers/age/live.json:1087"
+
+[[jobs]]
+id = "show-help"
+source = "age"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "age"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,1292 @@
+{
+  "Fixtures": {
+    "armored.age": "LS0tLS1CRUdJTiBBR0UgRU5DUllQVEVEIEZJTEUtLS0tLQpZV2RsTFdWdVkzSjVjSFJwYjI0dWIzSm5MM1l4Q2kwK0lHMXNhMlZ0TnpZNGVESTFOVEU1SUZaM1dIVkdjMVJ4ClR6Z3hURzl6U0ZNMFdFSkJSMVZxU1ZjdlNWRnRRVVpYUVVad1ZFTjRhRk55VW1wUGJtaDVPREZtV25Rd1dubGgKU0hkd1VGUXdjRk5oWkV4SlZGcE5Memx6TW05TlNIY3lPR05JT0d0TFNERTJjSGxHZEZoVVpVdFFjMHhTVldVegpOQ3RFVFc1VmJrNHpTbmMxVmtzM1RHUkNOMk5IYjBSclZXSjRjVlJHZWt0eU1uZFphMVZvUXl0Wk5teE9iVU0yCmFYaFNVMUV3YjI1elNHMXhSRzAxWWtOMmNsUm5lR05NVUN0QllubzRZMnd4THpKbVFtZFdPRzFpU1VWQ1RrMW4KZVdzMU9URkJWMlV3YkVZNFpXTkhNbGRKZDJaR1VIcFNZbkphYmtOUFMwNTFObWRYZVc1dk1UbHRMMWhXUWt4dgpSVWxsYkdwNVJXNTFUU3RhZGpWYVNqaHRlbWhzV1c5T1lsVk1NR2xrTTBabU9VcG9URnBXV0dnM1QzUTNTR3M0CldsRnhaM0F5VFZSWVVYSndRa0UwTjNsMmFWUm1OaTh2WWtZdmFrazJNRE5STXpCck9FUlZWRzl2UW5WYWFqbFQKWXpkc2VtNHJVMWx3YlhscE5sSlJjMWx3UkZReVJEWlFLMWN2VldkNVExWXplVTFUZGtSMlZFMW1aemRoT1hCWQpORmxZWmxsU1ZVSmxiVlJxYlM5bGEwaHlUbFV2VFhkQlVXZE9PRWQyZW10R1NYWlNhRmhHUlVzdlVWWnVXSGxHCldHRXliUzlOV0N0blZ6UlNXSEEwY25JeVJTc3pjMmN3VUdSTk5VTlVObFkwU0VWRVJrOWxPVFp3SzJSUWVHdFAKTm10S2VXdzVTRVZFYUdWMmRuSk9Wemh4YUVGR04ydDZhbEZVVDJ0T1dsZHlVRGhqT1Vwa2FVeFBSMnhLY1d4RQpjV1paYzNod2RVVTJaMVprYkZSdFltb3labmRNZEVNNWFuTkRVMjlWV1VSeUsyOHljbmhZTkhodFFsSkhSa1V4CmIwMXdjVGhHYTBoaWFGbE5ZVTVRZEVGTlpFaElRMXBSYlhSWVQwZzNOV0pRU0ZCalptMWthWEJ0YkhCcVIzRXgKTlN0UVFWRjNkMjVuTnpkSVVURmtTVzl3VEVoT1UxTkVaa2x4TTFoMk5Vc3lOalp4VWpGMmFERmtRa1pLV0hrNQpVbEF4ZFdsSFQxWnpOMVF3TXl0VU5uSkhWWGxDZFdaSFFYRkNUWEUzYWpKU1NXVXZhMkZYVWpJMVpHSkRWMVl6CmRVRkNZWGhUTWpONGMyaFRZakp3TUZNdmJrZHFPSEZuU2toblRuUmhZaTg0Y1dGRVNsUTBPVXRSZWpOSFV6RjIKUW1oTVExVXphVEk0ZFU1RGRXdGhXR0l5UW1SSFFqZFZjMGhCTlRFdlJFa3dlVXBHVlV0NmRIRXpaa1JqWm05SwpORTFYUkhRM2FEYzVkbnAwUVZCWFpqWjRVa3BsT1hOaU0ySnZNR3RvYVVob01rZzBRbFV6VVdweEwxWlRaekphCmIweFlOME13ZEZJeVFtUnBWbkZMVDFVM05rTjJOMmhXVTJWWmRFeFRZbUYwVkZOSFVsbHlSa056V0dvME9YVTIKUkRkYU4yRTJhbGgxVTNFdmQydEdiVGg1VTNneE0wWXhibEE0Ylc1aFVEUnhaV1l6T0ZwWlFsQlVTVlJKWW5aVApVSEZFWTA1TFpIZG9TVUZIUTFGQ1lsRXhWbWRPZGt4VWQyd3diRlE1VHpaRk0yUXpkRlJ3TkVoUFVVUTFlakp4CmEzTnBNVFZZUXpSV2VtTjJUMnhrVlZaUlRVTXpjMWhGUVZVMlRrcHJURU5zWW1wSFNrVktjVVkxSzNJd1ZHRngKYUhaRUwwZHBkek5WY1RKclQwRXlXREpoUmtwRlVrbEVjVE41YTFGUVEybFBNRmc1WWpoa1pXSkxkWFUzWkZSNgphRzU1V0ROek1uSnZNRkZaYjBVek5HYzFUMWhNVVV0Q2NrWm5VbE5wWTFaSVRsbE1SRE5OT1VoTmVraG9RblpRCmVsRkxTMDFKUkhNMlRGUmtiM0ZvTlhkV1FpOXJiR0ZuTDFST1pWVk9aRVpWT1dabGNHOVZkM0JyU0ROVlVsWnYKVEZsSVlYaFpVSEIyYmk5U1RsbEhNRWMwTVdsWmEyZDNNbE5sWVZacmNURm9ZalJOTHpKa01WSXZkSEpNY2xWNQpNbEpMUjBSd1VVUk9iR2RqU0dwa04wazVPR3RPTlc5Tk4wcHpUbVF6V1VWRFMzbERXRWw0YlZVNE1XTnlVRWhDClFVdEtjR0l4VURCeVRFNHZaVlZsY1hORU1ISmxPR1JNVTNodllXeFVlR3hhU25WTlVVWnJhRXhOYkhkVVlUUXIKZW5GcU5HcFhURXhWYlZjNFFubHlNMEp0V0hOd05Xa3hla2syWTJObE1FMXFXWE5yZVVRd1RFeElXRmh6VGxkTQpiVlZ6ZGk5QlYwcEpTbTFRY0VST2RuaEdiR3hpTlRkTlRqTnRWeXRtZGs4ek1ERXJaMmRJVFRNd05XZ3hOVU4yCldtZFRjR3R2VVVjMVluUXlUMGhzTnk4MU5sRnRPWFF6T1VOMk1HdDZhakV5ZWsxd2VHbDRaelJyU1hWUWR3cHgKZGtNcmIybG5aMVJWVTI5NEx6Tk9jbFIwTDBWMFlreEJOM2hNYURKUFNVUXhSRWc1VWpsbFJVcE5DaTB0TFNCRwpiWE13VW5scVJUWm9MMmRpU2pOWmVGcFhjRmgwVlU1T1UwRlVNa2h1Y1hCM2JVSXJUMWRsUW1WWkNyNUFUcDZaCm85bW8zcVV5dmRZRmlRMnhEZHV3ZHZ2MkRLWWlocmQzbGdrcVVPcDFMcm93TzluODZPREVhVHBBa1hDK1FvM1YKRlVsdwotLS0tLUVORCBBR0UgRU5DUllQVEVEIEZJTEUtLS0tLQo=",
+    "classic.age": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtMEpZSkNFSFBBTEZSYlFvV2w4Y3JFN1dRRjFZRi85WlFFRUJ4ZzI3SWdZCjV6OUhUeFFOOVdNVTh0VHBjbWJmSzE5TjRHaFVqNHBFckVNREVBTTAwRkEKLS0tIEExeUpsbGxIL1lZS1pPcS9xbk1kLzJWb1k5NkJsaENGb29TMTBiVldNeXMKzAGiy0m5GpHcdvZPjcPmdZ6Xi+rh14I26EOutPN4ZUfm/zyjKMBhqrCHmhXfA150rSewRrLoDYU=",
+    "classic.txt": "YWdlMXo0Y2FqczU3NDhhOXI5ZGY1dXZlbW01ZmUweGc5eTZ3NGt6cjh0cTBkd3B3M3F0c241M3NzNGt5NmoK",
+    "cut.age": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IDJJRGFtQ2RkUDQyRW13MU12TkdvOTUydUppV0MrbzlPTUZ2UXJYdzhuTW82TmJJYkU0dEdBQm9uWmR1elJGY1BMRmI2Q3BUUHlkV2ZyRDhCaWc4V3ZmSzh6aEdOUjNCYmxRNTgxSTNSUE9lRWd4b2RZNlczSGZlcDdpZjNxMjFlTTRnbi9aWDhLYms1R3FBZkIrbldKNXBhWEZjZUhwWHRjdVk1U1dMNEtheW0vWkFqWjJSMndkU2NCOTBFdnVwdnd3KzdVUzV4b0g3M2RjdDBZaVgrWXRIdFVqLzFYandObnZkNWNwZnVzL0tOQWtYNUtnaG8ySXZmeC90emd5RnVoVmpLVXd6aTRBMHlnd1pJWkx2amR6WXI5cFl3L0ZFYUxLbGNCdk1JWlJvYjJlNGFya2cwUm5ucEJNbi9KMy9FVkFUVWVWYnA1TDJ4NXZJSzgyMStpVUhRaDRXQndNV2lrRENMWmZ5VjIvbVFUL29CbHI2NCtTZWVjcXpMbHZJam9RZnM4V21CRHpJQlBQY0VJcU5DU1VkYlJSV2hlLzljNUltK2dDb1RvOXlsb1luREQyWVRVSVovcjRJYXBUamZnVDJ1bkdaLzYxT1VOTFBQckh5TEVKTUJWcFlrK0hseEtXemh1ZTVPYW9SUEFWaUJZWjR3d24vOHBLdWtERFlPbjhyREVUS0FTcHJiRFhwVFQvdUpDb1JvTGZGWElZVkVIVDhpSlZRV091R0YwQzdsT0ZocDJtZ2wvY2NuZDZjRnREdUpXMkJpRHdSZXhEUmtMLzViMUwvRGxITnp0OWFGeFhscFYyNi8vMmVHdk14WW4xOHJDR1djeVd1SlZ0V1IxVlhiNm05V2l4Wm5OSi96Mzhhekx5dWZPWFlaZHMvTlh2dXVXTStRK1prOHFnU09aSDRjT3k3T0JTT08vaFFzYkRtZEpMYnRQTzNSSlZnQ0tobm5zZzV2azd5TnJyNG5rcCtKYzBpYVcwYTBlSWxCL0YzNzVWZnY0ajJYd1BmekNETWloUmRSM29SUUh0WmZvak8wanNUUXNnTDdPd3VsQVBLTmFyOEVyTkh0U05VcnNjWm9PbFc3UW1ROVhNN2hSdE5CN3dCNE0yMFRIVjRCNmpxc1dNV0cxZDB2L1JEdi9RbnRVYWV1Ymk1dFZMekgyY1RlYXVSOXkrdEFqNmJLTDBydTV0UXJhQzdSMTd6ckpLVXk0ZThJczdaMkZMRytmY082TFJrbll5MFlsaEUrQzd0dXBZbFpJQ2JTS1RTU3dyc2JDekFsV0VEcC9EMjRYblpab1NUTk12R1g0bnVuQlc3Tkk3Yk1tQ0JpdFlVa0hTZlBia0NaMGJnTHQxN3E3RHdSYmR5eVB4SVZzYW0ydzV0QnBrelNvMk9uYUREZUxIbm5hWU5rd3JHN21IRHVEWGlFY3o1SlJGNExQVVdlemZrQ2NDV0xZbmlkRlJoY2ZPbXR6cDFzQUJLa3U0RVRGNjZDb2hDMzdyNmVMZ0lwN284OXpLTUdONGJ6OERlSXdTMXBuYmtrcXRPVEg1R0lFV1AvUUt1RDBQelJkWm52V2ZYNS9BWHllTHpSMUU3cTJxRG5vKzRRdjMrY2ZXVmFkaXV1NjdhNkxHMzY0cTlXYk5tdndCbC9YTGhscTdUSllXS2VKdTdnb25rVGpUeUpFdHlhd2hwU2lzRmNCWVBlSzVGeTgrRnYwZGxBMVZFTmtGbjJ6Uloxb01ZR1dWZ3h2UDZxdjQ1bGV6ZUhFV1doTXQ0WXhsZWJSR3NMNUFwcjRjbktsYkZ5dTh5NTZCQUwyWkpTb1lLSURLSHUxRlB2VnNYK1laOGdvenUzdlE1eHYzbXpyLy9OV0QxVGlqWmEvUDhETmszRnlaR0VFMFlCWGdySVM4MkZRRERJd01ldnR5Vjk2S0tIVmVydUQvdWo2OHQxbC83L2VNUzViaE9SVGIvZ1pLZXJVZk56M3E1bDNYeVladwpBdDhwN1FPUWJ0YkQ3SVFuS2RBVGJGemNlQmpaTnZkQkV0RUNqaTRrWnpBCi0tLSBWNVdqUEVWcmFnU1JRYVRNeGIyNFZBTjRFdVNBV1dqSEZPcG5aVUtjdDVZChTUPlb2w+G98UrSZyQgK69B1PKv1HbtEsXOmHCZDSZMqPccadjI3J0nrAShn0jvtltf5g==",
+    "demo.txt": "QUdFLVBMVUdJTi1ERU1PLTFRUVFRUVFRUTNROVRBOAo=",
+    "empty.age": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IExPMDdrc1Q3NW9BaW1qYWkzNkhGWE9NVitWakpoaHBBc1hBUzF3QXgvcGQxNzU4VnVUMDNkNHZiWUZ4M1lJN0M4QmwwaVB1Mk5GOFB1MzhrVHZzbnZ5RTQrU3VTMVNTT2s3Rzg2bmNIUXZJS3A0T25FTCtGS1V0M1NDa2g2b0pYLzg1a012UjAxa0VqMWROSW1TaXdVRWhXRU81d2RSMGpYN3VCc3lYVUx3amZMa0xId1BkQ0tGb1RzS2lqTlRjcGRoYlJHWDVVZFg4ZXB3bDg3ck52WjEwZE5sTUdib0JncWZ3ZE9JTkdJeS9UTDhCbXRVaHlka09uT2ZzUzlRY2dLdkZocUtuamVCZENTcHVBbU5OemFyTElpR1BXeEFMT3N3a2swQXkrOHhzbDA3SlJIcTFXYUdWT0RTUWM4L0VWc2NmRFJYOFpRL0xCTW1LeFlGdmh4THZDQnlYZTRMUUhMRk55WHJNTTV6dEhjNTNON2tvUWZuWDdSeGRwZ1F1ZStXS1lDRDBBQ25GbDYrSXJBbGIwYzRlN0JpdXU0R25vZjh1NDVUdGkrdEFDSEcxdnB0UGdsdEQ2TUkzbldxaUgwQWd6a1RQOTZFbE1LWjFOV25QNFB5NWhodzI0QVFiY1NDcGcrRkZwVXh0RkdqUUFabXBIVnkvcitYZjg2S3pUb1dnK0dyWElDSktBdEEvS2xSRGxoeXNyMFIzc3FkRXh0Um8rdDNqQWRqalZ6RjQvL2tZYzExNjhYQXV2cTdXTUhoNXZTdDdsT3ZxQ3Z5QTdiVXdsNDR3VlhiMzlBNDVzZjU3c0VjSWFrZHRnMXpOMW82akhWRUZlZlEydDNYNnh0dHZqOUNOM1lEcWxRN29UNmN3VWVlbFI1c0RnQU8zZnNTaWlDSXJaUGxJdm0rMmh3b2ZWcjZISjZqZGpLbW5CS2xVZVJEUVVreFdPNnZpbzgydmtaUFNzN2xlNW5oajhnUHExbW9RZ0dDSG9xNFJrTm9FMTRRWmF3MjY4OUluTjhuaWtVVmJNdXhYU0VERmhqcHl1a29OYytpcE8yY1BiM00yZTJ4QlAxVGNjWndGQmYyZ3c5M2JsLzZxUnpkQU9BK1FtR2dYd2dTUERYRmxlVXlQbXNvRzB2RmVNWjN5a09KRGJrV2ZmNURKajM4L0JCMmdMWDYrc3lKV3A5WDZmUVNaZ24rWXFZVHpOdHB4RkxxS0RzMTZ0QlF2SEZrcXliSEQ5WkdOSW5mdDkrTmQ1OXJQQkxHeXZhUk1QZUQ0SDJlQnBsVmtLM2ZtRWk5RXNqNThOVXRmRmR1UEl0bE5xcUFJK3lydms4RDJ1ZkxWdU9IYmxUVUlJRDVtd1lkaXZQSmdZS3NEcFVucDdSbUxuMWtxbDdUYjAwWjBDaTc5TVMyVmtQOCtyaFZxYzYwR0dFaFVpdjk5bE05U09BUi9xdmo0c2c3LzF0SVoyK0tEcHloTlJnMTdzakVIYzBXcTBwSEN3dXVxaE1RMURIeEpRVmgwTGlFaVI1YnhlVythZmR3eXNjRmhWc294VG5MNjVsS290aTRyQWNiUnNzTnN4VGY3aHdJOUpyUTlnZ2ZDcGJTN3R2Slg5TU1YaFhSS21nSjBPeDhucmNRSUwwVWVWNGpDZWJHeEtza2toUlloSDY5UTR6WDVVejhzdWx1dzhKcHZ1R1d2NktDNmlIZzBlTlBtU2FkRmNIaTAvU1NBempDY0Y3LzkvdVJkOGprMkxGRWlTSHdaM0NlZ0RBdU1tM0dOMHkvUWJmeVVubGI4MUZ1VGJSSXRYQzBFdkRTSmlQTkhYblZRZUV5YUcvMmtpT1Vhb0gvRE5sbHpLZno3anZYTEVUQnNxUWFEblRMYVRsSmVaV0YyUjUrc1pxL3hKTmJPZHB2YUJnVWxlbmp5eWcwWWpjV3laeTc1VXpXcVNzTE1idmJVcFpoZ0M4SnNIdHJqejV6VklzRmVZUEowTlpKWUlNZwpXd3dLQkJlU3lUK2R0TDg5UEsxaTljaFpzK2JuaENpZGYrdEgxMXI3M0lBCi0tLSB6dHMzSzh5UkpjeEsrRmxJNWVFTVZjSXJKb0N1cFNkM21DYitEMkVPRzhnCgLimp9uXQGr+FihKl1HJi+lYcCthDnZRxxfrGBhS6hc",
+    "empty.txt": "",
+    "junk.txt": "bm8ga2V5Cg==",
+    "kept.txt": "a2VwdAo=",
+    "locked.txt": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNjcnlwdCBMWUdOWUpqQ0wvNjkrbU5XUURxRjhBIDEwCjBCU3hwKzF2eFlmUnRZa1hGZDNaUTRCQ1JzOGJXU2dLeWNENXpGRW1uY00KLS0tIFdyV1pGVWkwUGFBQXEycmVYa1hQa0tkZnhYR29zMS95M0EvVjZjV2lHUDQKifEcUPL2+hh5Bf7EeAVOE4m+vbzTKrJQjKt7JAPUJE6FYwJBlxLaQ+McHx4pyTcqHDjMpp3iIsAtMT/aSEvM7zSjtJBN5UsLkoJloTFQ3qTcNYA8kMgHkozNNkfIyws/ttC9EJmApsjPOfAooEC9WJovmqF1V4yBTuDAjfsqhDKp1Uo0ny6VkeGImU2r3XOmTpp1C10IAnT6Sn7fHGxgje3JiaNFGyinG/T2Jdo=",
+    "pass.age": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNjcnlwdCAyejNvWTB4NGE5TWM2ZVlHcWVEY1VnIDEyCkN4THZFUUNGZnV1d0J5TkxCMmI2WTNSN2xGc0VqMnNYUUR2N3hYVUk2UGsKLS0tIFREcEJsMjR3bzRJOTQyRTFaZVQ5bUVKSGk3cndUQ3AyUmNhZDk2TVNDSE0K6N7CWTdWG6Lsp0jilcufXIIHEUWsaDYlRt/KPsWxHQK587Npgc4pqaWvQRyaW61xTLALax8xTVY=",
+    "pass.txt": "Y29ycmVjdCBob3JzZSBiYXR0ZXJ5IHN0YXBsZQo=",
+    "reader.txt": "IyBUZXN0IGtleSBvZiB0aGUgYWdlIHByb3ZpZGVyIG9mIE5pY2VseS4gSXQgcHJvdGVjdHMgbm90aGluZy4KQUdFLVNFQ1JFVC1LRVktUFEtMUFXS1U2SFFaS0xLOFdVU1VZUEQ1Q0gyVTJROURLUkxYMkQ1UEpZR0FKTFk3WEg1RDkwTVFXREgwTFkK",
+    "report.age": "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IDJJRGFtQ2RkUDQyRW13MU12TkdvOTUydUppV0MrbzlPTUZ2UXJYdzhuTW82TmJJYkU0dEdBQm9uWmR1elJGY1BMRmI2Q3BUUHlkV2ZyRDhCaWc4V3ZmSzh6aEdOUjNCYmxRNTgxSTNSUE9lRWd4b2RZNlczSGZlcDdpZjNxMjFlTTRnbi9aWDhLYms1R3FBZkIrbldKNXBhWEZjZUhwWHRjdVk1U1dMNEtheW0vWkFqWjJSMndkU2NCOTBFdnVwdnd3KzdVUzV4b0g3M2RjdDBZaVgrWXRIdFVqLzFYandObnZkNWNwZnVzL0tOQWtYNUtnaG8ySXZmeC90emd5RnVoVmpLVXd6aTRBMHlnd1pJWkx2amR6WXI5cFl3L0ZFYUxLbGNCdk1JWlJvYjJlNGFya2cwUm5ucEJNbi9KMy9FVkFUVWVWYnA1TDJ4NXZJSzgyMStpVUhRaDRXQndNV2lrRENMWmZ5VjIvbVFUL29CbHI2NCtTZWVjcXpMbHZJam9RZnM4V21CRHpJQlBQY0VJcU5DU1VkYlJSV2hlLzljNUltK2dDb1RvOXlsb1luREQyWVRVSVovcjRJYXBUamZnVDJ1bkdaLzYxT1VOTFBQckh5TEVKTUJWcFlrK0hseEtXemh1ZTVPYW9SUEFWaUJZWjR3d24vOHBLdWtERFlPbjhyREVUS0FTcHJiRFhwVFQvdUpDb1JvTGZGWElZVkVIVDhpSlZRV091R0YwQzdsT0ZocDJtZ2wvY2NuZDZjRnREdUpXMkJpRHdSZXhEUmtMLzViMUwvRGxITnp0OWFGeFhscFYyNi8vMmVHdk14WW4xOHJDR1djeVd1SlZ0V1IxVlhiNm05V2l4Wm5OSi96Mzhhekx5dWZPWFlaZHMvTlh2dXVXTStRK1prOHFnU09aSDRjT3k3T0JTT08vaFFzYkRtZEpMYnRQTzNSSlZnQ0tobm5zZzV2azd5TnJyNG5rcCtKYzBpYVcwYTBlSWxCL0YzNzVWZnY0ajJYd1BmekNETWloUmRSM29SUUh0WmZvak8wanNUUXNnTDdPd3VsQVBLTmFyOEVyTkh0U05VcnNjWm9PbFc3UW1ROVhNN2hSdE5CN3dCNE0yMFRIVjRCNmpxc1dNV0cxZDB2L1JEdi9RbnRVYWV1Ymk1dFZMekgyY1RlYXVSOXkrdEFqNmJLTDBydTV0UXJhQzdSMTd6ckpLVXk0ZThJczdaMkZMRytmY082TFJrbll5MFlsaEUrQzd0dXBZbFpJQ2JTS1RTU3dyc2JDekFsV0VEcC9EMjRYblpab1NUTk12R1g0bnVuQlc3Tkk3Yk1tQ0JpdFlVa0hTZlBia0NaMGJnTHQxN3E3RHdSYmR5eVB4SVZzYW0ydzV0QnBrelNvMk9uYUREZUxIbm5hWU5rd3JHN21IRHVEWGlFY3o1SlJGNExQVVdlemZrQ2NDV0xZbmlkRlJoY2ZPbXR6cDFzQUJLa3U0RVRGNjZDb2hDMzdyNmVMZ0lwN284OXpLTUdONGJ6OERlSXdTMXBuYmtrcXRPVEg1R0lFV1AvUUt1RDBQelJkWm52V2ZYNS9BWHllTHpSMUU3cTJxRG5vKzRRdjMrY2ZXVmFkaXV1NjdhNkxHMzY0cTlXYk5tdndCbC9YTGhscTdUSllXS2VKdTdnb25rVGpUeUpFdHlhd2hwU2lzRmNCWVBlSzVGeTgrRnYwZGxBMVZFTmtGbjJ6Uloxb01ZR1dWZ3h2UDZxdjQ1bGV6ZUhFV1doTXQ0WXhsZWJSR3NMNUFwcjRjbktsYkZ5dTh5NTZCQUwyWkpTb1lLSURLSHUxRlB2VnNYK1laOGdvenUzdlE1eHYzbXpyLy9OV0QxVGlqWmEvUDhETmszRnlaR0VFMFlCWGdySVM4MkZRRERJd01ldnR5Vjk2S0tIVmVydUQvdWo2OHQxbC83L2VNUzViaE9SVGIvZ1pLZXJVZk56M3E1bDNYeVladwpBdDhwN1FPUWJ0YkQ3SVFuS2RBVGJGemNlQmpaTnZkQkV0RUNqaTRrWnpBCi0tLSBWNVdqUEVWcmFnU1JRYVRNeGIyNFZBTjRFdVNBV1dqSEZPcG5aVUtjdDVZChTUPlb2w+G98UrSZyQgK69B1PKv1HbtEsXOmHCZDSZMqPccadjI3J0nrAShn0jvtltf5jGjnGam",
+    "report.txt": "VGhlIHJlcG9ydCBvZiB0aGUgdGVhbS4K",
+    "ssh.txt": "ZWNkc2Etc2hhMi1uaXN0cDI1NiBBQUFBRTJWalpITmhMWE5vWVRJdGJtbHpkSEF5TlRZQUFBQUlibWx6ZEhBeU5UWUFBQUJCQkJhbFhpTVB4YkExWXNjL2pGTHEzRTVPVFp5c2lodVlkVC9NTGVOSnVLajlKN2ZTdkMvVXdUYUxqME13NmdEUUlHV3lHck1vaHdFdmR1RVZrSW10TExRPSB0ZXN0CnNzaC1lZDI1NTE5IEFBQUFDM056YUMxbFpESTFOVEU1QUFBQUlQSlJSUjBwWGxKeU9lQnZvSEJLbFZoNy9LRVZUMTRFWDJhdnFZSS9aZGlDIHRlc3QK",
+    "stranger.txt": "QUdFLVNFQ1JFVC1LRVktUFEtMUZKVjk3UVlEUVhIN1U3UUhDSkc4MDY2S1dGR0U0RThMWFo0UkVKTUc2RDkwVjM3NlVEWlEzVFJLRkMK",
+    "team.txt": "YWdlMXBxMWFhZG5yeWRxemxqNjJwZTA3dnRteDI2dHBjZ2MzMDZ2MzlucHdwN2tlamY5OHN2N3g2YWt5NXptM3J6dDNndGtldnc1NnBmZnhlYTRkeDBjeW04Zm5kNmc3Nm5wZDZqM2hxcHZrMzNoNDQzMnJxcm1qc3hncTdhZTM0M3FoNXp5ejdjcmhkMHE2OXI5dmV0a3JuMnVmcWVrNGw1MzBkMzl1MnZnNjh6cTMyZXNuZmFjOHpyeHltcmg3MnV6Y2t1MHo4a3FlOHBoc2RnN2t2Z3ZoZm1uZWdzc2g4dnF1djlzd2p5cHg0amZ4ZG1sdzM0bXpsOWZwbmt4MG1jdmpwdXFlZ3owdXdqNzN1ZHY2Zmd0eDl6eXR6ZzhnZmU1N3VqcXB4N3k0MmF1bnRzdHRnZjNoanA0dzNmOW05OTV4czk1M202aGQzeWVzNDQ0eDY2ZnNtNXpsOHM2NXF4dmpwYWV3eTJuZGM0eDM4ZXphOWR1cTk0bXhwa3I3dTY5bTZ6anVqMjV5emRwZWo4M3l1dWRuM3RwcGFzZmhqdTl2bHF2MGEyZGsyOXNhZmxuZDV1Z2Q3ZjhkM2pjcXczbmU4MmxleXl0bDdxYzRlZHR6cGQ1Y3Y5Z3JmNWp2MjRheXA1aDJzenYwczMyZHRkdnl0ODBqcHBwbXdwcjd2anA5bWR2cjZ2OG5ucHZueDJ5NDJlYWV4MjY1a3k2ODhqc3FyM3JkOHh5OHM1Mm42dG51cDllc2VyeHg1d2p5YXo3Z3h6ZmFmMmVzaG10dHc0dnpnYWNqOXZ2bndweTQ2cHlxZHJ4NWN1dzN5NGdzZDhnanNzanBhcG1qMmh5ZTl2aHB5a3J1YzJxcnY2d2p5OThsMG5lODZzYzBzdWphc2dna3VjaHBzdDM3cDBmdnVzdDAwYzZzNHR5d3B0aHBrdm1tanc4eXVoanR2c2oyeHh4NXc5OWs4Mzg0NzU0dndubGs2ZnBuZmg4OWpkazhtZXphbG04azdnNnhyNnNyZzIybGhwcTY2bTJnNXV6Mmdsdmo4NWZqcTkydnk5ZXJuZTk0Mmw5Z3N5cjh3M2x4amNuNWFxNDljMm5uOGxrejAwdnplajh2NW44emNlbmxzOTV5eHp5MDlrbHZrajl0dmtxNzlqc3k0dTYyMG02OW1uajh0NWh2ampyNmsyNnJ0amo2aDJrbmh1cnJmZTd3NGR6ZWc5ZzRwYThlemc1OTR4c3drbnRtamFzMmY1bmtrMjRsaG54NWc5bXRmbnh3dmRrZmpqcW4yc256enR6dDBtZDJ4ZWg3bnp2c3hyOWo3MzZ4ZTl5eTlocDU2ZGE3ZzIwdHg5bjZwZmt3dmtodHYweXl4dGRtODhqeHBzZThqNjhjcmdycWpzMGNqOWwwcGdsNmVzOGN3NDV5Y2N4eDg5aGo1NmZ4ZXpoZXdrMmR4dTlma2UyY2wwZnczZGU3dzZjbWFtMm0zdnh2NzY5a2ZzM3lhODJ3N2FtNXg0NjhhM3ByOGEydHY3aHEzOGxrdXRrenp6cHdremNmc3F4eHZrZWhxZDM4Z3l2ejdkOTU2MnBoY256NTB6NXFzOW0yZGN3NHpta210bjZzYXg2amV3bmhkd2FmcTh6ZjZqaDgzcjUzeXIzOG1jZTJucmwwc2Q2NzI1Y21tbnJ2NmFmdjYyc3Jud2o0ejU0MGF0M3lnN3h6anVueXNlMHl2MGwwdzZlNmtmajRzcmpnNjZna21wOWY5Z3kyOTU2azRwcmZjanh5NmV2eTNqZTJ3M25lenMwZmt1bnh4dnEycWw2ZXJnZGV6eWVlcHU1bjR0ZmtudHNtamp5enIwanE0dW1jazdrenpnYThkeTJ1M3pzajltazBzOXdkM3NoMnJ4dGttZzVmd3JwOTIzZHpqZTN5N3pzcTBwZTQwY3F6bDN6Z3Y2bTQwMjJ5OHBubDNrdHRycnl1bnA2a3BzbDI0cHk5Mzkzamt2Y3lqOTJ0OWVnNXgzeGUza3N3eHNjejl6YWp1NzJuOHRzdnNhYXZrcmh4eWg5eDlkeDNuM2hmcnI0dGQ0NXptY3dudHpwZDNyY2VhZDU1MDVxanl0OHlsZWh5Z3A4NXk0M21xbmNzNWQ1MnByYzlmNnE1cHlzaGNqOW5xZTVoc2V1czlncmMzbmV3ZTd0YWd5OWxlZ2pmbHdycm1wM2N4MzY2eTY5NHBkcDBscjZxeXd5bmMwdjJhY3NjZmFwanhyMGQ5NHJwNHNzZzk5ZzhxYWFrM3cwMjVlcjkzcnl2dzN2dm50bHp4cDR4azloNmZxdTZ0NTRqbTlncmhqNXlwZXlyczY5c2YyNGt2OXVxdjZjeXVjZGdobDIzOWwzbWRnM3EyY2Nnc2V1enA0NTN6ZDlhcWRkcnJwMnk5NDM1ZHdjZHJlZHIwenpxZm5jcm54MDVtZDU2d3dzOWZlNm5wMzVqempyN3Y1c2R5ZXlycDZwOGtzZGp4cHB6ZXk5cjM3eG10ZnRhZ3p1cWp5bmZkMGM5cHZzamV4cW5qeWdkbHlyZmNmMGV3dmpueHUwMDI4dmxra2tja2pjbGtycm5kNWRkbmh3NXlqNThnazlkanpwCg==",
+    "two.txt": "YQpiCg==",
+    "wrong.txt": "YW5vdGhlciBvbmUK"
+  },
+  "Limits": {
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "age-encrypt",
+      "Assertions": [
+        {
+          "Job": "encrypt",
+          "ID": "encrypt",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "team.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-recipient",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipient",
+            "age1z4cajs5748a9r9df5uvemm5fe0xg9y6w4kzr8tq0dwpw3qtsn53ss4ky6j",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": false,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e2058323535313920"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-recipients-file",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "team.txt",
+            "--recipients-file",
+            "team.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 2,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-identity",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "reader.txt",
+            "--identity",
+            "stranger.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 2,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-armor",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "reader.txt",
+            "--armor",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": true,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e2041474520454e435259505445442046494c452d2d2d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-ssh",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipient",
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJRRR0pXlJyOeBvoHBKlVh7/KEVT14EX2avqYI/ZdiC test",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": false,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e207373682d656432"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-many",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipient",
+            "age1z4cajs5748a9r9df5uvemm5fe0xg9y6w4kzr8tq0dwpw3qtsn53ss4ky6j",
+            "--recipient",
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJRRR0pXlJyOeBvoHBKlVh7/KEVT14EX2avqYI/ZdiC test",
+            "--recipients-file",
+            "classic.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 3,
+              "post_quantum": false,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-skipped-key",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "ssh.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": false,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 1,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-force",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "kept.txt",
+            "--identity",
+            "reader.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "skipped_recipients": 0,
+              "overwritten": true
+            },
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-dry-run",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "reader.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "recipients": 1,
+              "post_quantum": true,
+              "input_bytes": 24
+            },
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-occupied",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "kept.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-no-recipient",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-missing-file",
+          "Args": [
+            "encrypt",
+            "nope.txt",
+            "out.age",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_FILE_NOT_FOUND",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-same-file",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "reader.txt",
+            "--identity",
+            "reader.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "reader.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-bad-recipient",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipient",
+            "age1bad",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_RECIPIENT",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-bad-recipient-dry-run",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipient",
+            "age1bad",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_RECIPIENT",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-bad-recipients-file",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "junk.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_RECIPIENT",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-secret-as-recipient",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_RECIPIENT",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-mixed",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--recipients-file",
+            "team.txt",
+            "--recipients-file",
+            "classic.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_MIXED_RECIPIENTS",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-bad-identity",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "junk.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_IDENTITY",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-locked-identity",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "locked.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_IDENTITY_LOCKED",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt",
+          "ID": "encrypt-missing-plugin",
+          "Args": [
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--identity",
+            "demo.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 78,
+            "Code": "AGE_PLUGIN_MISSING",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "age-encrypt-passphrase",
+      "Assertions": [
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-passphrase",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 18,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e2073637279707420"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-passphrase-armor",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--armor",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 18,
+              "post_quantum": true,
+              "armor": true,
+              "input_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e2041474520454e435259505445442046494c452d2d2d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-work-factor",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--work-factor",
+            "10",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 10,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.age": {
+                "Exists": true,
+                "Prefix": "6167652d656e6372797074696f6e2e6f72672f76310a2d3e2073637279707420"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-passphrase-dry-run",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--dry-run",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "work_factor": 18
+            },
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-passphrase-occupied",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "kept.txt",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-passphrase-two-lines",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--passphrase-file",
+            "two.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_PASSPHRASE_FILE",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encrypt-passphrase",
+          "ID": "encrypt-work-factor-too-high",
+          "Args": [
+            "passphrase",
+            "encrypt",
+            "report.txt",
+            "out.age",
+            "--work-factor",
+            "23",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.age": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "age-decrypt",
+      "Assertions": [
+        {
+          "Job": "decrypt",
+          "ID": "decrypt",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 1683,
+              "output_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-many",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--identity",
+            "stranger.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 1683,
+              "output_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-armored",
+          "Args": [
+            "decrypt",
+            "armored.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": true,
+              "input_bytes": 2348,
+              "output_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-force",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "kept.txt",
+            "--identity",
+            "reader.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "recipients": 1,
+              "post_quantum": true,
+              "armor": false,
+              "input_bytes": 1683,
+              "output_bytes": 24,
+              "overwritten": true
+            },
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-dry-run",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "output_bytes": 24,
+              "recipients": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-occupied",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "kept.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-wrong-key",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--identity",
+            "stranger.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_NO_MATCH",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-wrong-key-dry-run",
+          "Args": [
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--identity",
+            "stranger.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_NO_MATCH",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-damaged",
+          "Args": [
+            "decrypt",
+            "cut.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_FILE",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-damaged-dry-run",
+          "Args": [
+            "decrypt",
+            "cut.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_FILE",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-plain-text",
+          "Args": [
+            "decrypt",
+            "report.txt",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_INVALID_FILE",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-passphrase-file",
+          "Args": [
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_PASSPHRASE_REQUIRED",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt",
+          "ID": "decrypt-empty",
+          "Args": [
+            "decrypt",
+            "empty.age",
+            "out.txt",
+            "--identity",
+            "reader.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_EMPTY_OUTPUT",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "age-decrypt-passphrase",
+      "Assertions": [
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-passphrase",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 12,
+              "post_quantum": true,
+              "armor": false,
+              "output_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-max-work-factor",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--max-work-factor",
+            "12",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 12,
+              "post_quantum": true,
+              "armor": false,
+              "output_bytes": 24,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "546865207265706f7274206f6620746865207465616d2e0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-locked-key",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "locked.txt",
+            "out.txt",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "work_factor": 10,
+              "post_quantum": true,
+              "armor": false,
+              "output_bytes": 141,
+              "overwritten": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "232054657374206b6579206f6620746865206167652070726f7669646572"
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-passphrase-dry-run",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--dry-run",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "work_factor": 12,
+              "output_bytes": 24
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-work-factor-too-high",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--max-work-factor",
+            "11",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_WORK_FACTOR_TOO_HIGH",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-wrong-passphrase",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "out.txt",
+            "--passphrase-file",
+            "wrong.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_WRONG_PASSPHRASE",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-key-file",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "report.age",
+            "out.txt",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "AGE_IDENTITY_REQUIRED",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decrypt-passphrase",
+          "ID": "decrypt-passphrase-occupied",
+          "Args": [
+            "passphrase",
+            "decrypt",
+            "pass.age",
+            "kept.txt",
+            "--passphrase-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

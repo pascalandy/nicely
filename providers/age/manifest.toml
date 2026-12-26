@@ -1,0 +1,341 @@
+format_version = 1
+contract_version = 1
+domain = "age"
+
+[programs.age]
+version = "1.4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "age"], pacman = ["sudo", "pacman", "-S", "age"] }
+
+[programs.age-plugin-batchpass]
+version = "1.4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "age"], pacman = ["sudo", "pacman", "-S", "age"] }
+
+[[errors]]
+code = "AGE_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "AGE_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "AGE_INVALID_RECIPIENT"
+exit = 2
+commands = ["age encrypt"]
+
+[[errors]]
+code = "AGE_MIXED_RECIPIENTS"
+exit = 2
+commands = ["age encrypt"]
+
+[[errors]]
+code = "AGE_INVALID_IDENTITY"
+exit = 2
+commands = ["age encrypt", "age decrypt"]
+
+[[errors]]
+code = "AGE_IDENTITY_LOCKED"
+exit = 2
+commands = ["age encrypt", "age decrypt"]
+
+[[errors]]
+code = "AGE_INVALID_PASSPHRASE_FILE"
+exit = 2
+commands = ["age passphrase encrypt", "age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_NO_MATCH"
+exit = 2
+commands = ["age decrypt"]
+
+[[errors]]
+code = "AGE_PASSPHRASE_REQUIRED"
+exit = 2
+commands = ["age decrypt"]
+
+[[errors]]
+code = "AGE_IDENTITY_REQUIRED"
+exit = 2
+commands = ["age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_WRONG_PASSPHRASE"
+exit = 2
+commands = ["age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_WORK_FACTOR_TOO_HIGH"
+exit = 2
+commands = ["age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_INVALID_FILE"
+exit = 2
+commands = ["age decrypt", "age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_EMPTY_OUTPUT"
+exit = 2
+commands = ["age decrypt", "age passphrase decrypt"]
+
+[[errors]]
+code = "AGE_POST_QUANTUM_REQUIRED"
+exit = 78
+commands = ["age encrypt", "age decrypt"]
+
+[[errors]]
+code = "AGE_PLUGIN_MISSING"
+exit = 78
+commands = ["age encrypt", "age decrypt"]
+
+[[errors]]
+code = "AGE_PLUGIN_FAILED"
+exit = 1
+commands = ["age encrypt", "age decrypt"]
+
+[[errors]]
+code = "AGE_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "age"
+summary = "age.summary"
+examples = [
+  "ncly age encrypt report.pdf report.pdf.age --recipients-file team.txt --dry-run",
+  "ncly age decrypt report.pdf.age report.pdf --identity key.txt",
+  "ncly age passphrase encrypt report.pdf report.pdf.age --passphrase-file passphrase.txt",
+]
+
+[[commands]]
+path = "age passphrase"
+summary = "age.command.passphrase"
+
+[[commands]]
+path = "age decrypt"
+summary = "age.command.decrypt"
+examples = [
+  "ncly age decrypt report.pdf.age report.pdf --identity key.txt --dry-run",
+  "ncly age decrypt report.pdf.age report.pdf --identity key.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["age"] }
+args = [
+  { name = "input", required = true, summary = "age.arg.input_decrypt" },
+  { name = "output", required = true, summary = "age.arg.output" },
+]
+flags = [
+  { name = "identity", shorthand = "i", value = "file", variadic = true, summary = "age.flag.identity_decrypt", required = true },
+  { name = "force", shorthand = "f", summary = "age.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "input_bytes", "output_bytes", "armor", "post_quantum", "recipients", "key_types", "overwritten"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+output_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+recipients = { type = "integer", minimum = 1 }
+key_types = { type = "array", items = { type = "string" } }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "input_bytes", "output_bytes", "armor", "post_quantum", "recipients", "key_types", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+output_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+recipients = { type = "integer", minimum = 1 }
+key_types = { type = "array", items = { type = "string" } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "age encrypt"
+summary = "age.command.encrypt"
+examples = [
+  "ncly age encrypt report.pdf report.pdf.age --recipients-file team.txt --dry-run",
+  "ncly age encrypt notes.txt notes.txt.age --identity key.txt --armor --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["age"] }
+args = [
+  { name = "input", required = true, summary = "age.arg.input_encrypt" },
+  { name = "output", required = true, summary = "age.arg.output" },
+]
+flags = [
+  { name = "recipient", shorthand = "r", value = "public-key", variadic = true, summary = "age.flag.recipient" },
+  { name = "recipients-file", shorthand = "R", value = "file", variadic = true, summary = "age.flag.recipients_file" },
+  { name = "identity", shorthand = "i", value = "file", variadic = true, summary = "age.flag.identity_encrypt" },
+  { name = "armor", shorthand = "a", summary = "age.flag.armor" },
+  { name = "force", shorthand = "f", summary = "age.flag.force" },
+]
+flag_groups = [{ flags = ["recipient", "recipients-file", "identity"], min = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "input_bytes", "armor", "post_quantum", "recipients", "key_types", "skipped_recipients", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+recipients = { type = "integer", minimum = 1 }
+key_types = { type = "array", items = { type = "string" } }
+skipped_recipients = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "input_bytes", "armor", "post_quantum", "recipients", "key_types", "skipped_recipients", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+recipients = { type = "integer", minimum = 1 }
+key_types = { type = "array", items = { type = "string" } }
+skipped_recipients = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "age passphrase decrypt"
+summary = "age.command.passphrase_decrypt"
+examples = [
+  "ncly age passphrase decrypt report.pdf.age report.pdf --passphrase-file passphrase.txt --dry-run",
+  "ncly age passphrase decrypt report.pdf.age report.pdf --passphrase-file passphrase.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["age", "age-plugin-batchpass"] }
+args = [
+  { name = "input", required = true, summary = "age.arg.input_decrypt" },
+  { name = "output", required = true, summary = "age.arg.output" },
+]
+flags = [
+  { name = "passphrase-file", value = "file", required = true, summary = "age.flag.passphrase_file" },
+  { name = "max-work-factor", value = "number", type = "integer", default = 22, summary = "age.flag.max_work_factor" },
+  { name = "force", shorthand = "f", summary = "age.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "input_bytes", "output_bytes", "armor", "post_quantum", "work_factor", "overwritten"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+output_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+work_factor = { type = "integer", minimum = 1, maximum = 30 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "input_bytes", "output_bytes", "armor", "post_quantum", "work_factor", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+output_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+work_factor = { type = "integer", minimum = 1, maximum = 30 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "age passphrase encrypt"
+summary = "age.command.passphrase_encrypt"
+examples = [
+  "ncly age passphrase encrypt report.pdf report.pdf.age --passphrase-file passphrase.txt --dry-run",
+  "ncly age passphrase encrypt report.pdf report.pdf.age --passphrase-file passphrase.txt --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["age", "age-plugin-batchpass"] }
+args = [
+  { name = "input", required = true, summary = "age.arg.input_encrypt" },
+  { name = "output", required = true, summary = "age.arg.output" },
+]
+flags = [
+  { name = "passphrase-file", value = "file", required = true, summary = "age.flag.passphrase_file" },
+  { name = "work-factor", value = "number", type = "integer", default = 18, summary = "age.flag.work_factor" },
+  { name = "armor", shorthand = "a", summary = "age.flag.armor" },
+  { name = "force", shorthand = "f", summary = "age.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "input_bytes", "armor", "post_quantum", "work_factor", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+work_factor = { type = "integer", minimum = 1, maximum = 30 }
+bytes_written = { type = "integer", minimum = 1 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "input_bytes", "armor", "post_quantum", "work_factor", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+input_bytes = { type = "integer", minimum = 0 }
+armor = { type = "boolean" }
+post_quantum = { type = "boolean" }
+work_factor = { type = "integer", minimum = 1, maximum = 30 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
