@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "1e729ba3b42c13675fe0000380441073b6c3d2e1ac8bc980f3674e75078c2ff3"
+request = "genkey, genpsk and pubkey"
+
+[[waves]]
+id = 1
+chosen = "genkey, genpsk and pubkey"
+selected = ["genkey", "genpsk", "pubkey"]

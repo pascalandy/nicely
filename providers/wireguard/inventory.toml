@@ -1,0 +1,252 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "wireguard-tools"
+executable = "wg"
+public_name = "wireguard"
+version = "1.0.20260223"
+
+[[sources]]
+id = "wg-help"
+kind = "help"
+revision = "1.0.20260223"
+location = "sources/wg-help.txt"
+sha256 = "36c3b90a223be0b77526d30f461e7d369cd693328fd48587626686adb732dccc"
+items = ["genkey", "genpsk", "pubkey", "show", "showconf", "set", "setconf", "addconf", "syncconf", "show-help", "show-version"]
+
+[[sources]]
+id = "wg-manual"
+kind = "manual"
+revision = "1.0.20260223"
+location = "sources/wg-manual.txt"
+sha256 = "01b7234f9e8a0a8e425b19f8aaa23195108c404e6b596d146554180e04b8f58e"
+items = []
+
+[[sources]]
+id = "wg-quick-manual"
+kind = "manual"
+revision = "1.0.20260223"
+location = "sources/wg-quick-manual.txt"
+sha256 = "34b6d5e41f178a7d1db42ecdf50ece9f5ab1d378eaaf03df62e779d95ea379cf"
+items = ["quick-up", "quick-down", "quick-save", "quick-strip"]
+
+[[sources]]
+id = "wg-experiments"
+kind = "docs"
+revision = "1.0.20260223"
+location = "sources/wg-experiments.txt"
+sha256 = "87a157d18a0f40a0bd89ac470c3dc64827de468c2fed393ac4e84484f581e26f"
+items = []
+
+[[jobs]]
+id = "genkey"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "genpsk"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pubkey"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "showconf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "setconf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "addconf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "syncconf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "quick-up"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "quick-down"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "quick-save"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "quick-strip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "genkey"
+source_id = "wg-help"
+kind = "operation"
+source = "genkey"
+flags = []
+target = "result"
+job = "genkey"
+
+[[coverage]]
+id = "genpsk"
+source_id = "wg-help"
+kind = "operation"
+source = "genpsk"
+flags = []
+target = "result"
+job = "genpsk"
+
+[[coverage]]
+id = "pubkey"
+source_id = "wg-help"
+kind = "operation"
+source = "pubkey"
+flags = []
+target = "result"
+job = "pubkey"
+
+[[coverage]]
+id = "show"
+source_id = "wg-help"
+kind = "operation"
+source = "show"
+flags = []
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "showconf"
+source_id = "wg-help"
+kind = "operation"
+source = "showconf"
+flags = []
+target = "result"
+job = "showconf"
+
+[[coverage]]
+id = "set"
+source_id = "wg-help"
+kind = "operation"
+source = "set"
+flags = []
+target = "result"
+job = "set"
+
+[[coverage]]
+id = "setconf"
+source_id = "wg-help"
+kind = "operation"
+source = "setconf"
+flags = []
+target = "result"
+job = "setconf"
+
+[[coverage]]
+id = "addconf"
+source_id = "wg-help"
+kind = "operation"
+source = "addconf"
+flags = []
+target = "result"
+job = "addconf"
+
+[[coverage]]
+id = "syncconf"
+source_id = "wg-help"
+kind = "operation"
+source = "syncconf"
+flags = []
+target = "result"
+job = "syncconf"
+
+[[coverage]]
+id = "quick-up"
+source_id = "wg-quick-manual"
+kind = "operation"
+source = "wg-quick up"
+flags = []
+target = "result"
+job = "quick-up"
+
+[[coverage]]
+id = "quick-down"
+source_id = "wg-quick-manual"
+kind = "operation"
+source = "wg-quick down"
+flags = []
+target = "result"
+job = "quick-down"
+
+[[coverage]]
+id = "quick-save"
+source_id = "wg-quick-manual"
+kind = "operation"
+source = "wg-quick save"
+flags = []
+target = "result"
+job = "quick-save"
+
+[[coverage]]
+id = "quick-strip"
+source_id = "wg-quick-manual"
+kind = "operation"
+source = "wg-quick strip"
+flags = []
+target = "result"
+job = "quick-strip"
+
+[[coverage]]
+id = "show-help"
+source_id = "wg-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "wg-help"
+kind = "operation"
+source = "wg"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

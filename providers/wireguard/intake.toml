@@ -1,0 +1,103 @@
+# Intake record for wireguard-tools 1.0.20260223.
+# Each experiment ran in one throwaway container without root rights, with keys made on the spot.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package wireguard-tools installs the executable wg, with one subcommand per job. It is free, works offline, and needs no account for keys. A provider name is one word, so the public name is wireguard and the requested name is wireguard-tools"
+source = "sources/wg-help.txt, https://geo.mirror.pkgbuild.com/extra/os/x86_64/extra.files, and https://formulae.brew.sh/formula/wireguard-tools"
+revision = "1.0.20260223"
+read = "the version, the subcommand list, and the package pages on 2026-12-25"
+
+[[facts]]
+kind = "sourced"
+statement = "genkey and genpsk print a random key in base64 on standard output. pubkey reads a private key in base64 on standard input and prints its public key. None takes an argument"
+source = "sources/wg-manual.txt and sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "COMMANDS, and the calls with extra, a.key, and --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Each key is 44 base64 characters and a line end, so 45 bytes. The same private key always gives the same public key"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the stat calls, and the cmp of two public keys"
+
+[[facts]]
+kind = "sourced"
+statement = "pubkey accepts white space after the key, also CR LF and blank lines. It exits 1 with 'Key is not the correct length or format' for an empty, short, long, or malformed key, and with 'Trailing characters found after key' for a second key or for text before the key"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the calls with crlf, blanks, short, long, bits, twice, and first"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: genkey, genpsk, and pubkey exit 0 when they cannot write their output, as on /dev/full. The provider reads the key from a pipe, checks it, writes the file itself, and compares the saved bytes"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the calls with /dev/full"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: pubkey exits 0 for a preshared key or a public key, because any 32 bytes are a usable private key. The provider answers with clamped, which is false when the input lacks the fixed bits of a private key"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the calls with a.psk and one"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: wg prints only text. The provider accepts exactly one line of 44 base64 characters that hold 32 bytes, and answers RUNTIME for any other output"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the output of every successful call"
+
+[[facts]]
+kind = "sourced"
+statement = "wg warns when it writes a key to a file that others can read, and the file keeps mode 644 under umask 022. The provider creates each file with mode 600, whatever the umask is"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the calls with umask 022"
+
+[[facts]]
+kind = "sourced"
+statement = "The version probe is -v, --version, or version, and each one exits 0"
+source = "sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "the three version calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Deferred jobs: show, showconf, set, setconf, addconf, and syncconf read or change a live interface, and need root rights and a kernel interface. up, down, save, and strip belong to the second program wg-quick, which restarts itself as root before each one. They stay missing, outside the wave"
+source = "sources/wg-manual.txt, sources/wg-quick-manual.txt, and sources/wg-experiments.txt"
+revision = "1.0.20260223"
+read = "COMMANDS, DESCRIPTION, the call of showconf, and the auto_su lines of wg-quick"
+
+[[facts]]
+kind = "sourced"
+statement = "The saved wg manual masks its example keys and private addresses, and the saved wg-quick manual stops before its examples, because the secret scan of the repository refuses them"
+source = "sources/wg-manual.txt and sources/wg-quick-manual.txt"
+revision = "1.0.20260223"
+read = "the examples of the configuration file format"
+
+[[facts]]
+kind = "inference"
+statement = "A private key of genkey has the fixed bits of Curve25519: the low 3 bits of the first byte are 0, and the 2 high bits of the last byte are 0 and 1. The provider refuses a new private key without them. 1 random key in 32 has them too"
+
+[[facts]]
+kind = "inference"
+statement = "The Homebrew formula gives the same three commands. Nobody ran it on macOS"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: no key goes into an answer, not even a public one, and no command replaces a file, because a lost key cannot come back. The environment variables of wg change only show and set, so they do not matter here"
+
+[[facts]]
+kind = "inference"
+statement = "The other gaps do not apply: the three commands open no network connection, bill nothing, ask no question, and have no later job. A repeated call meets its own file and stops"
+
+[[experiments]]
+command = "the calls in sources/wg-experiments.txt"
+result = "their answers are in the same file, with each key masked"
+
+[[experiments]]
+command = "wg pubkey with the scalar 9 of RFC 7748, section 5.2, and with the same scalar after clamping"
+result = "both give the point 422c8e7a6227d7bca1350b3e2bb7279f7897b87bb6854b783c60e80311ae3079 of the RFC"

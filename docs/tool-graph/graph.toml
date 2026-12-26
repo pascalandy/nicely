@@ -3268,7 +3268,8 @@ kind = "cli"
 executable = "wg"
 collections = ["network"]
 evidence = "brew 35,110 (#448)"
-status = "candidate"
+status = "distilled"
+provider = "wireguard"
 access = "open"
 
 [tool.wireguard-tools.install.macos]

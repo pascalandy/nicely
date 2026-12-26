@@ -1,0 +1,104 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "44767e5fa2c659211e2ffdd645d067a1017700bca380286c35d9ed0393ff8483"
+
+[[jobs]]
+id = "genkey"
+source = "genkey"
+class = "command"
+wave = 1
+command = "wireguard genkey"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "genpsk"
+source = "genpsk"
+class = "command"
+wave = 1
+command = "wireguard genpsk"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pubkey"
+source = "pubkey"
+class = "command"
+wave = 1
+command = "wireguard pubkey"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show"
+source = "show"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "showconf"
+source = "showconf"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "set"
+source = "set"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "setconf"
+source = "setconf"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "addconf"
+source = "addconf"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "syncconf"
+source = "syncconf"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "quick-up"
+source = "wg-quick up"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "quick-down"
+source = "wg-quick down"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "quick-save"
+source = "wg-quick save"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "quick-strip"
+source = "wg-quick strip"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "show-help"
+source = "help"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "wg"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

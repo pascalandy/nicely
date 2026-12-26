@@ -1,0 +1,539 @@
+{
+  "Fixtures": {
+    "made.txt": "Q0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFFQT0K",
+    "raw.txt": "Q1FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQT0K",
+    "crlf.txt": "Q0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFFQT0NCg==",
+    "twice.txt": "Q0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFFQT0KQ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFFQT0K",
+    "cut.txt": "Q0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQQo=",
+    "conf.txt": "W0ludGVyZmFjZV0KUHJpdmF0ZUtleSA9IENBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBRUE9Cg==",
+    "old.txt": "b2xkCg==",
+    "sub/": ""
+  },
+  "Cases": [
+    {
+      "ID": "genkey",
+      "Assertions": [
+        {
+          "Job": "genkey",
+          "ID": "genkey",
+          "Args": [
+            "genkey",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genkey",
+          "ID": "genkey-folder",
+          "Args": [
+            "genkey",
+            "sub/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45
+            },
+            "Files": {
+              "sub/new.key": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genkey",
+          "ID": "genkey-dry-run",
+          "Args": [
+            "genkey",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "genkey",
+          "ID": "genkey-occupied",
+          "Args": [
+            "genkey",
+            "old.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genkey",
+          "ID": "genkey-occupied-dry-run",
+          "Args": [
+            "genkey",
+            "old.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genkey",
+          "ID": "genkey-no-folder",
+          "Args": [
+            "genkey",
+            "none/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "none/new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "genpsk",
+      "Assertions": [
+        {
+          "Job": "genpsk",
+          "ID": "genpsk",
+          "Args": [
+            "genpsk",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genpsk",
+          "ID": "genpsk-folder",
+          "Args": [
+            "genpsk",
+            "sub/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45
+            },
+            "Files": {
+              "sub/new.key": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genpsk",
+          "ID": "genpsk-dry-run",
+          "Args": [
+            "genpsk",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "genpsk",
+          "ID": "genpsk-occupied",
+          "Args": [
+            "genpsk",
+            "old.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genpsk",
+          "ID": "genpsk-occupied-dry-run",
+          "Args": [
+            "genpsk",
+            "old.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "genpsk",
+          "ID": "genpsk-no-folder",
+          "Args": [
+            "genpsk",
+            "none/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "none/new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pubkey",
+      "Assertions": [
+        {
+          "Job": "pubkey",
+          "ID": "pubkey",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45,
+              "clamped": true
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "5169794f656d496e313779684e51732b4b37636e6e3369587548753268557434"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-folder",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "sub/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45,
+              "clamped": true
+            },
+            "Files": {
+              "sub/new.key": {
+                "Exists": true,
+                "Prefix": "5169794f656d496e313779684e51732b4b37636e6e3369587548753268557434"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-dry-run",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "clamped": true
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-occupied",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "old.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-occupied-dry-run",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "old.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "old.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-no-folder",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "none/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "none/new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-unclamped",
+          "Args": [
+            "pubkey",
+            "raw.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45,
+              "clamped": false
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "5169794f656d496e313779684e51732b4b37636e6e3369587548753268557434"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-crlf",
+          "Args": [
+            "pubkey",
+            "crlf.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes_written": 45,
+              "clamped": true
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "5169794f656d496e313779684e51732b4b37636e6e3369587548753268557434"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-same-file",
+          "Args": [
+            "pubkey",
+            "made.txt",
+            "made.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_OUTPUT_EXISTS",
+            "Files": {
+              "made.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-missing",
+          "Args": [
+            "pubkey",
+            "none.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_FILE_NOT_FOUND",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-twice",
+          "Args": [
+            "pubkey",
+            "twice.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_INVALID_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-cut",
+          "Args": [
+            "pubkey",
+            "cut.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_INVALID_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pubkey",
+          "ID": "pubkey-conf",
+          "Args": [
+            "pubkey",
+            "conf.txt",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "WIREGUARD_INVALID_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

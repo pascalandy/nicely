@@ -1,0 +1,102 @@
+$ wg genkey > a.key; stat -c "%a %s" a.key
+600 45
+exit 0
+$ wg genpsk > a.psk; stat -c "%a %s" a.psk
+600 45
+exit 0
+$ wg genkey
+<44 base64 characters>
+exit 0
+$ wg genpsk
+<44 base64 characters>
+exit 0
+$ wg pubkey < a.key
+<44 base64 characters>
+exit 0
+$ wg pubkey < a.key > one; wg pubkey < a.key > two; cmp one two
+exit 0
+$ tr -d "\n" < a.key > cut; wg pubkey < cut
+<44 base64 characters>
+exit 0
+$ sed "s/$/\r/" a.key > crlf; wg pubkey < crlf
+<44 base64 characters>
+exit 0
+$ { cat a.key; echo; echo "  "; } > blanks; wg pubkey < blanks
+<44 base64 characters>
+exit 0
+$ wg pubkey < a.psk
+<44 base64 characters>
+exit 0
+$ wg pubkey < one
+<44 base64 characters>
+exit 0
+$ wg pubkey < /dev/null
+wg: Key is not the correct length or format
+exit 1
+$ echo short > short; wg pubkey < short
+wg: Key is not the correct length or format
+exit 1
+$ tr = A < a.key > long; wg pubkey < long
+wg: Key is not the correct length or format
+exit 1
+$ { head -c 43 /dev/zero | tr "\0" /; echo =; } > bits; wg pubkey < bits
+wg: Key is not the correct length or format
+exit 1
+$ { cat a.key; cat a.key; } > twice; wg pubkey < twice
+wg: Trailing characters found after key
+exit 1
+$ { echo; cat a.key; } > first; wg pubkey < first
+wg: Trailing characters found after key
+exit 1
+$ umask 022; wg genkey > open.key; stat -c %a open.key
+Warning: writing to world accessible file.
+Consider setting the umask to 077 and trying again.
+644
+exit 0
+$ umask 022; wg genpsk > open.psk; stat -c %a open.psk
+Warning: writing to world accessible file.
+Consider setting the umask to 077 and trying again.
+644
+exit 0
+$ wg genkey > /dev/full
+exit 0
+$ wg genpsk > /dev/full
+exit 0
+$ wg pubkey < a.key > /dev/full
+exit 0
+$ wg genkey extra
+Usage: wg genkey
+exit 1
+$ wg genkey --help
+Usage: wg genkey
+exit 1
+$ wg pubkey a.key
+Usage: wg pubkey
+exit 1
+$ wg show < /dev/null
+exit 0
+$ wg showconf lo
+Unable to access interface: Operation not permitted
+exit 1
+$ wg nope 2>&1 | head -1
+Invalid subcommand: `nope'
+exit 0
+$ wg -v
+wireguard-tools v1.0.20260223 - https://git.zx2c4.com/wireguard-tools/
+exit 0
+$ wg --version
+wireguard-tools v1.0.20260223 - https://git.zx2c4.com/wireguard-tools/
+exit 0
+$ wg version
+wireguard-tools v1.0.20260223 - https://git.zx2c4.com/wireguard-tools/
+exit 0
+$ grep -n -E "auto_su|== (up|down|save|strip)" wg-quick
+85:auto_su() {
+369:elif [[ $# -eq 2 && $1 == up ]]; then
+370:	auto_su
+373:elif [[ $# -eq 2 && $1 == down ]]; then
+374:	auto_su
+377:elif [[ $# -eq 2 && $1 == save ]]; then
+378:	auto_su
+381:elif [[ $# -eq 2 && $1 == strip ]]; then
+382:	auto_su

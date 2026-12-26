@@ -1,0 +1,148 @@
+format_version = 1
+contract_version = 1
+domain = "wireguard"
+
+[programs.wg]
+version = "1.0.20260223"
+probe = ["--version"]
+install = { brew = ["brew", "install", "wireguard-tools"], pacman = ["sudo", "pacman", "-S", "wireguard-tools"] }
+
+[[errors]]
+code = "WIREGUARD_FILE_NOT_FOUND"
+exit = 2
+commands = ["wireguard pubkey"]
+
+[[errors]]
+code = "WIREGUARD_PERMISSION_DENIED"
+exit = 2
+commands = ["wireguard pubkey"]
+
+[[errors]]
+code = "WIREGUARD_INVALID_KEY"
+exit = 2
+commands = ["wireguard pubkey"]
+
+[[errors]]
+code = "WIREGUARD_OUTPUT_EXISTS"
+exit = 2
+
+[[errors]]
+code = "WIREGUARD_OUTPUT_NOT_PRIVATE"
+exit = 2
+modes = ["run"]
+
+[[commands]]
+path = "wireguard"
+summary = "wireguard.summary"
+examples = [
+  "ncly wireguard genkey private.key",
+  "ncly wireguard pubkey private.key public.key",
+  "ncly wireguard genpsk peer.psk",
+]
+
+[[commands]]
+path = "wireguard genkey"
+summary = "wireguard.command.genkey"
+examples = ["ncly wireguard genkey private.key --dry-run", "ncly wireguard genkey private.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["wg"] }
+args = [
+  { name = "output", required = true, summary = "wireguard.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { const = 45 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { const = false }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "wireguard genpsk"
+summary = "wireguard.command.genpsk"
+examples = ["ncly wireguard genpsk peer.psk --dry-run", "ncly wireguard genpsk peer.psk --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["wg"] }
+args = [
+  { name = "output", required = true, summary = "wireguard.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { const = 45 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { const = false }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "wireguard pubkey"
+summary = "wireguard.command.pubkey"
+examples = ["ncly wireguard pubkey private.key public.key --dry-run", "ncly wireguard pubkey private.key public.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["wg"] }
+args = [
+  { name = "input", required = true, summary = "wireguard.arg.input" },
+  { name = "output", required = true, summary = "wireguard.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "clamped", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+clamped = { type = "boolean" }
+output = { type = "string" }
+bytes_written = { const = 45 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "clamped", "output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+clamped = { type = "boolean" }
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { const = false }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

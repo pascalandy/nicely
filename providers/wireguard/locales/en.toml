@@ -1,0 +1,113 @@
+# English catalog for ncly wireguard.
+
+["wireguard.summary"]
+description = "Summary of the provider"
+other = "Make WireGuard private, public, and preshared keys in private files"
+
+["wireguard.command.genkey"]
+description = "Summary of genkey"
+other = "Save a new private key in a new file"
+
+["wireguard.command.genpsk"]
+description = "Summary of genpsk"
+other = "Save a new preshared key in a new file"
+
+["wireguard.command.pubkey"]
+description = "Summary of pubkey"
+other = "Save the public key of a private key in a new file"
+
+["wireguard.arg.input"]
+description = "Summary of the input argument"
+other = "File that holds only the private key"
+
+["wireguard.arg.output"]
+description = "Summary of the output argument"
+other = "New file for the key, readable only by you. An existing file is never replaced"
+
+["wireguard.text.genkey"]
+description = "Human output of genkey. Path is quoted"
+other = "Private key saved in {{.Path}}."
+
+["wireguard.text.genpsk"]
+description = "Human output of genpsk. Path is quoted"
+other = "Preshared key saved in {{.Path}}."
+
+["wireguard.text.pubkey"]
+description = "Human output of pubkey. Path is quoted"
+other = "Public key saved in {{.Path}}."
+
+["wireguard.text.plan"]
+description = "Human output of a dry run. Path is quoted"
+other = "Would save the key in {{.Path}}."
+
+["wireguard.text.unclamped"]
+description = "Second line of pubkey for an input without the fixed bits of a private key"
+other = "The input does not look like a key of wg genkey. Check that it is not a public or a preshared key."
+
+["wireguard.pending.private"]
+description = "Dry-run check of the folder, which only the run makes"
+other = "The run checks that the folder keeps a new file private."
+
+["wireguard.error.file_not_found"]
+description = "Error for a missing private key file"
+other = "Private key file not found: {{.Path}}."
+
+["wireguard.hint.file_not_found"]
+description = "Hint for a missing private key file"
+other = "Check the path, or make a key with ncly wireguard genkey."
+
+["wireguard.error.permission_denied"]
+description = "Error for an unreadable private key file"
+other = "Permission denied for the private key file {{.Path}}."
+
+["wireguard.hint.permission_denied"]
+description = "Hint for an unreadable private key file"
+other = "Run the command as the user who owns the file."
+
+["wireguard.error.invalid_key"]
+description = "Error for a file that holds no single key"
+other = "No single valid key in {{.Path}}."
+
+["wireguard.hint.invalid_key"]
+description = "Hint for a file that holds no single key"
+other = "Pass a file that holds only one key of 44 base64 characters, not a WireGuard configuration."
+
+["wireguard.error.output_exists"]
+description = "Error for an occupied output"
+other = "The file {{.Path}} already exists."
+
+["wireguard.hint.output_exists"]
+description = "Hint for an occupied output"
+other = "Choose a new file name. This command never replaces a file, because a lost key cannot come back."
+
+["wireguard.error.output_not_private"]
+description = "Error for a folder that opens new files to other users"
+other = "Other users could read a new file at {{.Path}}. No key was saved."
+
+["wireguard.hint.output_not_private"]
+description = "Hint for a folder that opens new files to other users"
+other = "Choose a folder without a default access list, on a file system that keeps file modes."
+
+["wireguard.error.input"]
+description = "Error for an input that is no regular file"
+other = "{{.Path}} is not a regular file."
+
+["wireguard.hint.input"]
+description = "Hint for an input that is no regular file"
+other = "Pass the path of the file that holds the private key."
+
+["wireguard.error.output"]
+description = "Error for an unusable output path"
+other = "Cannot create a file at {{.Path}}."
+
+["wireguard.hint.output"]
+description = "Hint for an unusable output path"
+other = "Choose a new file name in an existing folder where you can write."
+
+["wireguard.error.runtime"]
+description = "Error for an unexpected failure of wg"
+other = "wg did not give a usable key. No key was saved."
+
+["wireguard.hint.runtime"]
+description = "Hint for an unexpected failure of wg"
+other = "Check the free disk space, run ncly doctor wireguard, then try again."
