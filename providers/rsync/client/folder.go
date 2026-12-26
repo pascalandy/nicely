@@ -152,7 +152,7 @@ func (c Client) Snapshot(ctx context.Context, call provider.Call, source, previo
 		return Snapshot{}, err
 	}
 	link := append([]string{"--link-dest=" + base}, flags...)
-	planned, err := c.snapshotPlan(ctx, call, source, output, link)
+	planned, err := c.snapshotPlan(ctx, call, source, base, output, link)
 	if err != nil || t.DryRun {
 		return planned, err
 	}
@@ -181,7 +181,7 @@ func (c Client) Snapshot(ctx context.Context, call provider.Call, source, previo
 	return result, nil
 }
 
-func (c Client) snapshotPlan(ctx context.Context, call provider.Call, source, output string, link []string) (Snapshot, error) {
+func (c Client) snapshotPlan(ctx context.Context, call provider.Call, source, previous, output string, link []string) (Snapshot, error) {
 	// The second --itemize-changes also reports each unchanged file.
 	args := append([]string{"--dry-run", "--itemize-changes"}, tree(link, source, output)...)
 	ended, err := c.exec(ctx, call, source, args...)
@@ -195,11 +195,15 @@ func (c Client) snapshotPlan(ctx context.Context, call provider.Call, source, ou
 	if err != nil {
 		return Snapshot{}, err
 	}
+	linkable, err := sameDevice(previous, output)
+	if err != nil {
+		return Snapshot{}, err
+	}
 	result := Snapshot{Skipped: skipped}
 	for _, i := range items {
 		switch {
 		case i.code[1] != 'f':
-		case i.code[0] == 'h':
+		case i.code[0] == 'h' && linkable:
 			result.Linked++
 		default:
 			result.Copied++
@@ -207,4 +211,15 @@ func (c Client) snapshotPlan(ctx context.Context, call provider.Call, source, ou
 		}
 	}
 	return result, nil
+}
+
+// sameDevice reports whether a file of previous can get a hard link in the folder of output.
+// The plan of rsync does not look at that. The run then copies each file.
+func sameDevice(previous, output string) (bool, error) {
+	parent, _ := parentOf(output)
+	var from, to unix.Stat_t
+	if err := errors.Join(unix.Stat(previous, &from), unix.Stat(parent, &to)); err != nil {
+		return false, drift(err.Error())
+	}
+	return from.Dev == to.Dev, nil
 }

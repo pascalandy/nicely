@@ -108,20 +108,38 @@ read = "--write-batch=FILE"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: with --checksum --dry-run, rsync exits 0 on a file that it cannot read and reports a changed content. The client checks the access to each changed file, and answers RSYNC_PERMISSION_DENIED."
+statement = "Gap exit-lies: with --checksum --dry-run, rsync exits 0 on a file that it cannot read and reports a changed content. When it can read neither side, it reports no change. The client checks the access to each file that it compares, and answers RSYNC_PERMISSION_DENIED."
 source = "isolated rsync 3.5.2 experiments"
 revision = "rsync 3.5.2-g41bbd895"
 read = "compare of a file with mode 000"
 
 [[facts]]
-kind = "unknown"
-statement = "The SDK has no OS trash (COR-629), and the first command that deletes a user file needs it. --delete removes files for good."
-id = "mirror"
+kind = "sourced"
+statement = "Mirror and move are left out. --delete and --remove-source-files remove a file for good, and rule P09 allows that only through the OS trash of the SDK, which does not exist yet. The coordinating agent decided it on the standing approval of the user. Both come back with COR-629."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "--delete, --remove-source-files"
 
 [[facts]]
-kind = "unknown"
-statement = "The SDK has no OS trash (COR-629), and --remove-source-files removes the source for good."
-id = "move"
+kind = "sourced"
+statement = "With --perms, rsync gives a new file the mode of the source, also where the umask forbids it. The client passes --chmod with the rights that the umask denies."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "sync, snapshot and folder batch under umask 077"
+
+[[facts]]
+kind = "sourced"
+statement = "--dry-run --read-batch reads the whole batch and writes nothing. A damaged batch gives exit 1, 2, 12 or 30, and a path outside the folder gives exit 4. A dry run does not tell whether the batch fits the old file."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "batch apply --dry-run"
+
+[[facts]]
+kind = "sourced"
+statement = "The dry run of --link-dest promises a link also when both folders are on different file systems. The run then copies each file, so the client compares the devices."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "snapshot between two file systems"
 
 [[experiments]]
 command = "rsync --list-only src/"
@@ -206,3 +224,15 @@ result = "exit 0; \"hf         \" for each file to link, and \">f\" for each fil
 [[experiments]]
 command = "rsync -rlpt big/ <full tmpfs>/"
 result = "exit 11; stderr: write failed on ...: No space left on device (28)"
+
+[[experiments]]
+command = "rsync -rlnic a/ b/ where both sides hold f with mode 000, one size, and other content"
+result = "exit 0; no line, although the content differs"
+
+[[experiments]]
+command = "umask 077; rsync -rlpt --chmod=g-rwx,o-rwx s/ d/, then the same command again"
+result = "exit 0; each new file has no right for the group and others; the second run changes nothing"
+
+[[experiments]]
+command = "rsync --dry-run --ignore-times --read-batch=f.batch -- old"
+result = "exit 0 and no write for a good batch; exit 12 for an empty or short one; exit 2 for a text; exit 30 after 15 s for one cut later"

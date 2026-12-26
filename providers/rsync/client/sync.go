@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"golang.org/x/sys/unix"
@@ -70,9 +71,28 @@ func (c Client) Sync(ctx context.Context, call provider.Call, source, destinatio
 	return plan, c.transfer(ctx, call, source, destination, args, flags)
 }
 
-// tree keeps links, permissions, and times. It keeps no owner, group, or device.
+// kept lists what a transfer keeps: links, permissions, and times, but no owner, group, or device.
+// rsync ignores the umask with --perms, so --chmod removes what the umask of the caller denies.
+func kept() []string {
+	args := []string{"--recursive", "--links", "--perms", "--times"}
+	mask := unix.Umask(0o077)
+	unix.Umask(mask)
+	var denied []string
+	for class, name := range []string{"o", "g", "u"} {
+		for bit, right := range []string{"x", "w", "r"} {
+			if mask&(1<<(3*class+bit)) != 0 {
+				denied = append(denied, name+"-"+right)
+			}
+		}
+	}
+	if len(denied) > 0 {
+		args = append(args, "--chmod="+strings.Join(denied, ","))
+	}
+	return args
+}
+
 func tree(flags []string, source, destination string) []string {
-	args := append([]string{"--recursive", "--links", "--perms", "--times"}, flags...)
+	args := append(kept(), flags...)
 	return append(args, "--itemize-changes", itemFormat, "--", folderArg(source), folderArg(destination))
 }
 
@@ -97,7 +117,12 @@ func (c Client) transfer(ctx context.Context, call provider.Call, source, destin
 }
 
 func (c Client) plan(ctx context.Context, call provider.Call, source, destination string, flags []string) (Synced, error) {
-	ended, err := c.exec(ctx, call, source, append([]string{"--dry-run"}, tree(flags, source, destination)...)...)
+	args := append([]string{"--dry-run"}, tree(flags, source, destination)...)
+	checksum := slices.Contains(flags, "--checksum")
+	if checksum {
+		args = append([]string{"--itemize-changes"}, args...)
+	}
+	ended, err := c.exec(ctx, call, source, args...)
 	if err != nil {
 		return Synced{}, err
 	}
@@ -115,6 +140,14 @@ func (c Client) plan(ctx context.Context, call provider.Call, source, destinatio
 	}
 	result := Synced{Skipped: skipped, Changes: []Change{}}
 	for _, i := range items {
+		if checksum {
+			if err := readable(true, i, source); err != nil {
+				return Synced{}, err
+			}
+			if i.unchanged() {
+				continue
+			}
+		}
 		if i.code[1] == 'f' && i.code[0] != '.' {
 			result.Bytes += i.size
 		}

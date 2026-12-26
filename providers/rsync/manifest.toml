@@ -23,7 +23,6 @@ commands = ["rsync copy", "rsync batch create"]
 code = "RSYNC_INVALID_BATCH"
 exit = 2
 commands = ["rsync batch apply"]
-modes = ["run"]
 
 [[errors]]
 code = "RSYNC_BATCH_MISMATCH"

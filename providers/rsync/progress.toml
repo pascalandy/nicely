@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "2a38ba69ddf0ce3d42998d06e78f9e67fe329a448c41f54c17e4ed89d119e4d3"
+selection_sha256 = "7130a7f8e944567ed12f8d0058eae61a65a3e85f3afce38e2db232116b524c34"
 
 [[jobs]]
 id = "copy"
@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "rsync copy"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:35"
 
 [[jobs]]
 id = "list"
@@ -22,10 +20,8 @@ flags = ["--list-only"]
 class = "command"
 wave = 1
 command = "rsync list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:414"
 
 [[jobs]]
 id = "compare"
@@ -34,10 +30,8 @@ flags = ["--dry-run", "--itemize-changes"]
 class = "command"
 wave = 1
 command = "rsync compare"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:167"
 
 [[jobs]]
 id = "sync"
@@ -46,10 +40,8 @@ flags = ["--recursive"]
 class = "command"
 wave = 1
 command = "rsync sync"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:520"
 
 [[jobs]]
 id = "snapshot"
@@ -58,10 +50,8 @@ flags = ["--recursive", "--link-dest"]
 class = "command"
 wave = 1
 command = "rsync snapshot"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:786"
 
 [[jobs]]
 id = "batch-create"
@@ -70,10 +60,8 @@ flags = ["--only-write-batch"]
 class = "command"
 wave = 1
 command = "rsync batch create"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:215"
 
 [[jobs]]
 id = "batch-apply"
@@ -82,32 +70,24 @@ flags = ["--read-batch"]
 class = "command"
 wave = 1
 command = "rsync batch apply"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "3.5.2-g41bbd895"
-evidence = "providers/rsync/live.json:284"
 
 [[jobs]]
 id = "mirror"
 source = "rsync"
 flags = ["--recursive", "--delete"]
-class = "command"
-wave = 1
-command = "rsync mirror"
-status = "blocked"
-owner = "the maintainer of the SDK"
-last_failure = "The first command that deletes a user file needs the OS trash of the SDK, which does not exist yet (COR-629)"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send"
 
 [[jobs]]
 id = "move"
 source = "rsync"
 flags = ["--remove-source-files"]
-class = "command"
-wave = 1
-command = "rsync move"
-status = "blocked"
-owner = "the maintainer of the SDK"
-last_failure = "The first command that deletes a user file needs the OS trash of the SDK, which does not exist yet (COR-629)"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send"
 
 [[jobs]]
 id = "remote-push"

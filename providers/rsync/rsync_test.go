@@ -164,18 +164,6 @@ END
 	wantCode(t, compare, contract.Runtime, 1)
 }
 
-// rsync exits 0 on a file that it cannot read, and reports a change of its content.
-func TestCompareUnreadable(t *testing.T) {
-	dir := t.TempDir()
-	put(t, filepath.Join(dir, "a", "f"), "x")
-	closed := put(t, filepath.Join(dir, "b", "f"), "x")
-	if err := os.Chmod(closed, 0); err != nil {
-		t.Fatal(err)
-	}
-	fake(t, `echo ">fc.T......|1|f"`)
-	wantCode(t, newCall(t, "rsync compare", filepath.Join(dir, "a"), filepath.Join(dir, "b")), client.CodePermissionDenied, 2)
-}
-
 func TestTransferFlags(t *testing.T) {
 	dir := t.TempDir()
 	a, b := filepath.Join(dir, "a"), filepath.Join(dir, "b")

@@ -25,6 +25,9 @@ type item struct {
 func (i item) deleted() bool { return strings.HasPrefix(i.code, "*deleting") }
 func (i item) created() bool { return strings.HasSuffix(i.code, "+++++++++") }
 
+// unchanged is true for an entry that only the second --itemize-changes reports.
+func (i item) unchanged() bool { return i.code[0] == '.' && strings.Trim(i.code[2:], " .") == "" }
+
 // unescape restores the bytes that rsync prints as \#ooo, such as a line feed in a name.
 func unescape(name string) string {
 	return escaped.ReplaceAllStringFunc(name, func(s string) string {

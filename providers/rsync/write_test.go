@@ -83,6 +83,7 @@ func TestBatchApply(t *testing.T) {
 		{`echo "WARNING: big failed verification -- update discarded (may try again)." >&2; exit 30`, client.CodeBatchMismatch, 2},
 		{`exit 1`, client.CodeInvalidBatch, 2},
 		{`exit 2`, client.CodeInvalidBatch, 2},
+		{`exit 4`, client.CodeInvalidBatch, 2},
 		{`exit 12`, client.CodeInvalidBatch, 2},
 		{`exit 30`, client.CodeInvalidBatch, 2},
 		{`echo "Clearing the --recurse (-r) option to match the batchfile."`, client.CodeInvalidBatch, 2},
@@ -90,6 +91,19 @@ func TestBatchApply(t *testing.T) {
 	} {
 		fake(t, tc.script)
 		wantCode(t, call, tc.code, tc.exit)
+		absent(t, out)
+	}
+	// A dry run reads the batch against the old file or folder, and changes neither.
+	folder := filepath.Dir(put(t, filepath.Join(dir, "tree", "f"), "f"))
+	for _, from := range []string{old, folder} {
+		dry := newCall(t, "rsync batch apply", batch, from, out)
+		dry.Flags["dry-run"] = "true"
+		fake(t, `case "$*" in *--dry-run*) exit 12;; esac; exit 9`)
+		wantCode(t, dry, client.CodeInvalidBatch, 2)
+		fake(t, `case "$*" in *--dry-run*) exit 0;; esac; exit 9`)
+		if _, v := run(t, dry); v.Exit != 0 {
+			t.Fatalf("dry run on %s: %+v", from, v)
+		}
 		absent(t, out)
 	}
 	fake(t, `printf new >"$last"`)

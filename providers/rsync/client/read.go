@@ -98,7 +98,8 @@ func (c Client) Compare(ctx context.Context, call provider.Call, source, destina
 	if err != nil {
 		return Comparison{}, err
 	}
-	args = append(args, "--dry-run", "--itemize-changes", "--checksum", itemFormat)
+	// The second --itemize-changes also reports each unchanged file, so the client can check its access.
+	args = append(args, "--dry-run", "--itemize-changes", "--itemize-changes", "--checksum", itemFormat)
 	if from.IsDir() {
 		args = append(args, "--recursive", "--links", "--delete", "--", folderArg(source), folderArg(destination))
 	} else {
@@ -130,8 +131,11 @@ func (c Client) Compare(ctx context.Context, call provider.Call, source, destina
 			change = "missing"
 			result.Missing++
 		default:
-			if err := readable(from.IsDir(), i.name, source, destination); err != nil {
+			if err := readable(from.IsDir(), i, source, destination); err != nil {
 				return Comparison{}, err
+			}
+			if i.unchanged() {
+				continue
 			}
 			result.Changed++
 		}
@@ -140,11 +144,15 @@ func (c Client) Compare(ctx context.Context, call provider.Call, source, destina
 	return result, nil
 }
 
-// readable refuses a file that rsync could not read. rsync exits 0 there, and reports a change that it never saw.
-func readable(folder bool, name string, sides ...string) error {
+// readable refuses a file that rsync could not read. With --checksum, rsync exits 0 there. It reports a change that it
+// never saw, or no change when it can read neither side. It compares a link by its text, so the target does not matter.
+func readable(folder bool, i item, sides ...string) error {
+	if i.code[1] != 'f' {
+		return nil
+	}
 	for _, path := range sides {
 		if folder {
-			path += "/" + name
+			path += "/" + i.name
 		}
 		if unix.Access(path, unix.R_OK) == unix.EACCES {
 			return coded(CodePermissionDenied, path)

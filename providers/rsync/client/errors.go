@@ -88,8 +88,8 @@ func incomplete(path string, ended wrap.Ended) error {
 }
 
 // batchExits are the exits of rsync 3.5.2 for a file that is no complete batch of one file.
-// They mean a folder batch, another protocol, a broken stream, and a stream that stops early.
-var batchExits = map[int]bool{1: true, 2: true, 12: true, 30: true}
+// They mean a folder batch, another protocol, a path outside the folder, a broken stream, and a stream that stops early.
+var batchExits = map[int]bool{1: true, 2: true, 4: true, 12: true, 30: true}
 
 func mapPath(path, hint string, err error) error {
 	switch {

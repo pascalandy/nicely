@@ -160,13 +160,29 @@ func (c Client) BatchApply(ctx context.Context, call provider.Call, batch, old s
 		if err := checkFile(old); err != nil {
 			return Written{}, err
 		}
-		return publish(w, []string{batch, old}, func(stage string) error {
+		result, err := publish(w, []string{batch, old}, func(stage string) error {
 			return c.applyFile(ctx, call, batch, old, stage)
 		})
+		if err != nil || !w.DryRun {
+			return result, err
+		}
+		real, err := resolved(old)
+		if err != nil {
+			return Written{}, err
+		}
+		return result, c.apply(ctx, call, batch, old, info.Size(), localArg(real), "--dry-run", "--ignore-times")
 	}
 	result := Written{Folder: true}
-	if err := checkOutputFolder(w.Output, old); err != nil || w.DryRun {
+	if err := checkOutputFolder(w.Output, old); err != nil {
 		return result, err
+	}
+	if w.DryRun {
+		// rsync reads the whole batch against the old folder, and writes nothing.
+		size, err := folderSize(old)
+		if err != nil {
+			return result, err
+		}
+		return result, c.apply(ctx, call, batch, old, size, folderArg(old), append(kept(), "--dry-run", "--ignore-times", "--delete")...)
 	}
 	err = publishFolder(w.Output, func(stage string) error {
 		if err := c.applyFolder(ctx, call, batch, old, stage); err != nil {
@@ -201,8 +217,7 @@ func (c Client) applyFolder(ctx context.Context, call provider.Call, batch, old,
 	if err != nil {
 		return err
 	}
-	return c.apply(ctx, call, batch, old, size, folderArg(target),
-		"--ignore-times", "--recursive", "--links", "--perms", "--times", "--delete")
+	return c.apply(ctx, call, batch, old, size, folderArg(target), append(kept(), "--ignore-times", "--delete")...)
 }
 
 func (c Client) apply(ctx context.Context, call provider.Call, batch, old string, size int64, target string, flags ...string) error {

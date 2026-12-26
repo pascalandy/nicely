@@ -126,7 +126,7 @@ other = "Only the run checks permissions, free space, and changes made after thi
 
 ["rsync.pending.batch"]
 description = "Pending check of the dry run of rsync batch apply"
-other = "Only the run checks that the batch is complete and fits the old file or folder."
+other = "Only the run checks that the batch fits the old file or folder."
 
 ["rsync.error.file_not_found"]
 description = "Error when a path does not exist"

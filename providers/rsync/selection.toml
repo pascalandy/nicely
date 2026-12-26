@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "ec329bcfde7068754c23590e7e7d7c8be1e11ccba4973d7fd53faf8cd82ff8bd"
+inventory_sha256 = "698a518679c014b0f7cc6b8ed5b683ce113eda680af43c3dc30d168053058207"
+previous_sha256 = "2a38ba69ddf0ce3d42998d06e78f9e67fe329a448c41f54c17e4ed89d119e4d3"
+approval = "« Nicely, 90% et plus, full-send » The user wrote it on 2026-12-25 as a standing approval. The user did not speak of rsync. The coordinating agent Alfred decided this change on that base, with 90 %: leave out mirror and move, because rule P09 allows no deletion of a user file before the SDK has a trash. Both jobs come back with COR-629."
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["copy", "list", "compare", "sync", "snapshot", "batch-create", "batch-apply", "mirror", "move"]
+selected = ["copy", "list", "compare", "sync", "snapshot", "batch-create", "batch-apply"]

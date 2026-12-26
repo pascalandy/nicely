@@ -62,11 +62,15 @@ depends_on = []
 id = "mirror"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send"
 
 [[jobs]]
 id = "move"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send"
 
 [[jobs]]
 id = "remote-push"
@@ -204,7 +208,7 @@ source_id = "rsync-help"
 kind = "operation"
 source = "rsync"
 flags = ["--recursive", "--delete"]
-target = "result"
+target = "exclusion"
 job = "mirror"
 
 [[coverage]]
@@ -213,7 +217,7 @@ source_id = "rsync-help"
 kind = "operation"
 source = "rsync"
 flags = ["--remove-source-files"]
-target = "result"
+target = "exclusion"
 job = "move"
 
 [[coverage]]

@@ -391,6 +391,28 @@
           }
         },
         {
+          "Job": "batch-apply",
+          "ID": "batch-apply-text-dry-run",
+          "Args": [
+            "batch",
+            "apply",
+            "other.csv",
+            "old.csv",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
           "Job": "copy",
           "ID": "copy-parent",
           "Args": [
@@ -1046,6 +1068,28 @@
             "update.batch",
             "live",
             "next",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "next/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-file-on-folder-dry-run",
+          "Args": [
+            "batch",
+            "apply",
+            "update.batch",
+            "live",
+            "next",
+            "--dry-run",
             "--json"
           ],
           "Expected": {
