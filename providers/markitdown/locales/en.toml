@@ -52,10 +52,6 @@ other = "Converted {{.Input}} ({{.Format}}) to {{.Output}} ({{.Size}})."
 description = "Human output of a dry run. {{.Format}} is an identifier such as docx"
 other = "Planned conversion of {{.Input}} ({{.Format}}) to {{.Output}}."
 
-["markitdown.text.pending"]
-description = "Pending check of a dry run: only the real conversion shows its result"
-other = "markitdown reads the input and finds text in it."
-
 ["markitdown.text.skipped"]
 description = "Human output that names the skipped files of a ZIP"
 other = "Skipped: {{.Names}}"
@@ -68,6 +64,15 @@ other = "markitdown skipped {{.Count}} files of {{.Path}}."
 ["markitdown.hint.skipped"]
 description = "Hint of the skipped files warning"
 other = "Read the skipped names, extract those files, and convert each one with its own tool."
+
+["markitdown.warning.rounded"]
+description = "Warning when numbers of a workbook can have lost digits. {{.Count}} is their number"
+one = "markitdown can have rounded {{.Count}} number of {{.Path}}."
+other = "markitdown can have rounded {{.Count}} numbers of {{.Path}}."
+
+["markitdown.hint.rounded"]
+description = "Hint of the rounded numbers warning"
+other = "Do not copy amounts or account numbers from this Markdown. Read the exact values in the workbook."
 
 ["markitdown.warning.plain"]
 description = "Warning when the structure of a page was dropped"
@@ -131,7 +136,7 @@ other = "{{.Path}} is over a limit of the conversion."
 
 ["markitdown.hint.limit_exceeded"]
 description = "Hint for a size limit. MiB is a unit of size"
-other = "Pass at most 128 MiB. A ZIP holds at most 10,000 files, of at most 32 MiB each and 128 MiB in total."
+other = "Pass at most 128 MiB. A ZIP holds at most 10,000 files, of at most 32 MiB each and 128 MiB in total, with at most 16 archives inside each other. No file can expand more than 100 times."
 
 ["markitdown.error.empty_output"]
 description = "Error when the conversion found no text"

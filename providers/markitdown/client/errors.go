@@ -24,6 +24,8 @@ const (
 	WarnSkippedFiles contract.Code = "MARKITDOWN_SKIPPED_FILES"
 	// WarnPlainText tells that the tool dropped the structure of a deeply nested page.
 	WarnPlainText contract.Code = "MARKITDOWN_PLAIN_TEXT"
+	// WarnRoundedNumbers tells that numbers of a workbook can have lost digits.
+	WarnRoundedNumbers contract.Code = "MARKITDOWN_ROUNDED_NUMBERS"
 )
 
 // OutcomeError carries a prebuilt SDK outcome, such as PREREQ_MISSING or a signal.
@@ -57,7 +59,7 @@ func (e *RuntimeError) Error() string { return "markitdown: " + e.Err.Error() }
 func (e *RuntimeError) Unwrap() error { return e.Err }
 
 // failures maps the traceback of markitdown to a code, in order.
-// Each pattern comes from sources/markitdown-experiments.txt or from the exceptions in sources/markitdown-exceptions.txt.
+// Each pattern comes from sources/markitdown-experiments.txt, sources/markitdown-exceptions.txt, or sources/markitdown-more.txt.
 var failures = []struct {
 	pattern string
 	code    contract.Code

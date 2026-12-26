@@ -194,9 +194,19 @@ func checkBook(z *zip.Reader) error {
 		if err != nil {
 			return err
 		}
-		// Encrypted fonts are common and harmless. An encrypted chapter is not.
-		if bytes.Contains(data, []byte("html\"")) || bytes.Contains(data, []byte(".htm\"")) {
-			return errLocked
+		var locked struct {
+			Items []struct {
+				URI string `xml:"URI,attr"`
+			} `xml:"EncryptedData>CipherData>CipherReference"`
+		}
+		if err := xml.Unmarshal(data, &locked); err != nil {
+			return err
+		}
+		for _, item := range locked.Items {
+			// Encrypted fonts are common and harmless. An encrypted chapter is not.
+			if ext := strings.ToLower(path.Ext(item.URI)); ext == ".html" || ext == ".xhtml" || ext == ".htm" {
+				return errLocked
+			}
 		}
 	}
 	var container struct {
@@ -233,7 +243,19 @@ func checkBook(z *zip.Reader) error {
 		if err != nil {
 			plain = href
 		}
-		if !listed || findMember(z, path.Join(path.Dir(root), plain)) == nil && findMember(z, path.Join(path.Dir(root), href)) == nil {
+		chapter := findMember(z, path.Join(path.Dir(root), plain))
+		if chapter == nil {
+			chapter = findMember(z, path.Join(path.Dir(root), href))
+		}
+		if !listed || chapter == nil {
+			return errBook
+		}
+		text, err := readMember(chapter, memberLimit)
+		if err != nil {
+			return err
+		}
+		// markitdown leaves out a cut chapter in silence. A chapter is a page or a drawing.
+		if text = bytes.ToLower(text); !bytes.Contains(text, []byte("</html")) && !bytes.Contains(text, []byte("</svg")) {
 			return errBook
 		}
 	}

@@ -38,7 +38,6 @@ exit = 2
 [[errors]]
 code = "MARKITDOWN_EMPTY_OUTPUT"
 exit = 2
-modes = ["run"]
 
 [[errors]]
 code = "MARKITDOWN_OUTPUT_CONFLICT"
@@ -47,11 +46,12 @@ modes = ["run"]
 
 [[warnings]]
 code = "MARKITDOWN_SKIPPED_FILES"
-modes = ["run"]
 
 [[warnings]]
 code = "MARKITDOWN_PLAIN_TEXT"
-modes = ["run"]
+
+[[warnings]]
+code = "MARKITDOWN_ROUNDED_NUMBERS"
 
 [[commands]]
 path = "markitdown"
@@ -88,10 +88,11 @@ lines = { type = "integer", minimum = 1 }
 converted_files = { type = "integer", minimum = 1 }
 skipped_files = { type = "integer", minimum = 0 }
 skipped = { type = "array", items = { type = "string" } }
+rounded_numbers = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "input", "output", "format", "keep_data_uris", "overwrite", "pending_checks"]
+required = ["dry_run", "input", "output", "format", "keep_data_uris", "lines", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -100,6 +101,11 @@ output = { type = "string" }
 format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
 keep_data_uris = { type = "boolean" }
 overwrite = { type = "boolean" }
+lines = { type = "integer", minimum = 1 }
+converted_files = { type = "integer", minimum = 1 }
+skipped_files = { type = "integer", minimum = 0 }
+skipped = { type = "array", items = { type = "string" } }
+rounded_numbers = { type = "integer", minimum = 1 }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
 [[commands]]
@@ -135,10 +141,11 @@ lines = { type = "integer", minimum = 1 }
 converted_files = { type = "integer", minimum = 1 }
 skipped_files = { type = "integer", minimum = 0 }
 skipped = { type = "array", items = { type = "string" } }
+rounded_numbers = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "input", "output", "format", "keep_data_uris", "overwrite", "pending_checks"]
+required = ["dry_run", "input", "output", "format", "keep_data_uris", "lines", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -147,4 +154,9 @@ output = { type = "string" }
 format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
 keep_data_uris = { type = "boolean" }
 overwrite = { type = "boolean" }
+lines = { type = "integer", minimum = 1 }
+converted_files = { type = "integer", minimum = 1 }
+skipped_files = { type = "integer", minimum = 0 }
+skipped = { type = "array", items = { type = "string" } }
+rounded_numbers = { type = "integer", minimum = 1 }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

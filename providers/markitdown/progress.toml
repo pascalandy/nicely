@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "markitdown convert"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.10"
-evidence = "providers/markitdown/live.json:45"
 
 [[jobs]]
 id = "convert-stdin"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "markitdown pipe"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.1.10"
-evidence = "providers/markitdown/live.json:735"
 
 [[jobs]]
 id = "describe-image"

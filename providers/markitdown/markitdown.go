@@ -93,17 +93,21 @@ func report(call provider.Call, req client.Request, res client.Result) contract.
 	words := fields{"Input": provider.Display(req.Input), "Output": provider.Display(req.Output), "Format": string(res.Format), "Size": call.Printer.Size(res.Bytes)}
 	if req.DryRun {
 		provider.PrintLine(call, call.Printer.T("markitdown.text.dry_run", words))
-		data["dry_run"], data["overwrite"] = true, res.Overwrite
-		data["pending_checks"] = append([]provider.PendingCheck{{ID: "conversion", Message: call.Printer.T("markitdown.text.pending")}}, provider.PendingWrite(call.Printer, res.Overwrite)...)
-		return contract.Outcome{Data: data}
+		data["dry_run"], data["overwrite"], data["pending_checks"] = true, res.Overwrite, provider.PendingWrite(call.Printer, res.Overwrite)
+	} else {
+		provider.PrintLine(call, call.Printer.T("markitdown.text.done", words))
+		data["bytes_written"] = res.Bytes
 	}
-	provider.PrintLine(call, call.Printer.T("markitdown.text.done", words))
-	data["bytes_written"], data["lines"] = res.Bytes, res.Lines
+	data["lines"] = res.Lines
 	out := contract.Outcome{Data: data}
 	warn := func(code contract.Code, key, message string) {
 		out.Warnings = append(out.Warnings, contract.Problem{Code: code, Message: message, Hint: call.Printer.T("markitdown.hint." + key)})
 	}
 	path := fields{"Path": words["Input"]}
+	if res.Rounded > 0 {
+		data["rounded_numbers"] = res.Rounded
+		warn(client.WarnRoundedNumbers, "rounded", call.Printer.N("markitdown.warning.rounded", res.Rounded, path))
+	}
 	if res.Format == client.FormatZIP {
 		data["converted_files"], data["skipped_files"], data["skipped"] = res.Files, len(res.Skipped), res.Skipped
 		if len(res.Skipped) > 0 {

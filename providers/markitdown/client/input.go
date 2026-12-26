@@ -3,8 +3,6 @@ package client
 import (
 	"archive/zip"
 	"bytes"
-	"encoding/json"
-	"encoding/xml"
 	"errors"
 	"io"
 	"io/fs"
@@ -13,9 +11,6 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"unicode/utf8"
-
-	"golang.org/x/text/encoding/htmlindex"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -124,8 +119,15 @@ func isMedia(data []byte) bool {
 			return true
 		}
 	}
-	// An MP3 file without tags starts with a frame.
-	return bytes.HasPrefix(data, []byte("fLaC")) || len(data) > 1 && data[0] == 0xFF && bytes.IndexByte([]byte{0xFB, 0xFA, 0xF3, 0xF2, 0xE3, 0xE2}, data[1]) >= 0
+	// FLAC, TIFF, and Matroska or WebM.
+	for _, start := range []string{"fLaC", "II*\x00", "MM\x00*", "\x1a\x45\xdf\xa3"} {
+		if bytes.HasPrefix(data, []byte(start)) {
+			return true
+		}
+	}
+	// MP4, M4A, MOV, HEIC, and AVIF name their brand after ftyp. An MP3 or AAC file without tags starts with a frame.
+	return len(data) > 11 && string(data[4:8]) == "ftyp" ||
+		len(data) > 1 && data[0] == 0xFF && bytes.IndexByte([]byte{0xFB, 0xFA, 0xF3, 0xF2, 0xE3, 0xE2, 0xF1, 0xF9}, data[1]) >= 0
 }
 
 // document is an input that passed the checks of its format.
@@ -232,88 +234,4 @@ func inspect(data []byte, format Format, charset, subject string) (document, err
 		return refuse(CodeInvalidInput)
 	}
 	return doc, nil
-}
-
-func fitsText(data []byte, format Format, charset string) bool {
-	wide := hasWideMark(data) || strings.HasPrefix(charset, "utf-16")
-	if bytes.IndexByte(data, 0) >= 0 != wide || !fitsCharset(data, charset) {
-		return false
-	}
-	switch format {
-	case FormatJSON:
-		return wide || json.Valid(bytes.TrimPrefix(data, []byte("\ufeff")))
-	case FormatXML:
-		return wide || wellFormed(data)
-	}
-	return true
-}
-
-// fitsCharset tells whether the text can be in the charset. markitdown falls back to a guess in silence when it is not.
-func fitsCharset(data []byte, charset string) bool {
-	switch charset {
-	case "":
-		return true
-	case "utf-8":
-		return utf8.Valid(data)
-	case "ascii":
-		return bytes.IndexFunc(data, func(r rune) bool { return r >= utf8.RuneSelf }) < 0
-	}
-	enc, err := htmlindex.Get(charset)
-	if err != nil {
-		return false
-	}
-	text, err := enc.NewDecoder().Bytes(data)
-	return err == nil && !bytes.ContainsRune(text, utf8.RuneError)
-}
-
-// charsetName returns the name that both Go and Python know, or nothing for an unknown charset.
-func charsetName(name string) string {
-	plain := strings.ReplaceAll(strings.ToLower(strings.TrimSpace(name)), "_", "-")
-	switch plain {
-	case "ascii", "us-ascii":
-		return "ascii"
-	case "latin-1", "latin1", "iso-8859-1":
-		return "latin1"
-	}
-	if number, ok := strings.CutPrefix(plain, "cp125"); ok {
-		plain = "windows-125" + number
-	}
-	enc, err := htmlindex.Get(plain)
-	if err != nil {
-		return ""
-	}
-	canonical, err := htmlindex.Name(enc)
-	if err != nil || canonical == "replacement" || canonical == "x-user-defined" {
-		return ""
-	}
-	return canonical
-}
-
-// wellFormed reads the tags of an XML text to its end.
-func wellFormed(data []byte) bool {
-	d := xml.NewDecoder(bytes.NewReader(data))
-	// The tags of every charset without a wide mark are ASCII, so the other bytes do not matter here.
-	d.CharsetReader = func(_ string, r io.Reader) (io.Reader, error) {
-		text, err := io.ReadAll(r)
-		for i, b := range text {
-			if b >= utf8.RuneSelf {
-				text[i] = '?'
-			}
-		}
-		return bytes.NewReader(text), err
-	}
-	elements := 0
-	for {
-		token, err := d.Token()
-		if errors.Is(err, io.EOF) {
-			return elements > 0
-		}
-		if err != nil {
-			// A document type can define its own entities, which this reader does not know.
-			return strings.Contains(err.Error(), "invalid character entity") && bytes.Contains(data, []byte("<!DOCTYPE"))
-		}
-		if _, ok := token.(xml.StartElement); ok {
-			elements++
-		}
-	}
 }

@@ -41,7 +41,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"absent", "convert", []string{at("absent.pdf"), out}, nil, client.CodeFileNotFound},
 		{"missing parent", "convert", []string{at("gone/../in.csv"), out}, nil, client.CodeFileNotFound},
 		{"unreadable", "convert", []string{locked, out}, nil, client.CodePermissionDenied},
-		{"folder", "convert", []string{write(t, at("x.txt"), "x") + "/../", out}, nil, client.CodeUnsupportedFormat},
+		{"folder", "convert", []string{dir, out}, nil, usage},
+		{"absent other type", "convert", []string{at("absent.txt"), out}, nil, client.CodeFileNotFound},
 		{"other type", "convert", []string{in("notes.txt"), out}, nil, client.CodeUnsupportedFormat},
 		{"image", "convert", []string{in("dot.png"), out}, nil, media},
 		{"image named csv", "convert", []string{in("png-as.csv"), out}, nil, media},
@@ -103,6 +104,7 @@ func TestFailuresOfTheRun(t *testing.T) {
 		{"no converter", "in.pdf", fails("markitdown._exceptions.UnsupportedFormatException: x"), client.CodeUnsupportedFormat, contract.ExitUsage},
 		{"limit", "in.zip", fails("markitdown._exceptions.ArchiveLimitExceeded: x"), client.CodeLimitExceeded, contract.ExitUsage},
 		{"missing extra", "in.pdf", fails(attempt + "MissingDependencyException with message: x"), contract.PrereqMissing, contract.ExitHuman},
+		{"encrypted workbook", "in.xls", fails(attempt + "XLRDError with message: Workbook is encrypted"), client.CodeProtected, contract.ExitUsage},
 		{"no memory", "in.pdf", fails(attempt + "MemoryError with message: "), contract.Runtime, contract.ExitRuntime},
 		{"unknown", "in.pdf", fails("boom"), contract.Runtime, contract.ExitRuntime},
 		{"no output file", "in.pdf", "exit 0\n", contract.Runtime, contract.ExitRuntime},
@@ -119,6 +121,7 @@ func TestFailuresOfTheRun(t *testing.T) {
 			out := filepath.Join(t.TempDir(), "out.md")
 			got := run(t, "convert", []string{in(tc.input), out}, nil)
 			expect(t, got, tc.code, tc.exit)
+			expect(t, run(t, "convert", []string{in(tc.input), out}, flags{"dry-run": "true"}), tc.code, tc.exit)
 			if tc.code == contract.PrereqMissing && !slices.Contains(got.Errors[0].Next, "markitdown[all]") {
 				t.Fatalf("no install command: %+v", got.Errors[0])
 			}

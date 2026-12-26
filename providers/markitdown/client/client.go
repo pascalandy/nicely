@@ -8,7 +8,6 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -16,7 +15,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -57,6 +55,8 @@ type Result struct {
 	// Files counts the converted files of a ZIP, and Skipped names the ones that markitdown left out.
 	Files   int
 	Skipped []string
+	// Rounded counts the numbers of a workbook that can have lost digits.
+	Rounded int
 	// PlainText tells that markitdown dropped the structure of a deeply nested page.
 	PlainText bool
 }
@@ -70,8 +70,10 @@ type job struct {
 	out  platform.FileOutput
 }
 
-// Convert checks the request in both modes, then writes the Markdown.
+// Convert writes the Markdown. A dry run does the whole conversion in a private folder, so it refuses what a run refuses.
 func (c Client) Convert(ctx context.Context, call provider.Call, req Request) (Result, error) {
+	// The caller allows the replacement of the output as it is now, so its state is taken before any work.
+	was, _ := os.Lstat(req.Output)
 	found, problem := wrap.Check(ctx, call, wrap.Program{Name: program, Env: environment(), Manifest: c.Manifest})
 	if problem != nil {
 		return Result{}, &OutcomeError{Outcome: *problem}
@@ -80,29 +82,65 @@ func (c Client) Convert(ctx context.Context, call provider.Call, req Request) (R
 	if err != nil {
 		return Result{}, err
 	}
-	_, statErr := os.Lstat(req.Output)
-	res := Result{Format: j.doc.format, Overwrite: statErr == nil}
-	if req.DryRun {
-		return res, nil
+	res := Result{Format: j.doc.format, Overwrite: was != nil}
+	produce := func(stage string) error {
+		plain, runErr := j.run(ctx, found.Path, stage)
+		res.PlainText = plain
+		return runErr
 	}
-	res.Bytes, err = j.out.Publish(
-		func(stage string) error {
-			plain, runErr := j.run(ctx, found.Path, stage)
-			res.PlainText = plain
-			return runErr
-		},
-		func(r io.Reader) error { return j.verify(r, &res) },
-	)
+	if req.DryRun {
+		err = j.rehearse(produce, &res)
+	} else {
+		res.Bytes, err = j.out.Publish(produce, func(r io.Reader) error {
+			// The last step before the replacement looks for a change by another program.
+			return errors.Join(j.verify(r, &res), unchanged(req.Output, was))
+		})
+	}
 	if err != nil {
 		return Result{}, publishError(req.Output, err)
 	}
 	return res, nil
 }
 
+func (j *job) rehearse(produce func(string) error, res *Result) error {
+	dir, err := os.MkdirTemp("", "ncly-markitdown-")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.RemoveAll(dir) }()
+	stage := filepath.Join(dir, "result.md")
+	if err := produce(stage); err != nil {
+		return err
+	}
+	file, err := os.Open(stage)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = file.Close() }()
+	return j.verify(file, res)
+}
+
+// unchanged refuses to replace a file that another program wrote since the start of the command, also in place.
+func unchanged(path string, was os.FileInfo) error {
+	if was == nil {
+		return nil
+	}
+	now, err := os.Lstat(path)
+	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+		return platform.ErrOutputChanged
+	}
+	return nil
+}
+
 func prepare(call provider.Call, req Request) (*job, error) {
 	j := &job{Request: req, path: req.Input}
 	if isURI(req.Input) {
 		return nil, &UsageError{HintKey: "uri", Value: req.Input}
+	}
+	if !j.Pipe {
+		if err := platform.CheckRegularInput(req.Input); err != nil {
+			return nil, fileError(req.Input, err)
+		}
 	}
 	format, err := j.hinted()
 	if err != nil {
@@ -229,68 +267,6 @@ func (j *job) run(ctx context.Context, path, stage string) (bool, error) {
 		return false, &SubjectError{Code: CodeEmptyOutput, Subject: j.Input}
 	}
 	return bytes.Contains(stderr.Bytes(), []byte("Falling back to plain-text extraction")), nil
-}
-
-const zipTitle = "Content from the zip file `"
-
-// shapes hold the first text that each converter writes. Another start means that a fallback ran after a failure.
-var shapes = map[Format]string{
-	FormatCSV: "|", FormatXLS: "## ", FormatXLSX: "## ", FormatMSG: "# Email Message", FormatZIP: zipTitle, FormatPPTX: "<!-- Slide number: ",
-}
-
-// verify reads the whole Markdown before its publication.
-func (j *job) verify(r io.Reader, res *Result) error {
-	text, err := io.ReadAll(r)
-	if err != nil {
-		return &RuntimeError{Err: err}
-	}
-	if len(bytes.TrimSpace(text)) == 0 {
-		return &SubjectError{Code: CodeEmptyOutput, Subject: j.Input}
-	}
-	drift := func(what string) error { return &RuntimeError{Err: fmt.Errorf("unexpected Markdown: %s", what)} }
-	if !utf8.Valid(text) {
-		return drift("not UTF-8")
-	}
-	format := j.doc.format
-	fallback := format != FormatZIP && format != FormatText && bytes.HasPrefix(text, []byte(zipTitle))
-	if fallback || !bytes.HasPrefix(bytes.TrimSpace(text), []byte(shapes[format])) {
-		if format == FormatCSV {
-			// The CSV reader failed, such as on a cell over 131072 characters, and the raw text came out.
-			return &SubjectError{Code: CodeInvalidInput, Subject: j.Input}
-		}
-		return drift("shape of " + string(format))
-	}
-	res.Lines = bytes.Count(text, []byte("\n"))
-	if !bytes.HasSuffix(text, []byte("\n")) {
-		res.Lines++
-	}
-	if format == FormatZIP {
-		res.Skipped = skipped(string(text), j.doc.names)
-		if res.Files = len(j.doc.names) - len(res.Skipped); res.Files == 0 {
-			return &SubjectError{Code: CodeEmptyOutput, Subject: j.Input}
-		}
-	}
-	return nil
-}
-
-// skipped returns the files of a ZIP without a heading in the Markdown.
-func skipped(text string, names []string) []string {
-	headings := map[string]int{}
-	for line := range strings.SplitSeq(text, "\n") {
-		if name, ok := strings.CutPrefix(line, "## File: "); ok {
-			headings[name]++
-		}
-	}
-	missing := []string{}
-	for _, name := range names {
-		plain := strings.TrimRight(name, " \t")
-		if headings[plain] == 0 {
-			missing = append(missing, name)
-			continue
-		}
-		headings[plain]--
-	}
-	return missing
 }
 
 func outputError(path string, err error) error {

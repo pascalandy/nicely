@@ -133,7 +133,7 @@ func TestReplaceNeedsForce(t *testing.T) {
 	in := inputs(t)
 	fake(t, says(t, table))
 	args := []string{in("in.csv"), in("kept.md")}
-	if got := data(t, run(t, "convert", args, flags{"force": "true", "dry-run": "true"})); got["overwrite"] != true || got["pending_checks"].([]provider.PendingCheck)[1].ID != "publication.rename" {
+	if got := data(t, run(t, "convert", args, flags{"force": "true", "dry-run": "true"})); got["overwrite"] != true || got["pending_checks"].([]provider.PendingCheck)[0].ID != "publication.rename" {
 		t.Fatalf("dry run %+v", got)
 	}
 	if raw, _ := os.ReadFile(args[1]); string(raw) != "kept\n" {
@@ -166,7 +166,9 @@ func TestDashNamesAndDryRunText(t *testing.T) {
 	call := provider.Call{Path: "markitdown convert", Args: []string{"-in.csv", "-out.md"}, Flags: flags{"dry-run": "true"}, Stdout: &stdout, Printer: printer(t)}
 	data(t, handle(t.Context(), call))
 	absent(t, "-out.md")
-	absent(t, saved)
+	if _, err := os.Stat(saved); err != nil {
+		t.Fatal("the dry run did not convert the file")
+	}
 	if !strings.Contains(stdout.String(), "Planned conversion") {
 		t.Fatalf("stdout %q", stdout.String())
 	}
