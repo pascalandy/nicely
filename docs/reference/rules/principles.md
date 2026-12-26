@@ -12,7 +12,7 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 | P06 | Machine values keep their types, units, values, meanings, and version compatibility | [principles.md][principles] | [Compatibility test][compat], partial: listed consumer cases |
 | P07 | A writing command and its dry run share their preparation | [principles.md][principles] | [Kit `refuses`][paired], [its test][paired-test], partial: scenarios choose the cases |
 | P08 | Overwrite or delete only with force, or with consent at a terminal | [principles.md][principles] | [Auth login][auth-login], [auth form][auth-form], partial: each handler needs cases |
-| P09 | The first command that deletes a user file sends it to OS trash through the SDK, per [COR-629][trash] | [principles.md][principles] | Prose only |
+| P09 | The first command that deletes a user file sends it to OS trash through the SDK, per [COR-629][trash]. `trashcli` is the one exception, per [D088][trash-cli] | [principles.md][principles] | Prose only |
 | P10 | Each effect is safe to retry, and a named completed run replays without new effects | [principles.md][principles] | [Agent run boundaries][agent-run], [transcript replay][replay], partial: recorded commands |
 | P11 | Give outside text to an agent only with its tools off | [principles.md][principles] | Prose only |
 | P12 | Never call a check after execution a prevention of writes | [principles.md][principles] | Prose only |
@@ -39,6 +39,7 @@ This part of the [core rule index](README.md) holds the rules of `principles.md`
 
 [principles]: ../../explanation/principles.md
 [trash]: ../ideas.md#core-ideas
+[trash-cli]: ../../explanation/decisions/D088-trash-cli-exception.md
 [credit]: ../ideas.md#core-ideas
 [spec-test]: ../../../internal/cli/spec_test.go
 [shared-domains]: ../../../testdata/script/provider_shared_domains.txtar

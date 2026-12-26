@@ -92,3 +92,4 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D084](D084-task-ladders.md) | Give a task that several tools serve one command and a ladder |
 | [D085](D085-logging-and-telemetry.md) | Add local structured logging and opt-out pseudonymous telemetry |
 | [D087](D087-page-type-folders.md) | File each doc page in the folder of its type |
+| [D088](D088-trash-cli-exception.md) | Let trash-cli move a user file to the trash itself |

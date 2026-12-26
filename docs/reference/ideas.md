@@ -37,7 +37,7 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 | `COR-626` | `homebrew-core` | Nicely meets Homebrew notability rules |
 | `COR-627` | `--ask-for-help` | Revisit condition open; see GitHub issue #9 |
 | `COR-628` | Compact describe | A new contract version is planned (#375) |
-| `COR-629` | OS trash | The first command that deletes a user file ships (#447) |
+| `COR-629` | OS trash | The first command that deletes a user file ships, other than `trashcli` ([D088](../explanation/decisions/D088-trash-cli-exception.md), #447) |
 | `COR-630` | Core diagnostics | The first core command needs debug or verbose stderr details (#447) |
 | `COR-631` | Tool credit | The next wrapping command adds SDK tool credit (#447) |
 | `COR-632` | Provider dependency graph | A second provider needs `uv`, or the first foundational provider starts |
