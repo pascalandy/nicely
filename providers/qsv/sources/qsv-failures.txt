@@ -833,3 +833,49 @@ diffresult,id,name,n
 +,5,di,50
 
 stderr:
+
+Runs after the third review. The columns of diff --key count from 0, so 3 is outside these files.
+
+$ qsv diff --key 3 left.csv right.csv
+exit 0
+stdout:
+diffresult,id,name,n
+
+stderr:
+
+$ qsv diff --key zork left.csv right.csv
+exit 1
+stdout:
+
+stderr:
+Column name 'zork' not found on left CSV
+
+$ qsv get cache-prune --older-than=garbage
+exit 1
+stdout:
+
+stderr:
+get: invalid --older-than value 'garbage'
+
+$ qsv geocode cache-prune --older-than=garbage
+exit 2
+stdout:
+
+stderr:
+usage error: Invalid --older-than value 'garbage': not a relative age (e.g. 30d, 2w) nor a parseable date - garbage did not match any formats.
+
+$ qsv get cache-prune --older-than=30
+exit 0
+stdout:
+
+stderr:
+Pruned 0 cache entries.
+
+$ qsv geocode cache-prune --older-than=30
+exit 0
+stdout:
+
+stderr:
+No OpenCage cache found in ~/.qsv-cache. Nothing to do.
+No Geoclient cache found in ~/.qsv-cache. Nothing to do.
+No Census cache found in ~/.qsv-cache. Nothing to do.

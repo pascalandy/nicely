@@ -208,6 +208,9 @@ func (j *job) cacheWrite() (Result, error) {
 
 func (j *job) cacheDelete() (Result, error) {
 	if j.req.DryRun || !j.req.Force {
+		if err := j.checkAge(); err != nil {
+			return Result{}, err
+		}
 		if err := j.checkSource(); err != nil {
 			return Result{}, err
 		}

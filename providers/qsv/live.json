@@ -1743,6 +1743,27 @@
        }
       }
      }
+    },
+    {
+     "Job": "diff",
+     "ID": "diff-wrong-column",
+     "Args": [
+      "diff",
+      "d.csv",
+      "d2.csv",
+      "out.csv",
+      "3",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "QSV_INVALID_REQUEST",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
     }
    ]
   },
