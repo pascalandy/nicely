@@ -48,7 +48,9 @@ def log(name: str, text: str) -> None:
 def pause() -> None:
     work = Path(os.environ["WORK"])
     (work / "uv.pid").write_text(f"{os.getppid()}\n")
-    (work / "engine.pid").write_text(f"{os.getpid()}\n")
+    # A scenario sends its signal once engine.pid exists, so it appears complete.
+    (work / "engine.tmp").write_text(f"{os.getpid()}\n")
+    (work / "engine.tmp").replace(work / "engine.pid")
     for _ in range(1200):
         if (work / "release").exists():
             return

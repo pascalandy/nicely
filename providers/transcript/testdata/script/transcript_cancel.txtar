@@ -4,8 +4,9 @@
 # Python and uv, then waits for $WORK/release. Once the ack left, the audio may be billed, so the
 # step and the run stay unknown, the answer keeps the result folder, and the same call starts
 # nothing. A signal after the durable completion keeps the completion. exitcode passes the signal
-# on to ncly and writes its exit code.
-env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+# on to ncly and writes its exit code. The wait before a force-stop lasts a minute here, so an engine
+# that ignores the signal fails the scenario.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG= NCLY_TEST_STOP_AT=never
 env DEEPGRAM_API_KEY=
 mkdir bin
 symlink bin/uv -> $UV
@@ -67,13 +68,15 @@ answer stderr RESUME_UNSAFE
 grep -count=2 '(?m)^start' starts.log
 grep -count=2 '(?m)^upload ' uploads.log
 
-# A signal after the durable completion keeps it, at the pause of the boundary hook after the
-# completion: TERMINATED, with the completed item, its transcript and its folder, in the answer
-env NCLY_TEST_PAUSE= NCLY_TEST_TITLE=completed NCLY_TEST_BOUNDARY=pause:after-completion
+# A signal after the durable completion keeps it. The boundary hook pauses the call after the
+# completion, until the provider got the signal: TERMINATED, with the completed item, its transcript and its folder, in the answer
+env NCLY_TEST_PAUSE= NCLY_TEST_TITLE=completed NCLY_TEST_BOUNDARY=pause:after-completion@signalled
+rm signalled
 exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id c3 --json &
 waitfile paused
 term
 wait
+exists signalled
 grep '^143$' exit.txt
 answer stderr TERMINATED
 stderr '"run_id":"c3","results":\[\{"ok":true,"output_dir":"'${OUT@R}'/completed","transcript":"'${OUT@R}'/completed/raw_transcript\.txt","url":"[^"]+"\}\],"errors":\[\{"code":"TERMINATED","message":"Stopped by SIGTERM\. Finished work is kept\."'
