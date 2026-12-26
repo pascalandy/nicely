@@ -1,0 +1,30 @@
+[[facts]]
+kind = "sourced"
+statement = "rmlint takes paths, // tagged paths, explicit lint types, output formatters, paranoid comparison and JSON replay. The inventory covers the report operations in the request, deferred operations and separate utility modes. Sorting, traversal, matching, caching, formatting and performance tuning remain unexposed."
+source = "sources/help.txt"
+revision = "2.11.0+gfd20430e"
+read = "Usage and application options"
+
+[[facts]]
+kind = "inference"
+statement = "Use explicit types and outputs to avoid default script generation and unrelated ownership checks. Verify JSON completion and compare CSV to the simultaneous JSON stream to catch silent truncation. No network, billing, credentials or persistent job state is needed."
+
+[[experiments]]
+command = "rmlint -T duplicates -o json:stdout a // b"
+result = "Exit 0 for equal files, b first with is_original true and one duplicate in the footer."
+
+[[experiments]]
+command = "rmlint -T duplicates -p -o json:stdout d"
+result = "Exit 0, checksum_type paranoid and two duplicate_file entries for one pair."
+
+[[experiments]]
+command = "rmlint -T emptyfiles -o json:stdout d"
+result = "Exit 0, emptyfile with size zero."
+
+[[experiments]]
+command = "rmlint -T duplicates -o csv:sample -o json:stdout d"
+result = "Exit 0, type,path,size,checksum header followed by both members, JSON footer includes aborted false and progress 100."
+
+[[experiments]]
+command = "rmlint -T duplicates,emptyfiles --replay report.json -o json:stdout"
+result = "Exit 0 for a saved pair. Malformed JSON exits 1 with No valid .json files given, aborting."

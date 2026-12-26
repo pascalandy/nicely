@@ -1,0 +1,92 @@
+["rmlint.summary"]
+description = "Text for the rmlint summary message"
+other = "Write local duplicate and empty file reports with rmlint"
+
+["rmlint.source"]
+description = "Text for the rmlint source message"
+other = "File or folder to scan"
+
+["rmlint.saved_input"]
+description = "Text for the rmlint saved input message"
+other = "Existing rmlint JSON report ending in .json"
+
+["rmlint.root"]
+description = "Text for the rmlint root message"
+other = "File or folder to include in replay"
+
+["rmlint.protected"]
+description = "Text for the rmlint protected message"
+other = "File or folder whose copies take priority"
+
+["rmlint.destination"]
+description = "Text for the rmlint destination message"
+other = "Report file to publish"
+
+["rmlint.force"]
+description = "Text for the rmlint force message"
+other = "Replace an existing regular report file"
+
+["rmlint.input"]
+description = "Text for the rmlint input message"
+other = "The input is invalid or aliases the output."
+
+["rmlint.input_hint"]
+description = "Text for the rmlint input hint message"
+other = "Choose a readable file or folder distinct from the output. Replay needs a complete rmlint .json report and a search root."
+
+["rmlint.output"]
+description = "Text for the rmlint output message"
+other = "The destination is invalid."
+
+["rmlint.output_hint"]
+description = "Text for the rmlint output hint message"
+other = "Choose an unused filename in an existing writable folder."
+
+["rmlint.changed"]
+description = "Text for the rmlint changed message"
+other = "The destination changed during publication."
+
+["rmlint.failed"]
+description = "Text for the rmlint failed message"
+other = "rmlint could not produce a complete report."
+
+["rmlint.retry"]
+description = "Text for the rmlint retry message"
+other = "Check the input permissions and available disk space, then retry."
+
+["rmlint.pending"]
+description = "Text for the rmlint pending message"
+other = "Run rmlint and verify the complete report."
+
+["rmlint.plan"]
+description = "Text for the rmlint plan message"
+other = "Would write a report to {{.Output}}"
+
+["rmlint.saved"]
+description = "Text for the rmlint saved message"
+one = "Saved one finding to {{.Output}}"
+other = "Saved {{.Count}} findings to {{.Output}}"
+
+["rmlint.duplicates"]
+description = "Text for the rmlint duplicates command"
+other = "Find duplicate files in JSON"
+
+["rmlint.empty"]
+description = "Text for the rmlint empty command"
+other = "List empty files in JSON"
+
+["rmlint.protect"]
+description = "Text for the rmlint protect command"
+other = "Prefer originals in a second file or folder when reporting duplicates"
+
+["rmlint.compare"]
+description = "Text for the rmlint compare command"
+other = "Compare duplicates byte by byte and save JSON"
+
+["rmlint.replay"]
+description = "Text for the rmlint replay command"
+other = "Regenerate JSON from a saved report under a search root"
+
+["rmlint.csv"]
+description = "Text for the rmlint csv command"
+other = "List duplicate files in CSV"
