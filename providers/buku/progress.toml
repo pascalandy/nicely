@@ -1,0 +1,313 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "deed6464dfb8c211b23d6ee4707c40dfed5526e52c6dc78d5442d57b9d5f4d36"
+
+[[jobs]]
+id = "add-bookmark"
+source = "buku"
+flags = ["-a", "--offline"]
+class = "command"
+command = "buku add"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "list-bookmarks"
+source = "buku"
+flags = ["-p", "-j"]
+class = "command"
+command = "buku list"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "search-any"
+source = "buku"
+flags = ["-s"]
+class = "command"
+command = "buku search"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "search-all"
+source = "buku"
+flags = ["-S"]
+class = "command"
+command = "buku search"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "search-regex"
+source = "buku"
+flags = ["-r"]
+class = "command"
+command = "buku search"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "search-tags"
+source = "buku"
+flags = ["-t"]
+class = "command"
+command = "buku tagged"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "update-fields"
+source = "buku"
+flags = ["-u", "--title", "--tag", "-c"]
+class = "command"
+command = "buku update"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "delete-bookmarks"
+source = "buku"
+flags = ["-d"]
+class = "command"
+command = "buku remove"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "import-bookmarks"
+source = "buku"
+flags = ["-i"]
+class = "command"
+command = "buku import"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "export-bookmarks"
+source = "buku"
+flags = ["-e"]
+class = "command"
+command = "buku export"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "rename-tag"
+source = "buku"
+flags = ["--replace"]
+class = "command"
+command = "buku tag rename"
+wave = 1
+status = "implemented"
+owner = "distill/buku-opus-low"
+
+[[jobs]]
+id = "import-from-browsers"
+source = "buku"
+flags = ["--ai"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "list-tags"
+source = "buku"
+flags = ["-t", "--np"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "swap-bookmarks"
+source = "buku"
+flags = ["--swap"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "reorder-bookmarks"
+source = "buku"
+flags = ["--reorder"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "random-bookmarks"
+source = "buku"
+flags = ["--random"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "write-in-editor"
+source = "buku"
+flags = ["-w"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "open-bookmark"
+source = "buku"
+flags = ["-o"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "open-results"
+source = "buku"
+flags = ["--oa"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "encrypt-database"
+source = "buku"
+flags = ["-l"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "decrypt-database"
+source = "buku"
+flags = ["-k"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "suggest-tags"
+source = "buku"
+flags = ["--suggest"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "delete-all"
+source = "buku"
+flags = ["-d", "--np"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "delete-tag"
+source = "buku"
+flags = ["--replace", "--np"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "add-online"
+source = "buku"
+flags = ["-a"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "refresh-bookmarks"
+source = "buku"
+flags = ["-u"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "clear-tags"
+source = "buku"
+flags = ["-u", "--tag"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "update-url"
+source = "buku"
+flags = ["-u", "--url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "follow-redirect"
+source = "buku"
+flags = ["--url-redirect"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tag-redirects"
+source = "buku"
+flags = ["--tag-redirect"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tag-errors"
+source = "buku"
+flags = ["--tag-error"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "delete-on-error"
+source = "buku"
+flags = ["--del-error"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "export-on-status"
+source = "buku"
+flags = ["--export-on"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "open-cached"
+source = "buku"
+flags = ["--cached"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "check-release"
+source = "buku"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "set-colors"
+source = "buku"
+flags = ["--colors"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "buku"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "buku"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

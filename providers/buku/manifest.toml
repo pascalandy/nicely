@@ -1,0 +1,409 @@
+format_version = 1
+contract_version = 1
+domain = "buku"
+
+[programs.buku]
+version = "5.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "buku"], uv = ["uv", "tool", "install", "buku"] }
+
+[[errors]]
+code = "BUKU_DATABASE_NOT_FOUND"
+exit = 2
+commands = ["buku list", "buku search", "buku tagged", "buku update", "buku remove", "buku tag rename", "buku export"]
+
+[[errors]]
+code = "BUKU_DATABASE_ENCRYPTED"
+exit = 78
+
+[[errors]]
+code = "BUKU_DATABASE_INVALID"
+exit = 2
+
+[[errors]]
+code = "BUKU_DATABASE_LOCKED"
+exit = 1
+
+[[errors]]
+code = "BUKU_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "BUKU_BOOKMARK_NOT_FOUND"
+exit = 2
+commands = ["buku list", "buku update", "buku remove"]
+
+[[errors]]
+code = "BUKU_URL_EXISTS"
+exit = 2
+commands = ["buku add"]
+
+[[errors]]
+code = "BUKU_TAG_NOT_FOUND"
+exit = 2
+commands = ["buku tag rename"]
+
+[[errors]]
+code = "BUKU_FILE_NOT_FOUND"
+exit = 2
+commands = ["buku import"]
+
+[[errors]]
+code = "BUKU_INPUT_INVALID"
+exit = 2
+commands = ["buku import"]
+
+[[errors]]
+code = "BUKU_NO_BOOKMARKS"
+exit = 2
+commands = ["buku import", "buku export"]
+
+[[errors]]
+code = "BUKU_FORMAT_UNFIT"
+exit = 2
+commands = ["buku export"]
+
+[[errors]]
+code = "BUKU_CONFLICT"
+exit = 1
+commands = ["buku add", "buku update", "buku remove", "buku tag rename", "buku import", "buku export"]
+modes = ["run"]
+
+[[warnings]]
+code = "BUKU_EXPORT_CHANGED"
+commands = ["buku export"]
+
+[[commands]]
+path = "buku"
+summary = "buku.summary"
+examples = ["ncly buku list --limit 20 --json", "ncly doctor buku"]
+
+[[commands]]
+path = "buku list"
+summary = "buku.command.list"
+examples = ["ncly buku list --limit 20 --json", "ncly buku list 3 7 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["buku"] }
+args = [
+  { name = "index", variadic = true, summary = "buku.arg.index" },
+]
+flags = [
+  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[[commands]]
+path = "buku search"
+summary = "buku.command.search"
+examples = ["ncly buku search recipe pasta --all --json", "ncly buku search \"^https://docs\\.\" --regex --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["buku"] }
+args = [
+  { name = "word", required = true, variadic = true, summary = "buku.arg.word" },
+]
+flags = [
+  { name = "all", summary = "buku.flag.all" },
+  { name = "deep", summary = "buku.flag.deep" },
+  { name = "regex", summary = "buku.flag.regex" },
+  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+flag_groups = [{ flags = ["all", "regex"], max = 1 }, { flags = ["deep", "regex"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[[commands]]
+path = "buku tagged"
+summary = "buku.command.tagged"
+examples = ["ncly buku tagged cooking --json", "ncly buku tagged cooking italy --all --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["buku"] }
+args = [
+  { name = "tag", required = true, variadic = true, summary = "buku.arg.tag" },
+]
+flags = [
+  { name = "all", summary = "buku.flag.all_tags" },
+  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[[commands]]
+path = "buku add"
+summary = "buku.command.add"
+examples = ["ncly buku add https://example.com --title Example --tag demo --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "url", required = true, summary = "buku.arg.url" },
+]
+flags = [
+  { name = "title", value = "text", summary = "buku.flag.title" },
+  { name = "note", value = "text", summary = "buku.flag.note" },
+  { name = "tag", value = "name", variadic = true, summary = "buku.flag.tag" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks", "created"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+created = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "created", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+created = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku update"
+summary = "buku.command.update"
+examples = ["ncly buku update 3 --title \"New title\" --add-tag work --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "index", required = true, variadic = true, summary = "buku.arg.index_change" },
+]
+flags = [
+  { name = "title", value = "text", summary = "buku.flag.new_title" },
+  { name = "note", value = "text", summary = "buku.flag.new_note" },
+  { name = "tag", value = "name", variadic = true, summary = "buku.flag.tags" },
+  { name = "add-tag", value = "name", variadic = true, summary = "buku.flag.add_tag" },
+  { name = "remove-tag", value = "name", variadic = true, summary = "buku.flag.remove_tag" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+flag_groups = [{ flags = ["tag", "add-tag", "remove-tag"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku remove"
+summary = "buku.command.remove"
+examples = ["ncly buku remove 3 --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "index", required = true, variadic = true, summary = "buku.arg.index_change" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "buku.flag.force" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku tag"
+summary = "buku.command.tag"
+examples = ["ncly buku tag rename recipe cooking --dry-run"]
+
+[[commands]]
+path = "buku tag rename"
+summary = "buku.command.tag_rename"
+examples = ["ncly buku tag rename recipe cooking --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "old", required = true, summary = "buku.arg.old" },
+  { name = "new", required = true, summary = "buku.arg.new" },
+]
+flags = [
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks", "merged"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+merged = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "merged", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+merged = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku import"
+summary = "buku.command.import"
+examples = ["ncly buku import bookmarks.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "file", required = true, summary = "buku.arg.file" },
+]
+flags = [
+  { name = "format", value = "format", values = ["html", "xbel", "json", "md", "org", "rss", "atom", "db"], summary = "buku.flag.format" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "created", "input", "format", "found", "added", "updated", "total"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+created = { type = "boolean" }
+input = { type = "string" }
+format = { type = "string" }
+found = { type = "integer" }
+added = { type = "integer" }
+updated = { type = "integer" }
+total = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "created", "input", "format", "found", "added", "updated", "total", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+created = { type = "boolean" }
+input = { type = "string" }
+format = { type = "string" }
+found = { type = "integer" }
+added = { type = "integer" }
+updated = { type = "integer" }
+total = { type = "integer" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku export"
+summary = "buku.command.export"
+examples = ["ncly buku export bookmarks.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "output", required = true, summary = "buku.arg.output" },
+]
+flags = [
+  { name = "format", value = "format", values = ["html", "xbel", "md", "org", "rss", "atom", "db"], summary = "buku.flag.format" },
+  { name = "force", shorthand = "f", summary = "buku.flag.force_output" },
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "output", "format", "count", "altered", "lost_notes", "bytes_written"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+count = { type = "integer" }
+altered = { type = "integer" }
+lost_notes = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "output", "format", "count", "altered", "lost_notes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+count = { type = "integer" }
+altered = { type = "integer" }
+lost_notes = { type = "integer" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

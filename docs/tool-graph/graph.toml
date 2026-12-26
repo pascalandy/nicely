@@ -2899,7 +2899,8 @@ command = "npm install -g agent-browser"
 kind = "cli"
 collections = ["browser"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "buku"
 access = "open"
 
 [tool.buku.install.macos]

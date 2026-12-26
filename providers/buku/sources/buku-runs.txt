@@ -1,0 +1,531 @@
+== Version
+5.1
+== Adding
+$ buku --nostdin --np --db=DIR/b.db -p -j
+[exit 0, requests 0]
+out| DB file is being created at DIR/b.db.
+out| You should encrypt it.
+err| [ERROR] 0 records
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=https://example.com/a --title=A & B --tag=,Test,two --comment=a note
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=https://example.com/a --title=X
+[exit 0, requests 0]
+err| [ERROR] URL [https://example.com/a] already exists at index 1
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=file:///tmp/x --title=-dash --tag=,-x
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=https://example.net/c --title=
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --add=https://example.net/online
+[exit 0, requests 11]
+out| No title
+out| 
+err| [ERROR] fetch_data(): HTTPSConnectionPool(host='example.net', port=443): Max retries exceeded with url: /online (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+$ buku --nostdin --np --db=DIR/b.db --tacit -d 4
+[exit 0, requests 0]
+out| Index 4 deleted
+== Reading
+$ buku --nostdin --np --db=DIR/b.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "a note",
+out|         "index": 1,
+out|         "tags": "test,two",
+out|         "title": "A & B",
+out|         "uri": "https://example.com/a"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "-x",
+out|         "title": "-dash",
+out|         "uri": "file:///tmp/x"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 3,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/c"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -p 2 -j
+[exit 0, requests 0]
+out| {
+out|     "description": "",
+out|     "index": 2,
+out|     "tags": "-x",
+out|     "title": "-dash",
+out|     "uri": "file:///tmp/x"
+out| }
+== Searching
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sany two dash
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     },
+out|     {
+out|         "index": 2,
+out|         "uri": "file:///tmp/x"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sany tw
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sany tw --deep
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sall two note
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sall blank
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 3,
+out|         "uri": "https://example.net/c"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sany blank
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sreg=exa[mple
+[exit 0, requests 0]
+err| [ERROR] user-defined function raised exception
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sreg=^https.*net
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 3,
+out|         "uri": "https://example.net/c"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --sany none
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --stag=two
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --stag=t_o
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --stag=two,-x
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     },
+out|     {
+out|         "index": 2,
+out|         "uri": "file:///tmp/x"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db -j -f 1 --stag=two + test
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "index": 1,
+out|         "uri": "https://example.com/a"
+out|     }
+out| ]
+== Updating
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 9 --title=x
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 1 --tag + ,new
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 1 --tag - ,new,two
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 1 --title= --comment=
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 3 --tag
+[exit 0, requests 11]
+err| [ERROR] fetch_data(): HTTPSConnectionPool(host='example.net', port=443): Max retries exceeded with url: /c (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+err| [ERROR] Index 3: No title
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 3 --url=https://example.net/d
+[exit 0, requests 11]
+out| No title
+err| [ERROR] fetch_data(): HTTPSConnectionPool(host='example.net', port=443): Max retries exceeded with url: /d (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+$ buku --nostdin --np --db=DIR/b.db --tacit -u 3
+[exit 0, requests 11]
+err| [ERROR] fetch_data(): HTTPSConnectionPool(host='example.net', port=443): Max retries exceeded with url: /d (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+err| [ERROR] Index 3: No title
+$ buku --nostdin --np --db=DIR/b.db --tacit --replace test exam
+[exit 0, requests 0]
+out| Index 1 updated
+$ buku --nostdin --np --db=DIR/b.db --tacit --replace nope exam
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "exam",
+out|         "title": "",
+out|         "uri": "https://example.com/a"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "-x",
+out|         "title": "-dash",
+out|         "uri": "file:///tmp/x"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 3,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     }
+out| ]
+== Deleting
+$ buku --nostdin --np --db=DIR/b.db --tacit -d 9
+[exit 0, requests 0]
+err| [ERROR] No matching index 9
+$ buku --nostdin --np --db=DIR/b.db --tacit -d 1
+[exit 0, requests 0]
+out| Index 1 deleted
+$ buku --nostdin --np --db=DIR/b.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "-x",
+out|         "title": "-dash",
+out|         "uri": "file:///tmp/x"
+out|     }
+out| ]
+== Exporting
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=https://example.org/n --title=C & D --comment=my note --tag=,two words
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.html
+[exit 0, requests 0]
+out| 3 exported
+<!DOCTYPE NETSCAPE-Bookmark-file-1>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+<TITLE>Bookmarks</TITLE>
+<H1>Bookmarks</H1>
+
+<DL><p>
+    <DT><H3 ADD_DATE="1798249032" LAST_MODIFIED="1798249032" PERSONAL_TOOLBAR_FOLDER="true">buku bookmarks</H3>
+    <DL><p>
+        <DT><A HREF="https://example.net/d" ADD_DATE="1798249032" LAST_MODIFIED="1798249032"></A>
+        <DT><A HREF="file:///tmp/x" ADD_DATE="1798249032" LAST_MODIFIED="1798249032" TAGS="-x">-dash</A>
+        <DT><A HREF="https://example.org/n" ADD_DATE="1798249032" LAST_MODIFIED="1798249032" TAGS="two words">C & D</A>
+        <DD>my note
+    </DL><p>
+</DL><p>
+$ buku --nostdin --np --db=DIR/i-html.db --tacit --import=DIR/x.html
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/i-html.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "buku bookmarks",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "my note",
+out|         "index": 2,
+out|         "tags": "buku bookmarks,two words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.md
+[exit 0, requests 0]
+out| 3 exported
+- <https://example.net/d>
+- [-dash](file:///tmp/x) <!-- TAGS: -x -->
+- [C & D](https://example.org/n) <!-- TAGS: two words -->
+
+$ buku --nostdin --np --db=DIR/i-md.db --tacit --import=DIR/x.md
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/i-md.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "two words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.org
+[exit 0, requests 0]
+out| 3 exported
+* [[https://example.net/d]]
+* [[file:///tmp/x][-dash]] :_x:
+* [[https://example.org/n][C & D]] :two_words:
+
+$ buku --nostdin --np --db=DIR/i-org.db --tacit --import=DIR/x.org
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/i-org.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "two_words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.xbel
+[exit 0, requests 0]
+out| 3 exported
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel PUBLIC "+//IDN python.org//DTD XML Bookmark Exchange Language 1.0//EN//XML" "http://pyxml.sourceforge.net/topics/dtds/xbel.dtd">
+
+<xbel version="1.0">
+    <bookmark href="https://example.net/d">
+        <title></title>
+    </bookmark>
+    <bookmark href="file:///tmp/x" TAGS="-x">
+        <title>-dash</title>
+    </bookmark>
+    <bookmark href="https://example.org/n" TAGS="two words">
+        <title>C &amp; D</title>
+        <desc>my note</desc>
+    </bookmark>
+</xbel>
+$ buku --nostdin --np --db=DIR/i-xbel.db --tacit --import=DIR/x.xbel
+[exit 0, requests 0]
+err| /usr/local/share/uv-tools/buku/lib/python3.14/site-packages/buku.py:3055: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+err| Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+err| If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+$ buku --nostdin --np --db=DIR/i-xbel.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "two words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.rss
+[exit 0, requests 0]
+out| 3 exported
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>Bookmarks</title>
+    <generator uri="https://github.com/jarun/buku">buku</generator>
+    <entry>
+        <title></title>
+        <link href="https://example.net/d" rel="alternate" type="text/html"/>
+        <id>1</id>
+    </entry>
+    <entry>
+        <title>-dash</title>
+        <link href="file:///tmp/x" rel="alternate" type="text/html"/>
+        <id>2</id>
+        <category term="-x"/>
+    </entry>
+    <entry>
+        <title>C & D</title>
+        <link href="https://example.org/n" rel="alternate" type="text/html"/>
+        <id>3</id>
+        <category term="two words"/>
+        <content type="html"> <![CDATA[ <p>my note</p> ]]> </content>
+    </entry>
+</feed>
+$ buku --nostdin --np --db=DIR/i-rss.db --tacit --import=DIR/x.rss
+[exit 1, requests 0]
+err| Traceback (most recent call last):
+err| xml.etree.ElementTree.ParseError: not well-formed (invalid token): line 16, column 18
+$ buku --nostdin --np --db=DIR/i-rss.db -p -j
+[exit 0, requests 0]
+err| [ERROR] 0 records
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.atom
+[exit 0, requests 0]
+out| 3 exported
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>Bookmarks</title>
+    <generator uri="https://github.com/jarun/buku">buku</generator>
+    <entry>
+        <title></title>
+        <link href="https://example.net/d" rel="alternate" type="text/html"/>
+        <id>1</id>
+    </entry>
+    <entry>
+        <title>-dash</title>
+        <link href="file:///tmp/x" rel="alternate" type="text/html"/>
+        <id>2</id>
+        <category term="-x"/>
+    </entry>
+    <entry>
+        <title>C & D</title>
+        <link href="https://example.org/n" rel="alternate" type="text/html"/>
+        <id>3</id>
+        <category term="two words"/>
+        <content type="html"> <![CDATA[ <p>my note</p> ]]> </content>
+    </entry>
+</feed>
+$ buku --nostdin --np --db=DIR/i-atom.db --tacit --import=DIR/x.atom
+[exit 1, requests 0]
+err| Traceback (most recent call last):
+err| xml.etree.ElementTree.ParseError: not well-formed (invalid token): line 16, column 18
+$ buku --nostdin --np --db=DIR/i-atom.db -p -j
+[exit 0, requests 0]
+err| [ERROR] 0 records
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/x.db
+[exit 0, requests 0]
+out| 3 exported
+
+$ buku --nostdin --np --db=DIR/i-db.db --tacit --import=DIR/x.db
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/i-db.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "-x",
+out|         "title": "-dash",
+out|         "uri": "file:///tmp/x"
+out|     },
+out|     {
+out|         "description": "my note",
+out|         "index": 3,
+out|         "tags": "two words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     }
+out| ]
+$ buku --nostdin --np --db=DIR/b.db --tacit --export=DIR/kept.md
+[exit 1, requests 0]
+out| DIR/kept.md exists. Overwrite? (y/n): err| Traceback (most recent call last):
+err| EOFError: EOF when reading a line
+kept
+== Damaged or foreign input
+$ buku --nostdin --np --db=DIR/n.db -p -j
+[exit 1, requests 0]
+err| [ERROR] initdb(): file is not a database
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/c.json
+[exit 0, requests 0]
+err| [ERROR] ff_json: JSON Decode Error: Expecting value: line 1 column 14 (char 13)
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/r.rss
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/t.xbel
+[exit 1, requests 0]
+err| Traceback (most recent call last):
+err| AttributeError: 'NoneType' object has no attribute 'string'
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/cut.db
+[exit 0, requests 0]
+err| [ERROR] database disk image is malformed
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/no.db
+[exit 0, requests 0]
+err| [ERROR] file is not a database
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/plain.md
+[exit 0, requests 0]
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/bad.html
+[exit 0, requests 0]
+err| [ERROR] 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+$ buku --nostdin --np --db=DIR/enc.db -p -j
+[exit 1, requests 0]
+err| [ERROR] Both encrypted and flat DB files exist!
+$ buku --nostdin --np --db=DIR/enc.db -p -j
+[exit 1, requests 0]
+err| [ERROR] Unlock database first
+$ buku --nostdin --np --db=DIR/b.db --tacit --import=DIR/ok.json
+[exit 0, requests 0]
+err| [ERROR] URL [https://example.org/n] already exists at index 3
+$ buku --nostdin --np --db=DIR/b.db -p -j
+[exit 0, requests 0]
+out| [
+out|     {
+out|         "description": "",
+out|         "index": 1,
+out|         "tags": "",
+out|         "title": "",
+out|         "uri": "https://example.net/d"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 2,
+out|         "tags": "-x",
+out|         "title": "-dash",
+out|         "uri": "file:///tmp/x"
+out|     },
+out|     {
+out|         "description": "my note",
+out|         "index": 3,
+out|         "tags": "again,news,two words",
+out|         "title": "C & D",
+out|         "uri": "https://example.org/n"
+out|     },
+out|     {
+out|         "description": "",
+out|         "index": 4,
+out|         "tags": "k,news",
+out|         "title": "J",
+out|         "uri": "https://example.com/j"
+out|     }
+out| ]
+== A database that another program holds
+$ buku --nostdin --np --db=DIR/b.db --tacit --offline --add=https://example.com/l --title=L
+[exit 1, requests 0]
+err| [ERROR] initdb(): database is locked
