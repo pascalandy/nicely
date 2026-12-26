@@ -109,7 +109,7 @@ func backup(ctx context.Context, c provider.Call, sql wrap.Program, dir string) 
 		return "", problem
 	}
 	path := filepath.Join(dir, "copy.sqlite")
-	sql.Args = []string{"-batch", "-readonly", "-init", "/dev/null", staged, ".backup " + strconv.Quote(path)}
+	sql.Args = []string{"-batch", "-readonly", "-init", "/dev/null", platform.FileArg(staged), ".backup " + strconv.Quote(path)}
 	r, problem := wrap.Exec(ctx, c, sql)
 	if problem != nil {
 		return "", problem

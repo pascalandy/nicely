@@ -88,7 +88,7 @@ func filters(ctx context.Context, c provider.Call, sql wrap.Program, path string
 		}
 		// Encode caller text as a hex literal, independent of the ID format.
 		query := fmt.Sprintf("SELECT EXISTS(SELECT 1 FROM %s uuid=CAST(X'%x' AS TEXT));", filter.table, id)
-		sql.Args = []string{"-batch", "-readonly", "-init", "/dev/null", path, query}
+		sql.Args = []string{"-batch", "-readonly", "-init", "/dev/null", platform.FileArg(path), query}
 		r, issue := wrap.Exec(ctx, c, sql)
 		if issue != nil {
 			return issue

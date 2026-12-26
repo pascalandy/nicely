@@ -451,7 +451,6 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
-  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 

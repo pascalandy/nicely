@@ -236,6 +236,20 @@
           }
         },
         {
+          "Job": "createdtoday",
+          "ID": "createdtoday-nested",
+          "Args": [
+            "createdtoday",
+            "tasks.sqlite",
+            "--recursive",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
           "Job": "tags",
           "ID": "tags",
           "Args": [
