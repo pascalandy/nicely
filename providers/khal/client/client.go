@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -70,7 +71,8 @@ func fail(call provider.Call, code contract.Code) *contract.Outcome {
 }
 
 func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.Outcome) {
-	p := wrap.Program{Name: "khal", Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "COLUMNS": "1000000", "TZ": "UTC"}}
+	// A repeat rule such as INTERVAL=0 makes Khal count for ever.
+	p := wrap.Program{Name: "khal", Timeout: 2 * time.Minute, Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "COLUMNS": "1000000", "TZ": "UTC"}}
 	var r Result
 	op := strings.TrimPrefix(call.Path, "khal ")
 	if _, problem := wrap.Check(ctx, call, p); problem != nil {
@@ -271,8 +273,7 @@ func calendars(root, dir string) (string, []string, []string, error) {
 		if !entry.IsDir() || strings.HasPrefix(name, ".") {
 			continue
 		}
-		// Section names and printcalendars output must each fit on one line.
-		if !utf8.ValidString(name) || strings.ContainsAny(name, "\r\n") {
+		if !holdsName(name) {
 			skipped = append(skipped, name)
 			continue
 		}
@@ -287,4 +288,11 @@ func calendars(root, dir string) (string, []string, []string, error) {
 		return "", nil, nil, os.ErrInvalid
 	}
 	return config.String(), names, skipped, nil
+}
+
+// holdsName tells whether Khal reads a name from its configuration and prints it back unchanged.
+// A quote ends the section name, outer spaces are lost, and Khal removes the codes of a terminal.
+func holdsName(name string) bool {
+	return utf8.ValidString(name) && name != "" && strings.TrimSpace(name) == name && !strings.Contains(name, "\"") &&
+		!strings.ContainsFunc(name, func(r rune) bool { return !unicode.IsPrint(r) })
 }

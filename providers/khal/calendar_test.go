@@ -1,6 +1,7 @@
 package khal
 
 import (
+	"bytes"
 	"os"
 	"slices"
 	"strings"
@@ -104,5 +105,30 @@ func TestImportDiagnostics(t *testing.T) {
 		put(t, c.Args[1], strings.Replace(sample, "END:VEVENT", tc.property+"\nEND:VEVENT", 1))
 		fake(t, "echo '"+tc.diagnostic+"' >&2\nexit 1")
 		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: tc.code, Exit: tc.exit}, dir)
+	}
+}
+
+// TestUnusableNames proves that a name that Khal cannot hold never hides its neighbors, also when no other name is left.
+func TestUnusableNames(t *testing.T) {
+	odd := []string{"\x1b[31mred", " ", "a\"]] # b", "end "}
+	for _, others := range [][]string{{"Work"}, nil} {
+		root := t.TempDir()
+		for _, name := range slices.Concat(odd, others) {
+			if err := os.Mkdir(root+"/"+name, 0o700); err != nil {
+				t.Fatal(err)
+			}
+		}
+		fake(t, "echo Work")
+		c := testCall(t, root)
+		c.Path, c.Args, c.JSON = "khal printcalendars", []string{root}, false
+		var stdout bytes.Buffer
+		c.Stdout = &stdout
+		data, ok := handle(t.Context(), c).Data.(fields)
+		if !ok || data["count"] != len(others) || data["complete"] != false || !slices.Equal(slices.Sorted(slices.Values(data["skipped"].([]string))), slices.Sorted(slices.Values(odd))) {
+			t.Fatal(data)
+		}
+		if strings.Contains(stdout.String(), "khal.view") || strings.Contains(stdout.String(), "Work") != (others != nil) {
+			t.Fatal(stdout.String())
+		}
 	}
 }

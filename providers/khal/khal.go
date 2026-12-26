@@ -69,6 +69,9 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		}
 	default:
 		data["text"] = r.Text
+		if r.Text == "" {
+			break
+		}
 		provider.PrintLine(call, call.Printer.T("khal.view", fields{"Text": strings.Map(func(c rune) rune {
 			if c < 32 && c != '\n' && c != '\t' {
 				return -1
