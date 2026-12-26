@@ -10,8 +10,10 @@ flags = ["--genkey", "secret"]
 class = "command"
 wave = 1
 command = "openvpn shared-key generate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:15"
 
 [[jobs]]
 id = "server-key-generate"
@@ -20,8 +22,10 @@ flags = ["--genkey", "tls-crypt-v2-server"]
 class = "command"
 wave = 1
 command = "openvpn server-key generate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:59"
 
 [[jobs]]
 id = "client-key-generate"
@@ -30,8 +34,10 @@ flags = ["--tls-crypt-v2", "--genkey", "tls-crypt-v2-client"]
 class = "command"
 wave = 1
 command = "openvpn client-key generate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:424"
 
 [[jobs]]
 id = "token-key-generate"
@@ -40,8 +46,10 @@ flags = ["--genkey", "auth-token"]
 class = "command"
 wave = 1
 command = "openvpn token-key generate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:103"
 
 [[jobs]]
 id = "ciphers-show"
@@ -50,8 +58,10 @@ flags = ["--show-ciphers"]
 class = "command"
 wave = 1
 command = "openvpn cipher list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:530"
 
 [[jobs]]
 id = "digests-show"
@@ -60,8 +70,10 @@ flags = ["--show-digests"]
 class = "command"
 wave = 1
 command = "openvpn digest list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:545"
 
 [[jobs]]
 id = "tls-ciphers-show"
@@ -70,8 +82,10 @@ flags = ["--show-tls"]
 class = "command"
 wave = 1
 command = "openvpn tls-cipher list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:559"
 
 [[jobs]]
 id = "groups-show"
@@ -80,8 +94,10 @@ flags = ["--show-groups"]
 class = "command"
 wave = 1
 command = "openvpn group list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "2.7.10"
+evidence = "providers/openvpn/live.json:574"
 
 [[jobs]]
 id = "tunnel-run"
