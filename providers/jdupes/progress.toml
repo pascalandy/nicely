@@ -9,9 +9,11 @@ source = "jdupes"
 flags = []
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes find"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "summary"
@@ -19,9 +21,11 @@ source = "jdupes"
 flags = ["-m"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes summary"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "report"
@@ -29,9 +33,11 @@ source = "jdupes"
 flags = ["-M"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes report"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "check"
@@ -39,9 +45,11 @@ source = "jdupes"
 flags = ["-e"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes check"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "unique"
@@ -49,9 +57,11 @@ source = "jdupes"
 flags = ["-u"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes unique"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "dedupe"
@@ -59,9 +69,11 @@ source = "jdupes"
 flags = ["-B"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes dedupe"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "index"
@@ -69,9 +81,11 @@ source = "jdupes"
 flags = ["-Y", "-y"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes index"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "clean"
@@ -79,9 +93,11 @@ source = "jdupes"
 flags = ["-b", "cleanup"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes clean"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "backup"
@@ -89,9 +105,11 @@ source = "jdupes"
 flags = ["-b", "backup"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "jdupes backup"
 owner = "Codex"
+tool_version = "1.31.3"
+evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "delete"
