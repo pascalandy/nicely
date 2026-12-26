@@ -1563,8 +1563,10 @@ command = "sudo pacman -S miller"
 [tool.qsv]
 kind = "cli"
 collections = ["spreadsheet"]
-evidence = "brew 9,341"
-status = "candidate"
+evidence = "brew 9,341; provider: `ncly qsv`"
+status = "distilled"
+provider = "qsv"
+access = "open"
 
 [tool.qsv.install.macos]
 with = "brew"
