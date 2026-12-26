@@ -18,7 +18,7 @@ read = "the part Generating key material"
 [[facts]]
 kind = "sourced"
 statement = "Listings: --show-ciphers, --show-digests, --show-tls, and --show-groups print text on stdout and exit 0. TLS ciphers come in order of preference. The groups are the curves built in OpenSSL, without X25519 and X448."
-source = "sources/openvpn-manual.rst and sources/openvpn-lists.txt"
+source = "sources/openvpn-manual.rst, sources/openvpn-lists.txt, and sources/openvpn-groups.txt"
 revision = "2.7.10"
 read = "the part SSL Library information, and the output of each listing"
 
@@ -53,9 +53,9 @@ read = "the blocks of server keys, outputs, and files"
 [[facts]]
 kind = "sourced"
 statement = "Gaps: no-machine-output applies to the listings. The client parses each line, and a line that it does not know gives RUNTIME. exit-lies applies to metadata that is no base64. The client reads each key back before it publishes the file. prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
-source = "sources/openvpn-experiments.txt and sources/openvpn-lists.txt"
+source = "sources/openvpn-experiments.txt, sources/openvpn-lists.txt, and sources/openvpn-groups.txt"
 revision = "2.7.10"
-read = "both files"
+read = "the three files"
 
 [[facts]]
 kind = "inference"

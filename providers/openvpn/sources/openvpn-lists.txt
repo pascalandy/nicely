@@ -146,27 +146,6 @@ stdout: Note: Whether a cipher suite in this list can actually work depends
 stdout: on the specific setup of both peers. See the man page entries of
 stdout: --tls-cipher and --show-tls for more details.
 
-$ openvpn --show-groups
-exit 0
-stdout: Consider using 'openssl ecparam -list_curves' as alternative to running
-stdout: this command.
-stdout: Note this output does only list curves/groups that OpenSSL considers as
-stdout: builtin EC curves. It does not list additional curves nor X448 or X25519
-stdout: Available Elliptic curves/groups:
-stdout: wap-wsg-idm-ecid-wtls1
-stdout: wap-wsg-idm-ecid-wtls3
-stdout: wap-wsg-idm-ecid-wtls4
-stdout: wap-wsg-idm-ecid-wtls5
-stdout: wap-wsg-idm-ecid-wtls6
-stdout: wap-wsg-idm-ecid-wtls7
-stdout: wap-wsg-idm-ecid-wtls8
-stdout: wap-wsg-idm-ecid-wtls9
-stdout: wap-wsg-idm-ecid-wtls10
-stdout: wap-wsg-idm-ecid-wtls11
-stdout: wap-wsg-idm-ecid-wtls12
-stdout: Oakley-EC2N-3
-stdout: Oakley-EC2N-4
-
 $ openvpn --show-engines
 exit 0
 stdout: Sorry, OpenSSL hardware crypto engine functionality is not available.

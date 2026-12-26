@@ -1,0 +1,91 @@
+OpenVPN 2.7.10 with OpenSSL 4.1.1 of Arch, in a container, LC_ALL=C. Empty lines are left out.
+
+$ openvpn --show-groups
+exit 0
+stdout: Consider using 'openssl ecparam -list_curves' as alternative to running
+stdout: this command.
+stdout: Note this output does only list curves/groups that OpenSSL considers as
+stdout: builtin EC curves. It does not list additional curves nor X448 or X25519
+stdout: Available Elliptic curves/groups:
+stdout: secp112r1
+stdout: secp112r2
+stdout: secp128r1
+stdout: secp128r2
+stdout: secp160k1
+stdout: secp160r1
+stdout: secp160r2
+stdout: secp192k1
+stdout: secp224k1
+stdout: secp224r1
+stdout: secp256k1
+stdout: secp384r1
+stdout: secp521r1
+stdout: prime192v1
+stdout: prime192v2
+stdout: prime192v3
+stdout: prime239v1
+stdout: prime239v2
+stdout: prime239v3
+stdout: prime256v1
+stdout: sect113r1
+stdout: sect113r2
+stdout: sect131r1
+stdout: sect131r2
+stdout: sect163k1
+stdout: sect163r1
+stdout: sect163r2
+stdout: sect193r1
+stdout: sect193r2
+stdout: sect233k1
+stdout: sect233r1
+stdout: sect239k1
+stdout: sect283k1
+stdout: sect283r1
+stdout: sect409k1
+stdout: sect409r1
+stdout: sect571k1
+stdout: sect571r1
+stdout: c2pnb163v1
+stdout: c2pnb163v2
+stdout: c2pnb163v3
+stdout: c2pnb176v1
+stdout: c2tnb191v1
+stdout: c2tnb191v2
+stdout: c2tnb191v3
+stdout: c2pnb208w1
+stdout: c2tnb239v1
+stdout: c2tnb239v2
+stdout: c2tnb239v3
+stdout: c2pnb272w1
+stdout: c2pnb304w1
+stdout: c2tnb359v1
+stdout: c2pnb368w1
+stdout: c2tnb431r1
+stdout: wap-wsg-idm-ecid-wtls1
+stdout: wap-wsg-idm-ecid-wtls3
+stdout: wap-wsg-idm-ecid-wtls4
+stdout: wap-wsg-idm-ecid-wtls5
+stdout: wap-wsg-idm-ecid-wtls6
+stdout: wap-wsg-idm-ecid-wtls7
+stdout: wap-wsg-idm-ecid-wtls8
+stdout: wap-wsg-idm-ecid-wtls9
+stdout: wap-wsg-idm-ecid-wtls10
+stdout: wap-wsg-idm-ecid-wtls11
+stdout: wap-wsg-idm-ecid-wtls12
+stdout: Oakley-EC2N-3
+stdout: Oakley-EC2N-4
+stdout: brainpoolP160r1
+stdout: brainpoolP160t1
+stdout: brainpoolP192r1
+stdout: brainpoolP192t1
+stdout: brainpoolP224r1
+stdout: brainpoolP224t1
+stdout: brainpoolP256r1
+stdout: brainpoolP256t1
+stdout: brainpoolP320r1
+stdout: brainpoolP320t1
+stdout: brainpoolP384r1
+stdout: brainpoolP384t1
+stdout: brainpoolP512r1
+stdout: brainpoolP512t1
+stdout: SM2

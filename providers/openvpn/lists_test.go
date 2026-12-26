@@ -10,7 +10,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// The texts below are cut from sources/openvpn-lists.txt. The last cipher and the last TLS cipher follow the C source.
+// The texts below are cut from sources/openvpn-lists.txt and sources/openvpn-groups.txt. The last cipher and the last TLS cipher follow the C source.
 const (
 	cipherText = "The following ciphers and cipher modes are available for use\nkey mode only CBC mode is allowed.\n\n" +
 		"AES-256-CBC  (256 bit key, 128 bit block)\nAES-256-GCM  (256 bit key, 128 bit block, TLS client/server mode only)\n" +
