@@ -26,6 +26,16 @@ func TestReport(t *testing.T) {
 	if !slices.Equal(rep.errors, []string{"broken"}) || !slices.Equal(rep.warnings, []string{"odd"}) {
 		t.Errorf("%+v", rep)
 	}
+	s := session{dir: "/tmp/private"}
+	for text, want := range map[string]string{
+		"Failed to find field v, skipping.\nUsage: gdal\nTry 'gdal --help' for help.\n": "Failed to find field v, skipping.",
+		"note\nERROR 1: /tmp/private/out/a.tif broken\n":                                "out/a.tif broken",
+		"": "gdal ended with the exit 1 and gave no reason",
+	} {
+		if got := s.failed(1, []byte(text)).Error(); got != want {
+			t.Errorf("%q: %q", text, got)
+		}
+	}
 }
 
 func archive(t *testing.T, names ...string) string {

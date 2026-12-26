@@ -17,7 +17,8 @@ import (
 // It logs its arguments. EXTRA can act before the answer.
 const fake = `#!/bin/sh
 if [ "$1" = --version ]; then echo 'GDAL 3.13.4 "Iowa City", released 2026/12/07'; exit 0; fi
-[ "$GDAL_PAM_ENABLED$PROJ_NETWORK" = NOOFF ] || exit 9
+[ "$GDAL_PAM_ENABLED$PROJ_NETWORK$GDAL_HTTP_PROXY" = NOOFF127.0.0.1:9 ] || exit 9
+case "$GDAL_SKIP" in WMS,*GDALG) ;; *) exit 9;; esac
 echo "$*" >> "$LOG"
 in=; out=
 for a; do case "$a" in --output=*|--destination=*) out=${a#*=};; --input=*|--source=*) in=${a#*=};; esac; done
@@ -156,6 +157,12 @@ func TestCall(t *testing.T) {
 		{"raster calc", "y.tif map.tif old.tif", nil, nil, "raster calc --input=A=./map.tif --input=B=./old.tif --output=@/out/y.tif --output-format=GTiff"},
 		{"vector grid", "points.csv z.tif", flags{"method": "nearest"}, nil, "vector grid nearest --input=./points.csv --output=@/out/z.tif --output-format=GTiff"},
 		{"raster pipeline", "map.tif p.tif", nil, []string{"slope --unit='percent'", "resize --size=2,2"}, "raster pipeline read --input=./map.tif ! slope --unit=percent ! resize --size=2,2 ! write --output=@/out/p.tif --output-format=GTiff"},
+		{"vector filter", "map.gpkg f.gpkg", flags{"where": "false"}, nil, "vector filter --where=false --input=./map.gpkg --output=@/out/f.gpkg --output-format=GPKG"},
+		{"vector rename-layer", "map.gpkg r.gpkg", flags{"output-layer": "true"}, nil, "vector rename-layer --output-layer=true --input=./map.gpkg --output=@/out/r.gpkg --output-format=GPKG"},
+		{"raster slope", "map.tif s.tif", flags{"no-edges": "false"}, nil, "raster slope --input=./map.tif --output=@/out/s.tif --output-format=GTiff"},
+		{"vector convert", "map.gpkg c.csv", nil, nil, "vector convert --input=./map.gpkg --output=@/out/c.csv --output-format=CSV --layer-creation-option=GEOMETRY=AS_WKT --layer-creation-option=GEOMETRY_NAME=WKT"},
+		{"raster pipeline", "map.tif q.tif", nil, []string{"overview add --levels 2", "select 1", "blend old.tif --opacity=50"}, "raster pipeline read --input=./map.tif ! overview add --levels=2 ! select --band=1 ! blend --opacity=50 --overlay=./old.tif ! write --output=@/out/q.tif --output-format=GTiff"},
+		{"pipeline", "map.gpkg g.tif", nil, []string{"limit 2", "select n", "grid nearest --zfield=n"}, "pipeline read --input=./map.gpkg ! limit 2 ! select --band=n ! grid nearest --zfield=n ! write --output=@/out/g.tif --output-format=GTiff"},
 		{"raster edit", "map.tif e.tif", flags{"crs": "EPSG:4326"}, nil, "raster edit --crs=EPSG:4326 --dataset=@/out/e.tif"},
 	} {
 		if v, _ := run(t, newCall(t, tc.verb, tc.args, tc.flags, tc.steps...)); v.Exit != 0 {

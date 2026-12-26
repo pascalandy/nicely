@@ -151,6 +151,11 @@ func copyFile(from, to string) error {
 
 // copyTree copies a file, or a folder of plain files.
 func copyTree(from, to string) error {
+	// The real path keeps its meaning when Join cleans it.
+	from, err := filepath.EvalSymlinks(from)
+	if err != nil {
+		return err
+	}
 	info, err := os.Stat(from)
 	if err != nil {
 		return err
@@ -196,7 +201,11 @@ func publishFolder(from, to string) error {
 	if dir == "" {
 		dir = "./"
 	}
-	stage, err := os.MkdirTemp(platform.FileArg(dir), ".ncly-")
+	real, err := filepath.EvalSymlinks(dir)
+	if err != nil {
+		return err
+	}
+	stage, err := os.MkdirTemp(platform.FileArg(real), ".ncly-")
 	if err != nil {
 		return err
 	}

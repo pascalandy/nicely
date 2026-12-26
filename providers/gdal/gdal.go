@@ -47,6 +47,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	var dataset *client.DatasetError
 	var refused *client.RefusedError
 	var invalid *client.InvalidError
+	var lacking *client.PackageError
 	fail := func(code contract.Code, id string, data fields) contract.Outcome {
 		return provider.Fail(call, code, "gdal.error."+id, "gdal.hint."+id, data)
 	}
@@ -63,6 +64,8 @@ func failure(call provider.Call, err error) contract.Outcome {
 		return fail(client.CodeDatasetInvalid, "dataset", fields{"Detail": i18n.Clip(dataset.Detail)})
 	case errors.As(err, &refused):
 		return fail(client.CodeValueRefused, "refused", fields{"Detail": i18n.Clip(refused.Detail)})
+	case errors.As(err, &lacking):
+		return fail(contract.PrereqMissing, "package", fields{"Package": lacking.Package})
 	case errors.As(err, &invalid):
 		return provider.Fail(call, contract.UsageInvalid, "gdal.error.invalid", "gdal.hint."+invalid.Hint, fields{"Detail": i18n.Clip(invalid.Detail)})
 	}
@@ -150,6 +153,9 @@ var lines = []struct{ key, id string }{
 	{"vertices", "vector"},
 	{"arrays", "cube"},
 	{"members", "zip"},
+	{"problem_count", "verdict"},
+	{"layer_count", "pdf"},
+	{"indexed_files", "index"},
 	{"tiles", "tiles"},
 	{"parts", "parts"},
 	{"identical", "compare"},
@@ -180,7 +186,8 @@ func describe(call provider.Call, facts fields) {
 		}
 		provider.PrintLine(call, call.Printer.T("gdal.text."+l.id, data))
 	}
-	if list, ok := facts["details"].([]string); ok {
+	for _, key := range []string{"details", "problems", "notes"} {
+		list, _ := facts[key].([]string)
 		for _, text := range list {
 			provider.PrintLine(call, i18n.Clip(text))
 		}

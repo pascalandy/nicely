@@ -102,8 +102,8 @@ func compare(s *session, r Request, args []string) (Facts, error) {
 	if err != nil {
 		return nil, err
 	}
-	if rep := read(ended.Stderr); len(rep.errors) > 0 {
-		return nil, s.refusal(rep, ended.Exit)
+	if len(read(ended.Stderr).errors) > 0 {
+		return nil, s.failed(ended.Exit, ended.Stderr)
 	}
 	list := []string{}
 	for text := range strings.Lines(string(ended.Stdout)) {

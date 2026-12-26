@@ -4,66 +4,10 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 )
-
-// steps lists the pipeline steps that only transform. read and write belong to the client. external runs a command, tee and materialize write files, and the rest gives no dataset.
-var steps = map[string][]string{
-	"raster": {"aspect", "blend", "clip", "color-map", "edit", "fill-nodata", "hillshade", "neighbors", "nodata-to-alpha", "overview", "pansharpen", "proximity", "reclassify", "reproject", "resize", "rgb-to-palette", "roughness", "scale", "select", "set-type", "sieve", "slope", "tpi", "tri", "unscale", "viewshed"},
-	"vector": {"buffer", "check-coverage", "check-geometry", "clean-coverage", "clip", "combine", "concave-hull", "convex-hull", "dissolve", "edit", "explode-collections", "filter", "limit", "make-point", "make-valid", "rename-layer", "reproject", "segmentize", "select", "set-field-type", "set-geom-type", "simplify", "simplify-coverage", "sort", "sql", "swap-xy"},
-	"cross":  {"as-features", "contour", "footprint", "polygonize", "grid", "rasterize"},
-}
-
-var word = regexp.MustCompile(`'([^']*)'|"([^"]*)"|([^\s'"]+)`)
-
-// split cuts a step into words. Quotes keep spaces, as in where='kind = 1'.
-func split(step string) []string {
-	var list []string
-	end := -1
-	for _, m := range word.FindAllStringSubmatchIndex(step, -1) {
-		text := strings.Trim(step[m[0]:m[1]], `'"`)
-		if m[0] == end {
-			list[len(list)-1] += text
-		} else {
-			list = append(list, text)
-		}
-		end = m[1]
-	}
-	return list
-}
-
-func pipeline(s *session, t *task) error {
-	allowed := steps[strings.Fields(t.Verb)[0]]
-	if t.Verb == "pipeline" {
-		allowed = slices.Concat(steps["raster"], steps["vector"], steps["cross"])
-	}
-	args := append(strings.Fields(t.Verb), "read", "--input="+local(t.inputs[0]))
-	for _, step := range t.Lists["step"] {
-		words := split(step)
-		if len(words) == 0 || !slices.Contains(allowed, words[0]) {
-			return invalid("step", "%q is no step that this command runs", step)
-		}
-		args = append(args, "!", words[0])
-		for _, w := range words[1:] {
-			value := w
-			if _, after, ok := strings.Cut(w, "="); ok && strings.HasPrefix(w, "--") {
-				value = after
-			}
-			if slices.Contains([]string{"!", "[", "]"}, w) || strings.HasPrefix(w, "--config") || checkText("step", value) != nil {
-				return invalid("step", "a step does not accept %q", w)
-			}
-			args = append(args, w)
-		}
-	}
-	args = append(args, "!", "write", "--output="+t.result, "--output-format="+t.driver)
-	if _, err := s.gdal(args...); err != nil {
-		return err
-	}
-	return s.inspect(t)
-}
 
 // copySet copies or renames every file of a dataset, such as the parts of a shapefile.
 func copySet(s *session, t *task) error {
@@ -136,12 +80,14 @@ func copyPath(s *session, t *task) error {
 	if _, err := s.gdal(append(args, "--source="+source, "--destination="+t.result)...); err != nil {
 		return err
 	}
+	// A source that changed also differs from its copy, so the change is the better reason.
+	err := t.equal(local(t.inputs[0]))
 	for i := range t.moved {
 		if !t.moved[i].unchanged() {
 			return &ConflictError{t.moved[i].Path}
 		}
 	}
-	return t.equal(local(t.inputs[0]))
+	return err
 }
 
 // equal compares the result with its source, file by file.
@@ -149,7 +95,10 @@ func (t *task) equal(source string) error {
 	names := []string{""}
 	if t.on("recursive") {
 		var err error
-		if names, err = tree(source); err != nil {
+		if names, err = tree(source); err == nil {
+			source, err = filepath.EvalSymlinks(source)
+		}
+		if err != nil {
 			return invalid("input", "%s", err)
 		}
 	}

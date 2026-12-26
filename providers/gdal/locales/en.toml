@@ -1579,3 +1579,71 @@ other = "- {{.Name}}: {{.Detail}}"
 ["gdal.text.warning"]
 description = "Line for people (warning)"
 other = "GDAL says: {{.Text}}"
+
+["gdal.error.package"]
+description = "Message of an error (package)"
+other = "This GDAL lacks a part that comes with the package {{.Package}}"
+
+["gdal.hint.package"]
+description = "What to do about an error (package)"
+other = "Ask the user to install {{.Package}} with the package manager of the system, such as pacman on Arch Linux"
+
+["gdal.hint.busy"]
+description = "What to do about an error (busy)"
+other = "Close the program that uses the file, then run the command again"
+
+["gdal.hint.parts"]
+description = "What to do about an error (parts)"
+other = "Give _metadata in the folder of the Parquet files, such as set/_metadata with set/a.parquet"
+
+["gdal.text.sidecar"]
+description = "Warning about an ignored file"
+other = "{{.Path}} is not read, so its CRS, position, or nodata value is missing here"
+
+["gdal.text.no-position"]
+description = "Warning about an output format"
+other = "PNG and JPEG files hold no CRS, no position, and no nodata value. Use .tif or .img to keep them"
+
+["gdal.text.no-crs"]
+description = "Warning about an output format"
+other = "A CSV file holds no CRS. The shapes are in its WKT column"
+
+["gdal.text.verdict"]
+description = "Line for people (verdict)"
+other = "Valid: {{.valid}}, problems {{.problem_count}}"
+
+["gdal.text.pdf"]
+description = "Line for people (pdf)"
+other = "Layers {{.layer_count}}"
+
+["gdal.text.index"]
+description = "Line for people (index)"
+other = "Indexed files {{.indexed_files}}, features {{.features}}"
+
+["gdal.driver.cog.group"]
+description = "Summary of gdal driver cog"
+other = "Check cloud optimized GeoTIFF files"
+
+["gdal.driver.cog.validate"]
+description = "Summary of gdal driver cog validate"
+other = "Check that a GeoTIFF is cloud optimized, and read all its pixels"
+
+["gdal.driver.gpkg.validate"]
+description = "Summary of gdal driver gpkg validate"
+other = "Check a GeoPackage against its standard"
+
+["gdal.driver.pdf.group"]
+description = "Summary of gdal driver pdf"
+other = "Look into maps in PDF files"
+
+["gdal.driver.pdf.list-layers"]
+description = "Summary of gdal driver pdf list-layers"
+other = "List the layers of a PDF"
+
+["gdal.driver.parquet.group"]
+description = "Summary of gdal driver parquet"
+other = "Work with sets of Parquet files"
+
+["gdal.driver.parquet.create-metadata-file"]
+description = "Summary of gdal driver parquet create-metadata-file"
+other = "Make the _metadata index of a folder of Parquet files"

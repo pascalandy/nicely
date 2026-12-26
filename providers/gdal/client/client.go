@@ -8,7 +8,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
@@ -29,9 +31,28 @@ type Request struct {
 	Lists         map[string][]string
 	DryRun, Force bool
 	Confirm       func(path string) error
+	declared      func(verb string) map[string]contract.Flag
 }
 
 func (r Request) on(name string) bool { return r.Flags[name] == "true" }
+
+// declare gives the flags of each command, as the manifest names them. The first question reads the manifest, which takes a tenth of a second.
+func (c Client) declare() func(verb string) map[string]contract.Flag {
+	read := sync.OnceValues(func() (contract.Manifest, error) { return contract.ParseManifest(c.Manifest, "") })
+	return func(verb string) map[string]contract.Flag {
+		m, err := read()
+		cmd, ok := m.Command("gdal " + verb)
+		if err != nil || !ok || len(cmd.Args) == 0 {
+			// A name such as "raster overview" only groups commands.
+			return nil
+		}
+		list := map[string]contract.Flag{}
+		for _, f := range cmd.Flags {
+			list[f.Name] = f
+		}
+		return list
+	}
+}
 
 // Facts holds the answer keys of one result.
 type Facts = map[string]any
@@ -91,7 +112,7 @@ func (s *session) gdal(args ...string) ([]byte, error) {
 	}
 	rep := read(ended.Stderr)
 	if ended.Exit != 0 || len(rep.errors) > 0 {
-		return nil, s.refusal(rep, ended.Exit)
+		return nil, s.failed(ended.Exit, ended.Stderr)
 	}
 	s.note(rep)
 	return ended.Stdout, nil
@@ -109,7 +130,7 @@ func (s *session) stream(decode func(io.Reader) error, args ...string) error {
 		return err
 	}
 	if rep := read(ended.Stderr); ended.Exit != 0 || len(rep.errors) > 0 {
-		return s.refusal(rep, ended.Exit)
+		return s.failed(ended.Exit, ended.Stderr)
 	}
 	f, err := os.Open(path)
 	if err != nil {
@@ -123,6 +144,11 @@ func (s *session) note(rep report) {
 	for _, text := range rep.warnings {
 		s.messages = append(s.messages, s.show(text))
 	}
+}
+
+// tell adds a message of the client to those of gdal.
+func (s *session) tell(id string, data map[string]any) {
+	s.messages = append(s.messages, s.call.Printer.T("gdal.text."+id, data))
 }
 
 // show removes the private folder from a text of gdal.

@@ -13,6 +13,9 @@ import (
 
 // reads holds the commands that only read.
 var reads = map[string]func(*session, Request, []string) (Facts, error){
+	"driver cog validate":    validateCOG,
+	"driver gpkg validate":   validateGPKG,
+	"driver pdf list-layers": layersPDF,
 	"dataset check": func(s *session, r Request, _ []string) (Facts, error) {
 		if _, err := s.gdal("dataset", "check", "--input="+local(r.Args[0])); err != nil {
 			return nil, err
@@ -73,7 +76,7 @@ var reads = map[string]func(*session, Request, []string) (Facts, error){
 		return s.raster(local(r.Args[0]), true, args...)
 	},
 	"vector info": func(s *session, r Request, args []string) (Facts, error) {
-		return s.vector(local(r.Args[0]), r.on("features"), args...)
+		return s.vector(local(r.Args[0]), r.on("features") || r.Flags["limit"] != "", args...)
 	},
 	"raster compare":    compare,
 	"raster pixel-info": pixel,
@@ -157,6 +160,7 @@ func (c Client) Read(ctx context.Context, call provider.Call, r Request) (Facts,
 			return nil, nil, err
 		}
 	}
+	r.declared = c.declare()
 	args, _, err := r.options("features")
 	if err != nil {
 		return nil, nil, err
@@ -166,6 +170,12 @@ func (c Client) Read(ctx context.Context, call provider.Call, r Request) (Facts,
 		return nil, nil, err
 	}
 	defer done()
+	for _, path := range r.Args {
+		s.sidecar(path)
+	}
 	facts, err := reads[r.Verb](s, r, args)
-	return facts, s.messages, err
+	if err != nil {
+		return nil, nil, s.judge(err, r.Verb, r.Args)
+	}
+	return facts, s.messages, nil
 }
