@@ -1,0 +1,324 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "openvpn"
+executable = "openvpn"
+public_name = "openvpn"
+version = "2.7.10"
+
+[[sources]]
+id = "openvpn-help"
+kind = "help"
+revision = "2.7.10"
+location = "sources/openvpn-help.txt"
+sha256 = "0c75b295bbbe5399a1e7e18b53b8d4943fd9d286a290da2ce0015b93ba564314"
+items = ["tunnel-run", "tunnel-device-create", "tunnel-device-remove", "crypto-test", "gateway-show", "pkcs11-ids-show", "help-show", "version-show", "tunnel-client", "tunnel-server"]
+
+[[sources]]
+id = "openvpn-manual"
+kind = "manual"
+revision = "2.7.10"
+location = "sources/openvpn-manual.rst"
+sha256 = "7b0c2b5a67764b64cddf3a0e54bf59ada6aa0ed1a072ba6c59e30d4809260151"
+items = ["shared-key-generate", "server-key-generate", "client-key-generate", "token-key-generate", "ciphers-show", "digests-show", "tls-ciphers-show", "groups-show", "shared-key-tls-crypt", "shared-key-tls-auth", "engines-show", "client-key-metadata"]
+
+[[jobs]]
+id = "shared-key-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "server-key-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "client-key-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "token-key-generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ciphers-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "digests-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tls-ciphers-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "groups-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tunnel-run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tunnel-device-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tunnel-device-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "crypto-test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gateway-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pkcs11-ids-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "shared-key-tls-crypt"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "shared-key-tls-auth"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "engines-show"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help-show"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version-show"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "shared-key-generate"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--genkey", "secret"]
+target = "result"
+job = "shared-key-generate"
+
+[[coverage]]
+id = "server-key-generate"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--genkey", "tls-crypt-v2-server"]
+target = "result"
+job = "server-key-generate"
+
+[[coverage]]
+id = "client-key-generate"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--tls-crypt-v2", "--genkey", "tls-crypt-v2-client"]
+target = "result"
+job = "client-key-generate"
+
+[[coverage]]
+id = "token-key-generate"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--genkey", "auth-token"]
+target = "result"
+job = "token-key-generate"
+
+[[coverage]]
+id = "ciphers-show"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-ciphers"]
+target = "result"
+job = "ciphers-show"
+
+[[coverage]]
+id = "digests-show"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-digests"]
+target = "result"
+job = "digests-show"
+
+[[coverage]]
+id = "tls-ciphers-show"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-tls"]
+target = "result"
+job = "tls-ciphers-show"
+
+[[coverage]]
+id = "groups-show"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-groups"]
+target = "result"
+job = "groups-show"
+
+[[coverage]]
+id = "tunnel-run"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--config"]
+target = "result"
+job = "tunnel-run"
+
+[[coverage]]
+id = "tunnel-device-create"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--mktun"]
+target = "result"
+job = "tunnel-device-create"
+
+[[coverage]]
+id = "tunnel-device-remove"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--rmtun"]
+target = "result"
+job = "tunnel-device-remove"
+
+[[coverage]]
+id = "crypto-test"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--test-crypto"]
+target = "result"
+job = "crypto-test"
+
+[[coverage]]
+id = "gateway-show"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-gateway"]
+target = "result"
+job = "gateway-show"
+
+[[coverage]]
+id = "pkcs11-ids-show"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-pkcs11-ids"]
+target = "result"
+job = "pkcs11-ids-show"
+
+[[coverage]]
+id = "shared-key-tls-crypt"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--genkey", "tls-crypt"]
+target = "exclusion"
+job = "shared-key-tls-crypt"
+
+[[coverage]]
+id = "shared-key-tls-auth"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--genkey", "tls-auth"]
+target = "exclusion"
+job = "shared-key-tls-auth"
+
+[[coverage]]
+id = "engines-show"
+source_id = "openvpn-manual"
+kind = "operation"
+source = "openvpn"
+flags = ["--show-engines"]
+target = "exclusion"
+job = "engines-show"
+
+[[coverage]]
+id = "help-show"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--help"]
+target = "exclusion"
+job = "help-show"
+
+[[coverage]]
+id = "version-show"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--version"]
+target = "exclusion"
+job = "version-show"
+
+[[coverage]]
+id = "client-key-metadata"
+source_id = "openvpn-manual"
+kind = "flag"
+source = "openvpn"
+flags = ["--tls-crypt-v2", "--genkey", "tls-crypt-v2-client", "METADATA"]
+target = "parameter"
+job = "client-key-generate"
+name = "metadata"
+assertion = "client-key-metadata"
+
+[[coverage]]
+id = "tunnel-client"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--client"]
+target = "result"
+job = "tunnel-run"
+
+[[coverage]]
+id = "tunnel-server"
+source_id = "openvpn-help"
+kind = "operation"
+source = "openvpn"
+flags = ["--server"]
+target = "result"
+job = "tunnel-run"

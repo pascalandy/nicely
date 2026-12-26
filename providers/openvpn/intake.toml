@@ -1,0 +1,82 @@
+# Intake record for OpenVPN 2.7.10.
+# Facts come from openvpn --help, the manual section of tag v2.7.10, its C source, and experiments in a container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the executable is openvpn, a single command that flags drive. It needs no account and no key. Arch Linux installs it with sudo pacman -S openvpn (2.7.10-1), and Homebrew with brew install openvpn."
+source = "sources/openvpn-help.txt, and the install entries of docs/tool-graph/graph.toml"
+revision = "2.7.10"
+read = "the first lines of --help, and openvpn --version, which exits 0 and starts with OpenVPN 2.7.10"
+
+[[facts]]
+kind = "sourced"
+statement = "Key types: --genkey takes secret, tls-crypt-v2-server, tls-crypt-v2-client, and auth-token. tls-crypt and tls-auth are aliases of secret. A client key is wrapped with the server key that --tls-crypt-v2 names. Without a file name, the key goes to stdout, so the provider always passes one."
+source = "sources/openvpn-manual.rst"
+revision = "tag v2.7.10"
+read = "the part Generating key material"
+
+[[facts]]
+kind = "sourced"
+statement = "Listings: --show-ciphers, --show-digests, --show-tls, and --show-groups print text on stdout and exit 0. TLS ciphers come in order of preference. The groups are the curves built in OpenSSL, without X25519 and X448."
+source = "sources/openvpn-manual.rst and sources/openvpn-lists.txt"
+revision = "2.7.10"
+read = "the part SSL Library information, and the output of each listing"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures: openvpn exits 1 for each failure and writes its log lines on stdout, not on stderr. The line 'invalid tls-crypt-v2 server key format' reports a file that is no server key."
+source = "sources/openvpn-experiments.txt"
+revision = "2.7.10"
+read = "the block of server keys that are no server key"
+
+[[facts]]
+kind = "sourced"
+statement = "Metadata: a client key carries at most 733 bytes, given as base64. Without them it carries a timestamp. Text that is no base64 gives exit 0 and a key with empty metadata, so the provider encodes the text of the user itself and reads it back from the key."
+source = "sources/openvpn-manual.rst and sources/openvpn-experiments.txt"
+revision = "2.7.10"
+read = "Generating TLS Crypt v2 Client key, and the block Metadata"
+
+[[facts]]
+kind = "sourced"
+statement = "Format of a client key: the PEM body holds the 256 bytes of the key, then a tag of 32 bytes, the encrypted key and metadata, and the length of the wrapped part in 2 bytes. The tag is HMAC-SHA256 with bytes 64 to 95 of the server key. The cipher is AES-256-CTR with bytes 0 to 31 of the server key, and the first 16 bytes of the tag as IV. The first metadata byte is 0 for user data and 1 for a timestamp."
+source = "https://github.com/OpenVPN/openvpn/blob/v2.7.10/src/openvpn/tls_crypt.c"
+revision = "tag v2.7.10"
+read = "tls_crypt_v2_wrap_client_key, tls_crypt_v2_unwrap_client_key, and tls_crypt_v2_write_client_key_file"
+
+[[facts]]
+kind = "sourced"
+statement = "Files: openvpn overwrites an existing output without a question and keeps its mode. A new key file has mode 600. A server key of the wrong length fails only after the client key file is written. A file with two server keys passes, and openvpn reads only the first one."
+source = "sources/openvpn-experiments.txt"
+revision = "2.7.10"
+read = "the blocks of server keys, outputs, and files"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: no-machine-output applies to the listings. The client parses each line, and a line that it does not know gives RUNTIME. exit-lies applies to metadata that is no base64. The client reads each key back before it publishes the file. prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply."
+source = "sources/openvpn-experiments.txt and sources/openvpn-lists.txt"
+revision = "2.7.10"
+read = "both files"
+
+[[facts]]
+kind = "inference"
+statement = "Losing a key locks out each peer that uses it, so the provider never replaces a file and offers no --force. A new key also goes to a file with mode 600 whatever the umask of the caller is."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the hundreds of flags of --help that tune a tunnel stay out of the items, with --config, --client, and --server as the operations of the one tunnel job. The flags that filter --show-tls, such as --tls-cert-profile, and the options of other systems that --help on Linux does not show stay out too. The metadata of a client key is text of the user, so bytes that are no text need openvpn itself."
+
+[[experiments]]
+command = "openvpn --genkey secret old.key, where old.key holds a line and has mode 644"
+result = "exit 0; the file holds the new key and keeps mode 644"
+
+[[experiments]]
+command = "openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client bad-metadata.key '!!!!'"
+result = "exit 0; a client key with empty metadata"
+
+[[experiments]]
+command = "openvpn --tls-crypt-v2 short.key --genkey tls-crypt-v2-client c3.key"
+result = "exit 1 with an assertion on stdout; c3.key stays on disk"
+
+[[experiments]]
+command = "OPENSSL_CONF=o.cnf openvpn --show-tls, where o.cnf sets one CipherString"
+result = "the same list as without it"

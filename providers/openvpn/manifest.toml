@@ -1,0 +1,298 @@
+format_version = 1
+contract_version = 1
+domain = "openvpn"
+
+[programs.openvpn]
+version = "2.7.10"
+probe = ["--version"]
+install = { brew = ["brew", "install", "openvpn"], pacman = ["sudo", "pacman", "-S", "openvpn"] }
+
+[[errors]]
+code = "OPENVPN_FILE_NOT_FOUND"
+exit = 2
+commands = ["openvpn client-key generate"]
+
+[[errors]]
+code = "OPENVPN_PERMISSION_DENIED"
+exit = 2
+commands = ["openvpn shared-key generate", "openvpn server-key generate", "openvpn client-key generate", "openvpn token-key generate"]
+
+[[errors]]
+code = "OPENVPN_INVALID_SERVER_KEY"
+exit = 2
+commands = ["openvpn client-key generate"]
+
+[[errors]]
+code = "OPENVPN_OUTPUT_EXISTS"
+exit = 2
+commands = ["openvpn shared-key generate", "openvpn server-key generate", "openvpn client-key generate", "openvpn token-key generate"]
+
+[[commands]]
+path = "openvpn"
+summary = "openvpn.summary"
+examples = [
+  "ncly openvpn shared-key generate shared.key",
+  "ncly openvpn client-key generate server.key laptop.key --metadata laptop",
+  "ncly openvpn cipher list --json",
+]
+
+[[commands]]
+path = "openvpn shared-key"
+summary = "openvpn.command.shared_key"
+
+[[commands]]
+path = "openvpn server-key"
+summary = "openvpn.command.server_key"
+
+[[commands]]
+path = "openvpn client-key"
+summary = "openvpn.command.client_key"
+
+[[commands]]
+path = "openvpn token-key"
+summary = "openvpn.command.token_key"
+
+[[commands]]
+path = "openvpn cipher"
+summary = "openvpn.command.cipher"
+
+[[commands]]
+path = "openvpn digest"
+summary = "openvpn.command.digest"
+
+[[commands]]
+path = "openvpn tls-cipher"
+summary = "openvpn.command.tls_cipher"
+
+[[commands]]
+path = "openvpn group"
+summary = "openvpn.command.group"
+
+[[commands]]
+path = "openvpn shared-key generate"
+summary = "openvpn.command.shared_key_generate"
+examples = ["ncly openvpn shared-key generate shared.key --dry-run", "ncly openvpn shared-key generate shared.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["openvpn"] }
+args = [
+  { name = "output", required = true, summary = "openvpn.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "key_bits", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "key_bits", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "openvpn server-key generate"
+summary = "openvpn.command.server_key_generate"
+examples = ["ncly openvpn server-key generate server.key --dry-run", "ncly openvpn server-key generate server.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["openvpn"] }
+args = [
+  { name = "output", required = true, summary = "openvpn.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "key_bits", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "key_bits", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "openvpn client-key generate"
+summary = "openvpn.command.client_key_generate"
+examples = ["ncly openvpn client-key generate server.key laptop.key --dry-run", "ncly openvpn client-key generate server.key laptop.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["openvpn"] }
+args = [
+  { name = "server-key", required = true, summary = "openvpn.arg.server_key" },
+  { name = "output", required = true, summary = "openvpn.arg.output" },
+]
+flags = [
+  { name = "metadata", shorthand = "m", value = "text", summary = "openvpn.flag.metadata" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "key_bits", "bytes_written", "server_key", "metadata_bytes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+server_key = { type = "string" }
+metadata_bytes = { type = "integer", minimum = 0, maximum = 733 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "key_bits", "pending_checks", "server_key", "metadata_bytes"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+server_key = { type = "string" }
+metadata_bytes = { type = "integer", minimum = 0, maximum = 733 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "openvpn token-key generate"
+summary = "openvpn.command.token_key_generate"
+examples = ["ncly openvpn token-key generate token.key --dry-run", "ncly openvpn token-key generate token.key --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["openvpn"] }
+args = [
+  { name = "output", required = true, summary = "openvpn.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "key_bits", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "key_bits", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+key_bits = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "openvpn cipher list"
+summary = "openvpn.command.cipher_list"
+examples = ["ncly openvpn cipher list", "ncly openvpn cipher list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["openvpn"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "deprecated_count", "ciphers"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+deprecated_count = { type = "integer", minimum = 0 }
+ciphers = { type = "array", items = { "$ref" = "#/$defs/cipher" } }
+
+[commands.result.schema."$defs".cipher]
+type = "object"
+required = ["name", "key_bits", "block_bits", "stream", "tls_only", "deprecated", "disabled"]
+
+[commands.result.schema."$defs".cipher.properties]
+name = { type = "string" }
+key_bits = { type = "integer", minimum = 0 }
+block_bits = { type = "integer", minimum = 0 }
+stream = { type = "boolean" }
+tls_only = { type = "boolean" }
+deprecated = { type = "boolean" }
+disabled = { type = "boolean" }
+
+[[commands]]
+path = "openvpn digest list"
+summary = "openvpn.command.digest_list"
+examples = ["ncly openvpn digest list", "ncly openvpn digest list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["openvpn"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "digests"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+digests = { type = "array", items = { type = "object", required = ["name", "bits"], properties = { name = { type = "string" }, bits = { type = "integer", minimum = 0 } } } }
+
+[[commands]]
+path = "openvpn tls-cipher list"
+summary = "openvpn.command.tls_cipher_list"
+examples = ["ncly openvpn tls-cipher list", "ncly openvpn tls-cipher list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["openvpn"] }
+
+[commands.result.schema]
+type = "object"
+required = ["tls13_count", "tls12_count", "tls13", "tls12"]
+
+[commands.result.schema.properties]
+tls13_count = { type = "integer", minimum = 0 }
+tls12_count = { type = "integer", minimum = 0 }
+tls13 = { type = "array", items = { "$ref" = "#/$defs/cipher" } }
+tls12 = { type = "array", items = { "$ref" = "#/$defs/cipher" } }
+
+[commands.result.schema."$defs".cipher]
+type = "object"
+required = ["name", "openssl_name"]
+properties = { name = { type = "string" }, openssl_name = { type = "boolean" } }
+
+[[commands]]
+path = "openvpn group list"
+summary = "openvpn.command.group_list"
+examples = ["ncly openvpn group list", "ncly openvpn group list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["openvpn"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "groups"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+groups = { type = "array", items = { type = "string" } }

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "aedc2ea451cb58795ae7160d6f35d556420d0689d38a9b818c491cd373a66a33"
+request = "genkey for each key type, show-ciphers, show-digests, show-tls and show-groups"
+
+[[waves]]
+id = 1
+chosen = "genkey for each key type, show-ciphers, show-digests, show-tls and show-groups"
+selected = ["shared-key-generate", "server-key-generate", "client-key-generate", "token-key-generate", "ciphers-show", "digests-show", "tls-ciphers-show", "groups-show"]

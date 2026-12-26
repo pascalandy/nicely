@@ -1,0 +1,98 @@
+OpenVPN 2.7.10 of the Arch package, in a container, LC_ALL=C. Test keys only, each in a new folder.
+
+$ openvpn --genkey secret shared.key
+exit 0
+
+$ openvpn --genkey tls-crypt alias.key
+exit 0
+
+$ openvpn --genkey tls-auth alias2.key
+exit 0
+
+$ openvpn --genkey tls-crypt-v2-server server.key
+exit 0
+
+$ openvpn --genkey auth-token token.key
+exit 0
+
+$ openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client client.key
+exit 0
+
+# Metadata: 733 bytes pass and 734 fail. Text that is no base64 gives exit 0 and a key with empty metadata.
+$ openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client m733.key <base64 of 733 bytes>
+exit 0
+$ openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client m734.key <base64 of 734 bytes>
+2026-12-26 02:57:26 ERROR: metadata too long (734 bytes, max 733 bytes)
+2026-12-26 02:57:26 Exiting due to fatal error
+exit 1
+
+$ openvpn --tls-crypt-v2 server.key --genkey tls-crypt-v2-client bad-metadata.key !!!!
+exit 0
+
+# Server keys that are no server key. A short one leaves a client key file behind.
+$ openvpn --tls-crypt-v2 shared.key --genkey tls-crypt-v2-client c1.key
+exit 1
+stdout: 2026-12-26 02:57:26 crypto_pem_decode: unexpected PEM name (got 'OpenVPN Static key V1', expected 'OpenVPN tls-crypt-v2 server key')
+stdout: 2026-12-26 02:57:26 ERROR: OpenVPN tls-crypt-v2 server key pem decode failed
+stdout: 2026-12-26 02:57:26 ERROR: invalid tls-crypt-v2 server key format
+stdout: 2026-12-26 02:57:26 Exiting due to fatal error
+
+$ openvpn --tls-crypt-v2 empty.key --genkey tls-crypt-v2-client c2.key
+exit 1
+stdout: 2026-12-26 02:57:26 ERROR: failed to read OpenVPN tls-crypt-v2 server key file (empty.key)
+stdout: 2026-12-26 02:57:26 ERROR: invalid tls-crypt-v2 server key format
+stdout: 2026-12-26 02:57:26 Exiting due to fatal error
+
+$ openvpn --tls-crypt-v2 short.key --genkey tls-crypt-v2-client c3.key
+exit 1
+stdout: 2026-12-26 02:57:26 tls_crypt_v2_unwrap_client_key: client key authentication error
+stdout: 2026-12-26 02:57:26 Assertion failed at /usr/src/debug/openvpn/openvpn/src/openvpn/tls_crypt.c:796 (tls_crypt_v2_unwrap_client_key(&test_client_key2, &test_metadata, test_wrapped_client_key, &server_key))
+stdout: 2026-12-26 02:57:26 Exiting due to fatal error
+
+c3.key
+$ openvpn --tls-crypt-v2 long.key --genkey tls-crypt-v2-client c4.key
+exit 1
+stdout: 2026-12-26 02:57:26 crypto_pem_decode: dst too small (128, needs 160)
+stdout: 2026-12-26 02:57:26 ERROR: OpenVPN tls-crypt-v2 server key pem decode failed
+stdout: 2026-12-26 02:57:26 ERROR: invalid tls-crypt-v2 server key format
+stdout: 2026-12-26 02:57:26 Exiting due to fatal error
+
+$ openvpn --tls-crypt-v2 two.key --genkey tls-crypt-v2-client c5.key
+exit 0
+
+# Outputs: an occupied file is overwritten without a question and keeps its mode.
+$ openvpn --genkey secret old.key
+exit 0
+
+#
+# 2048 bit OpenVPN static key
+#
+644 old.key
+
+$ openvpn --genkey secret none/x.key
+exit 1
+stdout: 2026-12-26 02:57:27 Cannot open file 'none/x.key' for write: No such file or directory (errno=2)
+stdout: 2026-12-26 02:57:27 Failed to write key file
+stdout: 2026-12-26 02:57:27 Exiting due to fatal error
+
+$ openvpn --genkey bogus x.key
+exit 1
+stdout: Options error: unknown --genkey type: bogus
+stdout: Use --help for more information.
+
+# Files: mode, size, name
+600 636 alias.key
+600 636 alias2.key
+600 838 bad-metadata.key
+600 846 c3.key
+600 846 c5.key
+600 846 client.key
+644 0 empty.key
+644 314 long.key
+600 1829 m733.key
+644 636 old.key
+600 269 server.key
+600 636 shared.key
+644 184 short.key
+600 265 token.key
+644 538 two.key

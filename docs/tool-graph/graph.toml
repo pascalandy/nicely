@@ -3288,7 +3288,8 @@ command = "sudo pacman -S wireguard-tools"
 kind = "cli"
 collections = ["network"]
 evidence = "brew 47,359 (#367)"
-status = "candidate"
+status = "distilled"
+provider = "openvpn"
 access = "open"
 
 [tool.openvpn.install.macos]

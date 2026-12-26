@@ -1,0 +1,185 @@
+# English catalog for ncly openvpn.
+
+["openvpn.summary"]
+description = "Summary of the provider"
+other = "Make OpenVPN keys, and list the ciphers, digests, and curves that OpenVPN can use"
+
+["openvpn.command.shared_key"]
+description = "Summary of the shared-key group"
+other = "Work with static keys that a server and its clients share"
+
+["openvpn.command.server_key"]
+description = "Summary of the server-key group"
+other = "Work with tls-crypt-v2 server keys"
+
+["openvpn.command.client_key"]
+description = "Summary of the client-key group"
+other = "Work with tls-crypt-v2 client keys"
+
+["openvpn.command.token_key"]
+description = "Summary of the token-key group"
+other = "Work with keys of authentication tokens"
+
+["openvpn.command.cipher"]
+description = "Summary of the cipher group"
+other = "Look up data ciphers"
+
+["openvpn.command.digest"]
+description = "Summary of the digest group"
+other = "Look up message digests"
+
+["openvpn.command.tls_cipher"]
+description = "Summary of the tls-cipher group"
+other = "Look up ciphers of the control channel"
+
+["openvpn.command.group"]
+description = "Summary of the group group"
+other = "Look up elliptic curves"
+
+["openvpn.command.shared_key_generate"]
+description = "Summary of shared-key generate"
+other = "Make a shared secret key for tls-crypt or tls-auth"
+
+["openvpn.command.server_key_generate"]
+description = "Summary of server-key generate"
+other = "Make a tls-crypt-v2 server key"
+
+["openvpn.command.client_key_generate"]
+description = "Summary of client-key generate"
+other = "Make a tls-crypt-v2 client key, wrapped with a server key"
+
+["openvpn.command.token_key_generate"]
+description = "Summary of token-key generate"
+other = "Make the key with which a server signs its authentication tokens"
+
+["openvpn.command.cipher_list"]
+description = "Summary of cipher list"
+other = "List the data ciphers of this machine"
+
+["openvpn.command.digest_list"]
+description = "Summary of digest list"
+other = "List the message digests of this machine"
+
+["openvpn.command.tls_cipher_list"]
+description = "Summary of tls-cipher list"
+other = "List the TLS ciphers of this machine, the most preferred first"
+
+["openvpn.command.group_list"]
+description = "Summary of group list"
+other = "List the elliptic curves that are built in OpenSSL"
+
+["openvpn.arg.output"]
+description = "Summary of the output argument"
+other = "New key file. An existing file is never replaced"
+
+["openvpn.arg.server_key"]
+description = "Summary of the server key argument"
+other = "File of the tls-crypt-v2 server key that wraps the client key"
+
+["openvpn.flag.metadata"]
+description = "Summary of --metadata"
+other = "Text that the server can read from the key, up to 733 bytes. The default is the current time"
+
+["openvpn.text.planned"]
+description = "Human output of a dry run. Path is quoted, Bits is a number"
+other = "The new key of {{.Bits}} bits can go to {{.Path}}."
+
+["openvpn.text.saved"]
+description = "Human output of a new key. Path is quoted, Bits is a number"
+other = "Saved a new key of {{.Bits}} bits to {{.Path}}. Only you can read the file."
+
+["openvpn.text.block_cipher"]
+description = "One block cipher of the list"
+other = "{{.Name}}: {{.Key}}-bit key, {{.Block}}-bit block"
+
+["openvpn.text.stream_cipher"]
+description = "One stream cipher of the list"
+other = "{{.Name}}: {{.Key}}-bit key, stream cipher"
+
+["openvpn.text.tls_only"]
+description = "End of a cipher line, after a comma"
+other = ", TLS mode only"
+
+["openvpn.text.deprecated"]
+description = "End of a cipher line, after a comma"
+other = ", deprecated"
+
+["openvpn.text.disabled"]
+description = "End of a cipher line, after a comma"
+other = ", disabled on this machine"
+
+["openvpn.text.digest"]
+description = "One digest of the list"
+other = "{{.Name}}: {{.Bits}} bits"
+
+["openvpn.text.tls13"]
+description = "Heading of the first list of TLS ciphers"
+other = "TLS 1.3 and newer (--tls-ciphersuites):"
+
+["openvpn.text.tls12"]
+description = "Heading of the second list of TLS ciphers"
+other = "TLS 1.2 and older (--tls-cipher):"
+
+["openvpn.error.file_not_found"]
+description = "Error for a missing server key file"
+other = "Server key file not found: {{.Path}}."
+
+["openvpn.hint.file_not_found"]
+description = "Hint for a missing server key file"
+other = "Check the path, or make a server key with ncly openvpn server-key generate."
+
+["openvpn.error.permission_denied"]
+description = "Error for a file or folder that the user cannot use"
+other = "Permission denied for {{.Path}}."
+
+["openvpn.hint.permission_denied"]
+description = "Hint for a file or folder that the user cannot use"
+other = "Give your user the right to read the server key and to write in the folder of the new key."
+
+["openvpn.error.invalid_server_key"]
+description = "Error for a file that holds no usable server key"
+other = "{{.Path}} is not one tls-crypt-v2 server key."
+
+["openvpn.hint.invalid_server_key"]
+description = "Hint for a file that holds no usable server key"
+other = "Pass the file of ncly openvpn server-key generate, with that one key and nothing else."
+
+["openvpn.error.output_exists"]
+description = "Error for an occupied output"
+other = "{{.Path}} already exists."
+
+["openvpn.hint.output_exists"]
+description = "Hint for an occupied output"
+other = "Choose a new file name. This command never replaces a file, because a lost key locks out each device that uses it."
+
+["openvpn.error.server_key"]
+description = "Error for a server key that is no regular file"
+other = "The server key {{.Path}} is not a regular file."
+
+["openvpn.hint.server_key"]
+description = "Hint for a server key that is no regular file"
+other = "Pass the path of a regular file."
+
+["openvpn.error.output"]
+description = "Error for an unusable output path"
+other = "No key file can go to {{.Path}}."
+
+["openvpn.hint.output"]
+description = "Hint for an unusable output path"
+other = "Pass a new file name in a folder that exists."
+
+["openvpn.error.metadata"]
+description = "Error for metadata of the wrong length"
+other = "The metadata is empty or longer than 733 bytes."
+
+["openvpn.hint.metadata"]
+description = "Hint for metadata of the wrong length"
+other = "Pass 1 to 733 bytes of text, or leave out --metadata to store the current time."
+
+["openvpn.error.runtime"]
+description = "Error for an unexpected failure"
+other = "openvpn failed or gave an answer that this provider cannot read."
+
+["openvpn.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check that openvpn is version 2.7.10 or newer and that the disk has free space, then try again."

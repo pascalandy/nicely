@@ -1,0 +1,589 @@
+{
+  "Fixtures": {
+    "server.key": "LS0tLS1CRUdJTiBPcGVuVlBOIHRscy1jcnlwdC12MiBzZXJ2ZXIga2V5LS0tLS0KQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOGdJU0lqSkNVbUp5Z3BLaXNzTFM0dgpNREV5TXpRMU5qYzRPVG83UEQwK1AwQkJRa05FUlVaSFNFbEtTMHhOVGs5UVVWSlRWRlZXVjFoWldsdGNYVjVmCllHRmlZMlJsWm1kb2FXcHJiRzF1YjNCeGNuTjBkWFozZUhsNmUzeDlmbjg9Ci0tLS0tRU5EIE9wZW5WUE4gdGxzLWNyeXB0LXYyIHNlcnZlciBrZXktLS0tLQo=",
+    "short.key": "LS0tLS1CRUdJTiBPcGVuVlBOIHRscy1jcnlwdC12MiBzZXJ2ZXIga2V5LS0tLS0KQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOGdJU0lqSkNVbUp5Z3BLaXNzTFM0dgpNREV5TXpRMU5qYzRPVG83UEQwK1B3PT0KLS0tLS1FTkQgT3BlblZQTiB0bHMtY3J5cHQtdjIgc2VydmVyIGtleS0tLS0tCg==",
+    "two.key": "LS0tLS1CRUdJTiBPcGVuVlBOIHRscy1jcnlwdC12MiBzZXJ2ZXIga2V5LS0tLS0KQUFFQ0F3UUZCZ2NJQ1FvTERBME9EeEFSRWhNVUZSWVhHQmthR3h3ZEhoOGdJU0lqSkNVbUp5Z3BLaXNzTFM0dgpNREV5TXpRMU5qYzRPVG83UEQwK1AwQkJRa05FUlVaSFNFbEtTMHhOVGs5UVVWSlRWRlZXVjFoWldsdGNYVjVmCllHRmlZMlJsWm1kb2FXcHJiRzF1YjNCeGNuTjBkWFozZUhsNmUzeDlmbjg9Ci0tLS0tRU5EIE9wZW5WUE4gdGxzLWNyeXB0LXYyIHNlcnZlciBrZXktLS0tLQotLS0tLUJFR0lOIE9wZW5WUE4gdGxzLWNyeXB0LXYyIHNlcnZlciBrZXktLS0tLQpBQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJFaE1VRlJZWEdCa2FHeHdkSGg4Z0lTSWpKQ1VtSnlncEtpc3NMUzR2Ck1ERXlNelExTmpjNE9UbzdQRDArUDBCQlFrTkVSVVpIU0VsS1MweE5UazlRVVZKVFZGVldWMWhaV2x0Y1hWNWYKWUdGaVkyUmxabWRvYVdwcmJHMXViM0J4Y25OMGRYWjNlSGw2ZTN4OWZuOD0KLS0tLS1FTkQgT3BlblZQTiB0bHMtY3J5cHQtdjIgc2VydmVyIGtleS0tLS0tCg==",
+    "token.key": "LS0tLS1CRUdJTiBPcGVuVlBOIGF1dGgtdG9rZW4gc2VydmVyIGtleS0tLS0tCkFBRUNBd1FGQmdjSUNRb0xEQTBPRHhBUkVoTVVGUllYR0JrYUd4d2RIaDhnSVNJakpDVW1KeWdwS2lzc0xTNHYKTURFeU16UTFOamM0T1RvN1BEMCtQMEJCUWtORVJVWkhTRWxLUzB4TlRrOVFVVkpUVkZWV1YxaFpXbHRjWFY1ZgpZR0ZpWTJSbFptZG9hV3ByYkcxdWIzQnhjbk4wZFhaM2VIbDZlM3g5Zm44PQotLS0tLUVORCBPcGVuVlBOIGF1dGgtdG9rZW4gc2VydmVyIGtleS0tLS0tCg==",
+    "taken.key": "a2VlcAo="
+  },
+  "Cases": [
+    {
+      "ID": "keys",
+      "Assertions": [
+        {
+          "Job": "shared-key-generate",
+          "ID": "shared-key-generate",
+          "Args": [
+            "shared-key",
+            "generate",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "key_bits": 2048,
+              "bytes_written": 636
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "230a23203230343820626974204f70656e56504e20737461746963206b65790a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "shared-key-generate",
+          "ID": "shared-key-generate-dry-run",
+          "Args": [
+            "shared-key",
+            "generate",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "key_bits": 2048
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "server-key-generate",
+          "ID": "server-key-generate",
+          "Args": [
+            "server-key",
+            "generate",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "key_bits": 1024,
+              "bytes_written": 269
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e204f70656e56504e20746c732d63727970742d763220"
+              }
+            }
+          }
+        },
+        {
+          "Job": "server-key-generate",
+          "ID": "server-key-generate-dry-run",
+          "Args": [
+            "server-key",
+            "generate",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "key_bits": 1024
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "token-key-generate",
+          "ID": "token-key-generate",
+          "Args": [
+            "token-key",
+            "generate",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "key_bits": 1024,
+              "bytes_written": 265
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e204f70656e56504e20617574682d746f6b656e207365"
+              }
+            }
+          }
+        },
+        {
+          "Job": "token-key-generate",
+          "ID": "token-key-generate-dry-run",
+          "Args": [
+            "token-key",
+            "generate",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "key_bits": 1024
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "refusals",
+      "Assertions": [
+        {
+          "Job": "shared-key-generate",
+          "ID": "shared-key-generate-occupied",
+          "Args": [
+            "shared-key",
+            "generate",
+            "taken.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "shared-key-generate",
+          "ID": "shared-key-generate-occupied-dry-run",
+          "Args": [
+            "shared-key",
+            "generate",
+            "taken.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "server-key-generate",
+          "ID": "server-key-generate-occupied",
+          "Args": [
+            "server-key",
+            "generate",
+            "taken.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "server-key-generate",
+          "ID": "server-key-generate-occupied-dry-run",
+          "Args": [
+            "server-key",
+            "generate",
+            "taken.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "token-key-generate",
+          "ID": "token-key-generate-occupied",
+          "Args": [
+            "token-key",
+            "generate",
+            "taken.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "token-key-generate",
+          "ID": "token-key-generate-occupied-dry-run",
+          "Args": [
+            "token-key",
+            "generate",
+            "taken.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-occupied",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "taken.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_OUTPUT_EXISTS",
+            "Files": {
+              "taken.key": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-missing",
+          "Args": [
+            "client-key",
+            "generate",
+            "none.key",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_FILE_NOT_FOUND",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-short",
+          "Args": [
+            "client-key",
+            "generate",
+            "short.key",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_INVALID_SERVER_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-two",
+          "Args": [
+            "client-key",
+            "generate",
+            "two.key",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_INVALID_SERVER_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-token",
+          "Args": [
+            "client-key",
+            "generate",
+            "token.key",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_INVALID_SERVER_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-short-dry-run",
+          "Args": [
+            "client-key",
+            "generate",
+            "short.key",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "OPENVPN_INVALID_SERVER_KEY",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-long-metadata",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "new.key",
+            "--metadata",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "client-keys",
+      "Assertions": [
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "key_bits": 2048,
+              "bytes_written": 846,
+              "metadata_bytes": 0
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e204f70656e56504e20746c732d63727970742d763220"
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-metadata",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "new.key",
+            "--metadata",
+            "laptop",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "key_bits": 2048,
+              "bytes_written": 846,
+              "metadata_bytes": 6
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e204f70656e56504e20746c732d63727970742d763220"
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-metadata-longest",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "new.key",
+            "--metadata",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 1829,
+              "metadata_bytes": 733
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true,
+                "Prefix": "2d2d2d2d2d424547494e204f70656e56504e20746c732d63727970742d763220"
+              }
+            }
+          }
+        },
+        {
+          "Job": "client-key-generate",
+          "ID": "client-key-generate-dry-run",
+          "Args": [
+            "client-key",
+            "generate",
+            "server.key",
+            "new.key",
+            "--metadata",
+            "laptop",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "key_bits": 2048,
+              "metadata_bytes": 6
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "lists",
+      "Assertions": [
+        {
+          "Job": "ciphers-show",
+          "ID": "ciphers-show",
+          "Args": [
+            "cipher",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 64,
+              "deprecated_count": 8
+            }
+          }
+        },
+        {
+          "Job": "digests-show",
+          "ID": "digests-show",
+          "Args": [
+            "digest",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 30
+            }
+          }
+        },
+        {
+          "Job": "tls-ciphers-show",
+          "ID": "tls-ciphers-show",
+          "Args": [
+            "tls-cipher",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tls13_count": 3,
+              "tls12_count": 21
+            }
+          }
+        },
+        {
+          "Job": "groups-show",
+          "ID": "groups-show",
+          "Args": [
+            "group",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 13
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

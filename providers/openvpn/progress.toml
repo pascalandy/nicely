@@ -1,0 +1,161 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "2b86d5b1dcfda9842bf6f73f829feb0cc1fe9a5dcd5010046c6d4edd73096357"
+
+[[jobs]]
+id = "shared-key-generate"
+source = "openvpn"
+flags = ["--genkey", "secret"]
+class = "command"
+wave = 1
+command = "openvpn shared-key generate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "server-key-generate"
+source = "openvpn"
+flags = ["--genkey", "tls-crypt-v2-server"]
+class = "command"
+wave = 1
+command = "openvpn server-key generate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "client-key-generate"
+source = "openvpn"
+flags = ["--tls-crypt-v2", "--genkey", "tls-crypt-v2-client"]
+class = "command"
+wave = 1
+command = "openvpn client-key generate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "token-key-generate"
+source = "openvpn"
+flags = ["--genkey", "auth-token"]
+class = "command"
+wave = 1
+command = "openvpn token-key generate"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "ciphers-show"
+source = "openvpn"
+flags = ["--show-ciphers"]
+class = "command"
+wave = 1
+command = "openvpn cipher list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "digests-show"
+source = "openvpn"
+flags = ["--show-digests"]
+class = "command"
+wave = 1
+command = "openvpn digest list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "tls-ciphers-show"
+source = "openvpn"
+flags = ["--show-tls"]
+class = "command"
+wave = 1
+command = "openvpn tls-cipher list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "groups-show"
+source = "openvpn"
+flags = ["--show-groups"]
+class = "command"
+wave = 1
+command = "openvpn group list"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "tunnel-run"
+source = "openvpn"
+flags = ["--config"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "tunnel-device-create"
+source = "openvpn"
+flags = ["--mktun"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "tunnel-device-remove"
+source = "openvpn"
+flags = ["--rmtun"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "crypto-test"
+source = "openvpn"
+flags = ["--test-crypto"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "gateway-show"
+source = "openvpn"
+flags = ["--show-gateway"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pkcs11-ids-show"
+source = "openvpn"
+flags = ["--show-pkcs11-ids"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "shared-key-tls-crypt"
+source = "openvpn"
+flags = ["--genkey", "tls-crypt"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "shared-key-tls-auth"
+source = "openvpn"
+flags = ["--genkey", "tls-auth"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "engines-show"
+source = "openvpn"
+flags = ["--show-engines"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help-show"
+source = "openvpn"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version-show"
+source = "openvpn"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

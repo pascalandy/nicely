@@ -1,0 +1,172 @@
+OpenVPN 2.7.10 with OpenSSL 4.1.1 of Arch, in a container, LC_ALL=C. Empty lines are left out.
+
+$ openvpn --show-ciphers
+exit 0
+stdout: The following ciphers and cipher modes are available for use
+stdout: with OpenVPN.  Each cipher shown below may be used as a
+stdout: parameter to the --data-ciphers (or --cipher) option. In static 
+stdout: key mode only CBC mode is allowed.
+stdout: See also openssl list -cipher-algorithms
+stdout: AES-128-CBC  (128 bit key, 128 bit block)
+stdout: AES-128-CFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-128-CFB1  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-128-CFB8  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-128-GCM  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-128-OFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-192-CBC  (192 bit key, 128 bit block)
+stdout: AES-192-CFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-192-CFB1  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-192-CFB8  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-192-GCM  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-192-OFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-256-CBC  (256 bit key, 128 bit block)
+stdout: AES-256-CFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-256-CFB1  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-256-CFB8  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-256-GCM  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: AES-256-OFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-128-CBC  (128 bit key, 128 bit block)
+stdout: ARIA-128-CFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-128-CFB1  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-128-CFB8  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-128-GCM  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-128-OFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-192-CBC  (192 bit key, 128 bit block)
+stdout: ARIA-192-CFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-192-CFB1  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-192-CFB8  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-192-GCM  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-192-OFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-256-CBC  (256 bit key, 128 bit block)
+stdout: ARIA-256-CFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-256-CFB1  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-256-CFB8  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-256-GCM  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: ARIA-256-OFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-128-CBC  (128 bit key, 128 bit block)
+stdout: CAMELLIA-128-CFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-128-CFB1  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-128-CFB8  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-128-OFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-192-CBC  (192 bit key, 128 bit block)
+stdout: CAMELLIA-192-CFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-192-CFB1  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-192-CFB8  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-192-OFB  (192 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-256-CBC  (256 bit key, 128 bit block)
+stdout: CAMELLIA-256-CFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-256-CFB1  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-256-CFB8  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: CAMELLIA-256-OFB  (256 bit key, 128 bit block, TLS client/server mode only)
+stdout: CHACHA20-POLY1305  (256 bit key, stream cipher, TLS client/server mode only)
+stdout: SM4-CBC  (128 bit key, 128 bit block)
+stdout: SM4-CFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: SM4-GCM  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: SM4-OFB  (128 bit key, 128 bit block, TLS client/server mode only)
+stdout: The following ciphers have a block size of less than 128 bits, 
+stdout: and are therefore deprecated.  Do not use unless you have to.
+stdout: DES-EDE-CBC  (128 bit key, 64 bit block)
+stdout: DES-EDE-CFB  (128 bit key, 64 bit block, TLS client/server mode only)
+stdout: DES-EDE-OFB  (128 bit key, 64 bit block, TLS client/server mode only)
+stdout: DES-EDE3-CBC  (192 bit key, 64 bit block)
+stdout: DES-EDE3-CFB  (192 bit key, 64 bit block, TLS client/server mode only)
+stdout: DES-EDE3-CFB1  (192 bit key, 64 bit block, TLS client/server mode only)
+stdout: DES-EDE3-CFB8  (192 bit key, 64 bit block, TLS client/server mode only)
+stdout: DES-EDE3-OFB  (192 bit key, 64 bit block, TLS client/server mode only)
+
+$ openvpn --show-digests
+exit 0
+stdout: The following message digests are available for use with
+stdout: OpenVPN.  A message digest is used in conjunction with
+stdout: the HMAC function, to authenticate received packets.
+stdout: You can specify a message digest as parameter to
+stdout: the --auth option.
+stdout: See also openssl list -digest-algorithms
+stdout: SHA3-512 512 bit digest size
+stdout: SHA512-256 256 bit digest size
+stdout: SHA224 224 bit digest size
+stdout: SHA1 160 bit digest size
+stdout: SHA3-224 224 bit digest size
+stdout: SHA3-384 384 bit digest size
+stdout: RIPEMD160 160 bit digest size
+stdout: SHA512 512 bit digest size
+stdout: SHA512-224 224 bit digest size
+stdout: SHAKE256 0 bit digest size
+stdout: SHA384 384 bit digest size
+stdout: SM3 256 bit digest size
+stdout: SHA3-256 256 bit digest size
+stdout: MD5 128 bit digest size
+stdout: BLAKE2s256 256 bit digest size
+stdout: SHA256 256 bit digest size
+stdout: BLAKE2b512 512 bit digest size
+stdout: MD5-SHA1 288 bit digest size
+stdout: SHAKE128 0 bit digest size
+stdout: SHA2-256/192 192 bit digest size
+stdout: KECCAK-224 224 bit digest size
+stdout: KECCAK-256 256 bit digest size
+stdout: KECCAK-384 384 bit digest size
+stdout: KECCAK-512 512 bit digest size
+stdout: CSHAKE-KECCAK-128 256 bit digest size
+stdout: CSHAKE-KECCAK-256 512 bit digest size
+stdout: CSHAKE-128 256 bit digest size
+stdout: CSHAKE-256 512 bit digest size
+stdout: NULL 0 bit digest size
+stdout: ML-DSA-MU 512 bit digest size
+
+$ openvpn --show-tls
+exit 0
+stdout: Available TLS Ciphers, listed in order of preference:
+stdout: For TLS 1.3 and newer (--tls-ciphersuites):
+stdout: TLS_AES_256_GCM_SHA384
+stdout: TLS_CHACHA20_POLY1305_SHA256
+stdout: TLS_AES_128_GCM_SHA256
+stdout: For TLS 1.2 and older (--tls-cipher):
+stdout: TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384
+stdout: TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384
+stdout: TLS-DHE-RSA-WITH-AES-256-GCM-SHA384
+stdout: TLS-ECDHE-ECDSA-WITH-CHACHA20-POLY1305-SHA256
+stdout: TLS-ECDHE-RSA-WITH-CHACHA20-POLY1305-SHA256
+stdout: TLS-DHE-RSA-WITH-CHACHA20-POLY1305-SHA256
+stdout: TLS-ECDHE-ECDSA-WITH-AES-128-GCM-SHA256
+stdout: TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256
+stdout: TLS-DHE-RSA-WITH-AES-128-GCM-SHA256
+stdout: TLS-ECDHE-ECDSA-WITH-AES-256-CBC-SHA384
+stdout: TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA384
+stdout: TLS-DHE-RSA-WITH-AES-256-CBC-SHA256
+stdout: TLS-ECDHE-ECDSA-WITH-AES-128-CBC-SHA256
+stdout: TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA256
+stdout: TLS-DHE-RSA-WITH-AES-128-CBC-SHA256
+stdout: TLS-ECDHE-ECDSA-WITH-AES-256-CBC-SHA
+stdout: TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA
+stdout: TLS-DHE-RSA-WITH-AES-256-CBC-SHA
+stdout: TLS-ECDHE-ECDSA-WITH-AES-128-CBC-SHA
+stdout: TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA
+stdout: TLS-DHE-RSA-WITH-AES-128-CBC-SHA
+stdout: Note: Whether a cipher suite in this list can actually work depends
+stdout: on the specific setup of both peers. See the man page entries of
+stdout: --tls-cipher and --show-tls for more details.
+
+$ openvpn --show-groups
+exit 0
+stdout: Consider using 'openssl ecparam -list_curves' as alternative to running
+stdout: this command.
+stdout: Note this output does only list curves/groups that OpenSSL considers as
+stdout: builtin EC curves. It does not list additional curves nor X448 or X25519
+stdout: Available Elliptic curves/groups:
+stdout: wap-wsg-idm-ecid-wtls1
+stdout: wap-wsg-idm-ecid-wtls3
+stdout: wap-wsg-idm-ecid-wtls4
+stdout: wap-wsg-idm-ecid-wtls5
+stdout: wap-wsg-idm-ecid-wtls6
+stdout: wap-wsg-idm-ecid-wtls7
+stdout: wap-wsg-idm-ecid-wtls8
+stdout: wap-wsg-idm-ecid-wtls9
+stdout: wap-wsg-idm-ecid-wtls10
+stdout: wap-wsg-idm-ecid-wtls11
+stdout: wap-wsg-idm-ecid-wtls12
+stdout: Oakley-EC2N-3
+stdout: Oakley-EC2N-4
+
+$ openvpn --show-engines
+exit 0
+stdout: Sorry, OpenSSL hardware crypto engine functionality is not available.
