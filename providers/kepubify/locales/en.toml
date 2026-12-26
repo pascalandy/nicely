@@ -100,7 +100,7 @@ other = "Pass an existing regular file that you can read."
 
 ["kepubify.hint.output"]
 description = "Hint for a refused output"
-other = "Pass a file path in an existing folder, different from the input."
+other = "Pass a file path in an existing folder that you can write to, different from the input."
 
 ["kepubify.hint.name"]
 description = "Hint for a refused output name"
@@ -108,7 +108,7 @@ other = "End the name with .kepub.epub for a Kobo reader, or with .kepub for a C
 
 ["kepubify.hint.css"]
 description = "Hint for a refused CSS text"
-other = "Pass CSS text that is not empty, without </style> and without control characters."
+other = "Pass CSS text that is not empty, without </style>, ]]> and control characters."
 
 ["kepubify.hint.hyphenation"]
 description = "Hint for an unknown hyphenation value"

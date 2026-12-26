@@ -7,6 +7,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
@@ -38,7 +40,7 @@ const (
 // style returns the element that kepubify makes from a CSS text.
 func style(css string) string {
 	if strings.ContainsAny(css, "<&") {
-		css = "/*<![CDATA[*/\n" + strings.ReplaceAll(css, "]]>", "]]]]><![CDATA[>") + "\n/*]]>*/"
+		css = "/*<![CDATA[*/\n" + css + "\n/*]]>*/"
 	}
 	return styleStart + classCSS + `">` + css + "</style>"
 }
@@ -66,7 +68,8 @@ func (r Request) prepare() (options, error) {
 		o.args = append(o.args, "--smarten-punctuation")
 	}
 	for _, css := range r.CSS {
-		if strings.TrimSpace(css) == "" || !plainText(css) || strings.Contains(strings.ToLower(css), "</style") {
+		// kepubify writes ]]> as it is when the text has no < and no &, and the chapter is then no XML.
+		if strings.TrimSpace(css) == "" || !plainText(css) || strings.Contains(css, "]]>") || strings.Contains(strings.ToLower(css), "</style") {
 			return o, invalid("css", "refused CSS text")
 		}
 		o.args, o.styles = append(o.args, "--css="+css), append(o.styles, style(css))
@@ -95,6 +98,9 @@ func (r Request) prepare() (options, error) {
 		return o, err
 	} else if err != nil {
 		return o, invalid("output", "%s", err)
+	}
+	if err := unix.Access(filepath.Dir(r.Output), unix.W_OK|unix.X_OK); err != nil {
+		return o, invalid("output", "the output folder: %s", err)
 	}
 	return o, nil
 }

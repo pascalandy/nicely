@@ -2,6 +2,7 @@ package client
 
 import (
 	"archive/zip"
+	"bytes"
 	"io"
 	"net/url"
 	"os"
@@ -11,6 +12,7 @@ import (
 
 const (
 	// bookLimit bounds a book, packed and unpacked. textLimit bounds each file that the client holds in memory.
+	// index refuses a larger size of the ZIP index, and unpack never reads past that size.
 	bookLimit = 2 << 30
 	textLimit = 64 << 20
 	mimeName  = "mimetype"
@@ -39,7 +41,14 @@ func copyBook(from, to string) error {
 	if err != nil {
 		return err
 	}
-	size, err := io.Copy(out, io.LimitReader(in, bookLimit+1))
+	info, err := in.Stat()
+	if err == nil && info.Size() > bookLimit {
+		err = &BookError{from, "large"}
+	}
+	var size int64
+	if err == nil {
+		size, err = io.Copy(out, io.LimitReader(in, bookLimit+1))
+	}
 	if closed := out.Close(); err == nil {
 		err = closed
 	}
@@ -76,7 +85,22 @@ func (b *book) index() error {
 	return b.readPackage()
 }
 
-// text returns a file of the book. The zip reader checks its length and its checksum.
+// unpack decodes one file, and checks its length and its checksum. The size in the ZIP index can be a lie,
+// so it reads at most one byte more.
+func unpack(f *zip.File, to io.Writer) error {
+	r, err := f.Open()
+	if err != nil {
+		return damaged("zip")
+	}
+	defer func() { _ = r.Close() }()
+	size := int64(f.UncompressedSize64) //nolint:gosec // index refused a size over bookLimit.
+	if n, err := io.Copy(to, io.LimitReader(r, size+1)); err != nil || n != size {
+		return damaged("zip")
+	}
+	return nil
+}
+
+// text returns a file of the book.
 func (b *book) text(name string) ([]byte, error) {
 	f, found := b.files[name]
 	if !found {
@@ -85,28 +109,18 @@ func (b *book) text(name string) ([]byte, error) {
 	if f.UncompressedSize64 > textLimit {
 		return nil, damaged("large")
 	}
-	r, err := f.Open()
-	if err != nil {
-		return nil, damaged("zip")
+	var data bytes.Buffer
+	if err := unpack(f, &data); err != nil {
+		return nil, err
 	}
-	defer func() { _ = r.Close() }()
-	data, err := io.ReadAll(r)
-	if err != nil {
-		return nil, damaged("zip")
-	}
-	return data, nil
+	return data.Bytes(), nil
 }
 
 // readAll decodes each file, because kepubify copies most of them without a look at their checksum.
 func (b *book) readAll() error {
 	for _, f := range b.zip.File {
-		r, err := f.Open()
-		if err != nil {
-			return damaged("zip")
-		}
-		_, err = io.Copy(io.Discard, r)
-		if _ = r.Close(); err != nil {
-			return damaged("zip")
+		if err := unpack(f, io.Discard); err != nil {
+			return err
 		}
 	}
 	return nil
@@ -114,13 +128,13 @@ func (b *book) readAll() error {
 
 // refuse reports what kepubify converts with exit 0 although the result is of no use.
 func (b *book) refuse() error {
-	if err := b.readAll(); err != nil {
-		return err
-	}
 	for name := range b.chapters {
 		if b.files[name].UncompressedSize64 > textLimit {
 			return damaged("large")
 		}
+	}
+	if err := b.readAll(); err != nil {
+		return err
 	}
 	if _, found := b.files[encryptionName]; !found {
 		return nil

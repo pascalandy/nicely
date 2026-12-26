@@ -20,6 +20,15 @@ func TestRefusals(t *testing.T) {
 	if err := os.Symlink(input, in("alias.kepub.epub")); err != nil {
 		t.Fatal(err)
 	}
+	closed := book(t, filepath.Join(t.TempDir(), "closed.epub"))
+	if err := os.Chmod(closed, 0); err != nil {
+		t.Fatal(err)
+	}
+	for name, mode := range map[string]os.FileMode{"folder.kepub": 0o700, "closed": 0o500} {
+		if err := os.Mkdir(in(name), mode); err != nil {
+			t.Fatal(err)
+		}
+	}
 	usage, force, x := contract.UsageInvalid, flags{"force": "true"}, in("x.kepub.epub")
 	for name, tc := range map[string]struct {
 		input, output string
@@ -37,6 +46,11 @@ func TestRefusals(t *testing.T) {
 		"hyphenation":       {input, x, flags{"hyphenation": "auto"}, nil, usage},
 		"empty css":         {input, x, nil, lists{"css": {" "}}, usage},
 		"css ends style":    {input, x, nil, lists{"css": {"p{}</STYLE ><b>"}}, usage},
+		"css ends CDATA":    {input, x, nil, lists{"css": {`p{content:"]]>"}`}}, usage},
+		"css and replace":   {input, x, nil, lists{"css": {`p{content:"]]>"}`}, "replace": {"river|<b>"}}, usage},
+		"folder output":     {input, in("folder.kepub"), force, nil, usage},
+		"closed input":      {closed, x, nil, nil, usage},
+		"closed folder":     {input, in("closed/x.kepub"), nil, nil, usage},
 		"css control":       {input, x, nil, lists{"css": {"p{}\x01"}}, usage},
 		"replace no bar":    {input, x, nil, lists{"replace": {"river"}}, usage},
 		"replace nothing":   {input, x, nil, lists{"replace": {"|river"}}, usage},
