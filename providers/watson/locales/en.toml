@@ -1,0 +1,445 @@
+# English catalog for ncly watson.
+
+["watson.summary"]
+description = "One-line summary of the watson provider"
+other = "Track the time spent on projects with a timer, and report, correct, or merge it with Watson"
+
+["watson.command.add"]
+description = "Summary of watson add"
+other = "Record time that no timer measured"
+
+["watson.command.aggregate"]
+description = "Summary of watson aggregate"
+other = "Report the time of each day"
+
+["watson.command.cancel"]
+description = "Summary of watson cancel"
+other = "Drop the running timer without saving its time"
+
+["watson.command.frames"]
+description = "Summary of watson frames"
+other = "List the ID of each recorded frame"
+
+["watson.command.log"]
+description = "Summary of watson log"
+other = "List the recorded frames of a range"
+
+["watson.command.merge"]
+description = "Summary of watson merge"
+other = "Add the frames of another Watson frames file"
+
+["watson.command.projects"]
+description = "Summary of watson projects"
+other = "List the projects in use"
+
+["watson.command.remove"]
+description = "Summary of watson remove"
+other = "Delete one recorded frame"
+
+["watson.command.rename"]
+description = "Summary of watson rename"
+other = "Rename a project or a tag in every frame"
+
+["watson.command.report"]
+description = "Summary of watson report"
+other = "Sum the time of each project and tag"
+
+["watson.command.restart"]
+description = "Summary of watson restart"
+other = "Start a timer again with the project and tags of an earlier frame"
+
+["watson.command.start"]
+description = "Summary of watson start"
+other = "Start a timer for a project"
+
+["watson.command.status"]
+description = "Summary of watson status"
+other = "Show the running timer"
+
+["watson.command.stop"]
+description = "Summary of watson stop"
+other = "Stop the timer and record its time"
+
+["watson.command.tags"]
+description = "Summary of watson tags"
+other = "List the tags in use"
+
+["watson.arg.project"]
+description = "Summary of the argument project"
+other = "Name of the project"
+
+["watson.arg.input"]
+description = "Summary of the argument input"
+other = "Path of the other frames file"
+
+["watson.arg.id"]
+description = "Summary of the argument id"
+other = "ID of the frame, or its first characters"
+
+["watson.arg.restart_id"]
+description = "Summary of the argument restart id"
+other = "ID of the frame to take. The default is the last one"
+
+["watson.arg.type"]
+description = "Summary of the argument type"
+other = "What to rename"
+
+["watson.arg.old"]
+description = "Summary of the argument old"
+other = "Name in use"
+
+["watson.arg.new"]
+description = "Summary of the argument new"
+other = "New name"
+
+["watson.flag.data"]
+description = "Summary of the flag data"
+other = "Folder with the Watson data. The default is WATSON_DIR, or the folder that Watson uses"
+
+["watson.flag.tag"]
+description = "Summary of the flag tag"
+other = "Add this tag, without a plus sign. Repeat it for more tags"
+
+["watson.flag.at"]
+description = "Summary of the flag at"
+other = "Start at this time, such as 09:15 or 2026-01-02 09:15. The default is now"
+
+["watson.flag.stop_at"]
+description = "Summary of the flag stop at"
+other = "Stop at this time, such as 17:30 or 2026-01-02 17:30. The default is now"
+
+["watson.flag.no_gap"]
+description = "Summary of the flag no gap"
+other = "Start at the end of the last frame"
+
+["watson.flag.stop"]
+description = "Summary of the flag stop"
+other = "Stop the running timer first, and record its time"
+
+["watson.flag.begin"]
+description = "Summary of the flag begin"
+other = "Start of the work, such as 2026-01-02 09:00"
+
+["watson.flag.end"]
+description = "Summary of the flag end"
+other = "End of the work, such as 2026-01-02 10:30"
+
+["watson.flag.from"]
+description = "Summary of the flag from"
+other = "First day, as YYYY-MM-DD. The default is seven days ago"
+
+["watson.flag.to"]
+description = "Summary of the flag to"
+other = "Last day, as YYYY-MM-DD. The default is today"
+
+["watson.flag.period"]
+description = "Summary of the flag period"
+other = "From the start of this day, week, month, moon cycle, or year until today, or everything"
+
+["watson.flag.project"]
+description = "Summary of the flag project"
+other = "Only this project. Repeat it for more projects"
+
+["watson.flag.with_tag"]
+description = "Summary of the flag with tag"
+other = "Only frames with this tag. Repeat it to accept more tags"
+
+["watson.flag.ignore_project"]
+description = "Summary of the flag ignore project"
+other = "Leave out this project. Repeat it for more projects"
+
+["watson.flag.ignore_tag"]
+description = "Summary of the flag ignore tag"
+other = "Leave out frames with this tag. Repeat it for more tags"
+
+["watson.flag.current"]
+description = "Summary of the flag current"
+other = "Count the running timer until now"
+
+["watson.flag.csv"]
+description = "Summary of the flag csv"
+other = "Give the result as CSV too"
+
+["watson.flag.force_add"]
+description = "Summary of the flag force add"
+other = "Allow a second identical frame, and a new name that the config wants to confirm"
+
+["watson.flag.force_new"]
+description = "Summary of the flag force new"
+other = "Allow a new name that the config wants to confirm"
+
+["watson.flag.force_cancel"]
+description = "Summary of the flag force cancel"
+other = "Drop the time without a question"
+
+["watson.flag.force_remove"]
+description = "Summary of the flag force remove"
+other = "Delete the frame without a question"
+
+["watson.flag.force_rename"]
+description = "Summary of the flag force rename"
+other = "Allow a new name that is in use already, which joins both names for good"
+
+["watson.text.running"]
+description = "Human text: running. The values in braces come from the call or from Watson"
+other = "{{.Name}} runs since {{.Start}} ({{.Length}})."
+
+["watson.text.canceled"]
+description = "Human text: canceled. The values in braces come from the call or from Watson"
+other = "Canceled {{.Name}}, which ran since {{.Start}} ({{.Length}})."
+
+["watson.text.idle"]
+description = "Human text: idle"
+other = "No timer runs."
+
+["watson.text.frame"]
+description = "Human text: frame. The values in braces come from the call or from Watson"
+other = "{{.ID}}  {{.Start}} to {{.Stop}}  {{.Length}}  {{.Name}}"
+
+["watson.text.nothing"]
+description = "Human text: nothing"
+other = "Nothing recorded."
+
+["watson.text.total"]
+description = "Human text: total. The values in braces come from the call or from Watson"
+other = "Total: {{.Length}}"
+
+["watson.text.range"]
+description = "Human text: range. The values in braces come from the call or from Watson"
+other = "{{.From}} to {{.To}}"
+
+["watson.text.renamed"]
+description = "Human text: renamed. The values in braces come from the call or from Watson"
+other = "Renamed {{.Old}} to {{.New}}. Frames changed: {{.Number}}."
+
+["watson.text.merged"]
+description = "Human text: merged. The values in braces come from the call or from Watson"
+other = "Frames added: {{.Number}}. Frames in total: {{.Total}}."
+
+["watson.text.planned"]
+description = "Human text: planned"
+other = "Dry run: nothing was written."
+
+["watson.consent.new_name"]
+description = "Confirmation: new name. The values in braces come from the call or from Watson"
+other = "The Watson config wants a confirmation for a new name in {{.Subject}}."
+
+["watson.consent.duplicate"]
+description = "Confirmation: duplicate. The values in braces come from the call or from Watson"
+other = "An identical frame of {{.Subject}} exists already."
+
+["watson.consent.join"]
+description = "Confirmation: join. The values in braces come from the call or from Watson"
+other = "The name {{.Subject}} is in use already. Both names would become one, and nothing separates them again."
+
+["watson.consent.remove"]
+description = "Confirmation: remove. The values in braces come from the call or from Watson"
+other = "The frame {{.Subject}} would be deleted."
+
+["watson.consent.cancel"]
+description = "Confirmation: cancel. The values in braces come from the call or from Watson"
+other = "The time of the running timer {{.Subject}} would be lost."
+
+["watson.consent.hint"]
+description = "Confirmation: hint"
+other = "Check the change with --dry-run --force, then run it with --force."
+
+["watson.consent.ask"]
+description = "Confirmation: ask"
+other = "Continue?"
+
+["watson.consent.label"]
+description = "Confirmation: label"
+other = "Change"
+
+["watson.error.runtime"]
+description = "Error: runtime"
+other = "Watson failed to complete the operation."
+
+["watson.hint.runtime"]
+description = "Hint: runtime"
+other = "Check the data folder and the free disk space. Nothing is replaced before the result is checked."
+
+["watson.error.usage"]
+description = "Error: usage. The values in braces come from the call or from Watson"
+other = "Invalid argument: {{.Detail}}."
+
+["watson.hint.data"]
+description = "Hint: data"
+other = "Pass a folder whose frames, state, and config are regular files of at most 64 MB."
+
+["watson.hint.input"]
+description = "Hint: input"
+other = "Pass another Watson frames file of at most 64 MB."
+
+["watson.hint.id"]
+description = "Hint: id"
+other = "Take an ID from ncly watson log. Positions such as -1 are not accepted."
+
+["watson.hint.zone"]
+description = "Hint: zone"
+other = "Set TZ to a name such as America/Toronto, or unset it."
+
+["watson.hint.at"]
+description = "Hint: at"
+other = "Pass a time that exists, such as 09:15, 2026-01-02 09:15, or 2026-01-02T09:15:00-05:00."
+
+["watson.hint.time"]
+description = "Hint: time"
+other = "Pass a time that exists, such as 2026-01-02 09:15 or 2026-01-02T09:15:00-05:00."
+
+["watson.hint.day"]
+description = "Hint: day"
+other = "Pass a date that exists, as YYYY-MM-DD, such as 2026-01-31."
+
+["watson.hint.range"]
+description = "Hint: range"
+other = "Put the first day in --from and the last day in --to. Without --from, the range starts seven days ago."
+
+["watson.hint.days"]
+description = "Hint: days"
+other = "Pass a range of at most 3,660 days, or use ncly watson report."
+
+["watson.hint.ignore"]
+description = "Hint: ignore"
+other = "Select a name or leave it out, but not both."
+
+["watson.hint.project"]
+description = "Hint: project"
+other = "Pass one name without a plus sign at its start, control characters, or spaces around it."
+
+["watson.hint.tag"]
+description = "Hint: tag"
+other = "Pass one tag without a plus sign at its start, control characters, or spaces around it."
+
+["watson.hint.same"]
+description = "Hint: same"
+other = "Pass a new name that differs from the old one."
+
+["watson.error.folder_not_found"]
+description = "Error: folder not found. The values in braces come from the call or from Watson"
+other = "Folder not found: {{.Subject}}."
+
+["watson.hint.folder_not_found"]
+description = "Hint: folder not found"
+other = "Check --data and WATSON_DIR. Only start, add, and merge create a data folder, inside an existing one."
+
+["watson.error.file_not_found"]
+description = "Error: file not found. The values in braces come from the call or from Watson"
+other = "File not found: {{.Subject}}."
+
+["watson.hint.file_not_found"]
+description = "Hint: file not found"
+other = "Pass the path of the other frames file."
+
+["watson.error.permission_denied"]
+description = "Error: permission denied. The values in braces come from the call or from Watson"
+other = "Permission denied for {{.Subject}}."
+
+["watson.hint.permission_denied"]
+description = "Hint: permission denied"
+other = "Check the permissions of the file and its folder."
+
+["watson.error.invalid_data"]
+description = "Error: invalid data. The values in braces come from the call or from Watson"
+other = "{{.Subject}} is not a Watson file that this command can read."
+
+["watson.hint.invalid_data"]
+description = "Hint: invalid data"
+other = "Restore the file from its .bak copy or from a backup. Nothing was changed."
+
+["watson.error.invalid_config"]
+description = "Error: invalid config"
+other = "Watson cannot read its config file."
+
+["watson.hint.invalid_config"]
+description = "Hint: invalid config"
+other = "Fix the file config in the data folder. It needs sections such as [options]."
+
+["watson.error.invalid_input"]
+description = "Error: invalid input. The values in braces come from the call or from Watson"
+other = "{{.Subject}} is not a Watson frames file."
+
+["watson.hint.invalid_input"]
+description = "Hint: invalid input"
+other = "Pass a file named frames from another Watson folder, in which each ID stands once."
+
+["watson.error.timer_running"]
+description = "Error: timer running. The values in braces come from the call or from Watson"
+other = "A timer runs already: {{.Subject}}."
+
+["watson.hint.timer_running"]
+description = "Hint: timer running"
+other = "Run ncly watson stop first. For restart, --stop does both."
+
+["watson.error.no_timer"]
+description = "Error: no timer. The values in braces come from the call or from Watson"
+other = "No timer runs in {{.Subject}}."
+
+["watson.hint.no_timer"]
+description = "Hint: no timer"
+other = "Check ncly watson status. Use ncly watson add for past work."
+
+["watson.error.no_frames"]
+description = "Error: no frames. The values in braces come from the call or from Watson"
+other = "No frame is recorded in {{.Subject}}."
+
+["watson.hint.no_frames"]
+description = "Hint: no frames"
+other = "Run ncly watson start with a project, without --no-gap."
+
+["watson.error.time_conflict"]
+description = "Error: time conflict. The values in braces come from the call or from Watson"
+other = "The time does not fit: {{.Subject}}."
+
+["watson.hint.time_conflict"]
+description = "Hint: time conflict"
+other = "An end comes after its start. A timer starts after the end of the last frame, and neither starts nor stops in the future."
+
+["watson.error.frame_not_found"]
+description = "Error: frame not found. The values in braces come from the call or from Watson"
+other = "No frame has the ID {{.Subject}}."
+
+["watson.hint.frame_not_found"]
+description = "Hint: frame not found"
+other = "List the IDs with ncly watson log."
+
+["watson.error.ambiguous_id"]
+description = "Error: ambiguous id. The values in braces come from the call or from Watson"
+other = "Several frames start with the ID {{.Subject}}."
+
+["watson.hint.ambiguous_id"]
+description = "Hint: ambiguous id"
+other = "Pass more characters of the ID."
+
+["watson.error.unknown_name"]
+description = "Error: unknown name. The values in braces come from the call or from Watson"
+other = "No frame uses the name {{.Subject}}."
+
+["watson.hint.unknown_name"]
+description = "Hint: unknown name"
+other = "List the names with ncly watson projects or ncly watson tags."
+
+["watson.error.merge_conflict"]
+description = "Error: merge conflict. The values in braces come from the call or from Watson"
+other = "{{.Subject}} holds a frame that differs from the recorded frame with the same ID."
+
+["watson.hint.merge_conflict"]
+description = "Hint: merge conflict"
+other = "A human picks one of the two with watson merge. Nothing was changed."
+
+["watson.error.data_changed"]
+description = "Error: data changed. The values in braces come from the call or from Watson"
+other = "Another program changed {{.Subject}} during the call."
+
+["watson.hint.data_changed"]
+description = "Hint: data changed"
+other = "Check ncly watson log and ncly watson status, then run the command again if the change is missing."
+
+["watson.error.data_locked"]
+description = "Error: data locked. The values in braces come from the call or from Watson"
+other = "Another ncly command changes {{.Subject}} now."
+
+["watson.hint.data_locked"]
+description = "Hint: data locked"
+other = "Run the same command again. Nothing was changed."

@@ -1,0 +1,112 @@
+Runs of gdal 3.13.4 on damaged files, on a full disk, and with the packages poppler, podofo, arrow, and python-gdal. Progress bars, usage lines, and lines about other missing libraries are left out.
+
+$ gdal driver cog validate cog.tif
+cog.tif is a valid cloud optimized GeoTIFF
+
+The size of all IFD headers is 358 bytes
+exit 0
+
+$ gdal driver cog validate --full-check=yes cutcog.tif
+cutcog.tif is a valid cloud optimized GeoTIFF
+
+The size of all IFD headers is 358 bytes
+exit 0
+
+$ gdal dataset check cutcog.tif
+ERROR 1: TIFFFillTile:Read error at row 4294967295, col 4294967295, tile 0; got 2269 bytes, expected 2565
+ERROR 1: TIFFReadEncodedTile() failed.
+ERROR 1: cutcog.tif, band 1: IReadBlock failed at X offset 0, Y offset 0: TIFFReadEncodedTile() failed.
+exit 1
+
+$ gdal driver cog validate long.tif
+The following warnings were found:
+ - The file is greater than 512xH or Wx512, it is recommended to include internal overviews
+
+long.tif is NOT a valid cloud optimized GeoTIFF.
+The following errors were found:
+ - The file is greater than 512xH or Wx512, but is not tiled
+
+exit 1
+
+$ gdal driver gpkg validate --full-check ../fixtures/pts.gpkg
+Validation succeeded
+exit 0
+
+$ gdal driver gpkg validate --full-check odd.gpkg
+Warning 1: GPKG: bad application_id=0x00000005 on 'odd.gpkg'
+Req 2: Wrong application_id: (0, 0, 0, 5). Expected one of GP10, GP11, GPKG
+Req 7: foreign_key_check failed: [('gpkg_geometry_columns', 1, 'gpkg_spatial_ref_sys', 0), ('gpkg_contents', 1, 'gpkg_spatial_ref_sys', 0)]
+Req 11: There should be at least 3 records in gpkg_spatial_ref_sys
+Req 14: table_name=p has srs_id=4326 in gpkg_contents which isn't found in gpkg_spatial_ref_sys
+Req 14: table_name=p has srs_id=4326 in gpkg_geometry_columns which isn't found in gpkg_spatial_ref_sys
+
+Validation failed
+exit 1
+
+$ gdal driver pdf list-layers map.pdf
+[
+  "base"
+]
+exit 0
+
+$ gdal driver parquet create-metadata-file set/a.parquet set/b.parquet /tmp/_metadata
+ERROR 1: create-metadata-file: Cannot infer relative path of 'set/a.parquet' with respect to '/tmp'
+exit 1
+
+$ gdal driver parquet create-metadata-file --overwrite set/a.parquet set/b.parquet set/_metadata
+exit 0
+
+$ gdal dataset check cut0.5-r.png
+exit 1
+
+$ gdal dataset check cut0.5-r.img
+ERROR 3: VSIFReadL(0x563fb443f0d0,6*4) @ 202057 failed in HFAEntry().
+Success
+exit 1
+
+$ gdal dataset check cut0.5-v.fgb
+ERROR 1: Unexpected I/O failure: reading feature
+ERROR 1: check: ArrowArrayStream::get_next() failed
+exit 1
+
+$ gdal dataset check cut0.5-v.kml
+ERROR 1: Line 180: </> doesn't have matching <>.
+exit 1
+
+$ gdal dataset check cut0.5-v.gpkg
+ERROR 1: database disk image is malformed
+ERROR 1: sqlite3_prepare_v2(SELECT COUNT(*) FROM sqlite_master WHERE name IN ('gpkg_metadata', 'gpkg_metadata_reference') AND type IN ('table', 'view')) failed: database disk image is malformed
+exit 1
+
+$ gdal dataset check r.tif
+exit 0
+
+$ gdal pipeline read scatter.geojson ! grid nearest --zfield=v --size=5,5 ! write /tmp/zz.tif
+Failed to find field v on layer scatter, skipping.
+exit 1
+
+$ gdal raster create --size=2000,2000 --burn=3 full/x.tif, where full is a disk of 64 kB
+_tiffWriteProc: No space left on device.
+ERROR 1: TIFFAppendToStrip:Write error at scanline 64
+ERROR 1: create: Setting burn value failed
+_tiffWriteProc: No space left on device.
+exit 1
+
+$ gdal vector convert pts.gpkg full/x.gpkg, on the same disk
+ERROR 1: sqlite3_exec(CREATE TABLE gpkg_spatial_ref_sys (srs_name
+database or disk is full
+ERROR 1: GPKG driver failed to create /tmp/full/x.gpkg
+exit 1
+
+$ gdal mdim info --stats txt.zarr, a dataset whose array Band holds texts. The answer is complete
+ERROR 6: Statistics can only be computed on non-complex numeric data type
+ERROR 6: Statistics can only be computed on non-complex numeric data type
+exit 0
+
+$ gdal raster pipeline read b.tif ! overview add --levels=2 ! write c.tif, then the number of overviews in c.tif
+exit 0
+0
+
+$ gdal raster pipeline read dem.tif ! edit --gcp 0,0,500000,5001000 ! write g.tif, then the number of control points in g.tif
+exit 0
+0

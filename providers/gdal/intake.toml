@@ -1,0 +1,104 @@
+# Intake record for GDAL 3.13.4.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the Arch package gdal 3.13.4-1 installs the program gdal, which groups the older programs such as gdalwarp and ogr2ogr under one command tree. Those programs and sozip are other tools, and this provider never calls them. GDAL is free, local, and needs no account."
+source = "sources/gdal-help.txt"
+revision = "3.13.4"
+read = "the whole output"
+
+[[facts]]
+kind = "sourced"
+statement = "gdal calls its own command line provisional, so a later release can rename a command or an option. The provider requires 3.13.4 or newer."
+source = "sources/gdal-help.txt"
+revision = "3.13.4"
+read = "the lines after WARNING"
+
+[[facts]]
+kind = "sourced"
+statement = "The machine contract is JSON: --json-usage for the commands, and the JSON form of raster info, vector info, mdim info, dataset identify, export-schema, and vsi list. raster compare and the sozip commands print text only."
+source = "sources/gdal-usage.txt and sources/gdal-runs.txt"
+revision = "3.13.4"
+read = "the option output-format of each command, and the runs of raster compare and sozip list"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 for a success and 1 for a failure, with ERROR <class>: <text> on stderr. raster compare gives the number of differences as its exit. The exit 0 can come with an ERROR line that is no failure: a band without a valid pixel, and a template that gdal first tries as a path."
+source = "sources/gdal-runs.txt"
+revision = "3.13.4"
+read = "every run"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: vsi sozip optimize exits 0 and puts the source archive itself in the new archive as its first member. The client cuts that member, compares the CRC of every other member with the source, and validates the result."
+source = "sources/gdal-runs.txt"
+revision = "3.13.4"
+read = "the runs of vsi sozip optimize and vsi sozip list"
+
+[[facts]]
+kind = "sourced"
+statement = "mdim info --stats writes pam.aux.xml into a Zarr folder that it only reads. The client asks for statistics on its own private results only, and removes that file."
+source = "sources/gdal-runs.txt"
+revision = "3.13.4"
+read = "the runs of mdim info and ls"
+
+[[facts]]
+kind = "sourced"
+statement = "driver cog validate and driver gpkg validate run the Python module osgeo_utils inside gdal. The package python-gdal holds it. Without it, both fail, and the client answers PREREQ_MISSING with the name of the package. The COG check reads the headers only, even with --full-check=yes: a cut file passes. So the client also reads every pixel."
+source = "sources/gdal-runs.txt and sources/gdal-errors.txt"
+revision = "3.13.4"
+read = "the runs of the two commands without the package, then with it"
+
+[[facts]]
+kind = "sourced"
+statement = "driver pdf list-layers needs the libraries of poppler and podofo, and driver parquet create-metadata-file needs those of arrow. They are optional packages of gdal on Arch Linux, and no other program runs. Without them, gdal shows the help of the group above the command, and the client answers PREREQ_MISSING. _metadata names each part from its own folder, so gdal refuses an output elsewhere. The client builds it in a private folder of links to the parts, then reads the whole set through it."
+source = "sources/gdal-runs.txt and sources/gdal-errors.txt"
+revision = "3.13.4"
+read = "the runs of driver pdf and driver parquet, without the packages and with them"
+
+[[facts]]
+kind = "inference"
+statement = "No operation of gdal needs a server or a download by itself. An input can be remote, such as a WMS description or a VRT with an address. The client leaves out the network drivers and sends each request to a closed local port. So no operation meets the exclusion that Pascal approved for functions that need a download or a server, and none uses it."
+
+[[facts]]
+kind = "inference"
+statement = "dataset delete and vsi delete wait for the OS trash of the SDK, COR-629. Principle P09 lets the first command that deletes a user file ship only with it. Alfred decided on 2026-12-25 to leave them out until then, under a standing approval of Pascal. A move keeps every byte under its new name, so it deletes no content. No other command deletes a file, and each one asks before it replaces one."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: an output has one of the formats that hold everything in one file. The commands that change a file in place (edit, overview, repack, update) work on a private copy and write a new file. Open options, input formats, layer choices, warp options, configuration keys, and the other options of sources/gdal-usage.txt that the inventory does not list stay out."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: vector partition always uses the flat scheme, which names a file after its value. A pipeline takes steps that transform data. The steps external (runs a command), overview and the option --gcp of edit (gdal loses both when it writes the output), tee and materialize (write other files), and the final steps other than write are refused."
+
+[[facts]]
+kind = "sourced"
+statement = "The texts of gdal do not say who must act: a damaged file gives a different text for each format, and sometimes none. dataset check reads a dataset to its end. So after an error, the client reads each input again. A bad input gives GDAL_DATASET_INVALID, and good inputs give GDAL_VALUE_REFUSED. A full disk is RUNTIME."
+source = "sources/gdal-errors.txt"
+revision = "3.13.4"
+read = "the runs of dataset check, and the two runs on a full disk"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: a step of a pipeline takes the flags that the command with the same name declares, and each value passes the same checks. limit takes one whole number. A file that a step names is an input, so the output cannot replace it."
+
+[[facts]]
+kind = "inference"
+statement = "Statistics would go to an .aux.xml file beside an input, so gdal runs without such files. When one holds a CRS, a position, or a nodata value, the answer says that it was not read. A copy of a GeoPackage or SQLite file is refused while a -wal or -journal file beside it holds changes."
+
+[[experiments]]
+command = "ncly gdal raster info on a WMS description, on a VRT that names /vsicurl/, and on a GDALG file, with a web server on 127.0.0.1"
+result = "Three refusals, and the server saw no request. The same VRT through gdal alone made two requests"
+
+[[experiments]]
+command = "gdal driver rpftoc create on two CADRG frames cut to 6500 bytes, which gdal wrote from a raster made for this test"
+result = "The index names both frames, because gdal reads only their headers"
+
+[[experiments]]
+command = "Files of 14 formats cut at four places, through raster convert and vector convert"
+result = "No answer with ok true lost a feature or a pixel. A cut CSV looks complete, because the format has no end"
+
+[[experiments]]
+command = "vector convert to CSV without the option GEOMETRY=AS_WKT"
+result = "gdal exits 0 and drops every shape. The client always gives the option"

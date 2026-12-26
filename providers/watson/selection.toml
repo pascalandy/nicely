@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "53141f587b95f297deb50b3633bc471f845faf6bcc77bef4a2679fadbf94aeed"
+request = "start, stop, restart, cancel, status, add, log, report, aggregate, projects, tags, frames, rename, remove and merge. Without sync, which needs a server. Leave out: watson sync"
+
+[[waves]]
+id = 1
+chosen = "start, stop, restart, cancel, status, add, log, report, aggregate, projects, tags, frames, rename, remove and merge. Without sync, which needs a server. Leave out: watson sync"
+selected = ["start-timer", "stop-timer", "restart-timer", "cancel-timer", "show-status", "add-frame", "list-log", "report-time", "aggregate-days", "list-projects", "list-tags", "list-frames", "rename-name", "remove-frame", "merge-frames"]
