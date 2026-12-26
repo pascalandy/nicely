@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "6fecadac018375aef3754c8b9b5a3d726fdbce8d0ea95113e0b2af8976ba14e2"
+inventory_sha256 = "e246461e822b0dfc99a9c834b44a15bec50dfdccbe69c5dbcd90c8b456d71111"
+previous_sha256 = "037bdf1f02c77a642dbcc60a2b9a285ba85c8ec70247d10da69ea1de26774636"
+approval = "Pascal, 2026-12-25: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Rule applied, which Alfred had proposed to Pascal at 95 %: correct a frozen list to make it more complete or more exact, without ever removing a function, if the independent reviewer approves."
 request = "all"
 
 [[waves]]

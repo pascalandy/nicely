@@ -24,7 +24,7 @@ func TestMain(m *testing.M) {
 	}
 }
 
-var fakeHelpers = []string{"tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "unrar", "cpio", "find", "ar", "diff"}
+var fakeHelpers = []string{"tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "unrar", "cpio", "cat", "find", "ar", "diff"}
 
 // useFake puts only the fake and its helpers on PATH. The behavior names one way to fail.
 func useFake(t *testing.T, behavior string, without ...string) {

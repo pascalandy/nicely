@@ -15,8 +15,11 @@ revision = "0.39.0"
 read = "the path_ options, and the runs under missing"
 
 [[facts]]
-kind = "inference"
-statement = "Search of the helpers: the client adds the folder of the installed atool to the end of its PATH, because the package manager puts the helpers there too. The live runner offers only atool on PATH, and its contract says that a provider with two programs has no live proof yet. So the live proof depends on this added folder, as the proofs of cjxl and avifenc depend on the folder of their decoder. The runner checks the hash of atool and not of its helpers."
+kind = "sourced"
+statement = "Programs of the proof: the inventory names the fourteen helpers and cat, which atool puts before cpio to read an archive. The live runner offers only these programs beside atool, each with its version and its hash. atool starts with /usr/bin/perl and 7z with /bin/sh, so neither needs a place on PATH."
+source = "/usr/bin/atool and /usr/bin/7z, read in the container"
+revision = "0.39.0 and 26.06"
+read = "the first line of each script, and the call of path_cat"
 
 [[facts]]
 kind = "sourced"

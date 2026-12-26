@@ -33,6 +33,7 @@ install = { brew = ["brew", "install", "lzop"], pacman = ["sudo", "pacman", "-S"
 
 [programs.7z]
 conditional = true
+probe = ["i"]
 install = { brew = ["brew", "install", "sevenzip"], pacman = ["sudo", "pacman", "-S", "7zip"] }
 
 [programs.zip]
@@ -41,15 +42,21 @@ install = { brew = ["brew", "install", "zip"], pacman = ["sudo", "pacman", "-S",
 
 [programs.unzip]
 conditional = true
+probe = ["-v"]
 install = { brew = ["brew", "install", "unzip"], pacman = ["sudo", "pacman", "-S", "unzip"] }
 
 [programs.unrar]
 conditional = true
+probe = ["-v"]
 install = { brew = ["brew", "install", "--cask", "rar"], pacman = ["sudo", "pacman", "-S", "unrar"] }
 
 [programs.cpio]
 conditional = true
 install = { brew = ["brew", "install", "cpio"], pacman = ["sudo", "pacman", "-S", "cpio"] }
+
+[programs.cat]
+conditional = true
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
 
 [programs.find]
 conditional = true
@@ -125,7 +132,7 @@ path = "atool list"
 summary = "atool.command.list"
 examples = ["ncly atool list photos.zip", "ncly atool list a.tar.gz b.rar --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "cat", "ar"] }
 args = [
   { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
 ]
@@ -151,7 +158,7 @@ path = "atool cat"
 summary = "atool.command.cat"
 examples = ["ncly atool cat code.tar.gz code/README.md", "ncly atool cat notes.txt.xz --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "cat", "ar"] }
 args = [
   { name = "archive", required = true, summary = "atool.arg.archive" },
   { name = "member", variadic = true, summary = "atool.arg.member" },
@@ -176,7 +183,7 @@ path = "atool diff"
 summary = "atool.command.diff"
 examples = ["ncly atool diff old.tar.gz new.zip", "ncly atool diff old.zip new.zip --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar", "diff"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "cat", "ar", "diff"] }
 args = [
   { name = "first", required = true, summary = "atool.arg.first" },
   { name = "second", required = true, summary = "atool.arg.second" },
@@ -203,7 +210,7 @@ summary = "atool.command.extract"
 examples = ["ncly atool extract photos.tar.gz --dry-run", "ncly atool extract a.zip b.rar --into unpacked --json", "ncly atool extract code.zip --member code/README.md"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "cat", "ar"] }
 args = [
   { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
 ]
@@ -250,7 +257,7 @@ summary = "atool.command.extract_to"
 examples = ["ncly atool extract-to photos photos.zip --dry-run", "ncly atool extract-to . notes.tar.xz --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "unzip", "unrar", "cpio", "cat", "ar"] }
 args = [
   { name = "folder", required = true, summary = "atool.arg.folder" },
   { name = "archive", required = true, summary = "atool.arg.archive" },
@@ -296,7 +303,7 @@ summary = "atool.command.create"
 examples = ["ncly atool create photos.tar.gz photos --dry-run", "ncly atool create code.7z project README.md --level 9 --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "cat", "find", "ar"] }
 args = [
   { name = "output", required = true, summary = "atool.arg.output" },
   { name = "input", required = true, variadic = true, summary = "atool.arg.input" },
@@ -345,7 +352,7 @@ summary = "atool.command.create_each"
 examples = ["ncly atool create-each trip party --format zip --dry-run", "ncly atool create-each trip party --format tar.gz --into archives --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "cat", "find", "ar"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "atool.arg.input" },
 ]
@@ -395,7 +402,7 @@ summary = "atool.command.repack"
 examples = ["ncly atool repack photos.rar photos.zip --dry-run", "ncly atool repack code.tar.gz code.tar.xz --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar", "unrar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "cat", "find", "ar", "unrar"] }
 args = [
   { name = "archive", required = true, summary = "atool.arg.archive" },
   { name = "output", required = true, summary = "atool.arg.output" },
@@ -448,7 +455,7 @@ summary = "atool.command.repack_each"
 examples = ["ncly atool repack-each a.tar.gz b.tar.gz --format tar.xz --dry-run", "ncly atool repack-each a.rar b.rar --format zip --into converted --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "find", "ar", "unrar"] }
+requires = { bins = ["atool", "tar", "gzip", "bzip2", "xz", "lzma", "lzop", "7z", "zip", "unzip", "cpio", "cat", "find", "ar", "unrar"] }
 args = [
   { name = "archive", required = true, variadic = true, summary = "atool.arg.archive" },
 ]

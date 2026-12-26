@@ -7,6 +7,66 @@ executable = "atool"
 public_name = "atool"
 version = "0.39.0"
 
+[[programs]]
+executable = "tar"
+version = "1.35"
+
+[[programs]]
+executable = "gzip"
+version = "1.15"
+
+[[programs]]
+executable = "bzip2"
+version = "1.0.8"
+
+[[programs]]
+executable = "xz"
+version = "5.8.5"
+
+[[programs]]
+executable = "lzma"
+version = "5.8.5"
+
+[[programs]]
+executable = "lzop"
+version = "1.04"
+
+[[programs]]
+executable = "7z"
+version = "26.06"
+
+[[programs]]
+executable = "zip"
+version = "3.0"
+
+[[programs]]
+executable = "unzip"
+version = "6.00"
+
+[[programs]]
+executable = "unrar"
+version = "7.30"
+
+[[programs]]
+executable = "cpio"
+version = "2.15"
+
+[[programs]]
+executable = "cat"
+version = "9.12"
+
+[[programs]]
+executable = "find"
+version = "4.11.0-modified"
+
+[[programs]]
+executable = "ar"
+version = "2.47"
+
+[[programs]]
+executable = "diff"
+version = "3.12"
+
 [[sources]]
 id = "atool-help"
 kind = "help"

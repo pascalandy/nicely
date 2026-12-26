@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "037bdf1f02c77a642dbcc60a2b9a285ba85c8ec70247d10da69ea1de26774636"
+selection_sha256 = "038812ad67d44b246059f65cab9383250cb1d28dd59f0d6c754ab7af204c2ba1"
 
 [[jobs]]
 id = "list"
@@ -10,10 +10,8 @@ flags = ["-l"]
 class = "command"
 wave = 1
 command = "atool list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:41"
 
 [[jobs]]
 id = "extract"
@@ -22,10 +20,8 @@ flags = ["-x"]
 class = "command"
 wave = 1
 command = "atool extract"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:772"
 
 [[jobs]]
 id = "extract-to"
@@ -34,10 +30,8 @@ flags = ["-X"]
 class = "command"
 wave = 1
 command = "atool extract-to"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:1140"
 
 [[jobs]]
 id = "create"
@@ -46,10 +40,8 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "atool create"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:1595"
 
 [[jobs]]
 id = "create-each"
@@ -58,10 +50,8 @@ flags = ["-a", "-e", "-F"]
 class = "command"
 wave = 1
 command = "atool create-each"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:2221"
 
 [[jobs]]
 id = "cat"
@@ -70,10 +60,8 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "atool cat"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:381"
 
 [[jobs]]
 id = "diff"
@@ -82,10 +70,8 @@ flags = ["-d"]
 class = "command"
 wave = 1
 command = "atool diff"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:694"
 
 [[jobs]]
 id = "repack"
@@ -94,10 +80,8 @@ flags = ["-r"]
 class = "command"
 wave = 1
 command = "atool repack"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:2328"
 
 [[jobs]]
 id = "repack-each"
@@ -106,10 +90,8 @@ flags = ["-r", "-e", "-F"]
 class = "command"
 wave = 1
 command = "atool repack-each"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "0.39.0"
-evidence = "providers/atool/live.json:2582"
 
 [[jobs]]
 id = "show-help"

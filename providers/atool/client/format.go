@@ -38,7 +38,7 @@ var formats = []format{
 	{name: "jar", aliases: []string{"war"}, readers: []string{"unzip"}, writers: []string{"zip", "unzip"}, shape: "zip"},
 	{name: "7z", readers: []string{"7z"}, writers: []string{"7z"}, shape: "7z"},
 	{name: "rar", readers: []string{"unrar"}, shape: "rar"},
-	{name: "cpio", readers: []string{"cpio"}, writers: []string{"find", "cpio"}, shape: "cpio", links: true, noCat: true},
+	{name: "cpio", readers: []string{"cat", "cpio"}, writers: []string{"find", "cpio"}, shape: "cpio", links: true, noCat: true},
 	{name: "a", readers: []string{"ar"}, writers: []string{"ar"}, shape: "ar"},
 	streamOf("gz", "gzip"), streamOf("bz2", "bzip2"), streamOf("xz", "xz"), streamOf("lzma", "lzma"),
 	{name: "lzo", readers: []string{"lzop"}, writers: []string{"lzop"}, noCat: true},

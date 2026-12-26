@@ -25,8 +25,6 @@ const (
 // Client holds the manifest that declares atool and its helpers.
 type Client struct {
 	Manifest []byte
-	// beside is the folder of the installed atool. Its package manager puts the helpers there too.
-	beside string
 }
 
 // cleared holds the variables that change what atool, Perl, or a helper does.
@@ -41,20 +39,14 @@ func (c *Client) program(name, input string, args ...string) wrap.Program {
 	for _, name := range cleared {
 		env[name] = ""
 	}
-	if c.beside != "" {
-		env["PATH"] = os.Getenv("PATH") + string(os.PathListSeparator) + c.beside
-	}
 	return wrap.Program{Name: name, Args: args, Manifest: c.Manifest, Input: input, OutputLimit: listingLimit, Env: env}
 }
 
-// Check verifies atool before any other work, and finds the folder where a helper may lie beside it.
+// Check verifies atool before any other work.
 func (c *Client) Check(ctx context.Context, call provider.Call) error {
-	found, problem := wrap.Check(ctx, call, c.program("atool", ""))
+	_, problem := wrap.Check(ctx, call, c.program("atool", ""))
 	if problem != nil {
 		return &WrapError{*problem}
-	}
-	if real, err := filepath.EvalSymlinks(found.Path); err == nil {
-		c.beside = filepath.Dir(real)
 	}
 	return nil
 }
