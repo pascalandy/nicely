@@ -10,3 +10,4 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `clamav` | external | `clamscan` | none | none | Scan local files and folders for malware, inspect a suspicious file, and copy an infected one | Distilled; verified with `just distill verify` |
 | `oathtool` | external | `oathtool` | none | none | Generate and check HOTP and TOTP one-time passwords from a key file | Distilled; verified with `just distill verify` |
+| `veracrypt` | external | `veracrypt` | none | none | Create encrypted file volumes and keyfiles, and run the self-tests of VeraCrypt | Distilled; verified with `just distill verify` |
