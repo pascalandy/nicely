@@ -24,6 +24,7 @@ type Contents struct {
 	missing           map[string]bool
 	// suspects holds the scripts that would break the page, and broken the one that does.
 	suspects map[string]string
+	charsets []string
 	broken   string
 	other    int
 }

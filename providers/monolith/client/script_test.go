@@ -46,7 +46,12 @@ func TestBrokenScript(t *testing.T) {
 		"accent":            {"d('\xe9 </script>')", "<script>d('&#65533; </script>')</script>", true},
 		"arrow":             {"d('\u2192'); e('<!-- <script>')", "<script>d('&#8594;'); e('<!-- <script>')\n</script><p>f</p>", true},
 		"less than":         {"a='<!--'; i<10; b='<script>'", "<script>a='<!--'; i<10; b='<script>'</script></head><body></body></html>", true},
-		"fallback":          {"a('<!-- <script>')", "<script>// none\na('<!-- <script>')</script>", true},
+		// The second byte of these characters is an ASCII sign: the ideographs of Shift_JIS, Big5, and GBK.
+		"Shift_JIS":        {"a='\u30fc\u8868'; b='</script>'", "<meta charset=shift_jis><script>a='\x81[\x95\\'; b='</script>'</script>", true},
+		"Big5":             {"a='\u529f'; b='<!-- <script>'", "<meta http-equiv=a content='text/html; charset=big5'><script>a='\xa5\\'; b='<!-- <script>'</script>", true},
+		"GBK frame":        {"a='\u4e0f'; b='</script>'", `<meta charset="gbk"><iframe srcdoc="<script>a='` + "\x81D" + `'; b='</script>'</script>"></iframe>`, true},
+		"Shift_JIS, whole": {"a='\u30fc\u8868'", "<meta charset=shift_jis><script>a='\x81[\x95\\'</script>", false},
+		"fallback":         {"a('<!-- <script>')", "<script>// none\na('<!-- <script>')</script>", true},
 	} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, []byte(tc.file), 0o600); err != nil {
