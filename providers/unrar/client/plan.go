@@ -1,6 +1,7 @@
 package client
 
 import (
+	"cmp"
 	"errors"
 	"io/fs"
 	"os"
@@ -121,7 +122,7 @@ func (c *Client) plan(req *ExtractRequest) (Listing, []string, error) {
 	})
 	folder := func(e Entry) bool { return e.Kind == KindFolder }
 	if len(l.Entries) == 0 || req.Flat && !slices.ContainsFunc(l.Entries, func(e Entry) bool { return !folder(e) }) {
-		return l, nil, fail(CodeEntryNotFound, strings.Join(req.Entries, " "))
+		return l, nil, fail(CodeEntryNotFound, cmp.Or(strings.Join(req.Entries, " "), "*"))
 	}
 	// unrar exits 0 when only some of the names match.
 	for _, name := range req.Entries {

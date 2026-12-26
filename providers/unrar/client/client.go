@@ -105,7 +105,7 @@ func (c *Client) Test(archive string) (Listing, error) {
 		return l, err
 	}
 	if len(l.Entries) == 0 {
-		return l, fail(CodeEntryNotFound, archive)
+		return l, fail(CodeEntryNotFound, "*")
 	}
 	r, err := c.run(nil, "t", []string{"-idq", "-ver"}, archive)
 	if err == nil && r.exit != 0 {
