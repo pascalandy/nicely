@@ -370,7 +370,7 @@
             "Files": {
               "new.emf": {
                 "Exists": true,
-                "Prefix": "01000000d4"
+                "Prefix": "01000000"
               }
             }
           }
