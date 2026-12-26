@@ -2,7 +2,6 @@ package client
 
 import (
 	"context"
-	"encoding/json"
 	"io"
 	"os"
 	"path/filepath"
@@ -148,11 +147,8 @@ func (c Client) choose(ctx context.Context, s scratch, from Source) (selected, e
 	if from.facts {
 		alias(root)
 	}
-	clean, err := json.Marshal(root)
-	if from.Config != "" {
-		// A preset comes with fastfetch, so its modules and its logo are known.
-		clean, err = c.shape(ctx, s, root)
-	}
+	// A preset can also come from the data folder of the user, so it gets the same checks as a config.
+	clean, err := c.shape(ctx, s, root)
 	if err != nil {
 		return selected{}, err
 	}

@@ -8,6 +8,7 @@ import (
 	"image/gif"
 	"image/jpeg"
 	"image/png"
+	"slices"
 	"testing"
 )
 
@@ -33,6 +34,19 @@ func TestWholeImages(t *testing.T) {
 				break
 			}
 		}
+		// A changed byte may give a wrong size, which must not stop the program.
+		for at := range data {
+			for _, value := range []byte{0, 3, 0xff} {
+				bad := bytes.Clone(data)
+				bad[at] = value
+				isWholeImage(bad)
+			}
+		}
+	}
+	// A JPEG may hold fill bytes before a marker, also before one without a length.
+	scan := bytes.LastIndex(j.Bytes(), []byte{0xff, 0xd9})
+	if filled := slices.Concat(j.Bytes()[:scan], []byte{0xff, 0xff, 0xd0, 1, 2, 0xff}, j.Bytes()[scan:]); !isWholeImage(filled) {
+		t.Error("jpeg: fill bytes are refused")
 	}
 	for name, change := range map[string]struct {
 		data []byte

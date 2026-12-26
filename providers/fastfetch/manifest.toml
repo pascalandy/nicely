@@ -19,7 +19,7 @@ commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch 
 [[errors]]
 code = "FASTFETCH_MODULE_INVALID"
 exit = 2
-commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch config create"]
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run", "fastfetch config create"]
 
 [[errors]]
 code = "FASTFETCH_CONFIG_INVALID"
@@ -39,7 +39,7 @@ commands = ["fastfetch show", "fastfetch render", "fastfetch watch"]
 [[errors]]
 code = "FASTFETCH_LOGO_INVALID"
 exit = 2
-commands = ["fastfetch render", "fastfetch watch", "fastfetch logos show"]
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run", "fastfetch logos show"]
 
 [[errors]]
 code = "FASTFETCH_NOTHING_DETECTED"

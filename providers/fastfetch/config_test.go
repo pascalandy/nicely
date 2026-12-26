@@ -40,6 +40,46 @@ func TestConfigShape(t *testing.T) {
 	}
 }
 
+// TestValidLogos accepts each config that draws no logo, and a text that starts with a hyphen.
+func TestValidLogos(t *testing.T) {
+	fake(t, `/bin/cat "$2"`)
+	for _, logo := range []string{`"none"`, `"NONE"`, `{"source":"none"}`, `{"source":"none","type":"auto"}`, `{"source":"none","type":"small"}`, `{"source":"arch","type":"none"}`, `{"source":"---","type":"data-raw"}`} {
+		config := write(t, filepath.Join(t.TempDir(), "c.jsonc"), `{"modules":["os"],"logo":`+logo+`}`)
+		if got := data(t, call("render", nil, "config", config)); !strings.Contains(got["text"].(string), logo) {
+			t.Errorf("%s: got %+v", logo, got)
+		}
+	}
+	fake(t, `echo "$*"`)
+	if text := data(t, call("render", []string{"os"}, "logo", "none"))["text"].(string); !strings.Contains(text, "--logo-type none") {
+		t.Errorf("got %q", text)
+	}
+}
+
+// TestShapeInEachCommand checks a preset of the user as a config, and each command that takes one.
+func TestShapeInEachCommand(t *testing.T) {
+	folder := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(folder, "presets", "examples"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	preset := filepath.Join(folder, "presets", "examples", "2.jsonc")
+	cases := map[string]contract.Verdict{
+		`{"modules":["nope"]}`: usage(client.CodeModuleInvalid), `{"modules":["os"],"logo":{"type":"chafa","source":"i.png"}}`: usage(client.CodeLogoInvalid),
+		`{"modules":["os"],"logo":{"type":"file","source":"$HOME/x"}}`: usage(client.CodePathNotFound),
+	}
+	for text, want := range cases {
+		for _, command := range []string{"show", "render", "watch", "run"} {
+			for _, flags := range [][]string{{"preset", "examples/2"}, {"config", preset}} {
+				t.Run(command+" "+flags[0]+" "+text, func(t *testing.T) {
+					fake(t, unused)
+					write(t, preset, text)
+					t.Setenv("DATA", folder)
+					refuses(t, call(command, nil, flags...), want, folder)
+				})
+			}
+		}
+	}
+}
+
 // TestConfigReachesTheTool checks the copy that fastfetch gets: the file of a logo, and the JSON form of a module.
 func TestConfigReachesTheTool(t *testing.T) {
 	t.Chdir(t.TempDir())
