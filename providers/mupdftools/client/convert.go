@@ -74,7 +74,13 @@ func (c Client) DrawSVG(ctx context.Context, call provider.Call, input string, t
 func (c Client) ExtractText(ctx context.Context, call provider.Call, input string, to Target, format, pages string) (Written, error) {
 	return c.write(ctx, call, to, job{
 		inputs: []string{input}, format: format, need: session.readDocument, plan: selected(pages), verify: textCheck(format),
-		make: func(s session, _ []Document, stage string, _ *Written) error {
+		make: func(s session, docs []Document, stage string, _ *Written) error {
+			// These two formats hold a copy of each image.
+			if format == "html" || format == "xhtml" {
+				if err := readable(s, docs[0], pages); err != nil {
+					return err
+				}
+			}
 			return draw(s, input, stage, textDevices[format], pages)
 		},
 	})

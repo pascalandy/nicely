@@ -92,6 +92,9 @@ var diagnostics = []struct {
 	{"No such file or directory", CodeInputInvalid},                   // E-CREATE, a file that a page names
 }
 
+// onlyWarnings accepts an empty stderr, or one where each line is a warning (E-BLANK, the whole raw JPEG 2000 file).
+var onlyWarnings = regexp.MustCompile(`^(warning: [^\n]*\n?)*$`)
+
 // repairNote is the line of mutool when it rebuilds the object list of a cut or damaged PDF.
 const repairNote = "warning: repairing PDF document"
 

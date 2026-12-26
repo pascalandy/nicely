@@ -122,7 +122,7 @@ func (c Client) Search(ctx context.Context, call provider.Call, pattern, input s
 		return nil, err
 	}
 	// A warning can stand beside the empty answer of a search without a match.
-	if ended.Exit == 1 && len(ended.Stdout) == 0 && !failure.Match(ended.Stderr) {
+	if ended.Exit == 1 && len(ended.Stdout) == 0 && onlyWarnings.Match(ended.Stderr) {
 		return []Match{}, nil
 	}
 	if err := s.judge(input, ended); err != nil {
@@ -139,9 +139,6 @@ func (c Client) Search(ctx context.Context, call provider.Call, pattern, input s
 	}
 	return list, nil
 }
-
-// failure finds an error in stderr. Each error of mutool has a class before error:, and a warning has none.
-var failure = regexp.MustCompile(`error: |^cannot `)
 
 var objectPath = regexp.MustCompile(`^(trailer|pages/[1-9][0-9]*|[1-9][0-9]*|[A-Z][A-Za-z0-9]*)([./][A-Za-z0-9_*+-]+)*$`)
 
