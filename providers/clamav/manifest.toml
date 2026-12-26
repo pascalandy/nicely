@@ -1,0 +1,217 @@
+format_version = 1
+contract_version = 1
+domain = "clamav"
+
+[programs.clamscan]
+version = "1.5.5"
+install = { brew = ["brew", "install", "clamav"], pacman = ["sudo", "pacman", "-S", "clamav"] }
+
+[[errors]]
+code = "CLAMAV_DATABASE_MISSING"
+exit = 78
+
+[[errors]]
+code = "CLAMAV_CERTIFICATES_MISSING"
+exit = 78
+
+[[errors]]
+code = "CLAMAV_INVALID_DATABASE"
+exit = 2
+
+[[errors]]
+code = "CLAMAV_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "CLAMAV_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "CLAMAV_NO_FILES"
+exit = 2
+commands = ["clamav scan", "clamav scan-list"]
+
+[[errors]]
+code = "CLAMAV_SCAN_LIMIT"
+exit = 2
+
+[[errors]]
+code = "CLAMAV_NOT_INFECTED"
+exit = 2
+commands = ["clamav copy"]
+
+[[errors]]
+code = "CLAMAV_OUTPUT_CONFLICT"
+exit = 1
+commands = ["clamav copy"]
+modes = ["run"]
+
+[[warnings]]
+code = "CLAMAV_DATABASE_OLD"
+
+[[commands]]
+path = "clamav"
+summary = "clamav.summary"
+examples = [
+  "ncly clamav scan download.zip",
+  "ncly clamav scan Downloads --recursive --infected",
+]
+
+[[commands]]
+path = "clamav scan"
+summary = "clamav.command.scan"
+examples = [
+  "ncly clamav scan download.zip --json",
+  "ncly clamav scan Downloads --recursive --infected",
+  "ncly clamav scan sample.bin --database rules.hsb --all-matches",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["clamscan"] }
+args = [
+  { name = "input", required = true, variadic = true, summary = "clamav.arg.inputs" },
+]
+flags = [
+  { name = "database", shorthand = "d", value = "path", summary = "clamav.flag.database" },
+  { name = "recursive", shorthand = "r", summary = "clamav.flag.recursive" },
+  { name = "infected", shorthand = "i", summary = "clamav.flag.infected" },
+  { name = "all-matches", shorthand = "a", summary = "clamav.flag.all_matches" },
+  { name = "max-bytes", value = "bytes", summary = "clamav.flag.max_bytes" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "clean", "infected", "failed", "skipped", "listed", "database_signatures"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+clean = { type = "integer", minimum = 0 }
+infected = { type = "integer", minimum = 0 }
+failed = { type = "integer", minimum = 0 }
+skipped = { type = "integer", minimum = 0 }
+listed = { type = "integer", minimum = 0 }
+database_signatures = { type = "integer", minimum = 0 }
+results = { type = "array", items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, infected = { type = "boolean" }, matches = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "clamav scan-list"
+summary = "clamav.command.scan_list"
+examples = [
+  "ncly clamav scan-list files.txt --json",
+  "ncly clamav scan-list files.txt --infected",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["clamscan"] }
+args = [
+  { name = "list", required = true, summary = "clamav.arg.list" },
+]
+flags = [
+  { name = "database", shorthand = "d", value = "path", summary = "clamav.flag.database" },
+  { name = "recursive", shorthand = "r", summary = "clamav.flag.recursive" },
+  { name = "infected", shorthand = "i", summary = "clamav.flag.infected" },
+  { name = "max-bytes", value = "bytes", summary = "clamav.flag.max_bytes" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "clean", "infected", "failed", "skipped", "listed", "database_signatures"]
+
+[commands.result.schema.properties]
+files = { type = "integer", minimum = 0 }
+clean = { type = "integer", minimum = 0 }
+infected = { type = "integer", minimum = 0 }
+failed = { type = "integer", minimum = 0 }
+skipped = { type = "integer", minimum = 0 }
+listed = { type = "integer", minimum = 0 }
+database_signatures = { type = "integer", minimum = 0 }
+results = { type = "array", items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["input"]
+properties = { input = { type = "string" }, infected = { type = "boolean" }, matches = { type = "array", items = { type = "string" } } }
+
+[[commands]]
+path = "clamav inspect"
+summary = "clamav.command.inspect"
+examples = [
+  "ncly clamav inspect download.zip --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["clamscan"] }
+args = [
+  { name = "input", required = true, summary = "clamav.arg.input" },
+]
+flags = [
+  { name = "database", shorthand = "d", value = "path", summary = "clamav.flag.database" },
+  { name = "max-bytes", value = "bytes", summary = "clamav.flag.max_bytes" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "infected", "matches", "bytes", "file_type", "sha256", "contained_files", "metadata", "database_signatures"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+infected = { type = "boolean" }
+matches = { type = "array", items = { type = "string" } }
+bytes = { type = "integer", minimum = 1 }
+file_type = { type = "string" }
+sha256 = { type = "string" }
+contained_files = { type = "integer", minimum = 0 }
+metadata = { type = "object" }
+database_signatures = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "clamav copy"
+summary = "clamav.command.copy"
+examples = [
+  "ncly clamav copy sample.bin sample.infected --dry-run",
+  "ncly clamav copy sample.bin sample.infected --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["clamscan"] }
+args = [
+  { name = "input", required = true, summary = "clamav.arg.input" },
+  { name = "output", required = true, summary = "clamav.arg.output" },
+]
+flags = [
+  { name = "database", shorthand = "d", value = "path", summary = "clamav.flag.database" },
+  { name = "max-bytes", value = "bytes", summary = "clamav.flag.max_bytes" },
+  { name = "force", shorthand = "f", summary = "clamav.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "matches", "database_signatures", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+matches = { type = "array", items = { type = "string" } }
+database_signatures = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "matches", "database_signatures", "input_bytes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+matches = { type = "array", items = { type = "string" } }
+database_signatures = { type = "integer", minimum = 0 }
+input_bytes = { type = "integer", minimum = 1 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

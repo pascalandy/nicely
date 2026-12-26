@@ -1,0 +1,393 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "clamav (clamscan)"
+executable = "clamscan"
+public_name = "clamav"
+version = "1.5.5"
+
+[[sources]]
+id = "clamscan-help"
+kind = "help"
+revision = "1.5.5"
+location = "sources/clamscan-help.txt"
+sha256 = "4759b89bef37901cc7e8d4d3e366b3e06ae2b76e934aaccccfb536624693669a"
+items = [
+  "scan",
+  "scan-database",
+  "scan-recursive",
+  "scan-infected",
+  "scan-max-bytes",
+  "scan-all-matches",
+  "scan-list",
+  "scan-list-database",
+  "scan-list-recursive",
+  "scan-list-infected",
+  "scan-list-max-bytes",
+  "inspect",
+  "inspect-database",
+  "inspect-max-bytes",
+  "copy",
+  "copy-database",
+  "copy-max-bytes",
+  "remove",
+  "move",
+  "save-log",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "clamscan-manual"
+kind = "manual"
+revision = "1.5.5"
+location = "sources/clamscan-manual.txt"
+sha256 = "b301b72de60928ba2288e37555e28e90000dd771149b91f200199c6d6c3f03b3"
+items = [
+  "scan-stdin",
+  "example-file",
+  "example-folder",
+  "example-recursive",
+  "example-database",
+  "example-mail-spool",
+]
+
+[[jobs]]
+id = "scan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scan-all-matches"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scan-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+
+[[jobs]]
+id = "save-log"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "scan-stdin"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "scan"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = []
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "scan-database"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--database"]
+target = "parameter"
+job = "scan"
+name = "database"
+assertion = "scan-database"
+
+[[coverage]]
+id = "scan-recursive"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--recursive"]
+target = "parameter"
+job = "scan"
+name = "recursive"
+assertion = "scan-recursive"
+
+[[coverage]]
+id = "scan-infected"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--infected"]
+target = "parameter"
+job = "scan"
+name = "infected"
+assertion = "scan-infected"
+
+[[coverage]]
+id = "scan-max-bytes"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--max-filesize"]
+target = "parameter"
+job = "scan"
+name = "max-bytes"
+assertion = "scan-max-bytes"
+
+[[coverage]]
+id = "scan-all-matches"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--allmatch"]
+target = "result"
+job = "scan-all-matches"
+
+[[coverage]]
+id = "scan-list"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--file-list"]
+target = "result"
+job = "scan-list"
+
+[[coverage]]
+id = "scan-list-database"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--file-list", "--database"]
+target = "parameter"
+job = "scan-list"
+name = "database"
+assertion = "scan-list-database"
+
+[[coverage]]
+id = "scan-list-recursive"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--file-list", "--recursive"]
+target = "parameter"
+job = "scan-list"
+name = "recursive"
+assertion = "scan-list-recursive"
+
+[[coverage]]
+id = "scan-list-infected"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--file-list", "--infected"]
+target = "parameter"
+job = "scan-list"
+name = "infected"
+assertion = "scan-list-infected"
+
+[[coverage]]
+id = "scan-list-max-bytes"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--file-list", "--max-filesize"]
+target = "parameter"
+job = "scan-list"
+name = "max-bytes"
+assertion = "scan-list-max-bytes"
+
+[[coverage]]
+id = "inspect"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--gen-json"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "inspect-database"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--gen-json", "--database"]
+target = "parameter"
+job = "inspect"
+name = "database"
+assertion = "inspect-database"
+
+[[coverage]]
+id = "inspect-max-bytes"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--gen-json", "--max-filesize"]
+target = "parameter"
+job = "inspect"
+name = "max-bytes"
+assertion = "inspect-max-bytes"
+
+[[coverage]]
+id = "copy"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--copy"]
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "copy-database"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--copy", "--database"]
+target = "parameter"
+job = "copy"
+name = "database"
+assertion = "copy-database"
+
+[[coverage]]
+id = "copy-max-bytes"
+source_id = "clamscan-help"
+kind = "flag"
+source = "clamscan"
+flags = ["--copy", "--max-filesize"]
+target = "parameter"
+job = "copy"
+name = "max-bytes"
+assertion = "copy-max-bytes"
+
+[[coverage]]
+id = "remove"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--remove"]
+target = "exclusion"
+job = "remove"
+
+[[coverage]]
+id = "move"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--move"]
+target = "exclusion"
+job = "move"
+
+[[coverage]]
+id = "save-log"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--log"]
+target = "exclusion"
+job = "save-log"
+
+[[coverage]]
+id = "show-help"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "clamscan-help"
+kind = "operation"
+source = "clamscan"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "scan-stdin"
+source_id = "clamscan-manual"
+kind = "operation"
+source = "clamscan"
+flags = ["-"]
+target = "exclusion"
+job = "scan-stdin"
+
+[[coverage]]
+id = "example-file"
+source_id = "clamscan-manual"
+kind = "example"
+source = "clamscan"
+flags = []
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "example-folder"
+source_id = "clamscan-manual"
+kind = "example"
+source = "clamscan"
+flags = []
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "example-recursive"
+source_id = "clamscan-manual"
+kind = "example"
+source = "clamscan"
+flags = ["-r"]
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "example-database"
+source_id = "clamscan-manual"
+kind = "example"
+source = "clamscan"
+flags = ["-d", "-r"]
+target = "result"
+job = "scan"
+
+[[coverage]]
+id = "example-mail-spool"
+source_id = "clamscan-manual"
+kind = "example"
+source = "clamscan"
+flags = ["-r"]
+target = "result"
+job = "scan"

@@ -1,0 +1,630 @@
+{
+  "Fixtures": {
+    "bad.txt": "aGFybWxlc3MgZml4dHVyZSBhbHBoYQo=",
+    "ok.txt": "Y2xlYW4gd29yZHMK",
+    "sample.zip": "UEsDBBQAAAAAAAAAIVy5mkeSFwAAABcAAAAHAAAAYmFkLnR4dGhhcm1sZXNzIGZpeHR1cmUgYWxwaGEKUEsDBBQAAAAAAAAAIVyLuLdvDAAAAAwAAAAGAAAAb2sudHh0Y2xlYW4gd29yZHMKUEsBAhQDFAAAAAAAAAAhXLmaR5IXAAAAFwAAAAcAAAAAAAAAAAAAAIABAAAAAGJhZC50eHRQSwECFAMUAAAAAAAAACFci7i3bwwAAAAMAAAABgAAAAAAAAAAAAAAgAE8AAAAb2sudHh0UEsFBgAAAAACAAIAaQAAAGwAAAAAAA==",
+    "alpha.hsb": "ZTQwNDEyMDc0NmIwODlkMWExZWRhMjlkM2JhOTUzMDNhMmI5ZmRlNzBhNDJkYTY2MDJkZjBjNTQxYjRjZTg2MToyMzpUZXN0LkFscGhhOjczCg==",
+    "rules/alpha.hsb": "ZTQwNDEyMDc0NmIwODlkMWExZWRhMjlkM2JhOTUzMDNhMmI5ZmRlNzBhNDJkYTY2MDJkZjBjNTQxYjRjZTg2MToyMzpUZXN0LkFscGhhOjczCg==",
+    "rules/body.ndb": "VGVzdC5Cb2R5OjA6Kjo2NjY5Nzg3NDc1NzI2NTIwNjE2YzcwNjg2MQo=",
+    "broken.hsb": "Z2FyYmFnZQo=",
+    "comment.hsb": "IyBubyBzaWduYXR1cmUK",
+    "tree/ok.txt": "Y2xlYW4gd29yZHMK",
+    "tree/sub/bad.txt": "aGFybWxlc3MgZml4dHVyZSBhbHBoYQo=",
+    "tree/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/x/bad.txt": "aGFybWxlc3MgZml4dHVyZSBhbHBoYQo=",
+    "list.txt": "YmFkLnR4dApvay50eHQK",
+    "folders.txt": "dHJlZQo=",
+    "missing.txt": "YmFkLnR4dAphYnNlbnQudHh0Cg==",
+    "kept.bin": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+  },
+  "Limits": {
+    "AssertionSeconds": 60,
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "clamav",
+      "Assertions": [
+        {
+          "Job": "scan",
+          "ID": "scan",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "ok.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "infected": 1,
+              "clean": 1,
+              "failed": 0,
+              "listed": 2,
+              "database_signatures": 1,
+              "skipped": 0
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-clean",
+          "Args": [
+            "scan",
+            "ok.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 0,
+              "clean": 1,
+              "failed": 0,
+              "listed": 1
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-folder",
+          "Args": [
+            "scan",
+            "tree",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 0,
+              "clean": 1,
+              "failed": 0,
+              "listed": 1,
+              "skipped": 2
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-database",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 1,
+              "clean": 0,
+              "failed": 0,
+              "listed": 1,
+              "database_signatures": 2
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-recursive",
+          "Args": [
+            "scan",
+            "tree",
+            "--recursive",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "infected": 2,
+              "clean": 1,
+              "failed": 0,
+              "listed": 3,
+              "skipped": 0
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-infected",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "ok.txt",
+            "--infected",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "infected": 1,
+              "clean": 1,
+              "failed": 0,
+              "listed": 1
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-max-bytes",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--max-bytes",
+            "5",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-max-bytes-enough",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--max-bytes",
+            "23",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 1,
+              "clean": 0,
+              "failed": 0,
+              "listed": 1
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-missing",
+          "Args": [
+            "scan",
+            "absent.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-broken-database",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--database",
+            "broken.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_INVALID_DATABASE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-empty-database",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--database",
+            "comment.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_INVALID_DATABASE"
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-no-certificates",
+          "Args": [
+            "scan",
+            "bad.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 78,
+            "Code": "CLAMAV_CERTIFICATES_MISSING"
+          }
+        },
+        {
+          "Job": "scan-all-matches",
+          "ID": "scan-all-matches",
+          "Args": [
+            "scan",
+            "sample.zip",
+            "--all-matches",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 1,
+              "clean": 0,
+              "failed": 0,
+              "listed": 1,
+              "database_signatures": 2
+            }
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list",
+          "Args": [
+            "scan-list",
+            "list.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "infected": 1,
+              "clean": 1,
+              "failed": 0,
+              "listed": 2
+            }
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list-database",
+          "Args": [
+            "scan-list",
+            "list.txt",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "infected": 1,
+              "clean": 1,
+              "failed": 0,
+              "listed": 2,
+              "database_signatures": 2
+            }
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list-recursive",
+          "Args": [
+            "scan-list",
+            "folders.txt",
+            "--recursive",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "infected": 2,
+              "clean": 1,
+              "failed": 0,
+              "listed": 3
+            }
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list-infected",
+          "Args": [
+            "scan-list",
+            "list.txt",
+            "--infected",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "infected": 1,
+              "clean": 1,
+              "failed": 0,
+              "listed": 1
+            }
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list-max-bytes",
+          "Args": [
+            "scan-list",
+            "list.txt",
+            "--max-bytes",
+            "15",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME"
+          }
+        },
+        {
+          "Job": "scan-list",
+          "ID": "scan-list-missing",
+          "Args": [
+            "scan-list",
+            "missing.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect",
+          "Args": [
+            "inspect",
+            "sample.zip",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "infected": true,
+              "contained_files": 2,
+              "bytes": 235
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-clean",
+          "Args": [
+            "inspect",
+            "ok.txt",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "infected": false,
+              "contained_files": 0,
+              "bytes": 12
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-database",
+          "Args": [
+            "inspect",
+            "bad.txt",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "infected": true,
+              "database_signatures": 2,
+              "bytes": 23
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-max-bytes",
+          "Args": [
+            "inspect",
+            "bad.txt",
+            "--max-bytes",
+            "5",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_SCAN_LIMIT"
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "copy.bin",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 23
+            },
+            "Files": {
+              "copy.bin": {
+                "Exists": true,
+                "Prefix": "6861726d6c657373206669787475726520616c7068610a"
+              },
+              "bad.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-database",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "copy.bin",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 23,
+              "database_signatures": 2
+            },
+            "Files": {
+              "copy.bin": {
+                "Exists": true,
+                "Prefix": "6861726d6c657373206669787475726520616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-dry-run",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "copy.bin",
+            "--dry-run",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false,
+              "input_bytes": 23
+            },
+            "Files": {
+              "copy.bin": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-force",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "kept.bin",
+            "--force",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 23
+            },
+            "Files": {
+              "kept.bin": {
+                "Exists": true,
+                "Prefix": "6861726d6c657373206669787475726520616c7068610a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-occupied",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "kept.bin",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.bin": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-clean",
+          "Args": [
+            "copy",
+            "ok.txt",
+            "copy.bin",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_NOT_INFECTED",
+            "Files": {
+              "copy.bin": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-max-bytes",
+          "Args": [
+            "copy",
+            "bad.txt",
+            "copy.bin",
+            "--max-bytes",
+            "5",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_SCAN_LIMIT",
+            "Files": {
+              "copy.bin": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

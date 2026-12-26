@@ -1,0 +1,227 @@
+Runs of clamscan 1.5.5 on throwaway files, with --cvdcertsdir on an empty folder.
+bad.txt holds 'harmless fixture alpha'. a.hsb holds its SHA-256 as Test.Alpha, b.ndb a part of its text as Test.Body, and db holds both.
+al.list names links to bad.txt, ok.txt, zero.txt, a file of mode 000, and a missing file.
+
+$ clamscan -d a.hsb bad.txt ok.txt
+exit 1
+stdout: bad.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: ok.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 2
+stdout: Infected files: 1
+
+$ clamscan -d db bad.txt
+exit 1
+stdout: bad.txt: Test.Body.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 2
+stdout: Scanned files: 1
+stdout: Infected files: 1
+
+$ clamscan -d db --allmatch bad.txt
+exit 1
+stdout: bad.txt: Test.Body.UNOFFICIAL FOUND
+stdout: bad.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: bad.txt: Test.Body.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 2
+stdout: Scanned files: 1
+stdout: Infected files: 1
+
+$ clamscan -d a.hsb -f rel.list
+exit 1
+stdout: al/1: Test.Alpha.UNOFFICIAL FOUND
+stdout: al/2: OK
+stdout: al/3: Empty file
+stdout: al/4: Access denied
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 2
+stdout: Infected files: 1
+stdout: Total errors: 1
+
+$ clamscan -d a.hsb -f list2.txt
+exit 1
+stdout: bad.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+stderr: absent.txt: No such file or directory
+stderr: WARNING: absent.txt: Can't access file
+
+$ clamscan -d a.hsb absent.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: absent.txt: No such file or directory
+stderr: WARNING: absent.txt: Can't access file
+
+$ clamscan -d a.hsb odd: name FOUND.txt new
+line.txt
+exit 1
+stdout: odd: name FOUND.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: new
+stdout: line.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 2
+stdout: Infected files: 2
+
+$ clamscan -d a.hsb tree
+exit 0
+stdout: tree/ok.txt: OK
+stdout: tree/ln: Symbolic link
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d a.hsb -r tree
+exit 1
+stdout: tree/sub/bad.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: tree/ok.txt: OK
+stdout: tree/ln: Symbolic link
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 2
+stdout: Infected files: 1
+
+$ clamscan -d a.hsb -r deep
+exit 0
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 0
+stdout: Infected files: 0
+
+$ clamscan -d a.hsb --copy=cp al/1
+exit 1
+stdout: al/1: Test.Alpha.UNOFFICIAL FOUND
+stdout: al/1 (real path: '/work/bad.txt'): copied to '/work/cp/bad.txt'
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+
+$ clamscan -d a.hsb arc.zip
+exit 1
+stdout: arc.zip: Test.Alpha.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+
+$ clamscan -d a.hsb cut.zip
+exit 0
+stdout: cut.zip: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d a.hsb enc.zip
+exit 0
+stdout: enc.zip: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d a.hsb --max-filesize=5 bad.txt
+exit 0
+stdout: bad.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d a.hsb --max-filesize=5 --alert-exceeds-max bad.txt
+exit 2
+stdout: bad.txt: Heuristics.Limits.Exceeded.MaxFileSize FOUND
+stdout: bad.txt: Virus(es) detected ERROR
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stdout: Total errors: 1
+
+$ clamscan -d a.hsb --max-filesize=23 --max-scansize=5 --alert-exceeds-max bad.txt
+exit 1
+stdout: bad.txt: Heuristics.Limits.Exceeded.MaxScanSize FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+
+$ clamscan -d a.hsb --max-filesize=3000000000 bad.txt
+exit 1
+stdout: bad.txt: Test.Alpha.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+stderr: LibClamAV Warning: Max file-size was set to 3000000000 bytes. Unfortunately, scanning files greater than 2147483647 bytes (2 GiB - 1) is not supported.
+
+$ clamscan -d a.hsb --gen-json --leave-temps --tempdir=tmp arc.zip
+exit 1
+stdout: arc.zip: Test.Alpha.UNOFFICIAL FOUND
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 1
+metadata.json in a new subfolder of tmp:
+{
+  "Magic":"CLAMJSONv0",
+  "FileName":"arc.zip",
+  "FilePath":"arc.zip",
+  "FileSize":383,
+  "ObjectID":0,
+  "FileType":"CL_TYPE_ZIP",
+  "sha2-256":"1400ad2e0a72085c865a9d79aa80eef7f3d6625f3dc81e4dc216cd299596d66b",
+  "ContainedObjects":[
+    {
+      "FileName":"bad.txt",
+      "FilePath":"tmp/20261226_015014-arc.zip.6b9faf4205/bad.txt.059714fa94",
+      "FileSize":23,
+      "ObjectID":1,
+      "FileType":"CL_TYPE_TEXT_ASCII",
+      "sha2-256":"e404120746b089d1a1eda29d3ba95303a2b9fde70a42da6602df0c541b4ce861",
+      "Indicators":[
+        {
+          "Name":"Test.Alpha.UNOFFICIAL",
+          "Type":"Strong",
+          "Depth":0,
+          "ObjectID":1
+        }
+      ],
+      "Alerts":[
+        {
+          "Name":"Test.Alpha.UNOFFICIAL",
+          "Type":"Strong",
+          "Depth":0,
+          "ObjectID":1
+        }
+      ]
+    }
+  ],
+  "Indicators":[
+    {
+      "Name":"Test.Alpha.UNOFFICIAL",
+      "Type":"Strong",
+      "Depth":1,
+      "ObjectID":1
+    }
+  ],
+  "Alerts":[
+    {
+      "Name":"Test.Alpha.UNOFFICIAL",
+      "Type":"Strong",
+      "Depth":1,
+      "ObjectID":1
+    }
+  ],
+  "RootFileType":"CL_TYPE_ZIP"
+}

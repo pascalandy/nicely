@@ -1,0 +1,126 @@
+# Intake record for clamav 1.5.5.
+# Facts come from clamscan --help, its manual, and isolated experiments on throwaway files.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package clamav ships the executable clamscan, which scans files inside its own process. freshclam downloads the official database, clamsubmit sends a file to a third party, and clamd, clamdscan, clamonacc, and clamav-milter need a daemon. They are other tools under the progress record rule, and the request leaves them out. No account, key, or payment."
+source = "sources/clamscan-manual.txt and docs/tool-graph/graph.toml"
+revision = "1.5.5"
+read = "NAME, DESCRIPTION, and the install commands"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 no virus found, 1 virus found, 2 some error occurred."
+source = "sources/clamscan-manual.txt"
+revision = "1.5.5"
+read = "RETURN CODES"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: clamscan prints one text line per file and quotes no name, so a newline or ': ' in a name makes the line ambiguous. The client gives clamscan numbered links in a private folder through --file-list, and maps each line back to its path."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the run on 'odd: name FOUND.txt' and the run with rel.list"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: with an infected file in the list, clamscan exits 1 although another file is missing or unreadable. The client needs one result line per file, and a file without one fails."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the runs with rel.list and list2.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a file over --max-filesize reads OK with exit 0, although clamscan did not scan it. With --alert-exceeds-max it reads Heuristics.Limits.Exceeded instead. The client always passes that flag, and reports such a file as not scanned."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the runs with --max-filesize=5"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: --recursive leaves out folders deeper than 15 levels without a word. The client walks the folders itself and names each file, so --recursive never reaches clamscan. Without --recursive, clamscan scans only the direct files of a folder, and it skips symbolic links inside a folder. The client does the same and counts what it skips."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the runs on tree and deep"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a database without a usable signature, such as one with only comments or an unknown extension, gives OK with exit 0. A YARA file with an error loads in part. The client refuses these databases, and one with zero known viruses."
+source = "sources/clamscan-database-experiments.txt"
+revision = "1.5.5"
+read = "the runs with cmt.hsb, db.unknown, bad.yar, and mix"
+
+[[facts]]
+kind = "sourced"
+statement = "Database errors on stderr with exit 2: Malformed database, Broken or not a CVD file, No supported database files found, and Can't get file status. Without --database, the last two mean that the official database is not installed."
+source = "sources/clamscan-database-experiments.txt"
+revision = "1.5.5"
+read = "the runs with broken.hsb, fake.cvd, empty, absentdb, and no database"
+
+[[facts]]
+kind = "sourced"
+statement = "Certificates: clamscan opens its certificate folder for each database, even an unsigned one, and stops without it. The client passes an empty private folder for a given database without a signed file (.cvd, .cld, .cud), and otherwise leaves the installed folder or CVD_CERTS_DIR in place. A missing folder then gives its own code."
+source = "sources/clamscan-database-experiments.txt"
+revision = "1.5.5"
+read = "the run with --cvdcertsdir=nocerts"
+
+[[facts]]
+kind = "sourced"
+statement = "Metadata: --gen-json writes metadata.json in the temporary folder only with --leave-temps, never on stdout. The client reads it from a private folder and removes that folder. The nested FilePath values name temporary files, so the client drops them."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the --gen-json run"
+
+[[facts]]
+kind = "sourced"
+statement = "Copy: --copy=DIRECTORY copies an infected file into a folder under the name of its real path, with a number when the name is taken. The client gives a private folder, compares the copy with the source, and publishes it at the path of the caller."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the --copy run"
+
+[[facts]]
+kind = "sourced"
+statement = "Size limit: clamscan scans no file over 2147483647 bytes. By default it scans files up to 100 MB, and up to 400 MB of extracted content per file. --max-bytes sets the first limit, and four times its value as the second."
+source = "sources/clamscan-manual.txt and sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "--max-filesize, --max-scansize, and the run with 3000000000"
+
+[[facts]]
+kind = "sourced"
+statement = "libclamav warns when the official database is older than 7 days. The client turns that line into a warning."
+source = "sources/clamscan-database-experiments.txt"
+revision = "1.5.5"
+read = "the strings of libclamav.so"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit: an encrypted or damaged archive reads OK, because clamscan cannot open its content. The skill says so."
+source = "sources/clamscan-experiments.txt"
+revision = "1.5.5"
+read = "the runs on enc.zip and cut.zip"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions: the request leaves out --remove and --move. --log writes the lines of stdout to a file, and - scans stdin with the result of a file scan, so both are duplicates. Help and version are upkeep."
+source = "sources/clamscan-help.txt and sources/clamscan-manual.txt"
+revision = "1.5.5"
+read = "the option list and EXAMPLES"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: these flags stay unexposed at their defaults. They are the switches of the detection engine (--scan-*, --alert-* except --alert-exceeds-max, --detect-*, --heuristic-*, --phishing-*, --bytecode*, --normalize, --nocerts, --official-db-only, --fips-limits, --fail-if-cvd-older-than), the other limits (--max-*, --pcre-*), the name filters and link rules (--include*, --exclude*, --cross-fs, --follow-*), the hash and type hints, --json-store-*, and the output and diagnostic switches (--verbose, --debug, --quiet, --bell, --statistics, --dumpcerts, --log-hash, --log-file-type, --disable-cache, --force-to-disk)."
+source = "sources/clamscan-help.txt"
+revision = "1.5.5"
+read = "the full --help output"
+
+[[facts]]
+kind = "inference"
+statement = "A scan with the installed official database follows the same path as a scan with a given one, apart from the certificate folder. No live run proves it, because the test machine has no official database and the request leaves freshclam out."
+
+[[experiments]]
+command = "clamscan --version"
+result = "exit 0; stdout: ClamAV 1.5.5. With an official database, a slash, its number, and its date follow the version"
+
+[[experiments]]
+command = "the scan, database, limit, copy, and metadata runs"
+result = "sources/clamscan-experiments.txt and sources/clamscan-database-experiments.txt hold each exit and message"

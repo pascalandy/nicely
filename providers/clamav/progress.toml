@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "d94a2b4526bf4dacd4dc1777cc5357f06a39bd4acc9916e47e48c582316f446b"
+
+[[jobs]]
+id = "scan"
+source = "clamscan"
+flags = []
+class = "command"
+wave = 1
+command = "clamav scan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "scan-all-matches"
+source = "clamscan"
+flags = ["--allmatch"]
+class = "command"
+wave = 1
+command = "clamav scan"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "scan-list"
+source = "clamscan"
+flags = ["--file-list"]
+class = "command"
+wave = 1
+command = "clamav scan-list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "inspect"
+source = "clamscan"
+flags = ["--gen-json"]
+class = "command"
+wave = 1
+command = "clamav inspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "copy"
+source = "clamscan"
+flags = ["--copy"]
+class = "command"
+wave = 1
+command = "clamav copy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "remove"
+source = "clamscan"
+flags = ["--remove"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+
+[[jobs]]
+id = "move"
+source = "clamscan"
+flags = ["--move"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+
+[[jobs]]
+id = "save-log"
+source = "clamscan"
+flags = ["--log"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "scan-stdin"
+source = "clamscan"
+flags = ["-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "clamscan"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "clamscan"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

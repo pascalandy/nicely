@@ -1,0 +1,125 @@
+Runs of clamscan 1.5.5 with faulty databases, as clamscan-experiments.txt describes.
+
+$ clamscan -d broken.hsb bad.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_loadhash: Problem parsing database at line 1
+stderr: LibClamAV Error: Can't load broken.hsb: Malformed database
+stderr: ERROR: Malformed database
+
+$ clamscan -d none.hsb bad.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_loadhash: Empty database file
+stderr: LibClamAV Error: Can't load none.hsb: Malformed database
+stderr: ERROR: Malformed database
+
+$ clamscan -d cmt.hsb bad.txt
+exit 0
+stdout: bad.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d db.unknown bad.txt
+exit 0
+stdout: bad.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 1
+stdout: Infected files: 0
+stderr: LibClamAV Warning: cli_load: unknown extension - skipping db.unknown
+
+$ clamscan -d bad.yar bad.txt
+exit 0
+stdout: bad.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 1
+stdout: Infected files: 0
+stderr: LibClamAV Error: yyerror(): bad.yar line 1 undefined string "$b"
+stderr: LibClamAV Warning: cli_loadyara: failed to parse or load 1 yara rules from file bad.yar, successfully loaded 0 rules.
+stderr: LibClamAV Warning: cli_loadyara: empty database file
+
+$ clamscan -d mix ok.txt
+exit 0
+stdout: ok.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+stderr: LibClamAV Error: yyerror(): mix/bad.yar line 1 undefined string "$b"
+stderr: LibClamAV Warning: cli_loadyara: failed to parse or load 1 yara rules from file mix/bad.yar, successfully loaded 0 rules.
+stderr: LibClamAV Warning: cli_loadyara: empty database file
+
+$ clamscan -d mix2 ok.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_loadhash: Problem parsing database at line 1
+stderr: LibClamAV Error: Can't load mix2/broken.hsb: Malformed database
+stderr: LibClamAV Error: cli_loaddbdir: error loading database mix2/broken.hsb
+stderr: ERROR: Malformed database
+
+$ clamscan -d mix3 ok.txt
+exit 0
+stdout: ok.txt: OK
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 1
+stdout: Scanned files: 1
+stdout: Infected files: 0
+
+$ clamscan -d empty bad.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_loaddbdir: No supported database files found in empty
+stderr: ERROR: Can't open file or directory
+
+$ clamscan -d absentdb bad.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cl_load: No such file or directory: absentdb
+stderr: ERROR: Can't get file status
+
+$ clamscan bad.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_loaddbdir: No supported database files found in /var/lib/clamav
+stderr: ERROR: Can't open file or directory
+
+$ clamscan -d fake.cvd ok.txt
+exit 2
+stdout: ----------- SCAN SUMMARY -----------
+stdout: Known viruses: 0
+stdout: Scanned files: 0
+stdout: Infected files: 0
+stderr: LibClamAV Error: cli_cvdparse: Not a CVD file
+stderr: LibClamAV Error: cli_loaddbdir: error parsing header of fake.cvd
+stderr: LibClamAV Error: cli_cvdload: Can't open CVD file fake.cvd: Can't verify: Failed to parse CVD: Error parsing CVD file: File is smaller than 512-byte CVD header
+stderr: LibClamAV Error: Can't load fake.cvd: Broken or not a CVD file
+stderr: ERROR: Broken or not a CVD file
+
+$ clamscan --cvdcertsdir=nocerts -d a.hsb bad.txt
+ERROR: ClamAV CA certificates directory is missing: nocerts - It should have been provided as a part of installation.
+exit 2
+
+$ strings of libclamav.so on an old database
+***  The virus database is older than 7 days!  ***

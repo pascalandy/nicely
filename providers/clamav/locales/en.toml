@@ -1,0 +1,213 @@
+# English catalog for ncly clamav.
+
+["clamav.summary"]
+description = "One-line summary of the provider"
+other = "Scan local files for viruses and malware"
+
+["clamav.command.scan"]
+description = "Summary of clamav scan"
+other = "Scan files and folders, and name the malware that each infected file matches"
+
+["clamav.command.scan_list"]
+description = "Summary of clamav scan-list"
+other = "Scan each file and folder that a text list names"
+
+["clamav.command.inspect"]
+description = "Summary of clamav inspect"
+other = "Show the type, hash, contents, and matches of one file"
+
+["clamav.command.copy"]
+description = "Summary of clamav copy"
+other = "Save a copy of a file when it is infected"
+
+["clamav.arg.inputs"]
+description = "Summary of the files argument of a scan"
+other = "Paths of local files or folders"
+
+["clamav.arg.list"]
+description = "Summary of the list argument"
+other = "Path of a text file with one path per line"
+
+["clamav.arg.input"]
+description = "Summary of the file argument"
+other = "Path of a local file"
+
+["clamav.arg.output"]
+description = "Summary of the output argument"
+other = "Path for the new or replaced copy"
+
+["clamav.flag.database"]
+description = "Summary of --database"
+other = "Signature file or folder to use instead of the installed official database"
+
+["clamav.flag.recursive"]
+description = "Summary of --recursive"
+other = "Scan the subfolders of each folder too"
+
+["clamav.flag.infected"]
+description = "Summary of --infected"
+other = "List only infected files and files that were not scanned"
+
+["clamav.flag.all_matches"]
+description = "Summary of --all-matches"
+other = "Name every signature that matches, not only the first"
+
+["clamav.flag.max_bytes"]
+description = "Summary of --max-bytes"
+other = "Largest file to scan, from 1 to 2147483647 bytes. Extracted content can take four times as much"
+
+["clamav.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["clamav.text.clean"]
+description = "Human output for a clean file"
+other = "{{.Path}}: clean"
+
+["clamav.text.infected"]
+description = "Human output for an infected file"
+other = "{{.Path}}: infected, {{.Matches}}"
+
+["clamav.text.failed"]
+description = "Human output for a file that was not scanned"
+other = "{{.Path}}: not scanned. {{.Reason}}"
+
+["clamav.text.summary"]
+description = "Human output with the totals of a scan"
+other = "Files: {{.Files}}. Clean: {{.Clean}}. Infected: {{.Infected}}. Not scanned: {{.Failed}}. Skipped: {{.Skipped}}."
+
+["clamav.text.inspected"]
+description = "Human output for the inspection of a clean file"
+other = "{{.Path}}: clean, {{.Type}}, {{.Size}}, contained files: {{.Contents}}, SHA-256 {{.SHA256}}"
+
+["clamav.text.inspected_infected"]
+description = "Human output for the inspection of an infected file"
+other = "{{.Path}}: infected, {{.Matches}}, {{.Type}}, {{.Size}}, contained files: {{.Contents}}, SHA-256 {{.SHA256}}"
+
+["clamav.text.copied"]
+description = "Human output after a copy"
+other = "Copied the infected file {{.Input}} to {{.Output}} ({{.Size}}, {{.Matches}})."
+
+["clamav.text.copy_planned"]
+description = "Human output of a copy dry run"
+other = "Planned copy of the infected file {{.Input}} to {{.Output}} ({{.Size}}, {{.Matches}})."
+
+["clamav.error.database_missing"]
+description = "Error when no official database is installed"
+other = "No virus database is installed."
+
+["clamav.hint.database_missing"]
+description = "Hint when no official database is installed"
+other = "Ask the user to download the official database with freshclam, or pass a signature file with --database."
+
+["clamav.error.certificates_missing"]
+description = "Error for a missing certificate folder"
+other = "The certificates that verify the virus database are missing."
+
+["clamav.hint.certificates_missing"]
+description = "Hint for a missing certificate folder"
+other = "Install clamav again to restore its certificates folder."
+
+["clamav.error.invalid_database"]
+description = "Error for a database that does not load in full"
+other = "The virus database {{.Path}} is damaged, incomplete, or holds no usable signature."
+
+["clamav.hint.invalid_database"]
+description = "Hint for a database that does not load in full"
+other = "Correct or replace the signature file. Its extension must match its format, such as .hsb, .ndb, or .yar."
+
+["clamav.error.file_not_found"]
+description = "Error for a missing file"
+other = "File not found: {{.Path}}."
+
+["clamav.hint.file_not_found"]
+description = "Hint for a missing file"
+other = "Check the path, and pass an existing file or folder."
+
+["clamav.error.permission_denied"]
+description = "Error for a path without access"
+other = "Permission denied for {{.Path}}."
+
+["clamav.hint.permission_denied"]
+description = "Hint for a path without access"
+other = "Check the permissions of the file and its folder."
+
+["clamav.error.no_files"]
+description = "Error when nothing is left to scan"
+other = "No file to scan in {{.Path}}."
+
+["clamav.hint.no_files"]
+description = "Hint when nothing is left to scan"
+other = "Pass a folder or a list with files. Add --recursive for the files of subfolders. Pass a symbolic link by its own path."
+
+["clamav.error.scan_limit"]
+description = "Error for a file over a limit of the scan"
+other = "{{.Path}} is over a limit of size, time, or depth, and was not scanned in full."
+
+["clamav.hint.scan_limit"]
+description = "Hint for a file over a limit of the scan"
+other = "Raise the size limit with --max-bytes, or extract the file and scan its parts."
+
+["clamav.error.not_infected"]
+description = "Error when the file to copy is clean"
+other = "{{.Path}} is not infected, so there is nothing to copy."
+
+["clamav.hint.not_infected"]
+description = "Hint when the file to copy is clean"
+other = "Pass an infected file, or another database with --database."
+
+["clamav.error.output_conflict"]
+description = "Error when another writer changed the output"
+other = "The output {{.Path}} changed during the write."
+
+["clamav.hint.output_conflict"]
+description = "Hint for a changed output"
+other = "Inspect the file, and run the command again when no other program writes it."
+
+["clamav.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid arguments: {{.Detail}}."
+
+["clamav.hint.input"]
+description = "Hint for an invalid input path"
+other = "Pass the path of a regular local file with content."
+
+["clamav.hint.list"]
+description = "Hint for an invalid list path"
+other = "Pass the path of a text file with one path per line."
+
+["clamav.hint.database"]
+description = "Hint for an invalid database path"
+other = "Pass a signature file, or a folder of signature files."
+
+["clamav.hint.output"]
+description = "Hint for an invalid output path"
+other = "Pass a file path distinct from the input, in an existing folder."
+
+["clamav.hint.max_bytes"]
+description = "Hint for an invalid size limit"
+other = "Pass a whole number of bytes from 1 to 2147483647."
+
+["clamav.error.incomplete"]
+description = "Error when some files were not scanned"
+other = "{{.Failed}} of {{.Files}} files were not scanned."
+
+["clamav.hint.incomplete"]
+description = "Hint when some files were not scanned"
+other = "Read the error of each result, fix its cause, and scan those files again."
+
+["clamav.error.runtime"]
+description = "Error for an unexpected failure of clamscan"
+other = "clamscan failed to scan the file."
+
+["clamav.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the file, the free disk space and memory, and the clamav install with ncly doctor clamav."
+
+["clamav.warning.database_old"]
+description = "Warning for an old official database"
+other = "The virus database is older than 7 days, so new malware can go unnoticed."
+
+["clamav.hint.database_old"]
+description = "Hint for an old official database"
+other = "Ask the user to update the official database with freshclam."

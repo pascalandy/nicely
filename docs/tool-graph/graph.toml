@@ -3099,7 +3099,8 @@ kind = "cli"
 executable = "clamscan"
 collections = ["security"]
 evidence = "brew 23,181 (#596)"
-status = "candidate"
+status = "distilled"
+provider = "clamav"
 access = "open"
 
 [tool.clamav.install.macos]

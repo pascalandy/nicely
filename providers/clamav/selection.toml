@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "0515276f81fc36283ce7c603886b4d2b4531b04f7a420171ef81f1dd1d6abfb5"
+request = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+
+[[waves]]
+id = 1
+chosen = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+selected = ["scan", "scan-all-matches", "scan-list", "inspect", "copy"]
