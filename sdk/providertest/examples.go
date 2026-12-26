@@ -89,7 +89,7 @@ func (c *Coverage) RunExamples(t *testing.T, fixture string, params testscript.P
 			}
 		}
 		if len(params.Files) != 0 {
-			testscript.Run(t, params)
+			runScripts(t, params)
 		}
 	})
 }

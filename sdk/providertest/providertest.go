@@ -50,6 +50,7 @@ package providertest
 
 import (
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -94,12 +95,41 @@ func Run(t *testing.T, e provider.Provider) {
 	if err := k.checkInstallLifecycle(t.TempDir()); err != nil {
 		t.Fatal(err)
 	}
-	testscript.Run(t, testscript.Params{
+	runScripts(t, testscript.Params{
 		Dir:                filepath.Join(k.root, "testdata", "script"),
 		RequireUniqueNames: true,
 		Setup:              k.setup,
 		Cmds:               k.commands(),
 	})
+}
+
+// runScripts runs the scenarios in a root of its own and deletes it when they
+// end. testscript leaves its root behind when -run selects some scenarios. A
+// caller that names a WorkdirRoot keeps it.
+func runScripts(t *testing.T, params testscript.Params) {
+	t.Helper()
+	if params.WorkdirRoot != "" {
+		testscript.Run(t, params)
+		return
+	}
+	root, err := os.MkdirTemp(os.Getenv("GOTMPDIR"), "go-test-script")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		// A scenario that failed can leave a folder locked. The walk calls back before it reads a folder.
+		_ = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+			if err == nil && entry.IsDir() {
+				_ = os.Chmod(path, 0o700)
+			}
+			return nil
+		})
+		if err := os.RemoveAll(root); err != nil {
+			t.Error(err)
+		}
+	})
+	params.WorkdirRoot = root
+	testscript.Run(t, params)
 }
 
 // kit is what Run knows of one provider repository.
