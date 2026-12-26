@@ -39,7 +39,7 @@ func files(t *testing.T) string {
 		t.Fatal(err)
 	}
 	for name, text := range map[string]string{
-		"a.pdf": "x", "b.pdf": "x", "-c.pdf": "x", "real/d.pdf": "x", "a\nb.pdf": "x",
+		"a.pdf": "x", "b.pdf": "x", "-c.pdf": "x", "real/d.pdf": "x", "docs/s.pdf": "%PDF-1.4\n%%EOF\n", "nul": "a\x00b\n", "a\nb.pdf": "x",
 		"list": "five\ngamma\n", "accent": "é.\n", "blank": "five\n\n", "crlf": "five\r\n", "empty": "", "large": strings.Repeat("a", 1<<20+1),
 	} {
 		if err := os.WriteFile(name, []byte(text), 0o600); err != nil {

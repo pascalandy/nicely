@@ -14,7 +14,13 @@
     "mixed/bad.pdf": "bm90IGEgcGRmCg==",
     "mixed/scan.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDMxID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTkgMDAwMDAgbiAKMDAwMDAwMDExNiAwMDAwMCBuIAowMDAwMDAwMjEzIDAwMDAwIG4gCjAwMDAwMDAzMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo0MjAKJSVFT0YK",
     "list.txt": "Zml2ZQpnYW1tYQo=",
-    "blank.txt": "Zml2ZQoK"
+    "blank.txt": "Zml2ZQoK",
+    "cross.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKC0tKSBUaiBUKiAgICAgICAgICAgIAooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "separator.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1AgKEFcMDM3KSA+PiAxIDw8IC9TIC9EID4+XSA+PiA+PgplbmRvYmoKMiAwIG9iago8PCAvVHlwZSAvUGFnZXMgL0tpZHMgWzQgMCBSIDYgMCBSXSAvQ291bnQgMiA+PgplbmRvYmoKMyAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL0xlbmd0aCA4MCA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooYWxwaGE6IHgteSkgVGogVCoKKG1pZCkgVGogVCoKKGVuZCBhbHBoYSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDcgMCBSID4+CmVuZG9iago3IDAgb2JqCjw8IC9MZW5ndGggMTIzID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCigtLSkgVGogVCoKKGFscGhhIHR3bykgVGogVCoKKGwzKSBUaiBUKgoobDQpIFRqIFQqCihsNSkgVGogVCoKKGw2KSBUaiBUKgooYWxwaGEgbGFzdCkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDExNyAwMDAwMCBuIAowMDAwMDAwMTgwIDAwMDAwIG4gCjAwMDAwMDAyNzcgMDAwMDAgbiAKMDAwMDAwMDQwMyAwMDAwMCBuIAowMDAwMDAwNTMzIDAwMDAwIG4gCjAwMDAwMDA2NTkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo4MzMKJSVFT0YK",
+    "cut.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDMxID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTkgMDAwMDAgbiAKMDAwMDAwMDExNiAwMDAwMCBuIAowMDAwMDAwMjEzIDAwMDAwIG4gCjAwMDAwMDAzMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo0MjAK"
+  },
+  "Limits": {
+    "RunSeconds": 600
   },
   "Cases": [
     {
@@ -500,6 +506,101 @@
           }
         },
         {
+          "Job": "search",
+          "ID": "search-dashes-line",
+          "Args": [
+            "search",
+            "one.--",
+            "cross.pdf",
+            "--after",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "context_lines": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-page-start",
+          "Args": [
+            "search",
+            "^one",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-past-the-end",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pages",
+            "9",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0,
+              "files_without_text": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-cut",
+          "Args": [
+            "search",
+            "alpha",
+            "cut.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-no-pages",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pages=",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-no-pattern-file",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pattern-file=",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
           "Job": "matches",
           "ID": "matches",
           "Args": [
@@ -548,6 +649,23 @@
               "count": 3,
               "pages_matched": 2,
               "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "pages",
+          "ID": "pages-separator-label",
+          "Args": [
+            "pages",
+            "alpha",
+            "separator.pdf",
+            "--page-labels",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4,
+              "pages_matched": 2
             }
           }
         },
@@ -657,6 +775,21 @@
             "zeta",
             "two.pdf",
             "bad.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-refuses-damaged-before-match",
+          "Args": [
+            "check",
+            "alpha",
+            "bad.pdf",
+            "two.pdf",
             "--json"
           ],
           "Expected": {

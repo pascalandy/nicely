@@ -1,6 +1,9 @@
 package client
 
 import (
+	"bytes"
+	"io"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -84,7 +87,7 @@ func number(text string) (int, bool) {
 func (r Request) parse(out string) (Result, error) {
 	var res Result
 	var err error
-	switch r.Verb {
+	switch r.verb {
 	case "search", "matches":
 		res.Lines, err = r.parseLines(out)
 		sort.SliceStable(res.Lines, func(i, j int) bool { return r.Recursive && res.Lines[i].File < res.Lines[j].File })
@@ -96,6 +99,9 @@ func (r Request) parse(out string) (Result, error) {
 		sort.SliceStable(res.Counts, func(i, j int) bool { return r.Recursive && res.Counts[i].File < res.Counts[j].File })
 	case "pages":
 		err = r.records(out, func(file, place string, count int) bool {
+			if count == 0 {
+				return false
+			}
 			entry := PageCount{File: file, Label: place, Count: count}
 			if !r.Labels {
 				page, ok := number(place)
@@ -169,7 +175,7 @@ func (r Request) parseLines(out string) ([]Line, error) {
 func (r Request) place(rest string) (Line, bool) {
 	if r.Labels {
 		label, text, found := strings.Cut(rest, separator)
-		return Line{Label: label, Text: text}, found
+		return Line{Label: label, Text: text}, found && !strings.Contains(text, separator)
 	}
 	end := strings.IndexAny(rest, separator+"-")
 	if end < 0 {
@@ -190,10 +196,13 @@ func (r Request) records(out string, add func(file, place string, count int) boo
 			return errShape
 		}
 		place, digits := "", line
-		if r.Verb == "pages" {
-			if place, digits, ok = strings.Cut(line, separator); !ok {
+		if r.verb == "pages" {
+			// A label can hold the separator, and a count never does.
+			end := strings.LastIndex(line, separator)
+			if end < 0 {
 				return errShape
 			}
+			place, digits = line[:end], line[end+len(separator):]
 		}
 		count, valid := number(digits)
 		if !valid || !add(file, place, count) {
@@ -229,8 +238,33 @@ func (r Request) problems(stderr string) ([]Problem, error) {
 		if !ok || problem.Kind == "unreadable_page" && problem.Page == 0 {
 			return nil, errShape
 		}
+		if problem.Kind == "no_text" && !hasEnd(file) {
+			problem.Kind = "unreadable"
+		}
+		// A file that the caller named must open. In a folder, the search goes on without it.
+		if named := r.original(name); named != "" && problem.Kind == "unreadable" {
+			return nil, &DocumentError{named}
+		}
 		problem.File = file
 		list = append(list, problem)
 	}
 	return list, nil
+}
+
+// tail is the part at the end of a PDF that holds its end mark.
+const tail = 1024
+
+// hasEnd reports a PDF with its end mark. A cut linearized file opens without a page, so pdfgrep calls it a file without text.
+func hasEnd(path string) bool {
+	file, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = file.Close() }()
+	info, err := file.Stat()
+	if err != nil {
+		return false
+	}
+	data, err := io.ReadAll(io.NewSectionReader(file, max(0, info.Size()-tail), tail))
+	return err == nil && bytes.Contains(data, []byte("%%EOF"))
 }
