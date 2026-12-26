@@ -1,0 +1,181 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "d10b26ed7d32e4f9e505623697ca7ec3f0cba50a06f603b203251482c9253de4"
+
+[[jobs]]
+id = "stdout-json"
+source = "glances"
+flags = ["--stdout-json"]
+class = "command"
+wave = 1
+command = "glances read"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "stdout-csv"
+source = "glances"
+flags = ["--stdout-csv"]
+class = "command"
+wave = 1
+command = "glances sample"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "fetch"
+source = "glances"
+flags = ["--fetch"]
+class = "command"
+wave = 1
+command = "glances summary"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "modules-list"
+source = "glances"
+flags = ["--modules-list"]
+class = "command"
+wave = 1
+command = "glances modules"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export-csv"
+source = "glances"
+flags = ["--quiet", "--export", "csv"]
+class = "command"
+wave = 1
+command = "glances export-csv"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export-json"
+source = "glances"
+flags = ["--quiet", "--export", "json"]
+class = "command"
+wave = 1
+command = "glances export-json"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "export-graph"
+source = "glances"
+flags = ["--quiet", "--export", "graph"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "export-duckdb"
+source = "glances"
+flags = ["--quiet", "--export", "duckdb"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "stdout-text"
+source = "glances"
+flags = ["--stdout"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "terminal-interface"
+source = "glances"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "set-password"
+source = "glances"
+flags = ["--set-password"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "client"
+source = "glances"
+flags = ["--client"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "browser"
+source = "glances"
+flags = ["--browser"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "server"
+source = "glances"
+flags = ["--server"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "enable-mcp"
+source = "glances"
+flags = ["--server", "--enable-mcp"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "export-services"
+source = "glances"
+flags = ["--export"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "issue"
+source = "glances"
+flags = ["--issue"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "memory-leak"
+source = "glances"
+flags = ["--memory-leak"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "api-restful-doc"
+source = "glances"
+flags = ["--api-restful-doc"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "print-completion"
+source = "glances"
+flags = ["--print-completion"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "glances"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "glances"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

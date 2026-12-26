@@ -1,0 +1,229 @@
+format_version = 1
+contract_version = 1
+domain = "glances"
+
+[programs.glances]
+version = "5.0.0"
+install = { brew = ["brew", "install", "glances"], pacman = ["sudo", "pacman", "-S", "glances"] }
+
+[[errors]]
+code = "GLANCES_PATH_NOT_FOUND"
+exit = 2
+commands = ["glances summary", "glances export-csv", "glances export-json"]
+
+[[errors]]
+code = "GLANCES_PERMISSION_DENIED"
+exit = 2
+commands = ["glances summary", "glances export-csv", "glances export-json"]
+
+[[errors]]
+code = "GLANCES_INVALID_TEMPLATE"
+exit = 2
+commands = ["glances summary"]
+
+[[errors]]
+code = "GLANCES_STAT_NOT_FOUND"
+exit = 2
+commands = ["glances sample"]
+
+[[errors]]
+code = "GLANCES_NO_DATA"
+exit = 1
+modes = ["run"]
+commands = ["glances sample", "glances export-csv", "glances export-json"]
+
+[[errors]]
+code = "GLANCES_COLUMNS_CHANGED"
+exit = 1
+modes = ["run"]
+commands = ["glances export-csv"]
+
+[[errors]]
+code = "GLANCES_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+commands = ["glances export-csv", "glances export-json"]
+
+[[commands]]
+path = "glances"
+summary = "glances.summary"
+examples = ["ncly glances read cpu mem load", "ncly glances summary", "ncly glances export-csv stats.csv --plugin cpu --dry-run"]
+
+[[commands]]
+path = "glances read"
+summary = "glances.command.read"
+examples = ["ncly glances read cpu mem load", "ncly glances read processlist --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["glances"] }
+args = [{ name = "plugins", required = true, variadic = true, values = ["connections", "containers", "core", "cpu", "diskio", "fs", "gpu", "ip", "irq", "load", "mem", "memswap", "mpp", "network", "now", "npu", "percpu", "processcount", "processlist", "programlist", "psutilversion", "quicklook", "raid", "sensors", "smart", "system", "uptime", "version", "vms", "wifi"], summary = "glances.arg.plugins" }]
+flags = [
+  { name = "interval", value = "seconds", type = "integer", default = 2, summary = "glances.flag.interval" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["plugins", "plugin_count", "stats", "interval_seconds", "without_data", "without_data_count", "failed", "complete"]
+
+[commands.result.schema.properties]
+plugins = { type = "array", items = { type = "string" } }
+plugin_count = { type = "integer", minimum = 0 }
+stats = { type = "object" }
+interval_seconds = { type = "integer", minimum = 0 }
+without_data = { type = "array", items = { type = "string" } }
+without_data_count = { type = "integer", minimum = 0 }
+failed = { type = "array", items = { type = "string" } }
+complete = { type = "boolean" }
+
+[[commands]]
+path = "glances sample"
+summary = "glances.command.sample"
+examples = ["ncly glances sample cpu.total mem.percent", "ncly glances sample load network --samples 5 --interval 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["glances"] }
+args = [{ name = "stats", required = true, variadic = true, summary = "glances.arg.stats" }]
+flags = [
+  { name = "samples", value = "count", type = "integer", default = 1, summary = "glances.flag.samples" },
+  { name = "interval", value = "seconds", type = "integer", default = 2, summary = "glances.flag.interval" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "column_count", "rows", "row_count", "interval_seconds", "without_data", "without_data_count"]
+
+[commands.result.schema.properties]
+columns = { type = "array", items = { type = "string" } }
+column_count = { type = "integer", minimum = 0 }
+rows = { type = "array", items = { type = "array", items = { type = "string" } } }
+row_count = { type = "integer", minimum = 0 }
+interval_seconds = { type = "integer", minimum = 0 }
+without_data = { type = "array", items = { type = "string" } }
+without_data_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "glances summary"
+summary = "glances.command.summary"
+examples = ["ncly glances summary", "ncly glances summary --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["glances"] }
+flags = [{ name = "template", value = "file", summary = "glances.flag.template" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "line_count", "default_template"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+line_count = { type = "integer", minimum = 0 }
+default_template = { type = "boolean" }
+
+[[commands]]
+path = "glances modules"
+summary = "glances.command.modules"
+examples = ["ncly glances modules", "ncly glances modules --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["glances"] }
+
+[commands.result.schema]
+type = "object"
+required = ["plugins", "plugin_count", "exporters", "exporter_count"]
+
+[commands.result.schema.properties]
+plugins = { type = "array", items = { type = "object", required = ["name", "read", "sample", "export_csv", "export_json"], properties = { name = { type = "string" }, read = { type = "boolean" }, sample = { type = "boolean" }, export_csv = { type = "boolean" }, export_json = { type = "boolean" } } } }
+plugin_count = { type = "integer", minimum = 0 }
+exporters = { type = "array", items = { type = "string" } }
+exporter_count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "glances export-csv"
+summary = "glances.command.export_csv"
+examples = ["ncly glances export-csv stats.csv --plugin cpu --plugin mem --dry-run", "ncly glances export-csv stats.csv --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["glances"] }
+args = [{ name = "output", required = true, summary = "glances.arg.output" }]
+flags = [
+  { name = "plugin", value = "name", variadic = true, values = ["connections", "containers", "core", "cpu", "diskio", "fs", "gpu", "ip", "irq", "load", "mem", "memswap", "mpp", "network", "now", "npu", "percpu", "processcount", "raid", "sensors", "smart", "system", "uptime", "vms", "wifi"], summary = "glances.flag.plugin" },
+  { name = "cycles", value = "count", type = "integer", default = 4, summary = "glances.flag.cycles_csv" },
+  { name = "interval", value = "seconds", type = "integer", default = 2, summary = "glances.flag.interval" },
+  { name = "force", summary = "glances.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "plugins", "interval_seconds", "cycles", "bytes_written", "without_data", "without_data_count", "row_count", "column_count", "uneven_rows"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+plugins = { type = "array", items = { type = "string" } }
+interval_seconds = { type = "integer", minimum = 0 }
+cycles = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+without_data = { type = "array", items = { type = "string" } }
+without_data_count = { type = "integer", minimum = 0 }
+row_count = { type = "integer", minimum = 0 }
+column_count = { type = "integer", minimum = 0 }
+uneven_rows = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "plugins", "interval_seconds", "cycles", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+plugins = { type = "array", items = { type = "string" } }
+interval_seconds = { type = "integer", minimum = 0 }
+cycles = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "glances export-json"
+summary = "glances.command.export_json"
+examples = ["ncly glances export-json stats.json --plugin cpu --plugin mem --dry-run", "ncly glances export-json stats.json --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["glances"] }
+args = [{ name = "output", required = true, summary = "glances.arg.output" }]
+flags = [
+  { name = "plugin", value = "name", variadic = true, values = ["connections", "containers", "core", "cpu", "diskio", "fs", "gpu", "ip", "irq", "load", "mem", "memswap", "mpp", "network", "now", "npu", "percpu", "processcount", "processlist", "programlist", "raid", "sensors", "smart", "system", "uptime", "vms", "wifi"], summary = "glances.flag.plugin" },
+  { name = "cycles", value = "count", type = "integer", default = 4, summary = "glances.flag.cycles_json" },
+  { name = "interval", value = "seconds", type = "integer", default = 2, summary = "glances.flag.interval" },
+  { name = "force", summary = "glances.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "plugins", "interval_seconds", "cycles", "bytes_written", "without_data", "without_data_count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+plugins = { type = "array", items = { type = "string" } }
+interval_seconds = { type = "integer", minimum = 0 }
+cycles = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 0 }
+without_data = { type = "array", items = { type = "string" } }
+without_data_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "plugins", "interval_seconds", "cycles", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+plugins = { type = "array", items = { type = "string" } }
+interval_seconds = { type = "integer", minimum = 0 }
+cycles = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

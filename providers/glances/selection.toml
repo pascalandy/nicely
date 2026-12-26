@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "e350c61ac9059483121d822ad2d5c569e152cd5806cc3facbbebfd76adc48afb"
+request = "all local jobs, without --server, --webserver, --enable-mcp, --client, --browser and the exporters that need a server (only csv and json stay)"
+
+[[waves]]
+id = 1
+chosen = "all local jobs, without --server, --webserver, --enable-mcp, --client, --browser and the exporters that need a server (only csv and json stay)"
+selected = ["stdout-json", "stdout-csv", "fetch", "modules-list", "export-csv", "export-json"]

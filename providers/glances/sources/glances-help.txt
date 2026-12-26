@@ -1,0 +1,170 @@
+usage: glances [-h] [--print-completion {bash,zsh,tcsh,fish,powershell}] [-C <path>] [-B <addr>]
+               [-p <n>] [--api-doc | --no-api-doc] [-d] [-s] [-c <server>] [-u <name>]
+               [--password] [--browser] [--disable-autodiscover] [--disable-webui] [--enable-mcp]
+               [--mcp-path <path>] [--export <a,b>] [--export-csv-file <path>]
+               [--export-csv-overwrite] [--export-json-file <path>] [--export-graph-path <folder>]
+               [--export-process-filter EXPORT_PROCESS_FILTER] [--disable-plugin <a,b>]
+               [--enable-plugin <a,b>] [-q] [-1] [-4] [-6] [-t <sec>] [--strftime <format>]
+               [--diskio-iops] [--process-short-name] [--process-long-name] [-2] [-3] [-5]
+               [--disable-process] [--light] [--enable-irq] [-0] [--hide-kernel-threads]
+               [--diskio-show-ramfs] [--disable-bold] [--disable-bg] [--disable-separator]
+               [--stdout <plugin[.key].attr,...>] [--stdout-json <plugin,...>]
+               [--stdout-csv <plugin[.attr],...>] [--fetch] [--fetch-template <path>]
+               [--api-restful-doc] [--issue] [--memory-leak] [--stop-after <n>]
+               [--open-web-browser] [--modules-list]
+               [--sort-processes {cpu_percent,memory_percent,username,cpu_times,io_counters,name,cpu_num}]
+               [--programs] [--fahrenheit] [--hide-public-info] [-b] [--diskio-latency]
+               [--fs-free-space] [--disable-history] [--disable-unicode] [-f PROCESS_FILTER]
+               [--process-focus PROCESS_FOCUS] [--arrow-keys-sort] [--disable-cursor]
+               [--disable-config-exec] [--set-password] [-V]
+
+Glances - An eye on your system.
+
+options:
+  -h, --help            show this help message and exit
+  --print-completion {bash,zsh,tcsh,fish,powershell}
+                        print shell completion script
+  -C, --config <path>   Path to the glances.conf file to load (instead of the user and system
+                        ones).
+  -B, --bind <addr>     Bind address (overrides [outputs] bind_address; default 127.0.0.1).
+  -p, --port <n>        Listening port (overrides [outputs] port; default 61208). With --client:
+                        the server's port.
+  --api-doc, --no-api-doc
+                        Enable or disable Swagger /docs and ReDoc /redoc (overrides [outputs]
+                        api_doc).
+  -d, --debug           Enable debug-level logging.
+  -s, --server, -w, --webserver
+                        Run as a REST API server (FastAPI on bind_address:port) and serve the Web
+                        UI. Headless — no curses TUI. Without this flag, Glances runs in TUI mode
+                        and does not bind any TCP socket. Use --disable-webui for a headless REST-
+                        only deployment. -w/--webserver is the v4 spelling.
+  -c, --client <server>
+                        Show a remote Glances v5 server in the TUI: host, host:port or an
+                        http(s):// URL (default port: --port, else 61208).
+  -u, --username <name>
+                        With --client or --browser: the server's username (default: glances).
+  --password            With --client: prompt for the server's password (else [passwords] in
+                        glances.conf).
+  --browser             Browse the servers of [serverlist] in the TUI and open one as with
+                        --client. With --server: serve that list on /api/5/serverslist.
+  --disable-autodiscover
+                        Zeroconf off: a server does not announce itself, a browser lists
+                        [serverlist] only.
+  --disable-webui       Serve the REST API without the Web UI (requires --server).
+  --enable-mcp          Mount the MCP endpoint (at /mcp, see --mcp-path). Requires --server. Off
+                        by default.
+  --mcp-path <path>     Path the MCP endpoint is mounted at (default: /mcp). Requires --server.
+                        Config fallback: [outputs] mcp_path.
+  --export <a,b>        Enable export modules (comma-separated list, e.g. csv,influxdb2).
+  --export-csv-file <path>
+                        File path for the CSV exporter (default ./glances.csv).
+  --export-csv-overwrite
+                        Overwrite the CSV file instead of appending to it.
+  --export-json-file <path>
+                        File path for the JSON exporter (default ./glances.json).
+  --export-graph-path <folder>
+                        Folder for the graph exporter's SVG files (default: [graph] path, else
+                        ~/.local/share/glances/graphs).
+  --export-process-filter EXPORT_PROCESS_FILTER
+                        set the export process filter (comma-separated list of regular expression)
+  --disable-plugin, --disable-plugins, --disable <a,b>
+                        Disable plugin (comma-separated list or 'all'). If 'all' is used, then you
+                        need to configure --enable-plugin.
+  --enable-plugin, --enable-plugins, --enable <a,b>
+                        Enable plugin (comma-separated list).
+  -q, --quiet, --no-tui
+                        Disable the curses TUI. Kept for backwards compatibility — prefer --server
+                        (-s) for headless REST deployments. May be repurposed or removed in a
+                        future v5 phase.
+  -1, --percpu, --per-cpu
+                        Start TUI with the per-CPU view in quicklook.
+  -4, --full-quicklook  Start TUI with the full-width quicklook (hides cpu/mem/... top blocks).
+  -6, --meangpu         Show a single mean GPU summary instead of per-GPU lines.
+  -t, --time <sec>      Refresh rate in seconds (overrides [global] refresh; default 2).
+  --strftime <format>   strftime format for the current date (overrides [global] strftime_format).
+  --diskio-iops         Display disk I/O operations per second instead of byte rates. Toggle live
+                        with B.
+  --process-short-name  Show the short process name in the command column (default). Toggle live
+                        with /.
+  --process-long-name   Show the full command line in the command column. Toggle live with /.
+  -2, --disable-left-sidebar
+                        Start with the left sidebar hidden (network, disk I/O, FS, sensors...).
+                        Toggle with 2.
+  -3, --disable-quicklook
+                        Start with quicklook hidden. Toggle with 3.
+  -5, --disable-top     Start with the top menu hidden (quicklook, CPU, MEM, SWAP, LOAD). Toggle
+                        with 5.
+  --disable-process     Start with the process blocks hidden. Toggle with z. Use --disable-plugin
+                        processcount to stop collecting them.
+  --light, --enable-light
+                        Light mode: start with only the top menu (hides the left sidebar,
+                        processes, alerts, AMPs, containers and VMs).
+  --enable-irq          Enable the IRQ plugin (same as --enable-plugin irq).
+  -0, --disable-irix    Irix mode: show the load average as a percentage of the CPU cores. Toggle
+                        with 0.
+  --hide-kernel-threads
+                        Hide kernel threads in the process list (not available on Windows).
+  --diskio-show-ramfs   Show RAM disks (ram*) in the disk I/O plugin (hidden by default). Config:
+                        [diskio] show_ramfs.
+  --disable-bold        Disable bold text in the curses interface.
+  --disable-bg          Disable background colours in the curses interface. Config fallback:
+                        [outputs] disable_bg.
+  --disable-separator   Disable the separator lines in the curses interface. Config fallback:
+                        [outputs] separator.
+  --stdout <plugin[.key].attr,...>
+                        Print stats to stdout, one line per stat and refresh (e.g.
+                        cpu.user,mem.percent,network,all). No TUI.
+  --stdout-json <plugin,...>
+                        Print the selected plugins' stats to stdout as one JSON object per
+                        refresh. No TUI.
+  --stdout-csv <plugin[.attr],...>
+                        Print the selected stats to stdout as CSV: a header line, then one line
+                        per refresh. No TUI.
+  --fetch, --stdout-fetch
+                        Print a neofetch-like summary drawn with the TUI's blocks, then exit.
+  --fetch-template, --stdout-fetch-template <path>
+                        Jinja template for --fetch, rendered with `gl` (the Python API) and `ui`
+                        (TUI-styled blocks).
+  --api-restful-doc     Print the REST API documentation (RST, real responses from this machine),
+                        then exit.
+  --issue               Test every plugin and print a Markdown report to paste into a bug report,
+                        then exit.
+  --memory-leak         Test for memory leaks and exit: collect for --stop-after seconds (default
+                        60) to warm up, then as long again, and print the memory growth between
+                        the two.
+  --stop-after <n>      Stop after n refreshes (TUI, stdout and --quiet modes; under --quiet, n
+                        export cycles).
+  --open-web-browser    Open the Web UI in the default web browser at startup (requires --server).
+  --modules-list, --module-list
+                        Print the plugin and exporter lists and exit.
+  --sort-processes {cpu_percent,memory_percent,username,cpu_times,io_counters,name,cpu_num}
+                        Sort processes by: cpu_percent, memory_percent, username, cpu_times,
+                        io_counters, name, cpu_num
+  --programs, --program
+                        Accumulate processes by program
+  --fahrenheit          Display temperatures in Fahrenheit (default: Celsius).
+  --hide-public-info    Mask the last two octets of the public IP address in the TUI (a.b.c.d ->
+                        a.b.*.*).
+  -b, --byte            Display network rate in bytes per second (default: bits per second).
+  --diskio-latency      Display disk I/O latency (ms per read/write operation) instead of byte
+                        rates. Toggle live with L.
+  --fs-free-space       Display filesystem free space instead of used space (default: used).
+                        Config fallback: [fs] free_space.
+  --disable-history     disable the stats history (same as [global] history_size=0)
+  --disable-unicode     disable unicode characters in the curses interface
+  -f, --process-filter PROCESS_FILTER
+                        set the process filter pattern (regular expression); TUI mode only
+  --process-focus PROCESS_FOCUS
+                        set a process list to focus on (comma-separated list of Glances filters);
+                        TUI mode only. Config fallback: [processlist] focus.
+  --arrow-keys-sort     use the arrow keys to step the process sort, and SHIFT+arrows to scroll
+                        the command column (the default is the other way round)
+  --disable-cursor      disable the process-selection cursor (UP/DOWN) in the curses interface
+  --disable-config-exec
+                        Disable shell operator interpretation (&&, |, >) in the AMP and on-alert
+                        action commands read from glances.conf (recommended for system services).
+                        The commands themselves still run: this is not a sandbox, see
+                        docs/aoa/amps.rst.
+  --set-password        Generate a PBKDF2 password hash interactively and print it to stdout. Does
+                        NOT modify glances.conf.
+  -V, --version         show program's version number and exit

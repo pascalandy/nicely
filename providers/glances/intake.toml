@@ -1,0 +1,124 @@
+# Intake record for glances 5.0.0.
+# Facts come from the saved help and manual, the source of the release, and runs on throwaway files in a container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and installation: glances ships the executable glances. Arch Linux provides it via sudo pacman -S glances and macOS via brew install glances. The Arch package is 5.0.0.1, but the program shows 5.0.0, so 5.0.0 is the approved version. It needs no account, key, or payment."
+source = "sources/glances-help.txt and docs/tool-graph/graph.toml"
+revision = "glances 5.0.0"
+read = "glances --version, glances --help, and the install rows of the graph"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: glances has no subcommand. --stdout-json, --stdout-csv, --fetch, and --modules-list print and end, and --quiet with --export writes files. Without them it opens its terminal interface. --set-password asks for a password in a terminal. --issue, --memory-leak, --api-restful-doc, --print-completion, --help, and --version are upkeep."
+source = "sources/glances-help.txt and sources/glances-man.txt"
+revision = "glances 5.0.0"
+read = "the whole option list"
+
+[[facts]]
+kind = "sourced"
+statement = "Exclusions of the human: --client and --browser read another server. --server, --webserver, and --enable-mcp start one, and --enable-mcp works only with --server. The exporters cassandra, clickhouse, couchdb, elasticsearch, graphite, influxdb, influxdb2, influxdb3, kafka, mongodb, mqtt, nats, opentsdb, prometheus, rabbitmq, restful, riemann, statsd, timescaledb, and zeromq send to a service or serve one. influxdb2, restful, and statsd stop with exit 2 without the settings of that service."
+source = "sources/glances-help.txt and sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "these options, and one run of --client and of three exporters"
+
+[[facts]]
+kind = "sourced"
+statement = "Outside the request: the graph and duckdb exporters write local files and need no server, but the request keeps only csv and json. They stay in the inventory, unselected. graph also needs the Python library pygal, which the package lacks."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "--export graph and --export duckdb"
+
+[[facts]]
+kind = "sourced"
+statement = "Duplicate: --stdout prints the values of --stdout-json as Python text. Both read the same export of each plugin. The JSON form gives every item with its key, so the text form adds no result."
+source = "https://github.com/nicolargo/glances/blob/v5.0.0/glances/outputs/stdout.py"
+revision = "glances 5.0.0"
+read = "render_plain, render_json, and Stdout._exports"
+
+[[facts]]
+kind = "sourced"
+statement = "Configuration: glances reads one glances.conf of the user or the system, then each variable GLANCES_<SECTION>__<KEY>. Both can add commands to run, hosts to scan, and a web service that tells the public address. The client passes an empty file with --config and removes each GLANCES_ variable, LOG_CFG, and DOCKER_HOST. So no setting changes an answer, runs a command, or reaches the network. amps, cloud, folders, llm_reporter, and ports work only with such settings, so the provider does not offer them."
+source = "sources/glances-man.txt and https://github.com/nicolargo/glances/blob/v5.0.0/glances/config.py"
+revision = "glances 5.0.0"
+read = "--config, _overlay_env, and the ip, ports, cloud, and containers plugins"
+
+[[facts]]
+kind = "sourced"
+statement = "Log: each run writes a log in $XDG_CACHE_HOME/glances when that folder exists, and in ~/.local/share/glances otherwise. The client points XDG_CACHE_HOME to a private temporary folder and removes it after the run."
+source = "https://github.com/nicolargo/glances/blob/v5.0.0/glances/logger.py"
+revision = "glances 5.0.0"
+read = "_log_folder"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: glances exits 0 for an unknown plugin or statistic, for an export without a row, and for an export that fails after its start. It leaves out the unknown plugin and prints N/A for the unknown statistic. The client passes only plugins that it knows, reads each answer and each file in full, and refuses a statistic whose every value is N/A."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "--stdout-json nope, --stdout-csv cpu.nope, and --stop-after 2 with --export csv"
+
+[[facts]]
+kind = "sourced"
+statement = "First refresh: rates such as network traffic are null, and processlist and programlist are empty. So the client takes the second refresh for a snapshot. --stdout-csv fixes its columns on the first refresh, so it never shows a process. The CSV export starts a new file each time a column appears or goes, which processes do all the time. The provider offers processes only in a snapshot and in a JSON export."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "processlist with --stdout-json and --stdout-csv"
+
+[[facts]]
+kind = "sourced"
+statement = "Processes: the export of processlist and programlist is empty without --export-process-filter. The client passes the pattern .* when the caller asks for them. An invalid pattern gives an empty list with exit 0, so the provider does not expose the pattern."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "--export-process-filter with .* and with an open parenthesis"
+
+[[facts]]
+kind = "sourced"
+statement = "Exports: the CSV export adds to an existing file, and the JSON export empties it at the start. The CSV export writes nothing in its first cycles, until two cycles in a row hold the same plugins. When its columns change, it goes on in a second file named with -001. The client exports to a private folder, refuses a run that left a second file, checks the file, and only then publishes it at the output."
+source = "sources/glances-runs.txt and https://github.com/nicolargo/glances/blob/v5.0.0/glances/exports/glances_csv/export.py"
+revision = "glances 5.0.0"
+read = "the rows for 2, 3, and 5 cycles, _write_cycle, and _rotate"
+
+[[facts]]
+kind = "sourced"
+statement = "Stop: glances ends a --stdout-json or --stdout-csv run by sending SIGINT to itself. When its parent ignores SIGINT, as a shell does for a background job, it prints and never ends. The provider handles SIGINT, so its child starts with the default action. The client also gives each run a time limit."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "a run under trap '' INT"
+
+[[facts]]
+kind = "sourced"
+statement = "Templates: --fetch-template renders a Jinja file in a sandbox. A failure exits 2 with --fetch: the template failed on stderr. A template that is not UTF-8 ends in a traceback with exit 1, so the client checks it first."
+source = "sources/glances-runs.txt"
+revision = "glances 5.0.0"
+read = "a good, an unknown name, a syntax error, and a binary template"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: options that shape the terminal interface or a server change nothing here. The provider does not expose --strftime, --diskio-show-ramfs, --hide-kernel-threads, --sort-processes, --disable-unicode, --disable-history, or --debug, which only tune an answer. The interval of glances sample is the same option as in glances export-csv, where the timestamps of the file prove it."
+source = "sources/glances-help.txt"
+revision = "glances 5.0.0"
+read = "the whole option list"
+
+[[facts]]
+kind = "inference"
+statement = "On a very busy machine, a plugin can miss the first refresh. The answer then names it in without_data."
+
+[[experiments]]
+command = "glances --stdout-json nope --stop-after 1"
+result = "exit 0; {}"
+
+[[experiments]]
+command = "glances --stdout-csv cpu.nope,cpu.total --stop-after 2"
+result = "exit 0; a header with both names, then N/A,96.2"
+
+[[experiments]]
+command = "glances --quiet --export csv --export-csv-file two.csv --stop-after 2"
+result = "exit 0; an empty file"
+
+[[experiments]]
+command = "glances --quiet --export json --export-json-file raid.json --stop-after 4, with only the raid plugin and no array"
+result = "exit 0; {}"
+
+[[experiments]]
+command = "trap '' INT; glances --stdout-json core --stop-after 1"
+result = "prints the object, then never ends"

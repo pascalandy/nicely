@@ -1,0 +1,47 @@
+{
+  "Fixtures": {
+    "lines.tpl": "Y29yZXMge3sgZ2wuY29yZVsibG9nIl0gPiAwIH19CnNlY29uZAo=",
+    "bad.tpl": "e3sgZ2wubm9wZS54IH19Cg==",
+    "kept.csv": "a2VwdAo=",
+    "kept.json": "a2VwdAo="
+  },
+  "Limits": {"AssertionSeconds": 90, "RunSeconds": 900},
+  "Cases": [
+    {
+      "ID": "reads",
+      "Assertions": [
+        {"Job": "stdout-json", "ID": "stdout-json", "Args": ["read", "core", "mem", "raid", "--json"], "Expected": {"Fields": {"plugin_count": 3, "without_data_count": 1, "complete": true}}},
+        {"Job": "stdout-json", "ID": "stdout-json-processes", "Args": ["read", "processlist", "--json"], "Expected": {"Fields": {"plugin_count": 1, "without_data_count": 0, "complete": true}}},
+        {"Job": "stdout-json", "ID": "stdout-json-unknown", "Args": ["read", "ports", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}},
+        {"Job": "stdout-csv", "ID": "stdout-csv", "Args": ["sample", "load", "mem.percent", "--json"], "Expected": {"Fields": {"column_count": 5, "row_count": 1, "without_data_count": 0}}},
+        {"Job": "stdout-csv", "ID": "stdout-csv-stop-after", "Args": ["sample", "mem.percent", "--samples", "3", "--interval", "1", "--json"], "Expected": {"Fields": {"column_count": 1, "row_count": 3}}},
+        {"Job": "stdout-csv", "ID": "stdout-csv-unknown-field", "Args": ["sample", "mem.nope", "--json"], "Expected": {"Exit": 2, "Code": "GLANCES_STAT_NOT_FOUND"}},
+        {"Job": "stdout-csv", "ID": "stdout-csv-no-data", "Args": ["sample", "raid", "--json"], "Expected": {"Exit": 1, "Code": "GLANCES_NO_DATA"}},
+        {"Job": "fetch", "ID": "fetch", "Args": ["summary", "--json"], "Expected": {"Fields": {"default_template": true}}},
+        {"Job": "fetch", "ID": "fetch-template", "Args": ["summary", "--template", "lines.tpl", "--json"], "Expected": {"Fields": {"default_template": false, "line_count": 2}}},
+        {"Job": "fetch", "ID": "fetch-bad-template", "Args": ["summary", "--template", "bad.tpl", "--json"], "Expected": {"Exit": 2, "Code": "GLANCES_INVALID_TEMPLATE"}},
+        {"Job": "fetch", "ID": "fetch-missing-template", "Args": ["summary", "--template", "nope.tpl", "--json"], "Expected": {"Exit": 2, "Code": "GLANCES_PATH_NOT_FOUND"}},
+        {"Job": "modules-list", "ID": "modules-list", "Args": ["modules", "--json"], "Expected": {"Fields": {"plugin_count": 35, "exporter_count": 24}}},
+        {"Job": "modules-list", "ID": "modules-list-extra-argument", "Args": ["modules", "nope", "--json"], "Expected": {"Exit": 2, "Code": "USAGE_INVALID"}}
+      ]
+    },
+    {
+      "ID": "exports",
+      "Assertions": [
+        {"Job": "export-csv", "ID": "export-csv", "Args": ["export-csv", "out.csv", "--plugin", "load", "--plugin", "mem", "--json"], "Expected": {"Fields": {"column_count": 16, "row_count": 2, "without_data_count": 0}, "Files": {"out.csv": {"Exists": true, "Prefix": "74696d657374616d702c6c6f61642e"}}}},
+        {"Job": "export-csv", "ID": "export-csv-plugin", "Args": ["export-csv", "out.csv", "--plugin", "core", "--json"], "Expected": {"Fields": {"column_count": 3}, "Files": {"out.csv": {"Exists": true, "Prefix": "74696d657374616d702c636f72652e"}}}},
+        {"Job": "export-csv", "ID": "export-csv-stop-after", "Args": ["export-csv", "out.csv", "--plugin", "core", "--cycles", "6", "--json"], "Expected": {"Fields": {"row_count": 4}, "Files": {"out.csv": {"Exists": true}}}},
+        {"Job": "export-csv", "ID": "export-csv-time", "Args": ["export-csv", "out.csv", "--plugin", "core", "--interval", "5", "--json"], "Expected": {"Fields": {"row_count": 2, "uneven_rows": 0}, "Files": {"out.csv": {"Exists": true}}}},
+        {"Job": "export-csv", "ID": "export-csv-overwrite", "Args": ["export-csv", "kept.csv", "--plugin", "core", "--force", "--json"], "Expected": {"Fields": {"column_count": 3}, "Files": {"kept.csv": {"Exists": true, "Prefix": "74696d657374616d70"}}}},
+        {"Job": "export-csv", "ID": "export-csv-occupied", "Args": ["export-csv", "kept.csv", "--plugin", "core", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.csv": {"Exists": true, "Same": true}}}},
+        {"Job": "export-csv", "ID": "export-csv-dry-run", "Args": ["export-csv", "out.csv", "--plugin", "core", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.csv": {"Exists": false}}}},
+        {"Job": "export-csv", "ID": "export-csv-no-data", "Args": ["export-csv", "out.csv", "--plugin", "raid", "--json"], "Expected": {"Exit": 1, "Code": "GLANCES_NO_DATA", "Files": {"out.csv": {"Exists": false}}}},
+        {"Job": "export-json", "ID": "export-json", "Args": ["export-json", "out.json", "--json"], "Expected": {"Fields": {"cycles": 4}, "Files": {"out.json": {"Exists": true, "Prefix": "7b22"}}}},
+        {"Job": "export-json", "ID": "export-json-plugin", "Args": ["export-json", "out.json", "--plugin", "core", "--json"], "Expected": {"Fields": {"without_data_count": 0}, "Files": {"out.json": {"Exists": true, "Prefix": "7b22636f7265223a7b"}}}},
+        {"Job": "export-json", "ID": "export-json-occupied", "Args": ["export-json", "kept.json", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.json": {"Exists": true, "Same": true}}}},
+        {"Job": "export-json", "ID": "export-json-dry-run", "Args": ["export-json", "out.json", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.json": {"Exists": false}}}},
+        {"Job": "export-json", "ID": "export-json-missing-folder", "Args": ["export-json", "nope/out.json", "--json"], "Expected": {"Exit": 2, "Code": "GLANCES_PATH_NOT_FOUND"}}
+      ]
+    }
+  ]
+}

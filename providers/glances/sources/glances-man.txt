@@ -1,0 +1,883 @@
+GLANCES(1)                                    Glances                                    GLANCES(1)
+
+NAME
+     glances - An eye on your system
+
+SYNOPSIS
+     glances [OPTIONS]
+
+DESCRIPTION
+     glances is a cross-platform curses-based monitoring tool that aims to present a maximum of in‐
+     formation  in  a  minimum  of space, ideally fitting in a classic 80x24 terminal or larger for
+     more details. It can adapt dynamically to the displayed information depending on the  terminal
+     size.   It can also work in client/server mode.  Remote monitoring can be performed via a ter‐
+     minal, a web interface or the RESTful API (served by the FastAPI based server mode).
+
+     glances is written in Python and uses the psutil library to get information from your system.
+
+OPTIONS
+COMMAND-LINE OPTIONS
+   General
+     -h, --help
+            show this help message and exit
+
+     -V, --version
+            show the program’s version number and exit
+
+     -d, --debug
+            enable debug-level logging
+
+     --print-completion {bash,zsh,tcsh,fish,powershell}
+            print the shell tab completion script for the Glances CLI (not available on Windows)
+
+     -C <path>, --config <path>
+            path   to   the   glances.conf   file   to   use   (instead   of   searching    ~/.con‐
+            fig/glances/glances.conf, then /etc/glances/glances.conf)
+
+     --modules-list, --module-list
+            print the plugins and exporters lists and exit
+
+     --disable-plugin <a,b>, --disable-plugins <a,b>, --disable <a,b>
+            disable plugins (comma-separated list or all). If all is used, then you need to config‐
+            ure --enable-plugin
+
+     --enable-plugin <a,b>, --enable-plugins <a,b>, --enable <a,b>
+            enable plugins (comma-separated list)
+
+     -t <sec>, --time <sec>
+            refresh rate in seconds (overrides [global] refresh) [default: 2 sec]
+
+     --disable-history
+            disable the stats history (same as [global] history_size=0)
+
+     --stop-after <n>
+            stop after n refreshes (TUI, stdout and --quiet modes; under --quiet, n export cycles)
+
+     --disable-config-exec
+            disable  shell  operator  interpretation (&&, |, >) in the AMP and on-alert action com‐
+            mands read from glances.conf (recommended for system services). The commands themselves
+            still run: this is not a sandbox
+
+   Server (REST API and Web UI)
+     -s, --server, -w, --webserver
+            run as a REST API server (FastAPI, /api/5) and serve the Web UI  on  bind_address:port.
+            Headless:  no curses TUI. Without this flag, Glances runs in TUI mode and does not bind
+            any TCP socket. -w/--webserver is the v4 spelling of the  same  mode  (the  v4  XML-RPC
+            server is gone)
+
+     -B <addr>, --bind <addr>
+            bind address (overrides [outputs] bind_address) [default: 127.0.0.1]
+
+     -p <n>, --port <n>
+            listening port (overrides [outputs] port) [default: 61208]. With --client: the server’s
+            port
+
+     --disable-webui
+            serve the REST API without the Web UI (requires --server)
+
+     --api-doc, --no-api-doc
+            enable  or  disable  the  Swagger  /docs  and  ReDoc  /redoc pages (overrides [outputs]
+            api_doc)
+
+     --enable-mcp
+            mount the MCP (Model Context Protocol) endpoint (at  /mcp,  see  --mcp-path).  Requires
+            --server  and  the mcp package, see MCP (Model Context Protocol) server <#api-mcp>. Off
+            by default
+
+     --mcp-path <path>
+            path the MCP endpoint is mounted at (overrides [outputs] mcp_path) [default: /mcp]. Re‐
+            quires --server
+
+     --open-web-browser
+            open the Web UI in the default Web browser at startup (requires --server)
+
+     --set-password
+            generate a PBKDF2 password hash interactively and print it to  stdout.  Paste  it  into
+            [outputs]  password  of  glances.conf  to  protect  the  server.   It  does  NOT modify
+            glances.conf
+
+   Client and browser
+     -c <server>, --client <server>
+            show a remote Glances v5 server in the TUI: host, host:port or an http(s)://  URL  (de‐
+            fault port: --port, else 61208)
+
+     -u <name>, --username <name>
+            with --client or --browser: the server’s username [default: glances]
+
+     --password
+            with --client: prompt for the server’s password (else [passwords] in glances.conf)
+
+     --browser
+            browse  the  servers  of  [serverlist]  in  the TUI and open one as with --client. With
+            --server: serve that list on /api/5/serverslist and on the /browser Web page
+
+     --disable-autodiscover
+            Zeroconf off: a server does not announce itself, a browser lists [serverlist] only
+
+   Exports
+     --export <a,b>
+            enable export modules (comma-separated list, e.g. csv,influxdb2)
+
+     --export-csv-file <path>
+            file path for the CSV exporter [default: ./glances.csv]
+
+     --export-csv-overwrite
+            overwrite the CSV file instead of appending to it
+
+     --export-json-file <path>
+            file path for the JSON exporter [default: ./glances.json]
+
+     --export-graph-path <folder>
+            folder for  the  graph  exporter’s  SVG  files  [default:  [graph]  path,  else  ~/.lo‐
+            cal/share/glances/graphs]
+
+     --export-process-filter EXPORT_PROCESS_FILTER
+            set the export process filter (comma-separated list of regular expressions)
+
+     -q, --quiet, --no-tui
+            disable the curses TUI (for example to only run the exports)
+
+   Standard output and one-shot modes
+     --stdout <plugin[.key].attr,...>
+            print  stats  to stdout, one line per stat and refresh (e.g.  cpu.user,mem.percent,net‐
+            work,all). No TUI
+
+     --stdout-json <plugin,...>
+            print the selected plugins’ stats to stdout as one JSON object per refresh. No TUI
+
+     --stdout-csv <plugin[.attr],...>
+            print the selected stats to stdout as CSV: a header line, then one line per refresh. No
+            TUI
+
+     --fetch, --stdout-fetch
+            print a neofetch-like summary of the machine, then exit (see Fetch <#fetch>)
+
+     --fetch-template <path>, --stdout-fetch-template <path>
+            Jinja template for --fetch (requires --fetch)
+
+     --api-restful-doc
+            print the REST API documentation (RST, real responses from this machine), then exit
+
+     --issue
+            test every plugin and print a Markdown report to paste into a bug report, then exit
+
+     --memory-leak
+            test for memory leaks and exit: collect for --stop-after seconds (default 60)  to  warm
+            up, then as long again, and print the memory growth between the two
+
+   TUI display
+     --light, --enable-light
+            light  mode:  start  with only the top menu (hides the left sidebar, processes, alerts,
+            AMPs, containers and VMs)
+
+     -0, --disable-irix
+            Irix mode: show the load average as a percentage of the CPU cores
+
+     -1, --percpu, --per-cpu
+            start the TUI with the per-CPU view in quicklook
+
+     -2, --disable-left-sidebar
+            start with the left sidebar hidden (network, disk I/O, FS, sensors…)
+
+     -3, --disable-quicklook
+            start with quicklook hidden
+
+     -4, --full-quicklook
+            start the TUI with the full-width quicklook (hides the CPU, MEM… top blocks)
+
+     -5, --disable-top
+            start with the top menu hidden (QuickLook, CPU, MEM, SWAP and LOAD)
+
+     -6, --meangpu
+            show a single mean GPU summary instead of per-GPU lines
+
+     --disable-process
+            start with the process blocks hidden. Use --disable-plugin processcount  to  stop  col‐
+            lecting them
+
+     --enable-irq
+            enable the IRQ plugin (same as --enable-plugin irq)
+
+     --disable-bold
+            disable bold text in the curses interface
+
+     --disable-bg
+            disable  background  colors  in  the  curses interface (config fallback: [outputs] dis‐
+            able_bg)
+
+     --disable-separator
+            disable the separator lines in the curses interface (config fallback: [outputs] separa‐
+            tor)
+
+     --disable-unicode
+            disable unicode characters in the curses interface
+
+     --disable-cursor
+            disable the process-selection cursor (UP/DOWN) in the curses interface
+
+     --arrow-keys-sort
+            use the arrow keys to step the process sort, and SHIFT+arrows  to  scroll  the  command
+            column (the default is the other way round)
+
+     --strftime <format>
+            strftime format for the current date (overrides [global] strftime_format)
+
+     --hide-public-info
+            mask the last two octets of the public IP address in the TUI (a.b.c.d -> a.b.*.*)
+
+     --fahrenheit
+            display temperatures in Fahrenheit (default is Celsius)
+
+     -b, --byte
+            display network rate in bytes per second (default: bits per second)
+
+     --diskio-show-ramfs
+            show RAM disks (ram*) in the disk I/O plugin (hidden by default)
+
+     --diskio-iops
+            display disk I/O operations per second instead of byte rates
+
+     --diskio-latency
+            display disk I/O latency (ms per read/write operation) instead of byte rates
+
+     --fs-free-space
+            display filesystem free space instead of used space (config fallback: [fs] free_space)
+
+   Processes
+     --sort-processes {cpu_percent,memory_percent,username,cpu_times,io_counters,name,cpu_num}
+            sort processes by the given key
+
+     --programs, --program
+            accumulate processes by program
+
+     --process-short-name
+            show the short process name in the command column (default)
+
+     --process-long-name
+            show the full command line in the command column
+
+     --hide-kernel-threads
+            hide kernel threads in the process list (not available on Windows)
+
+     -f PROCESS_FILTER, --process-filter PROCESS_FILTER
+            set the process filter pattern (regular expression); TUI mode only
+
+     --process-focus PROCESS_FOCUS
+            set a process list to focus on (comma-separated list of Glances filters); TUI mode only
+            (config fallback: [processlist] focus)
+
+   Changes from Glances v4
+     Removed  options:  -P/--plugins  (additional plugin directory), --cached-time, --trace-malloc,
+     --enable-process-extended, --disable-check-update, --sparkline, --theme-white  (use  [outputs]
+     theme=light) and the SNMP options (--snmp-community, --snmp-port, --snmp-version, --snmp-user,
+     --snmp-auth, --snmp-force).
+
+     Changed options:
+
+     • -s/--server is now the same mode as -w/--webserver (REST API and Web UI); the XML-RPC server
+       and its port 61209 are gone, and -c/--client talks to a Glances v5 REST server.
+
+     • -B/--bind defaults to 127.0.0.1 (was 0.0.0.0).
+
+     • --password  no  longer defines a server password: use --set-password and [outputs] password.
+       It now only prompts for the server’s password with --client. -u/--username takes the name as
+       a value and only applies to --client and --browser.
+
+     • --api-doc toggles the Swagger and ReDoc pages of the server (it used to print the Python API
+       documentation).
+
+     • --fetch-template requires --fetch.
+
+INTERACTIVE COMMANDS
+     The following commands (key pressed) are supported while in Glances (press h to  display  them
+     all):
+
+     F4     Set the process filter
+
+            The filter is a regular expression pattern:
+
+            • gnome: matches all processes starting with the gnome string
+
+            • .*gnome.*: matches all processes containing the gnome string
+
+     ENTER  Show/hide the extended stats of the selected process
+
+     a      Sort process list automatically
+
+            • If CPU >70%, sort processes by CPU usage
+
+            • If MEM >70%, sort processes by MEM usage
+
+            • If CPU iowait >60%, sort processes by I/O read and write
+
+     A      Show/hide the Application Monitoring Process (AMPs)
+
+     b      Switch between bit/s or Byte/s for network I/O
+
+     B      Switch between byte/s and I/O operations per second for disk I/O
+
+     c      Sort processes by CPU usage
+
+     C      Show/hide cloud stats
+
+     d      Show/hide disk I/O stats
+
+     D      Show/hide containers stats
+
+     E      Erase the current process filter
+
+     f      Show/hide file system and folder monitoring stats
+
+     F      Switch between file system used and free space
+
+     g      Generate graphs for current history (needs --export graph)
+
+     G      Show/hide GPU stats
+
+     h      Show/hide the help screen (scroll it with UP/DOWN, j/k, PAGE-UP/PAGE-DOWN and HOME)
+
+     H      Request  an  AI health report and show it in a window over the stats (needs the llm_re‐
+            porter plugin; H, q or ESC close it)
+
+     i      Sort processes by I/O rate
+
+     I      Show/hide IP module
+
+     j      Switch between the processes (threads) and programs view
+
+     +      Increase selected process nice level / Lower the priority (need right) - Not in  client
+            mode.
+
+     -      Decrease selected process nice level / Higher the priority (need right) - Not in client
+            mode.
+
+     k      Kill selected process (need right, asks first) - Not in client mode.
+
+     K      Show/hide TCP connections
+
+     l      Show/hide alerts
+
+     L      Switch between byte/s and latency for disk I/O
+
+     m      Sort processes by MEM usage
+
+     M      Reset the filtered processes summary min/max
+
+     n      Show/hide network stats
+
+     N      Show/hide current time
+
+     o      Sort processes by CPU core number
+
+     p      Sort processes by name
+
+     P      Show/hide ports stats
+
+     q|ESC|CTRL-C
+            Quit the current Glances session
+
+     Q      Show/hide IRQ module
+
+     r      Show/hide SMART stats
+
+     R      Show/hide RAID plugin
+
+     s      Show/hide sensors plugin
+
+     t      Sort process by CPU times (TIME+)
+
+     T      View network and disk I/O as a combination
+
+     u      Sort processes by USER
+
+     U      View cumulative network and disk I/O
+
+     V      Show/hide VMS plugin
+
+     W      Show/hide Wifi module
+
+     z      Show/hide processes stats
+
+     0      Enable/disable Irix/Solaris mode
+
+            The load and the task’s CPU usage will be divided by the total number of CPUs
+
+     1      Switch between global CPU and per-CPU stats
+
+     2      Show/hide the left sidebar
+
+     3      Show/hide the quick look module
+
+     4      Enable/disable the full-width quick look
+
+     5      Show/hide the top menu (QuickLook, CPU, MEM, SWAP, and LOAD)
+
+     6      Enable/disable mean GPU mode
+
+     7      Show/hide NPU stats
+
+     8      Show/hide MPP stats
+
+     /      Switch between process command line or command name
+
+     F5 or CTRL-R
+            Refresh user interface
+
+     SHIFT-LEFT
+            Navigation left through the process sort
+
+     SHIFT-RIGHT
+            Navigation right through the process sort
+
+     LEFT   Scroll the selected process command line left
+
+     RIGHT  Scroll the selected process command line right
+
+     UP     Up in the processes list
+
+     DOWN   Down in the processes list
+
+     With --arrow-keys-sort, LEFT/RIGHT and SHIFT-LEFT/SHIFT-RIGHT are swapped. With --disable-cur‐
+     sor,  the  keys  acting  on  the  selected  process  (ENTER,  k,  +, -, UP, DOWN, command line
+     scrolling) are disabled.
+
+     In the Glances client browser (accessible through the --browser command line argument):
+
+     ENTER  Run the selected server
+
+     UP     Up in the servers list
+
+     DOWN   Down in the servers list
+
+     1      Show the servers in the configured order
+
+     2      Sort the servers by status (UNKNOWN > OFFLINE > PROTECTED > UNSUPPORTED > ONLINE)
+
+     3      Sort the servers by status, reversed (ONLINE first)
+
+     q|ESC  Quit Glances
+
+CONFIGURATION
+     Glances reads its configuration from a single glances.conf file, laid over  built-in  defaults
+     and overridden by environment variables.
+
+LOCATION
+     Note:
+        A template is available in the /usr{,/local}/share/doc/glances (Unix-like) directory or di‐
+        rectly  on  GitHub <https://raw.githubusercontent.com/nicolargo/glances/master/conf/glances
+        .conf>.
+
+     Glances loads exactly one configuration file:
+
+     1. the file given with the -C <path>  (--config)  command  line  option.   No  other  file  is
+        searched: when it does not exist, Glances logs a warning and runs on its built-in defaults;
+
+     2. otherwise, the first existing file of:
+
+        • $XDG_CONFIG_HOME/glances/glances.conf   (~/.config/glances/glances.conf   when   XDG_CON‐
+          FIG_HOME is not set);
+
+        • /etc/glances/glances.conf.
+
+     Files are not merged: a user file hides the system-wide one entirely. Running without any con‐
+     figuration file is valid, the built-in defaults are used.
+
+     A file that exists but cannot be read or parsed stops Glances, and so does a -C path that does
+     not exist: it is never skipped silently (it could hold the [outputs] password).  When  Glances
+     runs  as root, a user configuration file that is not owned by root, or that is writable by its
+     group or others, is ignored with a warning (sudo -E keeps the invoking user’s  HOME)  and  the
+     system-wide file is used instead.
+
+     Any  option can then be overridden with an environment variable named GLANCES_<SECTION>__<KEY>
+     (note the double underscore), for example GLANCES_OUTPUTS__BIND_ADDRESS=0.0.0.0. This is handy
+     in containers.  Options given on the command line override both. Every option can be set  this
+     way,  the  security ones included (password, auth_fail_per_minute, the *_action commands): the
+     environment of the Glances process is trusted as much as its configuration file.
+
+     glances --issue shows which configuration file was loaded.
+
+SYNTAX
+     Glances read configuration files in the ini syntax.
+
+     The file is segmented by sections composed of key/value pairs.
+
+     For example “refresh=2” is a key/value pair. refresh is the key and 2 is the value.
+
+     Key is always a string. Keys are matched with their exact case first, so keys built from  item
+     names  that  differ  only  by case (/srv/Data_percent_critical and /srv/data_percent_critical)
+     each apply to their own item. Otherwise the case is ignored (CRITICAL=90 works),  unless  sev‐
+     eral keys then match: none of them is used and a warning is logged.
+
+     Value is one of the followings types:
+
+     • integer (ex: refresh=2)
+
+     • float (ex: foo=1.23)
+
+     • bool (ex: disable=true). Glances accepts true, 1, yes, on (and false, 0, no, off) as bool.
+
+     • comma-separated list of values (ex: focus=.*firefox.*,.*python.*)
+
+     Values are used as written: shell commands between backticks are not executed (Glances 3 and 4
+     “dynamic values” are gone).
+
+     A first section (called global) is available:
+
+        [global]
+        # Refresh rate (default is a minimum of 2 seconds)
+        # Can be overwritten by the -t <sec> option
+        # It is also possible to overwrite it in each plugin section
+        refresh=2
+        # History size (maximum number of values)
+        # Default is 1200 values (~1h with the default refresh rate)
+        # 0 disables the history (same as --disable-history).
+        history_size=1200
+        # Set the way Glances should display the date (default is %Y-%m-%d %H:%M:%S %Z)
+        #strftime_format=%Y-%m-%d %H:%M:%S %Z
+
+     than a second one concerning the user interface:
+
+        [outputs]
+        # Options for all UIs
+        #--------------------
+        # Separator in the Curses interface (between top and others plugins)
+        separator=True
+        # Limit the number of processes to display (in the WebUI)
+        max_processes_display=25
+        # Plugin title colour in the Curses interface, tuned for your terminal
+        # background. "dark" (default) is bold white, suited to the dark
+        # backgrounds most terminals use; "light" is a dark grey for a white
+        # background. No single colour is legible on both, hence the switch.
+        # The WebUI uses the same key to pick its theme: dark, light ("white" is
+        # an alias), or the path of a CSS file with your own colours and font
+        # (see conf/sample_theme.css). The TUI ignores a CSS file (dark).
+        #theme=light
+        #theme=white
+        #theme=./conf/sample_theme.css
+        # Options for the server (glances -s / -w)
+        #-----------------------------------------
+        # Address and TCP port the server listens on (--bind / --port)
+        # Default is 127.0.0.1 (loopback only) and 61208
+        #bind_address=127.0.0.1
+        #port=61208
+        # PBKDF2 hash of the REST API / WebUI password, printed by
+        # "glances --set-password" (never the clear password)
+        #password=pbkdf2_sha256$600000$<salt>$<hex digest>
+        # User name expected with the password (default: glances)
+        #username=glances
+        # Serve the interactive API documentation: Swagger UI at /docs and ReDoc at
+        # /redoc.
+        # Both are unauthenticated when no password is set, like the rest of the API,
+        # and they describe every route - disable them on an internet-facing server.
+        # The WebUI footer links /docs only when this is enabled.
+        # Overridden on the command line by --api-doc / --no-api-doc.
+        # Default is True
+        #api_doc=False
+        # Folder of the WebUI static files (#2021). For a system whose Glances package
+        # does not ship the WebUI: download it into a folder, laid out as
+        # <folder>/static/public and <folder>/static/templates, and set this key.
+        # The WebUI must match the Glances version: a v4 WebUI does not work with v5.
+        # A folder that holds no WebUI is ignored, with a warning.
+        # Default is the WebUI installed with Glances
+        #webui_root_path=
+        # Serve Glances under a URL prefix, for a reverse proxy that forwards the path
+        # as it received it (e.g. https://example.com/glances/ -> http://glances:61208/glances/).
+        # Every route moves under the prefix, /status and /healthz included.
+        # A proxy that strips the prefix itself needs no setting here.
+        # Default is no prefix (/)
+        #url_prefix=/glances/
+        # CORS options
+        # Comma separated list of origins that should be permitted to make cross-origin requests.
+        # Default is no list: no CORS header is sent
+        #cors_origins=https://dashboard.example.com
+        # Indicate that cookies and credentials should be supported for cross-origin requests.
+        # Default is False (forced to False when cors_origins contains *)
+        #cors_allow_credentials=False
+        # Define SSL files (keyfile_password is optional) to serve HTTPS
+        #ssl_keyfile=./glances.local+3-key.pem
+        #ssl_keyfile_password=kfp
+        #ssl_certfile=./glances.local+3.pem
+        # Rate limiting, per client address
+        #auth_fail_per_minute=10
+        #rate_limit_per_minute=0
+        #rate_limit_burst=0
+        # DNS rebinding protection (allowed HTTP Host headers)
+        #webui_allowed_hosts=localhost,127.0.0.1,myserver.example.com
+
+     The server options are detailed in the next section.
+
+SERVER OPTIONS
+     The  [outputs]  section also configures the REST API and WebUI server started by glances -s or
+     glances -w.
+
+     Listening address. bind_address (default 127.0.0.1) and port (default  61208)  set  where  the
+     server listens; --bind and --port override them. The default only accepts connections from the
+     local machine: set bind_address=0.0.0.0 to serve the network (the Docker image does).
+
+     Password.  Glances  runs  without authentication by default. To protect the API and the WebUI,
+     generate a hash with:
+
+        $ glances --set-password
+
+     and  paste  the  printed  value  into  [outputs]  password.  The  key  holds  a  PBKDF2   hash
+     (pbkdf2_sha256$<iterations>$<salt>$<hex  digest>),  never  the  clear  password: Glances never
+     writes to glances.conf itself. Hashes made by Glances 4 are not compatible and must be  gener‐
+     ated  again;  the  <salt>$<hex  digest> values of Glances 5.0.0b1 are still accepted. The user
+     name is glances unless username is set. Clients authenticate with HTTP Basic, or  with  a  JWT
+     Bearer  token  obtained from /api/5/token; jwt_secret_key (at least 32 characters, for example
+     python3 -c "import secrets; print(secrets.token_urlsafe(32))"; a random key per run when unset
+     or too short, so tokens do not survive a restart) and jwt_expire_minutes (default 60, at  most
+     1440) configure the tokens.
+
+     Rate limiting. Requests are counted per client address (an IPv6 client per /64):
+
+     • auth_fail_per_minute (default 10, 0 disables it): failed authentications allowed per minute.
+       Past  the limit, the address gets HTTP 429 before its credentials are checked; requests car‐
+       rying credentials already known good are still served.
+
+     • rate_limit_per_minute (default 0, off): general limit, in requests per minute. A  WebUI  tab
+       polls about 30 times a minute, a glances -c client about 90.
+
+     • rate_limit_burst (default 0, meaning one minute’s worth): requests allowed at once.
+
+     • forwarded_allow_ips  (default  empty): behind a reverse proxy, the comma-separated addresses
+       of the proxies whose X-Forwarded-For header gives the real client address. When  empty,  the
+       header  is  ignored and every request counts for the address it came from, so a local client
+       cannot rotate the header to escape the limits.
+
+     /status and /healthz are never limited.
+
+     DNS rebinding. webui_allowed_hosts is the comma-separated list of HTTP Host headers the server
+     accepts (wildcards such as *.example.com are supported). When it is not set, a server bound to
+     a loopback address (the default) only answers localhost, 127.0.0.1 and [::1]; a  server  bound
+     to  the  network  applies  no host filtering and logs a warning. Set it behind a reverse proxy
+     that forwards its own Host, and on any internet-facing deployment. The MCP  endpoint  has  its
+     own list, mcp_allowed_hosts.
+
+     Reverse proxy under a path. To publish Glances at https://example.com/glances/, either:
+
+     • let  the  proxy strip the prefix: the WebUI loads its assets and the API with relative URLs,
+       so nothing is set on the Glances side. Only the API documentation (/docs, /redoc)  does  not
+       follow: it loads /openapi.json from the root. With nginx (mind both final slashes):
+
+          location /glances/ {
+              proxy_pass http://127.0.0.1:61208/;
+          }
+
+     • or forward the path unchanged and set url_prefix=/glances/: every route moves under the pre‐
+       fix, /status and /healthz included, and /glances redirects to /glances/. With nginx:
+
+          location /glances/ {
+              proxy_pass http://127.0.0.1:61208;
+          }
+
+     In both cases, set webui_allowed_hosts to the Host the proxy forwards, and forwarded_allow_ips
+     to  the proxy’s address. A glances -c client reaches a prefixed server with its full URL, port
+     included  (a  URL  without  a  port  means  61208),  for  example  glances  -c   https://exam‐
+     ple.com:443/glances/.
+
+     TLS.  Set  both  ssl_keyfile  and  ssl_certfile  (and ssl_keyfile_password when the key is en‐
+     crypted) to serve HTTPS. Setting only one of them, or a file that cannot be  read,  stops  the
+     server instead of falling back to plain HTTP.
+
+     CORS.  No CORS header is sent unless cors_origins lists the origins allowed to make cross-ori‐
+     gin requests (methods GET and POST, request headers Authorization and Content-Type).  cors_al‐
+     low_credentials (default False) is ignored when the list contains *, which the CORS specifica‐
+     tion forbids.
+
+     Configuration endpoint. /api/5/config serves the configuration. When no password  is  set,  it
+     only  exposes  the  options the WebUI needs ([global] refresh and [outputs] max_processes_dis‐
+     play, api_doc). The WebUI theme is served apart, by /api/5/theme, because [outputs] theme  can
+     be  a  file path. With a password, authenticated clients get the whole configuration, with the
+     options whose name designates a secret (passwords, tokens, keys…) and the credentials embedded
+     in URL values redacted. A secret written inside another value (an action command line, an  AMP
+     command) is served as is to an authenticated client: there is a single role, the operator.
+
+     Each plugin, export module, and application monitoring process (AMP) can have a section. Below
+     is an example for the CPU plugin:
+
+        [cpu]
+        disable=False
+        refresh=3
+        user_careful=50
+        user_warning=70
+        user_critical=90
+        iowait_careful=50
+        iowait_warning=70
+        iowait_critical=90
+        system_careful=50
+        system_warning=70
+        system_critical=90
+        steal_careful=50
+        steal_warning=70
+        steal_critical=90
+
+     an InfluxDB export module:
+
+        [influxdb]
+        # Configuration for the --export influxdb option
+        # https://influxdb.com/
+        host=localhost
+        port=8086
+        user=root
+        password=root
+        db=glances
+        prefix=localhost
+        #tags=foo:bar,spam:eggs
+
+     or a Nginx AMP:
+
+        [amp_nginx]
+        # Nginx status page should be enabled (https://easyengine.io/tutorials/nginx/status-page/)
+        enable=true
+        regex=\/usr\/sbin\/nginx
+        refresh=60
+        one_line=false
+        status_url=http://localhost/nginx_status
+
+LOGGING
+     Glances logs all of its internal messages to a log file.
+
+     DEBUG messages can be logged using the -d option on the command line.
+
+     The  log  file is named glances.log. The file is automatically rotated when its size exceeds 1
+     MB.
+
+     The log file lives in  a  folder  private  to  the  user  ($XDG_CACHE_HOME/glances  or  ~/.lo‐
+     cal/share/glances)  and  is  readable  by its owner only. Glances never falls back to a shared
+     temporary folder such as /tmp: when no private folder can be created (no home  directory),  it
+     does not log to a file.
+
+     If you want to use another system path or change the log message, you can use your logger con‐
+     figuration.  First  of all, you have to create a glances.json file with, for example, the fol‐
+     lowing content (JSON format):
+
+        {
+            "version": 1,
+            "disable_existing_loggers": "False",
+            "root": {
+                "level": "INFO",
+                "handlers": ["file", "console"]
+            },
+            "formatters": {
+                "standard": {
+                    "format": "%(asctime)s -- %(levelname)s -- %(message)s"
+                },
+                "short": {
+                    "format": "%(levelname)s: %(message)s"
+                },
+                "free": {
+                    "format": "%(message)s"
+                }
+            },
+            "handlers": {
+                "file": {
+                    "level": "DEBUG",
+                    "class": "logging.handlers.RotatingFileHandler",
+                    "formatter": "standard",
+                    "filename": "/var/tmp/glances.log"
+                },
+                "console": {
+                    "level": "CRITICAL",
+                    "class": "logging.StreamHandler",
+                    "formatter": "free"
+                }
+            },
+            "loggers": {
+                "debug": {
+                    "handlers": ["file", "console"],
+                    "level": "DEBUG"
+                },
+                "verbose": {
+                    "handlers": ["file", "console"],
+                    "level": "INFO"
+                },
+                "standard": {
+                    "handlers": ["file"],
+                    "level": "INFO"
+                },
+                "requests": {
+                    "handlers": ["file", "console"],
+                    "level": "ERROR"
+                },
+                "elasticsearch": {
+                    "handlers": ["file", "console"],
+                    "level": "ERROR"
+                },
+                "elasticsearch.trace": {
+                    "handlers": ["file", "console"],
+                    "level": "ERROR"
+                }
+            }
+        }
+
+     and start Glances using the following command line:
+
+        LOG_CFG=<path>/glances.json glances
+
+     Note:
+        Replace <path> with the directory where your glances.json file is hosted.
+
+EXAMPLES
+     Monitor local machine, also called standalone mode, with the Text-based user interface (TUI):
+        $ glances
+
+     To monitor the local machine with the Web user interface (WebUI), run  the  following  command
+     line (-w is the same as -s):
+        $ glances -w
+
+     then, open a Web Browser to <http://localhost:61208>.
+
+     Monitor local machine and export stats to a CSV file:
+        $ glances –export csv –export-csv-file /tmp/glances.csv
+
+     Export stats without the TUI (for example as a system service):
+        $ glances –quiet –export influxdb2
+
+     Monitor local machine and export stats to an InfluxDB server with 5s refresh time (also possi‐
+     ble to export to OpenTSDB, Cassandra, Statsd, ElasticSearch, RabbitMQ, Riemann and others, see
+     –modules-list):
+        $ glances -t 5 –export influxdb
+
+     It is also possible to export stats to multiple endpoints:
+        $ glances -t 5 –export influxdb,statsd,csv
+
+     Start  a Glances server (REST API on /api/5 and WebUI) listening on all the network interfaces
+     (the default bind address is 127.0.0.1):
+        $ glances -s -B 0.0.0.0
+
+     Protect the server with a password: generate a hash and set it as password  in  the  [outputs]
+     section of glances.conf:
+        $ glances –set-password
+
+     Connect Glances to a Glances v5 server (client mode):
+        $ glances -c <ip_server>
+
+     Connect to a password-protected server (prompt for the password):
+        $ glances -c <ip_server> -u glances –password
+
+     Connect to a Glances server and export stats to a StatsD server:
+        $ glances -c <ip_server> –export statsd
+
+     Start the TUI Central Glances Browser:
+        $ glances –browser
+
+     Start the WebUI Central Glances Browser (served on /browser and /api/5/serverslist):
+        $ glances –browser -s
+
+     If  you  do  not want to see the local Glances Web Server in the browser list please use –dis‐
+     able-autodiscover option.
+
+     Display a neofetch-like summary of the machine:
+        $ glances –fetch
+
+     Print a report to paste into a bug report:
+        $ glances –issue
+
+AUTHOR
+     Nicolas Hennion aka Nicolargo <<contact@nicolargo.com>>
+
+Copyright
+     2026, Nicolas Hennion
+
+5.0.0                                       Dec 05, 2026                                 GLANCES(1)

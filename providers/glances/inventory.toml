@@ -1,0 +1,436 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "glances"
+executable = "glances"
+public_name = "glances"
+version = "5.0.0"
+
+[[sources]]
+id = "glances-help"
+kind = "help"
+revision = "5.0.0"
+location = "sources/glances-help.txt"
+sha256 = "1038ba6effcb361b4075b1c3b7bbe69fb193f0ef4b613c4408eff5c2ec4e6925"
+items = ["stdout-json", "stdout-csv", "fetch", "modules-list", "export-csv", "export-json", "export-graph", "export-duckdb", "stdout-text", "terminal-interface", "set-password", "client", "browser", "server", "enable-mcp", "export-services", "issue", "memory-leak", "api-restful-doc", "print-completion", "show-help", "show-version", "fetch-template", "stdout-csv-stop-after", "export-csv-plugin", "export-csv-stop-after", "export-csv-time", "export-csv-overwrite", "export-json-plugin"]
+
+[[sources]]
+id = "glances-man"
+kind = "manual"
+revision = "5.0.0"
+location = "sources/glances-man.txt"
+sha256 = "abbea28c862420a108075023c3edd0671bc35f1fff8e82026a2e527052db9cee"
+items = []
+
+[[sources]]
+id = "glances-runs"
+kind = "docs"
+revision = "5.0.0"
+location = "sources/glances-runs.txt"
+sha256 = "b2d9f6655ce667cca0c112e198ce3b44cf83493ca12b08bb6a30f56f5f303502"
+items = []
+
+[[jobs]]
+id = "stdout-json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stdout-csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fetch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modules-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-graph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-duckdb"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stdout-text"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "terminal-interface"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "set-password"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "client"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "browser"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "enable-mcp"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "export-services"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "issue"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "memory-leak"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "api-restful-doc"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "print-completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "stdout-json"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--stdout-json"]
+target = "result"
+job = "stdout-json"
+
+[[coverage]]
+id = "stdout-csv"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--stdout-csv"]
+target = "result"
+job = "stdout-csv"
+
+[[coverage]]
+id = "fetch"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--fetch"]
+target = "result"
+job = "fetch"
+
+[[coverage]]
+id = "modules-list"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--modules-list"]
+target = "result"
+job = "modules-list"
+
+[[coverage]]
+id = "export-csv"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--quiet", "--export", "csv"]
+target = "result"
+job = "export-csv"
+
+[[coverage]]
+id = "export-json"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--quiet", "--export", "json"]
+target = "result"
+job = "export-json"
+
+[[coverage]]
+id = "export-graph"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--quiet", "--export", "graph"]
+target = "result"
+job = "export-graph"
+
+[[coverage]]
+id = "export-duckdb"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--quiet", "--export", "duckdb"]
+target = "result"
+job = "export-duckdb"
+
+[[coverage]]
+id = "stdout-text"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--stdout"]
+target = "exclusion"
+job = "stdout-text"
+
+[[coverage]]
+id = "terminal-interface"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = []
+target = "exclusion"
+job = "terminal-interface"
+
+[[coverage]]
+id = "set-password"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--set-password"]
+target = "exclusion"
+job = "set-password"
+
+[[coverage]]
+id = "client"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--client"]
+target = "exclusion"
+job = "client"
+
+[[coverage]]
+id = "browser"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--browser"]
+target = "exclusion"
+job = "browser"
+
+[[coverage]]
+id = "server"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--server"]
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "enable-mcp"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--server", "--enable-mcp"]
+target = "exclusion"
+job = "enable-mcp"
+
+[[coverage]]
+id = "export-services"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--export"]
+target = "exclusion"
+job = "export-services"
+
+[[coverage]]
+id = "issue"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--issue"]
+target = "exclusion"
+job = "issue"
+
+[[coverage]]
+id = "memory-leak"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--memory-leak"]
+target = "exclusion"
+job = "memory-leak"
+
+[[coverage]]
+id = "api-restful-doc"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--api-restful-doc"]
+target = "exclusion"
+job = "api-restful-doc"
+
+[[coverage]]
+id = "print-completion"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--print-completion"]
+target = "exclusion"
+job = "print-completion"
+
+[[coverage]]
+id = "show-help"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "glances-help"
+kind = "operation"
+source = "glances"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "fetch-template"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--fetch-template"]
+target = "parameter"
+job = "fetch"
+name = "template"
+assertion = "fetch-template"
+
+[[coverage]]
+id = "stdout-csv-stop-after"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--stop-after"]
+target = "parameter"
+job = "stdout-csv"
+name = "samples"
+assertion = "stdout-csv-stop-after"
+
+[[coverage]]
+id = "export-csv-plugin"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--enable-plugin"]
+target = "parameter"
+job = "export-csv"
+name = "plugin"
+assertion = "export-csv-plugin"
+
+[[coverage]]
+id = "export-csv-stop-after"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--export", "csv", "--stop-after"]
+target = "parameter"
+job = "export-csv"
+name = "cycles"
+assertion = "export-csv-stop-after"
+
+[[coverage]]
+id = "export-csv-time"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--time"]
+target = "parameter"
+job = "export-csv"
+name = "interval"
+assertion = "export-csv-time"
+
+[[coverage]]
+id = "export-csv-overwrite"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--export-csv-overwrite"]
+target = "parameter"
+job = "export-csv"
+name = "force"
+assertion = "export-csv-overwrite"
+
+[[coverage]]
+id = "export-json-plugin"
+source_id = "glances-help"
+kind = "flag"
+source = "glances"
+flags = ["--export", "json", "--enable-plugin"]
+target = "parameter"
+job = "export-json"
+name = "plugin"
+assertion = "export-json-plugin"

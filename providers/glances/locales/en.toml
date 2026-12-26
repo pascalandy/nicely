@@ -1,0 +1,257 @@
+# English catalog for ncly glances.
+
+["glances.summary"]
+description = "One-line summary of the glances provider"
+other = "Read and save the CPU, memory, disk, network, sensor, and process statistics of this machine"
+
+["glances.command.read"]
+description = "Summary of glances read"
+other = "Show the current statistics of some plugins, such as cpu, mem, or processlist"
+
+["glances.command.sample"]
+description = "Summary of glances sample"
+other = "Show chosen statistics as rows, one per interval"
+
+["glances.command.summary"]
+description = "Summary of glances summary"
+other = "Show an overview of this machine, or render a template"
+
+["glances.command.modules"]
+description = "Summary of glances modules"
+other = "List the plugins and exporters of glances, and the commands that can use each plugin"
+
+["glances.command.export_csv"]
+description = "Summary of glances export-csv"
+other = "Save statistics over time in a CSV file"
+
+["glances.command.export_json"]
+description = "Summary of glances export-json"
+other = "Save the latest statistics in a JSON file"
+
+["glances.arg.plugins"]
+description = "Summary of the plugins argument"
+other = "Plugins to read, such as cpu, mem, load, fs, network, sensors, or processlist"
+
+["glances.arg.stats"]
+description = "Summary of the stats argument"
+other = "Plugins such as load, or single fields such as cpu.total"
+
+["glances.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the new or replaced file"
+
+["glances.flag.interval"]
+description = "Summary of --interval"
+other = "Seconds between two refreshes, from 1 to 3600"
+
+["glances.flag.samples"]
+description = "Summary of --samples"
+other = "Number of rows, from 1 to 10000"
+
+["glances.flag.template"]
+description = "Summary of --template"
+other = "Jinja template to render instead of the built-in summary"
+
+["glances.flag.plugin"]
+description = "Summary of --plugin"
+other = "Plugin to save, which can repeat. Without it, the common plugins are saved"
+
+["glances.flag.cycles_csv"]
+description = "Summary of --cycles of export-csv"
+other = "Number of refreshes, from 3 to 10000. The first two give no row"
+
+["glances.flag.cycles_json"]
+description = "Summary of --cycles of export-json"
+other = "Number of refreshes before the file is final, from 3 to 10000"
+
+["glances.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without a question"
+
+["glances.text.without_data"]
+description = "Human note that names plugins or fields without data"
+other = "No data on this machine: {{.Names}}."
+
+["glances.text.failed"]
+description = "Human note that names plugins that failed"
+other = "glances could not read: {{.Names}}."
+
+["glances.text.exporters"]
+description = "Human line with the exporters of glances. Nicely offers only csv and json"
+other = "Exporters: {{.Names}}. Nicely offers csv and json."
+
+["glances.text.export_done"]
+description = "Human output after an export"
+other = "Saved {{.Output}} ({{.Size}})."
+
+["glances.text.export_dry_run"]
+description = "Human output for a dry run of an export"
+other = "Planned export to {{.Output}} of {{.Names}}."
+
+["glances.text.rows"]
+description = "Human output with the size of a CSV file"
+other = "Rows: {{.Rows}}, columns: {{.Columns}}."
+
+["glances.text.uneven"]
+description = "Human note about rows that came too early or too late"
+other = "Rows over a second off the interval: {{.Rows}}."
+
+["glances.error.unknown_plugin"]
+description = "Message for a plugin that the command cannot use"
+other = "{{.Value}} is not a plugin that this command can use."
+
+["glances.hint.unknown_plugin"]
+description = "Hint for a plugin that the command cannot use"
+other = "Run ncly glances modules to see the plugins of each command."
+
+["glances.error.bad_stat"]
+description = "Message for a malformed statistic"
+other = "{{.Value}} is not a statistic."
+
+["glances.hint.bad_stat"]
+description = "Hint for a malformed statistic"
+other = "Give a plugin such as load, or a plugin and one field such as cpu.total. A field covers every disk, interface, or other item."
+
+["glances.error.repeated_stat"]
+description = "Message for a repeated statistic"
+other = "{{.Value}} is selected twice."
+
+["glances.hint.repeated_stat"]
+description = "Hint for a repeated statistic"
+other = "Give each plugin or field once. A plugin already holds all of its fields."
+
+["glances.error.stat_not_found"]
+description = "Message for an unknown field of a plugin"
+other = "glances has no value for {{.Value}}."
+
+["glances.hint.stat_not_found"]
+description = "Hint for an unknown field of a plugin"
+other = "Run ncly glances read with the plugin to see its fields."
+
+["glances.error.interval"]
+description = "Message for an invalid interval"
+other = "{{.Value}} is not an interval."
+
+["glances.hint.interval"]
+description = "Hint for an invalid interval"
+other = "Give a whole number of seconds from 1 to 3600 to --interval."
+
+["glances.error.samples"]
+description = "Message for an invalid number of samples"
+other = "{{.Value}} is not a number of samples."
+
+["glances.hint.samples"]
+description = "Hint for an invalid number of samples"
+other = "Give a whole number from 1 to 10000 to --samples."
+
+["glances.error.cycles"]
+description = "Message for an invalid number of cycles"
+other = "{{.Value}} is not a number of cycles."
+
+["glances.hint.cycles"]
+description = "Hint for an invalid number of cycles"
+other = "Give a whole number from 3 to 10000 to --cycles."
+
+["glances.error.path_not_found"]
+description = "Message for a missing template"
+other = "Template not found: {{.Value}}."
+
+["glances.hint.path_not_found"]
+description = "Hint for a missing template"
+other = "Give the path of an existing template file."
+
+["glances.error.permission_denied"]
+description = "Message for an unreadable template"
+other = "Permission denied for {{.Value}}."
+
+["glances.hint.permission_denied"]
+description = "Hint for an unreadable template"
+other = "Check the permissions of the file and of its folders."
+
+["glances.error.not_a_file"]
+description = "Message for a template that is no regular file"
+other = "{{.Value}} is not a regular file."
+
+["glances.hint.not_a_file"]
+description = "Hint for a template that is no regular file"
+other = "Give the path of a template file."
+
+["glances.error.large_template"]
+description = "Message for a template that is too large"
+other = "The template {{.Value}} is over 1 MB."
+
+["glances.hint.large_template"]
+description = "Hint for a template that is too large"
+other = "Give a smaller template."
+
+["glances.error.binary_template"]
+description = "Message for a template that is not UTF-8 text"
+other = "The template {{.Value}} is not UTF-8 text."
+
+["glances.hint.binary_template"]
+description = "Hint for a template that is not UTF-8 text"
+other = "Save the template as UTF-8."
+
+["glances.error.invalid_template"]
+description = "Message for a template that glances cannot render"
+other = "glances cannot render the template: {{.Value}}."
+
+["glances.hint.invalid_template"]
+description = "Hint for a template that glances cannot render"
+other = "Correct the template. gl gives the statistics by plugin, such as gl.cpu, with the fields that ncly glances read shows."
+
+["glances.error.no_data"]
+description = "Message for a run without any statistic"
+other = "glances gave no data for this selection."
+
+["glances.hint.no_data"]
+description = "Hint for a run without any statistic"
+other = "Choose other plugins, or raise --interval or the number of refreshes."
+
+["glances.error.columns_changed"]
+description = "Message for a CSV export whose columns changed"
+other = "A disk, network interface, or other item came or went during the export, so its columns changed. Nothing was saved."
+
+["glances.hint.columns_changed"]
+description = "Hint for a CSV export whose columns changed"
+other = "Repeat the command, or choose plugins with fixed columns such as cpu, mem, and load."
+
+["glances.error.output_conflict"]
+description = "Message for an output that changed during the export"
+other = "{{.Value}} changed during the export, so it was not replaced."
+
+["glances.hint.output_conflict"]
+description = "Hint for an output that changed during the export"
+other = "Check the file, then repeat the command or choose another output path."
+
+["glances.error.output_parent"]
+description = "Message for an output in a missing folder"
+other = "The folder of {{.Value}} does not exist."
+
+["glances.hint.output_parent"]
+description = "Hint for an output in a missing folder"
+other = "Create that folder first, or choose another output path."
+
+["glances.error.output_permission"]
+description = "Message for an output that cannot be written"
+other = "{{.Value}} cannot be written."
+
+["glances.hint.output_permission"]
+description = "Hint for an output that cannot be written"
+other = "Check the permissions of its folder, or choose another output path."
+
+["glances.error.bad_output"]
+description = "Message for an unusable output path"
+other = "{{.Value}} cannot be an output file."
+
+["glances.hint.bad_output"]
+description = "Hint for an unusable output path"
+other = "Give the path of a new file, or of a regular file to replace."
+
+["glances.error.runtime"]
+description = "Message for an unexpected end or answer of glances"
+other = "glances failed, or gave an answer that this provider cannot read."
+
+["glances.hint.runtime"]
+description = "Hint for an unexpected end or answer of glances"
+other = "Repeat the command. If it fails again, run glances directly to see its message."

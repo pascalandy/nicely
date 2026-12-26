@@ -1,0 +1,139 @@
+# Runs of glances 5.0.0 (Arch package 5.0.0.1) in a container, on throwaway files, 2026-12-26.
+# Each output is cut. empty.conf is an empty file. Home folders and names are replaced.
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin processlist --export-process-filter .* --stdout-json processlist --stop-after 2 -t 1
+exit 0 2769ms
+{"processlist": []}
+{"processlist": [{"cpu_num": 10, "cpu_times": {"user": 0.26, "system": 0.04, "children_user": 0.0, "children_system": 0.0, "iowait": 0.0}, "nice": 0, "gids": {"real": 1000, "effective": 1000, "saved": 1000}, "memory_info": {"rss": 42020864, "vms": 203001856, "shared": 14454784, "text": 4096, "lib": 0, "data": 45862912, "dirty": 0}, "io_counters": [0, 0, 0, 0, 0], "cmdline": ["/usr/bin/python", "/usr/sbin/glances", "-
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin processlist --export-process-filter .*glances.* --stdout-csv processlist.name --stop-after 3 -t 1
+exit 0 3702ms
+
+
+
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin programlist --export-process-filter .* --stdout-json programlist --stop-after 2 -t 1
+exit 0 2505ms
+{"programlist": []}
+{"programlist": [{"time_since_update": 1, "num_threads": 6, "cpu_percent": 0, "memory_percent": 0.46638311960744516, "cpu_times": {"user": 0.8899999999999999, "system": 0.13, "children_user": 0.0, "children_system": 0.0, "iowait": 0.0}, "memory_info": {"rss": 154173440, "vms": 344850432, "shared": 55508992, "text": 16384, "lib": 0, "data": 119492608, "dirty": 0}, "io_counters": [0, 4096, 0, 0, 0], "name": "glances", 
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin processlist --export-process-filter ( --stdout-json processlist --stop-after 2 -t 1
+exit 0 2623ms
+{"processlist": []}
+{"processlist": []}
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu,fs --stdout-csv cpu.nope,cpu.total,fs.nope,fs.percent --stop-after 2 -t 1
+exit 0 2434ms
+cpu.nope,cpu.total,fs./run/podman-init.nope,fs./home/me/.cache/go-build.nope,fs./home/me/.cache/golangci-lint.nope,fs./home/me/data.nope,fs./home/me/repo.nope,fs./home/me/go/pkg/mod.nope,fs./home/me/data.nope,fs./run/podman-init.percent,fs./home/me/.cache/go-build.percent,fs./home/me/.cache/golang
+N/A,96.2,N/A,N/A,N/A,N/A,N/A,N/A,N/A,74.4,54.7,54.7,54.7,54.7,74.4,54.7
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin raid,cpu --stdout-csv raid,cpu.total --stop-after 2 -t 1
+exit 0 2457ms
+cpu.total
+95.7
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin raid --stdout-csv raid --stop-after 2 -t 1
+exit 0 2485ms
+
+
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export graph --export-graph-path graphs --stop-after 4 -t 1
+exit 2 410ms
+
+stderr: Export graph needs the pygal library (No module named 'pygal')
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export duckdb --stop-after 1 -t 1
+exit 2 417ms
+
+stderr: Missing duckdb config
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export influxdb2 --stop-after 1 -t 1
+exit 2 413ms
+
+stderr: Missing influxdb2 config
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export restful --stop-after 1 -t 1
+exit 2 542ms
+
+stderr: Missing restful config
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export statsd --stop-after 1 -t 1
+exit 2 578ms
+
+stderr: Missing statsd config
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin sensors,smart,gpu,containers,vms,wifi --stdout-json sensors,smart,gpu,containers,vms,wifi --stop-after 2 -t 1
+exit 0 2454ms
+{"sensors": [{"label": "Ambient", "unit": "C", "value": 51, "warning": 0, "critical": null, "type": "temperature_core"}, {"label": "CPU", "unit": "C", "value": 73, "warning": 0, "critical": null, "type": "temperature_core"}, {"label": "CPU Fan", "unit": "R", "value": 2442, "warning": null, "critical": null, "type": "fan_speed"}, {"label": "Composite", "unit": "C", "value": 53, "warning": 124, "critical": 144, "type":
+stderr: 
+
+$ glances --modules-list
+exit 0 524ms
+Plugins list: amps, cloud, connections, containers, core, cpu, diskio, folders, fs, gpu, ip, irq, llm_reporter, load, mem, memswap, mpp, network, now, npu, percpu, ports, processcount, processlist, programlist, psutilversion, quicklook, raid, sensors, smart, system, uptime, version, vms, wifi
+Exporters list: cassandra, clickhouse, couchdb, csv, duckdb, elasticsearch, graph, graphite, influxdb, influxdb2, influxdb3, json, kafka, mongodb, mqtt, nats, opentsdb, prometheus, rabbitmq, restful, riemann, statsd, timescaledb, zeromq
+
+stderr: 
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu --quiet --export csv --export-csv-file two.csv --stop-after 2 -t 1
+exit 0 1524ms
+
+stderr: 
+
+$ glances -C empty.conf --client localhost:1 --stop-after 1
+exit 0 540ms
+
+stderr: 
+
+$ glances --stdout-json nope --stop-after 1
+exit 0; stdout: {}; empty stderr
+
+$ glances --disable-plugin all --enable-plugin nope --stdout-json nope --stop-after 1
+exit 2; stderr: Unknown plugin 'nope' passed to --disable-plugin/--enable-plugin
+
+$ glances --quiet --export csv --export-csv-file no/dir/o.csv --stop-after 4 -t 1
+exit 2; stderr: Cannot create the CSV file: [Errno 2] No such file or directory: 'no/dir/o.csv'
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin cpu,mem --quiet --export csv --export-csv-file a.csv --stop-after N -t 1
+N=2: an empty file. N=3: a header and 1 row. N=5: a header and 3 rows. Always exit 0
+
+$ trap '' INT; timeout 8 glances -C empty.conf --disable-plugin all --enable-plugin core --stdout-json core --stop-after 1 -t 1
+prints its object, then never ends: exit 124 of timeout. glances stops its own --stdout runs with SIGINT
+
+$ glances -C empty.conf --fetch --fetch-template bin.tpl, with a template that is not UTF-8
+exit 1; stderr: a Python traceback that ends with UnicodeDecodeError
+$ glances -C empty.conf --fetch --fetch-template ok.tpl
+exit 0
+stdout:
+hi True
+second
+
+stderr:
+
+$ glances -C empty.conf --fetch --fetch-template bad.tpl
+exit 2
+stdout:
+
+stderr:
+--fetch: the template failed: UndefinedError: 'glances.api.GlancesAPI object' has no attribute 'nope'
+v4 templates need updating for v5 field names; see the plugin fields in docs/api/python.rst.
+
+$ glances -C empty.conf --fetch --fetch-template syn.tpl
+exit 2
+stdout:
+
+stderr:
+--fetch: the template failed: TemplateSyntaxError: Expected an expression, got 'end of statement block'
+v4 templates need updating for v5 field names; see the plugin fields in docs/api/python.rst.
+
