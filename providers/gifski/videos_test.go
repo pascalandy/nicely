@@ -89,12 +89,31 @@ func TestChangeDuringTheInspection(t *testing.T) {
 	dir := t.TempDir()
 	in, target := put(t, filepath.Join(dir, "in.mp4"), []byte("video")), put(t, filepath.Join(dir, "old.gif"), []byte("keep"))
 	tool(t, save, moving(t, 4, 2, 0, 5))
-	probe(t, "echo late >> '"+target+"'\n"+says(`"width":4,"height":2`))
-	if v, _ := run(t, call(t, "convert", flags{"force": "true"}, in, target)); v.Lead != "GIFSKI_OUTPUT_CONFLICT" {
-		t.Fatalf("got %+v", v)
+	for _, want := range []string{"keeplate\n", "late\n"} {
+		probe(t, "echo late >> '"+target+"'\n"+says(`"width":4,"height":2`))
+		if v, _ := run(t, call(t, "convert", flags{"force": "true"}, in, target)); v.Lead != "GIFSKI_OUTPUT_CONFLICT" {
+			t.Fatalf("got %+v", v)
+		}
+		if got, _ := os.ReadFile(target); string(got) != want {
+			t.Fatalf("output holds %q", got)
+		}
+		_ = os.Remove(target)
 	}
-	if got, _ := os.ReadFile(target); string(got) != "keeplate\n" {
-		t.Fatalf("output holds %q", got)
+}
+
+// TestRefusesBeforeTheConfirmation tells what is wrong with a call before it asks to replace a file.
+func TestRefusesBeforeTheConfirmation(t *testing.T) {
+	dir := t.TempDir()
+	in, old := put(t, filepath.Join(dir, "in.mp4"), []byte("video")), put(t, filepath.Join(dir, "old.gif"), []byte("keep"))
+	cut := put(t, filepath.Join(dir, "cut.gif"), []byte("GIF89a"))
+	tool(t, save, moving(t, 4, 2, 0, 5))
+	for _, tc := range []struct {
+		input, fps string
+		want       contract.Code
+	}{{in, "99", contract.UsageInvalid}, {cut, "", "GIFSKI_VIDEO_INVALID"}, {in, "", contract.ConfirmationRequired}} {
+		if v, _ := run(t, call(t, "convert", flags{"fps": tc.fps}, tc.input, old)); v.Lead != tc.want {
+			t.Errorf("%+v: got %+v", tc, v)
+		}
 	}
 }
 
