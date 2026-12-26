@@ -81,13 +81,16 @@ func checkPEMKey(name string) func([]byte) error {
 	}
 }
 
-// decode reads a file that holds one PEM block and nothing else. pem.Decode alone skips a broken block before a good one.
+// decode reads a file that holds one PEM block and nothing else, in the exact layout that openvpn writes.
+// pem.Decode is looser than openvpn: it skips a broken block, and it takes blank lines and lines of any length.
+// Only the line ends of Windows and white space after the block may differ.
 func decode(data []byte, name string) ([]byte, bool) {
-	if !bytes.HasPrefix(data, []byte("-----BEGIN "+name+"-----")) || bytes.Count(data, []byte("-----BEGIN")) != 1 {
+	block, _ := pem.Decode(data)
+	if block == nil || block.Type != name || len(block.Headers) != 0 {
 		return nil, false
 	}
-	block, rest := pem.Decode(data)
-	if block == nil || block.Type != name || len(block.Headers) != 0 || len(bytes.TrimSpace(rest)) != 0 {
+	text := bytes.TrimRight(bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n")), " \t\r\n")
+	if !bytes.Equal(text, bytes.TrimSpace(pem.EncodeToMemory(block))) {
 		return nil, false
 	}
 	return block.Bytes, true
