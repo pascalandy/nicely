@@ -47,15 +47,16 @@ func parsed(t *testing.T) contract.Manifest {
 const changed = "changed"
 
 // fake puts an mlr on PATH that answers the version probe, prints a clean syntax tree, then runs body.
-// It answers a read of the written file with the record that it put in the copy.
+// It answers a read of the written files with the number of each file, as in the copies.
 func fake(t *testing.T, body string) {
 	t.Helper()
-	bin, back := t.TempDir(), "1"
+	bin, back := t.TempDir(), "$n"
 	if body == changed {
-		body, back = table, "2"
+		body, back = teeFile+`if [ -n "$wrote" ]; then echo '{"a":1}'; exit 0; fi
+`+parts, "other"
 	}
-	body = `prev=; for a; do
-if [ "$a" = --no-auto-unflatten ]; then echo '{"a":"` + back + `"}'; exit 0; fi
+	body = `case "$*" in *--no-auto-unflatten*) n=0; for a; do if [ "$a" = --from ]; then n=$((n+1)); echo "{\"file\":\"$n\",\"record\":{\"a\":\"` + back + `\"}}"; fi; done; exit 0;; esac
+prev=; for a; do
 if [ "$prev" = --jvquoteall ] && [ "$a" != --folder ]; then echo '{"a":"1"}' > "$a"; fi
 prev=$a; done
 ` + body

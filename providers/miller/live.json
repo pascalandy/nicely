@@ -51,7 +51,9 @@
     "hash.csv": "I2lkLGIKMSxvawo=",
     "blank.csv": "aWQsbmFtZQoxLEFubgoyLAozLEJvYgo=",
     "longer.jsonl": "eyJhIjozfQp7ImEiOjEsImIiOjJ9Cg==",
-    "kinds.jsonl": "eyJrIjoieCIsImEiOjF9CnsiayI6InkiLCJiIjoyfQo="
+    "kinds.jsonl": "eyJrIjoieCIsImEiOjF9CnsiayI6InkiLCJiIjoyfQo=",
+    "depths.jsonl": "eyJrIjoieCIsImEiOnsiYiI6MX19CnsiayI6InkiLCJjIjp7ImQiOjJ9fQo=",
+    "void.jsonl": "eyJhIjoxfQp7fQo="
   },
   "Limits": {
     "RunSeconds": 300
@@ -6395,6 +6397,61 @@
               "split_y.csv": {
                 "Exists": true,
                 "Prefix": "6b2c620a792c320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-nested",
+          "Args": [
+            "split",
+            "depths.jsonl",
+            "--group-by",
+            "k",
+            "--to",
+            "csv",
+            "--output-dir",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "bytes_written": 20
+            },
+            "Files": {
+              "split_x.csv": {
+                "Exists": true,
+                "Prefix": "6b2c612e620a782c310a"
+              },
+              "split_y.csv": {
+                "Exists": true,
+                "Prefix": "6b2c632e640a792c320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-empty-record",
+          "Args": [
+            "split",
+            "void.jsonl",
+            "--size",
+            "1",
+            "--to",
+            "csv",
+            "--output-dir",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_EMPTY_OUTPUT",
+            "Files": {
+              "split_1.csv": {
+                "Exists": false
               }
             }
           }

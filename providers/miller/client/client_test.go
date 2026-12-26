@@ -1,8 +1,8 @@
 package client
 
 import (
+	"encoding/json"
 	"errors"
-	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -60,11 +60,11 @@ func TestCompare(t *testing.T) {
 		{"space for people", "pprint", `{"a b":"x y"}`, "", ""},
 		{"line break for people", "box", `{"a":"x\ny"}`, "", CodeUnsupportedValue},
 	} {
-		var got io.Reader
+		var got rows
 		if !forPeople(tc.to) {
-			got = strings.NewReader(tc.got)
+			got = readRows(strings.NewReader(tc.got))
 		}
-		err := plan{to: tc.to}.compare(strings.NewReader(tc.want), got)
+		err := plan{to: tc.to}.compare(readRows(strings.NewReader(tc.want)), got)
 		var own *Error
 		if errors.As(err, &own); (err != nil || tc.code != "") && (own == nil || own.Code != tc.code) {
 			t.Errorf("%s: got %v, want %q", tc.name, err, tc.code)
@@ -88,6 +88,7 @@ func TestCheckSeparators(t *testing.T) {
 		{"csv", `"`, "", false},
 		{"csv", "\u00a7", "", false},
 		{"csvlite", "\x01", "", true},
+		{"csv", "\x80", "", false},
 		{"tsv", "pipe", "", false},
 		{"asv", "pipe", "", false},
 		{"json", "pipe", "", false},
@@ -102,13 +103,24 @@ func TestCheckSeparators(t *testing.T) {
 	}
 }
 
-func TestCheckColumns(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "x")
-	for text, ok := range map[string]bool{`{"a":"1"}{"a":"2"}`: true, `{"a":"1"}{"b":"2"}`: false, `{"a"`: false} {
-		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
+// TestNumberedFiles gives the records of several files, where one file can lack a record or have one too many.
+func TestNumberedFiles(t *testing.T) {
+	dir := t.TempDir()
+	copies := []string{filepath.Join(dir, "1"), filepath.Join(dir, "2")}
+	for i, text := range []string{`{"a":"1"}`, `{"b":"2"}{"b":"3"}`} {
+		if err := os.WriteFile(copies[i], []byte(text), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if err := checkColumns(path); (err == nil) != ok {
+	}
+	for text, ok := range map[string]bool{
+		`{"file":"1","record":{"a":"1"}}{"file":"2","record":{"b":"2"}}{"file":"2","record":{"b":"3"}}`: true,
+		`{"file":"1","record":{"a":"1"}}{"file":"2","record":{"b":"2"}}`:                                false,
+		`{"file":"1","record":{"a":"1"}}{"file":"1","record":{"b":"2"}}{"file":"2","record":{"b":"3"}}`: false,
+		`{"file":"2","record":{"b":"2"}}{"file":"2","record":{"b":"3"}}`:                                false,
+		`{"a":"1"}`: false, "": false,
+	} {
+		err := plan{to: "csv"}.compareAll(copies, &numbered{dec: json.NewDecoder(strings.NewReader(text))})
+		if (err == nil) != ok {
 			t.Errorf("%s: %v", text, err)
 		}
 	}

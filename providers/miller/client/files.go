@@ -65,9 +65,6 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 	if err != nil {
 		return res, err
 	}
-	if err := c.checkInputs(ctx, call, p); err != nil {
-		return res, err
-	}
 	private, err := os.MkdirTemp("", "ncly-miller-")
 	if err != nil {
 		return res, drift(err.Error())
@@ -77,6 +74,9 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 		return res, err
 	}
 	if err := res.collect(p, private, folder); err != nil {
+		return res, err
+	}
+	if err := c.checkParts(ctx, call, p, private); err != nil {
 		return res, err
 	}
 	forced := make([]bool, len(res.Files))

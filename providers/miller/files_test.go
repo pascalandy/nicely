@@ -88,9 +88,13 @@ func TestArguments(t *testing.T) {
 	}
 }
 
+// teeFile makes a fake mlr tee that writes the file after its format.
+const teeFile = `prev=; for a; do case "$prev $a" in --o*" --"*) ;; --ocsv*|--odkvp*) echo a=1 > "$a"; wrote=1;; esac; prev=$a; done
+`
+
 // parts makes a fake mlr split that writes two files in the folder that follows --folder.
 const parts = `case "$*" in *--folder*) ;; *) echo a; echo 1; exit 0;; esac
-case "$*" in *"--jvquoteall --folder"*) while [ "$1" != --folder ]; do shift; done; echo '{"a":"1"}' > "$2/split_1.jsonl"; exit 0;; esac
+case "$*" in *"--jvquoteall --folder"*) while [ "$1" != --folder ]; do shift; done; echo '{"a":"1"}' > "$2/split_1.jsonl"; echo '{"a":"2"}' > "$2/split_2.jsonl"; exit 0;; esac
 while [ "$1" != --folder ]; do shift; done; printf 'a\n1\n' > "$2/split_1.csv"; printf 'a\n2\n' > "$2/split_2.csv"`
 
 func TestSplit(t *testing.T) {
@@ -122,7 +126,7 @@ func TestSplit(t *testing.T) {
 // TestTeeStaysPrivate checks the mode of the file that mlr opens itself, and the flat copy of nested values.
 func TestTeeStaysPrivate(t *testing.T) {
 	log := filepath.Join(t.TempDir(), "log")
-	fake(t, `case "$*" in *"tee --ocsv"*) ;; *) echo a; echo 1; exit 0;; esac; echo "$*" > '`+log+`'; for last; do :; done; /bin/ls -l "$last" >> '`+log+`'; printf 'a\n1\n' > "$last"; echo '{"a":1}'`)
+	fake(t, `echo "$*" > '`+log+`'; prev=; for a; do if [ "$prev" = --ocsv ]; then /bin/ls -l "$a" >> '`+log+`'; fi; prev=$a; done; `+teeFile+`echo '{"a":1}'`)
 	dir := t.TempDir()
 	in, out := put(t, dir, "in.json", "{\"a\":1}\n"), filepath.Join(dir, "out.csv")
 	v, data := run(t, newCall(t, "tee", flags{"output": out}, in))

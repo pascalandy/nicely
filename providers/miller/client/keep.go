@@ -49,7 +49,7 @@ func (p plan) separator() (string, error) {
 	if !named {
 		text = own
 	}
-	if !slices.Contains(separated, p.to) || len(text) != 1 || strings.Contains("\"=\\\n\r", text) {
+	if !slices.Contains(separated, p.to) || len(text) != 1 || text[0] > '\x7f' || strings.Contains("\"=\\\n\r", text) {
 		return "", usage("output_delimiter", own)
 	}
 	return text, nil

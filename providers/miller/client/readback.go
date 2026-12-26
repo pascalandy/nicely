@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -22,48 +23,64 @@ func forPeople(format string) bool {
 	return slices.Contains([]string{"pprint", "box", "markdown"}, format)
 }
 
-// guarded writes the file, then reads it with mlr and compares it with a copy in JSON Lines from the same run.
-// mlr exits 0 after it wrote a file that no program can read back (sources/miller-format-runs.txt).
+// copyOptions make a copy that keeps each value as its exact text.
+var copyOptions = []string{"--ojsonl", "--jvquoteall"}
+
+// guarded writes the file and a copy of its records in the same run, then compares both.
 func (c Client) guarded(ctx context.Context, call provider.Call, p plan, stage string) error {
+	return private(func(dir string) error {
+		copied := filepath.Join(dir, "copy")
+		args := slices.Concat(p.args(p.to, nil), []string{"then", "flatten", "then", "tee"}, copyOptions, []string{copied})
+		if err := c.write(ctx, call, p, args, stage); err != nil {
+			return err
+		}
+		return c.sameRecords(ctx, call, p, []string{stage}, []string{copied})
+	})
+}
+
+func private(work func(dir string) error) error {
 	dir, err := os.MkdirTemp("", "ncly-miller-")
 	if err != nil {
 		return drift(err.Error())
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	copied, written := filepath.Join(dir, "copy"), filepath.Join(dir, "written")
-	if err := c.write(ctx, call, p, append(p.args(p.to, nil), "then", "flatten", "then", "tee", "--ojsonl", "--jvquoteall", copied), stage); err != nil {
-		return err
-	}
-	want, err := os.Open(copied)
-	if err != nil {
-		return drift(err.Error())
-	}
-	defer func() { _ = want.Close() }()
+	return work(dir)
+}
+
+// sameRecords reads the written files with mlr, and compares each one with its copy.
+// mlr exits 0 after it wrote a file that no program can read back (sources/miller-format-runs.txt).
+func (c Client) sameRecords(ctx context.Context, call provider.Call, p plan, written, copies []string) error {
 	if forPeople(p.to) {
-		return p.compare(want, nil)
+		return p.compareAll(copies, nil)
 	}
-	// The link has no extension, because mlr would unpack a file named .gz.
-	full, err := filepath.Abs(stage)
-	if err == nil {
-		err = os.Symlink(full, written)
-	}
-	if err != nil {
-		return drift(err.Error())
-	}
-	got, end := io.Pipe()
-	result := make(chan error, 1)
-	go func() {
-		err := p.compare(want, got)
-		_, _ = io.Copy(io.Discard, got)
-		result <- err
-	}()
-	_, err = c.exec(ctx, call, c.program(p.readArgs(written), p.input(), end))
-	_ = end.Close()
-	same := <-result
-	if err != nil {
-		return err
-	}
-	return same
+	return private(func(dir string) error {
+		links := make([]string, len(written))
+		for i, path := range written {
+			// The link has no extension, because mlr would unpack a file named .gz.
+			links[i] = filepath.Join(dir, strconv.Itoa(i+1))
+			full, err := filepath.Abs(path)
+			if err == nil {
+				err = os.Symlink(full, links[i])
+			}
+			if err != nil {
+				return drift(err.Error())
+			}
+		}
+		got, end := io.Pipe()
+		result := make(chan error, 1)
+		go func() {
+			err := p.compareAll(copies, &numbered{dec: json.NewDecoder(got)})
+			_, _ = io.Copy(io.Discard, got)
+			result <- err
+		}()
+		_, err := c.exec(ctx, call, c.program(p.readArgs(links), p.input(), end))
+		_ = end.Close()
+		same := <-result
+		if err != nil {
+			return err
+		}
+		return same
+	})
 }
 
 func (c Client) write(ctx context.Context, call provider.Call, p plan, args []string, stage string) error {
@@ -80,7 +97,8 @@ func (c Client) write(ctx context.Context, call provider.Call, p plan, args []st
 	return notEmpty(stage)
 }
 
-func (p plan) readArgs(path string) []string {
+// readArgs reads all files in one run. Each record comes with the number of its file.
+func (p plan) readArgs(paths []string) []string {
 	args := append([]string{"--norc", "-M", "--no-shell"}, formatOption("i", p.to)...)
 	if text, _ := p.separator(); text != "" { // prepare refused a wrong one
 		args = append(args, "--ifs="+text)
@@ -88,11 +106,67 @@ func (p plan) readArgs(path string) []string {
 	if p.headerless() {
 		args = append(args, "--implicit-csv-header")
 	}
-	return append(args, "--ojsonl", "--jvquoteall", "--no-auto-unflatten", "--from", path, "cat")
+	args = append(append(args, copyOptions...), "--no-auto-unflatten")
+	for _, path := range paths {
+		args = append(args, "--from", path)
+	}
+	return append(args, "put", "-q", `emit mapsum({"file": FILENUM}, {"record": $*})`)
 }
 
 func (p plan) headerless() bool {
 	return p.Flags["headerless-output"] == "true" && slices.Contains([]string{"csv", "csvlite", "tsv", "tsvlite"}, p.to)
+}
+
+// rows returns the next record, or io.EOF.
+type rows func() (row, error)
+
+func readRows(r io.Reader) rows {
+	dec := json.NewDecoder(r)
+	return func() (row, error) { return readRow(dec) }
+}
+
+// numbered splits the answer of readArgs into the records of each file.
+type numbered struct {
+	dec    *json.Decoder
+	number string
+	next   row
+	err    error
+	loaded bool
+}
+
+func (n *numbered) file(number int) rows {
+	return func() (row, error) {
+		if !n.loaded {
+			n.number, n.next, n.err = readNumbered(n.dec)
+			n.loaded = true
+		}
+		if n.err != nil {
+			return row{}, n.err
+		}
+		if n.number != strconv.Itoa(number) {
+			return row{}, io.EOF
+		}
+		n.loaded = false
+		return n.next, nil
+	}
+}
+
+func readNumbered(dec *json.Decoder) (number string, r row, err error) {
+	for _, want := range []json.Token{json.Delim('{'), "file", nil, "record"} {
+		token, err := dec.Token()
+		if err != nil {
+			return "", r, err
+		}
+		if want == nil {
+			number, _ = token.(string)
+		} else if token != want {
+			return "", r, drift("mlr gave no number of a file")
+		}
+	}
+	if r, err = readRow(dec); err == nil {
+		_, err = dec.Token()
+	}
+	return number, r, err
 }
 
 // row is one flat record. Miller reads the line break of Windows as a line feed, so both count as the same text.
@@ -144,15 +218,31 @@ func (c *columns) fit(r *row) error {
 	return nil
 }
 
-// compare refuses a file whose records are not the records of the result. It gets no second reader for a format for people.
-func (p plan) compare(want, got io.Reader) error {
-	expected, table, fits, some := json.NewDecoder(want), columns{}, true, false
-	var actual *json.Decoder
-	if got != nil {
-		actual = json.NewDecoder(got)
+// compareAll compares each copy with the records of the written file that has its number.
+func (p plan) compareAll(copies []string, got *numbered) error {
+	for i, path := range copies {
+		f, err := os.Open(path)
+		if err != nil {
+			return drift(err.Error())
+		}
+		var actual rows
+		if got != nil {
+			actual = got.file(i + 1)
+		}
+		err = p.compare(readRows(f), actual)
+		_ = f.Close()
+		if err != nil {
+			return err
+		}
 	}
+	return nil
+}
+
+// compare refuses a file whose records are not the records of the result. A format for people has no second reader.
+func (p plan) compare(want, got rows) error {
+	table, fits, some := columns{}, true, false
 	for {
-		w, err := readRow(expected)
+		w, err := want()
 		if errors.Is(err, io.EOF) {
 			break
 		}
@@ -165,20 +255,20 @@ func (p plan) compare(want, got io.Reader) error {
 				return err
 			}
 		}
-		if actual == nil {
+		if got == nil {
 			fits = fits && !slices.ContainsFunc(slices.Concat(w.names, w.values), func(text string) bool { return strings.ContainsAny(text, "\r\n") })
 			continue
 		}
 		if fits {
-			g, err := readRow(actual)
+			g, err := got()
 			fits = err == nil && slices.Equal(w.values, g.values) && (p.to == "nidx" || p.headerless() || slices.Equal(w.names, g.names))
 		}
 	}
 	if !some {
 		return &Error{Code: CodeEmptyOutput}
 	}
-	if fits && actual != nil {
-		_, err := readRow(actual)
+	if fits && got != nil {
+		_, err := got()
 		fits = errors.Is(err, io.EOF)
 	}
 	if !fits {
@@ -187,62 +277,25 @@ func (p plan) compare(want, got io.Reader) error {
 	return nil
 }
 
-// checkInputs does the same comparison for tee and split, which write their files themselves.
-func (c Client) checkInputs(ctx context.Context, call provider.Call, p plan) error {
+// checkParts splits the records once more to JSON Lines, and compares each written file with its copy.
+// The names of both files differ only in their extension.
+func (c Client) checkParts(ctx context.Context, call provider.Call, p plan, folder string) error {
 	if nested(p.to) {
 		return nil
 	}
-	dir, err := os.MkdirTemp("", "ncly-miller-")
+	entries, err := os.ReadDir(folder)
 	if err != nil {
 		return drift(err.Error())
 	}
-	defer func() { _ = os.RemoveAll(dir) }()
-	same := p
-	same.Verb, same.words = Verb{Name: "cat"}, words{main: p.words.main}
-	if p.Verb.Name != "split" || !oneTable(p.to) {
-		return c.guarded(ctx, call, same, filepath.Join(dir, "all"))
-	}
-	// Each file of a split has its own names, so only the records of one file must match.
-	same.words.last = []string{"then", "unsparsify"}
-	if err := c.guarded(ctx, call, same, filepath.Join(dir, "all")); err != nil {
-		return err
-	}
-	files := filepath.Join(dir, "files")
-	if err := os.Mkdir(files, 0o700); err != nil {
-		return drift(err.Error())
-	}
-	if _, err := c.answer(ctx, call, p, []string{"--ojsonl", "--jvquoteall", "--folder", files}); err != nil {
-		return err
-	}
-	entries, err := os.ReadDir(files)
-	if err != nil {
-		return drift(err.Error())
-	}
-	for _, e := range entries {
-		if err := checkColumns(filepath.Join(files, e.Name())); err != nil {
+	return private(func(dir string) error {
+		if _, err := c.answer(ctx, call, p, append(slices.Clone(copyOptions), "--folder", dir)); err != nil {
 			return err
 		}
-	}
-	return nil
-}
-
-func checkColumns(path string) error {
-	f, err := os.Open(path)
-	if err != nil {
-		return drift(err.Error())
-	}
-	defer func() { _ = f.Close() }()
-	dec, table := json.NewDecoder(f), columns{}
-	for {
-		r, err := readRow(dec)
-		if errors.Is(err, io.EOF) {
-			return nil
+		var written, copies []string
+		for _, e := range entries {
+			written = append(written, filepath.Join(folder, e.Name()))
+			copies = append(copies, filepath.Join(dir, strings.TrimSuffix(e.Name(), filepath.Ext(e.Name()))+".jsonl"))
 		}
-		if err != nil {
-			return drift(err.Error())
-		}
-		if err := table.fit(&r); err != nil {
-			return err
-		}
-	}
+		return c.sameRecords(ctx, call, p, written, copies)
+	})
 }
