@@ -8,7 +8,6 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
-	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -153,7 +152,7 @@ func (c Client) Merge(ctx context.Context, call provider.Call, w Write, input st
 		// Without --force, Watson prints the counts and then asks a question, which an empty stdin ends.
 		out, err := s.run(ctx, utcZone, "merge", "--", file)
 		var asked *exitError
-		if errors.As(err, &asked) && strings.TrimSpace(asked.stderr) == "Aborted!" {
+		if errors.As(err, &asked) && asked.unanswered() {
 			out, err = asked.stdout, nil
 		}
 		if err != nil {
