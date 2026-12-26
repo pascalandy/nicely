@@ -1,0 +1,491 @@
+format_version = 1
+contract_version = 1
+domain = "thingscli"
+
+[programs.things-cli]
+version = "0.2.1"
+install = { uv = ["uv", "tool", "install", "things-cli==0.2.1", "--with", "things.py==1.1.0"] }
+
+[programs.sqlite3]
+version = "3.55.0"
+install = { brew = ["brew", "install", "sqlite"], pacman = ["sudo", "pacman", "-S", "sqlite"] }
+
+[[errors]]
+code = "THINGSCLI_MISSING"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_READ"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_INVALID"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_WAL"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_SCHEMA"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_TAG"
+exit = 2
+
+[[commands]]
+path = "thingscli"
+summary = "thingscli.summary"
+examples = ["ncly thingscli today tasks.sqlite --json"]
+
+[[commands]]
+path = "thingscli inbox"
+summary = "thingscli.command.inbox"
+examples = ["ncly thingscli inbox tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli today"
+summary = "thingscli.command.today"
+examples = ["ncly thingscli today tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli upcoming"
+summary = "thingscli.command.upcoming"
+examples = ["ncly thingscli upcoming tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli anytime"
+summary = "thingscli.command.anytime"
+examples = ["ncly thingscli anytime tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli completed"
+summary = "thingscli.command.completed"
+examples = ["ncly thingscli completed tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli someday"
+summary = "thingscli.command.someday"
+examples = ["ncly thingscli someday tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli canceled"
+summary = "thingscli.command.canceled"
+examples = ["ncly thingscli canceled tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli trash"
+summary = "thingscli.command.trash"
+examples = ["ncly thingscli trash tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli todos"
+summary = "thingscli.command.todos"
+examples = ["ncly thingscli todos tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli all"
+summary = "thingscli.command.all"
+examples = ["ncly thingscli all tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli areas"
+summary = "thingscli.command.areas"
+examples = ["ncly thingscli areas tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli projects"
+summary = "thingscli.command.projects"
+examples = ["ncly thingscli projects tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli logbook"
+summary = "thingscli.command.logbook"
+examples = ["ncly thingscli logbook tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli logtoday"
+summary = "thingscli.command.logtoday"
+examples = ["ncly thingscli logtoday tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli createdtoday"
+summary = "thingscli.command.createdtoday"
+examples = ["ncly thingscli createdtoday tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli tags"
+summary = "thingscli.command.tags"
+examples = ["ncly thingscli tags tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli deadlines"
+summary = "thingscli.command.deadlines"
+examples = ["ncly thingscli deadlines tasks.sqlite --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+  { name = "project", value = "text", summary = "thingscli.project" },
+  { name = "area", value = "text", summary = "thingscli.area" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }
+
+[[commands]]
+path = "thingscli search"
+summary = "thingscli.command.search"
+examples = ["ncly thingscli search tasks.sqlite Inbox --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["things-cli", "sqlite3"] }
+args = [
+  { name = "database", required = true, summary = "thingscli.database" },
+  { name = "query", required = true, summary = "thingscli.query" },
+]
+flags = [
+  { name = "format", value = "text", summary = "thingscli.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "bytes", "format", "content"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+format = { enum = ["json", "csv", "opml", "gantt"] }
+content = { type = "string" }

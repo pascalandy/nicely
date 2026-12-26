@@ -1,0 +1,65 @@
+things-cli (version 0.2.1)
+usage: things-cli [-h] [-p FILTER_PROJECT] [-a FILTER_AREA] [-t FILTER_TAG]
+                  [-e] [-o] [-j] [-c] [-g] [-r] [-d DATABASE] [--version]
+                  command ...
+
+Simple read-only Thing 3 CLI.
+
+positional arguments:
+  command
+    inbox               Shows inbox tasks
+    today               Shows todays tasks
+    upcoming            Shows upcoming tasks
+    anytime             Shows anytime tasks
+    completed           Shows completed tasks
+    someday             Shows someday tasks
+    canceled            Shows canceled tasks
+    trash               Shows trashed tasks
+    todos               Shows all todos
+    all                 Shows all tasks
+    areas               Shows all areas
+    projects            Shows all projects
+    logbook             Shows completed tasks
+    logtoday            Shows tasks completed today
+    createdtoday        Shows tasks created today
+    tags                Shows all tags ordered by their usage
+    deadlines           Shows tasks with due dates
+    feedback            Give feedback
+    search              Searches for a specific task
+
+options:
+  -h, --help            show this help message and exit
+  -p, --filter-project FILTER_PROJECT
+                        filter by project
+  -a, --filter-area FILTER_AREA
+                        filter by area
+  -t, --filtertag FILTER_TAG
+                        filter by tag
+  -e, --only-projects   export only projects
+  -o, --opml            output as OPML
+  -j, --json            output as JSON
+  -c, --csv             output as CSV
+  -g, --gantt           output as mermaid-js GANTT
+  -r, --recursive       in-depth output
+  -d, --database DATABASE
+                        set path to database
+  --version, -v         show program's version number and exit
+usage: things-cli search [-h] string
+
+positional arguments:
+  string      String to search for
+
+options:
+  -h, --help  show this help message and exit
+3.55.0 2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56alt1 (64-bit)
+            defaults.pop("tag")
+            defaults.pop("project")
+            defaults.pop("area")
+            defaults.pop("project")
+            result = getattr(api, "last")("1d")
+                api.search(
+            webbrowser.open("https://github.com/thingsapi/things-cli/issues")
+ENVIRONMENT_VARIABLE_WITH_FILEPATH = "THINGSDB"
+        If the environment variable `THINGSDB` is set, then use that path.
+        uri = f"file:{self.filepath}?mode=ro"
+ValueError: Unrecognized tag type: 'NoSuchTag'

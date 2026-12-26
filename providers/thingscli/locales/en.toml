@@ -1,0 +1,200 @@
+["thingscli.error.missing"]
+description = "Things error missing"
+other = "The snapshot is missing"
+
+["thingscli.hint.missing"]
+description = "Things hint missing"
+other = "Supply the path of an existing Things snapshot"
+
+["thingscli.error.read"]
+description = "Things error read"
+other = "Cannot read the snapshot"
+
+["thingscli.hint.read"]
+description = "Things hint read"
+other = "Choose a readable regular file"
+
+["thingscli.error.invalid"]
+description = "Things error invalid"
+other = "The snapshot is empty or damaged"
+
+["thingscli.hint.invalid"]
+description = "Things hint invalid"
+other = "Export a fresh, complete SQLite backup"
+
+["thingscli.error.wal"]
+description = "Things error wal"
+other = "The snapshot requires a journal"
+
+["thingscli.hint.wal"]
+description = "Things hint wal"
+other = "Use a standalone backup in DELETE journal mode without sidecars"
+
+["thingscli.error.schema"]
+description = "Things error schema"
+other = "This database lacks Things tables"
+
+["thingscli.hint.schema"]
+description = "Things hint schema"
+other = "Choose a Things 3 database snapshot"
+
+["thingscli.error.tag"]
+description = "Things error tag"
+other = "Unknown tag"
+
+["thingscli.hint.tag"]
+description = "Things hint tag"
+other = "Use a tag title from thingscli tags"
+
+["thingscli.error.format"]
+description = "Things error format"
+other = "Unknown output format"
+
+["thingscli.hint.format"]
+description = "Things hint format"
+other = "Choose json, csv, opml or gantt"
+
+["thingscli.error.query"]
+description = "Things error query"
+other = "The search text is blank"
+
+["thingscli.hint.query"]
+description = "Things hint query"
+other = "Supply a word or phrase to search for"
+
+["thingscli.error.project"]
+description = "Things error project"
+other = "Invalid project ID"
+
+["thingscli.hint.project"]
+description = "Things hint project"
+other = "Copy a 22-character UUID from thingscli projects"
+
+["thingscli.error.area"]
+description = "Things error area"
+other = "Invalid area ID"
+
+["thingscli.hint.area"]
+description = "Things hint area"
+other = "Copy a 22-character UUID from thingscli areas"
+
+["thingscli.error.blank"]
+description = "Things error blank"
+other = "The tag is blank"
+
+["thingscli.hint.blank"]
+description = "Things hint blank"
+other = "Supply a nonempty tag title"
+
+["thingscli.error.runtime"]
+description = "Things error runtime"
+other = "Could not verify the Things response"
+
+["thingscli.hint.runtime"]
+description = "Things hint runtime"
+other = "Check the snapshot and the installed things-cli and things.py versions"
+
+["thingscli.text"]
+description = "Things text"
+one = "{{.Count}} entry in {{.Format}}"
+other = "{{.Count}} entries in {{.Format}}"
+
+["thingscli.summary"]
+description = "Things summary"
+other = "Read, search and export views from a local Things database snapshot"
+
+["thingscli.database"]
+description = "Things database"
+other = "Standalone Things SQLite snapshot"
+
+["thingscli.query"]
+description = "Things query"
+other = "Text to find"
+
+["thingscli.format"]
+description = "Things format"
+other = "Render as json (default), csv, opml or gantt"
+
+["thingscli.project"]
+description = "Things project"
+other = "Project UUID"
+
+["thingscli.area"]
+description = "Things area"
+other = "Area UUID"
+
+["thingscli.tag"]
+description = "Things tag"
+other = "Exact tag title"
+
+["thingscli.command.inbox"]
+description = "Things command inbox"
+other = "Read tasks in the inbox"
+
+["thingscli.command.today"]
+description = "Things command today"
+other = "Read tasks due or scheduled for today"
+
+["thingscli.command.upcoming"]
+description = "Things command upcoming"
+other = "Find tasks scheduled for later"
+
+["thingscli.command.anytime"]
+description = "Things command anytime"
+other = "List available tasks"
+
+["thingscli.command.completed"]
+description = "Things command completed"
+other = "List completed tasks"
+
+["thingscli.command.someday"]
+description = "Things command someday"
+other = "List tasks saved for someday"
+
+["thingscli.command.canceled"]
+description = "Things command canceled"
+other = "List canceled tasks"
+
+["thingscli.command.trash"]
+description = "Things command trash"
+other = "Inspect the trash"
+
+["thingscli.command.todos"]
+description = "Things command todos"
+other = "List open to-dos"
+
+["thingscli.command.all"]
+description = "Things command all"
+other = "Read the grouped Things overview"
+
+["thingscli.command.areas"]
+description = "Things command areas"
+other = "List areas and their IDs"
+
+["thingscli.command.projects"]
+description = "Things command projects"
+other = "List open projects and their IDs"
+
+["thingscli.command.logbook"]
+description = "Things command logbook"
+other = "Read completed and canceled tasks"
+
+["thingscli.command.logtoday"]
+description = "Things command logtoday"
+other = "Read tasks closed today"
+
+["thingscli.command.createdtoday"]
+description = "Things command createdtoday"
+other = "Find open tasks created in the last day"
+
+["thingscli.command.tags"]
+description = "Things command tags"
+other = "List tag names"
+
+["thingscli.command.deadlines"]
+description = "Things command deadlines"
+other = "Find tasks with deadlines"
+
+["thingscli.command.search"]
+description = "Things command search"
+other = "Search tasks by text"

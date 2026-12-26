@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "13dc57b98876f7409ce5e3961ed6ddf90255d67524d60e06d6c184bbe79ee4f5"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["inbox", "today", "upcoming", "anytime", "completed", "someday", "canceled", "trash", "todos", "all", "areas", "projects", "logbook", "logtoday", "createdtoday", "tags", "deadlines", "search"]

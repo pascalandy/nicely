@@ -1,0 +1,405 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "things-cli"
+executable = "things-cli"
+public_name = "thingscli"
+version = "0.2.1"
+
+[[programs]]
+executable = "sqlite3"
+version = "3.55.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.2.1"
+location = "sources/help.txt"
+sha256 = "b238103aa529b6892e133ed8ca93859d89b1815306b2d7cabcd43eb1dc8b454a"
+items = ["inbox", "today", "upcoming", "anytime", "completed", "someday", "canceled", "trash", "todos", "all", "areas", "projects", "logbook", "logtoday", "createdtoday", "tags", "deadlines", "search", "feedback", "help", "version", "project", "area", "tag", "csv", "opml", "gantt", "database", "json"]
+
+[[jobs]]
+id = "inbox"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "today"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "upcoming"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "anytime"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "completed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "someday"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "canceled"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "todos"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "all"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "areas"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "projects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "logbook"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "logtoday"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "createdtoday"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "deadlines"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "feedback"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "inbox"
+source_id = "help"
+kind = "operation"
+source = "inbox"
+flags = []
+target = "result"
+job = "inbox"
+
+[[coverage]]
+id = "today"
+source_id = "help"
+kind = "operation"
+source = "today"
+flags = []
+target = "result"
+job = "today"
+
+[[coverage]]
+id = "upcoming"
+source_id = "help"
+kind = "operation"
+source = "upcoming"
+flags = []
+target = "result"
+job = "upcoming"
+
+[[coverage]]
+id = "anytime"
+source_id = "help"
+kind = "operation"
+source = "anytime"
+flags = []
+target = "result"
+job = "anytime"
+
+[[coverage]]
+id = "completed"
+source_id = "help"
+kind = "operation"
+source = "completed"
+flags = []
+target = "result"
+job = "completed"
+
+[[coverage]]
+id = "someday"
+source_id = "help"
+kind = "operation"
+source = "someday"
+flags = []
+target = "result"
+job = "someday"
+
+[[coverage]]
+id = "canceled"
+source_id = "help"
+kind = "operation"
+source = "canceled"
+flags = []
+target = "result"
+job = "canceled"
+
+[[coverage]]
+id = "trash"
+source_id = "help"
+kind = "operation"
+source = "trash"
+flags = []
+target = "result"
+job = "trash"
+
+[[coverage]]
+id = "todos"
+source_id = "help"
+kind = "operation"
+source = "todos"
+flags = []
+target = "result"
+job = "todos"
+
+[[coverage]]
+id = "all"
+source_id = "help"
+kind = "operation"
+source = "all"
+flags = []
+target = "result"
+job = "all"
+
+[[coverage]]
+id = "areas"
+source_id = "help"
+kind = "operation"
+source = "areas"
+flags = []
+target = "result"
+job = "areas"
+
+[[coverage]]
+id = "projects"
+source_id = "help"
+kind = "operation"
+source = "projects"
+flags = []
+target = "result"
+job = "projects"
+
+[[coverage]]
+id = "logbook"
+source_id = "help"
+kind = "operation"
+source = "logbook"
+flags = []
+target = "result"
+job = "logbook"
+
+[[coverage]]
+id = "logtoday"
+source_id = "help"
+kind = "operation"
+source = "logtoday"
+flags = []
+target = "result"
+job = "logtoday"
+
+[[coverage]]
+id = "createdtoday"
+source_id = "help"
+kind = "operation"
+source = "createdtoday"
+flags = []
+target = "result"
+job = "createdtoday"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "tags"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "deadlines"
+source_id = "help"
+kind = "operation"
+source = "deadlines"
+flags = []
+target = "result"
+job = "deadlines"
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "search"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "feedback"
+source_id = "help"
+kind = "operation"
+source = "feedback"
+flags = []
+target = "exclusion"
+job = "feedback"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "things-cli"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "things-cli"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "project"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["-p"]
+target = "parameter"
+job = "todos"
+name = "project"
+assertion = "project"
+
+[[coverage]]
+id = "area"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["-a"]
+target = "parameter"
+job = "todos"
+name = "area"
+assertion = "area"
+
+[[coverage]]
+id = "tag"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["-t"]
+target = "parameter"
+job = "todos"
+name = "tag"
+assertion = "tag"
+
+[[coverage]]
+id = "csv"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["--csv"]
+target = "parameter"
+job = "todos"
+name = "csv"
+assertion = "csv"
+
+[[coverage]]
+id = "opml"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["--opml"]
+target = "parameter"
+job = "todos"
+name = "opml"
+assertion = "opml"
+
+[[coverage]]
+id = "gantt"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["--gantt"]
+target = "parameter"
+job = "todos"
+name = "gantt"
+assertion = "gantt"
+
+[[coverage]]
+id = "database"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["-d"]
+target = "parameter"
+job = "todos"
+name = "database"
+assertion = "database"
+
+[[coverage]]
+id = "json"
+source_id = "help"
+kind = "flag"
+source = "todos"
+flags = ["--json"]
+target = "parameter"
+job = "todos"
+name = "json"
+assertion = "json"

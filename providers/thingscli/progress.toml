@@ -1,0 +1,205 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "a1fd27dbeb283759d59d470eb5d4b247c64384caa48112308a1207bc61c1c89b"
+
+[[jobs]]
+id = "inbox"
+source = "inbox"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli inbox"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "today"
+source = "today"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli today"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "upcoming"
+source = "upcoming"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli upcoming"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "anytime"
+source = "anytime"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli anytime"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "completed"
+source = "completed"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli completed"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "someday"
+source = "someday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli someday"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "canceled"
+source = "canceled"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli canceled"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "trash"
+source = "trash"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli trash"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "todos"
+source = "todos"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli todos"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "all"
+source = "all"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli all"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "areas"
+source = "areas"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli areas"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "projects"
+source = "projects"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli projects"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "logbook"
+source = "logbook"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli logbook"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "logtoday"
+source = "logtoday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli logtoday"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "createdtoday"
+source = "createdtoday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli createdtoday"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "tags"
+source = "tags"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli tags"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "deadlines"
+source = "deadlines"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli deadlines"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli search"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "feedback"
+source = "feedback"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "things-cli"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "things-cli"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
