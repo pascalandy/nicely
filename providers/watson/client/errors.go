@@ -72,6 +72,11 @@ func (e *exitError) Error() string { return fmt.Sprintf("exit %d", e.exit) }
 // asksForName is the question of confirm_new_project and confirm_new_tag. See Config in sources/watson-experiments.txt.
 const asksForName = "does not exist yet. Create it?"
 
+// unanswered reports a question that an empty stdin ended. See Merge in sources/watson-experiments.txt.
+func (e *exitError) unanswered() bool {
+	return e.exit == 1 && strings.TrimSpace(e.stderr) == "Aborted!"
+}
+
 // failures maps the messages of Watson. Each one stands in sources/watson-experiments.txt.
 var failures = []struct {
 	text string
