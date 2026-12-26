@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 	"testing"
@@ -75,6 +76,20 @@ func TestExportSavesTheFile(t *testing.T) {
 	holds(t, out, `{"cpu":{"total":1}}`+"\n")
 	if got["bytes_written"] != int64(20) {
 		t.Fatalf("got %+v", got)
+	}
+}
+
+// TestProcessExport covers the plugin that glances adds to a list of processes.
+func TestProcessExport(t *testing.T) {
+	for _, name := range []string{"processlist", "programlist"} {
+		fake(t, saves(`{"processcount":{"total":1},"`+name+`":{"1.pid":1}}`))
+		out := filepath.Join(t.TempDir(), "out.json")
+		for _, dry := range []string{"true", "false"} {
+			got, _ := run(t, newCall(t, "export-json", []string{out}, "plugin", name, "dry-run", dry))
+			if !slices.Equal(got["plugins"].([]string), []string{name, "processcount"}) {
+				t.Fatalf("got %+v", got)
+			}
+		}
 	}
 }
 

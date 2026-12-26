@@ -52,11 +52,18 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Saved
 	if len(names) == 0 {
 		names = defaults()
 	}
+	// glances turns on processcount with either of them, and exports it too.
+	if (slices.Contains(names, "processlist") || slices.Contains(names, "programlist")) && !slices.Contains(names, "processcount") {
+		names = append(names, "processcount")
+	}
 	_, statErr := os.Lstat(e.Path)
 	saved := Saved{Plugins: names, Empty: []string{}, Overwrite: statErr == nil}
 	out := platform.FileOutput{Path: e.Path, Replace: e.Replace}
-	if err := out.Check(); err != nil || e.DryRun {
-		return saved, outputError(err, e.Path)
+	if err := out.Check(); err != nil {
+		return saved, checkError(err, e.Path)
+	}
+	if e.DryRun {
+		return saved, nil
 	}
 	var data []byte
 	saved.BytesWritten, err = out.Publish(func(stage string) error {

@@ -66,10 +66,10 @@ read = "processlist with --stdout-json and --stdout-csv"
 
 [[facts]]
 kind = "sourced"
-statement = "Processes: the export of processlist and programlist is empty without --export-process-filter. The client passes the pattern .* when the caller asks for them. An invalid pattern gives an empty list with exit 0, so the provider does not expose the pattern."
-source = "sources/glances-runs.txt"
+statement = "Processes: the export of processlist and programlist is empty without --export-process-filter. The client passes the pattern .* when the caller asks for them. An invalid pattern gives an empty list with exit 0, so the provider does not expose the pattern. glances turns on processcount with either of them. The JSON export then holds it too, so the client adds it to the plugins of the answer."
+source = "sources/glances-runs.txt and sources/glances-template-export-runs.txt"
 revision = "glances 5.0.0"
-read = "--export-process-filter with .* and with an open parenthesis"
+read = "--export-process-filter with .* and with an open parenthesis, and the plugins of a JSON export of processlist"
 
 [[facts]]
 kind = "sourced"
@@ -87,10 +87,10 @@ read = "a run under trap '' INT"
 
 [[facts]]
 kind = "sourced"
-statement = "Templates: --fetch-template renders a Jinja file in a sandbox. A failure exits 2 with --fetch: the template failed on stderr. A template that is not UTF-8 ends in a traceback with exit 1, so the client checks it first."
-source = "sources/glances-runs.txt"
+statement = "Templates: --fetch-template renders a Jinja file in a sandbox. A failure exits 2 with --fetch: the template failed on stderr. A template that is not UTF-8 ends in a traceback with exit 1, so the client checks it first. An error of Python in the template, such as a division by zero, ends in a traceback with exit 1 that names the template."
+source = "sources/glances-runs.txt and sources/glances-template-export-runs.txt"
 revision = "glances 5.0.0"
-read = "a good, an unknown name, a syntax error, and a binary template"
+read = "a good, an unknown name, a syntax error, a binary template, a division by zero, and a long range"
 
 [[facts]]
 kind = "sourced"

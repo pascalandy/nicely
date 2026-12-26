@@ -1,0 +1,22 @@
+Runs of glances 5.0.0 in a container, with an empty glances.conf
+
+$ glances -C empty.conf --fetch --fetch-template div.tpl, where div.tpl holds {{ 1/0 }}
+exit 1; stderr is a Python traceback that ends with:
+  File "<template>", line 1, in top-level template code
+ZeroDivisionError: division by zero
+
+$ glances -C empty.conf --fetch --fetch-template loop.tpl, where loop.tpl holds {% for i in range(10**9) %}x{% endfor %}
+exit 1; stderr is a Python traceback that ends with:
+  File "<template>", line 1, in top-level template code
+  File "/usr/lib/python3.14/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/jinja2/sandbox.py", line 94, in safe_range
+    raise OverflowError(
+    ...<2 lines>...
+    )
+OverflowError: Range too big. The sandbox blocks ranges larger than MAX_RANGE (100000).
+
+$ glances -C empty.conf --disable-plugin all --enable-plugin processlist --export-process-filter .* --quiet --export json --export-json-file p.json --stop-after 4
+exit 0; plugins of p.json:
+processcount processlist

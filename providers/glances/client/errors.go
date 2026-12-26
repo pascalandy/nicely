@@ -47,11 +47,20 @@ func Usage(reason, value string) error {
 // cannot render, as sources/glances-runs.txt shows it.
 const templateFailed = "--fetch: the template failed: "
 
+// templateFrame names the frame of the template in a Python traceback. glances
+// 5.0.0 ends with one for a failure such as a division by zero, as
+// sources/glances-template-export-runs.txt shows it.
+const templateFrame = "  File \"<template>\", line "
+
 // mapStderr maps a failed run. An unknown failure is RUNTIME.
 func mapStderr(stderr []byte) error {
 	if rest, found := strings.CutPrefix(string(stderr), templateFailed); found {
 		cause, _, _ := strings.Cut(rest, "\n")
 		return &Error{Code: CodeInvalidTemplate, Reason: "invalid_template", Value: cause}
+	}
+	if _, rest, found := strings.Cut(string(stderr), templateFrame); found {
+		lines := strings.Split(strings.TrimSpace(rest), "\n")
+		return &Error{Code: CodeInvalidTemplate, Reason: "invalid_template", Value: lines[len(lines)-1]}
 	}
 	return runtimeError()
 }
@@ -65,6 +74,15 @@ func inputError(err error, path string) error {
 		return &Error{Code: CodePermissionDenied, Reason: "permission_denied", Value: path}
 	}
 	return Usage("not_a_file", path)
+}
+
+// checkError maps a refusal of the output path before the run. Every one is a fault of the path.
+func checkError(err error, path string) error {
+	var typed *Error
+	if mapped := outputError(err, path); errors.As(mapped, &typed) && typed.Code != contract.Runtime {
+		return mapped
+	}
+	return Usage("bad_output", path)
 }
 
 // outputError maps a failure of the output path, before or during publication.

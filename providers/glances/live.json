@@ -38,6 +38,7 @@
         {"Job": "export-csv", "ID": "export-csv-no-data", "Args": ["export-csv", "out.csv", "--plugin", "raid", "--json"], "Expected": {"Exit": 1, "Code": "GLANCES_NO_DATA", "Files": {"out.csv": {"Exists": false}}}},
         {"Job": "export-json", "ID": "export-json", "Args": ["export-json", "out.json", "--json"], "Expected": {"Fields": {"cycles": 4}, "Files": {"out.json": {"Exists": true, "Prefix": "7b22"}}}},
         {"Job": "export-json", "ID": "export-json-plugin", "Args": ["export-json", "out.json", "--plugin", "core", "--json"], "Expected": {"Fields": {"without_data_count": 0}, "Files": {"out.json": {"Exists": true, "Prefix": "7b22636f7265223a7b"}}}},
+        {"Job": "export-json", "ID": "export-json-processes", "Args": ["export-json", "out.json", "--plugin", "processlist", "--json"], "Expected": {"Fields": {"without_data_count": 0}, "Files": {"out.json": {"Exists": true, "Prefix": "7b2270726f63657373636f756e74223a7b"}}}},
         {"Job": "export-json", "ID": "export-json-occupied", "Args": ["export-json", "kept.json", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.json": {"Exists": true, "Same": true}}}},
         {"Job": "export-json", "ID": "export-json-dry-run", "Args": ["export-json", "out.json", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.json": {"Exists": false}}}},
         {"Job": "export-json", "ID": "export-json-missing-folder", "Args": ["export-json", "nope/out.json", "--json"], "Expected": {"Exit": 2, "Code": "GLANCES_PATH_NOT_FOUND"}}
