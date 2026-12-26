@@ -63,7 +63,7 @@ func handleRun(ctx context.Context, call provider.Call) contract.Outcome {
 	case dryRun:
 		provider.PrintLine(call, call.Printer.T("fastfetch.text.run_plan"))
 		for _, program := range ran.Programs {
-			provider.PrintLine(call, provider.Display(program.Command))
+			provider.PrintLine(call, provider.Display(program.Line()))
 		}
 		data["dry_run"] = true
 		data["pending_checks"] = []provider.PendingCheck{{ID: "programs.run", Message: call.Printer.T("fastfetch.text.pending_programs")}}
