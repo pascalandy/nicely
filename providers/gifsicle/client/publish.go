@@ -50,20 +50,28 @@ func (r Request) reserve(f *File) error {
 // look keeps the state of an output before the work, so a later change by another program is seen.
 func (f *File) look() { f.stood = unix.Lstat(f.Path, &f.was) == nil }
 
-// unchanged reports whether a file to replace is still the one of look. A program cannot set the change time, as it can
-// set the time of the content.
+// unchanged reports whether an output is as the call found it: still free, or still the same file to replace.
+// A program cannot set the change time, as it can set the time of the content.
 func (f *File) unchanged() bool {
 	var now unix.Stat_t
-	return !f.Replaces || f.stood && unix.Lstat(f.Path, &now) == nil &&
-		now.Dev == f.was.Dev && now.Ino == f.was.Ino && now.Size == f.was.Size && now.Ctim == f.was.Ctim
+	err := unix.Lstat(f.Path, &now)
+	if !f.Replaces {
+		return err != nil
+	}
+	return f.stood && err == nil && now.Dev == f.was.Dev && now.Ino == f.was.Ino && now.Mode == f.was.Mode &&
+		now.Size == f.was.Size && now.Mtim == f.was.Mtim && now.Ctim == f.was.Ctim
 }
 
 // publish writes the checked bytes to the paths of the caller. A file that another program changed is kept.
 func publish(files []File, force bool) error {
 	for i := range files {
 		// A change that is already there stops the call before the first file.
-		if !files[i].unchanged() {
-			return &ConflictError{files[i].Path}
+		switch f := &files[i]; {
+		case f.unchanged():
+		case f.Replaces:
+			return &ConflictError{f.Path}
+		default:
+			return mapOutput(f.Path, force, fs.ErrExist)
 		}
 	}
 	for i := range files {
@@ -77,13 +85,13 @@ func publish(files []File, force bool) error {
 					return err
 				case !bytes.Equal(got, f.raw):
 					return io.ErrUnexpectedEOF
-				case !f.unchanged():
+				case f.Replaces && !f.unchanged():
 					return platform.ErrOutputChanged
 				}
 				return nil
 			})
 		if err != nil {
-			return mapOutput(f.Path, force || f.Replaces, err)
+			return mapOutput(f.Path, force || f.Replaces || i > 0, err)
 		}
 	}
 	return nil

@@ -136,7 +136,7 @@ func (p *picture) facts(m measured) Facts {
 	f := Facts{
 		Width: w, Height: h, Frames: len(p.frames), Loop: p.loop, Colors: len(m.colors), Transparent: m.clear,
 		Comments: p.comments, Extensions: p.extensions, Background: p.background,
-		Left: first.left, Top: first.top, Delay: first.delay * 10, Disposal: first.disposal,
+		Names: p.loose, Left: first.left, Top: first.top, Delay: first.delay * 10, Disposal: first.disposal,
 	}
 	if p.table == nil {
 		f.Background = -1

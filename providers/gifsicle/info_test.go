@@ -1,6 +1,7 @@
 package gifsicle
 
 import (
+	"bytes"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -32,7 +33,7 @@ func TestInfo(t *testing.T) {
 	if v.Exit != 0 || data["frames"] != 2 || data["compressed_bytes"] != 18 || data["table_colors"] != 4 || data["loop_count"] != 0 {
 		t.Fatalf("got %+v, %v", v, data)
 	}
-	for _, change := range [][2]string{{"5x4\n  global", "6x4\n  global"}, {"0.10s", "0.30s"}, {"loop forever", "loop count 3"}, {"image #1", "picture 1"}} {
+	for _, change := range [][2]string{{"5x4\n  global", "6x4\n  global"}, {"\nEND", "\n  end extension 0xC8\nEND"}, {"0.10s", "0.30s"}, {"loop forever", "loop count 3"}, {"image #1", "picture 1"}} {
 		tool(t, strings.Replace(script, change[0], change[1], 1), nil)
 		if v, _ := run(t, call(t, "info", nil, in)); v.Lead != contract.Runtime || v.Exit != contract.ExitRuntime {
 			t.Errorf("%v: got %+v", change, v)
@@ -51,13 +52,20 @@ func TestInfoComments(t *testing.T) {
 	}
 }
 
-// TestInfoExtensions counts as gifsicle does: a buffer block is dropped, and a name after the last frame is an extension.
+// TestInfoExtensions counts as gifsicle does: a buffer block is dropped, and a name after the last frame is a name.
 func TestInfoExtensions(t *testing.T) {
 	raw := animation(t, 5, 0, 1)
 	in := put(t, filepath.Join(t.TempDir(), "in.gif"), append(raw[:len(raw)-1:len(raw)-1], "\x21\xff\x0bNETSCAPE2.0\x05\x02\x00\x00\x01\x00\x00\x21\xce\x02ab\x00\x3b"...))
 	tool(t, strings.Replace(strings.Replace(report, "cat ", "/bin/cat ", 1), "\nEND", "\n  end extension 0xCE\nEND", 1), nil)
-	if v, data := run(t, call(t, "info", nil, in)); v.Exit != 0 || data["extensions"] != 1 {
-		t.Fatalf("got %+v, %v", v, data["extensions"])
+	if v, data := run(t, call(t, "info", nil, in)); v.Exit != 0 || data["names"] != 1 || data["extensions"] != 0 {
+		t.Fatalf("got %+v, %v", v, data)
+	}
+	// A name before a frame belongs to that frame.
+	at := bytes.Index(raw, []byte("\x2c\x00\x00\x00\x00"))
+	put(t, in, append(append(raw[:at:at], "\x21\xce\x02ab\x00"...), raw[at:]...))
+	tool(t, strings.Replace(report, "cat ", "/bin/cat ", 1), nil)
+	if v, data := run(t, call(t, "info", nil, in)); v.Exit != 0 || data["names"] != 1 {
+		t.Fatalf("a named frame: got %+v, %v", v, data["names"])
 	}
 	tool(t, save, append(raw[:len(raw)-1:len(raw)-1], "\x21\xc8\x01x\x00\x3b"...))
 	if v, _ := run(t, call(t, "extension", map[string]string{"number": "200", "data": "x"}, in, in+".out.gif")); v.Exit != 0 {

@@ -33,6 +33,8 @@ type Info struct {
 	Messages        []string
 }
 
+const nameLabel = "0xCE"
+
 // The lines of gifsicle --cinfo --xinfo --sinfo, as sources/gifsicle-experiments.txt shows them.
 var (
 	screenLine   = regexp.MustCompile(`^  logical screen ([0-9]+)x([0-9]+)$`)
@@ -73,7 +75,7 @@ func (c Client) Inspect(ctx context.Context, call provider.Call, path string) (I
 }
 
 func (i *Info) read(text string, p *picture) error {
-	width, height, turns := 0, 0, -1
+	width, height, turns, loose := 0, 0, -1, 0
 	for line := range strings.Lines(text) {
 		line = strings.TrimSuffix(line, "\n")
 		var last *Frame
@@ -104,7 +106,12 @@ func (i *Info) read(text string, p *picture) error {
 		case match(commentLine, line, &m):
 			i.Comments = append(i.Comments, m[1])
 		case match(extendedLine, line, &m):
-			i.Extensions = append(i.Extensions, m[1])
+			// gifsicle lists a name that has no frame after it as an extension.
+			if m[1] == nameLabel {
+				loose++
+			} else {
+				i.Extensions = append(i.Extensions, m[1])
+			}
 		case last != nil && match(sizeLine, line, &m):
 			last.CompressedBytes = atoi(m[1])
 			i.CompressedBytes += last.CompressedBytes
@@ -117,7 +124,7 @@ func (i *Info) read(text string, p *picture) error {
 	}
 	// The report has no version, so a new shape must not pass for an answer.
 	ok := width == p.width && height == p.height && turns == p.loop && len(i.List) == len(p.frames) && len(i.Colors) == len(p.table) &&
-		len(i.Comments) == p.comments
+		len(i.Comments) == p.comments && loose == p.loose && len(i.Extensions) == p.extensions
 	for n, f := range p.frames {
 		ok = ok && i.List[n].Index == n && i.List[n].Width == f.width && i.List[n].Height == f.height &&
 			i.List[n].Left == f.left && i.List[n].Top == f.top && i.List[n].DelayMS == f.delay*10 &&
@@ -128,8 +135,6 @@ func (i *Info) read(text string, p *picture) error {
 	}
 	// gifsicle prints each byte outside ASCII as an octal number, so the texts come from the file.
 	i.Comments = p.texts
-	// gifsicle also counts a name that has no frame after it.
-	i.Facts.Extensions = len(i.Extensions)
 	for n, f := range p.frames {
 		i.List[n].Name = strings.ToValidUTF8(f.name, "\uFFFD")
 	}

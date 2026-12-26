@@ -37,6 +37,7 @@ type picture struct {
 	table                []rgb
 	loop                 int // -1 without a loop, and 0 for an endless one.
 	comments, extensions int
+	loose                int      // The names after the last frame, which gifsicle keeps and --no-names removes.
 	texts                []string // The comments.
 	frames               []frame
 }
@@ -126,7 +127,7 @@ func parse(raw []byte) (*picture, error) {
 				return nil, errGIF
 			}
 			p.frames = append(p.frames, next)
-			next = frame{transparent: -1}
+			next, p.loose = frame{transparent: -1}, 0
 		default:
 			return nil, errGIF
 		}
@@ -155,6 +156,7 @@ func (p *picture) extension(c *cursor, next *frame) {
 		}
 	case labelName:
 		next.name = string(c.blocks())
+		p.loose++
 	case labelApp:
 		id := string(c.take(c.byte()))
 		data := c.blocks()

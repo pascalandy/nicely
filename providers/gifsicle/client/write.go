@@ -55,6 +55,10 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if err != nil {
 		return Result{}, err
 	}
+	// A damaged image is refused before the call asks to replace a file.
+	if err := s.decode(); err != nil {
+		return Result{}, err
+	}
 	if r.Verb == "explode" {
 		res.Files = nil
 		for _, n := range t.parts {
@@ -74,11 +78,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	return res, publish(res.Files, r.Force)
 }
 
-// make decodes the inputs, runs gifsicle, and decodes and checks what it made.
+// make runs gifsicle, and decodes and checks what it made.
 func (s *session) make(ctx context.Context, t task, r Request, res *Result) error {
-	if err := s.decode(); err != nil {
-		return err
-	}
 	stage := filepath.Join(s.dir, "out")
 	ended, err := s.run(ctx, append(t.args, "--output", stage))
 	var lost *ColorError
@@ -195,6 +196,7 @@ func (s *session) parts(t task, stage string, res *Result) error {
 		w, h := p.canvas()
 		joined.width, joined.height = max(joined.width, w), max(joined.height, h)
 		joined.table, joined.comments, joined.extensions = p.table, joined.comments+p.comments, joined.extensions+p.extensions
+		joined.loose += p.loose
 		joined.frames = append(joined.frames, p.frames[0])
 		t.order = append(t.order, place{0, n})
 	}

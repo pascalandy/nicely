@@ -87,12 +87,13 @@ func TestRefusesBeforeTheConfirmation(t *testing.T) {
 	raw := animation(t, 5, 1)
 	in, old := put(t, filepath.Join(dir, "in.gif"), raw), put(t, filepath.Join(dir, "old.gif"), []byte("keep"))
 	cut := put(t, filepath.Join(dir, "cut.gif"), raw[:len(raw)-4])
+	bad := put(t, filepath.Join(dir, "bad.gif"), narrowed(raw))
 	tool(t, save, raw)
 	for _, tc := range []struct {
 		input string
 		flags flags
 		want  contract.Code
-	}{{in, flags{"level": "9"}, contract.UsageInvalid}, {cut, nil, "GIFSICLE_INVALID_IMAGE"}, {in, nil, contract.ConfirmationRequired}} {
+	}{{in, flags{"level": "9"}, contract.UsageInvalid}, {cut, nil, "GIFSICLE_INVALID_IMAGE"}, {bad, nil, "GIFSICLE_INVALID_IMAGE"}, {in, nil, contract.ConfirmationRequired}} {
 		if v, _ := run(t, call(t, "optimize", tc.flags, tc.input, old)); v.Lead != tc.want {
 			t.Errorf("%+v: got %+v", tc, v)
 		}
