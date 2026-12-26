@@ -10,4 +10,5 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `hunspell` | external | `hunspell` | none | none | Check, correct, and analyze the spelling of local text files, and list dictionaries | Distilled; verified with `just distill verify` |
 | `jrnl` | external | `jrnl` | none | none | Write, search, count, export, and import the entries of plain-text jrnl journals | Distilled; verified with `just distill verify` |
+| `scanimage` | external | `scanimage` | none | none | Scan pages from a scanner of this machine into image files, and list scanners and their options | Distilled; verified with `just distill verify` |
 | `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |
