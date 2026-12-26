@@ -183,7 +183,7 @@ requires = { bins = ["inkscape"] }
 args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
 modes = { dry_run = true }
 flags = [
-  { name = "id", value = "id", summary = "inkscape.id" },
+  { name = "id", value = "id", required = true, summary = "inkscape.id" },
   { name = "force", shorthand = "f", summary = "inkscape.force" },
 ]
 
@@ -225,7 +225,7 @@ requires = { bins = ["inkscape"] }
 args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
 modes = { dry_run = true }
 flags = [
-  { name = "number", value = "number", summary = "inkscape.number" },
+  { name = "number", value = "number", required = true, summary = "inkscape.number" },
   { name = "force", shorthand = "f", summary = "inkscape.force" },
 ]
 

@@ -12,11 +12,13 @@ import (
 func (r *Result) verify(data []byte, verb string, flags map[string]string) error {
 	switch r.Format {
 	case "svg":
-		if checkSVG(data, false, verb == "outline") == nil {
+		if checkResult(data, verb != "", verb == "outline") == nil {
 			return nil
 		}
 	case "pdf":
-		return pdf.Verify(data)
+		if bytes.HasPrefix(data, []byte("%PDF-1.4")) && pdf.Verify(data) == nil {
+			return nil
+		}
 	case "png":
 		buf := bytes.NewReader(data)
 		img, err := png.Decode(buf)

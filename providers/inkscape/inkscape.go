@@ -67,13 +67,14 @@ func run(ctx context.Context, call provider.Call) contract.Outcome {
 
 func failure(call provider.Call, err error) contract.Outcome {
 	var problem *client.Failure
+	var drawing *client.Drawing
 	switch {
 	case errors.As(err, &problem):
 		return problem.Outcome
 	case errors.Is(err, client.ErrOptions):
 		return provider.Fail(call, contract.UsageInvalid, "inkscape.usage", "inkscape.options", nil)
-	case errors.Is(err, client.ErrDrawing):
-		return provider.Fail(call, client.BadInput, "inkscape.invalid", "inkscape.fix", nil)
+	case errors.As(err, &drawing):
+		return provider.Fail(call, client.BadInput, "inkscape.invalid", "inkscape.fix."+drawing.Cause, nil)
 	case errors.Is(err, platform.ErrOutputChanged):
 		return provider.Fail(call, client.Conflict, "inkscape.conflict", "inkscape.retry", nil)
 	}

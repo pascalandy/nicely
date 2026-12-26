@@ -5,131 +5,175 @@ import (
 	"encoding/xml"
 	"errors"
 	"io"
-	"math"
 	"regexp"
-	"strconv"
+	"slices"
 	"strings"
 )
 
-type Box struct {
-	ID     string  `json:"id"`
-	X      float64 `json:"x"`
-	Y      float64 `json:"y"`
-	Width  float64 `json:"width"`
-	Height float64 `json:"height"`
-}
+const (
+	svgSpace   = "http://www.w3.org/2000/svg"
+	xlinkSpace = "http://www.w3.org/1999/xlink"
+)
 
-func parseBoxes(text string) ([]Box, error) {
-	var boxes []Box
-	for line := range strings.SplitSeq(strings.TrimSuffix(text, "\n"), "\n") {
-		fields := strings.Split(line, ",")
-		if len(fields) != 5 || fields[0] == "" {
-			return nil, ErrResult
-		}
-		b := Box{ID: fields[0]}
-		for i, p := range []*float64{&b.X, &b.Y, &b.Width, &b.Height} {
-			n, err := strconv.ParseFloat(fields[i+1], 64)
-			if err != nil || math.IsNaN(n) || math.IsInf(n, 0) || i >= 2 && n < 0 {
-				return nil, ErrResult
-			}
-			*p = n
-		}
-		boxes = append(boxes, b)
+var editorSpaces = []string{"http://www.inkscape.org/namespaces/inkscape", "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"}
+
+// Attributes whose value can hold a CSS url().
+var paints = []string{"style", "fill", "stroke", "filter", "mask", "clip-path", "marker", "marker-start", "marker-mid", "marker-end", "cursor"}
+
+var embeddedURL = regexp.MustCompile(`(?i)url\(\s*(?:"\s*(?:#|data:)[^"]*"|'\s*(?:#|data:)[^']*'|(?:#|data:)[^)'"]*)\s*\)`)
+
+// checkCSS refuses a style that names a file or an address. An escape could hide one.
+func checkCSS(text string) error {
+	rest := strings.ToLower(embeddedURL.ReplaceAllString(text, ""))
+	if strings.Contains(rest, "url(") || strings.Contains(rest, "@import") {
+		return refuse(External)
 	}
-	return boxes, nil
+	if strings.Contains(rest, "\\") {
+		return refuse(Unsupported)
+	}
+	return nil
 }
 
-var localURL = regexp.MustCompile(`(?i)url\(\s*['"]?#([a-z0-9_.:-]+)['"]?\s*\)`)
+// checkSVG reads an input before Inkscape can resolve its files or addresses: Inkscape replaces a lost one with a placeholder and exits 0.
+func checkSVG(raw []byte) error { return checkNested(raw, 0) }
 
-// Check decoded attributes before the editor can resolve files or URLs.
-// Reject CSS escapes, external styles and alternate bases even on local fragments.
-func checkSVG(raw []byte, input, outline bool) error {
+func checkNested(raw []byte, depth int) error {
+	var stack []string
+	var css strings.Builder
+	return walk(raw, func(tok xml.Token) error {
+		switch t := tok.(type) {
+		case xml.Directive:
+			if bytes.Contains(t, []byte("<!ENTITY")) {
+				return refuse(Unsupported)
+			}
+		case xml.ProcInst:
+			if t.Target == "xml-stylesheet" {
+				return refuse(External)
+			}
+		case xml.CharData:
+			if len(stack) > 0 && stack[len(stack)-1] == "style" {
+				css.Write(t)
+			}
+		case xml.EndElement:
+			stack = stack[:len(stack)-1]
+			if t.Name.Local == "style" {
+				defer css.Reset()
+				return checkCSS(css.String())
+			}
+		case xml.StartElement:
+			parent := ""
+			if len(stack) > 0 {
+				parent = stack[len(stack)-1]
+			}
+			stack = append(stack, t.Name.Local)
+			return checkElement(t, parent, depth)
+		}
+		return nil
+	})
+}
+
+func checkElement(t xml.StartElement, parent string, depth int) error {
+	name := t.Name.Local
+	switch strings.ToLower(name) {
+	case "foreignobject":
+		// A switch has a drawing for the programs that skip this element, as Inkscape does.
+		if parent != "switch" {
+			return refuse(Unsupported)
+		}
+	case "include", "video", "audio", "link":
+		return refuse(Unsupported)
+	}
+	linked, absolute := false, false
+	for _, a := range t.Attr {
+		v := strings.TrimSpace(a.Value)
+		local := strings.ToLower(a.Name.Local)
+		switch {
+		case local == "base":
+			return refuse(External)
+		case local == "absref":
+			absolute = true
+		case local == "href" && (a.Name.Space == "" || a.Name.Space == xlinkSpace):
+			linked = true
+			embedded := strings.HasPrefix(strings.ToLower(v), "data:")
+			if name != "a" && v != "" && !strings.HasPrefix(v, "#") && !embedded {
+				return refuse(External)
+			}
+			if embedded && slices.Contains([]string{"image", "feImage"}, name) {
+				if err := checkEmbedded(v, depth); err != nil {
+					return err
+				}
+			}
+		case a.Name.Space != "":
+		case slices.Contains(paints, local):
+			if err := checkCSS(v); err != nil {
+				return err
+			}
+		case !validLength(name, a.Name.Local, v):
+			return refuse(Broken)
+		}
+	}
+	if absolute && !linked {
+		return refuse(External)
+	}
+	return nil
+}
+
+// checkResult reads an SVG that Inkscape wrote. A plain SVG has no editor metadata, and an outline has no text.
+func checkResult(raw []byte, plain, outline bool) error {
+	return walk(raw, func(tok xml.Token) error {
+		t, ok := tok.(xml.StartElement)
+		if !ok {
+			return nil
+		}
+		if outline && (t.Name.Local == "text" || t.Name.Local == "flowRoot") {
+			return ErrResult
+		}
+		if plain && slices.Contains(editorSpaces, t.Name.Space) {
+			return ErrResult
+		}
+		for _, a := range t.Attr {
+			if plain && slices.Contains(editorSpaces, a.Name.Space) {
+				return ErrResult
+			}
+		}
+		return nil
+	})
+}
+
+// walk gives each token of one complete svg document.
+func walk(raw []byte, visit func(xml.Token) error) error {
 	dec := xml.NewDecoder(bytes.NewReader(raw))
-	depth := 0
-	root := false
-	ids := map[string]bool{}
-	var refs []string
+	depth, root := 0, false
 	for {
 		tok, err := dec.Token()
 		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
-			return ErrDrawing
+			return refuse(Broken)
 		}
 		switch t := tok.(type) {
-		case xml.Directive:
-			return ErrDrawing
-		case xml.ProcInst:
-			if t.Target != "xml" {
-				return ErrDrawing
-			}
 		case xml.CharData:
 			if depth == 0 && len(bytes.TrimSpace(t)) > 0 {
-				return ErrDrawing
+				return refuse(Broken)
 			}
 		case xml.EndElement:
 			depth--
 		case xml.StartElement:
-			name := t.Name.Local
 			if depth == 0 {
-				if root || name != "svg" || t.Name.Space != "" && t.Name.Space != "http://www.w3.org/2000/svg" {
-					return ErrDrawing
+				if root || t.Name.Local != "svg" || t.Name.Space != "" && t.Name.Space != svgSpace {
+					return refuse(Broken)
 				}
 				root = true
 			}
 			depth++
-			if outline && (name == "text" || name == "flowRoot") {
-				return ErrDrawing
-			}
-			if !input {
-				continue
-			}
-			switch strings.ToLower(name) {
-			case "script", "image", "feimage", "style", "foreignobject", "color-profile", "link", "include", "video", "audio":
-				return ErrDrawing
-			}
-			seen := map[xml.Name]bool{}
-			for _, a := range t.Attr {
-				if seen[a.Name] {
-					return ErrDrawing
-				}
-				seen[a.Name] = true
-				v := strings.TrimSpace(a.Value)
-				if a.Name.Space == "" && !validLength(name, a.Name.Local, v) {
-					return ErrDrawing
-				}
-				switch strings.ToLower(a.Name.Local) {
-				case "base", "absref", "src":
-					return ErrDrawing
-				case "href":
-					if !strings.HasPrefix(v, "#") {
-						return ErrDrawing
-					}
-					refs = append(refs, v[1:])
-				case "id":
-					if ids[v] || v == "" {
-						return ErrDrawing
-					}
-					ids[v] = true
-				}
-				for _, m := range localURL.FindAllStringSubmatch(v, -1) {
-					refs = append(refs, m[1])
-				}
-				rest := strings.ToLower(localURL.ReplaceAllString(v, ""))
-				if strings.Contains(rest, "url(") || strings.Contains(rest, "@import") || strings.Contains(rest, "/*") || strings.Contains(rest, "\\") {
-					return ErrDrawing
-				}
-			}
+		}
+		if err := visit(tok); err != nil {
+			return err
 		}
 	}
-	for _, id := range refs {
-		if !ids[id] {
-			return ErrDrawing
-		}
-	}
-	if !root || depth != 0 {
-		return ErrDrawing
+	if !root {
+		return refuse(Broken)
 	}
 	return nil
 }

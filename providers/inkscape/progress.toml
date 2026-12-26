@@ -11,9 +11,7 @@ class = "command"
 wave = 1
 command = "inkscape render"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:16"
+status = "implemented"
 
 [[jobs]]
 id = "vector"
@@ -23,9 +21,7 @@ class = "command"
 wave = 1
 command = "inkscape vector"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:59"
+status = "implemented"
 
 [[jobs]]
 id = "plain"
@@ -35,9 +31,7 @@ class = "command"
 wave = 1
 command = "inkscape plain"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:98"
+status = "implemented"
 
 [[jobs]]
 id = "outline"
@@ -47,9 +41,7 @@ class = "command"
 wave = 1
 command = "inkscape outline"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:140"
+status = "implemented"
 
 [[jobs]]
 id = "object"
@@ -59,9 +51,7 @@ class = "command"
 wave = 1
 command = "inkscape object"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:179"
+status = "implemented"
 
 [[jobs]]
 id = "page"
@@ -71,9 +61,7 @@ class = "command"
 wave = 1
 command = "inkscape page"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:226"
+status = "implemented"
 
 [[jobs]]
 id = "bounds"
@@ -83,9 +71,7 @@ class = "command"
 wave = 1
 command = "inkscape bounds"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:269"
+status = "implemented"
 
 [[jobs]]
 id = "clean"
@@ -95,9 +81,7 @@ class = "command"
 wave = 1
 command = "inkscape clean"
 owner = "codex"
-status = "tested"
-tool_version = "1.4.4"
-evidence = "providers/inkscape/live.json:283"
+status = "implemented"
 
 [[jobs]]
 id = "with-gui"

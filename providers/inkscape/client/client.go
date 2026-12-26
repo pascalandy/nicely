@@ -23,13 +23,6 @@ const (
 	Conflict contract.Code = "INKSCAPE_OUTPUT_CONFLICT"
 )
 
-var (
-	ErrDrawing  = errors.New("invalid drawing")
-	ErrOptions  = errors.New("invalid options")
-	ErrResult   = errors.New("incomplete result")
-	ErrOccupied = errors.New("occupied destination")
-)
-
 type Failure struct{ Outcome contract.Outcome }
 
 func (*Failure) Error() string { return "program failed" }
@@ -138,10 +131,10 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, force bool) (
 		if verb == "page" {
 			name = "input.pdf"
 			if pdf.Verify(raw) != nil {
-				return ErrDrawing
+				return refuse(Broken)
 			}
-		} else if checkSVG(raw, true, false) != nil {
-			return ErrDrawing
+		} else if err := checkSVG(raw); err != nil {
+			return err
 		}
 		dir, err := os.MkdirTemp("", "ncly-inkscape-")
 		if err != nil {
@@ -202,26 +195,4 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, force bool) (
 		err = platform.ErrOutputChanged
 	}
 	return r, err
-}
-
-// sources/probes.txt records the two harmless startup warnings and silent fallbacks.
-func diagnostics(stderr string) error {
-	for line := range strings.SplitSeq(stderr, "\n") {
-		if strings.HasPrefix(line, "Fontconfig error: Cannot load default config file") {
-			continue
-		}
-		if strings.HasPrefix(line, "Exporting only object with id=") && strings.HasSuffix(line, "all other objects hidden.") {
-			continue
-		}
-		if strings.TrimSpace(line) == "" || strings.Contains(line, "Failed to wrap object of type 'PangoFT2FontMap'") || strings.Contains(line, "Failed to wrap object of type 'GtkRecentManager'") {
-			continue
-		}
-		for _, s := range []string{"Malformed SVG path", "No pages selected", "was not found in the document", "parser error", "URI::getContents failed"} {
-			if strings.Contains(line, s) {
-				return ErrDrawing
-			}
-		}
-		return ErrResult
-	}
-	return nil
 }

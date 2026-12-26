@@ -15,3 +15,10 @@ An image linked to out.png changed rendered pixels. A missing file gave a placeh
 An isolated PNG reports Exporting only object with id="r1"; all other objects hidden.
 With no font configuration a shape-only export emits Fontconfig error: Cannot load default config file and retains the requested dimensions.
 A path ending in an incomplete L command gives Malformed SVG path, truncated path up to where error was found. A rectangle with width="x" goes missing from --query-all with no warning. Both commands exit 0.
+--query-all of a drawing without objects prints one empty line. A text with line breaks prints one empty line for each.
+polygon points="bad": Invalid number in the 'points' attribute. transform="bogus(1)": could not parse transform attribute. Both exit 0.
+inkscape in.svg --export-id=defs1 --export-id-only: Object with id="defs1" is not a visible item. Skipping. Exit 0.
+A PDF of a text whose font is missing: Invalid glyph found, continuing... Exit 0.
+<a href="http://..."> gives two warnings, that the URI is not an absolute URI using the "file" scheme and Can't get document for referenced URI. The picture is complete, and a local server saw no request.
+A filter whose feImage has no address: SPFeImage::reread_href: failed to load image. The picture is complete.
+<image href="data:image/png;base64,AAAA"> gives a placeholder, no message and exit 0.
