@@ -10,8 +10,10 @@ flags = ["--stdout-json"]
 class = "command"
 wave = 1
 command = "glances read"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:13"
 
 [[jobs]]
 id = "stdout-csv"
@@ -20,8 +22,10 @@ flags = ["--stdout-csv"]
 class = "command"
 wave = 1
 command = "glances sample"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:16"
 
 [[jobs]]
 id = "fetch"
@@ -30,8 +34,10 @@ flags = ["--fetch"]
 class = "command"
 wave = 1
 command = "glances summary"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:20"
 
 [[jobs]]
 id = "modules-list"
@@ -40,8 +46,10 @@ flags = ["--modules-list"]
 class = "command"
 wave = 1
 command = "glances modules"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:24"
 
 [[jobs]]
 id = "export-csv"
@@ -50,8 +58,10 @@ flags = ["--quiet", "--export", "csv"]
 class = "command"
 wave = 1
 command = "glances export-csv"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:31"
 
 [[jobs]]
 id = "export-json"
@@ -60,8 +70,10 @@ flags = ["--quiet", "--export", "json"]
 class = "command"
 wave = 1
 command = "glances export-json"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.0.0"
+evidence = "providers/glances/live.json:39"
 
 [[jobs]]
 id = "export-graph"
