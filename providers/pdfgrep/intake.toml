@@ -1,0 +1,86 @@
+# Intake record for pdfgrep 2.2.0.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: pdfgrep prints the lines of PDF files that match a regular expression. It is local, free, and needs no account or key."
+source = "sources/pdfgrep-help.txt and sources/pdfgrep-manual.txt"
+revision = "2.2.0"
+read = "the usage, NAME, DESCRIPTION, and OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the plain call gives matching lines, -o only the matched text, -c a count per file, -p a count per page, -l the files with a match, -L the files without one, and -q only an exit. The flags --help and -V are upkeep."
+source = "sources/pdfgrep-manual.txt and sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "OPTIONS, and the part results"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: the output is text. -H and -Z end each file name with a NUL byte, and --match-prefix-separator puts a unit separator after the page. A context line keeps a hyphen there, so a page label with a hyphen is ambiguous with context, and the provider refuses both together. A match can cross a line break, so its text can hold one."
+source = "sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "the parts results, and context and page breaks"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: with -r, a PDF that does not open and a folder that cannot be read change no exit. A page that cannot be read exits as if it held no match, and -q does not even name it. A document without a catalog looks like a document without text. The provider always passes --warn-empty, reads stderr, reports each of these, and follows a -q without a match by a -c."
+source = "sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "the parts files and folders"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 with a match, 1 without one, and 2 for an error. A file on the command line that does not open exits 2 with Could not open, whether it is damaged, no PDF, or locked by a password. With -L, exit 1 can follow a listed file."
+source = "sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "the parts files and folders"
+
+[[facts]]
+kind = "sourced"
+statement = "Patterns: a wrong pattern exits 2 with one message of the C library, or with Error compiling PCRE pattern. An empty pattern, or a blank line in a pattern file, matches everywhere. A CRLF line end becomes part of a pattern. -i with -F does not fold an accented letter, and -i with -P does, so the provider quotes such a text and passes -P. ^ and $ match only at the ends of a page."
+source = "sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "the parts patterns, and refused patterns"
+
+[[facts]]
+kind = "sourced"
+statement = "Numbers: --max-count takes 1 to 2147483647. A page number starts at 1, a reversed range is empty with only a warning, and a page number over the integer range aborts the program with 134. The provider checks each number first."
+source = "sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "the part numbers and pages"
+
+[[facts]]
+kind = "sourced"
+statement = "Folders: --include and --exclude compare only the base name, and only for files that -r finds. The default takes *.pdf in any case. Without a UTF-8 locale, a dot does not match an accented letter, so the provider sets one."
+source = "sources/pdfgrep-manual.txt and sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "File Selection, the part folders, and the last call"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, not exposed: -R, because a folder with a link to its parent is read again at each level. -C, which is -A with -B. --color, -H, -h, -n, -Z and --match-prefix-separator, which only shape text and which the provider sets. --debug. --unac, which this build refuses because it is compiled out. --cache, which keeps the text of each document in the cache folder of the user, and changes no result."
+source = "sources/pdfgrep-manual.txt and sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "OPTIONS, and the parts folders, and compiled out, and other flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope, not exposed: --password. It takes the password only as an argument, which other users of the machine can read, as the manual warns. A locked document is refused, and the hint names ncly qpdf decrypt."
+source = "sources/pdfgrep-manual.txt"
+revision = "2.2.0"
+read = "Other Options"
+
+[[facts]]
+kind = "sourced"
+statement = "No function downloads a file, starts a server, or connects to one. An address is read as the name of a local file."
+source = "sources/pdfgrep-manual.txt and sources/pdfgrep-runs.txt"
+revision = "2.2.0"
+read = "OPTIONS, and the call with http://127.0.0.1:9/x.pdf"
+
+[[facts]]
+kind = "inference"
+statement = "A named pipe called *.pdf inside a searched folder makes pdfgrep wait, so the provider stops each call after ten minutes. The messages for a wrong pattern come from the GNU C library, and another library can word them otherwise. The provider then answers RUNTIME."
+
+[[experiments]]
+command = "runs.sh, which makes small PDF files and calls pdfgrep 2.2.0 with poppler 26.12.0"
+result = "sources/pdfgrep-runs.txt"

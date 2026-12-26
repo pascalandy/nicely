@@ -1,0 +1,356 @@
+## results
+$ pdfgrep alpha two.pdf
+beta two alpha
+alpha five alpha
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n alpha two.pdf other.pdf
+two.pdf^@1^_beta two alpha
+two.pdf^@2^_alpha five alpha
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ --page-number=label alpha label.pdf
+label.pdf^@A:1-b^_alpha: x-y
+label.pdf^@A:1-b^_end alpha
+label.pdf^@1^_alpha two
+label.pdf^@1^_alpha last
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n -o alpha two.pdf
+two.pdf^@1^_alpha
+two.pdf^@2^_alpha
+two.pdf^@2^_alpha
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -c alpha two.pdf other.pdf
+two.pdf^@3
+other.pdf^@0
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -p alpha two.pdf other.pdf
+two.pdf^@1^_1
+two.pdf^@2^_2
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -p --page-number=label alpha label.pdf
+label.pdf^@A:1-b^_2
+label.pdf^@1^_2
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -l alpha two.pdf other.pdf
+two.pdf^@
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -L alpha two.pdf other.pdf
+other.pdf^@
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -q alpha two.pdf
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -q zeta two.pdf
+exit 1
+$ pdfgrep zeta two.pdf
+exit 1
+## context and page breaks
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n -B 1 -A 1 alpha label.pdf
+label.pdf^@1^_alpha: x-y
+label.pdf^@1-mid
+label.pdf^@1^_end alpha
+--
+label.pdf^@2---
+label.pdf^@2^_alpha two
+label.pdf^@2-l3
+--
+label.pdf^@2-l6
+label.pdf^@2^_alpha last
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n one.beta two.pdf
+two.pdf^@1^_Alpha one
+beta two alpha
+exit 0
+$ pdfgrep -P one.beta two.pdf
+exit 1
+$ pdfgrep \^beta two.pdf
+exit 1
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n -e $'one\nbeta' two.pdf
+two.pdf^@1^_Alpha one
+beta two alpha
+exit 0
+$ pdfgrep -o -A 1 five two.pdf
+five
+stderr: pdfgrep: warning: --only-matching and context options can't be used together. Ignoring context option.
+exit 0
+## patterns
+$ pdfgrep -i ALPHA other.pdf two.pdf
+two.pdf:Alpha one
+two.pdf:beta two alpha
+two.pdf:alpha five alpha
+exit 0
+$ pdfgrep -F a.c two.pdf
+cafM-CM-) a.c abc
+exit 0
+$ pdfgrep a.c two.pdf
+alpha five alpha
+cafM-CM-) a.c abc
+exit 0
+$ pdfgrep -P alpha\(\?=\ five\) two.pdf
+alpha five alpha
+exit 0
+$ pdfgrep -e omega -e five two.pdf other.pdf
+two.pdf:alpha five alpha
+other.pdf:omega
+exit 0
+$ pdfgrep -i CAFÉ two.pdf
+cafM-CM-) a.c abc
+exit 0
+$ pdfgrep -iF CAFÉ two.pdf
+exit 1
+$ pdfgrep -iP \\QCAFÉ\\E two.pdf
+cafM-CM-) a.c abc
+exit 0
+$ pdfgrep -F $'five\ngamma' two.pdf
+gamma: three
+alpha five alpha
+exit 0
+$ pdfgrep -f list two.pdf
+gamma: three
+alpha five alpha
+exit 0
+$ pdfgrep -e beta -f list two.pdf
+beta two alpha
+gamma: three
+alpha five alpha
+exit 0
+$ pdfgrep -c -f list two.pdf
+58
+exit 0
+$ pdfgrep -f list two.pdf
+exit 1
+$ pdfgrep -c '' two.pdf
+78
+exit 0
+$ pdfgrep -c x\* other.pdf
+18
+exit 0
+## refused patterns
+$ pdfgrep -e \( two.pdf
+stderr: pdfgrep: Unmatched ( or \(
+exit 2
+$ pdfgrep -e \) two.pdf
+exit 1
+$ pdfgrep -e \[ two.pdf
+stderr: pdfgrep: Invalid regular expression
+exit 2
+$ pdfgrep -e \*a two.pdf
+stderr: pdfgrep: Invalid preceding regular expression
+exit 2
+$ pdfgrep -e a\{2\,1\} two.pdf
+stderr: pdfgrep: Invalid content of \{\}
+exit 2
+$ pdfgrep -e a\{x two.pdf
+stderr: pdfgrep: Unmatched \{
+exit 2
+$ pdfgrep -e \[z-a\] two.pdf
+stderr: pdfgrep: Invalid range end
+exit 2
+$ pdfgrep -e \[\[:x:\]\] two.pdf
+stderr: pdfgrep: Invalid character class name
+exit 2
+$ pdfgrep -e \\ two.pdf
+stderr: pdfgrep: Trailing backslash
+exit 2
+$ pdfgrep -e a\{99999\} two.pdf
+stderr: pdfgrep: Regular expression too big
+exit 2
+$ pdfgrep -e \[\[.xx.\]\] two.pdf
+stderr: pdfgrep: Invalid collation character
+exit 2
+$ pdfgrep -e \(\\1\) two.pdf
+stderr: pdfgrep: Invalid back reference
+exit 2
+$ pdfgrep -e \{1\} two.pdf
+stderr: pdfgrep: Invalid preceding regular expression
+exit 2
+$ pdfgrep -e \[\[=a two.pdf
+stderr: pdfgrep: Unmatched [, [^, [:, [., or [=
+exit 2
+$ pdfgrep -P \( two.pdf
+stderr: pdfgrep: (
+stderr: pdfgrep:  ^
+stderr: pdfgrep: Error compiling PCRE pattern: missing closing parenthesis
+exit 2
+$ pdfgrep -P a\{2\,1\} two.pdf
+stderr: pdfgrep: a{2,1}
+stderr: pdfgrep:      ^
+stderr: pdfgrep: Error compiling PCRE pattern: numbers out of order in {} quantifier
+exit 2
+$ pdfgrep -F -P x two.pdf
+stderr: pdfgrep: --pcre and --fixed cannot be used together
+exit 2
+## numbers and pages
+$ pdfgrep -m 1 alpha two.pdf
+beta two alpha
+exit 0
+$ pdfgrep -c -m 2 alpha two.pdf
+2
+exit 0
+$ pdfgrep -m 0 alpha two.pdf
+stderr: pdfgrep: --max-count must be positive.
+exit 2
+$ pdfgrep -m 2147483648 alpha two.pdf
+stderr: pdfgrep: Could not parse number: 2147483648.
+exit 2
+$ pdfgrep -A x five two.pdf
+stderr: pdfgrep: Could not parse number: x.
+exit 2
+$ pdfgrep --page-range 2 -n alpha two.pdf
+2:alpha five alpha
+exit 0
+$ pdfgrep --page-range 1\,2 -c alpha two.pdf
+3
+exit 0
+$ pdfgrep --page-range 2-1 alpha two.pdf
+stderr: pdfgrep: warning: Page range is empty: 2-1
+exit 1
+$ pdfgrep --page-range 0 alpha two.pdf
+stderr: pdfgrep: Invalid page range "0". Page numbers must be positive.
+exit 2
+$ pdfgrep --page-range 1- alpha two.pdf
+stderr: pdfgrep: Invalid page range "1-". Expected a single page or a range PAGE1-PAGE2.
+exit 2
+$ pdfgrep --warn-empty --page-range 9 alpha two.pdf
+stderr: pdfgrep: File does not contain text: two.pdf
+exit 1
+$ pdfgrep --page-range 99999999999 alpha two.pdf
+stderr: terminate called after throwing an instance of 'std::out_of_range'
+stderr:   what():  stoi
+stderr: timeout: the monitored command dumped core
+exit 134
+## files
+$ pdfgrep alpha none.pdf
+stderr: pdfgrep: Could not open none.pdf
+exit 2
+$ pdfgrep alpha bad.pdf
+stderr: pdfgrep: Could not open bad.pdf
+exit 2
+$ pdfgrep alpha cut.pdf
+stderr: pdfgrep: Could not open cut.pdf
+exit 2
+$ pdfgrep alpha locked.pdf
+stderr: pdfgrep: Could not open locked.pdf
+exit 2
+$ pdfgrep --password secret alpha locked.pdf
+alpha locked
+exit 0
+$ pdfgrep alpha open.pdf
+alpha locked
+exit 0
+$ pdfgrep alpha two.pdf bad.pdf
+two.pdf:beta two alpha
+two.pdf:alpha five alpha
+stderr: pdfgrep: Could not open bad.pdf
+exit 2
+$ pdfgrep -q alpha bad.pdf two.pdf
+stderr: pdfgrep: Could not open bad.pdf
+exit 0
+$ pdfgrep -q zeta two.pdf bad.pdf
+stderr: pdfgrep: Could not open bad.pdf
+exit 2
+$ pdfgrep --warn-empty -c alpha empty.pdf
+0
+stderr: pdfgrep: File does not contain text: empty.pdf
+exit 1
+$ pdfgrep alpha docs
+stderr: pdfgrep: docs is a directory. Did you mean to use '--recursive'?
+exit 2
+$ pdfgrep alpha http://127.0.0.1:9/x.pdf
+stderr: pdfgrep: Could not open http://127.0.0.1:9/x.pdf
+exit 2
+$ pdfgrep alpha -- ./-
+beta two alpha
+alpha five alpha
+exit 0
+$ pdfgrep --color never --warn-empty --match-prefix-separator $'\037' -HZ -n five $'a\nb.pdf'
+a
+b.pdf^@2^_alpha five alpha
+exit 0
+$ pdfgrep alpha lost.pdf
+beta two alpha
+alpha five alpha
+stderr: pdfgrep: Could not search in page 3 of lost.pdf
+exit 0
+$ pdfgrep -c alpha lost.pdf
+3
+stderr: pdfgrep: Could not search in page 3 of lost.pdf
+exit 0
+$ pdfgrep -q zeta lost.pdf
+exit 1
+$ pdfgrep alpha root.pdf
+exit 1
+$ pdfgrep --warn-empty alpha root.pdf
+stderr: pdfgrep: File does not contain text: root.pdf
+exit 1
+## folders
+$ pdfgrep -r -c alpha docs
+docs/sub/b.PDF:0
+docs/a.pdf:3
+exit 0
+$ pdfgrep -r --include \*.txt -c alpha docs
+docs/note.txt:3
+exit 0
+$ pdfgrep -r --exclude a\* -c alpha docs
+docs/sub/b.PDF:0
+exit 1
+$ pdfgrep --exclude two\* -c alpha two.pdf
+3
+exit 0
+$ pdfgrep -r --exclude sub -c alpha docs
+docs/sub/b.PDF:0
+docs/a.pdf:3
+exit 0
+$ pdfgrep -r --include sub/\* -c alpha docs
+exit 1
+$ pdfgrep -r -c omega other.pdf docs
+other.pdf:1
+docs/sub/b.PDF:1
+docs/a.pdf:0
+exit 0
+$ pdfgrep -r --warn-empty -c alpha q
+q/two.pdf:3
+q/empty.pdf:0
+stderr: pdfgrep: Could not open q/bad.pdf
+stderr: pdfgrep: File does not contain text: q/empty.pdf
+stderr: pdfgrep: q/no: Permission denied
+exit 0
+$ pdfgrep -r -L zeta q
+q/two.pdf
+q/empty.pdf
+stderr: pdfgrep: Could not open q/bad.pdf
+stderr: pdfgrep: q/no: Permission denied
+exit 1
+$ pdfgrep -r alpha bad.pdf docs
+docs/a.pdf:beta two alpha
+docs/a.pdf:alpha five alpha
+stderr: pdfgrep: Could not open bad.pdf
+exit 2
+$ pdfgrep -r -c alpha dl
+dl/sub/b.PDF:0
+dl/a.pdf:3
+exit 0
+-R -l on a folder with one loop prints files: 41
+## compiled out, and other flags
+$ pdfgrep --unac cafe two.pdf
+stderr: pdfgrep: UNAC support disabled at compile time!
+exit 2
+$ pdfgrep --color always alpha two.pdf
+beta two ^[[01;31m^[[Kalpha^[[m^[[K
+^[[01;31m^[[Kalpha^[[m^[[K five ^[[01;31m^[[Kalpha^[[m^[[K
+exit 0
+$ XDG_CACHE_HOME=c pdfgrep --cache alpha two.pdf
+beta two alpha
+alpha five alpha
+exit 0
+$ cat c/pdfgrep/*
+C1^@i^@Alpha one
+beta two alpha
+gamma: three^@1^@Delta four
+alpha five alpha
+cafM-CM-) a.c abc^@
+$ LC_ALL=xx_XX pdfgrep alpha two.pdf
+pdfgrep: Failed to set user locale: "locale::facet::_S_create_c_locale name not valid". Falling back to default
+beta two alpha
+alpha five alpha
+exit 0
+$ LC_ALL=C pdfgrep caf.\  two.pdf
+exit 1

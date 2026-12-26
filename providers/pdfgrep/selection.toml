@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3f785cfecded833d3d96526f5fdea03b89fa9948a302b6a085bfc933ab2ef5ea"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["search", "matches", "count", "pages", "files", "without", "check"]
