@@ -1,0 +1,92 @@
+SHOW
+     mutool show [options] file.pdf [object-number ...]
+     The  show command will print the specified objects and streams to stdout.  Streams are decoded
+     and non-printable characters are represented with a period by default.
+     -p password
+            Use the specified password if the file is encrypted.
+     -o file
+            Write output to file instead of stdout.
+     -e     Print streams in their original encoded (or compressed) form.
+     -b     Print streams as binary data and omit the object header.
+     -g     Print each object on a single line, suitable for grep.
+     -r     Force repair before showing any objects.
+     -L     Show object labels (how to reach an object from the root).
+     Specify what to show by using one of the following keywords, or a path to an object:
+     'trailer'
+            Print the trailer dictionary.
+     'xref'
+            Print the cross reference table.
+     'pages'
+            List the object numbers for every page.
+     'grep'
+            Print all the objects in the file in a compact one-line format suitable for  piping  to
+            grep.
+     'outline'
+            Print the outline (also known as "table of contents" or "bookmarks").
+     'js'   Print document level Javascript.
+     'form'
+            Print form objects.
+     <path>
+            A  path  starts  with either an object number, a property in the trailer dictionary, or
+            the keyword trailerorpages.  Separate elements with a period .  or slash /.   Select  a
+            page object by using pages/N where N is the page number. The first page is number 1.
+     *      You  can use * as an element to iterate over all array indices or dictionary properties
+            in an object.
+SIGN
+     mutool sign [options] input.pdf [signature-object-number ...]
+     Reads a PDF file and prints information about each signature field object. With  suitable  op‐
+     tions all or specified signatures can be verified, cleared or signed.
+     -p password
+            Use the specified password if the file is encrypted.
+     -v     Verify all signatures, or only the specified signature.
+     -c     Clear all signatures, or only the specified signature.
+     -s certificate-filename
+            Read  a  certificate from the given filename and use it to sign all, or just the speci‐
+            fied signature.
+     -P certificate-password
+            Use the specified password when opening the certificate.
+     -o filename
+            The output filename.  signature object numbers A list of PDF object number  for  signa‐
+            tures to verify/clear/sign. If no such object numbers are given, all signatures will be
+            processed.
+TRACE
+     mutool trace [options] file1 [pages1] [file2 [pages2] ...]
+     Prints a trace of device calls needed to render the desired pages from the given document.
+     -p password
+            Use the specified password if the file is encrypted.
+     -b box
+            Which  box  to trim to, either one of: (MediaBox (default), CropBox, BleedBox, TrimBox,
+            or ArtBox).
+     -W width
+            Page width in points for EPUB layout.
+     -H height
+            Page height in points for EPUB layout.
+     -S size
+            Font size in points for EPUB layout.
+     -U filename
+            User CSS stylesheet for EPUB layout.
+     -X     Disable document styles for EPUB layout.
+     -d     Enable use of display lists.
+     pages  Comma-separated list of page numbers and ranges (for  example:  1,5,10-15,20-N),  where
+            the  character  N denotes the last page. If no pages are specified, then all pages will
+            be rendered.
+TRIM
+     mutool trim [options] input.pdf
+     Makes a modified version of a PDF with content that falls inside (or outside) of the given box
+     removed.
+     -b box
+            Which box to trim to, either one of: (MediaBox (default), CropBox,  BleedBox,  TrimBox,
+            or ArtBox).
+     -f     Fallback to mediabox if specified box not available.
+     -m all
+            Add  same  margins to all sides of the box, where all is positive for inwards, negative
+            for outwards.
+     -m vertical,horizontal
+            Add specific margins for vertical and horizontal sides of the box,  where  verticaland‐
+            horizontal are positive for inwards, negative for outwards.
+     -m top,right,bottom,left
+            Add  specific  margins  for  top,  right,  bottom  and  left  sides  of  the box, where
+            top, right, bottom, and left each are positive for inwards, negative for outwards.
+     -e     Exclude contents of box rather than include them.
+     -o filename
+            The output filename.
