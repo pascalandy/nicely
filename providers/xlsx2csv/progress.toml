@@ -9,9 +9,11 @@ source = "xlsx2csv"
 flags = []
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:24"
 
 [[jobs]]
 id = "number"
@@ -19,9 +21,11 @@ source = "xlsx2csv"
 flags = ["-s"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:100"
 
 [[jobs]]
 id = "named"
@@ -29,9 +33,11 @@ source = "xlsx2csv"
 flags = ["-n"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:127"
 
 [[jobs]]
 id = "all"
@@ -39,9 +45,11 @@ source = "xlsx2csv"
 flags = ["-a"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:154"
 
 [[jobs]]
 id = "filtered"
@@ -49,9 +57,11 @@ source = "xlsx2csv"
 flags = ["-a", "-I"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:177"
 
 [[jobs]]
 id = "dialect"
@@ -59,9 +69,11 @@ source = "xlsx2csv"
 flags = ["-d"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:279"
 
 [[jobs]]
 id = "formatted"
@@ -69,9 +81,11 @@ source = "xlsx2csv"
 flags = ["-f"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:325"
 
 [[jobs]]
 id = "merged"
@@ -79,9 +93,11 @@ source = "xlsx2csv"
 flags = ["-m"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:394"
 
 [[jobs]]
 id = "links"
@@ -89,9 +105,11 @@ source = "xlsx2csv"
 flags = ["--hyperlinks"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 command = "xlsx2csv convert"
 owner = "Codex"
+tool_version = "0.8.8"
+evidence = "providers/xlsx2csv/live.json:417"
 
 [[jobs]]
 id = "folder"
