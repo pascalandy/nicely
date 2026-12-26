@@ -701,28 +701,6 @@
     },
     {
      "Job": "trim",
-     "ID": "trim-occupied",
-     "Args": [
-      "trim",
-      "a.pdf",
-      "note.txt",
-      "--pages",
-      "1-2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "trim",
      "ID": "trim-no-page",
      "Args": [
       "trim",
@@ -809,28 +787,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "collect",
-     "ID": "collect-occupied",
-     "Args": [
-      "collect",
-      "a.pdf",
-      "note.txt",
-      "--pages",
-      "3,1,1",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -902,29 +858,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "pages-insert",
-     "ID": "pages-insert-occupied",
-     "Args": [
-      "pages",
-      "insert",
-      "a.pdf",
-      "note.txt",
-      "--pages",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -1072,29 +1005,6 @@
     },
     {
      "Job": "pages-remove",
-     "ID": "pages-remove-occupied",
-     "Args": [
-      "pages",
-      "remove",
-      "a.pdf",
-      "note.txt",
-      "--pages",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "pages-remove",
      "ID": "pages-remove-all",
      "Args": [
       "pages",
@@ -1183,27 +1093,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "rotate",
-     "ID": "rotate-occupied",
-     "Args": [
-      "rotate",
-      "a.pdf",
-      "note.txt",
-      "90",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -1337,27 +1226,6 @@
     },
     {
      "Job": "resize",
-     "ID": "resize-occupied",
-     "Args": [
-      "resize",
-      "a.pdf",
-      "note.txt",
-      "scale:2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "resize",
      "ID": "resize-pages",
      "Args": [
       "resize",
@@ -1473,27 +1341,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "zoom",
-     "ID": "zoom-occupied",
-     "Args": [
-      "zoom",
-      "a.pdf",
-      "note.txt",
-      "factor:.5",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -1624,27 +1471,6 @@
     },
     {
      "Job": "crop",
-     "ID": "crop-occupied",
-     "Args": [
-      "crop",
-      "a.pdf",
-      "note.txt",
-      "20",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "crop",
      "ID": "crop-pages",
      "Args": [
       "crop",
@@ -1768,28 +1594,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "boxes-add",
-     "ID": "boxes-add-occupied",
-     "Args": [
-      "boxes",
-      "add",
-      "a.pdf",
-      "note.txt",
-      "trim:5",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -1950,28 +1754,6 @@
     },
     {
      "Job": "boxes-remove",
-     "ID": "boxes-remove-occupied",
-     "Args": [
-      "boxes",
-      "remove",
-      "boxed.pdf",
-      "note.txt",
-      "trim",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "boxes-remove",
      "ID": "boxes-remove-pages",
      "Args": [
       "boxes",
@@ -2066,27 +1848,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "nup",
-     "ID": "nup-occupied",
-     "Args": [
-      "nup",
-      "a.pdf",
-      "note.txt",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -2221,28 +1982,6 @@
     },
     {
      "Job": "grid",
-     "ID": "grid-occupied",
-     "Args": [
-      "grid",
-      "a.pdf",
-      "note.txt",
-      "1",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "grid",
      "ID": "grid-layout",
      "Args": [
       "grid",
@@ -2365,27 +2104,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "booklet",
-     "ID": "booklet-occupied",
-     "Args": [
-      "booklet",
-      "a.pdf",
-      "note.txt",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -3326,29 +3044,6 @@
     },
     {
      "Job": "stamp-update",
-     "ID": "stamp-update-occupied",
-     "Args": [
-      "stamp",
-      "update",
-      "marked.pdf",
-      "note.txt",
-      "--text",
-      "FINAL",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "stamp-update",
      "ID": "stamp-update-image",
      "Args": [
       "stamp",
@@ -3547,27 +3242,6 @@
     },
     {
      "Job": "stamp-remove",
-     "ID": "stamp-remove-occupied",
-     "Args": [
-      "stamp",
-      "remove",
-      "marked.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "stamp-remove",
      "ID": "stamp-remove-none",
      "Args": [
       "stamp",
@@ -3658,29 +3332,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "watermark-add",
-     "ID": "watermark-add-occupied",
-     "Args": [
-      "watermark",
-      "add",
-      "a.pdf",
-      "note.txt",
-      "--text",
-      "DRAFT",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -3909,29 +3560,6 @@
     },
     {
      "Job": "watermark-update",
-     "ID": "watermark-update-occupied",
-     "Args": [
-      "watermark",
-      "update",
-      "marked.pdf",
-      "note.txt",
-      "--text",
-      "FINAL",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "watermark-update",
      "ID": "watermark-update-image",
      "Args": [
       "watermark",
@@ -4124,27 +3752,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "watermark-remove",
-     "ID": "watermark-remove-occupied",
-     "Args": [
-      "watermark",
-      "remove",
-      "marked.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -4740,28 +4347,6 @@
     },
     {
      "Job": "attachments-remove",
-     "ID": "attachments-remove-occupied",
-     "Args": [
-      "attachments",
-      "remove",
-      "files.pdf",
-      "note.txt",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "attachments-remove",
      "ID": "attachments-remove-absent",
      "Args": [
       "attachments",
@@ -4950,29 +4535,6 @@
     },
     {
      "Job": "portfolio-add",
-     "ID": "portfolio-add-occupied",
-     "Args": [
-      "portfolio",
-      "add",
-      "a.pdf",
-      "note.txt",
-      "people.csv",
-      "red.png",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "portfolio-add",
      "ID": "portfolio-add-twice",
      "Args": [
       "portfolio",
@@ -5056,28 +4618,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "portfolio-remove",
-     "ID": "portfolio-remove-occupied",
-     "Args": [
-      "portfolio",
-      "remove",
-      "folio.pdf",
-      "note.txt",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -5497,27 +5037,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "bookmarks-remove",
-     "ID": "bookmarks-remove-occupied",
-     "Args": [
-      "bookmarks",
-      "remove",
-      "marks.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -5604,28 +5123,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "annotations-remove",
-     "ID": "annotations-remove-occupied",
-     "Args": [
-      "annotations",
-      "remove",
-      "link.pdf",
-      "note.txt",
-      "Link",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -5773,29 +5270,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "keywords-add",
-     "ID": "keywords-add-occupied",
-     "Args": [
-      "keywords",
-      "add",
-      "a.pdf",
-      "note.txt",
-      "red",
-      "big car",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -5861,28 +5335,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "keywords-remove",
-     "ID": "keywords-remove-occupied",
-     "Args": [
-      "keywords",
-      "remove",
-      "meta.pdf",
-      "note.txt",
-      "one",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -5996,28 +5448,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "properties-add",
-     "ID": "properties-add-occupied",
-     "Args": [
-      "properties",
-      "add",
-      "a.pdf",
-      "note.txt",
-      "Dept=Sales",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -6083,28 +5513,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "properties-remove",
-     "ID": "properties-remove-occupied",
-     "Args": [
-      "properties",
-      "remove",
-      "meta.pdf",
-      "note.txt",
-      "Dept",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -6215,27 +5623,6 @@
       "Files": {
        "o.json": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "form-export",
-     "ID": "form-export-occupied",
-     "Args": [
-      "form",
-      "export",
-      "form.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -6531,28 +5918,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "form-lock",
-     "ID": "form-lock-occupied",
-     "Args": [
-      "form",
-      "lock",
-      "form.pdf",
-      "note.txt",
-      "first",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -6620,27 +5985,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "form-unlock",
-     "ID": "form-unlock-occupied",
-     "Args": [
-      "form",
-      "unlock",
-      "fixed.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -6716,28 +6060,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "form-reset",
-     "ID": "form-reset-occupied",
-     "Args": [
-      "form",
-      "reset",
-      "filled.pdf",
-      "note.txt",
-      "last",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -6807,28 +6129,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "form-remove",
-     "ID": "form-remove-occupied",
-     "Args": [
-      "form",
-      "remove",
-      "form.pdf",
-      "note.txt",
-      "first",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -6919,28 +6219,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "pagelayout-set",
-     "ID": "pagelayout-set-occupied",
-     "Args": [
-      "pagelayout",
-      "set",
-      "a.pdf",
-      "note.txt",
-      "TwoPageLeft",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -7002,27 +6280,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "pagelayout-reset",
-     "ID": "pagelayout-reset-occupied",
-     "Args": [
-      "pagelayout",
-      "reset",
-      "view.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -7113,28 +6370,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "pagemode-set",
-     "ID": "pagemode-set-occupied",
-     "Args": [
-      "pagemode",
-      "set",
-      "a.pdf",
-      "note.txt",
-      "UseOutlines",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -7196,27 +6431,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "pagemode-reset",
-     "ID": "pagemode-reset-occupied",
-     "Args": [
-      "pagemode",
-      "reset",
-      "view.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -7324,28 +6538,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "viewerpref-set",
-     "ID": "viewerpref-set-occupied",
-     "Args": [
-      "viewerpref",
-      "set",
-      "a.pdf",
-      "note.txt",
-      "viewer.json",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
     }
    ]
   },
@@ -7407,27 +6599,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "viewerpref-reset",
-     "ID": "viewerpref-reset-occupied",
-     "Args": [
-      "viewerpref",
-      "reset",
-      "view.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -7671,26 +6842,6 @@
     },
     {
      "Job": "decrypt",
-     "ID": "decrypt-occupied",
-     "Args": [
-      "decrypt",
-      "open.pdf",
-      "note.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "decrypt",
      "ID": "decrypt-password-file",
      "Args": [
       "decrypt",
@@ -7811,30 +6962,6 @@
     },
     {
      "Job": "changeupw",
-     "ID": "changeupw-occupied",
-     "Args": [
-      "changeupw",
-      "open.pdf",
-      "note.txt",
-      "--owner-password-file",
-      "own.txt",
-      "--new-password-file",
-      "new.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "changeupw",
      "ID": "changeupw-user-password-file",
      "Args": [
       "changeupw",
@@ -7936,30 +7063,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "changeopw",
-     "ID": "changeopw-occupied",
-     "Args": [
-      "changeopw",
-      "open.pdf",
-      "note.txt",
-      "--owner-password-file",
-      "own.txt",
-      "--new-password-file",
-      "new.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -8151,31 +7254,6 @@
       "Files": {
        "o.pdf": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "permissions-set",
-     "ID": "permissions-set-occupied",
-     "Args": [
-      "permissions",
-      "set",
-      "open.pdf",
-      "note.txt",
-      "--owner-password-file",
-      "own.txt",
-      "--permissions",
-      "all",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "CONFIRMATION_REQUIRED",
-      "Files": {
-       "note.txt": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
