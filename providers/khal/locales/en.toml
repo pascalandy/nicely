@@ -6,14 +6,6 @@ other = "Read and update local calendars with Khal"
 description = "Khal force"
 other = "Replace an existing event file with the same UID"
 
-["khal.error.input"]
-description = "Khal error input"
-other = "Invalid calendar, event or output path."
-
-["khal.hint.input"]
-description = "Khal hint input"
-other = "Use an existing folder, YYYY-MM-DD dates or YYYY-MM-DD HH:MM UTC times in order, and one event with a safe UID. Check for the same UID under a different file name."
-
 ["khal.error.runtime"]
 description = "Khal error runtime"
 other = "Khal could not complete the operation."
@@ -53,7 +45,7 @@ other = "First date in UTC (YYYY-MM-DD)"
 
 ["khal.arg.end"]
 description = "Khal arg end"
-other = "Ending date in UTC (YYYY-MM-DD), after the start"
+other = "Ending date in UTC (YYYY-MM-DD), inclusive, on or after the start"
 
 ["khal.arg.moment"]
 description = "Khal arg moment"
@@ -113,8 +105,112 @@ other = "Create an event with a stable file name"
 
 ["khal.command.import"]
 description = "Khal command import"
-other = "Import a single event by UID"
+other = "Import all events, one file per UID"
 
 ["khal.arg.root"]
 description = "Parent directory for calendar discovery"
 other = "Folder whose visible subdirectories are calendars with UID-safe names"
+
+["khal.error.folder"]
+description = "Khal folder error"
+other = "Cannot read the calendar folder."
+
+["khal.hint.folder"]
+description = "Khal folder hint"
+other = "Choose an existing, readable directory with readable .ics files."
+
+["khal.error.file"]
+description = "Khal file error"
+other = "Cannot open the calendar file."
+
+["khal.hint.file"]
+description = "Khal file hint"
+other = "Choose a readable regular iCalendar file."
+
+["khal.error.date"]
+description = "Khal date error"
+other = "Invalid date or time."
+
+["khal.hint.date"]
+description = "Khal date hint"
+other = "Use YYYY-MM-DD for dates and YYYY-MM-DD HH:MM for UTC times."
+
+["khal.error.duration"]
+description = "Khal duration error"
+other = "The event does not end after it starts."
+
+["khal.hint.duration"]
+description = "Khal duration hint"
+other = "Choose a later end time."
+
+["khal.error.range"]
+description = "Khal range error"
+other = "The end date precedes the start date."
+
+["khal.hint.range"]
+description = "Khal range hint"
+other = "Use the same date or a later date for the inclusive end."
+
+["khal.error.uid"]
+description = "Khal uid error"
+other = "Invalid event identifier."
+
+["khal.hint.uid"]
+description = "Khal uid hint"
+other = "Use 1 to 150 ASCII letters, digits, dots, underscores, hyphens or @ signs. Start with a letter or digit."
+
+["khal.error.title"]
+description = "Khal title error"
+other = "Invalid event title."
+
+["khal.hint.title"]
+description = "Khal title hint"
+other = "Use one nonempty line of text."
+
+["khal.error.damaged"]
+description = "Khal damaged error"
+other = "Invalid iCalendar data."
+
+["khal.hint.damaged"]
+description = "Khal damaged hint"
+other = "Check calendar boundaries, event UIDs and dates. Import requires at least one event with a valid time range."
+
+["khal.error.alias"]
+description = "Khal alias error"
+other = "The input is also a destination."
+
+["khal.hint.alias"]
+description = "Khal alias hint"
+other = "Import from a separate file outside the destination calendar."
+
+["khal.error.output"]
+description = "Khal output error"
+other = "Invalid event destination."
+
+["khal.hint.output"]
+description = "Khal output hint"
+other = "Use a writable directory and a regular destination file, without a link at the destination."
+
+["khal.error.conflict"]
+description = "Khal conflict error"
+other = "Another writer changed {{.Path}}."
+
+["khal.hint.conflict"]
+description = "Khal conflict hint"
+other = "Inspect the changed file and repeat the dry run before replacing it."
+
+["khal.error.duplicate"]
+description = "Khal duplicate error"
+other = "The event UID is already stored in {{.Path}}."
+
+["khal.hint.duplicate"]
+description = "Khal duplicate hint"
+other = "Resolve the duplicate UID or choose a different identifier."
+
+["khal.utc"]
+description = "Time zone of calendar output"
+other = "Time zone: UTC"
+
+["khal.skipped"]
+description = "Calendar file omitted from the index"
+other = "Incomplete calendar. Khal skipped {{.Path}}."

@@ -43,7 +43,7 @@ func TestRefusals(t *testing.T) {
 	c := testCall(t, dir)
 	t.Setenv("PATH", "")
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
-	fake(t, "exit 1")
+	fake(t, copyEvent)
 	c.Args[1] = "../escape"
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
 	c.Args[1] = "meeting"
@@ -88,11 +88,11 @@ func TestCancel(t *testing.T) {
 func TestExistingUID(t *testing.T) {
 	dir := t.TempDir()
 	c := testCall(t, dir)
-	fake(t, "exit 1")
-	data := []byte("BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:meeting\nDTSTART:20261225T100000Z\nEND:VEVENT\nEND:VCALENDAR\n")
+	fake(t, copyEvent)
+	data := []byte("BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID;VALUE=TEXT:meeting\nDTSTART:20261225T100000Z\nEND:VEVENT\nEND:VCALENDAR\n")
 	if err := os.WriteFile(dir+"/legacy.ics", data, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	c.Flags = map[string]string{"force": "true"}
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "KHAL_DUPLICATE_UID", Exit: 2}, dir)
 }

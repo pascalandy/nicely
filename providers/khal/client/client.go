@@ -34,7 +34,8 @@ type Result struct {
 	Events    []Event
 	Text      string
 	Count     int
-	Output    string
+	Outputs   []string
+	Skipped   []string
 	Overwrite bool
 }
 
@@ -54,18 +55,31 @@ longdatetimeformat = %Y-%m-%d %H:%M
 `
 )
 
-func fail(call provider.Call, code contract.Code) *contract.Outcome {
-	key := "runtime"
-	if code == contract.UsageInvalid {
-		key = "input"
-	}
-	o := provider.Fail(call, code, "khal.error."+key, "khal.hint."+key, nil)
+func refusal(call provider.Call, code contract.Code, key, path string) *contract.Outcome {
+	o := provider.Fail(call, code, "khal.error."+key, "khal.hint."+key, map[string]any{"Path": provider.Display(path)})
 	return &o
+}
+
+func invalid(call provider.Call, key string) *contract.Outcome {
+	return refusal(call, contract.UsageInvalid, key, "")
+}
+
+func fail(call provider.Call, code contract.Code) *contract.Outcome {
+	return refusal(call, code, "runtime", "")
 }
 
 func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.Outcome) {
 	p := wrap.Program{Name: "khal", Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "COLUMNS": "1000000", "TZ": "UTC"}}
 	var r Result
+	op := strings.TrimPrefix(call.Path, "khal ")
+	var files map[string]previous
+	if op == "new" || op == "import" {
+		var err error
+		files, err = inspect(call.Args[0])
+		if err != nil {
+			return r, invalid(call, "folder")
+		}
+	}
 	if _, problem := wrap.Check(ctx, call, p); problem != nil {
 		return r, problem
 	}
@@ -74,7 +88,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		return r, fail(call, contract.Runtime)
 	}
 	defer func() { _ = os.RemoveAll(temp) }()
-	op := strings.TrimPrefix(call.Path, "khal ")
+
 	args := call.Args
 	dir := temp + "/events"
 	if err = os.Mkdir(dir, 0o700); err != nil {
@@ -82,7 +96,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	}
 	if op != "printcalendars" && op != "new" && op != "import" && op != "printics" {
 		if !snapshot(args[0], dir) {
-			return r, fail(call, contract.UsageInvalid)
+			return r, invalid(call, "folder")
 		}
 	}
 	cfg := temp + "/config"
@@ -90,7 +104,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	if op == "printcalendars" {
 		config, err = calendars(args[0], dir)
 		if err != nil {
-			return r, fail(call, contract.UsageInvalid)
+			return r, invalid(call, "folder")
 		}
 	}
 	if strings.ContainsAny(dir, "\r\n\"") || os.WriteFile(cfg, []byte("[calendars]\n"+config+settings), 0o600) != nil {
@@ -98,26 +112,40 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	}
 	p.Args = []string{"--no-color", "-c", cfg}
 	if op == "new" || op == "import" {
-		return save(ctx, call, p, temp, op)
+		return save(ctx, call, p, temp, files)
 	}
+	previewCount := 0
 	cmd := []string{op}
 	switch op {
 	case "list", "calendar":
 		start, e := time.Parse(time.DateOnly, args[1])
 		end, f := time.Parse(time.DateOnly, args[2])
-		if e != nil || f != nil || !end.After(start) {
-			return r, fail(call, contract.UsageInvalid)
+		if e != nil || f != nil {
+			return r, invalid(call, "date")
+		}
+		if end.Before(start) {
+			return r, invalid(call, "range")
 		}
 	case "at":
 		if _, err = time.Parse(layout, args[1]); err != nil {
-			return r, fail(call, contract.UsageInvalid)
+			return r, invalid(call, "date")
 		}
 		args = append([]string{args[0]}, strings.Fields(args[1])...)
 	case "printics":
-		if platform.CheckRegularInput(args[0]) != nil || args[0] == "-" {
-			return r, fail(call, contract.UsageInvalid)
+		data, err := readCalendar(args[0])
+		if err != nil {
+			return r, invalid(call, "file")
 		}
-		cmd = append(cmd, platform.FileArg(args[0]))
+		counts := components(data)
+		if counts == nil {
+			return r, invalid(call, "damaged")
+		}
+		previewCount = len(counts)
+		input := temp + "/preview.ics"
+		if os.WriteFile(input, data, 0o600) != nil {
+			return r, fail(call, contract.Runtime)
+		}
+		cmd = append(cmd, platform.FileArg(input))
 	}
 	if op == "list" || op == "at" || op == "search" {
 		cmd = append(cmd, "--json", "all")
@@ -132,12 +160,43 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		return r, problem
 	}
 	if end.Exit != 0 {
+		if op == "printics" && (bytes.Contains(end.Stderr, []byte("ValueError")) || bytes.Contains(end.Stderr, []byte("Invalid")) || bytes.Contains(end.Stderr, []byte("KeyError"))) {
+			return r, invalid(call, "damaged")
+		}
 		o := end.Failed()
 		return r, &o
 	}
-	if !r.decode(op, end.Stdout) {
+	if op != "printics" && op != "printcalendars" {
+		r.Skipped = []string{}
+		// sources/calendar-runs.txt: an index failure can still exit zero.
+		for line := range strings.SplitSeq(string(end.Stderr), "\n") {
+			if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
+				name, _, ok := strings.Cut(file, ".ics:")
+				if !ok {
+					return r, fail(call, contract.Runtime)
+				}
+				r.Skipped = append(r.Skipped, name+".ics")
+			}
+		}
+	}
+	if !r.decode(op, end.Stdout) || op == "printics" && r.Count != previewCount {
 		o := end.Malformed()
 		return r, &o
+	}
+	if op == "printcalendars" {
+		names := strings.Split(r.Text, "\n")
+		if len(names) != strings.Count(config, "[[") {
+			return r, fail(call, contract.Runtime)
+		}
+		for _, name := range names {
+			if !strings.Contains(config, "[["+name+"]]") {
+				return r, fail(call, contract.Runtime)
+			}
+			config = strings.Replace(config, "[["+name+"]]", "", 1)
+		}
+	}
+	if op == "printics" {
+		r.Text = strings.Replace(r.Text, temp+"/preview.ics", args[0], 1)
 	}
 	return r, nil
 }
@@ -153,10 +212,7 @@ func snapshot(src, dst string) bool {
 			continue
 		}
 		path := src + "/" + entry.Name()
-		if entry.Type()&os.ModeSymlink != 0 || platform.CheckRegularInput(path) != nil {
-			return false
-		}
-		data, err := os.ReadFile(path)
+		data, err := readCalendar(path)
 		if err != nil || os.WriteFile(filepath.Join(dst, entry.Name()), data, 0o600) != nil {
 			return false
 		}
@@ -164,7 +220,7 @@ func snapshot(src, dst string) bool {
 	return true
 }
 
-var heading = regexp.MustCompile(`^([0-9]+) events? found in [^\n]+\n`)
+var heading = regexp.MustCompile(`^([0-9]+) events? found in [^\n]+(\n|$)`)
 
 func (r *Result) decode(op string, data []byte) bool {
 	r.Text = strings.TrimSpace(string(data))
@@ -186,7 +242,7 @@ func (r *Result) decode(op string, data []byte) bool {
 			return false
 		}
 		r.Count, _ = strconv.Atoi(parts[1])
-		return r.Count > 0 && len(r.Text) > len(parts[0])
+		return r.Count == 0 && len(r.Text) == len(parts[0]) || r.Count > 0 && len(r.Text) > len(parts[0])
 	}
 	r.Events = []Event{}
 	d := json.NewDecoder(bytes.NewReader(data))

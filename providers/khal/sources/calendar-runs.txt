@@ -1,0 +1,142 @@
+Disposable UTC calendar, Khal 0.14.1. Output excerpts (last five lines per command).
+khal, version 0.14.1
+khal -c cfg list --json uid 2026-12-25 2026-12-25
+    ) from exc
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+[{"uid": "meeting"}]
+exit=0
+khal -c cfg list --json uid 2026-12-25 2026-12-26
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+[{"uid": "meeting"}]
+[{"uid": "second"}]
+exit=0
+khal -c cfg at --json uid 2026-12-25 10:30
+    ) from exc
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+[{"uid": "meeting"}]
+exit=0
+khal -c cfg search --json uid Workshop
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+[{"uid": "meeting"}]
+[{"uid": "second"}]
+exit=0
+khal -c cfg calendar 2026-12-25 2026-12-25
+    25 26 27 28 29 30 31
+Feb  1  2  3  4  5  6  7
+     8  9 10 11 12 13 14
+    15 16 17 18 19 20 21
+    22 23 24 25 26 27 28
+exit=0
+khal -c cfg printics none.ics
+0 events found in none.ics
+exit=0
+khal -c cfg printics cal/bad.ics
+  File "icalendar/parser/content_line.py", line 223, in raw_parts
+    raise ValueError(
+        f"Content line could not be parsed into parts: '{self}': {exc}"
+    ) from exc
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+exit=1
+khal -c cfg import --batch -a local batch.ics
+        f"Content line could not be parsed into parts: '{self}': {exc}"
+    ) from exc
+ValueError: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+exit=0
+khal -c cfg import --batch -a local start.ics
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+warning: Error when trying to import the event meeting
+critical: An error occurred when trying to import the file from start.ics
+critical: Events from it will not be available in khal
+exit=1
+khal -c cfg import --batch -a local reverse.ics
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+warning: Error when trying to import the event meeting
+critical: An error occurred when trying to import the file from reverse.ics
+critical: Events from it will not be available in khal
+exit=1
+khal -c cfg import --batch -a local end.ics
+warning: Skipping local/bad.ics: Content line could not be parsed into parts: 'junk': Invalid content line
+warning: This event will not be available in khal.
+warning: Error when trying to import the event meeting
+critical: An error occurred when trying to import the file from end.ics
+critical: Events from it will not be available in khal
+exit=1
+b28d2ba1a607e1649b077568c4af92be494cf3aa.ics
+bad.ics
+holiday.ics
+meeting.ics
+second.ics
+weekly.ics
+BEGIN:VCALENDAR
+BEGIN:VTIMEZONE
+BEGIN:STANDARD
+DTSTART:19701101T020000
+BEGIN:VEVENT
+DTSTART;TZID=America/Toronto:20261225T100000
+UID:team invite/42
+BEGIN:VALARM
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261226
+UID:holiday
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:meeting
+DTSTART:20261225T100000Z
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:second
+DTSTART:20261226T100000Z
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+DTSTART:20261225T130000Z
+UID:weekly
+BEGIN:VEVENT
+DTSTART:20270101T150000Z
+UID:weekly
+RECURRENCE-ID:20270101T130000Z
+
+Isolated ncly with live.json fixtures. Each line names the assertion and the observed result.
+list {'complete': False, 'count': 2, 'skipped': ['bad.ics'], 'timezone': 'UTC'}
+at {'complete': False, 'count': 1, 'skipped': ['bad.ics'], 'timezone': 'UTC'}
+search {'complete': False, 'count': 1, 'skipped': ['bad.ics'], 'timezone': 'UTC'}
+calendar count 14, skipped bad.ics, complete false
+printcalendars {'count': 2}
+printics {'count': 1, 'timezone': 'UTC'}
+new {'count': 1, 'outputs': ['work/run-42.ics'], 'overwrite': False, 'timezone': 'UTC'}
+new-dry {'dry_run': True, 'outputs': ['work/run-42.ics'], 'overwrite': False, 'timezone': 'UTC'}
+new-occupied CONFIRMATION_REQUIRED
+import {'count': 1, 'outputs': ['work/incoming.ics'], 'overwrite': False, 'timezone': 'UTC'}
+import-dry {'dry_run': True, 'outputs': ['work/incoming.ics'], 'overwrite': False, 'timezone': 'UTC'}
+import-occupied CONFIRMATION_REQUIRED
+bad-input USAGE_INVALID
+replace {'count': 1, 'outputs': ['work/meeting.ics'], 'overwrite': True, 'timezone': 'UTC'}
+one-day {'complete': False, 'count': 1, 'skipped': ['bad.ics'], 'timezone': 'UTC'}
+no-events {'count': 0, 'timezone': 'UTC'}
+preview-batch {'count': 3, 'timezone': 'UTC'}
+preview-empty USAGE_INVALID
+preview-junk USAGE_INVALID
+preview-bad USAGE_INVALID
+batch {'count': 3, 'outputs': ['batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics', 'batch/holiday.ics', 'batch/weekly.ics'], 'overwrite': False, 'timezone': 'UTC'}
+invalid-start USAGE_INVALID
+invalid-end USAGE_INVALID
+invalid-reverse USAGE_INVALID
+duplicate KHAL_DUPLICATE_UID
+batch-dry {'dry_run': True, 'outputs': ['batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics', 'batch/holiday.ics', 'batch/weekly.ics'], 'overwrite': False, 'timezone': 'UTC'}
+invalid-start-dry USAGE_INVALID
+invalid-end-dry USAGE_INVALID
+invalid-reverse-dry USAGE_INVALID
+duplicate-dry KHAL_DUPLICATE_UID
+preflight CONFIRMATION_REQUIRED

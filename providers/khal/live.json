@@ -5,7 +5,20 @@
     "existing.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOkNoYW5nZWQNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
     "bad.ics": "QkVHSU46VkNBTEVOREFS",
     "calendars/work/": "",
-    "calendars/family/": ""
+    "calendars/family/": "",
+    "start.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDpub3QtYS1kYXRlDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "end.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDpiYWQNClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "reverse.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQwOTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "none.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KRU5EOlZDQUxFTkRBUg0K",
+    "param.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ7VkFMVUU9VEVYVDptZWV0aW5nDQpEVFNUQVJUOjIwMjYxMjI1VDEwMDAwMFoNCkRURU5EOjIwMjYxMjI1VDExMDAwMFoNClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "batch.ics": "77u/QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VlRJTUVaT05FDQpUWklEOkFtZXJpY2EvVG9yb250bw0KQkVHSU46U1RBTkRBUkQNCkRUU1RBUlQ6MTk3MDExMDFUMDIwMDAwDQpUWk9GRlNFVEZST006LTA0MDANClRaT0ZGU0VUVE86LTA1MDANClRaTkFNRTpFU1QNCkVORDpTVEFOREFSRA0KRU5EOlZUSU1FWk9ORQ0KQkVHSU46VkVWRU5UDQpVSUQ6dGVhbSBpbnZpdGUvNDINCkRUU1RBUlQ7VFpJRD1BbWVyaWNhL1Rvcm9udG86MjAyNjEyMjVUMTAwMDAwDQpEVEVORDtUWklEPUFtZXJpY2EvVG9yb250bzoyMDI2MTIyNVQxMTAwMDANClNVTU1BUlk6SW52aXRhdGlvbg0KQkVHSU46VkFMQVJNDQpBQ1RJT046RElTUExBWQ0KREVTQ1JJUFRJT046UmVtaW5kZXINClRSSUdHRVI6LVBUMTVNDQpFTkQ6VkFMQVJNDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpob2xpZGF5DQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNjEyMjYNCkRURU5EO1ZBTFVFPURBVEU6MjAyNjEyMjcNClNVTU1BUlk6SG9saWRheQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6d2Vla2x5DQpEVFNUQVJUOjIwMjYxMjI1VDEzMDAwMFoNCkRURU5EOjIwMjYxMjI1VDE0MDAwMFoNClJSVUxFOkZSRVE9V0VFS0xZO0NPVU5UPTMNClNVTU1BUlk6UmV2aWV3DQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDp3ZWVrbHkNClJFQ1VSUkVOQ0UtSUQ6MjAyNzAxMDFUMTMwMDAwWg0KRFRTVEFSVDoyMDI3MDEwMVQxNTAwMDBaDQpEVEVORDoyMDI3MDEwMVQxNjAwMDBaDQpTVU1NQVJZOlJlc2NoZWR1bGVkDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "legacy/other.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ7VkFMVUU9VEVYVDptZWV0aW5nDQpEVFNUQVJUOjIwMjYxMjI1VDEwMDAwMFoNCkRURU5EOjIwMjYxMjI1VDExMDAwMFoNClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "work/bad.ics": "anVuawo=",
+    "work/second.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6c2Vjb25kDQpEVFNUQVJUOjIwMjYxMjI2VDEwMDAwMFoNCkRURU5EOjIwMjYxMjI2VDExMDAwMFoNClNVTU1BUlk6U2Vjb25kDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "empty.ics": "",
+    "junk.ics": "anVuawo=",
+    "batch/": "",
+    "occupied/weekly.ics": "a2VlcA=="
   },
   "Cases": [
     {
@@ -23,7 +36,8 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 1
+              "count": 2,
+              "complete": false
             }
           }
         },
@@ -38,7 +52,8 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 1
+              "count": 1,
+              "complete": false
             }
           }
         },
@@ -53,7 +68,8 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 1
+              "count": 1,
+              "complete": false
             }
           }
         },
@@ -69,7 +85,8 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 14
+              "count": 14,
+              "complete": false
             }
           }
         },
@@ -272,8 +289,291 @@
               }
             }
           }
+        },
+        {
+          "Job": "list",
+          "ID": "one-day",
+          "Args": [
+            "list",
+            "work",
+            "2026-12-25",
+            "2026-12-25",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "complete": false
+            }
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "no-events",
+          "Args": [
+            "printics",
+            "none.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "preview-batch",
+          "Args": [
+            "printics",
+            "batch.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "preview-empty",
+          "Args": [
+            "printics",
+            "empty.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "preview-junk",
+          "Args": [
+            "printics",
+            "junk.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "preview-bad",
+          "Args": [
+            "printics",
+            "bad.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "batch",
+          "Args": [
+            "import",
+            "batch",
+            "batch.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/holiday.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "batch/weekly.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-start",
+          "Args": [
+            "import",
+            "batch",
+            "start.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-end",
+          "Args": [
+            "import",
+            "batch",
+            "end.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-reverse",
+          "Args": [
+            "import",
+            "batch",
+            "reverse.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "duplicate",
+          "Args": [
+            "import",
+            "legacy",
+            "existing.ics",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_DUPLICATE_UID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "batch-dry",
+          "Args": [
+            "import",
+            "batch",
+            "batch.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "batch/holiday.ics": {
+                "Exists": false
+              },
+              "batch/weekly.ics": {
+                "Exists": false
+              },
+              "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-start-dry",
+          "Args": [
+            "import",
+            "batch",
+            "start.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-end-dry",
+          "Args": [
+            "import",
+            "batch",
+            "end.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-reverse-dry",
+          "Args": [
+            "import",
+            "batch",
+            "reverse.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "duplicate-dry",
+          "Args": [
+            "import",
+            "legacy",
+            "existing.ics",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_DUPLICATE_UID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "preflight",
+          "Args": [
+            "import",
+            "occupied",
+            "batch.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied/weekly.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "Limits": {
+    "AssertionSeconds": 90,
+    "RunSeconds": 600
+  }
 }
