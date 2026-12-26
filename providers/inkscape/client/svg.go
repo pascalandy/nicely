@@ -20,27 +20,21 @@ var editorSpaces = []string{"http://www.inkscape.org/namespaces/inkscape", "http
 // Attributes whose value can hold a CSS url().
 var paints = []string{"style", "fill", "stroke", "filter", "mask", "clip-path", "marker", "marker-start", "marker-mid", "marker-end", "cursor"}
 
-var embeddedURL = regexp.MustCompile(`(?i)url\(\s*(?:"\s*(?:#|data:)[^"]*"|'\s*(?:#|data:)[^']*'|(?:#|data:)[^)'"]*)\s*\)`)
-
-// checkCSS refuses a style that names a file or an address. An escape could hide one.
-func checkCSS(text string) error {
-	rest := strings.ToLower(embeddedURL.ReplaceAllString(text, ""))
-	if strings.Contains(rest, "url(") || strings.Contains(rest, "@import") {
-		return refuse(External)
-	}
-	if strings.Contains(rest, "\\") {
-		return refuse(Unsupported)
-	}
-	return nil
-}
-
 // checkSVG reads an input before Inkscape can resolve its files or addresses: Inkscape replaces a lost one with a placeholder and exits 0.
 func checkSVG(raw []byte) error { return checkNested(raw, 0) }
 
+// element is an open element of a drawing. A switch counts what Inkscape can draw in it.
+type element struct {
+	name  string
+	drawn int
+	html  bool
+}
+
 func checkNested(raw []byte, depth int) error {
-	var stack []string
+	stack := []*element{{}}
 	var css strings.Builder
 	return walk(raw, func(tok xml.Token) error {
+		top := stack[len(stack)-1]
 		switch t := tok.(type) {
 		case xml.Directive:
 			if bytes.Contains(t, []byte("<!ENTITY")) {
@@ -51,39 +45,44 @@ func checkNested(raw []byte, depth int) error {
 				return refuse(External)
 			}
 		case xml.CharData:
-			if len(stack) > 0 && stack[len(stack)-1] == "style" {
+			if top.name == "style" {
 				css.Write(t)
 			}
 		case xml.EndElement:
 			stack = stack[:len(stack)-1]
-			if t.Name.Local == "style" {
+			if top.name == "style" {
 				defer css.Reset()
 				return checkCSS(css.String())
 			}
-		case xml.StartElement:
-			parent := ""
-			if len(stack) > 0 {
-				parent = stack[len(stack)-1]
+			if top.html && top.drawn == 0 {
+				return refuse(Unsupported)
 			}
-			stack = append(stack, t.Name.Local)
-			return checkElement(t, parent, depth)
+		case xml.StartElement:
+			name := t.Name.Local
+			switch strings.ToLower(name) {
+			case "foreignobject":
+				// A switch can hold a drawing for the programs that skip this element, as Inkscape does.
+				if top.name != "switch" {
+					return refuse(Unsupported)
+				}
+				top.html = true
+			case "include", "video", "audio", "link":
+				if t.Name.Space == "" || t.Name.Space == svgSpace || strings.EqualFold(name, "include") {
+					return refuse(Unsupported)
+				}
+			default:
+				top.drawn++
+			}
+			stack = append(stack, &element{name: name})
+			return checkAttributes(t, depth)
 		}
 		return nil
 	})
 }
 
-func checkElement(t xml.StartElement, parent string, depth int) error {
+func checkAttributes(t xml.StartElement, depth int) error {
 	name := t.Name.Local
-	switch strings.ToLower(name) {
-	case "foreignobject":
-		// A switch has a drawing for the programs that skip this element, as Inkscape does.
-		if parent != "switch" {
-			return refuse(Unsupported)
-		}
-	case "include", "video", "audio", "link":
-		return refuse(Unsupported)
-	}
-	linked, absolute := false, false
+	embedded, absolute := false, false
 	for _, a := range t.Attr {
 		v := strings.TrimSpace(a.Value)
 		local := strings.ToLower(a.Name.Local)
@@ -93,16 +92,10 @@ func checkElement(t xml.StartElement, parent string, depth int) error {
 		case local == "absref":
 			absolute = true
 		case local == "href" && (a.Name.Space == "" || a.Name.Space == xlinkSpace):
-			linked = true
-			embedded := strings.HasPrefix(strings.ToLower(v), "data:")
-			if name != "a" && v != "" && !strings.HasPrefix(v, "#") && !embedded {
-				return refuse(External)
+			if err := checkLink(name, v, depth); err != nil {
+				return err
 			}
-			if embedded && slices.Contains([]string{"image", "feImage"}, name) {
-				if err := checkEmbedded(v, depth); err != nil {
-					return err
-				}
-			}
+			embedded = embedded || strings.HasPrefix(v, "data:")
 		case a.Name.Space != "":
 		case slices.Contains(paints, local):
 			if err := checkCSS(v); err != nil {
@@ -112,28 +105,66 @@ func checkElement(t xml.StartElement, parent string, depth int) error {
 			return refuse(Broken)
 		}
 	}
-	if absolute && !linked {
+	// Inkscape reads this path when it cannot use the link.
+	if absolute && !embedded {
 		return refuse(External)
 	}
 	return nil
 }
 
-// checkResult reads an SVG that Inkscape wrote. A plain SVG has no editor metadata, and an outline has no text.
+func checkLink(element, link string, depth int) error {
+	inside := link == "" || strings.HasPrefix(link, "#")
+	data := strings.HasPrefix(strings.ToLower(link), "data:")
+	switch {
+	case element == "a":
+		return nil
+	case element == "image" && inside:
+		return refuse(Broken)
+	case data && (element == "image" || element == "feImage"):
+		return checkEmbedded(link, depth)
+	case inside || data:
+		return nil
+	}
+	return refuse(External)
+}
+
+// Inkscape leaves a text here as it is, because it is not drawn in place.
+var templates = []string{"defs", "symbol", "pattern", "mask", "clipPath", "marker"}
+
+func hidden(t xml.StartElement) bool {
+	for _, a := range t.Attr {
+		if a.Name.Local == "display" && a.Value == "none" || a.Name.Local == "style" && strings.Contains(strings.ReplaceAll(a.Value, " ", ""), "display:none") {
+			return true
+		}
+	}
+	return slices.Contains(templates, t.Name.Local)
+}
+
+// checkResult reads a plain SVG that Inkscape wrote. It has no editor metadata, and an outline draws no text.
 func checkResult(raw []byte, plain, outline bool) error {
+	unseen, text := 0, 0
 	return walk(raw, func(tok xml.Token) error {
-		t, ok := tok.(xml.StartElement)
-		if !ok {
-			return nil
-		}
-		if outline && (t.Name.Local == "text" || t.Name.Local == "flowRoot") {
-			return ErrResult
-		}
-		if plain && slices.Contains(editorSpaces, t.Name.Space) {
-			return ErrResult
-		}
-		for _, a := range t.Attr {
-			if plain && slices.Contains(editorSpaces, a.Name.Space) {
+		switch t := tok.(type) {
+		case xml.CharData:
+			if outline && text > 0 && unseen == 0 && len(bytes.TrimSpace(t)) > 0 {
 				return ErrResult
+			}
+		case xml.EndElement:
+			unseen, text = max(unseen-1, 0), max(text-1, 0)
+		case xml.StartElement:
+			if unseen > 0 || hidden(t) {
+				unseen++
+			}
+			if text > 0 || t.Name.Local == "text" || t.Name.Local == "flowRoot" {
+				text++
+			}
+			if plain && slices.Contains(editorSpaces, t.Name.Space) {
+				return ErrResult
+			}
+			for _, a := range t.Attr {
+				if plain && slices.Contains(editorSpaces, a.Name.Space) {
+					return ErrResult
+				}
 			}
 		}
 		return nil
@@ -184,8 +215,11 @@ var length = regexp.MustCompile(`^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+
 
 func validLength(element, attr, v string) bool {
 	switch element {
-	case "rect", "circle", "ellipse", "line", "svg":
+	case "rect", "circle", "ellipse", "line", "svg", "image":
 	default:
+		return true
+	}
+	if v == "auto" && (attr == "rx" || attr == "ry") {
 		return true
 	}
 	switch attr {

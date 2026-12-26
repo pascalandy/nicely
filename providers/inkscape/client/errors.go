@@ -33,16 +33,23 @@ func refuse(cause string) error { return &Drawing{cause} }
 var patterns = []struct{ text, cause string }{
 	{"Malformed SVG path", Broken},
 	{"Invalid number in the 'points' attribute", Broken},
+	{"Error parsing a 'points' attribute", Broken},
 	{"could not parse transform attribute", Broken},
+	{"parsing error", Broken},
 	{"parser error", Broken},
 	{"No pages selected", Missing},
 	{"was not found in the document", Missing},
 	{"is not a visible item", Missing},
 	{"URI::getContents failed", External},
+	{"Failed to open CMS profile URI", External},
 	{"Invalid glyph found", Font},
+	{"font face rule limited support", Font},
+	{"unknown type: svg:", Unsupported},
 }
 
-// Messages of a complete result. checkSVG refuses each external file before, so the last three are about the address of a link or a filter without an image.
+// Messages of a complete result. checkSVG refuses each external file before the run.
+// So the later ones are about the address of a link, a filter without an image, or a style that Inkscape does not know.
+// HTML is accepted only when its switch has another drawing.
 var harmless = []string{
 	"Fontconfig error: Cannot load default config file",
 	"Failed to wrap object of type 'PangoFT2FontMap'",
@@ -50,17 +57,22 @@ var harmless = []string{
 	"is not an absolute URI using the “file” scheme",
 	"Can't get document for referenced URI",
 	"SPFeImage::reread_href: failed to load image",
+	"unknown type: svg:foreignObject",
+	"Ignoring unrecognized CSS property",
 }
 
 func diagnostics(stderr string) error {
 	unknown := false
 	for line := range strings.SplitSeq(stderr, "\n") {
+		if quiet(line) {
+			continue
+		}
 		for _, p := range patterns {
 			if strings.Contains(line, p.text) {
 				return refuse(p.cause)
 			}
 		}
-		unknown = unknown || !quiet(line)
+		unknown = true
 	}
 	if unknown {
 		return ErrResult

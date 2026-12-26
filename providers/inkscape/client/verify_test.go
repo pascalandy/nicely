@@ -60,6 +60,14 @@ func TestResult(t *testing.T) {
 	if r.verify(text, "plain", nil) != nil || r.verify(text, "outline", nil) == nil {
 		t.Error("text belongs in a plain SVG, not in outlines")
 	}
+	for _, unseen := range []string{`<text> </text>`, `<g display="none"><text>a</text></g>`, `<text style="display: none">a</text>`, `<defs><text>a</text></defs>`} {
+		if err := r.verify([]byte(`<svg>`+unseen+`<path/></svg>`), "outline", nil); err != nil {
+			t.Error(unseen, err)
+		}
+	}
+	if r.verify([]byte(`<svg><defs/><text><tspan>a</tspan></text></svg>`), "outline", nil) == nil {
+		t.Error("accepted a visible text")
+	}
 }
 
 func TestRefusedDrawings(t *testing.T) {
@@ -68,8 +76,13 @@ func TestRefusedDrawings(t *testing.T) {
 		`<image href="a.png"/>`: External, `<use href="http://127.0.0.1/a"/>`: External, `<image absref="/a.png"/>`: External,
 		`<style>@import 'a'</style>`: External, `<style>rect{fill:url(a.svg#g)}</style>`: External, `<rect fill="url(file:///a)"/>`: External,
 		`<g xml:base="file:///"/>`: External, `<rect style="fill:\75rl(a)"/>`: Unsupported,
-		`<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"/>`: Broken, `<image href="data:image/png"/>`: Broken, `<image href="data:image/png;base64,?"/>`: Broken,
-		`<image href="data:image/svg+xml,%3Csvg%3E%3Cimage href='a.png'/%3E%3C/svg%3E"/>`: External, `<image href="data:image/webp;base64,AAAA"/>`: Unsupported,
+		`<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"/>`: Broken, `<image href="data:image/png"/>`: Unsupported, `<image href="data:image/png;base64,iVBOR=w0KGgo"/>`: Broken,
+		`<image href=""/>`: Broken, `<image href="#a"/>`: Broken, `<image width="-1"/>`: Broken, `<image href="DATA:image/png;base64,AAAA"/>`: Unsupported,
+		`<image href="" absref="/a.png"/>`: Broken, `<use href="#a" absref="/a.png"/>`: External, `<switch><foreignObject/></switch>`: Unsupported,
+		`<style>/* url("# */ @import '/a.css'; /* ") */</style>`: External, `<rect style="/* url('# */ fill:url(/a.svg#g); /* ') */"/>`: External,
+		`<style>a{b:"x'"}@import 'a';c{d:'"'}</style>`: External, `<style>/* open</style>`: Broken, `<style>a{fill:url("#a"</style>`: Broken,
+		`<style>@font-face{src:url(data:font/woff;base64,AA==)}</style>`: Font, `<image href="data:image/png;base64,?"/>`: Broken,
+		`<image href="data:image/svg+xml;base64,PHN2Zz48aW1hZ2UgaHJlZj0iYS5wbmciLz48L3N2Zz4="/>`: External, `<image href="data:image/svg+xml,%3Csvg/%3E"/>`: Unsupported, `<image href="data:image/webp;base64,AAAA"/>`: Unsupported,
 		`<foreignObject/>`: Unsupported, `<video/>`: Unsupported,
 	} {
 		var got *Drawing
@@ -92,12 +105,13 @@ func TestRefusedDrawings(t *testing.T) {
 func TestAcceptedDrawings(t *testing.T) {
 	for _, s := range []string{
 		`<defs><linearGradient id="g"/></defs><rect x="-1.2" width="10%" height="2cm" fill="url(#g)"/>`,
-		`<style type="text/css"><![CDATA[/* a */ .a{fill:url("#g b")} @font-face{src:url(data:font/woff;base64,AA==)}]]></style>`,
+		`<style type="text/css"><![CDATA[/* a */ .a{fill:url("#g b")} /* C:\a url("# */ .b{fill:red;content:"@import"} /* ") */]]></style>`,
 		`<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf
 FcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="/>`,
-		`<image href="data:image/svg+xml,%3Csvg/%3E"/>`,
+		`<image href="data:image/svg+xml;base64,PHN2Zy8+"/>`,
 		`<a href="https://example.com/"><rect id="a"/></a><rect id="a"/>`, `<use href="#lost"/><rect fill="url(#lost)"/>`,
-		`<switch><foreignObject/><text>a</text></switch>`, `<g xmlns:i="http://www.inkscape.org/namespaces/inkscape" i:export-filename="C:\a.png"/>`,
+		`<switch><foreignObject/><text>a</text></switch>`, `<rect rx="auto"/>`,
+		`<style>a{b:"x'}@import 'a';c{d:'"}</style>`, `<g xmlns:i="http://www.inkscape.org/namespaces/inkscape" i:export-filename="C:\a.png"/>`,
 	} {
 		if err := checkSVG([]byte(`<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [ <!ATTLIST svg a CDATA #FIXED "b"> ]><svg width="1e2" height="50px">` + s + `</svg>`)); err != nil {
 			t.Errorf("%s: %v", s, err)
