@@ -25,6 +25,7 @@ const (
 	logoNone        = "none"
 	logoRaw         = "raw"
 	logoKittyDirect = "kitty-direct"
+	logoChafa       = "chafa"
 	logoLimit       = 32_000_000
 	// MaxCells bounds the width and the height of a logo.
 	MaxCells = 500
@@ -34,15 +35,15 @@ var (
 	namedLogos = []string{logoBuiltin, logoSmall, logoSpin}
 	fileLogos  = []string{"file", "file-raw"}
 	textLogos  = []string{"data", "data-raw"}
-	// imageStarts holds how each image protocol starts in the output. A raw image has no protocol.
+	// imageStarts holds how each image protocol starts in the output. A raw image and the characters of chafa have none.
 	imageStarts = map[string]string{
-		logoRaw: "", "sixel": "\x1bP", "kitty": "\x1b_G", logoKittyDirect: "\x1b_G", "iterm": "\x1b]1337;File=",
+		logoRaw: "", logoChafa: "", "sixel": "\x1bP", "kitty": "\x1b_G", logoKittyDirect: "\x1b_G", "iterm": "\x1b]1337;File=",
 	}
 	// sizedLogos give fastfetch no size of their own.
 	sizedLogos = []string{logoRaw, logoKittyDirect, "iterm"}
 )
 
-// IsImage reports whether the logo is drawn with the image protocol of a terminal.
+// IsImage reports whether the logo is drawn from an image file, which needs a terminal.
 func (l Logo) IsImage() bool {
 	_, image := imageStarts[l.Type]
 	return image

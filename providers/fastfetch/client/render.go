@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -39,12 +40,23 @@ func (c Client) text(ctx context.Context, s scratch, what selected, style Style)
 	if err != nil {
 		return nil, err
 	}
-	args = append(args, what.args...)
+	logo := args
+	args = append(slices.Clone(args), what.args...)
 	if style.ShowErrors {
 		args = append(args, "--show-errors")
 	}
+	if style.Logo.Type == logoChafa {
+		// Characters prove no image. So a run with an empty report first shows the error of the logo, if any.
+		_, messages, err := c.draw(ctx, noConfig, append(slices.Clone(logo), "--structure", "break", "--show-errors", "--pipe", "false")...)
+		if err != nil {
+			return nil, err
+		}
+		if bytes.Contains(messages, []byte("Logo: ")) {
+			return nil, &Error{Code: CodeLogoInvalid, Reason: "chafa_missing", Value: style.Logo.Source}
+		}
+	}
 	if style.Logo.IsImage() {
-		out, err := c.draw(ctx, what.config, append(args, "--pipe", "false")...)
+		out, _, err := c.draw(ctx, what.config, append(args, "--pipe", "false")...)
 		if err == nil && !bytes.Contains(out, proof) {
 			return nil, &Error{Code: CodeLogoInvalid, Reason: "logo_engine", Value: style.Logo.Source}
 		}
