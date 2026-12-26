@@ -14,10 +14,11 @@ func TestFolderAfterLink(t *testing.T) {
 	input := book(t, filepath.Join(t.TempDir(), "a.epub"))
 	for name, tc := range map[string]struct {
 		here, there os.FileMode
-		exit        int
+		code        contract.Code
+		exit        contract.ExitCode
 	}{
-		"closed target": {0o700, 0o500, int(contract.ExitUsage)},
-		"open target":   {0o500, 0o700, 0},
+		"closed target": {0o700, 0o500, contract.UsageInvalid, contract.ExitUsage},
+		"open target":   {0o500, 0o700, "", 0},
 	} {
 		t.Run(name, func(t *testing.T) {
 			here, there := t.TempDir(), t.TempDir()
@@ -35,7 +36,7 @@ func TestFolderAfterLink(t *testing.T) {
 			}
 			t.Chdir(here)
 			for _, dry := range []string{"true", "false"} {
-				if v, _ := run(t, newCall(t, flags{"dry-run": dry}, nil, input, "link/../x.kepub.epub")); int(v.Exit) != tc.exit {
+				if v, _ := run(t, newCall(t, flags{"dry-run": dry}, nil, input, "link/../x.kepub.epub")); v.Lead != tc.code || v.Exit != tc.exit {
 					t.Errorf("dry run %s: %+v", dry, v)
 				}
 			}
