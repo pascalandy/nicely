@@ -12,7 +12,6 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
-	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
 // Result reports an answer, a written file, or the plan of a dry run.
@@ -75,10 +74,9 @@ func (c Client) read(ctx context.Context, call provider.Call, p plan, own []stri
 
 // produce makes the whole file at stage, which nobody else can read.
 func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage string, res *Result) error {
-	misfit, needed := p.misfit()
 	switch {
 	case p.Verb.Name == "tee":
-		if err := c.checkValues(ctx, call, p); err != nil {
+		if err := c.checkInputs(ctx, call, p); err != nil {
 			return err
 		}
 		// mlr opens the file itself, so it must exist with private permissions first.
@@ -88,23 +86,11 @@ func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage s
 		if err := c.read(ctx, call, p, append(formatOption("o", p.to), stage), res); err != nil {
 			return err
 		}
-	case needed:
-		if err := c.guarded(ctx, call, p, stage, misfit); err != nil {
-			return err
-		}
-	default:
-		end, problem, err := wrap.StreamFile(ctx, call, c.program(p.args(p.to, nil), p.input(), nil), stage)
-		if problem != nil {
-			return &WrapError{*problem}
-		}
-		if err != nil {
-			return err
-		}
-		if err := p.ended(end); err != nil {
-			return err
-		}
+		return notEmpty(stage)
+	case p.Verb.Aux || nested(p.to):
+		return c.write(ctx, call, p, p.args(p.to, nil), stage)
 	}
-	return notEmpty(stage)
+	return c.guarded(ctx, call, p, stage)
 }
 
 func notEmpty(path string) error {

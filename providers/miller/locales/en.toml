@@ -122,7 +122,7 @@ other = "Compression of the input, read from .gz, .bz2, or .z by default"
 
 ["miller.flag.output_delimiter"]
 description = "Summary of the --output-delimiter flag"
-other = "Field separator of a csv, csvlite, tsvlite, dkvp, dkvpx, or nidx output: one character, or a name such as tab"
+other = "Field separator of a csv, csvlite, tsvlite, dkvp, dkvpx, or nidx output: one ASCII character, or a name such as tab"
 
 ["miller.flag.pair_separator"]
 description = "Summary of the --pair-separator flag"
@@ -1118,7 +1118,7 @@ other = "Miller cannot read {{.Path}}: {{.Detail}}"
 
 ["miller.hint.invalid_input"]
 description = "Hint for a file that does not parse"
-other = "Repair the file, or name its real format with --from. For CSV lines of unequal length, use ncly miller cat with --ragged"
+other = "Repair the file, or name its real format with --from. For CSV lines of unequal length, use ncly miller cat with --ragged --to jsonl"
 
 ["miller.error.not_utf8"]
 description = "Error when a result is not UTF-8 text, which JSON needs"
@@ -1246,7 +1246,7 @@ other = "Write csv, json, or jsonl instead. Or change the values first with ncly
 
 ["miller.hint.output_delimiter"]
 description = "Hint for a separator that the output format cannot use"
-other = "Give one character, or comma, semicolon, pipe, tab, space, or colon, and write csv, csvlite, tsvlite, dkvp, dkvpx, or nidx. The characters \" = \\ cannot separate fields"
+other = "Give one ASCII character, or comma, semicolon, pipe, tab, space, or colon, and write csv, csvlite, tsvlite, dkvp, dkvpx, or nidx. The characters \" = \\ cannot separate fields"
 
 ["miller.hint.line_ending"]
 description = "Hint for a line ending that the output format ignores"

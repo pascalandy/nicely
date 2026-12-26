@@ -48,7 +48,10 @@
     "tab.csv": "YSxiCiJ4CXkiLDEK",
     "name.csv": "IkZpcnN0IE5hbWUiLG4KQWRhLDEK",
     "tabs.csv": "YSxiCiJ4CXkiLDEK",
-    "hash.csv": "I2lkLGIKMSxvawo="
+    "hash.csv": "I2lkLGIKMSxvawo=",
+    "blank.csv": "aWQsbmFtZQoxLEFubgoyLAozLEJvYgo=",
+    "longer.jsonl": "eyJhIjozfQp7ImEiOjEsImIiOjJ9Cg==",
+    "kinds.jsonl": "eyJrIjoieCIsImEiOjF9CnsiayI6InkiLCJiIjoyfQo="
   },
   "Limits": {
     "RunSeconds": 300
@@ -675,18 +678,18 @@
             "ragged.csv",
             "--ragged",
             "--output",
-            "out.csv",
+            "out.jsonl",
             "--json"
           ],
           "Expected": {
             "Fields": {
               "written": true,
-              "bytes_written": 16
+              "bytes_written": 50
             },
             "Files": {
-              "out.csv": {
+              "out.jsonl": {
                 "Exists": true,
-                "Prefix": "612c620a312c320a332c342c352c360a"
+                "Prefix": "7b2261223a20312c202262223a20327d0a7b2261223a20332c202262223a20342c202263223a20352c202234223a20367d0a"
               }
             }
           }
@@ -6315,6 +6318,83 @@
             "Files": {
               "o.txt": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "cut",
+          "ID": "cut-blank-tsvlite",
+          "Args": [
+            "cut",
+            "blank.csv",
+            "--fields",
+            "name",
+            "--to",
+            "tsvlite",
+            "--output",
+            "o.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_UNSUPPORTED_VALUE",
+            "Files": {
+              "o.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-longer-csv",
+          "Args": [
+            "cat",
+            "longer.jsonl",
+            "--to",
+            "csv",
+            "--output",
+            "o.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_MIXED_FIELDS",
+            "Files": {
+              "o.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-other-names",
+          "Args": [
+            "split",
+            "kinds.jsonl",
+            "--group-by",
+            "k",
+            "--to",
+            "csv",
+            "--output-dir",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2,
+              "bytes_written": 16
+            },
+            "Files": {
+              "split_x.csv": {
+                "Exists": true,
+                "Prefix": "6b2c610a782c310a"
+              },
+              "split_y.csv": {
+                "Exists": true,
+                "Prefix": "6b2c620a792c320a"
               }
             }
           }

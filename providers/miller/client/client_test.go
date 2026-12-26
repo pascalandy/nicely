@@ -1,10 +1,15 @@
 package client
 
 import (
+	"errors"
+	"io"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 // TestRulesHaveSources finds a message of a saved run for each part of each pattern. Commands and help texts do not count.
@@ -31,45 +36,38 @@ func TestRulesHaveSources(t *testing.T) {
 	}
 }
 
-// TestMisfit names the texts that each format refuses.
-func TestMisfit(t *testing.T) {
+// TestCompare gives the records of the result, and the records that mlr reads in the written file.
+func TestCompare(t *testing.T) {
 	for _, tc := range []struct {
-		to, delimiter string
-		want, not     []string
+		name, to, want, got string
+		code                contract.Code
 	}{
-		{"csvlite", "", []string{`index(v . "", ",")`, `index(k, ",")`, `index(k, "\n")`}, []string{`"="`}},
-		{"csvlite", "semicolon", []string{`index(v . "", ";")`}, []string{`","`}},
-		{"tsvlite", "pipe", []string{`index(v . "", "|")`}, []string{`index(v . "", "\t")`}},
-		{"tsvlite", "", []string{`index(v . "", "\t")`, `index(k, "\r")`}, nil},
-		{"tsv", "", []string{`index(k, "\t")`, `index(k, "\\")`}, []string{"index(v"}},
-		{"dkvp", "", []string{`index(k, "=")`}, []string{`index(v . "", "=")`}},
-		{"nidx", "", []string{`index(v . "", " ")`, `v . "" == ""`}, []string{"index(k"}},
-		{"xtab", "", []string{`index(k, " ")`, `v . "" =~ "^ "`}, []string{`index(v . "", " ")`}},
-		{"pprint", "", []string{`index(k, "\n")`, `index(v . "", "\n")`}, []string{`" "`}},
-		{"dcf", "", []string{`index(k, ":")`, `k =~ "^#|`}, nil},
-		{"recutils", "", []string{`k =~ "^[+]"`, `v . "" =~ "^\n|`}, nil},
-		{"usv", "", []string{"\u241f"}, nil},
-		{"asv", "", []string{`"\x1f"`}, nil},
+		{"same", "dkvp", `{"a":"1"}`, `{"a":"1"}`, ""},
+		{"line break of Windows", "csv", `{"a":"x\r\ny"}`, `{"a":"x\ny"}`, ""},
+		{"other value", "dkvp", `{"a":"1"}`, `{"a":"2"}`, CodeUnsupportedValue},
+		{"other name", "xtab", `{"a":"1"}`, `{"b":"1"}`, CodeUnsupportedValue},
+		{"other order", "dkvp", `{"a":"1","b":"1"}`, `{"b":"1","a":"1"}`, CodeUnsupportedValue},
+		{"lost record", "csvlite", `{"a":""}{"a":"1"}`, `{"a":"1"}`, CodeUnsupportedValue},
+		{"lost last record", "csvlite", `{"a":"1"}{"a":""}`, `{"a":"1"}`, CodeUnsupportedValue},
+		{"new record", "dkvp", `{"a":"1"}`, `{"a":"1"}{"b":"1"}`, CodeUnsupportedValue},
+		{"no JSON", "dkvp", `{"a":"1"}`, `x`, CodeUnsupportedValue},
+		{"numbers for names", "nidx", `{"a":"1"}`, `{"1":"1"}`, ""},
+		{"short record", "csv", `{"a":"1","b":"2"}{"a":"3"}`, `{"a":"1","b":"2"}{"a":"3","b":""}`, ""},
+		{"long record", "csv", `{"a":"1"}{"a":"3","b":"2"}`, `{"a":"1"}`, CodeMixedFields},
+		{"other fields", "tsv", `{"a":"1"}{"b":"2"}`, `{"a":"1"}{"a":"2"}`, CodeMixedFields},
+		{"other fields in blocks", "csvlite", `{"a":"1"}{"b":"2"}`, `{"a":"1"}{"b":"2"}`, ""},
+		{"no field", "csv", `{}{}`, ``, CodeEmptyOutput},
+		{"space for people", "pprint", `{"a b":"x y"}`, "", ""},
+		{"line break for people", "box", `{"a":"x\ny"}`, "", CodeUnsupportedValue},
 	} {
-		p := plan{Request: Request{Verb: Verb{Name: "cat"}, Flags: map[string]string{"output-delimiter": tc.delimiter}}, to: tc.to}
-		got, needed := p.misfit()
-		if !needed {
-			t.Errorf("%s: no step", tc.to)
+		var got io.Reader
+		if !forPeople(tc.to) {
+			got = strings.NewReader(tc.got)
 		}
-		for _, text := range tc.want {
-			if !strings.Contains(got, text) {
-				t.Errorf("%s: %s is not in %s", tc.to, text, got)
-			}
-		}
-		for _, text := range tc.not {
-			if strings.Contains(got, text) {
-				t.Errorf("%s: %s is in %s", tc.to, text, got)
-			}
-		}
-	}
-	for _, to := range []string{"csv", "json", "jsonl", "yaml", "dkvpx"} {
-		if _, needed := (plan{Request: Request{Verb: Verb{Name: "cat"}}, to: to}).misfit(); needed {
-			t.Errorf("%s holds any text", to)
+		err := plan{to: tc.to}.compare(strings.NewReader(tc.want), got)
+		var own *Error
+		if errors.As(err, &own); (err != nil || tc.code != "") && (own == nil || own.Code != tc.code) {
+			t.Errorf("%s: got %v, want %q", tc.name, err, tc.code)
 		}
 	}
 }
@@ -88,6 +86,8 @@ func TestCheckSeparators(t *testing.T) {
 		{"dkvp", "=", "", false},
 		{"csvlite", `\t`, "", false},
 		{"csv", `"`, "", false},
+		{"csv", "\u00a7", "", false},
+		{"csvlite", "\x01", "", true},
 		{"tsv", "pipe", "", false},
 		{"asv", "pipe", "", false},
 		{"json", "pipe", "", false},
@@ -98,6 +98,18 @@ func TestCheckSeparators(t *testing.T) {
 		p := plan{Request: Request{Flags: map[string]string{"output-delimiter": tc.delimiter, "line-ending": tc.ending}}, to: tc.to}
 		if err := p.checkSeparators(); (err == nil) != tc.ok {
 			t.Errorf("%+v: %v", tc, err)
+		}
+	}
+}
+
+func TestCheckColumns(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "x")
+	for text, ok := range map[string]bool{`{"a":"1"}{"a":"2"}`: true, `{"a":"1"}{"b":"2"}`: false, `{"a"`: false} {
+		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkColumns(path); (err == nil) != ok {
+			t.Errorf("%s: %v", text, err)
 		}
 	}
 }

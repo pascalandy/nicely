@@ -43,10 +43,22 @@ func parsed(t *testing.T) contract.Manifest {
 	return m
 }
 
+// changed is the body of a fake whose file reads back with another value.
+const changed = "changed"
+
 // fake puts an mlr on PATH that answers the version probe, prints a clean syntax tree, then runs body.
+// It answers a read of the written file with the record that it put in the copy.
 func fake(t *testing.T, body string) {
 	t.Helper()
-	bin := t.TempDir()
+	bin, back := t.TempDir(), "1"
+	if body == changed {
+		body, back = table, "2"
+	}
+	body = `prev=; for a; do
+if [ "$a" = --no-auto-unflatten ]; then echo '{"a":"` + back + `"}'; exit 0; fi
+if [ "$prev" = --jvquoteall ] && [ "$a" != --folder ]; then echo '{"a":"1"}' > "$a"; fi
+prev=$a; done
+` + body
 	script := "#!/bin/sh\nif [ \"$1\" = --version ]; then echo mlr 6.25.0; exit 0; fi\n" +
 		"for a; do if [ \"$a\" = -X ]; then " + treeOr("printf 'DSL EXPRESSION:\\nx\\n\\nAST:\\n[nt:StatementBlock]\\n'") + "; exit 0; fi; done\n" + body + "\n"
 	if err := os.WriteFile(filepath.Join(bin, "mlr"), []byte(script), 0o700); err != nil {

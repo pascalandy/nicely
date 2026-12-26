@@ -1,4 +1,4 @@
-# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the second and the third review, in a folder of disposable files. Each block has the command, its output and its exit.
+# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the second, the third and the fourth review, in a folder of disposable files. Each block has the command, its output and its exit.
 
 ## More messages
 
@@ -324,3 +324,63 @@ b: 2
 
 $ mlr --icsv --oxtab --ofs=pipe cat i.csv
 a 1|b 2|[exit 0]
+
+## Files that no program reads back
+
+$ cat -v blank.csv
+id,name
+1,Ann
+2,
+3,Bob
+4,Cid
+
+$ mlr --icsv --ocsvlite cut -f name blank.csv
+name
+Ann
+
+Bob
+Cid
+[exit 0]
+
+The same output, read again from the file o
+
+$ mlr --icsvlite --ojsonl cat o
+{"name": "Ann"}
+{"Bob": "Cid"}
+[exit 0]
+
+$ cat -v longer.jsonl
+{"a":3}
+{"a":1,"b":2}
+
+$ mlr --ijsonl --ocsv cat longer.jsonl
+a
+3
+1,2
+[exit 0]
+
+The same output, read again from the file o
+
+$ mlr --icsv --ojsonl cat o
+{"a": 3}
+mlr: CSV header/data length mismatch 1 != 2 at filename o row 3
+[exit 1]
+
+## A copy that keeps each value as a text
+
+$ cat -v n.csv
+n
++1418
+0xff
+.5
+
+$ mlr --icsv --odkvp --ofmt %.3f put \$z=0.1\*3 then flatten then tee --ojsonl --jvquoteall copy n.csv
+n=+1418,z=0.300
+n=0xff,z=0.300
+n=0.500,z=0.300
+[exit 0]
+
+$ cat -v copy
+{"n": "+1418", "z": "0.300"}
+{"n": "0xff", "z": "0.300"}
+{"n": "0.500", "z": "0.300"}

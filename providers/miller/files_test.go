@@ -37,8 +37,8 @@ func TestArguments(t *testing.T) {
 		{"cat", flags{"nesting-separator": "-xI"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --flatsep=-xI --from a.csv cat"},
 		{"put", nil, nil, []string{"-ab", "a.csv"}, start + "--icsv --ojsonl --from a.csv put -e  -ab"},
 		{"tee", flags{"output": "o.jsonl"}, nil, []string{"a.csv"}, "START put " + client.KeepText + " then tee --ojsonl"},
-		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee"},
-		{"cat", flags{"to": "dkvpx", "output": "o"}, nil, []string{"a.csv"}, start + "--icsv -o dkvpx --from a.csv cat"},
+		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee --ojsonl --jvquoteall"},
+		{"cat", flags{"to": "dkvpx", "output": "o"}, nil, []string{"a.csv"}, "START --icsv -o dkvpx --from a.csv cat then flatten then tee --ojsonl --jvquoteall"},
 		{"join", flags{"left": "l.json", "left-format": "dkvpx", "on": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv join -f l.json -j a -i dkvpx"},
 		{"seqgen", flags{"stop": "3"}, nil, nil, start + "--icsv --ojsonl -n seqgen --stop 3"},
 		{"lecat", nil, nil, []string{"-a.csv"}, "lecat --mono ./-a.csv"},
@@ -89,7 +89,9 @@ func TestArguments(t *testing.T) {
 }
 
 // parts makes a fake mlr split that writes two files in the folder that follows --folder.
-const parts = `while [ "$1" != --folder ]; do shift; done; printf 'a\n1\n' > "$2/split_1.csv"; printf 'a\n2\n' > "$2/split_2.csv"`
+const parts = `case "$*" in *--folder*) ;; *) echo a; echo 1; exit 0;; esac
+case "$*" in *"--jvquoteall --folder"*) while [ "$1" != --folder ]; do shift; done; echo '{"a":"1"}' > "$2/split_1.jsonl"; exit 0;; esac
+while [ "$1" != --folder ]; do shift; done; printf 'a\n1\n' > "$2/split_1.csv"; printf 'a\n2\n' > "$2/split_2.csv"`
 
 func TestSplit(t *testing.T) {
 	fake(t, parts)
@@ -120,7 +122,7 @@ func TestSplit(t *testing.T) {
 // TestTeeStaysPrivate checks the mode of the file that mlr opens itself, and the flat copy of nested values.
 func TestTeeStaysPrivate(t *testing.T) {
 	log := filepath.Join(t.TempDir(), "log")
-	fake(t, `echo "$*" > '`+log+`'; for last; do :; done; /bin/ls -l "$last" >> '`+log+`'; printf 'a\n1\n' > "$last"; echo '{"a":1}'`)
+	fake(t, `case "$*" in *"tee --ocsv"*) ;; *) echo a; echo 1; exit 0;; esac; echo "$*" > '`+log+`'; for last; do :; done; /bin/ls -l "$last" >> '`+log+`'; printf 'a\n1\n' > "$last"; echo '{"a":1}'`)
 	dir := t.TempDir()
 	in, out := put(t, dir, "in.json", "{\"a\":1}\n"), filepath.Join(dir, "out.csv")
 	v, data := run(t, newCall(t, "tee", flags{"output": out}, in))

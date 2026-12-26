@@ -102,10 +102,10 @@ read = "the part Numbers that change in JSON"
 
 [[facts]]
 kind = "sourced"
-statement = "Formats without quotes: mlr writes a separator or a line break of a value or a field name as it is, with exit 0. The lists in client/keep.go come from a round trip of each format with 20 texts"
+statement = "mlr writes a separator, a line break, or an empty single value as it is in a format without quotes, and a CSV line longer than its header, with exit 0. So client/readback.go reads each written file with mlr and compares it with a JSON Lines copy from the same run"
 source = "sources/miller-format-runs.txt"
 revision = "6.25.0"
-read = "the part Names that a format writes without quotes. The part about values is in sources/miller-review-runs.txt"
+read = "the parts Names that a format writes without quotes, Texts that fail only at one end, and Files that no program reads back"
 
 [[facts]]
 kind = "sourced"

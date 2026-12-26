@@ -65,7 +65,7 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 	if err != nil {
 		return res, err
 	}
-	if err := c.checkValues(ctx, call, p); err != nil {
+	if err := c.checkInputs(ctx, call, p); err != nil {
 		return res, err
 	}
 	private, err := os.MkdirTemp("", "ncly-miller-")
