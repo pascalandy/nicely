@@ -1,0 +1,77 @@
+format_version = 1
+contract_version = 1
+domain = "xlsx2csv"
+
+[programs.xlsx2csv]
+version = "0.8.8"
+install = { uv = ["uv", "tool", "install", "xlsx2csv"] }
+
+[[errors]]
+code = "XLSX2CSV_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "XLSX2CSV_SHEET_MISSING"
+exit = 2
+
+[[errors]]
+code = "XLSX2CSV_OUTPUT_CONFLICT"
+exit = 1
+
+[[commands]]
+path = "xlsx2csv"
+summary = "xlsx2csv.summary"
+
+[[commands]]
+path = "xlsx2csv convert"
+summary = "xlsx2csv.convert"
+examples = ["ncly xlsx2csv convert book.xlsx first.csv --dry-run", "ncly xlsx2csv convert book.xlsx dates.csv --date %Y-%m-%d --time %H:%M --float %.2f", "ncly xlsx2csv convert book.xlsx reports.csv --all --include Report --visible"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["xlsx2csv"] }
+args = [{ name = "input", required = true, summary = "xlsx2csv.input" }, { name = "output", required = true, summary = "xlsx2csv.output" }]
+flags = [
+  { name = "sheet", value = "number", summary = "xlsx2csv.flag.sheet" },
+  { name = "name", value = "name", summary = "xlsx2csv.flag.name" },
+  { name = "all", summary = "xlsx2csv.flag.all" },
+  { name = "include", value = "pattern", summary = "xlsx2csv.flag.include" },
+  { name = "exclude", value = "pattern", summary = "xlsx2csv.flag.exclude" },
+  { name = "visible", summary = "xlsx2csv.flag.visible" },
+  { name = "delimiter", value = "character", summary = "xlsx2csv.flag.delimiter" },
+  { name = "quoting", value = "mode", values = ["none", "minimal", "all", "nonnumeric"], summary = "xlsx2csv.flag.quoting" },
+  { name = "date", value = "format", summary = "xlsx2csv.flag.date" },
+  { name = "time", value = "format", summary = "xlsx2csv.flag.time" },
+  { name = "float", value = "format", summary = "xlsx2csv.flag.float" },
+  { name = "merge", summary = "xlsx2csv.flag.merge" },
+  { name = "hyperlinks", summary = "xlsx2csv.flag.hyperlinks" },
+  { name = "force", summary = "xlsx2csv.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "sheets", "bytes", "review_cells", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+sheets = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+review_cells = { type = "integer", minimum = 0 }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "sheets", "bytes", "review_cells", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+sheets = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+review_cells = { type = "integer", minimum = 0 }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

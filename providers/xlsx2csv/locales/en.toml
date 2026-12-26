@@ -1,0 +1,123 @@
+["xlsx2csv.summary"]
+description = "Workbook conversion summary"
+other = "Convert Excel worksheets to CSV"
+
+["xlsx2csv.convert"]
+description = "Workbook conversion convert"
+other = "Write one sheet or a sequence of sheets to a local CSV file"
+
+["xlsx2csv.input"]
+description = "Workbook conversion input"
+other = "Local XLSX workbook"
+
+["xlsx2csv.output"]
+description = "Workbook conversion output"
+other = "Destination CSV path"
+
+["xlsx2csv.plan"]
+description = "Workbook conversion plan"
+other = "Would write {{.Bytes}} bytes from {{.Sheets}} sheets to {{.Output}}"
+
+["xlsx2csv.done"]
+description = "Workbook conversion done"
+other = "Wrote {{.Bytes}} bytes from {{.Sheets}} sheets to {{.Output}}"
+
+["xlsx2csv.warn"]
+description = "Workbook conversion warn"
+other = "Check {{.Total}} cells with numeric formatting, formulas, errors or rich text. CSV can lose precision, formatting or cached values."
+
+["xlsx2csv.error.input"]
+description = "Workbook conversion error input"
+other = "Cannot read the workbook or represent its cells"
+
+["xlsx2csv.hint.input"]
+description = "Workbook conversion hint input"
+other = "Use an intact, unencrypted XLSX up to 64 MiB compressed and 128 MiB expanded with nonempty output. Enable quoting for special characters"
+
+["xlsx2csv.error.sheet"]
+description = "Workbook conversion error sheet"
+other = "No worksheet matches"
+
+["xlsx2csv.hint.sheet"]
+description = "Workbook conversion hint sheet"
+other = "Check the sheet name, number or filters"
+
+["xlsx2csv.error.conflict"]
+description = "Workbook conversion error conflict"
+other = "Another writer changed the destination"
+
+["xlsx2csv.hint.conflict"]
+description = "Workbook conversion hint conflict"
+other = "Inspect the new file before trying again"
+
+["xlsx2csv.error.usage"]
+description = "Workbook conversion error usage"
+other = "Invalid paths or conversion options"
+
+["xlsx2csv.hint.usage"]
+description = "Workbook conversion hint usage"
+other = "Use distinct files and a writable folder. Choose one selector and use filters only with --all. Check the format examples in describe"
+
+["xlsx2csv.error.runtime"]
+description = "Workbook conversion error runtime"
+other = "The conversion failed or returned incomplete CSV"
+
+["xlsx2csv.hint.runtime"]
+description = "Workbook conversion hint runtime"
+other = "Check the xlsx2csv installation and the workbook"
+
+["xlsx2csv.flag.sheet"]
+description = "Workbook conversion flag sheet"
+other = "Sheet number starting at 1"
+
+["xlsx2csv.flag.name"]
+description = "Workbook conversion flag name"
+other = "Exact sheet name"
+
+["xlsx2csv.flag.all"]
+description = "Workbook conversion flag all"
+other = "Write all matching sheets with numbered separators"
+
+["xlsx2csv.flag.include"]
+description = "Workbook conversion flag include"
+other = "Include names matching this regular expression at the start with --all"
+
+["xlsx2csv.flag.exclude"]
+description = "Workbook conversion flag exclude"
+other = "Skip names matching this regular expression at the start with --all"
+
+["xlsx2csv.flag.visible"]
+description = "Workbook conversion flag visible"
+other = "Skip hidden sheets with --all"
+
+["xlsx2csv.flag.delimiter"]
+description = "Workbook conversion flag delimiter"
+other = "One separator character or tab"
+
+["xlsx2csv.flag.quoting"]
+description = "Workbook conversion flag quoting"
+other = "Quote fields minimally, always, for nonnumeric values or never"
+
+["xlsx2csv.flag.date"]
+description = "Workbook conversion flag date"
+other = "Date format such as %Y-%m-%d"
+
+["xlsx2csv.flag.time"]
+description = "Workbook conversion flag time"
+other = "Time format such as %H:%M"
+
+["xlsx2csv.flag.float"]
+description = "Workbook conversion flag float"
+other = "Decimal format such as %.2f"
+
+["xlsx2csv.flag.merge"]
+description = "Workbook conversion flag merge"
+other = "Fill merged cells"
+
+["xlsx2csv.flag.hyperlinks"]
+description = "Workbook conversion flag hyperlinks"
+other = "Include links as HTML anchors"
+
+["xlsx2csv.flag.force"]
+description = "Workbook conversion flag force"
+other = "Replace an existing regular file"

@@ -1591,8 +1591,9 @@ command = "sudo pacman -S csvkit"
 [tool.xlsx2csv]
 kind = "cli"
 collections = ["spreadsheet"]
-evidence = "unverified"
-status = "candidate"
+evidence = "provider"
+status = "distilled"
+provider = "xlsx2csv"
 access = "open"
 
 [tool.xlsx2csv.install.macos]

@@ -1,0 +1,74 @@
+usage: xlsx2csv [-h] [-v] [-a] [-c OUTPUTENCODING] [-d DELIMITER]
+                [--hyperlinks] [-e] [--no-line-breaks]
+                [-E EXCLUDE_SHEET_PATTERN [EXCLUDE_SHEET_PATTERN ...]]
+                [-f DATEFORMAT] [-t TIMEFORMAT] [--floatformat FLOATFORMAT]
+                [--sci-float]
+                [-I INCLUDE_SHEET_PATTERN [INCLUDE_SHEET_PATTERN ...]]
+                [--exclude_hidden_sheets]
+                [--ignore-formats IGNORE_FORMATS [IGNORE_FORMATS ...]]
+                [-l LINETERMINATOR] [-m] [-n SHEETNAME] [-i]
+                [--skipemptycolumns] [-p SHEETDELIMITER] [-q QUOTING]
+                [-s SHEETID] [--include-hidden-rows] [--continue-on-error]
+                [--ignore-percentage]
+                xlsxfile [outfile]
+
+xlsx to csv converter
+
+positional arguments:
+  xlsxfile              xlsx file path, use '-' to read from STDIN
+  outfile               output CSV file path
+
+options:
+  -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -a, --all             export all sheets
+  -c, --outputencoding OUTPUTENCODING
+                        encoding of output CSV **Python 3 only** (default:
+                        utf-8)
+  -d, --delimiter DELIMITER
+                        delimiter - column delimiter in CSV, 'tab' or 'x09'
+                        for a tab (default: comma ',')
+  --hyperlinks, --hyperlinks
+                        include hyperlinks
+  -e, --escape          escape \r\n\t characters
+  --no-line-breaks, --no-line-breaks
+                        replace \r\n\t with space
+  -E, --exclude_sheet_pattern EXCLUDE_SHEET_PATTERN [EXCLUDE_SHEET_PATTERN ...]
+                        exclude sheets with names matching the given pattern,
+                        only affects when -a option is enabled.
+  -f, --dateformat DATEFORMAT
+                        override date/time format (ex. %Y/%m/%d)
+  -t, --timeformat TIMEFORMAT
+                        override time format (ex. %H/%M/%S)
+  --floatformat FLOATFORMAT
+                        override float format (ex. %.15f)
+  --sci-float           force scientific notation to float
+  -I, --include_sheet_pattern INCLUDE_SHEET_PATTERN [INCLUDE_SHEET_PATTERN ...]
+                        only include sheets with names matching the given
+                        pattern, only affects when -a option is enabled.
+  --exclude_hidden_sheets
+                        exclude hidden sheets from the output, only affects
+                        when -a option is enabled.
+  --ignore-formats IGNORE_FORMATS [IGNORE_FORMATS ...]
+                        ignore format for specific data types
+  -l, --lineterminator LINETERMINATOR
+                        line terminator - line terminator in CSV, '\n' '\r\n'
+                        or '\r' (default: \n)
+  -m, --merge-cells     merge cells
+  -n, --sheetname SHEETNAME
+                        sheet name to convert
+  -i, --ignoreempty     skip empty lines
+  --skipemptycolumns    skip trailing empty columns
+  -p, --sheetdelimiter SHEETDELIMITER
+                        sheet delimiter used to separate sheets, pass '' if
+                        you do not need a delimiter, or 'x07' or '\f' for form
+                        feed (default: '--------')
+  -q, --quoting QUOTING
+                        quoting - field quoting in CSV, 'none' 'minimal'
+                        'nonnumeric' or 'all' (default: minimal)
+  -s, --sheet SHEETID   sheet number to convert
+  --include-hidden-rows
+                        include hidden rows
+  --continue-on-error   continue processing remaining files when an error
+                        occurs during batch processing
+  --ignore-percentage   ignore percentage formatting and output raw values

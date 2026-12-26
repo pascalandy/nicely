@@ -1,0 +1,122 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "1bf7372b88519ea3a43b20df2348bcd7d35b60834fb63ee4d16f2b6a5cedd0d8"
+
+[[jobs]]
+id = "first"
+source = "xlsx2csv"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "number"
+source = "xlsx2csv"
+flags = ["-s"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "named"
+source = "xlsx2csv"
+flags = ["-n"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "all"
+source = "xlsx2csv"
+flags = ["-a"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "filtered"
+source = "xlsx2csv"
+flags = ["-a", "-I"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "dialect"
+source = "xlsx2csv"
+flags = ["-d"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "formatted"
+source = "xlsx2csv"
+flags = ["-f"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "merged"
+source = "xlsx2csv"
+flags = ["-m"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "links"
+source = "xlsx2csv"
+flags = ["--hyperlinks"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "xlsx2csv convert"
+owner = "Codex"
+
+[[jobs]]
+id = "folder"
+source = "xlsx2csv folder"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "split"
+source = "xlsx2csv"
+flags = ["-s", "0"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+source = "xlsx2csv"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "xlsx2csv"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

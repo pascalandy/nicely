@@ -1,0 +1,2 @@
+xlsx2csv -q none -d O book.xlsx (exit 1, last stderr line)
+_csv.Error: need to escape, but no escapechar set
