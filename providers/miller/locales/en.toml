@@ -122,7 +122,7 @@ other = "Compression of the input, read from .gz, .bz2, or .z by default"
 
 ["miller.flag.output_delimiter"]
 description = "Summary of the --output-delimiter flag"
-other = "Field separator of the output, a character or a name such as tab"
+other = "Field separator of a csv, csvlite, tsvlite, dkvp, dkvpx, or nidx output: one character, or a name such as tab"
 
 ["miller.flag.pair_separator"]
 description = "Summary of the --pair-separator flag"
@@ -134,7 +134,7 @@ other = "Read repeated field separators as one"
 
 ["miller.flag.line_ending"]
 description = "Summary of the --line-ending flag"
-other = "Line ending of a CSV or TSV output"
+other = "Line ending of a csv, csvlite, tsv, or tsvlite output"
 
 ["miller.flag.headerless_output"]
 description = "Summary of the --headerless-output flag"
@@ -1237,12 +1237,20 @@ description = "Error for an unexpected failure of Miller"
 other = "Miller failed in an unexpected way"
 
 ["miller.error.unsupported_value"]
-description = "Error when a value holds the separator or the line break of an output format without quotes"
-other = "The format {{.Detail}} cannot hold a value of the result"
+description = "Error when a value or a field name does not fit in an output format without quotes"
+other = "The format {{.Detail}} cannot hold a value or a field name of the result"
 
 ["miller.hint.unsupported_value"]
 description = "Hint for a value that a format cannot hold"
-other = "Write csv, tsv, json, or jsonl instead. For a table without quotes, replace the separator or the line break first with ncly miller gsub"
+other = "Write csv, json, or jsonl instead. Or change the values first with ncly miller gsub, and the field names with ncly miller rename"
+
+["miller.hint.output_delimiter"]
+description = "Hint for a separator that the output format cannot use"
+other = "Give one character, or comma, semicolon, pipe, tab, space, or colon, and write csv, csvlite, tsvlite, dkvp, dkvpx, or nidx. The characters \" = \\ cannot separate fields"
+
+["miller.hint.line_ending"]
+description = "Hint for a line ending that the output format ignores"
+other = "Use --line-ending only with a csv, csvlite, tsv, or tsvlite output"
 
 ["miller.hint.split"]
 description = "Hint for a value that Miller would read as several options"

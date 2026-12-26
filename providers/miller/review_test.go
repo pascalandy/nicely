@@ -23,6 +23,8 @@ func TestReviewRefusals(t *testing.T) {
 		{"separator in a value of tee", "echo bad=1", "tee", flags{"output": "out.dkvp"}, []string{"in.csv"}, client.CodeUnsupportedValue},
 		{"separator in a value of split", "echo bad=1", "split", flags{"size": "1", "output-dir": "sub", "to": "dkvp"}, []string{"in.csv"}, client.CodeUnsupportedValue},
 		{"two characters between columns", breaks("mlr: for CSV, IFS can only be a single character"), "cat", flags{"delimiter": "||", "output": "out.csv"}, []string{"in.csv"}, contract.UsageInvalid},
+		{"separator that the format ignores", table, "cat", flags{"to": "tsv", "output-delimiter": "pipe", "output": "out.tsv"}, []string{"in.csv"}, contract.UsageInvalid},
+		{"line ending that the format ignores", table, "cat", flags{"to": "asv", "line-ending": "crlf", "output": "out.asv"}, []string{"in.csv"}, contract.UsageInvalid},
 		{"wrong number format", breaks(`mlr: unhandled format string "x": no leading "%"`), "cat", flags{"number-format": "x", "output": "out.csv"}, []string{"in.csv"}, contract.UsageInvalid},
 		{"cut JSON name", breaks("mlr: unexpected EOF"), "cat", flags{"output": "out.json"}, []string{"in.json"}, client.CodeInvalidInput},
 		{"YAML without records", breaks("mlr: valid but unmillerable YAML: expected map (object); got string"), "cat", flags{"output": "out.csv"}, []string{"in.yaml"}, client.CodeInvalidInput},

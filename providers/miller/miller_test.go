@@ -122,6 +122,9 @@ func TestMissingProgram(t *testing.T) {
 	if got, _ := run(t, newCall(t, "check", nil, in)); got != want {
 		t.Errorf("check: %+v", got)
 	}
+	if got, _ := run(t, newCall(t, "split", flags{"size": "1", "output-dir": filepath.Join(dir, "none")}, in)); got != want {
+		t.Errorf("split: %+v", got)
+	}
 	// Another reason to refuse the call never hides the missing program.
 	for name, c := range map[string]struct {
 		f    flags

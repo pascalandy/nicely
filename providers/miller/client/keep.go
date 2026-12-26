@@ -4,7 +4,9 @@ import (
 	"context"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -36,18 +38,21 @@ func (p plan) keepText(to string, own, verb []string) []string {
 	return append(verb, "then", "put", KeepText)
 }
 
-// limit names the texts that a format without quotes cannot hold in a value or in a field name.
-// Each one comes from a file that Miller could not read again, or read in another way (sources/miller-format-runs.txt).
+// limit names what a format without quotes cannot hold in a value or in a field name.
+// Each text and each form comes from a file that Miller could not read again, or read in another way (sources/miller-format-runs.txt).
 type limit struct {
 	values, names []string
-	// edges is true when the format drops a space at the start or the end of a value.
-	edges bool
+	// valueForm and nameForm match a text that fails only at its start or at its end.
+	valueForm, nameForm string
 	// empty is true when the format drops an empty value.
 	empty bool
 }
 
 // between stands for the text between two fields, which --output-delimiter can change.
 const between = "between"
+
+// blank matches each space that Miller cuts from the ends of a DCF name or value.
+const blank = "[\\x09-\\x0d \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]"
 
 // limits leaves out csv, json, jsonl, yaml and dkvpx, which hold any text.
 // The formats pprint, box and markdown are for people, so only a line break counts there.
@@ -57,19 +62,47 @@ var limits = map[string]limit{
 	"tsvlite":  {values: []string{between, "\n", "\r"}, names: []string{between, "\n", "\r"}},
 	"dkvp":     {values: []string{between, "\n", "\r"}, names: []string{between, "=", "\n", "\r"}},
 	"nidx":     {values: []string{between, "\t", "\n", "\r"}, empty: true},
-	"xtab":     {values: []string{"\n", "\r"}, names: []string{" ", "\n", "\r"}, edges: true},
+	"xtab":     {values: []string{"\n", "\r"}, names: []string{" ", "\n", "\r"}, valueForm: "^ "},
 	"pprint":   {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
 	"box":      {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
 	"markdown": {values: []string{"\n", "\r"}, names: []string{"\n", "\r"}},
-	"dcf":      {values: []string{"\n", "\r"}, names: []string{":", " ", "\n", "\r"}, edges: true},
-	"recutils": {names: []string{":", " ", "\n", "\r"}},
+	"dcf":      {values: []string{"\n", "\r"}, names: []string{":", " ", "\n", "\r"}, valueForm: "^" + blank + "|" + blank + "$", nameForm: "^#|^" + blank + "|" + blank + "$"},
+	"recutils": {names: []string{":", " ", "\n", "\r"}, valueForm: `^\n|[\r\\](\n|$)`, nameForm: `^[+]`},
 	"asv":      {values: []string{"\x1f", "\x1e"}, names: []string{"\x1f", "\x1e"}},
 	"usv":      {values: []string{"\u241f", "\u241e"}, names: []string{"\u241f", "\u241e"}},
 }
 
-var betweenFields = map[string]string{"csvlite": ",", "tsvlite": "\t", "dkvp": ",", "nidx": " "}
+// betweenFields lists the formats whose separator --output-delimiter changes. Miller ignores it, or fails, for the others.
+var betweenFields = map[string]string{"csv": ",", "csvlite": ",", "tsvlite": "\t", "dkvp": ",", "dkvpx": ",", "nidx": " "}
 
 var separatorNames = map[string]string{"comma": ",", "semicolon": ";", "pipe": "|", "tab": "\t", "space": " ", "colon": ":"}
+
+// separator gives the text between two fields of the output.
+// Miller knows more names and escapes than this table, and the guard would then look for another text than Miller writes.
+func (p plan) separator() (string, error) {
+	own := p.Flags["output-delimiter"]
+	normal, changes := betweenFields[p.to]
+	if own == "" {
+		return normal, nil
+	}
+	text, named := separatorNames[own]
+	if !named {
+		text = own
+	}
+	if !changes || utf8.RuneCountInString(text) != 1 || strings.ContainsAny(text, "\"=\\\n\r") {
+		return "", usage("output_delimiter", own)
+	}
+	return text, nil
+}
+
+// checkSeparators refuses an option that Miller would ignore in the format of the output.
+func (p plan) checkSeparators() error {
+	if end := p.Flags["line-ending"]; end != "" && !slices.Contains([]string{"csv", "csvlite", "tsv", "tsvlite"}, p.to) {
+		return usage("line_ending", end)
+	}
+	_, err := p.separator()
+	return err
+}
 
 // literal writes a text as a string of the Miller language.
 var literal = strings.NewReplacer("\x1f", `\x1f`, "\x1e", `\x1e`, `\`, `\\`, `"`, `\"`, "\t", `\t`, "\n", `\n`, "\r", `\r`)
@@ -80,13 +113,7 @@ func (p plan) misfit() (string, bool) {
 	if !needed || p.Verb.Aux {
 		return "", false
 	}
-	separator := betweenFields[p.to]
-	if own := p.Flags["output-delimiter"]; own != "" {
-		separator = own
-		if named, ok := separatorNames[own]; ok {
-			separator = named
-		}
-	}
+	separator, _ := p.separator() // resolve refused a wrong one
 	var tests []string
 	add := func(subject string, texts []string) {
 		for _, text := range texts {
@@ -98,8 +125,11 @@ func (p plan) misfit() (string, bool) {
 	}
 	add(`v . ""`, limit.values)
 	add("k", limit.names)
-	if limit.edges {
-		tests = append(tests, `strlen(strip(v . "")) < strlen(v . "")`)
+	if limit.valueForm != "" {
+		tests = append(tests, `v . "" =~ "`+limit.valueForm+`"`)
+	}
+	if limit.nameForm != "" {
+		tests = append(tests, `k =~ "`+limit.nameForm+`"`)
 	}
 	if limit.empty {
 		tests = append(tests, `v . "" == ""`)
@@ -112,9 +142,8 @@ func (c Client) guarded(ctx context.Context, call provider.Call, p plan, stage, 
 	if err := os.WriteFile(stage, nil, 0o600); err != nil {
 		return err
 	}
-	args := append(p.args(p.to, nil), "then", "flatten", "then", "tee")
-	args = append(append(args, formatOption("o", p.to)...), stage, "then", "put", "-q", misfit)
-	return c.fits(ctx, call, p, args)
+	// A format option after tee would reset --ofs and --ors for some formats.
+	return c.fits(ctx, call, p, append(p.args(p.to, nil), "then", "flatten", "then", "tee", stage, "then", "put", "-q", misfit))
 }
 
 // checkValues reads the inputs of tee and split, which write their files themselves.

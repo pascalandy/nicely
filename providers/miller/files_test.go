@@ -37,7 +37,7 @@ func TestArguments(t *testing.T) {
 		{"cat", flags{"nesting-separator": "-xI"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --flatsep=-xI --from a.csv cat"},
 		{"put", nil, nil, []string{"-ab", "a.csv"}, start + "--icsv --ojsonl --from a.csv put -e  -ab"},
 		{"tee", flags{"output": "o.jsonl"}, nil, []string{"a.csv"}, "START put " + client.KeepText + " then tee --ojsonl"},
-		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee --ocsvlite"},
+		{"cat", flags{"output": "o.csvlite", "to": "csvlite"}, nil, []string{"a.csv"}, "START cat then flatten then tee"},
 		{"cat", flags{"to": "dkvpx", "output": "o"}, nil, []string{"a.csv"}, start + "--icsv -o dkvpx --from a.csv cat"},
 		{"join", flags{"left": "l.json", "left-format": "dkvpx", "on": "a"}, nil, []string{"a.csv"}, start + "--icsv --ojsonl --from a.csv join -f l.json -j a -i dkvpx"},
 		{"seqgen", flags{"stop": "3"}, nil, nil, start + "--icsv --ojsonl -n seqgen --stop 3"},
@@ -72,7 +72,7 @@ func TestArguments(t *testing.T) {
 				want := tc.want
 				text, _ := os.ReadFile(log)
 				if rest, part := strings.CutPrefix(want, "START "); part {
-					if !strings.Contains(string(text), " "+rest+" ") {
+					if !strings.Contains(string(text), " "+rest+" ") || strings.Contains(string(text), " "+rest+" -") {
 						t.Errorf("got  %s\nwant %s", text, rest)
 					}
 					return

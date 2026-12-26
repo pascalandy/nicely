@@ -56,10 +56,10 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 	var res SplitResult
 	folder, prefix := r.Flags["output-dir"], r.Flags["prefix"]
 	if info, err := os.Stat(folder); err != nil || !info.IsDir() {
-		return res, usage("output", folder)
+		return res, c.refuse(ctx, call, usage("output", folder))
 	}
 	if strings.ContainsAny(prefix, "/\x00") {
-		return res, usage("output", prefix)
+		return res, c.refuse(ctx, call, usage("output", prefix))
 	}
 	p, err := c.prepare(ctx, call, r)
 	if err != nil {

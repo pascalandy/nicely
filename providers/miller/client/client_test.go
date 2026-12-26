@@ -39,13 +39,15 @@ func TestMisfit(t *testing.T) {
 	}{
 		{"csvlite", "", []string{`index(v . "", ",")`, `index(k, ",")`, `index(k, "\n")`}, []string{`"="`}},
 		{"csvlite", "semicolon", []string{`index(v . "", ";")`}, []string{`","`}},
+		{"tsvlite", "pipe", []string{`index(v . "", "|")`}, []string{`index(v . "", "\t")`}},
 		{"tsvlite", "", []string{`index(v . "", "\t")`, `index(k, "\r")`}, nil},
 		{"tsv", "", []string{`index(k, "\t")`, `index(k, "\\")`}, []string{"index(v"}},
 		{"dkvp", "", []string{`index(k, "=")`}, []string{`index(v . "", "=")`}},
 		{"nidx", "", []string{`index(v . "", " ")`, `v . "" == ""`}, []string{"index(k"}},
-		{"xtab", "", []string{`index(k, " ")`, "strip"}, []string{`index(v . "", " ")`}},
+		{"xtab", "", []string{`index(k, " ")`, `v . "" =~ "^ "`}, []string{`index(v . "", " ")`}},
 		{"pprint", "", []string{`index(k, "\n")`, `index(v . "", "\n")`}, []string{`" "`}},
-		{"dcf", "", []string{`index(k, ":")`}, nil},
+		{"dcf", "", []string{`index(k, ":")`, `k =~ "^#|`}, nil},
+		{"recutils", "", []string{`k =~ "^[+]"`, `v . "" =~ "^\n|`}, nil},
 		{"usv", "", []string{"\u241f"}, nil},
 		{"asv", "", []string{`"\x1f"`}, nil},
 	} {
@@ -68,6 +70,34 @@ func TestMisfit(t *testing.T) {
 	for _, to := range []string{"csv", "json", "jsonl", "yaml", "dkvpx"} {
 		if _, needed := (plan{Request: Request{Verb: Verb{Name: "cat"}}, to: to}).misfit(); needed {
 			t.Errorf("%s holds any text", to)
+		}
+	}
+}
+
+func TestCheckSeparators(t *testing.T) {
+	for _, tc := range []struct {
+		to, delimiter, ending string
+		ok                    bool
+	}{
+		{"csv", "|", "crlf", true},
+		{"nidx", "tab", "", true},
+		{"dkvpx", ";", "", true},
+		{"tsvlite", "", "lf", true},
+		{"csv", "||", "", false},
+		{"csv", "equals", "", false},
+		{"dkvp", "=", "", false},
+		{"csvlite", `\t`, "", false},
+		{"csv", `"`, "", false},
+		{"tsv", "pipe", "", false},
+		{"asv", "pipe", "", false},
+		{"json", "pipe", "", false},
+		{"xtab", "pipe", "", false},
+		{"asv", "", "crlf", false},
+		{"json", "", "lf", false},
+	} {
+		p := plan{Request: Request{Flags: map[string]string{"output-delimiter": tc.delimiter, "line-ending": tc.ending}}, to: tc.to}
+		if err := p.checkSeparators(); (err == nil) != tc.ok {
+			t.Errorf("%+v: %v", tc, err)
 		}
 	}
 }

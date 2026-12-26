@@ -90,6 +90,9 @@ func (c Client) resolve(ctx context.Context, call provider.Call, r Request) (pla
 	if p.from, p.to, err = r.formats(); err != nil {
 		return p, err
 	}
+	if err := p.checkSeparators(); err != nil {
+		return p, err
+	}
 	if left := r.Flags["left"]; left != "" {
 		name := r.Flags["left-format"]
 		if name == "" {

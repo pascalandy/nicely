@@ -1,4 +1,4 @@
-# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the second review, in a folder of disposable files. Each block has the command, its output and its exit.
+# Runs of mlr 6.25.0 (Arch package miller 6.25.0-1) after the second and the third review, in a folder of disposable files. Each block has the command, its output and its exit.
 
 ## More messages
 
@@ -184,3 +184,143 @@ a=1,b="x,y"
 $ mlr -i dkvpx --ojsonl cat t.txt
 {"a": 1, "b": "x,y"}
 [exit 0]
+
+## Texts that fail only at one end
+
+$ cat -v k.jsonl
+{"#id":1,"b":"ok"}
+
+$ mlr --ijsonl --odcf cat k.jsonl
+#id: 1
+b: ok
+
+[exit 0]
+
+$ mlr --idcf --ojsonl cat k.dcf
+{"b": "ok"}
+[exit 0]
+
+$ cat -v k.jsonl
+{"\ta":1,"b":"x\t"}
+
+$ mlr --ijsonl --odcf cat k.jsonl
+	a: 1
+b: x	
+
+[exit 0]
+
+$ mlr --idcf --ojsonl cat k.dcf
+{"b": "x"}
+[exit 0]
+
+$ cat -v k.jsonl
+{"b":"\u00a0x"}
+
+$ mlr --ijsonl --odcf cat k.jsonl
+b: M-BM- x
+
+[exit 0]
+
+$ mlr --idcf --ojsonl cat k.dcf
+{"b": "x"}
+[exit 0]
+
+$ cat -v k.jsonl
+{"a":"x\\","b":1}
+
+$ mlr --ijsonl --orecutils cat k.jsonl
+a: x\
+b: 1
+
+[exit 0]
+
+$ mlr --irecutils --ojsonl cat k.recutils
+{"a": "xb: 1"}
+[exit 0]
+
+$ cat -v k.jsonl
+{"a":"\nx","b":1}
+
+$ mlr --ijsonl --orecutils cat k.jsonl
+a: 
++ x
+b: 1
+
+[exit 0]
+
+$ mlr --irecutils --ojsonl cat k.recutils
+{"a": "x", "b": 1}
+[exit 0]
+
+$ cat -v k.jsonl
+{"b":1,"+a":2}
+
+$ mlr --ijsonl --orecutils cat k.jsonl
+b: 1
++a: 2
+
+[exit 0]
+
+$ mlr --irecutils --ojsonl cat k.recutils
+{"b": "1\na: 2"}
+[exit 0]
+
+## The separator and the line ending of the output
+
+$ cat -v i.csv
+a,b
+1,2
+
+$ mlr --icsv --otsvlite --ofs=pipe cat i.csv
+a|b
+1|2
+[exit 0]
+
+$ mlr --icsv --otsvlite --ofs=pipe cat then tee --otsvlite t.txt i.csv
+a|b
+1|2
+[exit 0]
+
+$ cat -v t.txt
+a	b
+1	2
+
+$ mlr --icsv --otsvlite --ofs=pipe cat then tee t.txt i.csv
+a|b
+1|2
+[exit 0]
+
+$ cat -v t.txt
+a|b
+1|2
+
+$ mlr --icsv --ocsvlite --ofs=equals cat i.csv
+a=b
+1=2
+[exit 0]
+
+$ mlr --icsv --ocsvlite --ofs=\\x01 cat i.csv
+a^Ab
+1^A2
+[exit 0]
+
+$ mlr --icsv --ocsv --ofs=\|\| cat i.csv
+mlr: for CSV, OFS can only be a single character
+[exit 1]
+
+$ mlr --icsv --otsv --ofs=pipe cat i.csv
+mlr: for TSV, OFS cannot be altered
+[exit 1]
+
+$ mlr --icsv --ojsonl --ofs=pipe --ors=crlf cat i.csv
+{"a": 1, "b": 2}
+[exit 0]
+
+$ mlr --icsv --orecutils --ofs=pipe cat i.csv
+a: 1
+b: 2
+
+[exit 0]
+
+$ mlr --icsv --oxtab --ofs=pipe cat i.csv
+a 1|b 2|[exit 0]

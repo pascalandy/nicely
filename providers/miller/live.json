@@ -46,7 +46,9 @@
     "half.json": "W3si",
     "one-byte.txt": "YQ==",
     "tab.csv": "YSxiCiJ4CXkiLDEK",
-    "name.csv": "IkZpcnN0IE5hbWUiLG4KQWRhLDEK"
+    "name.csv": "IkZpcnN0IE5hbWUiLG4KQWRhLDEK",
+    "tabs.csv": "YSxiCiJ4CXkiLDEK",
+    "hash.csv": "I2lkLGIKMSxvawo="
   },
   "Cases": [
     {
@@ -6261,6 +6263,55 @@
               "o.txt": {
                 "Exists": true,
                 "Prefix": "6b3d312c763d22612c62220a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-tab-tsvlite-pipe",
+          "Args": [
+            "cat",
+            "tabs.csv",
+            "--to",
+            "tsvlite",
+            "--output-delimiter",
+            "pipe",
+            "--output",
+            "o.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "written": true,
+              "bytes_written": 10
+            },
+            "Files": {
+              "o.txt": {
+                "Exists": true,
+                "Prefix": "617c620a7809797c310a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "cat",
+          "ID": "cat-hash-dcf",
+          "Args": [
+            "cat",
+            "hash.csv",
+            "--to",
+            "dcf",
+            "--output",
+            "o.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_UNSUPPORTED_VALUE",
+            "Files": {
+              "o.txt": {
+                "Exists": false
               }
             }
           }
