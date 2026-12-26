@@ -3048,7 +3048,9 @@ command = "mise use -g fnox"
 kind = "cli"
 collections = ["security"]
 evidence = "brew 74,197 (#252)"
-status = "candidate"
+status = "distilled"
+provider = "age"
+access = "open"
 
 [tool.age.install.macos]
 with = "brew"

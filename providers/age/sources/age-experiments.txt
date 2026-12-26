@@ -1,0 +1,289 @@
+# age 1.4.0 (Arch age 1.4.0-1), empty stdin, no terminal. E is stderr, without its last line, which asks to report errors.
+# Every key, passphrase, and file is made for these runs. Keys are cut to ...
+## fixtures
+cl.txt: age-keygen -pq=false. pq.txt: age-keygen. other.txt: another classic key. ed, rsa: SSH keys. ed.locked, rsa.locked: SSH keys with a password. ec: an ECDSA SSH key. in: 6 bytes. empty: 0 bytes. big: 200000 bytes.
+## encrypt
+$ age -r age1... -o c.age in
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -r age1pq1... -o p.age in
+exit 0, 0 bytes on stdout
+$ age -R cl.pub -o c2.age in
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -r ssh-ed25519 AAAA...  -o e.age in
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -R rsa.pub -o r.age in
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -e -i pq.txt -o i.age in
+exit 0, 0 bytes on stdout
+$ age -i pq.txt -o i.age in
+E age: error: -i/--identity and -j can't be used in encryption mode unless symmetric encryption is explicitly selected with -e/--encrypt
+E age: hint: did you forget to specify -d/--decrypt?
+exit 1, 0 bytes on stdout
+$ age -a -r age1... -o a.age in
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ head -1 a.age
+exit 0, 35 bytes on stdout
+-----BEGIN AGE ENCRYPTED FILE-----
+$ age -r age1... -o empty.age empty
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -R mixed.pub -o m.age in
+E age: warning: recipients file "mixed.pub": ignoring unsupported SSH key of type "ecdsa-sha2-nistp256" at line 1
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -r age1... -r age1pq1... in
+E age: error: incompatible recipients: can't mix post-quantum and classic recipients, or the file would be vulnerable to quantum computers
+exit 1, 0 bytes on stdout
+$ age -R ec.pub in
+E age: warning: recipients file "ec.pub": ignoring unsupported SSH key of type "ecdsa-sha2-nistp256" at line 1
+E age: error: failed to parse recipient file "ec.pub": "ec.pub": no recipients found
+exit 1, 0 bytes on stdout
+$ age -r foo in
+E age: error: unknown recipient type: "foo"
+exit 1, 0 bytes on stdout
+$ age -r age1bad in
+E age: error: malformed recipient "age1bad": separator '1' at invalid position: pos=3, len=7
+exit 1, 0 bytes on stdout
+$ age -r ssh-ed25519 AAAA in
+E age: error: malformed SSH recipient: "ssh-ed25519 AAAA": ssh: no key found; last parsing error for ignored line: ssh: short read
+exit 1, 0 bytes on stdout
+$ age -r github:foo in
+E age: error: "github:" recipients were removed from the design
+E age: hint: instead, use recipient files like
+E age: hint:     curl -O https://github.com/foo.keys
+E age: hint:     age -R foo.keys
+exit 1, 0 bytes on stdout
+$ age -r AGE-SECRET-KEY-... in
+E age: error: unknown recipient type: "AGE-SECRET-KEY-..."
+exit 1, 0 bytes on stdout
+$ age -R cl.txt in
+E age: error: failed to parse recipient file "cl.txt": "cl.txt": error at line 3: apparent identity found in recipients file
+exit 1, 0 bytes on stdout
+$ age -R empty in
+E age: error: failed to parse recipient file "empty": "empty": no recipients found
+exit 1, 0 bytes on stdout
+$ age -R in in
+E age: error: failed to parse recipient file "in": "in": malformed recipient at line 1
+exit 1, 0 bytes on stdout
+$ age -R missing in
+E age: error: failed to parse recipient file "missing": failed to open recipient file: open missing: no such file or directory
+exit 1, 0 bytes on stdout
+$ age in
+E age: error: missing recipients
+E age: hint: did you forget to specify -r/--recipient, -R/--recipients-file or -p/--passphrase?
+exit 1, 0 bytes on stdout
+$ age -e -i in in
+E age: error: reading "in": failed to read "in": error at line 1: unknown identity type
+exit 1, 0 bytes on stdout
+$ age -e -i both.txt in
+E age: error: incompatible recipients: can't mix post-quantum and classic recipients, or the file would be vulnerable to quantum computers
+exit 1, 0 bytes on stdout
+$ age -r age1... missing
+E age: error: failed to open input file "missing": open missing: no such file or directory
+exit 1, 0 bytes on stdout
+## decrypt
+$ age -d -i cl.txt c.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+$ age -d -i pq.txt i.age
+exit 0, 6 bytes on stdout
+$ age -d -i other.txt -i cl.txt a.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+$ age -d -i ed e.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+$ age -d -i rsa r.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+$ age -d -i cl.txt empty.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 0 bytes on stdout
+$ age -d -i other.txt c.age
+E age: error: no identity matched any of the recipients
+exit 1, 0 bytes on stdout
+$ age -d -i in c.age
+E age: error: reading "in": failed to read "in": error at line 1: unknown identity type
+exit 1, 0 bytes on stdout
+$ age -d -i empty c.age
+E age: error: reading "empty": failed to read "empty": no identities found
+exit 1, 0 bytes on stdout
+$ age -d c.age
+E age: error: the file is not passphrase-encrypted, identities are required
+E age: hint: specify identities with -i/--identity or -j to decrypt this file
+exit 1, 0 bytes on stdout
+## locked identities
+$ age -d -i ed.locked el.age
+E age: error: failed to obtain passphrase: could not read passphrase for "ed.locked": standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+$ age -d -i rsa.locked rl.age
+E age: error: failed to obtain passphrase: could not read passphrase for "rsa.locked": standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+$ age -d -i rsa.locked rl.age
+E age: error: failed to obtain passphrase: could not read passphrase for "rsa.locked": standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+$ age -d -i locked.age c.age
+E age: error: failed to decrypt identity file: could not read passphrase: could not read passphrase: standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+$ age -e -i locked.age in
+E age: error: internal error processing "locked.age": failed to decrypt identity file: could not read passphrase: could not read passphrase: standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+## damage
+$ age -d -i cl.txt in
+E age: error: failed to read header: parsing age header: unexpected intro: "hello\n"
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt empty
+E age: error: failed to read header: parsing age header: file is empty
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt cut-header
+E age: error: failed to read header: failed to parse header: failed to read line: EOF
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt cut-nonce
+E age: error: failed to read nonce: unexpected EOF
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt cut-tag
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: failed to decrypt and authenticate payload chunk, file may be corrupted or tampered with
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt cut-chunk
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: unexpected EOF
+exit 1, 65536 bytes on stdout
+$ age -d -i cl.txt mac
+E age: error: bad header MAC
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt flip
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: failed to decrypt and authenticate payload chunk, file may be corrupted or tampered with
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt tail
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: failed to decrypt and authenticate payload chunk, file may be corrupted or tampered with
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt armor-tail
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: invalid armor: trailing data after armored file
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt armor-cut
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+E age: error: invalid armor: unexpected EOF
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt armor-space
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+## passphrase
+$ age -p in
+E age: error: could not read passphrase: standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+AGE_PASSPHRASE is set from here
+$ age -e -j batchpass -o s.age in
+exit 0, 0 bytes on stdout
+$ age -d -j batchpass s.age
+exit 0, 6 bytes on stdout
+$ age -d s.age
+E age: error: could not read passphrase: could not read passphrase: standard input is not a terminal, and /dev/tty is not available: open /dev/tty: no such device or address
+exit 1, 0 bytes on stdout
+$ age -d -i cl.txt s.age
+E age: error: file is passphrase-encrypted but identities were specified with -i/--identity or -j
+E age: hint: remove all -i/--identity/-j flags to decrypt passphrase-encrypted files
+exit 1, 0 bytes on stdout
+$ age -d -j batchpass c.age
+E age: error: batchpass plugin: file is not passphrase-encrypted
+exit 1, 0 bytes on stdout
+$ env AGE_PASSPHRASE=wrong age -d -j batchpass s.age
+E age: error: batchpass plugin: incorrect passphrase
+exit 1, 0 bytes on stdout
+$ env AGE_PASSPHRASE= age -d -j batchpass s.age
+E age: error: batchpass plugin: either AGE_PASSPHRASE or AGE_PASSPHRASE_FD must be set
+exit 1, 0 bytes on stdout
+$ env AGE_PASSPHRASE_WORK_FACTOR=10 age -e -j batchpass -o w.age in
+exit 0, 0 bytes on stdout
+$ sed -n 2p w.age
+exit 0, 36 bytes on stdout
+-> scrypt ... 10
+$ env AGE_PASSPHRASE_WORK_FACTOR=0 age -e -j batchpass in
+E age: error: failed to wrap key for recipient #0: batchpass plugin: AGE_PASSPHRASE_WORK_FACTOR must be between 1 and 30
+exit 1, 0 bytes on stdout
+$ env AGE_PASSPHRASE_WORK_FACTOR=31 age -e -j batchpass in
+E age: error: failed to wrap key for recipient #0: batchpass plugin: AGE_PASSPHRASE_WORK_FACTOR must be between 1 and 30
+exit 1, 0 bytes on stdout
+$ env AGE_PASSPHRASE_WORK_FACTOR=22 age -e -j batchpass in
+E age: error: failed to wrap key for recipient #0: batchpass plugin: failed to read line: EOF
+exit 1, 0 bytes on stdout
+The machine limits this run to 4 GB of memory.
+$ env AGE_PASSPHRASE_MAX_WORK_FACTOR=5 age -d -j batchpass w.age
+E age: error: batchpass plugin: scrypt work factor too large: 10
+exit 1, 0 bytes on stdout
+$ age -d -j batchpass bad1
+E age: error: batchpass plugin: scrypt work factor encoding invalid: "099"
+exit 1, 0 bytes on stdout
+$ age -d -j batchpass bad2
+E age: error: batchpass plugin: invalid scrypt recipient block
+exit 1, 0 bytes on stdout
+$ age -d -j batchpass bad3
+E age: error: batchpass plugin: failed to parse scrypt salt: illegal base64 data at input byte 0
+exit 1, 0 bytes on stdout
+$ age -d -j batchpass in
+E age: error: failed to read header: parsing age header: unexpected intro: "hello\n"
+exit 1, 0 bytes on stdout
+$ age -e -j batchpass -r age1... in
+E age: error: incompatible recipients: can't mix post-quantum and classic recipients, or the file would be vulnerable to quantum computers
+exit 1, 0 bytes on stdout
+$ age-plugin-batchpass --version
+exit 0, 6 bytes on stdout
+1.4.0
+## plugins
+The recipient is a valid encoding for a plugin named demo, which is not installed at first.
+$ age -r age1demo1qqqqqqqqdpasmr in
+E age: error: failed to wrap key for recipient #0: demo plugin: couldn't start plugin: "demo" plugin not found: exec: "age-plugin-demo": executable file not found in $PATH
+E age: hint: you might want to install the "demo" plugin
+E age: hint: visit https://age-encryption.org/awesome#plugins for a list of available plugins
+exit 1, 0 bytes on stdout
+$ age -e -i demo.id in
+E age: error: failed to wrap key for recipient #0: demo plugin: couldn't start plugin: "demo" plugin not found: exec: "age-plugin-demo": executable file not found in $PATH
+E age: hint: you might want to install the "demo" plugin
+E age: hint: visit https://age-encryption.org/awesome#plugins for a list of available plugins
+exit 1, 0 bytes on stdout
+$ age -d -i demo.id c.age
+E age: error: demo plugin: couldn't start plugin: "demo" plugin not found: exec: "age-plugin-demo": executable file not found in $PATH
+E age: hint: you might want to install the "demo" plugin
+E age: hint: visit https://age-encryption.org/awesome#plugins for a list of available plugins
+exit 1, 0 bytes on stdout
+$ age -r age1demo1qqqqqqqqdpasmr in
+E age: error: failed to wrap key for recipient #0: demo plugin: failed to read line: EOF
+exit 1, 0 bytes on stdout
+$ age -d -i batch.id s.age
+E age: error: batchpass plugin: either AGE_PASSPHRASE or AGE_PASSPHRASE_FD must be set
+exit 1, 0 bytes on stdout
+$ age -d -i batch.id s.age
+exit 0, 6 bytes on stdout
+## environment
+$ env AGE_PQC_REQUIRED=YES age -r age1... in
+E age: error: refusing to encrypt to recipients that are not post-quantum
+E age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
+E age: hint:     age1...
+E age: hint: see https://age-encryption.org/pq-warning for further guidance
+E age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_INSECURE
+exit 1, 0 bytes on stdout
+$ env AGE_PQC_REQUIRED=YES age -d -i cl.txt c.age
+E age: error: refusing to decrypt a file that is not encrypted to post-quantum recipients
+E age: hint: the following recipient is not post-quantum, and relies only on Elliptic Curve Cryptography
+E age: hint:     native X25519 recipient (age1...)
+E age: hint: see https://age-encryption.org/pq-warning for further guidance
+E age: hint: force anyway with AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT
+exit 1, 0 bytes on stdout
+$ env AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT age -d -i cl.txt c.age
+E age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+exit 0, 6 bytes on stdout
+$ env AGE_PQC_REQUIRED=maybe age -r age1... in
+E age: error: invalid AGE_PQC_REQUIRED value "maybe"
+E age: hint: the valid values are YES, ALLOW_ONLY_DECRYPT, and ALLOW_INSECURE
+exit 1, 0 bytes on stdout
+$ env AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE age -R mixed.pub in
+E age: warning: recipients file "mixed.pub": ignoring unsupported SSH key of type "ecdsa-sha2-nistp256" at line 1
+exit 0, 206 bytes on stdout
