@@ -144,6 +144,18 @@ other = "{{.Path}} is not one tls-crypt-v2 server key."
 description = "Hint for a file that holds no usable server key"
 other = "Pass the file of ncly openvpn server-key generate, with that one key and nothing else."
 
+["openvpn.pending.private"]
+description = "Dry-run check of the folder, which only the run makes"
+other = "The run checks that the folder keeps a new file private."
+
+["openvpn.error.output_not_private"]
+description = "Error for a folder that opens new files to other users"
+other = "Other users could read a new file at {{.Path}}. No key was saved."
+
+["openvpn.hint.output_not_private"]
+description = "Hint for a folder that opens new files to other users"
+other = "Choose a folder without a default access list, on a file system that keeps file modes."
+
 ["openvpn.error.output_exists"]
 description = "Error for an occupied output"
 other = "{{.Path}} already exists."

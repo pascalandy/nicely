@@ -4,6 +4,8 @@ package client
 import (
 	"context"
 	"io"
+	"os"
+	"path/filepath"
 	"syscall"
 	"time"
 
@@ -115,6 +117,9 @@ func (c Client) generate(ctx context.Context, call provider.Call, req KeyRequest
 	defer syscall.Umask(old)
 	written, err := out.Publish(
 		func(stage string) error {
+			if err := checkPrivate(filepath.Join(filepath.Dir(stage), "mode"), req.Output); err != nil {
+				return err
+			}
 			_, err := c.run(ctx, call, input, args(stage)...)
 			return err
 		},
@@ -131,4 +136,21 @@ func (c Client) generate(ctx context.Context, call provider.Call, req KeyRequest
 	}
 	result.BytesWritten = written
 	return result, nil
+}
+
+// checkPrivate refuses a folder whose default access list, or whose file system, opens a new file to other users.
+// Such a folder ignores the umask, so an empty file shows it before the key exists on the disk.
+func checkPrivate(probe, output string) error {
+	f, err := os.OpenFile(probe, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
+	if err != nil {
+		return err
+	}
+	info, err := f.Stat()
+	if closeErr := f.Close(); err == nil {
+		err = closeErr
+	}
+	if err == nil && info.Mode().Perm()&0o077 != 0 {
+		return &FileError{Code: CodeOutputNotPrivate, Path: output}
+	}
+	return err
 }

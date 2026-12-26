@@ -15,6 +15,7 @@ const (
 	CodePermissionDenied contract.Code = "OPENVPN_PERMISSION_DENIED"
 	CodeInvalidServerKey contract.Code = "OPENVPN_INVALID_SERVER_KEY"
 	CodeOutputExists     contract.Code = "OPENVPN_OUTPUT_EXISTS"
+	CodeOutputNotPrivate contract.Code = "OPENVPN_OUTPUT_NOT_PRIVATE"
 )
 
 // WrapOutcomeError carries an outcome that the SDK already built, such as PREREQ_MISSING or a signal.

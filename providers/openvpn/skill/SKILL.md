@@ -21,6 +21,7 @@ These keys protect the control channel or the tokens. They replace no certificat
 - The answer gives the path of the key, never the key. Do not print or read the file yourself
 - Only its owner can read a new key file. Send a key to its device over a channel that is already safe, such as `scp`
 - The server key and the token key stay on the server
+- `OPENVPN_OUTPUT_NOT_PRIVATE` means that the folder would show the key to other users. Choose another folder
 - An existing file is never replaced. Before you suggest to delete an old key, tell the user that each device that uses it loses its access
 - The metadata of a client key is encrypted in the key, but it shows in the list of processes while the command runs. Put a device name there, never a password
 

@@ -138,9 +138,9 @@ func (c Client) TLSCiphers(ctx context.Context, call provider.Call) (TLSCiphers,
 	}
 	head, body, split := strings.Cut(out, "\nFor TLS 1.2 and older (--tls-cipher):\n")
 	old, _, ended := strings.Cut(body, "\nNote: ")
-	// A crypto library without TLS 1.3 gives no first list.
-	_, current, _ := strings.Cut(head, "\nFor TLS 1.3 and newer (--tls-ciphersuites):\n")
-	if !split || !ended || !strings.HasPrefix(head, "Available TLS Ciphers") {
+	// A crypto library without TLS 1.3 gives no first list. Then only the title stands before the second one.
+	title, current, _ := strings.Cut(head, "\nFor TLS 1.3 and newer (--tls-ciphersuites):\n")
+	if !split || !ended || !strings.HasPrefix(title, "Available TLS Ciphers") || strings.Contains(strings.TrimSpace(title), "\n") {
 		return TLSCiphers{}, malformed("TLS ciphers")
 	}
 	var found TLSCiphers

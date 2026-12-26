@@ -48,6 +48,7 @@ var fileMessages = map[contract.Code]string{
 	client.CodePermissionDenied: "permission_denied",
 	client.CodeInvalidServerKey: "invalid_server_key",
 	client.CodeOutputExists:     "output_exists",
+	client.CodeOutputNotPrivate: "output_not_private",
 }
 
 func mapError(call provider.Call, err error) contract.Outcome {
@@ -101,7 +102,9 @@ func save(ctx context.Context, call provider.Call, make generate, req client.Key
 	text := "openvpn.text.saved"
 	if req.DryRun {
 		text = "openvpn.text.planned"
-		data["dry_run"], data["pending_checks"] = true, provider.PendingWrite(call.Printer, false)
+		data["dry_run"] = true
+		data["pending_checks"] = append(provider.PendingWrite(call.Printer, false),
+			provider.PendingCheck{ID: "output.private", Message: call.Printer.T("openvpn.pending.private")})
 	} else {
 		data["bytes_written"] = made.BytesWritten
 	}

@@ -81,10 +81,13 @@ func checkPEMKey(name string) func([]byte) error {
 	}
 }
 
-// decode reads a file that holds one PEM block and nothing else.
+// decode reads a file that holds one PEM block and nothing else. pem.Decode alone skips a broken block before a good one.
 func decode(data []byte, name string) ([]byte, bool) {
+	if !bytes.HasPrefix(data, []byte("-----BEGIN "+name+"-----")) || bytes.Count(data, []byte("-----BEGIN")) != 1 {
+		return nil, false
+	}
 	block, rest := pem.Decode(data)
-	if block == nil || block.Type != name || len(block.Headers) != 0 || !bytes.HasPrefix(data, []byte("-----BEGIN ")) || len(bytes.TrimSpace(rest)) != 0 {
+	if block == nil || block.Type != name || len(block.Headers) != 0 || len(bytes.TrimSpace(rest)) != 0 {
 		return nil, false
 	}
 	return block.Bytes, true

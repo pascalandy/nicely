@@ -85,6 +85,7 @@ func TestDrift(t *testing.T) {
 		{"digest list", digestText, "SHA256 256 bit", "SHA256 256-bit"},
 		{"tls-cipher list", tlsText, "TLS_AES_256_GCM_SHA384", "TLS_AES_256_GCM_SHA384 (new)"},
 		{"tls-cipher list", tlsText, "For TLS 1.2 and older", "For TLS 1.2"},
+		{"tls-cipher list", tlsText, "For TLS 1.3 and newer", "For TLS 1.3"},
 		{"group list", groupText, "prime256v1", "prime256v1 (new)"},
 		{"group list", groupText, "Available Elliptic", "Elliptic"},
 	} {

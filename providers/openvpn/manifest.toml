@@ -27,6 +27,12 @@ code = "OPENVPN_OUTPUT_EXISTS"
 exit = 2
 commands = ["openvpn shared-key generate", "openvpn server-key generate", "openvpn client-key generate", "openvpn token-key generate"]
 
+[[errors]]
+code = "OPENVPN_OUTPUT_NOT_PRIVATE"
+exit = 2
+commands = ["openvpn shared-key generate", "openvpn server-key generate", "openvpn client-key generate", "openvpn token-key generate"]
+modes = ["run"]
+
 [[commands]]
 path = "openvpn"
 summary = "openvpn.summary"
