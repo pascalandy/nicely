@@ -1,0 +1,14 @@
+# Audio providers
+
+Which audio providers live in this repository, and what do they require?
+
+This page is part of [First-party providers](../providers.md).
+
+## First-party providers
+
+| Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
+|---|---|---|---|---|---|---|
+| `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
+| `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
+| `rsgain` | external | `rsgain` | none | none | Measure the loudness of music, and write or remove ReplayGain tags | Distilled; verified with `just distill verify` |
+| `songsee` | external | `songsee` | none | none | Draw WAV and MP3 audio as spectrograms and eight other views | Distilled; verified with `just distill verify` |

@@ -12,6 +12,7 @@ import (
 
 const (
 	providersDoc       = "docs/reference/providers.md"
+	providerPagesDir   = "docs/reference/providers"
 	commandsDoc        = "docs/reference/commands.md"
 	userDocsMap        = "docs/INDEX.md"
 	startupTokenBudget = 4000
@@ -23,6 +24,7 @@ type providerEntry struct {
 	requiredPrograms    []string
 	conditionalPrograms []string
 	keys                []string
+	page                string // the page that documents it
 }
 
 // checkDocTruth enforces parity, layout, reachability, and the startup budget.
@@ -128,27 +130,27 @@ func discoverProviders(root string) ([]providerEntry, error) {
 	return entries, nil
 }
 
-// checkProviderParity compares providers/*/manifest.toml with docs/reference/providers.md.
+// checkProviderParity compares providers/*/manifest.toml with the tables of
+// docs/reference/providers.md and of the pages in docs/reference/providers/.
+// Each provider has one row, on one page.
 func checkProviderParity(root string) ([]string, error) {
 	actual, err := discoverProviders(root)
 	if err != nil {
 		return nil, err
 	}
-	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(providersDoc)))
-	if os.IsNotExist(err) {
+	if !fileExists(root, providersDoc) {
 		if len(actual) > 0 || fileExists(root, userDocsMap) {
 			return []string{providersDoc + ": missing first-party provider reference"}, nil
 		}
 		return nil, nil
 	}
+	documented, problems, err := readProviderPages(root)
 	if err != nil {
 		return nil, err
 	}
-	documented := parseProviderTable(string(data))
 	if documented == nil {
-		return []string{providersDoc + ": missing First-party providers table with Provider, Kind, Required programs, Conditional programs, and Keys columns"}, nil
+		return append(problems, providersDoc+": missing First-party providers table with Provider, Kind, Required programs, Conditional programs, and Keys columns"), nil
 	}
-	var problems []string
 	actualMap := map[string]providerEntry{}
 	for _, e := range actual {
 		actualMap[e.slug] = e
@@ -158,21 +160,21 @@ func checkProviderParity(root string) ([]string, error) {
 			continue
 		}
 		if doc.kind != e.kind {
-			problems = append(problems, fmt.Sprintf("%s: provider %q has kind %q, want %q", providersDoc, e.slug, doc.kind, e.kind))
+			problems = append(problems, fmt.Sprintf("%s: provider %q has kind %q, want %q", doc.page, e.slug, doc.kind, e.kind))
 		}
 		if !slices.Equal(doc.requiredPrograms, e.requiredPrograms) {
-			problems = append(problems, fmt.Sprintf("%s: provider %q has required programs %v, want %v", providersDoc, e.slug, doc.requiredPrograms, e.requiredPrograms))
+			problems = append(problems, fmt.Sprintf("%s: provider %q has required programs %v, want %v", doc.page, e.slug, doc.requiredPrograms, e.requiredPrograms))
 		}
 		if !slices.Equal(doc.conditionalPrograms, e.conditionalPrograms) {
-			problems = append(problems, fmt.Sprintf("%s: provider %q has conditional programs %v, want %v", providersDoc, e.slug, doc.conditionalPrograms, e.conditionalPrograms))
+			problems = append(problems, fmt.Sprintf("%s: provider %q has conditional programs %v, want %v", doc.page, e.slug, doc.conditionalPrograms, e.conditionalPrograms))
 		}
 		if !slices.Equal(doc.keys, e.keys) {
-			problems = append(problems, fmt.Sprintf("%s: provider %q has keys %v, want %v", providersDoc, e.slug, doc.keys, e.keys))
+			problems = append(problems, fmt.Sprintf("%s: provider %q has keys %v, want %v", doc.page, e.slug, doc.keys, e.keys))
 		}
 	}
 	for _, slug := range sortedKeys(documented) {
 		if _, ok := actualMap[slug]; !ok {
-			problems = append(problems, fmt.Sprintf("%s: lists provider %q with no manifest in providers/", providersDoc, slug))
+			problems = append(problems, fmt.Sprintf("%s: lists provider %q with no manifest in providers/", documented[slug].page, slug))
 		}
 	}
 	return problems, nil

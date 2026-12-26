@@ -74,7 +74,7 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Check `ncly describe <tool> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
    Done when offline tests pass in both environments and implemented jobs are recorded in `progress.toml`.
 
-6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`), `skills/use-nicely/SKILL.md`, and `docs/reference/providers.md`.
+6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`), `skills/use-nicely/SKILL.md`, and the page of its theme in `docs/reference/providers/`. Link a new theme page from `docs/reference/providers.md`.
    Run `just check` offline and `just distill verify --offline <tool>`. Fix any failure before real-tool checks.
    Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/reference/contract/distillation-live.md`.
    Run `just distill verify <tool> --workspace <dir>` (when workspace `live.json` is omitted, it defaults `Build.Revision` from `HEAD`, `Build.Package` from `./providers/<tool>/cmd/ncly-<tool>`, and `Program` from `PATH`). Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.

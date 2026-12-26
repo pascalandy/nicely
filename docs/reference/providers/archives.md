@@ -1,0 +1,16 @@
+# Archive providers
+
+Which archive providers live in this repository, and what do they require?
+
+This page is part of [First-party providers](../providers.md).
+
+## First-party providers
+
+| Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
+|---|---|---|---|---|---|---|
+| `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
+| `ouch` | external | `ouch` | none | none | Pack, unpack, and list local archives of many formats | Distilled; verified with `just distill verify` |
+| `sevenzip` | external | `7z` | none | none | Read, create, change, and check archives with 7-Zip, such as 7z, zip, rar, tar, and iso | Distilled; verified with `just distill verify` |
+| `tar` | external | `tar` | none | none | Create, list, extract, change, and compare local tar archives | Distilled; verified with `just distill verify` |
+| `xz` | external | `xz` | none | none | Compress, decompress, verify, and inspect local XZ archives | Distilled; verified with `just distill verify` |
+| `zstd` | external | `zstd` | none | none | Compress, decompress, verify, inspect, train dictionaries, and benchmark local Zstandard data | Distilled; verified with `just distill verify` |

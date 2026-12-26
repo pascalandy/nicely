@@ -1,0 +1,13 @@
+# PDF providers
+
+Which PDF providers live in this repository, and what do they require?
+
+This page is part of [First-party providers](../providers.md).
+
+## First-party providers
+
+| Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
+|---|---|---|---|---|---|---|
+| `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
+| `poppler` | external | `pdftotext` | none | none | Extract the text of PDF files, with its layout or the position of each word | Distilled; verified with `just distill verify` |
+| `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../../../plan/waves/W27B-provider-distillation.md) |

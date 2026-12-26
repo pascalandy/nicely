@@ -25,7 +25,7 @@ Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [
 - Link principles to decisions, with one file and index row per decision
 - Keep diagrams as Mermaid source in the doc they explain
 
-Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/reference/providers.md`, bundled skill parity in `docs/reference/commands.md`, active-doc reachability, and the startup reading budget. It refuses a content page at the root of `docs/`, other than `docs/INDEX.md`. It also compares two claims with their source: a count above a list, and a sentence that waits for done milestones. Run `just docs-audit` to inspect the full documentation inventory and startup budget.
+Fix documentation errors in the commit that introduces them. `just test` checks links, headings, template skill links, decision indexes, and explicit code roles. It rejects em dashes and curly quotes in prose. It verifies provider parity in `docs/reference/providers.md` and its theme pages, bundled skill parity in `docs/reference/commands.md`, active-doc reachability, and the startup reading budget. It refuses a content page at the root of `docs/`, other than `docs/INDEX.md`. It also compares two claims with their source: a count above a list, and a sentence that waits for done milestones. Run `just docs-audit` to inspect the full documentation inventory and startup budget.
 
 ## Write clear technical English
 

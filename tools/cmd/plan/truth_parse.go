@@ -1,18 +1,79 @@
 package main
 
 import (
+	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
 )
 
-// parseProviderTable reads the First-party providers table from docs/reference/providers.md.
-func parseProviderTable(text string) map[string]providerEntry {
+// readProviderPages reads the First-party providers tables of providersDoc and
+// of each page in providerPagesDir. It reports a provider with a second row and a
+// page that providersDoc does not link to. It also reports an entry of the
+// folder that is no page, because it cannot read the rows there.
+// The map is nil when no page has a table.
+func readProviderPages(root string) (map[string]providerEntry, []string, error) {
+	entries, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(providerPagesDir)))
+	if err != nil && !os.IsNotExist(err) {
+		return nil, nil, err
+	}
+	names := []string{providersDoc}
+	var problems, linked []string
+	for _, e := range entries {
+		name := providerPagesDir + "/" + e.Name()
+		if !e.Type().IsRegular() || path.Ext(name) != ".md" {
+			problems = append(problems, name+": keep only .md pages in "+providerPagesDir)
+			continue
+		}
+		names = append(names, name)
+	}
+	var all map[string]providerEntry
+	for _, page := range names {
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(page)))
+		if err != nil {
+			return nil, nil, err
+		}
+		if page == providersDoc {
+			for _, l := range links(string(data)) {
+				if strings.Contains(l.target, "://") || strings.HasPrefix(l.target, "mailto:") {
+					continue
+				}
+				target, _, _ := strings.Cut(l.target, "#")
+				linked = append(linked, path.Join(path.Dir(page), target))
+			}
+		} else if !slices.Contains(linked, page) {
+			problems = append(problems, fmt.Sprintf("%s: %s does not link to this page", page, providersDoc))
+		}
+		rows, twice := parseProviderTable(string(data))
+		for _, slug := range twice {
+			problems = append(problems, fmt.Sprintf("%s: lists provider %q twice", page, slug))
+		}
+		if rows != nil && all == nil {
+			all = map[string]providerEntry{}
+		}
+		for _, slug := range sortedKeys(rows) {
+			if first, ok := all[slug]; ok {
+				problems = append(problems, fmt.Sprintf("%s: lists provider %q, as %s does", page, slug, first.page))
+				continue
+			}
+			row := rows[slug]
+			row.page = page
+			all[slug] = row
+		}
+	}
+	return all, problems, nil
+}
+
+// parseProviderTable reads the First-party providers table of one page, and
+// names each provider that has a second row there.
+func parseProviderTable(text string) (map[string]providerEntry, []string) {
 	var header []string
 	var f fence
 	inSection := false
 	var out map[string]providerEntry
+	var twice []string
 	for line := range strings.Lines(text) {
 		if f.in(line) {
 			header = nil
@@ -49,6 +110,9 @@ func parseProviderTable(text string) map[string]providerEntry {
 			continue
 		}
 		slug := cellCodes(cells[pi])[0]
+		if _, ok := out[slug]; ok {
+			twice = append(twice, slug)
+		}
 		out[slug] = providerEntry{
 			slug:                slug,
 			kind:                cellCodes(cells[ki])[0],
@@ -57,7 +121,7 @@ func parseProviderTable(text string) map[string]providerEntry {
 			keys:                parseKeyCell(cells[yi]),
 		}
 	}
-	return out
+	return out, twice
 }
 
 // parseSkillTable reads the Bundled skills table from docs/reference/commands.md.
