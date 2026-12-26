@@ -80,6 +80,19 @@ func TestShortResults(t *testing.T) {
 	} {
 		refuses(t, line, contract.Runtime, contract.ExitRuntime)
 	}
+	useFake(t, "")
+	write(t, map[string]string{"zero": ""})
+	done(t, "encrypt zero z.age --identity k", nil)
+	// Only a file with an empty content explains an empty result, and never an encryption.
+	useFake(t, "nothing")
+	for _, line := range []string{"encrypt in out --identity k", "encrypt z.age out --identity k", "passphrase encrypt in out --passphrase-file p", "decrypt a.age out --identity k"} {
+		refuses(t, line, contract.Runtime, contract.ExitRuntime)
+		refuses(t, line+" --dry-run", contract.Runtime, contract.ExitRuntime)
+	}
+	for _, behavior := range []string{"trailer", "banner"} {
+		useFake(t, behavior)
+		refuses(t, "encrypt in out --identity k --armor", contract.Runtime, contract.ExitRuntime)
+	}
 	useFake(t, "silent")
 	refuses(t, "decrypt a.age out --identity k", contract.Runtime, contract.ExitRuntime)
 	absent(t, "out")
