@@ -10,7 +10,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// TestSpecialFiles compares which pipe a search would open with the globs that sources/pdfgrep-globs.txt shows.
+// TestSpecialFiles expects a refusal for each pipe that a search could open.
 func TestSpecialFiles(t *testing.T) {
 	dir := files(t)
 	if err := os.Mkdir("pipes", 0o700); err != nil {
@@ -27,10 +27,9 @@ func TestSpecialFiles(t *testing.T) {
 		if err := syscall.Mkfifo("pipes/"+name, 0o600); err != nil {
 			t.Fatal(err)
 		}
+		// Any pattern in --include can take the pipe. Only another exact name cannot.
 		opened := map[string]bool{
-			"": name != ".dot.pdf", "*": name != ".dot.pdf", "?.pdf": name != ".dot.pdf", ".*": name == ".dot.pdf",
-			"*B.pdf": name == "B.pdf", "b.pdf": false,
-			// A bracket or a backslash is never sure, so the pipe is refused.
+			"": name != ".dot.pdf", "b.pdf": false, name: true, "*": true, "?.pdf": true, "??.pdf": true, "*.txt": true,
 			"[!b].pdf": true, `[A\-Z].pdf`: true, `\[.pdf`: true, "[[:alpha:]].pdf": true,
 		}
 		for glob, want := range opened {
@@ -51,19 +50,30 @@ func TestSpecialFiles(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if err := syscall.Mkfifo("pipes/B.pdf", 0o600); err != nil {
-		t.Fatal(err)
-	}
-	without := func(glob string) provider.Call {
-		return newCall(t, "search", flags{"recursive": "true"}, map[string][]string{"exclude": {glob}}, "x", "pipes")
-	}
-	for _, glob := range []string{"B.pdf", "B*", "?.pdf"} {
-		if verdict, data := run(t, without(glob)); data["count"] != 0 {
-			t.Errorf("%s: %v", glob, verdict)
+	for name, excluded := range map[string]map[string]bool{
+		"B.pdf":    {"B.pdf": true, "b.pdf": false, "B*": false, "?.pdf": false, `[A\-Z].pdf`: false},
+		"中-é.pdf":  {"中-é.pdf": true, "*??-?.pdf": false},
+		"[.pdf":    {"[.pdf": false},
+		"note.txt": {"": true},
+	} {
+		if err := syscall.Mkfifo("pipes/"+name, 0o600); err != nil {
+			t.Fatal(err)
 		}
-	}
-	for _, glob := range []string{"b.pdf", "[A-Z].pdf", `[A\-Z].pdf`} {
-		refuses(t, without(glob), refused, dir)
+		for glob, out := range excluded {
+			lists := map[string][]string{}
+			if glob != "" {
+				lists["exclude"] = []string{glob}
+			}
+			call := newCall(t, "search", flags{"recursive": "true"}, lists, "x", "pipes")
+			if !out {
+				refuses(t, call, refused, dir)
+			} else if verdict, data := run(t, call); data["count"] != 0 {
+				t.Errorf("%s without %s: %v", name, glob, verdict)
+			}
+		}
+		if err := os.Remove("pipes/" + name); err != nil {
+			t.Fatal(err)
+		}
 	}
 	if verdict, data := run(t, newCall(t, "search", flags{"recursive": "true"}, nil, "x", "docs")); data["count"] != 0 {
 		t.Errorf("links in a folder: %v", verdict)
@@ -96,7 +106,7 @@ func TestSpecialKinds(t *testing.T) {
 	if err := syscall.Mkfifo("nested/a.pdf", 0o600); err != nil {
 		t.Fatal(err)
 	}
-	for _, call := range []provider.Call{search("sockets", map[string][]string{"exclude": {"s.*"}}), search("hop/..", nil)} {
+	for _, call := range []provider.Call{search("sockets", map[string][]string{"exclude": {"s.pdf"}}), search("hop/..", nil)} {
 		if verdict, data := run(t, call); data["count"] != 0 {
 			t.Errorf("%v: %v", call.Args, verdict)
 		}
