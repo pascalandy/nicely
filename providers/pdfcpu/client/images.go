@@ -1,10 +1,9 @@
 package client
 
 import (
+	"bytes"
+	"encoding/binary"
 	"fmt"
-	"image"
-	_ "image/jpeg" // The size of a new image comes from its header.
-	_ "image/png"  // The size of a new image comes from its header.
 	"os"
 	"path/filepath"
 	"regexp"
@@ -23,7 +22,15 @@ func isImage(path string) bool {
 }
 
 // importable lets pdfcpu decode an image before the work, and gives the PDF of this image.
+// pdfcpu copies a JPEG without a look at its end, so the client reads its frame.
 func (c *Client) importable(path, link string) (string, error) {
+	data, err := os.ReadFile(link)
+	if err != nil {
+		return "", broken(err.Error())
+	}
+	if bytes.HasPrefix(data, []byte("\xff\xd8\xff")) && !endsJPEG(data[2:]) {
+		return "", fail(CodeInvalidData, path)
+	}
 	dir, err := c.folder()
 	if err != nil {
 		return "", err
@@ -33,15 +40,39 @@ func (c *Client) importable(path, link string) (string, error) {
 	return out, err
 }
 
-// imageSize reads the size of a PNG or JPEG image. It gives false for the other formats.
-func imageSize(path string) (image.Config, bool) {
-	f, err := os.Open(path)
-	if err != nil {
-		return image.Config{}, false
+// endsJPEG skips the segments before the picture, because a preview in them has its own end mark.
+func endsJPEG(raw []byte) bool {
+	for len(raw) >= 4 && raw[0] == 0xff {
+		if raw[1] == 0xff {
+			raw = raw[1:]
+			continue
+		}
+		if raw[1] == 0xda {
+			return bytes.Contains(raw, []byte("\xff\xd9"))
+		}
+		size := 2 + int(binary.BigEndian.Uint16(raw[2:]))
+		if size > len(raw) {
+			return false
+		}
+		raw = raw[size:]
 	}
-	defer func() { _ = f.Close() }()
-	size, _, err := image.DecodeConfig(f)
-	return size, err == nil
+	return false
+}
+
+// imageSize reads the size of an image from the PDF that importable made of it.
+func (c *Client) imageSize(path string) (Image, error) {
+	d, err := c.open(path, path, nil)
+	if err != nil {
+		return Image{}, err
+	}
+	all, err := c.images(d)
+	if err == nil && len(all) == 0 {
+		err = broken("image of the imported picture")
+	}
+	if err != nil {
+		return Image{}, err
+	}
+	return all[0], nil
 }
 
 // Import turns each image into one page or more.
@@ -206,10 +237,15 @@ func (c *Client) UpdateImage(e Edit, picture string, object int) (Written, error
 	if err != nil {
 		return Written{}, err
 	}
-	if _, err := c.importable(picture, link); err != nil {
+	imported, err := c.importable(picture, link)
+	if err != nil {
 		return Written{}, err
 	}
-	if size, known := imageSize(picture); known && (before[at].Width != size.Width || before[at].Height != size.Height) {
+	size, err := c.imageSize(imported)
+	if err != nil {
+		return Written{}, err
+	}
+	if before[at].Width != size.Width || before[at].Height != size.Height {
 		return Written{}, usage("image_size", picture)
 	}
 	old, err := c.pictures(d)

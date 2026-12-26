@@ -19,6 +19,29 @@ import (
 type Target struct {
 	Path          string
 	Force, DryRun bool
+	// was is the file at the path before the work, which is the one that the caller allows to replace.
+	was os.FileInfo
+}
+
+// NewTarget looks at the path before the work starts.
+func NewTarget(path string, force, dry bool) Target {
+	was, err := os.Lstat(path)
+	if err != nil {
+		was = nil
+	}
+	return Target{path, force, dry, was}
+}
+
+// unchanged refuses to replace a file that another program wrote during the work, also in place.
+func (t Target) unchanged() error {
+	if t.was == nil {
+		return nil
+	}
+	now, err := os.Lstat(t.Path)
+	if err != nil || !os.SameFile(t.was, now) || t.was.Mode() != now.Mode() || t.was.Size() != now.Size() || !t.was.ModTime().Equal(now.ModTime()) {
+		return platform.ErrOutputChanged
+	}
+	return nil
 }
 
 // Written says what a write did, or would do in a dry run.
@@ -47,13 +70,13 @@ func (t Target) check(protected ...string) (platform.FileOutput, bool, error) {
 	if err := out.Check(); err != nil {
 		return out, false, outputError(t.Path, err)
 	}
-	_, err := os.Lstat(t.Path)
-	out.Replace = err == nil
-	return out, err == nil, nil
+	// A file that came after the start of the work is not the one that the caller allows to replace.
+	out.Replace = t.was != nil
+	return out, t.was != nil, nil
 }
 
 // publish copies a file that the client checked to its place. It publishes only the bytes of that file.
-func publish(out platform.FileOutput, from string, force bool) (int64, error) {
+func publish(out platform.FileOutput, from string, t Target) (int64, error) {
 	var want []byte
 	n, err := out.Publish(func(stage string) error {
 		src, err := os.Open(from)
@@ -77,9 +100,10 @@ func publish(out platform.FileOutput, from string, force bool) (int64, error) {
 		if !bytes.Equal(h.Sum(nil), want) {
 			return broken("copy of the output")
 		}
-		return nil
+		// This is the last step before the replacement, so another program has the least time to write between them.
+		return t.unchanged()
 	})
-	if force && errors.Is(err, fs.ErrExist) {
+	if t.Force && errors.Is(err, fs.ErrExist) {
 		err = platform.ErrOutputChanged
 	}
 	if err != nil {
@@ -117,7 +141,7 @@ func (c *Client) inspect(path string, auth ...string) (Doc, error) {
 // A dry run does the whole work in private, so it refuses what a run refuses.
 func (c *Client) newPDF(t Target, protected []string, auth []string, produce func(out string) error, verify func(w *Written) error) (Written, error) {
 	w := Written{Output: t.Path, Facts: Facts{}}
-	out, overwrite, err := t.check(protected...)
+	out, overwrite, err := t.check(append(slices.Clone(protected), c.inputs...)...)
 	w.Overwrite = overwrite
 	if err != nil {
 		return w, err
@@ -141,7 +165,7 @@ func (c *Client) newPDF(t Target, protected []string, auth []string, produce fun
 	if err := verify(&w); err != nil || t.DryRun {
 		return w, err
 	}
-	w.Bytes, err = publish(out, private, t.Force)
+	w.Bytes, err = publish(out, private, t)
 	return w, err
 }
 
@@ -215,7 +239,7 @@ func fill(folder, private string, names []string, dry bool) (total int64, err er
 	}()
 	for _, name := range names {
 		out := platform.FileOutput{Path: base + name}
-		if _, err := publish(out, filepath.Join(private, name), false); err != nil {
+		if _, err := publish(out, filepath.Join(private, name), Target{}); err != nil {
 			return 0, recode(err, contract.ConfirmationRequired, CodeOutputExists, base+name)
 		}
 		published = append(published, base+name)

@@ -21,6 +21,7 @@ func (c *Client) check(p Passwords) (Passwords, error) {
 		if err := checkInput(file); err != nil {
 			return p, err
 		}
+		c.inputs = append(c.inputs, file)
 	}
 	if p.User == "" {
 		dir, err := c.folder()
@@ -111,6 +112,9 @@ func (c *Client) Decrypt(e Edit, password string) (Written, error) {
 	auth, err := Password(password)
 	if err != nil {
 		return Written{}, err
+	}
+	if password != "" {
+		c.inputs = append(c.inputs, password)
 	}
 	d, err := c.Open(e.Source, auth...)
 	if err != nil {

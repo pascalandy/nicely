@@ -31,6 +31,8 @@ type Client struct {
 	env  []string
 	dir  string
 	made int
+	// inputs names each file of the user that the call reads. No output may replace one of them.
+	inputs []string
 	// boxes keeps the pages of each file that pages read, by link. No file changes after its first read.
 	boxes map[string][]Page
 }
@@ -121,6 +123,7 @@ func (c *Client) stage(path, ext string) (string, error) {
 	if err := os.Symlink(real, link); err != nil {
 		return "", broken(err.Error())
 	}
+	c.inputs = append(c.inputs, path)
 	return link, nil
 }
 

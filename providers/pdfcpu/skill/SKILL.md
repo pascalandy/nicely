@@ -29,6 +29,7 @@ Use `ncly pdfcpu` when a user wants a changed PDF, or facts about one. It needs 
 - Write each password alone in a private file. Never put one in an argument
 - `encrypt` without `--user-password-file` gives a PDF that anybody can open. The permissions then rely on the good will of the reader
 - pdfcpu does not tell a stamp from a watermark in an existing file. The update and remove commands act on both kinds
+- `validate` reads the structure, and not the content of each page. A page with damaged text can still pass every command. Run `ncly qpdf check` when a file looks wrong
 - A change breaks each signature. `breaks_signatures: true` says that the source had one
 - `signatures validate` works offline. It proves that the content did not change. It does not prove that the certificate is trusted or still valid
 - `split --bookmarks` leaves out the pages before the first bookmark. Compare `pages` with `source_pages`

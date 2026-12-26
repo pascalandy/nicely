@@ -77,7 +77,7 @@ func (c *Client) export(t Target, source, command string, value any) (Written, e
 		return Written{}, err
 	}
 	w := Written{Output: t.Path, Before: d, Facts: Facts{}}
-	out, overwrite, err := t.check(source)
+	out, overwrite, err := t.check(append([]string{source}, c.inputs...)...)
 	if err != nil {
 		return w, err
 	}
@@ -86,7 +86,7 @@ func (c *Client) export(t Target, source, command string, value any) (Written, e
 	if err != nil || t.DryRun {
 		return w, err
 	}
-	w.Bytes, err = publish(out, private, t.Force)
+	w.Bytes, err = publish(out, private, t)
 	return w, err
 }
 

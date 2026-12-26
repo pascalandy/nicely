@@ -56,7 +56,7 @@ func usage(hint, value string) error {
 func broken(what string) error { return &Error{Code: contract.Runtime, Path: what} }
 
 // failures maps the messages of pdfcpu 0.16.4, in the order that decides. The first match wins.
-// Each pattern is a line of sources/pdfcpu-runs.txt, or of an experiment in intake.toml.
+// Each pattern is a line of sources/pdfcpu-runs.txt or sources/pdfcpu-damage.txt, or of an experiment in intake.toml.
 var failures = []struct {
 	pattern *regexp.Regexp
 	code    contract.Code
@@ -69,10 +69,10 @@ var failures = []struct {
 	{regexp.MustCompile(`missing optimization entry`), CodeItemNotFound},
 	{regexp.MustCompile(`import bookmarks: existing bookmarks`), CodeItemExists},
 	{regexp.MustCompile(`page \d+: page dict: page not found|invalid split page number sequence`), CodePageNotFound},
-	{regexp.MustCompile(`invalid JSON encoding|validate JSON model: |import bookmarks: invalid bookmark|missing form data|invalid csv input file|image: unknown format|replacement dimensions |needs an image extension|property name "[^"]*" not allowed|decode image configuration: `), CodeInvalidData},
+	{regexp.MustCompile(`invalid JSON encoding|validate JSON model: |import bookmarks: invalid bookmark|missing form data|invalid csv input file|image: unknown format|replacement dimensions |needs an image extension|property name "[^"]*" not allowed|decode image configuration: |image resources: `), CodeInvalidData},
 	{regexp.MustCompile(`(unknown|ambiguous) parameter prefix|parse configuration: |parse box: |parse box list: |parse page boundaries: |validate page boundaries: |missing box configuration|parse arguments: |page format \S* ?is unsupported|must be a float value|invalid relative scale factor|is unsupported, please refer to "pdfcpu fonts list"|tile dimensions too big|strconv\.Parse`), CodeInvalidLayout},
 	{regexp.MustCompile(`(?m)^illegal |^invalid (scale factor|color constant|page configuration string)|^unknown (position anchor|nUp orientation): |[Pp]lease (provide|specify) |^strconv\.Atoi: `), CodeInvalidLayout},
-	{regexp.MustCompile(`no header version available|validation error|read context: |xref table: `), CodeInvalidPDF},
+	{regexp.MustCompile(`no header version available|validation error|read context: |xref table: |content stream obj#\d+: `), CodeInvalidPDF},
 }
 
 func mapFailure(path string, r result) error {

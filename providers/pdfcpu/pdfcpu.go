@@ -58,7 +58,7 @@ type handler func(request) (answer, error)
 func (r request) on(flag string) bool { return r.Flags[flag] == "true" }
 func (r request) dry() bool           { return r.on("dry-run") }
 func (r request) target(path string) client.Target {
-	return client.Target{Path: path, Force: r.force, DryRun: r.dry()}
+	return client.NewTarget(path, r.force, r.dry())
 }
 
 // edit describes a call whose first two arguments are the source and the output.

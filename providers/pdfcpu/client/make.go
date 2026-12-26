@@ -79,8 +79,14 @@ func (c *Client) Create(t Target, data string) (Written, error) {
 		if strings.HasPrefix(scheme, "http:") || strings.HasPrefix(scheme, "https:") {
 			return Written{}, fail(CodeNetwork, path)
 		}
-		if err := checkInput(path); err != nil {
+		link, err := c.stage(path, "")
+		if err != nil {
 			return Written{}, err
+		}
+		if isImage(path) {
+			if _, err := c.importable(path, link); err != nil {
+				return Written{}, err
+			}
 		}
 	}
 	link, err := c.stage(data, ".json")

@@ -1,0 +1,43 @@
+Runs of pdfcpu 0.16.4 on damaged files, 2026-12-26, with --conf disable --offline before each command.
+cut.png and cut.tif lost their last bytes. bad.png has a changed length. photo.jpg has no end mark (FF D9).
+damaged3.pdf and damaged20.pdf have one changed bit in the content of a page.
+
+$ pdfcpu import o1.pdf cut.png
+writing o1.pdf...
+import images: image 1: create pages: create image resources: create decoded image resources: png: invalid format: not enough pixel data
+=> 1
+
+$ pdfcpu import o2.pdf bad.png
+writing o2.pdf...
+import images: image 1: create pages: create image resources: create decoded image resources: png: invalid format: zlib: invalid checksum
+=> 1
+
+$ pdfcpu import o3.pdf cut.tif
+writing o3.pdf...
+import images: image 1: create pages: create image resources: create TIFF image resources: decode TIFF image at offset 8: EOF
+=> 1
+
+$ pdfcpu import o4.pdf photo.jpg
+writing o4.pdf...
+=> 0
+
+$ pdfcpu validate damaged3.pdf
+validating(mode=relaxed) damaged3.pdf ...
+validation ok
+=> 0
+
+$ pdfcpu trim --pages 1- damaged3.pdf o5.pdf
+writing o5.pdf...
+trim: extract pages: extract pages [1 2 3 4 5 6]: add pages: page 6: read page dict: content stream obj#22: page 6 content decode: stream filter[0] "FlateDecode": decode: zlib: invalid header
+=> 1
+
+$ pdfcpu validate damaged20.pdf
+validating(mode=relaxed) damaged20.pdf ...
+validation ok
+=> 0
+
+$ pdfcpu trim --pages 1- damaged20.pdf o6.pdf
+writing o6.pdf...
+trim: extract pages: extract pages [1 2 3 4 5 6]: add pages: page 4: read page dict: content stream obj#29: page 4 content decode: stream filter[0] "FlateDecote": construct: invalid filter: <FlateDecote>
+=> 1
+

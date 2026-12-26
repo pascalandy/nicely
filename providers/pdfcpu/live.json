@@ -36,7 +36,12 @@
   "usr.txt": "dXNlcg==",
   "view.pdf": "JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PC9QYWdlTGF5b3V0L09uZUNvbHVtbi9QYWdlTW9kZS9Vc2VUaHVtYnMvUGFnZXMgMiAwIFIvVHlwZS9DYXRhbG9nL1ZpZXdlclByZWZlcmVuY2VzPDwvSGlkZVRvb2xiYXIgdHJ1ZS9OdW1Db3BpZXMgMz4+Pj4KZW5kb2JqCjQgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCA5Nz4+CnN0cmVhbQp4nCpUcApR0HczUDAyUQhJU3ANUTDUMwABBQM0GiZuaGGuZ2wEYhlZGOuZggQVknNBxhgohJSDlSMRQe7oIkXpENoMRISkKBgohBQpaPjnpWoqhGQpuIYoBCoABgDP0R7VCmVuZHN0cmVhbQplbmRvYmoKNiAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDk5Pj4Kc3RyZWFtCnicKlRwClHQdzNQMDJRCElTcA1RMNQzAAEFAzQaJm5oYa5nbGxkYKBgZGGsZwoSVEjOBRljoBBSDlaORAS5o4sUpUNoMxARkqJgoBBSpKARUp6vqRCSpeAaohCoABgA0gQe8AplbmRzdHJlYW0KZW5kb2JqCjggMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0xlbmd0aCAxMDM+PgpzdHJlYW0KeJxcjDEKQjEQRK/ySi2M+78mphaitTI30KgIFqbx+rIBQbLFW+YxzJu9WB+MeYtuFDEF88OG//PTLocUkxlz3oToksvLZwx9ev0P5+No2p1VT8mhK4YaCz1arUv0pIgT3wEANLQf5AplbmRzdHJlYW0KZW5kb2JqCjE1IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9GaXJzdCAyNy9MZW5ndGggMjI3L04gNS9UeXBlL09ialN0bT4+CnN0cmVhbQp4nNxTQWrDMBD8yryga8tWHYNYaEJLoRSCW+gh5KDaSxAUKVhyaX9flEKa+NRDTtFhxQ7a0czAahSooFSJBqqt0EKXNRSaShtDq+CT+BRRo0BHqzHsl+FrU9wUJweztlYzQLf6DNjSswzOXoRpbUfxCeqgr5MYprGXaAw9BJ/yle0V6JiZ6fV7L7S2O2E2hpY2Sn5Fj/LxKcn1lu59Hwbnd/Tm/J2P7ti/TO8pD2eG8pcnjzKfhnR7hSEdzS2u0tzkEyp6ckPc5E3o0Bxqm+u/Rc41YVGrM2D7929k/hkAjPXafwplbmRzdHJlYW0KZW5kb2JqCjEwIDAgb2JqCjw8L0NyZWF0aW9uRGF0ZShEOjIwMjYxMjI1MjEzMzI1KzAwJzAwJykvTW9kRGF0ZShEOjIwMjYxMjI1MjEzMzI1KzAwJzAwJykvUHJvZHVjZXIocGRmY3B1IDAuMTYuNCk+PgplbmRvYmoKMTQgMCBvYmoKPDwvRmlsdGVyL0ZsYXRlRGVjb2RlL0lEWzw4MzYzRDA0NjdBOTc4MTM3MTdGQjQ5NkQ5RkY1MjFERj4gPEI1MDJBODY5MTM4ODIyQTg0OEU2MDUyODUxMTczQTEwPl0vSW5kZXhbMCAxMSAxNCAyXS9JbmZvIDEwIDAgUi9MZW5ndGggNzgvUm9vdCAxIDAgUi9TaXplIDE2L1R5cGUvWFJlZi9XWzEgMiAyXT4+CnN0cmVhbQp4nABBAL7/AAAA//8BAA8AAAIADwAEAgAPAAEBAJcAAAIADwAAAQE7AAACAA8AAgEB4QAAAgAPAAMBA80AAAEEQQAAAQKMAAADANB+BcwKZW5kc3RyZWFtCmVuZG9iagpzdGFydHhyZWYKMTA4OQolJUVPRgo=",
   "viewer.json": "eyJ2aWV3ZXJQcmVmZXJlbmNlcyI6eyJIaWRlVG9vbEJhciI6dHJ1ZSwiTnVtQ29waWVzIjoyfX0K",
-  "wrong.csv": "Zmlyc3Qsbm9wZQpBbm4sQQo="
+  "wrong.csv": "Zmlyc3Qsbm9wZQpBbm4sQQo=",
+  "cut.png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAP0lEQVR4nAE0AMv/AAAlSm+Uud4DKE1ylwALMFV6n8TpDjNYfaIAFjtgharP9Bk+Y4itACFGa5C12v8=",
+  "cut.jpg": "/9j/2gACYWI="
+ },
+ "Limits": {
+  "RunSeconds": 900
  },
  "Cases": [
   {
@@ -2569,6 +2574,44 @@
        "o.pdf": {
         "Exists": true,
         "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import-cut-png",
+     "Args": [
+      "import",
+      "new-cut.pdf",
+      "cut.png",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFCPU_INVALID_DATA",
+      "Files": {
+       "new-cut.pdf": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "import",
+     "ID": "import-cut-jpg",
+     "Args": [
+      "import",
+      "new-cut.pdf",
+      "cut.jpg",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFCPU_INVALID_DATA",
+      "Files": {
+       "new-cut.pdf": {
+        "Exists": false
        }
       }
      }
