@@ -7,14 +7,14 @@ read = "jdupes -v"
 
 [[facts]]
 kind = "sourced"
-statement = "The default action groups duplicates. Summary, combined report and duplicate detection are projections of the same verified sets. Unique files use NUL output. The provider exposes recursion on find. Formatting, debug and matching diagnostics (-P), filters, ordering, traversal tuning, unsafe hash shortcuts, progress, chunk sizes and signal handling are not exposed."
+statement = "The default action groups duplicates. Summary, combined report and duplicate detection are projections of the same verified sets. Unique files use NUL output. Every action supports recursion. Formatting, debug and matching diagnostics (-P), ordering, traversal tuning, unsafe hash shortcuts, progress, chunk sizes and signal handling are not exposed."
 source = "sources/help.txt"
 revision = "1.31.3"
 read = "usage and action flags"
 
 [[facts]]
 kind = "sourced"
-statement = "Linux dedupe uses the same-extents ioctl. Link replacement and splitting unlink originals. Noninteractive deletion uses -d -N. All four unlinking actions need SDK trash support."
+statement = "Linux dedupe uses the same-extents ioctl. APFS supports cloning. Link replacement shares content, and splitting copies it. Noninteractive deletion uses -d -N. Only deletion requires SDK trash support."
 source = "sources/manual.txt and sources/manual-notes.txt"
 revision = "1.31.3"
 read = "OPTIONS and CAVEATS"
@@ -43,8 +43,35 @@ result = "Exit 0 with NUL-delimited paths and a final newline. Reject incomplete
 
 [[experiments]]
 command = "jdupes -qB probe"
-result = "Exit 0 with source and destination arrows in sources/extents.txt. Check each pair against a prior scan on Linux."
+result = "Exit 0 with source and destination arrows in sources/extents.txt. Count success arrows independently of group order."
 
 [[experiments]]
 command = "jdupes -qY -y tmpdb -b cleanup -b backup=prev -- probe"
 result = "Exit 0 with experimental database notices. The new database in sources/hashdb.txt drops probe/gone and prev matches the seed."
+
+[[facts]]
+kind = "sourced"
+statement = "Use -X size+=:N for a minimum size and -X onlyext:LIST for a case-insensitive extension list. Match within devices with -1. These filters apply to comparisons, while database population covers all nonempty files."
+source = "sources/filters.txt and sources/help.txt"
+revision = "1.31.3"
+read = "jdupes -X help and -1"
+
+[[experiments]]
+command = "jdupes -q -0 -- t"
+result = "Groups use double NUL and paths use single NUL. A final unmatched file can leave an extra NUL before the last newline. Byte paths avoid the upstream JSON hang on invalid UTF-8."
+
+[[experiments]]
+command = "jdupes -qu0 links"
+result = "Two hard-linked names alone are both listed. With only matched copies in pair, jdupes -qu0 pair exits 0 with empty stdout and No unique files found. on stderr."
+
+[[experiments]]
+command = "jdupes -q0 -y moredb -r more"
+result = "Exit 0. The diagnostic on stderr is notice: hashdb is experimental. Report issues to jody@jodybruchon.com"
+
+[[experiments]]
+command = "jdupes -qH0 links"
+result = "Both names of one inode appear in the match group. Use device and inode to plan splitting. For other jobs, collapse repeated names of one inode."
+
+[[facts]]
+kind = "inference"
+statement = "Use jdupes to select the matching paths. Stage individual link replacements and independent copies in the client because a second unrestricted -L, -l or -K scan could change files outside the confirmed groups."

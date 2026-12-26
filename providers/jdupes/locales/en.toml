@@ -36,15 +36,7 @@ other = "jdupes could not verify the result."
 
 ["jdupes.retry"]
 description = "jdupes retry message"
-other = "Check file permissions, names, database format and filesystem support before retrying."
-
-["jdupes.linux"]
-description = "jdupes linux message"
-other = "Shared extents require Linux."
-
-["jdupes.linux_hint"]
-description = "jdupes linux_hint message"
-other = "Use a Linux filesystem with same-extents support."
+other = "Check permissions, database format and filesystem support. Inspect any changes before retrying."
 
 ["jdupes.group"]
 description = "jdupes group message"
@@ -58,14 +50,6 @@ other = "Unique files: {{.Total}}"
 description = "jdupes totals message"
 other = "Sets: {{.Sets}}, extra copies: {{.Copies}}, redundant bytes: {{.Bytes}}"
 
-["jdupes.pending"]
-description = "jdupes pending message"
-other = "Execution must check whether the filesystem can share extents."
-
-["jdupes.shared"]
-description = "jdupes shared message"
-other = "Shared extent requests acknowledged: {{.Total}}"
-
 ["jdupes.verify"]
 description = "jdupes verify message"
 other = "Execution must produce a complete hash database."
@@ -77,6 +61,82 @@ other = "Would write a database to {{.Path}}."
 ["jdupes.saved"]
 description = "jdupes saved message"
 other = "Saved {{.Path}}. Entries: {{.Total}}."
+
+["jdupes.also"]
+description = "jdupes also message"
+other = "Another folder to include in the database"
+
+["jdupes.database"]
+description = "jdupes database message"
+other = "Use a private copy of this full database"
+
+["jdupes.minimum"]
+description = "jdupes minimum message"
+other = "Minimum file size in bytes, at least one"
+
+["jdupes.extension"]
+description = "jdupes extension message"
+other = "Include extensions without dots, separated by commas"
+
+["jdupes.device"]
+description = "jdupes device message"
+other = "Match files on the same device only"
+
+["jdupes.access"]
+description = "jdupes access message"
+other = "A folder or file is inaccessible."
+
+["jdupes.access_hint"]
+description = "jdupes access_hint message"
+other = "Check read and traversal permissions and write access to changed folders."
+
+["jdupes.empty"]
+description = "jdupes empty message"
+other = "No nonempty regular files to index."
+
+["jdupes.empty_hint"]
+description = "jdupes empty_hint message"
+other = "Choose a folder with nonempty files or include subfolders."
+
+["jdupes.name"]
+description = "jdupes name message"
+other = "This operation cannot process names containing line breaks."
+
+["jdupes.name_hint"]
+description = "jdupes name_hint message"
+other = "Rename affected files or choose another folder."
+
+["jdupes.proceed"]
+description = "jdupes proceed message"
+other = "Proceed with these changes?"
+
+["jdupes.force_hint"]
+description = "jdupes force_hint message"
+other = "Review the dry run and pass --force to approve these changes."
+
+["jdupes.done"]
+description = "jdupes done message"
+other = "Completed changes: {{.Total}}"
+
+["jdupes.prior"]
+description = "jdupes prior message"
+other = "Previous database: {{.Path}}"
+
+["jdupes.effect.dedupe"]
+description = "jdupes effect dedupe message"
+other = "Share identical extents on a supported filesystem. Files remain separate. Changes: {{.Total}}"
+
+["jdupes.effect.hardlink"]
+description = "jdupes effect hardlink message"
+other = "Replace copies with links sharing one inode, mode and future edits. Each replaced copy loses its own mode. Changes: {{.Total}}"
+
+["jdupes.effect.symlink"]
+description = "jdupes effect symlink message"
+other = "Replace copies with relative symlinks. They use the target mode and break if the target moves. Changes: {{.Total}}"
+
+["jdupes.effect.split"]
+description = "jdupes effect split message"
+other = "Copy linked names to independent files. The current mode is preserved, but earlier metadata cannot be recovered. Changes: {{.Total}}"
 
 ["jdupes.command.find"]
 description = "jdupes command find message"
@@ -100,7 +160,7 @@ other = "List files with no match"
 
 ["jdupes.command.dedupe"]
 description = "jdupes command dedupe message"
-other = "Request shared extents for identical files on Linux"
+other = "Share identical extents on a supported filesystem"
 
 ["jdupes.command.index"]
 description = "jdupes command index message"
@@ -112,4 +172,16 @@ other = "Refresh a database and discard stale entries in the new copy"
 
 ["jdupes.command.backup"]
 description = "jdupes command backup message"
-other = "Save the previous database when a refresh rewrites it"
+other = "Refresh a database and save its previous contents beside the output with a .bak suffix"
+
+["jdupes.command.hardlink"]
+description = "jdupes command hardlink message"
+other = "Replace duplicate copies with hard links to the first file"
+
+["jdupes.command.symlink"]
+description = "jdupes command symlink message"
+other = "Replace duplicate copies with relative symbolic links"
+
+["jdupes.command.split"]
+description = "jdupes command split message"
+other = "Make separate copies of hard links in the scan"

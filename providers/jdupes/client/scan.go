@@ -4,11 +4,12 @@ package client
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/base64"
 	"errors"
 	"math"
 	"os"
 	"strings"
+	"syscall"
 	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -18,8 +19,12 @@ import (
 )
 
 type Client struct {
-	Manifest []byte
-	Folder   string
+	Manifest  []byte
+	Folders   []string
+	Recursive bool
+	Options   []string
+	Seed      []byte
+	Files     map[string]os.FileInfo
 }
 type Failure struct{ Outcome contract.Outcome }
 
@@ -27,27 +32,26 @@ func (f *Failure) Error() string { return "jdupes invocation failed" }
 
 var (
 	ErrInput  = errors.New("invalid folder or database")
+	ErrEmpty  = errors.New("nothing to index")
+	ErrName   = errors.New("unsupported line break")
+	ErrAccess = errors.New("unreadable folder")
 	errResult = errors.New("invalid jdupes output")
 )
 
 func (c Client) program(args ...string) wrap.Program {
-	return wrap.Program{Name: "jdupes", Manifest: c.Manifest, Args: args, Env: map[string]string{"LC_ALL": "C"}, OutputLimit: 32 << 20}
-}
-
-func (c Client) Check(ctx context.Context, call provider.Call) error {
-	if _, bad := wrap.Check(ctx, call, c.program()); bad != nil {
-		return &Failure{*bad}
-	}
-	info, err := os.Stat(c.Folder)
-	if err != nil || !info.IsDir() {
-		return ErrInput
-	}
-	return nil
+	return wrap.Program{Name: "jdupes", Manifest: c.Manifest, Args: args, Env: map[string]string{"LC_ALL": "C"}, OutputLimit: 64 << 20}
 }
 
 func (c Client) run(ctx context.Context, call provider.Call, options ...string) (wrap.Ended, error) {
 	args := append([]string{"-q"}, options...)
-	args = append(args, "--", platform.FileArg(c.Folder))
+	args = append(args, c.Options...)
+	if c.Recursive {
+		args = append(args, "-r")
+	}
+	args = append(args, "--")
+	for _, folder := range c.Folders {
+		args = append(args, platform.FileArg(folder))
+	}
 	end, bad := wrap.Exec(ctx, call, c.program(args...))
 	if bad != nil {
 		return end, &Failure{*bad}
@@ -64,83 +68,146 @@ type Matches struct {
 	Bytes      int64
 }
 
-const empty = "No duplicates found.\n"
-
-func (c Client) Scan(ctx context.Context, call provider.Call) (Matches, error) {
-	options := []string{"-j"}
-	if call.Flags["recursive"] == "true" {
-		options = append(options, "-r")
-	}
-	end, err := c.run(ctx, call, options...)
-	if err != nil {
-		return Matches{}, err
-	}
-	if len(end.Stderr) > 0 {
-		return Matches{}, errResult
-	}
-	return decode(end.Stdout)
+type identity struct {
+	dev any
+	ino uint64
 }
 
-func decode(raw []byte) (Matches, error) {
-	m := Matches{Groups: [][]string{}}
-	if string(raw) == empty {
-		return m, nil
+func key(info os.FileInfo) identity {
+	s := info.Sys().(*syscall.Stat_t)
+	return identity{s.Dev, s.Ino}
+}
+
+// Keep raw path bytes until the presentation boundary.
+func DisplayPath(path string) string {
+	if !utf8.ValidString(path) || strings.HasPrefix(path, "base64:") {
+		return "base64:" + base64.StdEncoding.EncodeToString([]byte(path))
 	}
-	var doc struct {
-		ExitStatus *int
-		MatchSets  []struct {
-			FileSize *int64
-			FileList []struct{ FilePath string }
+	return path
+}
+
+func (c Client) read(ctx context.Context, call provider.Call, opts ...string) ([]byte, error) {
+	if c.Seed != nil {
+		dir, err := os.MkdirTemp("", "ncly-jdupes-")
+		if err != nil {
+			return nil, err
 		}
+		defer func() { _ = os.RemoveAll(dir) }()
+		path := dir + "/cache"
+		if err := os.WriteFile(path, c.Seed, 0o600); err != nil {
+			return nil, err
+		}
+		opts = append(opts, "-y", path)
 	}
-	if !utf8.Valid(raw) || json.Unmarshal(raw, &doc) != nil || doc.ExitStatus == nil || *doc.ExitStatus != 0 || doc.MatchSets == nil {
-		return Matches{}, errResult
+	end, err := c.run(ctx, call, opts...)
+	if err != nil {
+		return nil, err
+	}
+	// See intake.toml for -qu0 and hash database diagnostics.
+	diag := string(end.Stderr)
+	if c.Seed != nil {
+		diag = strings.TrimPrefix(diag, "notice: hashdb is experimental. Report issues to jody@jodybruchon.com\n")
+	}
+	if diag == "No unique files found.\n" && len(end.Stdout) == 0 && opts[0] == "-u" {
+		return nil, nil
+	}
+	if diag != "" {
+		return nil, errResult
+	}
+	if string(end.Stdout) == "No duplicates found.\n" {
+		return nil, nil
+	}
+	body, ok := bytes.CutSuffix(end.Stdout, []byte{0, '\n'})
+	if !ok || len(body) == 0 {
+		return nil, errResult
+	}
+	return body, nil
+}
+
+func (c Client) Scan(ctx context.Context, call provider.Call) (Matches, error) {
+	m := Matches{Groups: [][]string{}}
+	opts := []string{"-0"}
+	split := call.Path == "jdupes split"
+	if split {
+		opts = append(opts, "-H")
+	}
+	body, err := c.read(ctx, call, opts...)
+	if err != nil || body == nil {
+		return m, err
 	}
 	seen := map[string]bool{}
-	for _, set := range doc.MatchSets {
-		n := len(set.FileList) - 1
-		if n < 1 || set.FileSize == nil || *set.FileSize <= 0 || *set.FileSize > (math.MaxInt64-m.Bytes)/int64(n) {
-			return Matches{}, errResult
+	// A final unmatched file can leave a trailing group separator.
+	body = bytes.TrimSuffix(body, []byte{0})
+	for _, raw := range strings.Split(string(body), "\x00\x00") {
+		names := strings.Split(raw, "\x00")
+		if len(names) < 2 {
+			return m, errResult
 		}
-		group := []string{}
-		for _, file := range set.FileList {
-			path := file.FilePath
-			if path == "" || seen[path] || strings.ContainsRune(path, 0) {
-				return Matches{}, errResult
+		byFile := map[identity][]string{}
+		var size int64
+		var distinct []string
+		for _, path := range names {
+			if c.Files[path] == nil && c.Files["./"+path] != nil {
+				path = "./" + path
+			}
+			info, ok := c.Files[path]
+			if !ok || seen[path] || size != 0 && info.Size() != size {
+				return m, errResult
 			}
 			seen[path] = true
-			group = append(group, path)
+			size = info.Size()
+			id := key(info)
+			if len(byFile[id]) == 0 {
+				distinct = append(distinct, path)
+			}
+			byFile[id] = append(byFile[id], path)
 		}
-		m.Groups = append(m.Groups, group)
-		m.Duplicates += n
-		m.Bytes += int64(n) * *set.FileSize
+		if split {
+			for _, first := range distinct {
+				if err := m.add(byFile[key(c.Files[first])], size); err != nil {
+					return m, err
+				}
+			}
+		} else if err := m.add(distinct, size); err != nil {
+			return m, err
+		}
 	}
 	return m, nil
 }
 
+func (m *Matches) add(paths []string, size int64) error {
+	n := len(paths) - 1
+	if n < 1 {
+		return nil
+	}
+	if size <= 0 || size > (math.MaxInt64-m.Bytes)/int64(n) {
+		return errResult
+	}
+	m.Groups = append(m.Groups, paths)
+	m.Duplicates += n
+	m.Bytes += int64(n) * size
+	return nil
+}
+
 func (c Client) Unique(ctx context.Context, call provider.Call) ([]string, error) {
-	end, err := c.run(ctx, call, "-u", "-0")
-	if err != nil {
-		return nil, err
+	body, err := c.read(ctx, call, "-u", "-0")
+	paths := []string{}
+	if err != nil || body == nil {
+		return paths, err
 	}
-	// See intake.toml, the -qu0 experiments.
-	if string(end.Stderr) == "No unique files found.\n" && len(end.Stdout) == 0 {
-		return []string{}, nil
-	}
-	if len(end.Stderr) > 0 {
-		return nil, errResult
-	}
-	if string(end.Stdout) == empty {
-		return []string{}, nil
-	}
-	body, ok := bytes.CutSuffix(end.Stdout, []byte{0, '\n'})
-	if !ok || !utf8.Valid(body) {
-		return nil, errResult
-	}
-	paths := strings.Split(string(body), "\x00")
-	for _, path := range paths {
-		if path == "" {
+	seen := map[identity]bool{}
+	for _, path := range strings.Split(string(body), "\x00") {
+		if c.Files[path] == nil && c.Files["./"+path] != nil {
+			path = "./" + path
+		}
+		info, ok := c.Files[path]
+		if !ok {
 			return nil, errResult
+		}
+		id := key(info)
+		if !seen[id] {
+			paths = append(paths, DisplayPath(path))
+			seen[id] = true
 		}
 	}
 	return paths, nil

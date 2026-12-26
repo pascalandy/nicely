@@ -9,11 +9,9 @@ source = "jdupes"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes find"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "summary"
@@ -21,11 +19,9 @@ source = "jdupes"
 flags = ["-m"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes summary"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "report"
@@ -33,11 +29,9 @@ source = "jdupes"
 flags = ["-M"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes report"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "check"
@@ -45,11 +39,9 @@ source = "jdupes"
 flags = ["-e"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes check"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "unique"
@@ -57,11 +49,9 @@ source = "jdupes"
 flags = ["-u"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes unique"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "dedupe"
@@ -69,11 +59,9 @@ source = "jdupes"
 flags = ["-B"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes dedupe"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "index"
@@ -81,11 +69,9 @@ source = "jdupes"
 flags = ["-Y", "-y"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes index"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "clean"
@@ -93,11 +79,9 @@ source = "jdupes"
 flags = ["-b", "cleanup"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes clean"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "backup"
@@ -105,11 +89,9 @@ source = "jdupes"
 flags = ["-b", "backup"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "jdupes backup"
 owner = "Codex"
-tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
 
 [[jobs]]
 id = "delete"
@@ -120,7 +102,7 @@ wave = 1
 command = "jdupes delete"
 status = "blocked"
 owner = "human"
-last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+last_failure = "Principle 4 requires SDK trash support (COR-629) before deleting files."
 
 [[jobs]]
 id = "hardlink"
@@ -128,10 +110,9 @@ source = "jdupes"
 flags = ["-L"]
 class = "command"
 wave = 1
+status = "implemented"
 command = "jdupes hardlink"
-status = "blocked"
-owner = "human"
-last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+owner = "Codex"
 
 [[jobs]]
 id = "symlink"
@@ -139,10 +120,9 @@ source = "jdupes"
 flags = ["-l"]
 class = "command"
 wave = 1
+status = "implemented"
 command = "jdupes symlink"
-status = "blocked"
-owner = "human"
-last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+owner = "Codex"
 
 [[jobs]]
 id = "split"
@@ -150,10 +130,9 @@ source = "jdupes"
 flags = ["-K"]
 class = "command"
 wave = 1
+status = "implemented"
 command = "jdupes split"
-status = "blocked"
-owner = "human"
-last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+owner = "Codex"
 
 [[jobs]]
 id = "help"

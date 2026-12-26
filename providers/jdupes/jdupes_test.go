@@ -61,8 +61,8 @@ func TestMissing(t *testing.T) {
 	for path := range Provider.Handlers {
 		call := invocation(t, strings.TrimPrefix(path, "jdupes "), dir)
 		switch path {
-		case "jdupes index", "jdupes dedupe", "jdupes clean", "jdupes backup":
-			if path != "jdupes dedupe" {
+		case "jdupes index", "jdupes dedupe", "jdupes clean", "jdupes backup", "jdupes split", "jdupes symlink", "jdupes hardlink":
+			if path == "jdupes index" || path == "jdupes clean" || path == "jdupes backup" {
 				call.Args = append(call.Args, filepath.Join(t.TempDir(), "out"))
 			}
 			if path == "jdupes clean" || path == "jdupes backup" {
@@ -80,6 +80,7 @@ func TestMissing(t *testing.T) {
 func TestRefusal(t *testing.T) {
 	fake(t, "exit 1")
 	dir := t.TempDir()
+	file(t, dir+"/file", "x")
 	output := filepath.Join(t.TempDir(), "existing")
 	if err := os.WriteFile(output, []byte("keep"), 0o600); err != nil {
 		t.Fatal(err)
@@ -102,8 +103,12 @@ func TestMalformed(t *testing.T) {
 }
 
 func TestReport(t *testing.T) {
-	fake(t, `echo '{"exitStatus":0,"matchSets":[{"fileSize":5,"fileList":[{"filePath":"a"},{"filePath":"b"},{"filePath":"c"}]}]}'`)
-	call := invocation(t, "report", t.TempDir())
+	t.Chdir(t.TempDir())
+	for _, name := range []string{"a", "b", "c"} {
+		file(t, name, "hello")
+	}
+	fake(t, `printf './a\0./b\0./c\0\n'`)
+	call := invocation(t, "report", ".")
 	var buf bytes.Buffer
 	call.Stdout = &buf
 	out := handle(t.Context(), call)
@@ -127,6 +132,7 @@ func TestCancellation(t *testing.T) {
 
 func TestDatabasePublication(t *testing.T) {
 	dir := t.TempDir()
+	file(t, dir+"/file", "x")
 	out := t.TempDir() + "/index.db"
 	call := invocation(t, "index", dir, out)
 	// Simulate a truncated record despite a zero exit.

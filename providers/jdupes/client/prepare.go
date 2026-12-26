@@ -1,0 +1,112 @@
+package client
+
+import (
+	"context"
+	"os"
+	"strconv"
+	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
+	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/wrap"
+	"golang.org/x/sys/unix"
+)
+
+func (c *Client) Check(ctx context.Context, call provider.Call) error {
+	if _, bad := wrap.Check(ctx, call, c.program()); bad != nil {
+		return &Failure{*bad}
+	}
+	c.Recursive = call.Flags["recursive"] == "true"
+	c.Files = map[string]os.FileInfo{}
+	if len(c.Folders) == 0 {
+		return ErrInput
+	}
+	if size := call.Flags["min-size"]; size != "" {
+		n, err := strconv.ParseInt(size, 10, 64)
+		if err != nil || n <= 0 {
+			return ErrInput
+		}
+		c.Options = append(c.Options, "-X", "size+=:"+strconv.FormatInt(n, 10))
+	}
+	if ext := call.Flags["extension"]; ext != "" {
+		if strings.ContainsAny(ext, "./:\r\n") {
+			return ErrInput
+		}
+		c.Options = append(c.Options, "-X", "onlyext:"+ext)
+	}
+	if call.Flags["one-file-system"] == "true" {
+		c.Options = append(c.Options, "-1")
+	}
+	for i, folder := range c.Folders {
+		if folder == "" {
+			return ErrInput
+		}
+		folder = strings.TrimRight(folder, "/")
+		if folder == "" {
+			folder = "/"
+		}
+		c.Folders[i] = folder
+		info, err := os.Stat(folder)
+		if err != nil || !info.IsDir() {
+			return ErrInput
+		}
+		if err = c.collect(ctx, platform.FileArg(folder)); err != nil {
+			return err
+		}
+	}
+	if db := call.Flags["database"]; db != "" {
+		data, err := c.load(db)
+		if err != nil {
+			return err
+		}
+		c.Seed = data
+	}
+	return nil
+}
+
+func (c Client) collect(ctx context.Context, dir string) error {
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	if unix.Access(dir, unix.R_OK|unix.X_OK) != nil {
+		return ErrAccess
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return ErrAccess
+	}
+	for _, entry := range entries {
+		path := strings.TrimRight(dir, "/") + "/" + entry.Name()
+		if entry.IsDir() && c.Recursive {
+			if err := c.collect(ctx, path); err != nil {
+				return err
+			}
+		} else if entry.Type().IsRegular() {
+			info, err := entry.Info()
+			if err != nil {
+				return ErrAccess
+			}
+			if info.Mode().IsRegular() && info.Size() > 0 {
+				if unix.Access(path, unix.R_OK) != nil {
+					return ErrAccess
+				}
+				c.Files[path] = info
+			}
+		}
+	}
+	return nil
+}
+
+func (c Client) load(path string) ([]byte, error) {
+	if platform.CheckRegularInput(path) != nil {
+		return nil, ErrInput
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, ErrInput
+	}
+	if _, err = c.entries(data, false); err != nil {
+		return nil, ErrInput
+	}
+	return data, nil
+}

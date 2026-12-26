@@ -11,14 +11,14 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"golang.org/x/sys/unix"
 )
 
 type Database struct {
 	Client
 	Input  string
 	Output platform.FileOutput
-	Backup bool
-	seed   []byte
+	Backup *platform.FileOutput
 }
 
 var (
@@ -26,68 +26,133 @@ var (
 	record = regexp.MustCompile(`^2,(?:[0-9a-f]{16},){5}(.+)$`)
 )
 
-// Accept only full hashes for direct children of this scan folder.
-// Cleanup consults paths stored in the database, so check them before launch.
-func (d Database) entries(data []byte) (int, error) {
+// Stale entries may name missing children. Reject traversal before cleanup.
+func (c Client) validEntry(path string) bool {
+	for _, folder := range c.Folders {
+		prefix := strings.TrimRight(platform.FileArg(folder), "/") + "/"
+		name, ok := strings.CutPrefix(path, prefix)
+		if !ok || !filepath.IsLocal(name) || strings.ContainsAny(name, "\x00\r") {
+			continue
+		}
+		if filepath.Clean(name) != name || name == "." {
+			continue
+		}
+		if !c.Recursive && strings.Contains(name, "/") {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+func (c Client) entries(data []byte, complete bool) (int, error) {
 	lines := strings.Split(string(data), "\n")
 	if len(lines) < 3 || !header.MatchString(lines[0]) || lines[len(lines)-1] != "" {
 		return 0, errResult
 	}
 	seen := map[string]bool{}
-	prefix := strings.TrimRight(platform.FileArg(d.Folder), "/") + "/"
 	for _, line := range lines[1 : len(lines)-1] {
 		fields := record.FindStringSubmatch(line)
-		if fields == nil || !strings.HasPrefix(fields[1], prefix) {
+		if fields == nil {
 			return 0, errResult
 		}
-		name := fields[1][len(prefix):]
-		if name == "" || name == "." || name == ".." || strings.ContainsAny(name, "/\x00\r") || seen[name] {
+		path := fields[1]
+		// jdupes can strip one leading ./ from the first record.
+		if !c.validEntry(path) && !filepath.IsAbs(path) {
+			path = "./" + path
+		}
+		if !c.validEntry(path) || seen[path] {
 			return 0, errResult
 		}
-		seen[name] = true
+		if complete && c.Files[path] == nil {
+			return 0, errResult
+		}
+		seen[path] = true
+	}
+	if complete && len(seen) != len(c.Files) {
+		return 0, errResult
 	}
 	return len(seen), nil
 }
 
-func (d *Database) Prepare() error {
-	dir, _ := filepath.Split(d.Output.Path)
+// Resolve each parent through the filesystem, preserving symlink/.. semantics.
+func (c Client) outside(path string) bool {
+	dir, _ := filepath.Split(path)
 	if dir == "" {
 		dir = "."
 	}
-	if platform.CheckDistinctPaths(d.Folder, dir) != nil {
-		return ErrInput
+	current, err := os.Stat(dir)
+	if err != nil || !current.IsDir() || unix.Access(dir, unix.W_OK|unix.X_OK) != nil {
+		return false
+	}
+	for {
+		for _, folder := range c.Folders {
+			root, err := os.Stat(folder)
+			if err != nil || os.SameFile(root, current) {
+				return false
+			}
+		}
+		dir += "/.."
+		parent, err := os.Stat(dir)
+		if err != nil {
+			return false
+		}
+		if os.SameFile(parent, current) {
+			return true
+		}
+		current = parent
+	}
+}
+
+func (d *Database) Prepare() error {
+	if len(d.Files) == 0 {
+		return ErrEmpty
+	}
+	for path := range d.Files {
+		if strings.ContainsAny(path, "\r\n") {
+			return ErrName
+		}
 	}
 	if d.Input != "" {
-		if platform.CheckRegularInput(d.Input) != nil || platform.CheckDistinctPaths(d.Input, d.Output.Path) != nil {
-			return ErrInput
-		}
-		data, err := os.ReadFile(d.Input)
+		data, err := d.load(d.Input)
 		if err != nil {
-			return ErrInput
+			return err
 		}
-		if _, err = d.entries(data); err != nil {
-			return ErrInput
-		}
-		d.seed = data
+		d.Seed = data
 	}
-	return d.Output.Check()
+	outputs := []string{d.Output.Path}
+	if d.Backup != nil {
+		if platform.CheckDistinctPaths(d.Output.Path, d.Backup.Path) != nil {
+			return ErrInput
+		}
+		outputs = append(outputs, d.Backup.Path)
+	}
+	for _, out := range outputs {
+		if !d.outside(out) || platform.CheckDistinctPaths(d.Input, out) != nil {
+			return ErrInput
+		}
+		if existing, err := os.Stat(out); err == nil {
+			for _, info := range d.Files {
+				if os.SameFile(info, existing) {
+					return ErrInput
+				}
+			}
+		}
+	}
+	return nil
 }
 
 func (d Database) Publish(ctx context.Context, call provider.Call) (int, error) {
 	count := 0
 	produce := func(path string) error {
-		active := path
-		if d.Backup {
-			active = path + ".active"
-		}
-		args := []string{"-Y", "-y", active}
-		if d.seed != nil {
-			if err := os.WriteFile(active, d.seed, 0o600); err != nil {
+		args := []string{"-Y", "-y", path}
+		if d.Seed != nil {
+			if err := os.WriteFile(path, d.Seed, 0o600); err != nil {
 				return err
 			}
 			args = append(args, "-b", "cleanup")
-			if d.Backup {
-				args = append(args, "-b", "backup="+path)
+			if d.Backup != nil {
+				args = append(args, "-b", "backup="+path+".prior")
 			}
 		}
 		end, err := d.run(ctx, call, args...)
@@ -107,10 +172,18 @@ func (d Database) Publish(ctx context.Context, call provider.Call) (int, error) 
 		if err != nil {
 			return err
 		}
-		if d.Backup && !bytes.Equal(data, d.seed) {
-			return errResult
+		count, err = d.entries(data, true)
+		if err != nil || d.Backup == nil {
+			return err
 		}
-		count, err = d.entries(data)
+		// Save the exact original even if jdupes did not rewrite an unchanged cache.
+		_, err = d.Backup.Publish(func(path string) error { return os.WriteFile(path, d.Seed, 0o600) }, func(r io.Reader) error {
+			copy, err := io.ReadAll(r)
+			if err != nil || !bytes.Equal(copy, d.Seed) {
+				return errResult
+			}
+			return nil
+		})
 		return err
 	}
 	_, err := d.Output.Publish(produce, verify)
