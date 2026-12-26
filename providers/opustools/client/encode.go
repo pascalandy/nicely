@@ -6,7 +6,6 @@ import (
 	"io"
 	"slices"
 	"strconv"
-	"strings"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -30,7 +29,7 @@ type Encoded struct {
 // Pictures counts the pictures in the tags.
 func (l Link) Pictures() (count int) {
 	for _, c := range l.Comments {
-		if strings.HasPrefix(strings.ToUpper(c), "METADATA_BLOCK_PICTURE=") {
+		if isPicture(c) {
 			count++
 		}
 	}

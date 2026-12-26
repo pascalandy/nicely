@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/binary"
 	"errors"
 	"os"
@@ -151,6 +152,29 @@ func TestHideTags(t *testing.T) {
 	list, err := parseStreams(text, hidden)
 	if err != nil || len(list) != 1 || list[0].Channels != 1 || len(list[0].Comments) != 4 || list[0].Comments[1] != tag || list[0].Comments[2] != "a=b" {
 		t.Errorf("%+v %v", list, err)
+	}
+}
+
+func TestPictureText(t *testing.T) {
+	block := func(media, description, data string, colors uint32) string {
+		b := binary.BigEndian.AppendUint32(nil, 3)
+		for _, s := range []string{media, description} {
+			b = append(binary.BigEndian.AppendUint32(b, uint32(len(s))), s...)
+		}
+		for _, n := range []uint32{300, 200, 24, colors, uint32(len(data))} {
+			b = binary.BigEndian.AppendUint32(b, n)
+		}
+		return "metadata_block_picture=" + base64.StdEncoding.EncodeToString(append(b, data...))
+	}
+	for tag, want := range map[string]string{
+		block("image/png", "one\n\ttwo", "12345", 0): "metadata_block_picture=3|image/png|one\n\ttwo|300x200x24|<5 bytes of image data>",
+		block("image/gif", "", "123", 16):            "metadata_block_picture=3|image/gif||300x200x24/16|<3 bytes of image data>",
+		block("-->", "x", "http://x", 0):             "metadata_block_picture=3|-->|x|300x200x24|http://x",
+		"METADATA_BLOCK_PICTURE=AAAA":                "", "METADATA_BLOCK_PICTURE=?": "", "title=x": "",
+	} {
+		if got, ok := pictureText(tag); ok != (want != "") || ok && got != want {
+			t.Errorf("%q: %q %v", tag, got, ok)
+		}
 	}
 }
 

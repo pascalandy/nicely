@@ -102,18 +102,12 @@ func round(value float64, places int) float64 {
 	return math.Round(value*scale) / scale
 }
 
-// messages gives an empty list, not null, and bounds each text.
-func messages(list []string) []string {
-	clipped := []string{}
-	for _, text := range list {
-		clipped = append(clipped, i18n.Clip(text))
-	}
-	return clipped
-}
+// messages gives an empty list, not null.
+func messages(list []string) []string { return append([]string{}, list...) }
 
 func printMessages(call provider.Call, list []string) {
 	for _, text := range list {
-		provider.PrintLine(call, i18n.Clip(text))
+		provider.PrintLine(call, text)
 	}
 }
 

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"strings"
+	"unicode"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -107,7 +108,12 @@ func mapStderr(input string, stderr []byte) error {
 // notes gives the other messages, such as speakers that the program cannot place. A line without a known start continues the one before it.
 func notes(stderr []byte) (list []string) {
 	for line := range strings.Lines(string(stderr)) {
-		line = strings.TrimSpace(line)
+		line = strings.TrimSpace(strings.Map(func(r rune) rune {
+			if unicode.IsControl(r) {
+				return ' '
+			}
+			return r
+		}, line))
 		switch {
 		case line == "", strings.HasPrefix(line, "Skipping chunk of type "):
 		case len(list) == 0, strings.HasPrefix(strings.ToUpper(line), "WARNING: "), strings.HasPrefix(line, "Notice: "):

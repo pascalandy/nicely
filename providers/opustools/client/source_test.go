@@ -52,6 +52,9 @@ func sized(file string, order binary.AppendByteOrder, more int) string {
 	return file[:4] + string(order.AppendUint32(nil, uint32(len(file)-8+more))) + file[8:]
 }
 
+// factsLast puts the COMM chunk, of 26 bytes with its header, after the sound.
+func factsLast(file string) string { return file[:12] + file[38:] + file[12:38] }
+
 func flacInfo(frames uint64) string {
 	return be("\x00\x00\x00\x22", "\x10\x00\x10\x00\x00\x00\x00\x00\x00\x00", uint64(48000)<<44|1<<41|15<<36|frames, "0123456789abcdef")
 }
@@ -89,6 +92,8 @@ func TestSources(t *testing.T) {
 		"little-endian aiff": {aiffFile(10, 16, "sowt", sound), false, nil, 10},
 		"compressed aiff":    {aiffFile(10, 16, "ulaw", sound), false, errUnsupported, 0},
 		"aiff of 24 bits":    {aiffFile(6, 24, "", sound), false, errUnsupported, 0},
+		"aiff, facts last":   {factsLast(aiffFile(10, 16, "", sound)), false, nil, 10},
+		"cut facts at end":   {factsLast(aiffFile(10, 16, "", sound))[:70], false, errDamaged, 0},
 		"cut aiff":           {aiffFile(11, 16, "", sound), false, errCut, 0},
 		"long sound chunk":   {strings.Replace(aiffFile(10, 16, "", sound), "SSND\x00\x00\x00\x1c", "SSND\x00\x00\x10\x1c", 1), false, errCut, 0},
 		"shorter aiff":       {aiffFile(10, 16, "", sound)[:60], false, errCut, 0},

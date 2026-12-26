@@ -122,6 +122,9 @@ func hideTags(path, text string) (string, []string, error) {
 	at := 0
 	for _, l := range links {
 		for _, tag := range l.Comments {
+			if text, ok := pictureText(tag); ok {
+				tag = text
+			}
 			line := "\t" + tag + "\n"
 			found := strings.Index(text[at:], line)
 			if found < 0 {
@@ -173,6 +176,13 @@ func parseStreams(text string, hidden []string) ([]Stream, error) {
 	}
 }
 
+func (s *Stream) add(tag string) {
+	s.Comments = append(s.Comments, tag)
+	if isPicture(tag) {
+		s.Pictures++
+	}
+}
+
 // tags reads the lines before the facts. A line without a tab continues the tag before it, as in the words of a song.
 func (s *Stream) tags(text string, hidden []string) {
 	head, tags, _ := strings.Cut(text, "User comments section follows...\n")
@@ -188,13 +198,10 @@ func (s *Stream) tags(text string, hidden []string) {
 		case strings.HasPrefix(line, "WARNING: "):
 		case strings.HasPrefix(tag, "\x00"):
 			if n, err := strconv.Atoi(tag[1:]); err == nil && n < len(hidden) {
-				s.Comments = append(s.Comments, hidden[n])
+				s.add(hidden[n])
 			}
 		case found:
-			s.Comments = append(s.Comments, tag)
-			if strings.HasPrefix(tag, "METADATA_BLOCK_PICTURE=") {
-				s.Pictures++
-			}
+			s.add(tag)
 		case len(s.Comments) > 0:
 			s.Comments[len(s.Comments)-1] += "\n" + line
 		}

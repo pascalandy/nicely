@@ -245,8 +245,12 @@ func readAIFF(r *io.SectionReader, compressed bool) (Source, error) {
 	if err != nil {
 		return Source{}, err
 	}
+	need := 18
+	if compressed {
+		need = 22
+	}
 	c := make([]byte, 22)
-	if n, _ := r.ReadAt(c, common.at); common.size < 18 || n < len(c) || compressed && common.size < 22 {
+	if n, _ := r.ReadAt(c[:need], common.at); common.size < int64(need) || n < need {
 		return Source{}, errDamaged
 	}
 	word := func(at int) int { return int(binary.BigEndian.Uint16(c[at:])) }
