@@ -88,30 +88,14 @@ func fail(call provider.Call, err error) contract.Outcome {
 	return provider.Fail(call, refusal.Code, "gpsbabel.error."+id, hint, data)
 }
 
-// confirm runs do, and asks once for each output that exists. With --force, do gets every path that it asks for.
-func confirm(ctx context.Context, call provider.Call, do func(allowed []string) error) *contract.Outcome {
-	var allowed []string
-	for {
-		err := do(allowed)
-		if err == nil {
-			return nil
+// consent asks once for each output that exists. With --force, no question is needed.
+func consent(ctx context.Context, call provider.Call) client.Consent {
+	return client.Consent{Force: call.Flags["force"] == "true", Ask: func(path string) error {
+		if yes, denied := provider.ConfirmOverwrite(ctx, call, path); !yes {
+			return &client.OutcomeError{Outcome: denied}
 		}
-		var refusal *client.Refusal
-		if !errors.As(err, &refusal) || refusal.Code != contract.ConfirmationRequired || slices.Contains(allowed, refusal.Path) {
-			out := fail(call, err)
-			return &out
-		}
-		if call.Flags["force"] != "true" {
-			if dryRun(call) {
-				out := fail(call, err)
-				return &out
-			}
-			if yes, denied := provider.ConfirmOverwrite(ctx, call, refusal.Path); !yes {
-				return &denied
-			}
-		}
-		allowed = append(allowed, refusal.Path)
-	}
+		return nil
+	}}
 }
 
 func dryRun(call provider.Call) bool { return call.Flags["dry-run"] == "true" }

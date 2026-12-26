@@ -21,6 +21,8 @@ type Point struct {
 // Counts says what a private GPX copy holds.
 type Counts struct {
 	Waypoints, Routes, RoutePoints, Tracks, TrackPoints int
+	// Altitudes counts the points with an altitude other than 0, because some formats give 0 for none.
+	Altitudes, Times int
 	// The bounds have a meaning only with a point.
 	South, North, West, East float64
 	Points                   []Point
@@ -106,6 +108,12 @@ func (c *Counts) add(tag string, e element, keep int) error {
 			return failed(err)
 		}
 		p.Altitude = &ele
+		if ele != 0 {
+			c.Altitudes++
+		}
+	}
+	if e.Time != "" {
+		c.Times++
 	}
 	if c.Total() == 0 {
 		c.South, c.North, c.West, c.East = lat, lat, lon, lon

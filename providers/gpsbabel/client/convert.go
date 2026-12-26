@@ -23,13 +23,15 @@ type Request struct {
 	Data                       string
 	Steps                      []string
 	ShortNames, AllowLoss, Dry bool
-	Allowed                    []string
+	Consent                    Consent
 }
 
 // Result reports the data before and after the filters, and the files that hold it.
 type Result struct {
 	Read, Written Counts
 	Lost          int
+	// LostAltitudes and LostTimes count the points whose altitude or time the output does not hold.
+	LostAltitudes, LostTimes int
 	// Verified means that gpsbabel read the output again. It cannot read some formats.
 	Verified        bool
 	Format          string
@@ -130,6 +132,11 @@ func (c Client) read(ctx context.Context, w *work, r Request, keep int) (reading
 		if err != nil {
 			return in, err
 		}
+		if s.Name == "shape" {
+			if err := checkShape(input); err != nil {
+				return in, err
+			}
+		}
 		sides = append(sides, s)
 		in.args = append(in.args, "-i", s.spec, "-f", platform.FileArg(input))
 	}
@@ -137,7 +144,10 @@ func (c Client) read(ctx context.Context, w *work, r Request, keep int) (reading
 	in.args = append(in.args, drop...)
 	path := strings.Join(r.Inputs, ", ")
 	args := slices.Concat(flags, in.args, []string{"-o", "gpx,gpxver=1.1", "-F", w.path("read.gpx")})
-	if err := c.run(ctx, w, CodeInvalidInput, path, args...); err != nil {
+	w.limit = readLimit(r.Inputs)
+	err = c.run(ctx, w, CodeInvalidInput, path, args...)
+	w.limit = 0
+	if err != nil {
 		return in, err
 	}
 	if in.counts, err = readGPX(w.path("read.gpx"), keep); err != nil {
@@ -159,6 +169,7 @@ func (c Client) Convert(ctx context.Context, r Request) (Result, error) {
 	if _, err := c.ready(ctx); err != nil {
 		return res, err
 	}
+	t := newTarget(r.Output, r.Consent, r.Dry)
 	w, err := newWork()
 	if err != nil {
 		return res, err
@@ -216,16 +227,14 @@ func (c Client) Convert(ctx context.Context, r Request) (Result, error) {
 			inputs = append(inputs, style)
 		}
 	}
-	replaced, err := check(files, inputs, r.Allowed)
-	if err != nil {
+	if res.Replaces, err = t.check(files, inputs); err != nil {
 		return res, err
 	}
-	res.Replaces = int64(replaced)
 	for _, f := range files {
 		res.Outputs = append(res.Outputs, f.to)
 	}
 	if !r.Dry {
-		res.Bytes, err = publish(files, r.Allowed)
+		res.Bytes, err = t.publish(files)
 	}
 	return res, err
 }

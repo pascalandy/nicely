@@ -52,6 +52,20 @@ read = "the listing after the shape, ozi, and text calls"
 
 [[facts]]
 kind = "sourced"
+statement = "Gap exit-lies: gpsbabel loops without an end on some texts that are not in the named CSV format, crashes on a cut .shp file, and drops names in silence when a .dbf file declares fewer records. The provider bounds the first reading of the inputs to 30 seconds and one second more for each 200 kB, compares the sizes in a shapefile with its content, and blames the input for a crash during that reading"
+source = "isolated gpsbabel 1.10.0 experiments"
+revision = "gpsbabel 1.10.0"
+read = "gpsbabel -i csv on a GPX file, and -i shape on shapefiles with one changed size"
+
+[[facts]]
+kind = "sourced"
+statement = "Some formats hold no altitude or no time, such as GeoJSON, geo, csv, and Garmin POI, and gpsbabel says nothing. The provider reads the output again and counts the altitudes and times that are gone. An altitude of 0 counts as none, because some readers give 0 for none"
+source = "isolated gpsbabel 1.10.0 experiments"
+revision = "gpsbabel 1.10.0"
+read = "a round trip of 12 waypoints and 12 track points through each format"
+
+[[facts]]
+kind = "sourced"
 statement = "A tagged photo is a new file with one more .jpg extension. gpsbabel needs an EXIF header, and matches the photo time with the time of a point within 10 seconds, or the name of a point"
 source = "sources/gpsbabel-manual.txt and sources/gpsbabel-experiments.txt"
 revision = "1.10.0"

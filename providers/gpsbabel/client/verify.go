@@ -16,7 +16,7 @@ var ending = map[string]string{"html": "</html>", "vcard": "END:VCARD"}
 
 // verify reads the output again and counts its points. gpsbabel exits 0 when a format cannot hold a point.
 func (c Client) verify(ctx context.Context, w *work, r Request, out side, flags []string, files []file, res *Result) error {
-	want, found := res.Written.Total(), 0
+	want, found, back := res.Written.Total(), 0, Counts{}
 	switch {
 	case out.style, out.split, len(out.Reads) == 0:
 		// Only the rights of the format tell what it holds.
@@ -36,14 +36,16 @@ func (c Client) verify(ctx context.Context, w *work, r Request, out side, flags 
 			if out.Name == "shape" && filepath.Ext(f.from) != ".shp" {
 				continue
 			}
-			messages, back := w.messages, w.path(fmt.Sprintf("back-%d.gpx", i))
-			again, err := c.reread(ctx, w, back, 0, slices.Concat(flags, []string{"-i", out.spec, "-f", f.from})...)
+			messages, path := w.messages, w.path(fmt.Sprintf("back-%d.gpx", i))
+			again, err := c.reread(ctx, w, path, 0, slices.Concat(flags, []string{"-i", out.spec, "-f", f.from})...)
 			if err != nil {
 				return err
 			}
 			w.messages = messages
 			found += again.Total()
+			back.Altitudes, back.Times = back.Altitudes+again.Altitudes, back.Times+again.Times
 		}
+		res.LostAltitudes, res.LostTimes = max(0, res.Written.Altitudes-back.Altitudes), max(0, res.Written.Times-back.Times)
 	}
 	if found == 0 {
 		return &Refusal{Code: CodeOutputRefused, Path: r.Output, Err: errors.New("the format " + out.Name + " holds none of this data")}

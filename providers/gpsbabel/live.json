@@ -28,7 +28,10 @@
     "move.style": "REVTQ1JJUFRJT04gcHJvYmUKRVhURU5TSU9OIHR4dApGSUVMRF9ERUxJTUlURVIgQ09NTUEKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCk9GSUVMRCBQQVRIX0NPVVJTRSwiIiwiJS4wZiIKT0ZJRUxEIFBBVEhfU1BFRUQsIiIsIiUuMmYiCg==",
     "in.style": "REVTQ1JJUFRJT04gaW4KRklFTERfREVMSU1JVEVSIFBJUEUKUkVDT1JEX0RFTElNSVRFUiBORVdMSU5FCklGSUVMRCBTSE9SVE5BTUUsIiIsIiVzIgpJRklFTEQgTEFUX0RFQ0lNQUwsIiIsIiVmIgpJRklFTEQgTE9OX0RFQ0lNQUwsIiIsIiVmIgo=",
     "own.txt": "aG9tZXw0NS41fC03My42Cndvcmt8NDUuNnwtNzMuNwo=",
-    "log.nmea": "JEdQUk1DLDEwMDAwMCxBLDQ1MDAuMDAwLE4sMDczMDAuMDAwLFcsNS4wLDAuMCwwMTA1MjQsLCowQwokR1BSTUMsMTAwMTAwLEEsNDUwMS4wMDAsTiwwNzMwMC4wMDAsVyw1LjAsMC4wLDAxMDUyNCwsKjBDCiRHUFJNQywxMDAyMDAsQSw0NTAyLjAwMCxOLDA3MzAwLjAwMCxXLDUuMCwwLjAsMDEwNTI0LCwqMEMK"
+    "log.nmea": "JEdQUk1DLDEwMDAwMCxBLDQ1MDAuMDAwLE4sMDczMDAuMDAwLFcsNS4wLDAuMCwwMTA1MjQsLCowQwokR1BSTUMsMTAwMTAwLEEsNDUwMS4wMDAsTiwwNzMwMC4wMDAsVyw1LjAsMC4wLDAxMDUyNCwsKjBDCiRHUFJNQywxMDAyMDAsQSw0NTAyLjAwMCxOLDA3MzAwLjAwMCxXLDUuMCwwLjAsMDEwNTI0LCwqMEMK",
+    "u.csv": "bGF0LGxvbixkYXRlLHRpbWUKNDUsLTczLDIwMjQvMDUvMDEsMTA6MDA6MDAK",
+    "num.gpx": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdweCB2ZXJzaW9uPSIxLjEiIGNyZWF0b3I9Im5pY2VseSIgeG1sbnM9Imh0dHA6Ly93d3cudG9wb2dyYWZpeC5jb20vR1BYLzEvMSI+PHRyaz48bmFtZT5adWx1PC9uYW1lPjxkZXNjPmFhPC9kZXNjPjxudW1iZXI+MjwvbnVtYmVyPjx0cmtzZWc+PHRya3B0IGxhdD0iNDUuMDAwMCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMVQxMDowMDowMFo8L3RpbWU+PC90cmtwdD48dHJrcHQgbGF0PSI0NS4wMDEwIiBsb249Ii03My4wMDAwIj48dGltZT4yMDI0LTA1LTAxVDEwOjAxOjAwWjwvdGltZT48L3Rya3B0Pjx0cmtwdCBsYXQ9IjQ1LjAwMjAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDFUMTA6MDI6MDBaPC90aW1lPjwvdHJrcHQ+PC90cmtzZWc+PC90cms+PHRyaz48bmFtZT5BbHBoYTwvbmFtZT48ZGVzYz5iYjwvZGVzYz48bnVtYmVyPjE8L251bWJlcj48dHJrc2VnPjx0cmtwdCBsYXQ9IjQ1LjAwMzAiIGxvbj0iLTczLjAwMDAiPjx0aW1lPjIwMjQtMDUtMDJUMTA6MDM6MDBaPC90aW1lPjwvdHJrcHQ+PHRya3B0IGxhdD0iNDUuMDA0MCIgbG9uPSItNzMuMDAwMCI+PHRpbWU+MjAyNC0wNS0wMlQxMDowNDowMFo8L3RpbWU+PC90cmtwdD48L3Rya3NlZz48L3Ryaz48L2dweD4K",
+    "cut.jpg": "/9j/4QBIRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZADAAIAAAAUAAAALAAAAAAyMDI0OjA1OjAxIDEwOjAyOjAzAP/gABBKRklGAAEBAQBIAEgAAP/bAEMA///////////////////////////////////////////////////////////////////////////////////////AAAsIAAEAAQEBEQD/xAAUAAEAAAAAAAAAAAAAAAAAAAAJ/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwBU3w=="
   },
   "Cases": [
     {
@@ -145,22 +148,49 @@
           "ID": "input-option",
           "Args": [
             "convert",
-            "w.gpx",
-            "o.csv",
-            "--to",
-            "csv",
+            "u.csv",
+            "o.txt",
+            "--from",
+            "unicsv",
             "--input-option",
-            "snlen=3",
+            "utc=2",
+            "--to-style",
+            "time.style",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "waypoints": 4
+              "waypoints": 1
             },
             "Files": {
-              "o.csv": {
+              "o.txt": {
                 "Exists": true,
-                "Prefix": "34352e30303030302c202d37332e30303030302c206364656c7461"
+                "Prefix": "323032342d30352d30315430383a30303a30305a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert-waypoints",
+          "ID": "lost-details",
+          "Args": [
+            "convert",
+            "w.gpx",
+            "o.geojson",
+            "--to",
+            "geojson",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lost_points": 0,
+              "lost_altitudes": 4,
+              "lost_times": 4
+            },
+            "Files": {
+              "o.geojson": {
+                "Exists": true,
+                "Prefix": "7b"
               }
             }
           }
@@ -539,16 +569,20 @@
             },
             "Files": {
               "o1": {
-                "Exists": true
+                "Exists": true,
+                "Prefix": "64656c746120"
               },
               "o2": {
-                "Exists": true
+                "Exists": true,
+                "Prefix": "616c70686120"
               },
               "o3": {
-                "Exists": true
+                "Exists": true,
+                "Prefix": "6361726f6c20"
               },
               "o4": {
-                "Exists": true
+                "Exists": true,
+                "Prefix": "627261766f20"
               }
             }
           }
@@ -2004,15 +2038,18 @@
           "ID": "track-segment",
           "Args": [
             "filter",
-            "two.gpx",
+            "notime.gpx",
             "o.gpx",
             "--step",
             "track,segment",
+            "--step",
+            "track,seg2trk",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "track_points": 5
+              "track_points": 3,
+              "tracks": 2
             },
             "Files": {
               "o.gpx": {
@@ -2377,7 +2414,7 @@
           "ID": "sort-trknum",
           "Args": [
             "filter",
-            "two.gpx",
+            "num.gpx",
             "o.txt",
             "--step",
             "sort,trknum",
@@ -2392,7 +2429,7 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30315431303a30303a30305a0a"
+                "Prefix": "323032342d30352d30325431303a30333a30305a0a"
               }
             }
           }
@@ -3097,9 +3134,11 @@
           "Args": [
             "filter",
             "t.gpx",
-            "o.gpx",
+            "o.csv",
             "--step",
             "resample,average=2",
+            "--to",
+            "csv",
             "--json"
           ],
           "Expected": {
@@ -3107,9 +3146,9 @@
               "track_points": 6
             },
             "Files": {
-              "o.gpx": {
+              "o.csv": {
                 "Exists": true,
-                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+                "Prefix": "34352e30303032352c202d37332e30303032352c"
               }
             }
           }
@@ -3512,12 +3551,58 @@
             "r.gpx",
             "o.gpx",
             "--step",
-            "simplify,error=10m,crosstrack",
+            "simplify,error=900m,crosstrack",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 2
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-crosstrack-measure",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=700m,crosstrack",
             "--json"
           ],
           "Expected": {
             "Fields": {
               "route_points": 4
+            },
+            "Files": {
+              "o.gpx": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c2076657273696f6e3d22312e3022"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-simplify",
+          "ID": "simplify-length-measure",
+          "Args": [
+            "filter",
+            "r.gpx",
+            "o.gpx",
+            "--step",
+            "simplify,error=700m,length",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "route_points": 2
             },
             "Files": {
               "o.gpx": {
@@ -4001,6 +4086,21 @@
                 "Exists": false
               }
             }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "tag-photo-cut",
+          "Args": [
+            "tag-photo",
+            "cut.jpg",
+            "t.gpx",
+            "o.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPSBABEL_INVALID_INPUT"
           }
         }
       ]

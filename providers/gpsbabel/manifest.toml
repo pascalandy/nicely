@@ -102,7 +102,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -119,6 +119,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }
@@ -126,7 +128,7 @@ bytes_written = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -143,6 +145,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }
@@ -179,7 +183,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -196,6 +200,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }
@@ -203,7 +209,7 @@ bytes_written = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -220,6 +226,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }
@@ -257,7 +265,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "bytes_written"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "bytes_written"]
 
 [commands.result.schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -274,6 +282,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }
@@ -281,7 +291,7 @@ bytes_written = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
+required = ["inputs", "outputs", "format", "read_waypoints", "read_routes", "read_route_points", "read_tracks", "read_track_points", "waypoints", "routes", "route_points", "tracks", "track_points", "lost_points", "lost_altitudes", "lost_times", "verified", "messages", "message_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 inputs = { type = "array", items = { type = "string" } }
@@ -298,6 +308,8 @@ route_points = { type = "integer", minimum = 0 }
 tracks = { type = "integer", minimum = 0 }
 track_points = { type = "integer", minimum = 0 }
 lost_points = { type = "integer", minimum = 0 }
+lost_altitudes = { type = "integer", minimum = 0 }
+lost_times = { type = "integer", minimum = 0 }
 verified = { type = "boolean" }
 messages = { type = "array", items = { type = "string" } }
 message_count = { type = "integer", minimum = 0 }

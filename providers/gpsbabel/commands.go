@@ -33,16 +33,12 @@ func handleConvert(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	c := newClient(call)
 	c.Input = r.Inputs[0]
-	var res client.Result
-	if out := confirm(ctx, call, func(allowed []string) error {
-		var err error
-		r.Allowed = allowed
-		res, err = c.Convert(ctx, r)
-		return err
-	}); out != nil {
-		return *out
+	r.Consent = consent(ctx, call)
+	res, err := c.Convert(ctx, r)
+	if err != nil {
+		return fail(call, err)
 	}
-	data := fields{"inputs": r.Inputs, "outputs": res.Outputs, "format": res.Format, "lost_points": res.Lost, "verified": res.Verified, "messages": res.Messages, "message_count": len(res.Messages)}
+	data := fields{"inputs": r.Inputs, "outputs": res.Outputs, "format": res.Format, "lost_points": res.Lost, "lost_altitudes": res.LostAltitudes, "lost_times": res.LostTimes, "verified": res.Verified, "messages": res.Messages, "message_count": len(res.Messages)}
 	counts(data, "read_", res.Read)
 	counts(data, "", res.Written)
 	names := make([]string, 0, len(res.Outputs))
@@ -55,6 +51,9 @@ func handleConvert(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	if res.Lost > 0 {
 		provider.PrintLine(call, call.Printer.T("gpsbabel.text.lost", text))
+	}
+	if res.LostAltitudes+res.LostTimes > 0 {
+		provider.PrintLine(call, call.Printer.T("gpsbabel.text.details", fields{"Altitudes": res.LostAltitudes, "Times": res.LostTimes}))
 	}
 	return finish(call, "convert", text, data, len(res.Outputs), res.Replaces, res.Bytes)
 }
@@ -98,28 +97,21 @@ func handleTagPhoto(ctx context.Context, call provider.Call) contract.Outcome {
 	if r.Frame, err = integer(call, "frame", 10, 0, 86400); err != nil {
 		return fail(call, err)
 	}
-	return position(ctx, call, "photo", fields{"photo": r.Photo, "data": r.Data}, r.Photo, r.Output, func(allowed []string) (client.Place, error) {
-		r.Allowed = allowed
-		return newClient(call).TagPhoto(ctx, r)
-	})
+	r.Consent = consent(ctx, call)
+	res, err := newClient(call).TagPhoto(ctx, r)
+	return position(call, "photo", fields{"photo": r.Photo, "data": r.Data}, r.Photo, r.Output, res, err)
 }
 
 func handleLastPosition(ctx context.Context, call provider.Call) contract.Outcome {
 	input, output := arg(call, 0), arg(call, 1)
-	return position(ctx, call, "last", fields{"input": input}, input, output, func(allowed []string) (client.Place, error) {
-		return newClient(call).LastPosition(ctx, input, output, dryRun(call), allowed)
-	})
+	res, err := newClient(call).LastPosition(ctx, input, output, dryRun(call), consent(ctx, call))
+	return position(call, "last", fields{"input": input}, input, output, res, err)
 }
 
 // position answers for a command that writes one file about one place.
-func position(ctx context.Context, call provider.Call, id string, data fields, input, output string, do func([]string) (client.Place, error)) contract.Outcome {
-	var res client.Place
-	if out := confirm(ctx, call, func(allowed []string) error {
-		var err error
-		res, err = do(allowed)
-		return err
-	}); out != nil {
-		return *out
+func position(call provider.Call, id string, data fields, input, output string, res client.Place, err error) contract.Outcome {
+	if err != nil {
+		return fail(call, err)
 	}
 	data["output"], data["latitude"], data["longitude"], data["points_read"] = output, res.Latitude, res.Longitude, res.Points
 	text := place(res.Point, fields{"Input": provider.Display(input), "Output": provider.Display(output)})

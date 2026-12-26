@@ -25,7 +25,7 @@ type PhotoRequest struct {
 	Name, Offset              string
 	Frame                     int64
 	Dry                       bool
-	Allowed                   []string
+	Consent                   Consent
 }
 
 // Place is one position, with the files of the call.
@@ -65,6 +65,7 @@ func (c Client) TagPhoto(ctx context.Context, r PhotoRequest) (Place, error) {
 	if err != nil {
 		return res, &Refusal{Code: CodeInvalidInput, Path: r.Photo, Err: err}
 	}
+	t := newTarget(r.Output, r.Consent, r.Dry)
 	w, err := newWork()
 	if err != nil {
 		return res, err
@@ -107,40 +108,80 @@ func (c Client) TagPhoto(ctx context.Context, r PhotoRequest) (Place, error) {
 		return res, failed(errors.New("the tagged photo has no position"))
 	}
 	res.Point, res.Points = back.Points[0], in.counts.Total()
-	return res, res.save([]file{{w.path("photo.jpg"), r.Output}}, []string{r.Photo, r.Data}, r.Allowed, r.Dry)
+	return res, res.save(t, []file{{w.path("photo.jpg"), r.Output}}, []string{r.Photo, r.Data})
 }
 
-// scan gives the picture data of a JPEG file, from the start of its first scan to its end.
+// scan gives the picture data of a JPEG file, from the start of its first scan to the end of the file.
+// It walks over each segment, so an end mark inside a thumbnail does not count.
 func scan(data []byte) ([]byte, error) {
 	bad := errors.New("the file is no complete JPEG photo")
-	if !bytes.HasPrefix(data, []byte{0xff, 0xd8}) || !bytes.Contains(data, []byte{0xff, 0xd9}) {
+	if !bytes.HasPrefix(data, []byte{0xff, 0xd8}) {
 		return nil, bad
 	}
-	for at := 2; at+4 <= len(data) && data[at] == 0xff; {
-		if data[at+1] == 0xda {
-			return data[at:], nil
+	first, frame, table := 0, false, false
+	for at := 2; at+4 <= len(data) || at+2 == len(data); {
+		mark := data[at+1]
+		switch {
+		case data[at] != 0xff:
+			return nil, bad
+		case mark == 0xff:
+			at++
+			continue
+		case mark == 0xd9:
+			if first == 0 {
+				return nil, bad
+			}
+			return data[first:], nil
+		case at+4 > len(data):
+			return nil, bad
 		}
-		at += 2 + int(binary.BigEndian.Uint16(data[at+2:]))
+		size := int(binary.BigEndian.Uint16(data[at+2:]))
+		if size < 2 || at+2+size > len(data) {
+			return nil, bad
+		}
+		table = table || mark == 0xdb
+		// SOF0 to SOF15, without DHT, JPG and DAC.
+		frame = frame || mark >= 0xc0 && mark <= 0xcf && mark != 0xc4 && mark != 0xc8 && mark != 0xcc
+		start := at
+		at += 2 + size
+		if mark != 0xda {
+			continue
+		}
+		if !frame || !table {
+			return nil, bad
+		}
+		if first == 0 {
+			first = start
+		}
+		// The coded picture runs to the next mark. 0 follows a plain byte 255, and D0 to D7 are restarts.
+		for at+1 < len(data) && (data[at] != 0xff || data[at+1] == 0 || data[at+1] >= 0xd0 && data[at+1] <= 0xd7) {
+			at++
+		}
 	}
 	return nil, bad
 }
 
-func (p *Place) save(files []file, inputs, allowed []string, dry bool) error {
-	replaced, err := check(files, inputs, allowed)
-	p.Replaces = int64(replaced)
-	if err == nil && !dry {
-		p.Bytes, err = publish(files, allowed)
+func (p *Place) save(t *target, files []file, inputs []string) (err error) {
+	if p.Replaces, err = t.check(files, inputs); err == nil && !t.dry {
+		p.Bytes, err = t.publish(files)
 	}
 	return err
 }
 
 // LastPosition feeds a log of NMEA sentences to the realtime mode, which writes a KML file of the last position.
-func (c Client) LastPosition(ctx context.Context, input, output string, dry bool, allowed []string) (Place, error) {
+func (c Client) LastPosition(ctx context.Context, input, output string, dry bool, consent Consent) (Place, error) {
 	var res Place
 	program, err := c.ready(ctx)
 	if err != nil {
 		return res, err
 	}
+	if err := checkInput("input", input); err != nil {
+		return res, err
+	}
+	if info, err := os.Stat(input); err != nil || info.Size() > maxLog {
+		return res, usage("input", "the log is larger than 1 MB. Cut it to its last part")
+	}
+	t := newTarget(output, consent, dry)
 	w, err := newWork()
 	if err != nil {
 		return res, err
@@ -149,9 +190,6 @@ func (c Client) LastPosition(ctx context.Context, input, output string, dry bool
 	in, err := c.read(ctx, w, Request{Inputs: []string{input}, From: "nmea"}, 0)
 	if err != nil {
 		return res, err
-	}
-	if info, err := os.Stat(input); err != nil || info.Size() > maxLog {
-		return res, usage("input", "the log is larger than 1 MB. Cut it to its last part")
 	}
 	exit, err := c.feed(ctx, w, program, input, "-T", "-i", "nmea", "-f", "-", "-o", "kml", "-F", w.path("last.kml"))
 	if err != nil {
@@ -166,7 +204,7 @@ func (c Client) LastPosition(ctx context.Context, input, output string, dry bool
 		return res, err
 	}
 	res.Points = in.counts.Total()
-	return res, res.save([]file{{w.path("last.kml"), output}}, []string{input}, allowed, dry)
+	return res, res.save(t, []file{{w.path("last.kml"), output}}, []string{input})
 }
 
 // lastPlace reads the first placemark, which realtime mode keeps for the last position.

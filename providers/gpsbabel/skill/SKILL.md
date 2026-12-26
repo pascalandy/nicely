@@ -30,8 +30,10 @@ This provider works on files. It does not talk to a GPS receiver. When the data 
 ## Read the answer
 
 - `GPSBABEL_POINTS_LOST` means that the output format cannot hold all the data. Tell the user what is lost before you accept it
+- `lost_altitudes` and `lost_times` count the points whose altitude or time the output does not hold, as in GeoJSON. Choose GPX, KML, or unicsv to keep them. They stay 0 when `verified` is false
 - `verified` is false for an output that gpsbabel cannot read again, such as HTML. Look at such a file
 - `messages` holds the notes of gpsbabel. Read them when `message_count` is over zero
+- A text file that was cut between two lines looks complete. Compare the number of points with what the user expects
 - A text file in the wrong format can give invented coordinates. Compare the bounds of `show` with the place that the user expects
 - All times are in UTC. A split by day follows UTC days, and a photo without an offset counts as UTC
 - One output can be several files, such as a shapefile. `outputs` lists them all

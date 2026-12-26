@@ -140,6 +140,10 @@ other = "Wrote {{.Waypoints}} waypoint(s), {{.RoutePoints}} route point(s), and 
 description = "Text for a person lost"
 other = "The format {{.Format}} leaves out {{.Lost}} of these points."
 
+["gpsbabel.text.details"]
+description = "Human output when the output format holds no altitude or no time for some points"
+other = "The output lacks the altitude of {{.Altitudes}} point(s) and the time of {{.Times}} point(s)."
+
 ["gpsbabel.text.show"]
 description = "Text for a person show"
 other = "{{.Input}} holds {{.Waypoints}} waypoint(s), {{.Routes}} route(s) with {{.RoutePoints}} point(s), and {{.Tracks}} track(s) with {{.TrackPoints}} point(s)."

@@ -1,6 +1,7 @@
 package gpsbabel
 
 import (
+	"encoding/binary"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -94,7 +95,32 @@ func read(t *testing.T, path string) string {
 	return string(data)
 }
 
-const photo = "\xff\xd8\xff\xe1\x00\x04ab\xff\xda\x00\x02picture\xff\xd9"
+// photo has an end mark inside its first segment, as a thumbnail has.
+const (
+	photoHead = "\xff\xd8\xff\xe1\x00\x06ab\xff\xd9\xff\xdb\x00\x04qt\xff\xc0\x00\x04sf"
+	photo     = photoHead + "\xff\xda\x00\x02pic\xff\x00\xff\xd0ture\xff\xd9"
+)
+
+// shp makes a shapefile of some records of 20 bytes, whose header declares some bytes more.
+func shp(records, more int) string {
+	data := make([]byte, 100)
+	binary.BigEndian.PutUint32(data, 9994)
+	binary.BigEndian.PutUint32(data[24:], uint32((100+28*records+more)/2))
+	for i := range records {
+		data = binary.BigEndian.AppendUint32(data, uint32(i+1))
+		data = append(binary.BigEndian.AppendUint32(data, 10), make([]byte, 20)...)
+	}
+	return string(data)
+}
+
+// dbf makes a table that declares some records of 5 bytes, and holds some.
+func dbf(declared, held int) string {
+	data := make([]byte, 33+5*held)
+	binary.LittleEndian.PutUint32(data[4:], uint32(declared))
+	binary.LittleEndian.PutUint16(data[8:], 33)
+	binary.LittleEndian.PutUint16(data[10:], 5)
+	return string(data)
+}
 
 // folder makes the inputs of the tests, and works in their folder.
 func folder(t *testing.T) string {
@@ -104,7 +130,10 @@ func folder(t *testing.T) string {
 	t.Setenv("TMPDIR", t.TempDir())
 	for name, content := range map[string]string{
 		"w.gpx": gpx(points), "t.gpx": gpx(track), "empty.gpx": gpx(""), "bad.gpx": "FAIL", "zero.gpx": gpx(`<wpt lat="0" lon="0"/>`), "kept.gpx": "kept",
-		"square.txt": "1 1\n1 2\n2 2\n1 1\n", "open.txt": "1 1\n1 2\n2 2\n", "p.jpg": photo, "cut.jpg": photo[:9], "log.nmea": gpx(track), "a.style": "style",
+		"square.txt": "1 1\n1 2\n2 2\n1 1\n", "open.txt": "1 1\n1 2\n2 2\n", "p.jpg": photo, "cut.jpg": photo[:len(photo)-2], "short.jpg": photo[:9], "sizes.jpg": strings.Replace(photo, "\x00\x06ab", "\x00\x12ab", 1),
+		"no-table.jpg": strings.Replace(photo, "\xff\xdb", "\xff\xe2", 1), "no-frame.jpg": strings.Replace(photo, "\xff\xc0", "\xff\xc4", 1),
+		"good.shp": shp(2, 0), "good.dbf": dbf(2, 2), "cut.shp": shp(2, 0)[:120], "long.shp": shp(2, 4), "few.shp": shp(2, 0), "few.dbf": dbf(1, 2), "half.shp": shp(2, 0), "half.dbf": dbf(2, 1),
+		"big.nmea": strings.Repeat("x", 1_000_001), "log.nmea": gpx(track), "a.style": "style",
 	} {
 		write(t, name, content)
 	}
