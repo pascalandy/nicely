@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -72,6 +73,9 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	p := wrap.Program{Name: "khal", Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "COLUMNS": "1000000", "TZ": "UTC"}}
 	var r Result
 	op := strings.TrimPrefix(call.Path, "khal ")
+	if _, problem := wrap.Check(ctx, call, p); problem != nil {
+		return r, problem
+	}
 	var files map[string]previous
 	if op == "new" || op == "import" {
 		var err error
@@ -79,9 +83,6 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		if err != nil {
 			return r, invalid(call, "folder")
 		}
-	}
-	if _, problem := wrap.Check(ctx, call, p); problem != nil {
-		return r, problem
 	}
 	temp, err := os.MkdirTemp("", "khal-")
 	if err != nil {
@@ -102,7 +103,13 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	cfg := temp + "/config"
 	config := "[[local]]\npath = \"" + dir + "\"\n"
 	if op == "printcalendars" {
-		config, err = calendars(args[0], dir)
+		var names []string
+		config, names, r.Skipped, err = calendars(args[0], dir)
+		r.Text = strings.Join(names, "\n")
+		r.Count = len(names)
+		if err == nil && len(names) == 0 {
+			return r, nil
+		}
 		if err != nil {
 			return r, invalid(call, "folder")
 		}
@@ -160,7 +167,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		return r, problem
 	}
 	if end.Exit != 0 {
-		if op == "printics" && (bytes.Contains(end.Stderr, []byte("ValueError")) || bytes.Contains(end.Stderr, []byte("Invalid")) || bytes.Contains(end.Stderr, []byte("KeyError"))) {
+		if op == "printics" && inputFailure(end.Stderr) {
 			return r, invalid(call, "damaged")
 		}
 		o := end.Failed()
@@ -182,18 +189,6 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	if !r.decode(op, end.Stdout) || op == "printics" && r.Count != previewCount {
 		o := end.Malformed()
 		return r, &o
-	}
-	if op == "printcalendars" {
-		names := strings.Split(r.Text, "\n")
-		if len(names) != strings.Count(config, "[[") {
-			return r, fail(call, contract.Runtime)
-		}
-		for _, name := range names {
-			if !strings.Contains(config, "[["+name+"]]") {
-				return r, fail(call, contract.Runtime)
-			}
-			config = strings.Replace(config, "[["+name+"]]", "", 1)
-		}
 	}
 	if op == "printics" {
 		r.Text = strings.Replace(r.Text, temp+"/preview.ics", args[0], 1)
@@ -223,19 +218,15 @@ func snapshot(src, dst string) bool {
 var heading = regexp.MustCompile(`^([0-9]+) events? found in [^\n]+(\n|$)`)
 
 func (r *Result) decode(op string, data []byte) bool {
-	r.Text = strings.TrimSpace(string(data))
+	if op != "printcalendars" {
+		r.Text = strings.TrimSpace(string(data))
+	}
 	switch op {
 	case "calendar":
 		r.Count = strings.Count(r.Text, "\n") + 1
 		return strings.HasPrefix(r.Text, "Mo Tu We Th Fr Sa Su") && r.Count >= 5
 	case "printcalendars":
-		for name := range strings.SplitSeq(r.Text, "\n") {
-			if !safeID.MatchString(name) {
-				return false
-			}
-			r.Count++
-		}
-		return r.Count > 0
+		return r.Text == strings.TrimSuffix(string(data), "\n")
 	case "printics":
 		parts := heading.FindStringSubmatch(r.Text)
 		if parts == nil {
@@ -267,27 +258,33 @@ func (r *Result) decode(op string, data []byte) bool {
 
 // Register one private, empty calendar for each named directory. Listing
 // calendars needs only their names, never the contents of their events.
-func calendars(root, dir string) (string, error) {
+func calendars(root, dir string) (string, []string, []string, error) {
 	entries, err := os.ReadDir(root)
 	if err != nil {
-		return "", err
+		return "", nil, nil, err
 	}
 	var config strings.Builder
+	var names []string
+	skipped := []string{}
 	for _, entry := range entries {
-		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") {
+		name := entry.Name()
+		if !entry.IsDir() || strings.HasPrefix(name, ".") {
 			continue
 		}
-		if !safeID.MatchString(entry.Name()) {
-			return "", os.ErrInvalid
+		// Section names and printcalendars output must each fit on one line.
+		if !utf8.ValidString(name) || strings.ContainsAny(name, "\r\n") {
+			skipped = append(skipped, name)
+			continue
 		}
-		path := dir + "/" + entry.Name()
+		path := dir + "/" + strconv.Itoa(len(names))
 		if err := os.Mkdir(path, 0o700); err != nil {
-			return "", err
+			return "", nil, nil, err
 		}
-		config.WriteString("[[" + entry.Name() + "]]\npath = \"" + path + "\"\n")
+		names = append(names, name)
+		config.WriteString("[[\"" + name + "\"]]\npath = \"" + path + "\"\n")
 	}
-	if config.Len() == 0 {
-		return "", os.ErrInvalid
+	if len(names)+len(skipped) == 0 {
+		return "", nil, nil, os.ErrInvalid
 	}
-	return config.String(), nil
+	return config.String(), names, skipped, nil
 }
