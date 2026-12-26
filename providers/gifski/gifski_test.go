@@ -117,6 +117,51 @@ func TestConvert(t *testing.T) {
 	}
 }
 
+// TestVideoName keeps FFmpeg from reading the start of a name as a protocol.
+func TestVideoName(t *testing.T) {
+	t.Chdir(t.TempDir())
+	tool(t, "echo \"$*\" > log\n"+save, moving(t, 4, 2, 0, 5))
+	probe(t, "echo \"$*\" > probed\n"+says(`"width":4,"height":2`))
+	for _, name := range []string{"12:30.mp4", "-a.mp4", "./b.mp4"} {
+		if v, _ := run(t, call(t, "convert", flags{"force": "true"}, put(t, name, []byte("video")), "out.gif")); v.Exit != 0 {
+			t.Fatalf("%s: got %+v", name, v)
+		}
+		want := " ./" + strings.TrimPrefix(name, "./") + "\n"
+		for _, log := range []string{"log", "probed"} {
+			if got, _ := os.ReadFile(log); !strings.HasSuffix(string(got), want) {
+				t.Errorf("%s: got %q", log, got)
+			}
+		}
+	}
+}
+
+// TestLostPart compares the duration of the GIF with the one of the video stream.
+func TestLostPart(t *testing.T) {
+	dir := t.TempDir()
+	in, out := put(t, filepath.Join(dir, "in.mp4"), []byte("video")), filepath.Join(dir, "out.gif")
+	for _, tc := range []struct {
+		stream, speed, fps string
+		exit               int
+	}{
+		{`"duration":"2.000000"`, "1", "20", 0},
+		{`"duration":"1.000000"`, "1", "20", 0},
+		{`"duration":"2.280000"`, "1", "20", 0},
+		{`"duration":"2.500000"`, "1", "20", 2},
+		{`"duration":"2.500000"`, "1", "2", 0},
+		{`"duration":"4.000000"`, "2", "20", 0},
+		{`"duration":"5.000000"`, "2", "20", 2},
+		{`"duration":"N/A"`, "1", "20", 0},
+		{`"tags":{"DURATION":"00:00:02.000000000"}`, "1", "20", 0},
+		{`"tags":{"DURATION":"00:01:02.000000000"}`, "1", "20", 2},
+	} {
+		tool(t, save, moving(t, 4, 2, 0, 100, 100))
+		probe(t, says(tc.stream))
+		if v, _ := run(t, call(t, "convert", flags{"fps": tc.fps, "fast-forward": tc.speed, "force": "true"}, in, out)); int(v.Exit) != tc.exit {
+			t.Errorf("%+v: got %+v", tc, v)
+		}
+	}
+}
+
 func TestDryRunAndText(t *testing.T) {
 	dir := t.TempDir()
 	in, out := put(t, filepath.Join(dir, "in.mp4"), []byte("video")), filepath.Join(dir, "out.gif")

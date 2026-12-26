@@ -6,7 +6,6 @@ import (
 	"errors"
 	"io"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -15,9 +14,26 @@ import (
 
 const pngSignature = "\x89PNG\r\n\x1a\n"
 
+// maxSide keeps the size of a frame within an int64.
+const maxSide = 1 << 20
+
 var errDamaged = errors.New("the file is damaged")
 
-func isY4M(path string) bool { return strings.EqualFold(filepath.Ext(path), ".y4m") }
+// starts reports whether a file starts with a text. gifski too chooses its reader by content, and not by name.
+func starts(path, text string) bool {
+	file, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = file.Close() }()
+	head := make([]byte, len(text))
+	_, err = io.ReadFull(file, head)
+	return err == nil && string(head) == text
+}
+
+func isY4M(path string) bool { return starts(path, "YUV4MPEG2") }
+
+func isGIF(path string) bool { return starts(path, "GIF8") }
 
 // scanPNG walks the chunks of a PNG. gifski then decodes the pixels and checks each checksum.
 func scanPNG(path string) (width, height int, code contract.Code) {
@@ -74,12 +90,9 @@ func (r Request) checkImages() (width, height int, err error) {
 	return width, height, nil
 }
 
-// checkVideo reads each frame header of a Y4M video, because gifski drops a cut end in silence.
-func (r Request) checkVideo() error {
+// checkY4M reads each frame header of a Y4M video, because gifski drops a cut end in silence.
+func (r Request) checkY4M() error {
 	path := r.Inputs[0]
-	if !isY4M(path) {
-		return nil
-	}
 	file, err := os.Open(path)
 	if err != nil {
 		return err
@@ -101,7 +114,7 @@ func scanY4M(in *bufio.Reader) error {
 		if err == io.EOF && len(line) == 0 && frames > 0 {
 			return nil
 		}
-		if err != nil || !strings.HasPrefix(string(line), "FRAME") {
+		if err != nil || string(line) != "FRAME\n" && !strings.HasPrefix(string(line), "FRAME ") {
 			return errDamaged
 		}
 		if err := skip(in, size); err != nil {
@@ -133,7 +146,7 @@ func frameSize(in *bufio.Reader) (int64, error) {
 			return 0, err
 		}
 	}
-	if w < 1 || h < 1 {
+	if w < 1 || h < 1 || w > maxSide || h > maxSide {
 		return 0, errDamaged
 	}
 	switch format {

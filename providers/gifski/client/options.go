@@ -12,6 +12,8 @@ const (
 	once    = -1
 )
 
+const defaultFPS = 20
+
 type limit struct {
 	name      string
 	low, high float64
@@ -42,14 +44,14 @@ func (l limit) read(value string) (float64, bool) {
 // settings holds what the GIF must show of the flags.
 type settings struct {
 	args          []string
-	fps           float64
+	fps, speed    float64
 	width, height int
 	repeat        int
 	color         []byte
 }
 
 func (r Request) settings() (settings, error) {
-	s := settings{fps: 20, repeat: forever}
+	s := settings{fps: defaultFPS, speed: 1, repeat: forever}
 	on := func(name string) bool { return r.Flags[name] == "true" }
 	for _, l := range limits {
 		value := r.Flags[l.name]
@@ -63,6 +65,8 @@ func (r Request) settings() (settings, error) {
 		switch l.name {
 		case "fps":
 			s.fps = n
+		case "fast-forward":
+			s.speed = n
 		case "width":
 			s.width = int(n)
 		case "height":
@@ -96,9 +100,12 @@ func (r Request) settings() (settings, error) {
 	}
 	if space := r.Flags["y4m-color-override"]; space != "" {
 		if !isY4M(r.Inputs[0]) {
-			return s, invalid("y4m", "--y4m-color-override applies only to a .y4m video")
+			return s, invalid("y4m", "--y4m-color-override applies only to a Y4M video")
 		}
 		s.args = append(s.args, "--y4m-color-override="+space)
+	}
+	if r.Video && s.fps != defaultFPS && isGIF(r.Inputs[0]) {
+		return s, invalid("gif", "--fps does not apply to a GIF, which keeps its own frames")
 	}
 	return s, nil
 }

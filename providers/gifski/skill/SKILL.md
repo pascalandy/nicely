@@ -5,7 +5,7 @@ description: Make an animated GIF of high quality from a local video, a screen r
 
 # gifski
 
-gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 or newer of `gifski` is required.
+gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 or newer of `gifski` is required. `convert` also needs `ffprobe`, which comes with FFmpeg.
 
 - Use `ncly gifski convert` to turn a video or a screen recording into a GIF
 - Use `ncly gifski animate` to turn 2 PNG images or more into a GIF. The images need one size. They are sorted by name unless you ask to keep your order
@@ -15,5 +15,8 @@ gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 
 - gifski never enlarges a frame, and it joins equal frames. So `frames` can be lower than the number of images, while `duration_ms` stays right
 - `fixed_color_used` is false when no palette holds the color that you asked for
 - For a GIF from a part of a video, trim the video first with another tool, such as `ncly ffmpeg`
-- `GIFSKI_VIDEO_INVALID` means that a part of the video is lost, or that gifski cannot read it. Some damage leaves no trace, so look at the GIF of an incomplete download
+- `GIFSKI_VIDEO_ROTATED` means that the video is stored on its side, as phones do. Encode it again with `ncly ffmpeg convert`, which turns the picture, then convert the new file
+- gifski ignores the shape of the pixels. When a video has pixels that are not square, give both `--width` and `--height`
+- A GIF as the input keeps its own frames, so `--fps` is refused. `--fast-forward` works
+- `GIFSKI_VIDEO_INVALID` means that a part of the video is lost, or that gifski cannot read it. Some damage leaves no trace, so check an incomplete download with `ncly ffmpeg verify`
 - The input never changes. An existing output needs `--force`

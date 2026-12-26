@@ -162,6 +162,34 @@ statement = "A gifski without video support reads a Y4M video and refuses each o
 kind = "inference"
 statement = "Bounded scope: --quiet selects messages, and --output is the output argument. No gap of prompt, self-update, create-repeats, no-finish-check, late-job, rate-limit, out-of-credit, or partial-batch applies to one local conversion."
 
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: gifski ignores the rotation that a phone stores in a video, so the GIF lies on its side with exit 0. ffprobe reports the rotation, and the provider refuses it."
+source = "sources/gifski-probe.txt"
+revision = "1.34.0"
+read = "the calls with turned.mp4"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: gifski can lose a part of a damaged video with exit 0 and no report. The provider compares the duration of the GIF with the one that ffprobe reads for the video stream."
+source = "sources/gifski-probe.txt"
+revision = "1.34.0"
+read = "the calls with hurt.webm"
+
+[[facts]]
+kind = "sourced"
+statement = "Names: FFmpeg reads the start of 12:30.mp4 or http:/x.mp4 as a protocol, and can open a connection. The provider puts ./ before a relative path."
+source = "sources/gifski-probe.txt"
+revision = "1.34.0"
+read = "the section A name that starts like a protocol"
+
+[[facts]]
+kind = "sourced"
+statement = "Content: gifski finds a Y4M video and a GIF by their first bytes, whatever the name. It keeps the frames of a GIF, so the rate has no effect."
+source = "sources/gifski-probe.txt"
+revision = "1.34.0"
+read = "the section Y4M and GIF by content, and their damage"
+
 [[experiments]]
 command = "gifski -q -o d.gif moving.png moving.png"
 result = "exit 0; a GIF with 1 frame, although the images hold 3 each"

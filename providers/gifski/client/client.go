@@ -74,26 +74,33 @@ func (r Request) checkPaths() error {
 	return err
 }
 
-// plan holds what the GIF must match. The width and height of the images are 0 for a video.
+// plan holds what the GIF must match. source holds the size of the images, or the facts of a video.
 type plan struct {
 	settings
-	imageWidth, imageHeight int
+	source video
 }
 
-func (r Request) prepare() (plan, error) {
-	var p plan
-	err := r.checkPaths()
-	if err != nil {
-		return p, err
+// read inspects the inputs. It runs after the start of the publication, so a late change of the output is seen.
+func (c Client) read(ctx context.Context, call provider.Call, r Request, p *plan) error {
+	var err error
+	switch {
+	case !r.Video:
+		p.source.width, p.source.height, err = r.checkImages()
+	case isY4M(r.Inputs[0]):
+		err = r.checkY4M()
+	case !isGIF(r.Inputs[0]):
+		p.source, err = c.inspect(ctx, call, r.Inputs[0])
 	}
-	if p.settings, err = r.settings(); err != nil {
-		return p, err
+	switch s := p.source; {
+	case err != nil:
+		return err
+	case s.rotated:
+		return &InputError{Code: CodeVideoRotated, Path: r.Inputs[0]}
+	case p.height == 0 && p.width > 0 && s.width > p.width && s.height*p.width < s.width,
+		p.width == 0 && p.height > 0 && s.height > p.height && s.width*p.height < s.height:
+		return invalid("small", "a picture of %d x %d has no pixel left at that size", s.width, s.height)
 	}
-	if r.Video {
-		return p, r.checkVideo()
-	}
-	p.imageWidth, p.imageHeight, err = r.checkImages()
-	return p, err
+	return nil
 }
 
 // Write makes one GIF. A dry run makes and checks the same GIF in a private temporary folder.
@@ -101,15 +108,29 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if _, problem := wrap.Check(ctx, call, c.program(nil)); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
-	p, err := r.prepare()
-	if err != nil {
+	if r.Video {
+		if _, problem := wrap.Check(ctx, call, c.probe()); problem != nil {
+			return Result{}, &WrapError{*problem}
+		}
+	}
+	if err := r.checkPaths(); err != nil {
+		return Result{}, err
+	}
+	var p plan
+	var err error
+	if p.settings, err = r.settings(); err != nil {
 		return Result{}, err
 	}
 	var res Result
 	if _, err := os.Lstat(r.Output); err == nil {
 		res.Replaces = true
 	}
-	produce := func(stage string) error { return c.run(ctx, call, r, p, stage) }
+	produce := func(stage string) error {
+		if err := c.read(ctx, call, r, &p); err != nil {
+			return err
+		}
+		return c.run(ctx, call, r, p, stage)
+	}
 	verify := func(file io.Reader) error {
 		var err error
 		if res.Facts, err = readGIF(file, p.color); err != nil {
@@ -138,6 +159,9 @@ func (c Client) run(ctx context.Context, call provider.Call, r Request, p plan, 
 	args := append([]string{"--quiet", "--output=" + stage}, p.args...)
 	args = append(args, "--")
 	for _, path := range r.Inputs {
+		if r.Video {
+			path = videoArg(path)
+		}
 		args = append(args, platform.FileArg(path))
 	}
 	ended, problem := wrap.Exec(ctx, call, c.program(args))
@@ -155,8 +179,12 @@ func (r Request) compare(f Facts, p plan) error {
 	case p.width > 0 && f.Width > p.width, p.height > 0 && f.Height > p.height:
 		return fmt.Errorf("the GIF measures %d x %d", f.Width, f.Height)
 	case r.Video:
+		// The last frame can end one step early. A larger gap means that a part of the video is lost.
+		if want := p.source.seconds / p.speed; want-float64(f.Centiseconds)/100 > 1/p.fps+0.25+want/50 {
+			return &InputError{Code: CodeVideoInvalid, Path: r.Inputs[0]}
+		}
 		return nil
-	case f.Width > p.imageWidth, f.Height > p.imageHeight:
+	case f.Width > p.source.width, f.Height > p.source.height:
 		return fmt.Errorf("the GIF measures %d x %d", f.Width, f.Height)
 	}
 	shown := len(r.Inputs)
