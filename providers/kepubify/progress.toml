@@ -1,0 +1,141 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "9335a8461e0518bf727f141c6c2f8d5335e88f7f795d924d1d044735a546d27c"
+
+[[jobs]]
+id = "convert"
+source = "kepubify"
+flags = []
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "smarten-punctuation"
+source = "kepubify"
+flags = ["--smarten-punctuation"]
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extra-css"
+source = "kepubify"
+flags = ["--css"]
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "hyphenation"
+source = "kepubify"
+flags = ["--hyphenate"]
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "replace-text"
+source = "kepubify"
+flags = ["--replace"]
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "reprocess-kepub"
+source = "kepubify"
+flags = ["--reprocess-kepub"]
+class = "command"
+wave = 1
+command = "kepubify convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "calibre-name"
+source = "kepubify"
+flags = ["--calibre"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-folder"
+source = "kepubify"
+flags = ["<folder>"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "update-folder"
+source = "kepubify"
+flags = ["--update"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "copy-other-files"
+source = "kepubify"
+flags = ["--copy"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "flatten-folder"
+source = "kepubify"
+flags = ["--no-preserve-dirs"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "include-kepub"
+source = "kepubify"
+flags = ["--include-kepub"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "inplace-name"
+source = "kepubify"
+flags = ["--inplace"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-version"
+source = "kepubify"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "kepubify"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "covergen"
+source = "covergen"
+flags = []
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "seriesmeta"
+source = "seriesmeta"
+flags = []
+status = "out-of-scope"
+reason = "deprecated"

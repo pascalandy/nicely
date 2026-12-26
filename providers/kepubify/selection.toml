@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3ba4b06445cedf5c58d77d8b7a7592f2e0133bc5b223123bf1e45e89f098bae7"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "smarten-punctuation", "extra-css", "hyphenation", "replace-text", "reprocess-kepub"]

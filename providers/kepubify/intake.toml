@@ -1,0 +1,118 @@
+# Intake record for kepubify 5.1.0.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: kepubify is one executable without subcommands. It reads EPUB books and writes Kobo EPUB books (KEPUB). It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/kepubify-help.txt"
+revision = "5.1.0"
+read = "the usage and the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: --smarten-punctuation, --css, --hyphenate, --no-hyphenate, --replace, and --reprocess-kepub change what the converted book holds. --css takes the text of the CSS, not a file. --css and --replace repeat. --hyphenate and --no-hyphenate exclude each other, so the provider has one flag with two values."
+source = "sources/kepubify-help.txt"
+revision = "5.1.0"
+read = "the conversion options"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: kepubify converts only when the output name ends in .kepub.epub, or in .kepub with --calibre. For any other name it copies the EPUB unchanged with exit 0. The provider always gives the tool a private name that ends in .kepub.epub, then publishes the result as .kepub.epub or .kepub."
+source = "sources/kepubify-output-experiments.txt and sources/kepubify-source.txt"
+revision = "5.1.0"
+read = "the calls on plain.epub, plain.kepub, and calibre.kepub, and the case Copying of main.go"
+
+[[facts]]
+kind = "sourced"
+statement = "Excluded as a duplicate: --calibre writes the same bytes and only accepts the name .kepub. The provider gives that file for an output named .kepub. The calls on a folder, --update, --copy, --no-preserve-dirs, --include-kepub, and --inplace repeat the same conversion or choose names."
+source = "sources/kepubify-output-experiments.txt and sources/kepubify-help.txt"
+revision = "5.1.0"
+read = "the call with --calibre, and the output options"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: without --reprocess-kepub, a book that is already a KEPUB is copied unchanged with exit 0, and every option is ignored. The provider reads the counts of the last line, and refuses that book."
+source = "sources/kepubify-experiments.txt"
+revision = "5.1.0"
+read = "the call on x/book.kepub.epub without --reprocess-kepub"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a book whose chapters are encrypted (DRM), a cut package document, and a file with a wrong checksum that is no chapter each convert with exit 0. The provider reads the whole input first and refuses them. Fonts hidden with the IDPF or the Adobe method are no DRM and pass."
+source = "sources/kepubify-output-experiments.txt"
+revision = "5.1.0"
+read = "the calls on drm.epub, badopf.epub, and badpic.epub"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a chapter that the manifest names and the book lacks is left out with exit 0. The input already lacks it, so the provider converts the rest and counts it in missing_documents."
+source = "sources/kepubify-output-experiments.txt"
+revision = "5.1.0"
+read = "the call on missing.epub"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: kepubify prints text only. The provider reads the line with the counts, and answers RUNTIME for any other shape."
+source = "sources/kepubify-source.txt"
+revision = "5.1.0"
+read = "the line total of main.go"
+
+[[facts]]
+kind = "sourced"
+statement = "Errors: kepubify starts each refusal of a damaged package with read source EPUB, and exits 1."
+source = "sources/kepubify-output-experiments.txt"
+revision = "5.1.0"
+read = "the calls on crc.epub, empty.epub, and noopf.epub"
+
+[[facts]]
+kind = "sourced"
+statement = "Damage by an option: --replace works on the markup, also inside tags, so a text with < breaks the chapter with exit 0. A CSS text with </style> ends the style element in an HTML reader, and kepubify itself then reads the rest as text of the book. An empty text to find is ignored. The provider refuses these three."
+source = "sources/kepubify-experiments.txt"
+revision = "5.1.0"
+read = "the calls on break.kepub.epub, replace2.kepub.epub, and r4.kepub.epub"
+
+[[facts]]
+kind = "sourced"
+statement = "What a conversion keeps: each file that is no chapter, package document, or NCX keeps its bytes. mimetype is written anew. Some files of Calibre, iBooks, macOS, and Windows are left out. A blank title page can be added in front, so that the first chapter gets a right layout."
+source = "sources/kepubify-source.txt and sources/kepubify-experiments.txt"
+revision = "5.1.0"
+read = "the copy of the unchanged files, transformFileFilter, and the names in x/book.kepub.epub"
+
+[[facts]]
+kind = "sourced"
+statement = "Styles: each --css text and each hyphenation rule is one style element with its own class in every chapter. A text with < or & stands in a CDATA section."
+source = "sources/kepubify-source.txt and sources/kepubify-experiments.txt"
+revision = "5.1.0"
+read = "appendStyle, and the calls with --css, --hyphenate, and --no-hyphenate"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the tuning flags --charset, --fullscreen-reading-fixes, --add-dummy-titlepage, --no-add-dummy-titlepage, --detect-cover, --preserve-attrs, and --verbose are not exposed. kepubify finds the charset and decides on the title page by itself."
+source = "sources/kepubify-help.txt"
+revision = "5.1.0"
+read = "the options"
+
+[[facts]]
+kind = "sourced"
+statement = "covergen and seriesmeta were separate programs of older releases. Version 5 no longer has them."
+source = "sources/kepubify-readme.txt"
+revision = "5.1.0"
+read = "line 11 of README.md"
+
+[[facts]]
+kind = "sourced"
+statement = "Homebrew has the formula kepubify 5.1.0. Arch Linux has it only in the AUR, as kepubify-bin 5.1.0-1, and doctor knows no AUR helper."
+source = "https://formulae.brew.sh/formula/kepubify and https://aur.archlinux.org/packages/kepubify-bin"
+revision = "5.1.0"
+read = "both package pages on 2026-12-25"
+
+[[facts]]
+kind = "inference"
+statement = "Budget: the provider refuses a book over 2 GiB, packed or unpacked, and a chapter or package document over 64 MiB, before it starts the tool."
+
+[[facts]]
+kind = "inference"
+statement = "The gaps prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply. The tool asks nothing, and one call writes one file."
+
+[[experiments]]
+command = "the commands of sources/kepubify-experiments.txt and sources/kepubify-output-experiments.txt"
+result = "each command stands there with its output, its exit, and what the book holds"

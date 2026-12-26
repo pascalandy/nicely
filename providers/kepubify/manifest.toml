@@ -1,0 +1,92 @@
+format_version = 1
+contract_version = 1
+domain = "kepubify"
+
+[programs.kepubify]
+version = "5.1.0"
+install = { brew = ["brew", "install", "kepubify"] }
+
+[[errors]]
+code = "KEPUBIFY_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "KEPUBIFY_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "KEPUBIFY_INPUT_ENCRYPTED"
+exit = 2
+
+[[errors]]
+code = "KEPUBIFY_INPUT_KEPUB"
+exit = 2
+
+[[commands]]
+path = "kepubify"
+summary = "kepubify.summary"
+
+[[commands]]
+path = "kepubify convert"
+summary = "kepubify.convert"
+examples = [
+  "ncly kepubify convert novel.epub novel.kepub.epub --dry-run",
+  "ncly kepubify convert novel.epub novel.kepub.epub --smarten-punctuation --hyphenation off",
+  "ncly kepubify convert novel.kepub.epub wide.kepub.epub --reprocess-kepub --css 'p { line-height: 1.4 }'",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["kepubify"] }
+args = [{ name = "input", required = true, summary = "kepubify.arg.input" }, { name = "output", required = true, summary = "kepubify.arg.output" }]
+flags = [
+  { name = "smarten-punctuation", summary = "kepubify.flag.smarten-punctuation" },
+  { name = "css", shorthand = "c", value = "text", variadic = true, summary = "kepubify.flag.css" },
+  { name = "hyphenation", value = "state", values = ["on", "off"], summary = "kepubify.flag.hyphenation" },
+  { name = "replace", shorthand = "r", value = "rule", variadic = true, summary = "kepubify.flag.replace" },
+  { name = "reprocess-kepub", summary = "kepubify.flag.reprocess-kepub" },
+  { name = "force", shorthand = "f", summary = "kepubify.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "output", "documents", "kobo_spans", "typographic_marks", "css_documents", "replacements", "missing_documents", "hyphenation_on", "hyphenation_off", "reprocessed", "title_page_added"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+output = { type = "string" }
+documents = { type = "integer", minimum = 1 }
+kobo_spans = { type = "integer", minimum = 0 }
+typographic_marks = { type = "integer", minimum = 0 }
+css_documents = { type = "integer", minimum = 0 }
+replacements = { type = "integer", minimum = 0 }
+missing_documents = { type = "integer", minimum = 0 }
+hyphenation_on = { type = "boolean" }
+hyphenation_off = { type = "boolean" }
+reprocessed = { type = "boolean" }
+title_page_added = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "documents", "kobo_spans", "typographic_marks", "css_documents", "replacements", "missing_documents", "hyphenation_on", "hyphenation_off", "reprocessed", "title_page_added"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+documents = { type = "integer", minimum = 1 }
+kobo_spans = { type = "integer", minimum = 0 }
+typographic_marks = { type = "integer", minimum = 0 }
+css_documents = { type = "integer", minimum = 0 }
+replacements = { type = "integer", minimum = 0 }
+missing_documents = { type = "integer", minimum = 0 }
+hyphenation_on = { type = "boolean" }
+hyphenation_off = { type = "boolean" }
+reprocessed = { type = "boolean" }
+title_page_added = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

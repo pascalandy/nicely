@@ -1,0 +1,768 @@
+{
+ "Fixtures": {
+  "book.epub": "UEsDBBQAAAAAAAAAIVBvYassFAAAABQAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi9lcHViK3ppcFBLAwQUAAAACAAAACFQHgvXyZkAAADdAAAAFgAAAE1FVEEtSU5GL2NvbnRhaW5lci54bWxVjsEOwiAQRH+l4Wpa9EoAExPPmvgFK90qEXYJUKN/L3qoeptk5s2M3j5i6O6Yi2cyYjOsxdZqx1TBE+Z/p2tZKkbMmRRD8UURRCyqOsUJaWQ3R6SqPjG1lAirM3OdfMDyld00h9AnqFcjDvvd8STfQMMHTpPoIo4e+vpMaASkFLyD2o5IxnMqDXM3uOCqLQlptfzpl8uufQFQSwMEFAAAAAgAAAAhUIqklrNHAQAAyAIAABEAAABPRUJQUy9jb250ZW50Lm9wZp2S3W6EIBCFX8WQ9KpZUXvRxqj7En0BAqM7KQKFcXXfvojr/qRX7R2cmfMxc0JzXEadncEHtKZlZV6wDIy0Cs3Qson6wwc7do0T8ksMkMVmE1p2InI15/M856hcn1s/8Koo3rl1PbvT3lbaZPB7ggMqMIQ9gm8ZKtY1I5BQgsTGrJW8Yd3kdUIqyUHDGI2Bl3nJo0vJ+k7KUG2wyZt6qcuGP5VTNyFp6D5nmxlLEFLLpq1VLcwwxcU6MKlyuzd8ny9OKgz2EKhrkGBMj8qSZScPfcusgXw50ahZNoJCcaCLg5YJ5zRKQTEHnsqvcU3GHxHVjqDZ/g9hxHlnxOPOcN468IQQrh1/nCuEHTpeXqoi0EVDntRHEMFCfFUfvQ7l7o3H3Jnh2YRjzJavMl8TvuUaHBrYONEcUQkRQ+a/xSp5rw5+/ZjdD1BLAwQUAAAACAAAACFQYUK9H68AAADfAAAADwAAAE9FQlBTL29uZS54aHRtbCWOMQ+CMBCF/8rZxYnWxkVMKYO6igOLI9oTmkBL6Gnx31tkuVxevvfyqXIeevjgFKx3BZN8xwDd0xvr2oK96ZUdWKnV5lyd6vvtAh0NvVbLhVR0oWAd0XgUIsbI4577qRUyz3MxLwxLKDZGK7LUo66VWB8l1vjhzTchUlcOUya1GnXdIUw2GYENwKI1yCDLoHEGLG0DPJt+4JzDFWeCgI6SLkKHE3IlxjS9joq/6Q9QSwMEFAAAAAgAAAAhUP1GZhSYAAAAtAAAAA8AAABPRUJQUy90d28ueGh0bWwljkEOgjAURK9Su7df4kbMpyzQtSaycYm00CbQNqVaPJLn8GIW2UwmkzeZwXIeB/KSftLWFDRjO0qkaa3Qpi/oM3TbAy05bk6Xqr5fz0SFceC4KElFMxVUheCOADFGFvfM+h6yPM9hXhiaUNkIjkGHQfIaYTUIa/yw4s3R8ZtsrRHE63SEtKpxQXpGqqb7fhiCS/xKwn/+B1BLAwQUAAAACAAAACFQ+XADX7oAAAADAQAADwAAAE9FQlBTL25hdi54aHRtbFWPMROCMAyF/0rtLkEdFC6tgzrrwOKIEqB32PagCvx7A7i45HLJy/te8Di8GvGhtjPOKrmJYinIPl1hbKXkO5TrgzxqXJ2vp+x+u4g6vBqNUxV8aDsl6xB8CtD3fdTvItdWsEmSBIZJI1lKeaExmNCQzhCWBmEZP1wxarT5ZzFLyb8ff46m8OXsuY3jPTjfcTrWpGH0pGRwTyY4DtQYjbmoWyqVdJaiH/1qCSFn3LSHSQgM47qAYf7mC1BLAwQUAAAACAAAACFQw+i5hQ4AAAAMAAAAEgAAAE9FQlBTL215IHN0eWxlLmNzcyuozk0sSs/MszKo5QIAUEsDBBQAAAAIAAAAIVDECP1NNgAAADQAAAANAAAAT0VCUFMvcGljLnBuZ+sM8HNXyMsvUUhUKEpNzFEoyEwuKS1K1VFIKi1RSKosSS1WKMlILFHILS0uUSguLSrLLEsFAFBLAwQUAAAACAAAACFQgxbcjAMAAAABAAAACQAAAC5EU19TdG9yZasAAFBLAQIUAxQAAAAAAAAAIVBvYassFAAAABQAAAAIAAAAAAAAAAAAAACAAQAAAABtaW1ldHlwZVBLAQIUAxQAAAAIAAAAIVAeC9fJmQAAAN0AAAAWAAAAAAAAAAAAAACAAToAAABNRVRBLUlORi9jb250YWluZXIueG1sUEsBAhQDFAAAAAgAAAAhUIqklrNHAQAAyAIAABEAAAAAAAAAAAAAAIABBwEAAE9FQlBTL2NvbnRlbnQub3BmUEsBAhQDFAAAAAgAAAAhUGFCvR+vAAAA3wAAAA8AAAAAAAAAAAAAAIABfQIAAE9FQlBTL29uZS54aHRtbFBLAQIUAxQAAAAIAAAAIVD9RmYUmAAAALQAAAAPAAAAAAAAAAAAAACAAVkDAABPRUJQUy90d28ueGh0bWxQSwECFAMUAAAACAAAACFQ+XADX7oAAAADAQAADwAAAAAAAAAAAAAAgAEeBAAAT0VCUFMvbmF2LnhodG1sUEsBAhQDFAAAAAgAAAAhUMPouYUOAAAADAAAABIAAAAAAAAAAAAAAIABBQUAAE9FQlBTL215IHN0eWxlLmNzc1BLAQIUAxQAAAAIAAAAIVDECP1NNgAAADQAAAANAAAAAAAAAAAAAACAAUMFAABPRUJQUy9waWMucG5nUEsBAhQDFAAAAAgAAAAhUIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABpAUAAC5EU19TdG9yZVBLBQYAAAAACQAJACICAADOBQAAAAA=",
+  "done.kepub.epub": "UEsDBBQACAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi9lcHViK3ppcFBLBwhvYassFAAAABQAAABQSwMEFAAAAAgAAAAhUB4L18mZAAAA3QAAABYAAABNRVRBLUlORi9jb250YWluZXIueG1sVY7BDsIgEER/peFqWvRKABMTz5r4BSvdKhF2CVCjfy96qHqbZObNjN4+YujumItnMmIzrMXWasdUwRPmf6drWSpGzJkUQ/FFEUQsqjrFCWlkN0ekqj4xtZQIqzNznXzA8pXdNIfQJ6hXIw773fEk30DDB06T6CKOHvr6TGgEpBS8g9qOSMZzKg1zN7jgqi0JabX86ZfLrn0BUEsDBBQAAAAIAAAAIVDD6LmFDgAAAAwAAAASAAAAT0VCUFMvbXkgc3R5bGUuY3NzK6jOTSxKz8yzMqjlAgBQSwMEFAAAAAgAAAAhUMQI/U02AAAANAAAAA0AAABPRUJQUy9waWMucG5n6wzwc1fIyy9RSFQoSk3MUSjITC4pLUrVUUgqLVFIqixJLVYoyUgsUcgtLS5RKC4tKsssSwUAUEsDBBQACAAIAAAAAAAAAAAAAAAAAAAAAAAkAAAAT0VCUFMva2VwdWJpZnktdGl0bGVwYWdlLWR1bW15LnhodG1sNI+xTsQwEER/ZXF/MQgkFMdxA9RcQUPp3G2c1a03UbIoMV+PwinNjPQ0I834h/fPt6/v8wcMmjn4XWHLLEtrBtXJWbuua7U+V+Oc7FNd13bbMwY4SmoNigl+wHgNXkkZg7eH32k3XkvwEyxaGFujuOkpMiVxcEFRnBvIcU4kDl4ww2MD/Sh6WugXHVSvmA+w9x2QRqZLY8I5JgQSRVEaJTIXYOwVOo5yg67ADaefjvpSeTsFb+877P/LvwAAAP//UEsHCEKaJ0vAAAAA9QAAAFBLAwQUAAgACAAAACFQAAAAAAAAAAAAAAAAEQAJAE9FQlBTL2NvbnRlbnQub3BmVVQFAAEA4QtenJPdrpQwEMdfpWnilYEu64WGAOclfIHaDuzktNPaDgu8vaG77Nlj1KiX/D9+M2HS7mX1TlwhZQzUy6Y+SQFkgkWaejnzWH2RL0MXtXnVE4jVO8q9vDDHVqllWWq0caxDmtT5dPqsQhzlG+3TTpsJv89QoQViHBFSL9HKofPA2mrWN2ZrzQMb5+QK0hoFDjwQZ9XUjZJDZ037RhJob7A5Ubu2Tafe2SXNyA6Gr0sQFBhyidy03XWapllPMAAV5/HdqWO/ofOacITMQ4cMvgw1jRSXBGMvA0G9Xtg7KTxY1BVvEXqpY3RoNGMgVeyPq3dSPSPOB4KX8H8I0teDQfp6MGIKERIj5Hvi36Am5wPqtw/nU+bNQV3UZxDDympXn7sRzdGNaOpI0/sSej2B2uXn1ivE+RuOW1XuEvUElZ293w7U7/y//2lC7Qd9nDFHJLgtkGAUaP84prR/yppG/kI876K609X9zQw/AgAA//9QSwcI419XcW0BAABjAwAAUEsDBBQACAAIAAAAIVAAAAAAAAAAAAAAAAAPAAkAT0VCUFMvb25lLnhodG1sVVQFAAEA4QtehJE/jxshEMX7+xSTSZFq4fbSxBeWK/KnzEWKU6TEMPIi82cFk921onz3iLV8iq5xA8zovd88QD2tMcBMpfqcBuzFPQIlm51PxwF/7r92H/BJ36k3n58/7X99/wIjx6DvVNtgjSHVAUfm6VHKZVnE8l7kcpT9breTa9OgViMZp1UkNmBHUyrxFQxSK/YcSO+VvBxU5XMg4PNEAzKtLG2tCDaYWgc85UPeBKOxp4ra+fntIedT51OiAn8gmnL0qeM8PcL9x2t5yMw5ts5fJTe/VvIS65DdWSvnZ/BuwI1lc/gdU8VX7W1Eu06vVZ1M+j/Tj8kk3KStEr3oUT8nUrIJ26xeq+mm7aHZ9iNB8TMV8BVw8Y4Qug5McuD5XQVrQhRCwJV9k/mA+hutDJUSU7IEIxUSL9EmraTz88t6eRC5ffO/AAAA//9QSwcIOeNZM0YBAAAdAgAAUEsDBBQACAAIAAAAIVAAAAAAAAAAAAAAAAAPAAkAT0VCUFMvdHdvLnhodG1sVVQFAAEA4QtejFFBTsMwELz3FWY5N27gQstmeyhwBanlwNGJTWM1sS17SVIhHsQ7+BhKqiLEiYvtGc2MZ7W4HtpGdCYm610BebYAYVzltXX7Ap53D/MbWNMML+4eN7uXp3tRc9vQDMdLDG3jUgE1c1hJ2fd91l9nPu5lvlwu5TBqgLA2ShO2hpWoahWT4XOwkIRsuTG0Q3l6YOJjYwQfgymAzcCySglE1aiUCjj40k+CWlWHBKRtd1l6f5hb50wU76JVcW/dnH1YicXtGZae2bcj84Fy8hPKU63S6yOhtp2wuoApq/LNW+sS/KGnL4AwEKag3O9K26AcTMoRZXmWA21N5Z0W0XYmjnMHNjETKEfvPxKugDbq9eszOztkIJTadj/nqbmc9vEdAAD//1BLBwgxqNcIJAEAAMYBAABQSwMEFAAIAAgAAAAhUAAAAAAAAAAAAAAAAA8ACQBPRUJQUy9uYXYueGh0bWxVVAUAAQDhC15ckU+P0zAQxe/7KcxwbqaFAzRMZg/8uS4S5cDRib2NVcdjxW6SCvHdkRMqYC+2Z/T8/H4eelwGryY7JiehgUO1B2VDJ8aFcwPfT1927+GRH+jVp6ePpx9fP6s+D54fqGxqGXxIDfQ5xxpxnudqflvJeMbD8XjEpWiAqbfaMA02a9X1ekw2340VMmWXveUT4XaglG/eqnyLtoFsl4xdSqA6r1Nq4CKtrIJed5cEbNz0uhW57FwIdlQ/1aDHswu7LLFW+w/3spWcZSidX4TrfSbcYrVibkzGTcqZBlavTvx1CAletNcngCnoaQOvbby2/9E7E59X/jf7/TuUmEAVTf2HRjpgEs/kHZNW/WifG5Bgq/tPpajDv6jfog6wJihVdagOwE/BEhYhE2omLF5YTDHoiQmN+7tucLiO7HcAAAD//1BLBwh8ctmQQAEAAOkBAABQSwECFAAUAAgAAAAAAAAAb2GrLBQAAAAUAAAACAAAAAAAAAAAAAAAAAAAAAAAbWltZXR5cGVQSwECFAMUAAAACAAAACFQHgvXyZkAAADdAAAAFgAAAAAAAAAAAAAAgAFKAAAATUVUQS1JTkYvY29udGFpbmVyLnhtbFBLAQIUAxQAAAAIAAAAIVDD6LmFDgAAAAwAAAASAAAAAAAAAAAAAACAARcBAABPRUJQUy9teSBzdHlsZS5jc3NQSwECFAMUAAAACAAAACFQxAj9TTYAAAA0AAAADQAAAAAAAAAAAAAAgAFVAQAAT0VCUFMvcGljLnBuZ1BLAQIUABQACAAIAAAAAABCmidLwAAAAPUAAAAkAAAAAAAAAAAAAAC2gbYBAABPRUJQUy9rZXB1YmlmeS10aXRsZXBhZ2UtZHVtbXkueGh0bWxQSwECFAAUAAgACAAAACFQ419XcW0BAABjAwAAEQAJAAAAAAAAAAAAgAHIAgAAT0VCUFMvY29udGVudC5vcGZVVAUAAQDhC15QSwECFAAUAAgACAAAACFQOeNZM0YBAAAdAgAADwAJAAAAAAAAAAAAgAF9BAAAT0VCUFMvb25lLnhodG1sVVQFAAEA4QteUEsBAhQAFAAIAAgAAAAhUDGo1wgkAQAAxgEAAA8ACQAAAAAAAAAAAIABCQYAAE9FQlBTL3R3by54aHRtbFVUBQABAOELXlBLAQIUABQACAAIAAAAIVB8ctmQQAEAAOkBAAAPAAkAAAAAAAAAAACAAXMHAABPRUJQUy9uYXYueGh0bWxVVAUAAQDhC15QSwUGAAAAAAkACQBhAgAA+QgAAAAA",
+  "lacks.epub": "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",
+  "damaged.epub": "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",
+  "cut.epub": "UEsDBBQAAAAAAAAAIVBvYassFAAAABQAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi9lcHViK3ppcFBLAwQUAAAACAAAACFQHgvXyZkAAADdAAAAFgAAAE1FVEEtSU5GL2NvbnRhaW5lci54bWxVjsEOwiAQRH+l4Wpa9EoAExPPmvgFK90qEXYJUKN/L3qoeptk5s2M3j5i6O6Yi2cyYjOsxdZqx1TBE+Z/p2tZKkbMmRRD8UURRCyqOsUJaWQ3R6SqPjG1lAirM3OdfMDyld00h9AnqFcjDvvd8STfQMMHTpPoIo4e+vpMaASkFLyD2o5IxnMqDXM3uOCqLQlptfzpl8uufQFQSwMEFAAAAAgAAAAhUIqklrNHAQAAyAIAABEAAABPRUJQUy9jb250ZW50Lm9wZp2S3W6EIBCFX8WQ9KpZUXvRxqj7En0BAqM7KQKFcXXfvojr/qRX7R2cmfMxc0JzXEadncEHtKZlZV6wDIy0Cs3Qson6wwc7do0T8ksMkMVmE1p2InI15/M856hcn1s/8Koo3rl1PbvT3lbaZPB7ggMqMIQ9gm8ZKtY1I5BQgsTGrJW8Yd3kdUIqyUHDGI2Bl3nJo0vJ+k7KUG2wyZt6qcuGP5VTNyFp6D5nmxlLEFLLpq1VLcwwxcU6MKlyuzd8ny9OKgz2EKhrkGBMj8qSZScPfcusgXw50ahZNoJCcaCLg5YJ5zRKQTEHnsqvcU3GHxHVjqDZ/g9hxHlnxOPOcN468IQQrh1/nCuEHTpeXqoi0EVDntRHEMFCfFUfvQ7l7o3H3Jnh2YRjzJavMl8TvuUaHBrYONEcUQkRQ+a/xSp5rw5+/ZjdD1BLAwQUAAAACAAAACFQYUK9H68AAADfAAAADwAAAE9FQlBTL29uZS54aHRtbCWOMQ+CMBCF/8rZxYnWxkVMKYO6igOLI9oTmkBL6Gnx31tkuVxevvfyqXIeevjgFKx3BZN8xwDd0xvr2oK96ZUdWKnV5lyd6vvtAh0NvVbLhVR0oWAd0XgUIsbI4577qRUyz3MxLwxLKDZGK7LUo66VWB8l1vjhzTchUlcOUya1GnXdIUw2GYENwKI1yCDLoHEGLG0DPJt+4JzDFWeCgI6SLkKHE3IlxjS9joq/6Q9QSwMEFAAAAAgAAAAhUP1GZhSYAAAAtAAAAA8AAABPRUJQUy90d28ueGh0bWwljkEOgjAURK9Su7df4kbMpyzQtSaycYm00CbQNqVaPJLn8GIW2UwmkzeZwXIeB/KSftLWFDRjO0qkaa3Qpi/oM3TbAy05bk6Xqr5fz0SFceC4KElFMxVUheCOADFGFvfM+h6yPM9hXhiaUNkIjkGHQfIaYTUIa/yw4s3R8Q==",
+  "locked.epub": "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",
+  "old.kepub.epub": "b2xkCg=="
+ },
+ "Cases": [
+  {
+   "ID": "kepubify",
+   "Assertions": [
+    {
+     "Job": "convert",
+     "ID": "convert",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "dry-run",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "calibre-output",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "dry-run-replace",
+     "Args": [
+      "convert",
+      "book.epub",
+      "old.kepub.epub",
+      "--force",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": true
+      },
+      "Files": {
+       "old.kepub.epub": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "replace",
+     "Args": [
+      "convert",
+      "book.epub",
+      "old.kepub.epub",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "old.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "missing-chapter",
+     "Args": [
+      "convert",
+      "lacks.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 2,
+       "kobo_spans": 4,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 1,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "refuse-occupied",
+     "Args": [
+      "convert",
+      "book.epub",
+      "old.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "old.kepub.epub": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "refuse-epub-name",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "refuse-damaged-picture",
+     "Args": [
+      "convert",
+      "damaged.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "KEPUBIFY_INPUT_INVALID",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "refuse-cut-book",
+     "Args": [
+      "convert",
+      "cut.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "KEPUBIFY_INPUT_INVALID",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "convert",
+     "ID": "refuse-encrypted",
+     "Args": [
+      "convert",
+      "locked.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "KEPUBIFY_INPUT_ENCRYPTED",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "smarten-punctuation",
+     "ID": "smarten-punctuation",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--smarten-punctuation",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 5,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "smarten-punctuation",
+     "ID": "smarten-dry-run",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--smarten-punctuation",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 5,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extra-css",
+     "ID": "extra-css",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--css",
+      "p{color:red}",
+      "--css",
+      "h1>b{content:\"<\"}",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 3,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extra-css",
+     "ID": "css-dry-run",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--css",
+      "p{color:red}",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 3,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extra-css",
+     "ID": "refuse-css-end",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--css",
+      "</style>",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "hyphenation",
+     "ID": "hyphenation",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--hyphenation",
+      "on",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": true,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "hyphenation",
+     "ID": "no-hyphenate",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--hyphenation",
+      "off",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": true,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "hyphenation",
+     "ID": "hyphenation-dry-run",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--hyphenation",
+      "on",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": true,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace-text",
+     "ID": "replace-text",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--replace",
+      "river|stream",
+      "--replace",
+      "stream|brook",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 4,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace-text",
+     "ID": "replace-dry-run",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--replace",
+      "river|stream",
+      "--replace",
+      "stream|brook",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 3,
+       "kobo_spans": 6,
+       "typographic_marks": 0,
+       "css_documents": 0,
+       "replacements": 4,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": false,
+       "title_page_added": true,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace-text",
+     "ID": "refuse-broken-markup",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--replace",
+      "river|<b>",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "replace-text",
+     "ID": "refuse-no-separator",
+     "Args": [
+      "convert",
+      "book.epub",
+      "out.kepub.epub",
+      "--replace",
+      "river",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "reprocess-kepub",
+     "ID": "reprocess-kepub",
+     "Args": [
+      "convert",
+      "done.kepub.epub",
+      "out.kepub.epub",
+      "--reprocess-kepub",
+      "--css",
+      "p{color:red}",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 4,
+       "kobo_spans": 7,
+       "typographic_marks": 0,
+       "css_documents": 4,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": true,
+       "title_page_added": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": true,
+        "Prefix": "504b030414000800000000000000000000000000000000000000080000006d69"
+       }
+      }
+     }
+    },
+    {
+     "Job": "reprocess-kepub",
+     "ID": "reprocess-dry-run",
+     "Args": [
+      "convert",
+      "done.kepub.epub",
+      "out.kepub.epub",
+      "--reprocess-kepub",
+      "--css",
+      "p{color:red}",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "documents": 4,
+       "kobo_spans": 7,
+       "typographic_marks": 0,
+       "css_documents": 4,
+       "replacements": 0,
+       "missing_documents": 0,
+       "hyphenation_on": false,
+       "hyphenation_off": false,
+       "reprocessed": true,
+       "title_page_added": false,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "reprocess-kepub",
+     "ID": "refuse-kepub",
+     "Args": [
+      "convert",
+      "done.kepub.epub",
+      "out.kepub.epub",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "KEPUBIFY_INPUT_KEPUB",
+      "Files": {
+       "out.kepub.epub": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

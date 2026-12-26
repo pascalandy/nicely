@@ -1,0 +1,142 @@
+Calls of kepubify v5.1.0 on small books made by hand. Each book has the chapters one.xhtml and two.xhtml.
+
+$ kepubify -o x/book.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/book.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+names in x/book.kepub.epub:
+mimetype
+META-INF/container.xml
+OEBPS/kepubify-titlepage-dummy.xhtml
+OEBPS/content.opf
+OEBPS/one.xhtml
+OEBPS/two.xhtml
+OEBPS/nav.xhtml
+
+$ kepubify --smarten-punctuation -o x/smart.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/smart.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is “wide” – and it’s calm… </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --css p{color:red} --css a>b{c:"<"} -o x/css.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/css.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style><style type="text/css" class="kepubify-extracss">p{color:red}</style><style type="text/css" class="kepubify-extracss">/*<![CDATA[*/
+a>b{c:"<"}
+/*]]>*/</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --css a</style><b> -o x/break.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/break.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style><style type="text/css" class="kepubify-extracss">/*<![CDATA[*/
+a</style><b>
+/*]]>*/</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --hyphenate -o x/on.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/on.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style><style type="text/css" class="kepubify-hyphenate">* {
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    hyphens: auto;
+
+    -webkit-hyphenate-limit-after: 3;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-lines: 2;
+}
+
+h1, h2, h3, h4, h5, h6, td,
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, td * {
+    -moz-hyphens: none !important;
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --no-hyphenate -o x/off.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/off.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style><style type="text/css" class="kepubify-nohyphenate">* {
+    -moz-hyphens: none !important;
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --replace river|stream -o x/replace.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/replace.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The stream is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --replace river|<stream -o x/replace2.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/replace2.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The <stream is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>
+
+$ kepubify --replace river -o x/r3.kepub.epub book.epub
+Error: Parse replacement "river": must be in format `find|replace`
+exit 1
+
+$ kepubify --replace |stream -o x/r4.kepub.epub book.epub
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+r4 equals book
+
+$ kepubify -o x/again.kepub.epub x/book.kepub.epub
+[  1/  1] Converting x/book.kepub.epub
+          Copied (1): already a KEPUB
+1 total: 0 converted, 1 copied, 0 skipped, 0 errored
+exit 0
+
+again equals book
+
+$ kepubify --reprocess-kepub --css p{color:blue} -o x/redo.kepub.epub x/book.kepub.epub
+[  1/  1] Converting x/book.kepub.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+one.xhtml of x/redo.kepub.epub:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /><title>T</title><style type="text/css" class="kobostylehacks">div#book-inner { margin-top: 0; margin-bottom: 0;}</style><style type="text/css" class="kepubify-extracss">p{color:blue}</style></head><body><div id="book-columns"><div id="book-inner"><h1><span class="koboSpan" id="kobo.1.1">One</span></h1><p><span class="koboSpan" id="kobo.2.1">The river is "wide" -- and it's calm... </span><span class="koboSpan" id="kobo.2.2">Next sentence here.</span></p></div></div></body></html>

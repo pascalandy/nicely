@@ -1449,7 +1449,8 @@ command = "sudo pacman -S calibre"
 kind = "cli"
 collections = ["ebook"]
 evidence = "brew 492"
-status = "candidate"
+status = "distilled"
+provider = "kepubify"
 access = "open"
 
 [tool.kepubify.install.macos]

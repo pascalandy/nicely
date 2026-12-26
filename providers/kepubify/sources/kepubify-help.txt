@@ -1,0 +1,48 @@
+Usage: kepubify [options] input_path [input_path]...
+
+Version:
+  kepubify v5.1.0
+
+General Options:
+  -v, --verbose[=true|false]   Show extra information in output
+      --version[=true|false]   Show the version
+  -h, --help[=true|false]      Show this help text
+
+Output Options:
+  -u, --update[=true|false]             Skip inputs whose output file already exists
+  -i, --inplace[=true|false]            Don't add the _converted suffix to converted files and directories
+  -p, --preserve-attrs[=true|false]     Preserve the modification times and permissions of the input files on the output files (failing if chmod/chtimes fails)
+      --no-preserve-dirs[=true|false]   Flatten the directory structure of the input (an error will be shown if there are conflicts)
+  -o, --output string                   [>1 inputs || 1 file input with existing dir output]: Directory to place converted files/dirs under; [1 file input
+                                        with nonexistent output]: Output filename; [1 dir input]: Output directory for contents of input (default: current
+                                        directory)
+      --calibre[=true|false]            Use .kepub instead of .kepub.epub as the output extension (for Calibre compatibility, only use if you know what
+                                        you are doing)
+  -x, --copy strings                    Copy files with the specified extension (with a leading period) to the output unchanged (no effect if the filename
+                                        ends up the same)
+      --include-kepub[=true|false]      Include .kepub.epub and .kepub files found in input directories (copied unchanged with the output extension unless
+                                        --reprocess-kepub is specified, and skipped if the .epub they were converted from is present)
+
+Conversion Options:
+      --smarten-punctuation[=true|false]        Smarten punctuation (smart quotes, dashes, etc) (excluding pre and code tags)
+  -c, --css stringArray                         Custom CSS to add to ebook
+      --hyphenate[=true|false]                  Force enable hyphenation
+      --no-hyphenate[=true|false]               Force disable hyphenation
+      --fullscreen-reading-fixes[=true|false]   Enable fullscreen reading bugfixes based on
+                                                https://www.mobileread.com/forums/showpost.php?p=3113460&postcount=16
+      --add-dummy-titlepage[=true|false]        Force-enables the dummy titlepage to fix layout issues with the first content file on certain books (this
+                                                is enabled when needed using a heuristic if not specified)
+      --no-add-dummy-titlepage[=true|false]     Force-disables the dummy titlepage
+      --detect-cover[=true|false]               Show the book's cover image on the dummy titlepage, if one is found (from the package document, or an
+                                                image named like cover.jpg)
+  -r, --replace stringArray                     Find and replace on all html files (repeat any number of times) (format: find|replace)
+      --charset string                          Override the HTML charset ("auto" detects it from the content, falling back to UTF-8 if valid) (default "auto")
+      --reprocess-kepub[=true|false]            Process input files which are already KEPUBs (based on the content, not the extension) again with the
+                                                current options instead of copying them unchanged (existing Kobo spans are kept as-is rather than
+                                                re-split, and existing output files are overwritten either way unless --update is specified)
+
+Links:
+  Website      - https://pgaskin.net/kepubify
+  Source Code  - https://github.com/pgaskin/kepubify
+  Bugs/Support - https://github.com/pgaskin/kepubify/issues
+  MobileRead   - http://mr.gd/forums/showthread.php?t=295287

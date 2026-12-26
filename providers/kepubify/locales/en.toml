@@ -1,0 +1,131 @@
+["kepubify.summary"]
+description = "Summary of the kepubify provider"
+other = "Convert EPUB books to Kobo EPUB books"
+
+["kepubify.convert"]
+description = "Summary of kepubify convert"
+other = "Convert one EPUB book to a Kobo EPUB book (KEPUB)"
+
+["kepubify.arg.input"]
+description = "Summary of the input argument"
+other = "EPUB book without DRM"
+
+["kepubify.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the book to write, named .kepub.epub for a Kobo reader or .kepub for Calibre"
+
+["kepubify.flag.smarten-punctuation"]
+description = "Summary of --smarten-punctuation"
+other = "Turn straight quotes, double hyphens, and three dots into typographic marks"
+
+["kepubify.flag.css"]
+description = "Summary of --css"
+other = "CSS text to add to each chapter, not a file. Repeat it for several texts"
+
+["kepubify.flag.hyphenation"]
+description = "Summary of --hyphenation"
+other = "Force hyphenation on or off. Without it, the book and the reader decide"
+
+["kepubify.flag.replace"]
+description = "Summary of --replace"
+other = "Text to find in the markup and its replacement, split at the first |. Repeat it for several texts"
+
+["kepubify.flag.reprocess-kepub"]
+description = "Summary of --reprocess-kepub"
+other = "Convert a book again that is already a KEPUB"
+
+["kepubify.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file"
+
+["kepubify.text.done"]
+description = "Result of one written book"
+other = "Wrote {{.Output}}: chapters {{.Documents}}, Kobo spans {{.Spans}}, replacements {{.Replacements}}."
+
+["kepubify.text.plan"]
+description = "Plan of one book in a dry run"
+other = "Would write {{.Output}}: chapters {{.Documents}}, Kobo spans {{.Spans}}, replacements {{.Replacements}}."
+
+["kepubify.text.missing"]
+description = "Line on chapters that the book already lacks"
+other = "Chapters that the book names but does not hold: {{.Total}}."
+
+["kepubify.error.conflict"]
+description = "Error when an output changed before its replacement"
+other = "{{.Path}} changed during the run."
+
+["kepubify.hint.conflict"]
+description = "Hint when an output changed before its replacement"
+other = "Inspect the file, then run the command again when nothing else writes to it."
+
+["kepubify.error.book"]
+description = "Error for a file that is no whole EPUB book"
+other = "{{.Path}} is not a whole EPUB book."
+
+["kepubify.hint.book.zip"]
+description = "Hint for a damaged ZIP file"
+other = "The file is no ZIP file, or a part of it is cut or damaged. Get a new copy of the book."
+
+["kepubify.hint.book.package"]
+description = "Hint for a damaged package"
+other = "The list of the files of the book is missing or damaged. Repair the book with an EPUB editor, or get a new copy."
+
+["kepubify.hint.book.large"]
+description = "Hint for a book over the size limits"
+other = "The limits are 2 GiB for a book, also unpacked, and 64 MiB for one chapter. Split the book."
+
+["kepubify.error.encrypted"]
+description = "Error for a book with DRM"
+other = "The content of {{.Path}} is encrypted, so no Kobo reader could open the converted book."
+
+["kepubify.hint.encrypted"]
+description = "Hint for a book with DRM"
+other = "Pass a copy of the book without DRM."
+
+["kepubify.error.kepub"]
+description = "Error for a book that is already a KEPUB"
+other = "{{.Path}} is already a KEPUB."
+
+["kepubify.hint.kepub"]
+description = "Hint for a book that is already a KEPUB"
+other = "Use the file as it is, or pass --reprocess-kepub to apply new options."
+
+["kepubify.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["kepubify.hint.input"]
+description = "Hint for a refused input file"
+other = "Pass an existing regular file that you can read."
+
+["kepubify.hint.output"]
+description = "Hint for a refused output"
+other = "Pass a file path in an existing folder, different from the input."
+
+["kepubify.hint.name"]
+description = "Hint for a refused output name"
+other = "End the name with .kepub.epub for a Kobo reader, or with .kepub for a Calibre library."
+
+["kepubify.hint.css"]
+description = "Hint for a refused CSS text"
+other = "Pass CSS text that is not empty, without </style> and without control characters."
+
+["kepubify.hint.hyphenation"]
+description = "Hint for an unknown hyphenation value"
+other = "Pass on or off."
+
+["kepubify.hint.replace"]
+description = "Hint for a refused replacement"
+other = "Pass the text to find, then |, then the new text. The text to find cannot be empty."
+
+["kepubify.hint.markup"]
+description = "Hint for replacements that break the markup"
+other = "A replacement works on the XHTML of the book. Write < as &lt; and & as &amp;, and keep each tag whole."
+
+["kepubify.error.runtime"]
+description = "Error for an unexpected failure"
+other = "kepubify did not give the expected book, so nothing was saved."
+
+["kepubify.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor kepubify."

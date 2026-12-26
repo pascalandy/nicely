@@ -1,0 +1,304 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "kepubify"
+executable = "kepubify"
+public_name = "kepubify"
+version = "5.1.0"
+
+[[sources]]
+id = "kepubify-help"
+kind = "help"
+revision = "5.1.0"
+location = "sources/kepubify-help.txt"
+sha256 = "70056d69236f0c6b6743e7ad9cac8692b1d8c70938fa7284ac117c72c6815bf8"
+items = [
+  "convert",
+  "smarten-punctuation",
+  "extra-css",
+  "hyphenation",
+  "replace-text",
+  "reprocess-kepub",
+  "no-hyphenate",
+  "calibre-name",
+  "convert-folder",
+  "update-folder",
+  "copy-other-files",
+  "flatten-folder",
+  "include-kepub",
+  "inplace-name",
+  "show-version",
+  "show-help",
+]
+
+[[sources]]
+id = "kepubify-readme"
+kind = "docs"
+revision = "5.1.0"
+location = "sources/kepubify-readme.txt"
+sha256 = "4b821b2cef6ca1161168de440279b83f11fea24ca2e6e6df7e700d09c54538de"
+items = [
+  "covergen",
+  "seriesmeta",
+]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "smarten-punctuation"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extra-css"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hyphenation"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace-text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reprocess-kepub"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "calibre-name"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "convert-folder"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "update-folder"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "copy-other-files"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "flatten-folder"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "include-kepub"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "inplace-name"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "covergen"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[jobs]]
+id = "seriesmeta"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "convert"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "smarten-punctuation"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--smarten-punctuation"]
+target = "result"
+job = "smarten-punctuation"
+
+[[coverage]]
+id = "extra-css"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--css"]
+target = "result"
+job = "extra-css"
+
+[[coverage]]
+id = "hyphenation"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--hyphenate"]
+target = "result"
+job = "hyphenation"
+
+[[coverage]]
+id = "replace-text"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--replace"]
+target = "result"
+job = "replace-text"
+
+[[coverage]]
+id = "reprocess-kepub"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--reprocess-kepub"]
+target = "result"
+job = "reprocess-kepub"
+
+[[coverage]]
+id = "no-hyphenate"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--no-hyphenate"]
+target = "variant"
+job = "hyphenation"
+name = "no-hyphenate"
+assertion = "no-hyphenate"
+
+[[coverage]]
+id = "calibre-name"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--calibre"]
+target = "exclusion"
+job = "calibre-name"
+
+[[coverage]]
+id = "convert-folder"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["<folder>"]
+target = "exclusion"
+job = "convert-folder"
+
+[[coverage]]
+id = "update-folder"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--update"]
+target = "exclusion"
+job = "update-folder"
+
+[[coverage]]
+id = "copy-other-files"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--copy"]
+target = "exclusion"
+job = "copy-other-files"
+
+[[coverage]]
+id = "flatten-folder"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--no-preserve-dirs"]
+target = "exclusion"
+job = "flatten-folder"
+
+[[coverage]]
+id = "include-kepub"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--include-kepub"]
+target = "exclusion"
+job = "include-kepub"
+
+[[coverage]]
+id = "inplace-name"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--inplace"]
+target = "exclusion"
+job = "inplace-name"
+
+[[coverage]]
+id = "show-version"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "show-help"
+source_id = "kepubify-help"
+kind = "operation"
+source = "kepubify"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "covergen"
+source_id = "kepubify-readme"
+kind = "operation"
+source = "covergen"
+flags = []
+target = "exclusion"
+job = "covergen"
+
+[[coverage]]
+id = "seriesmeta"
+source_id = "kepubify-readme"
+kind = "operation"
+source = "seriesmeta"
+flags = []
+target = "exclusion"
+job = "seriesmeta"

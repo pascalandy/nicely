@@ -1,0 +1,140 @@
+Parts of the source of kepubify v5.1.0, github.com/pgaskin/kepubify at the tag v5.1.0
+
+== main.go, lines 217,237
+		case !strings.HasSuffix(output, ext):
+			if !*verbose {
+				log(false, "[%3d/%3d] Copying %s\n", i, total, input)
+			} else {
+				log(false, "[%3d/%3d] Copying %s\n          => %s\n", i, total, input, output)
+			}
+			if err := os.MkdirAll(filepath.Dir(output), 0755); err != nil {
+				return result{err: err}
+			}
+			if err := copyFile(input, output); err != nil {
+				return result{err: err}
+			}
+			if *preserveattrs {
+				if err := copyAttrs(input, output); err != nil {
+					return result{err: err}
+				}
+			}
+			return result{status: statusCopied}
+		default:
+			if !*verbose {
+				log(false, "[%3d/%3d] Converting %s\n", i, total, input)
+
+== main.go, lines 337,339
+		case statusCopiedKepub:
+			log(false, "          Copied (%d): already a KEPUB\n", i+1)
+			copied++
+
+== main.go, lines 351,367
+	fmt.Printf("\n%d total: %d converted, %d copied, %d skipped, %d errored\n", total, converted, copied, skipped, errored)
+
+	var tmp bool
+	for i, err := range errs {
+		if err == nil {
+			continue
+		}
+		if !tmp {
+			fmt.Fprintf(os.Stderr, "\nErrors:\n")
+			tmp = true
+		}
+		fmt.Fprintf(os.Stderr, "  %#v\n  => %#v\n  Error: %v\n\n", inputs[i], pathMap[inputs[i]], err)
+	}
+	if tmp {
+		exit(1)
+		return
+	}
+
+== kepub/convert.go, lines 508,524
+// epubHref resolves the href of a manifest item of the OPF package document pkg
+// to the name of the file in epub. The href is percent-decoded unless only the
+// file with the undecoded name exists.
+func epubHref(epub fs.FS, pkg, href string) string {
+	name := path.Join(path.Dir(pkg), href)
+	if p, err := url.PathUnescape(href); err == nil && p != href {
+		decoded := path.Join(path.Dir(pkg), p)
+		if _, err := fs.Stat(epub, decoded); err == nil {
+			return decoded
+		}
+		if _, err := fs.Stat(epub, name); err != nil {
+			return decoded
+		}
+	}
+	return name
+}
+
+
+== kepub/convert.go, lines 485,496
+			href := attrValue(tok, "href")
+			switch attrValue(tok, "media-type") {
+			case "application/xhtml+xml", "text/html":
+				docs = append(docs, epubHref(epub, pkg, href))
+				continue
+			}
+			switch strings.ToLower(path.Ext(href)) {
+			case ".htm", ".html", ".xhtml":
+				docs = append(docs, epubHref(epub, pkg, href))
+				continue
+			}
+		}
+
+== kepub/convert.go, lines 247,267
+	// copy the unchanged files first
+	for i, f := range files {
+		if fileAct[i] != FileActionCopy {
+			continue
+		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		var err error
+		if zr, ok := r.(*zip.Reader); ok {
+			err = zw.Copy(zr.File[i])
+		} else {
+			err = zipCopyFS(zw, f, r)
+		}
+		if err != nil {
+			return fmt.Errorf("copy %q to output EPUB: %w", f.Name, err)
+		}
+		written()
+	}
+
+	// transform the OPF, adding the dummy titlepage if needed
+
+== kepub/convert.go, lines 691,704
+func transformFileFilter(fn string) bool {
+	switch path.Base(fn) {
+	case "calibre_bookmarks.txt": // Calibre
+		return true
+	case "iTunesMetadata.plist", "iTunesArtwork.plist": // iBooks
+		return true
+	case ".DS_Store", ".DS_STORE": // macOS
+		return true
+	case "thumbs.db", "Thumbs.db": // Windows
+		return true
+	}
+	return strings.HasPrefix(fn, "__MACOSX/") // macOS archivers
+}
+
+== kepub/kobo.go, lines 127,141
+func appendStyle(b []byte, class, css string) []byte {
+	// note: technically class isn't allowed on a style element for XHTML, but
+	// it's fine
+	b = htmlstream.AppendStartTag(b, "style", false, "type", "text/css", "class", class)
+	if strings.ContainsAny(css, "<&") {
+		// like [polyglot.Writer]
+		b = append(b, "/*<![CDATA[*/\n"...)
+		b = append(b, strings.ReplaceAll(css, "]]>", "]]]]><![CDATA[>")...)
+		b = append(b, "\n/*]]>*/"...)
+	} else {
+		b = append(b, css...)
+	}
+	return htmlstream.AppendEndTag(b, "style")
+}
+
+
+== kepub/titlepage.go, lines 22,23
+	dummyTitlepageID   = "kepubify-titlepage-dummy"
+	dummyTitlepageHref = dummyTitlepageID + ".xhtml"

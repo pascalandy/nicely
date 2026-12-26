@@ -1,0 +1,104 @@
+Calls of kepubify v5.1.0 on small books made by hand. Each book has the chapters one.xhtml and two.xhtml.
+x/book.kepub.epub is the plain conversion of book.epub.
+
+== the name of the output
+
+$ kepubify -o x/plain.epub book.epub
+[  1/  1] Copying book.epub
+1 total: 0 converted, 1 copied, 0 skipped, 0 errored
+exit 0
+
+plain.epub equals the input
+
+$ kepubify -o x/plain.kepub book.epub
+[  1/  1] Copying book.epub
+1 total: 0 converted, 1 copied, 0 skipped, 0 errored
+exit 0
+
+plain.kepub equals the input
+
+$ kepubify --calibre -o x/calibre.kepub book.epub
+Using extension .kepub for Calibre compatibility (this is meant for use with a Calibre library and will not work directly on a Kobo reader)
+[  1/  1] Converting book.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+calibre.kepub equals book.kepub.epub
+
+$ kepubify -o x/nosuffix.kepub.epub nosuffix
+Error: invalid extension "" for input file "nosuffix"
+exit 1
+
+== books with a problem
+
+drm: encryption.xml names a chapter. badopf: the package file is cut. missing: two.xhtml is gone.
+badpic: one byte of a picture is changed. crc: one byte of a chapter is changed. cut: the file is cut in half.
+
+$ kepubify -o x/drm.kepub.epub drm.epub
+[  1/  1] Converting drm.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+$ kepubify -o x/badopf.kepub.epub badopf.epub
+[  1/  1] Converting badopf.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+$ kepubify -o x/missing.kepub.epub missing.epub
+[  1/  1] Converting missing.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+$ kepubify -o x/badpic.kepub.epub badpic.epub
+[  1/  1] Converting badpic.epub
+1 total: 1 converted, 0 copied, 0 skipped, 0 errored
+exit 0
+
+$ kepubify -o x/crc.kepub.epub crc.epub
+[  1/  1] Converting crc.epub
+          Error (1): read source EPUB: read "OEBPS/one.xhtml": flate: corrupt input before offset 37
+1 total: 0 converted, 0 copied, 0 skipped, 1 errored
+Errors:
+  "crc.epub"
+  => "x/crc.kepub.epub"
+  Error: read source EPUB: read "OEBPS/one.xhtml": flate: corrupt input before offset 37
+exit 1
+
+$ kepubify -o x/cut.kepub.epub cut.epub
+[  1/  1] Converting cut.epub
+          Error (1): zip: not a valid zip file
+1 total: 0 converted, 0 copied, 0 skipped, 1 errored
+Errors:
+  "cut.epub"
+  => "x/cut.kepub.epub"
+  Error: zip: not a valid zip file
+exit 1
+
+$ kepubify -o x/empty.kepub.epub empty.epub
+[  1/  1] Converting empty.epub
+          Error (1): read source EPUB: parse OCF container: open META-INF/container.xml: file does not exist
+1 total: 0 converted, 0 copied, 0 skipped, 1 errored
+Errors:
+  "empty.epub"
+  => "x/empty.kepub.epub"
+  Error: read source EPUB: parse OCF container: open META-INF/container.xml: file does not exist
+exit 1
+
+$ kepubify -o x/noopf.kepub.epub noopf.epub
+[  1/  1] Converting noopf.epub
+          Error (1): read source EPUB: parse OPF package: open OEBPS/content.opf: file does not exist
+1 total: 0 converted, 0 copied, 0 skipped, 1 errored
+Errors:
+  "noopf.epub"
+  => "x/noopf.kepub.epub"
+  Error: read source EPUB: parse OPF package: open OEBPS/content.opf: file does not exist
+exit 1
+
+x/badpic.kepub.epub:  testing: OEBPS/pic.png bad CRC f530671c (should be 4c92ac8f)
+names in x/missing.kepub.epub:
+mimetype
+META-INF/container.xml
+OEBPS/kepubify-titlepage-dummy.xhtml
+OEBPS/content.opf
+OEBPS/one.xhtml
+OEBPS/nav.xhtml
