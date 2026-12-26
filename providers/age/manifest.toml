@@ -82,12 +82,12 @@ commands = ["age decrypt", "age passphrase decrypt"]
 
 [[errors]]
 code = "AGE_POST_QUANTUM_REQUIRED"
-exit = 2
+exit = 78
 commands = ["age encrypt", "age decrypt"]
 
 [[errors]]
 code = "AGE_PLUGIN_MISSING"
-exit = 2
+exit = 78
 commands = ["age encrypt", "age decrypt"]
 
 [[errors]]

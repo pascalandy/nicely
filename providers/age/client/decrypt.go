@@ -49,6 +49,7 @@ func (c Client) DecryptPassphrase(ctx context.Context, call provider.Call, t Tar
 
 func (c Client) decrypt(ctx context.Context, call provider.Call, j job) (DecryptResult, error) {
 	var res DecryptResult
+	j.opens = true
 	if err := j.prepare(); err != nil {
 		return res, err
 	}
@@ -77,7 +78,7 @@ func (c Client) decrypt(ctx context.Context, call provider.Call, j job) (Decrypt
 		return res, err
 	}
 	if count == 0 {
-		return res, fail(CodeEmptyOutput, "empty_output", j.Input)
+		return res, j.nothing()
 	}
 	return res, compare(int64(count))
 }

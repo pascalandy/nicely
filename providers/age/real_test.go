@@ -107,12 +107,32 @@ func TestRealRefusals(t *testing.T) {
 	} {
 		refusesTwice(t, "encrypt in no "+line, code)
 	}
+	for _, line := range []string{"ssh-keygen -q -t rsa -b 1024 -f small -N ", "ssh-keygen -q -t rsa -b 2048 -m PEM -f pem -N hunter22"} {
+		words := strings.Split(line, " ")
+		if out, err := exec.Command(words[0], words[1:]...).CombinedOutput(); err != nil {
+			t.Fatalf("%s: %v %s", line, err, out)
+		}
+	}
+	refusesTwice(t, "encrypt in no --recipients-file small.pub", client.CodeInvalidRecipient)
+	if err := os.Rename("pem.pub", "moved"); err != nil {
+		t.Fatal(err)
+	}
+	refusesTwice(t, "encrypt in no --identity pem", client.CodeInvalidIdentity)
+	if err := os.Rename("moved", "pem.pub"); err != nil {
+		t.Fatal(err)
+	}
+	// With its public key beside it, age gets as far as the password.
+	done(t, "encrypt in pem.age --recipients-file pem.pub", nil)
+	refusesTwice(t, "decrypt pem.age no --identity pem", client.CodeIdentityLocked)
 	done(t, "encrypt in shut.age --recipients-file shut.pub", nil)
 	refusesTwice(t, "decrypt shut.age no --identity shut", client.CodeIdentityLocked)
 	refusesTwice(t, "decrypt shut.age no --identity junk", client.CodeInvalidIdentity)
 	t.Setenv("AGE_PQC_REQUIRED", "YES")
 	refusesTwice(t, "encrypt in no --identity classic", client.CodePostQuantumRequired)
 	refusesTwice(t, "decrypt mixed.age no --identity classic", client.CodePostQuantumRequired)
+	t.Setenv("AGE_PQC_REQUIRED", "ALLOW_ONLY_DECRYPT")
+	refusesTwice(t, "encrypt in no --identity classic", client.CodePostQuantumRequired)
+	done(t, "decrypt mixed.age allowed --identity classic", nil)
 	t.Setenv("AGE_PQC_REQUIRED", "maybe")
 	refusesTwice(t, "encrypt in no --identity classic", contract.UsageInvalid)
 	absent(t, "no")

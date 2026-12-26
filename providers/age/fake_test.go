@@ -89,6 +89,14 @@ func fakeAge(args []string) error {
 			out.Write(chunk[:len(chunk)-16])
 		}
 	}
+	switch behavior {
+	case "nothing":
+		return nil
+	case "trailer":
+		out.WriteString("more\n")
+	case "banner":
+		out = *bytes.NewBufferString(strings.Replace(out.String(), "FILE-----\n", "FILE-----x\n", 1))
+	}
 	if behavior == "short" {
 		out.Truncate(out.Len() - 2)
 	}

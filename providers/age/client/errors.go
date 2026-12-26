@@ -65,7 +65,7 @@ type OverwriteError struct{ Path string }
 
 func (e *OverwriteError) Error() string { return "output exists: " + e.Path }
 
-// failures maps the messages of age 1.4.0, as sources/age-experiments.txt shows them.
+// failures maps the messages of age 1.4.0, as the runs in sources show them.
 // Quoted text is already removed, so a name or a value of the caller decides nothing. The first match wins.
 var failures = []struct {
 	pattern *regexp.Regexp
@@ -91,6 +91,7 @@ var failures = []struct {
 	{regexp.MustCompile(`^(failed to wrap key for recipient #\d+: )?[^ ]+ plugin: couldn't start plugin: "" plugin not found`), CodePluginMissing, "plugin_missing"},
 	{regexp.MustCompile(`^(failed to wrap key for recipient #\d+: )?[^ ]+ plugin: `), CodePluginFailed, "plugin_failed"},
 	{regexp.MustCompile(`^(failed to read header|failed to read nonce|invalid armor): `), CodeInvalidFile, "invalid_file"},
+	{regexp.MustCompile(`^(failed to parse [^ ]+ recipient: |invalid [^ ]+ recipient( block)?(: |$)|encrypted value has unexpected length$)`), CodeInvalidFile, "invalid_file"},
 	{regexp.MustCompile(`^(bad header MAC|unexpected EOF|failed to decrypt and authenticate payload chunk, .*)$`), CodeInvalidFile, "invalid_file"},
 }
 

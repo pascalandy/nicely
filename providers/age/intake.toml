@@ -78,6 +78,27 @@ revision = "1.4.0"
 read = "-j PLUGIN, Plugins, and plugins"
 
 [[facts]]
+kind = "sourced"
+statement = "Damaged recipient: a change in the block of a recipient gives a message about that recipient, and no word about damage. The error table maps these messages to a damaged file. A change that still has the right shape gives no matching key, so age cannot tell it from a wrong key."
+source = "sources/age-review-runs.txt"
+revision = "1.4.0"
+read = "A damaged block of a recipient"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeated keys: the same key given twice makes two blocks in the header. age warns only for two --recipient values, and not for a repeated line of a recipients file. So recipients counts blocks, and the skill says so."
+source = "sources/age-review-runs.txt"
+revision = "1.4.0"
+read = "Keys"
+
+[[facts]]
+kind = "sourced"
+statement = "AGE_PQC_REQUIRED: YES forbids classic keys in both directions, ALLOW_ONLY_DECRYPT only for an encryption, and another value stops each run."
+source = "sources/age-review-runs.txt"
+revision = "1.4.0"
+read = "AGE_PQC_REQUIRED"
+
+[[facts]]
 kind = "inference"
 statement = "Size: a file holds its header, a nonce of 16 bytes, and the content in chunks of 65536 bytes with 16 bytes each. The provider compares the size of the content that this gives with the real content. The manual gives about the same overhead, and the experiments with 0, 6, and 200000 bytes agree."
 
