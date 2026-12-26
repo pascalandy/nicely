@@ -126,6 +126,25 @@ func TestZipLinks(t *testing.T) {
 	if refusal == nil || refusal.Code != CodeUnsafeArchive || refusal.Detail != "out/x" {
 		t.Errorf("got %v", refusal)
 	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// unzip makes a link for a zip of Atari, and a file for a zip of DOS.
+	for system, kind := range map[byte]string{5: KindLink, 0: KindFile} {
+		for at := 0; at < len(data)-6; at++ {
+			if string(data[at:at+4]) == "PK\x01\x02" {
+				data[at+5] = system
+			}
+		}
+		entries[1].Kind = KindFile
+		if err := os.WriteFile(path, data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := zipLinks(path, entries); err != nil || entries[1].Kind != kind {
+			t.Errorf("system %d: %v %v", system, entries[1].Kind, err)
+		}
+	}
 	if zipLinks(path, entries[:2]) == nil {
 		t.Error("a listing that differs from the directory passes")
 	}

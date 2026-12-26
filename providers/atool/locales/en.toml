@@ -358,13 +358,21 @@ other = "{{.Path}} holds links, which the new format cannot keep."
 description = "Hint: links lost"
 other = "Choose a tar format or cpio for the output."
 
-["atool.error.hardlink_alone"]
-description = "Error: hardlink alone"
-other = "{{.Detail}} in {{.Path}} is a hard link, and another member holds its content."
+["atool.error.no_content"]
+description = "Error: no content"
+other = "{{.Detail}} in {{.Path}} is a link, so it has no content of its own."
 
-["atool.hint.hardlink_alone"]
-description = "Hint: hardlink alone"
-other = "Find its target with ncly atool list --json. To print, name the target. To extract, name both."
+["atool.hint.no_content"]
+description = "Hint: no content"
+other = "Find its target with ncly atool list --json. To print, name the target. To extract a hard link, name both."
+
+["atool.error.folders_lost"]
+description = "Error: folders lost"
+other = "7z cannot keep the folders of {{.Path}}, because its name starts with - or @."
+
+["atool.hint.folders_lost"]
+description = "Hint: folders lost"
+other = "Give the whole folder, or choose another format, such as .tar or .zip."
 
 ["atool.error.folder_in_ar"]
 description = "Error: folder in ar"

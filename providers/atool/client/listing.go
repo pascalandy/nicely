@@ -191,8 +191,12 @@ func (a archive) safe(entries []Entry) error {
 		if e.Kind == KindHardlink && !files[target] {
 			return unsafe(e.Name)
 		}
-		folders[name] = e.Kind == KindFolder
-		links[name] = e.Kind == KindLink || e.Kind == KindHardlink && links[target]
+		// A helper could follow the first link when a later member has the same name.
+		link := e.Kind == KindLink || e.Kind == KindHardlink && links[target]
+		if links[name] && !link {
+			return unsafe(e.Name)
+		}
+		folders[name], links[name] = e.Kind == KindFolder, link
 		files[name] = e.Kind != KindFolder
 	}
 	return nil

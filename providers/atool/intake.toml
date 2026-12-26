@@ -20,7 +20,7 @@ statement = "Search of the helpers: the client adds the folder of the installed 
 
 [[facts]]
 kind = "sourced"
-statement = "Configuration: atool reads /usr/etc/atool.conf and ~/.atoolrc, which can replace each helper and turn off keep_compressed, so that it deletes its input. --config=FILE replaces both. The client always passes --config=/dev/null, and turns off use_file so that the format never depends on file(1)."
+statement = "Configuration: atool reads /etc/atool.conf and ~/.atoolrc, which can replace each helper and turn off keep_compressed, so that it deletes its input. --config=FILE replaces both. The client always passes --config=/dev/null, and turns off use_file so that the format never depends on file(1)."
 source = "sources/atool-manual.txt"
 revision = "0.39.0"
 read = "CONFIGURATION, and the option --config"
@@ -122,6 +122,27 @@ statement = "Links in a zip: unzip -l lists a link as a file, and --format-optio
 source = "sources/atool-review-runs.txt"
 revision = "0.39.0"
 read = "A link in a zip"
+
+[[facts]]
+kind = "sourced"
+statement = "Two members of one name: cpio keeps a link when a folder of the same name follows, and writes the next members through it, outside the folder. The client refuses each archive where another kind of member takes the name of an earlier link."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "A folder that replaces a link in a cpio"
+
+[[facts]]
+kind = "sourced"
+statement = "Systems in a zip: unzip makes a link only when the maker of the zip has the number 2, 3, 5, 16, or 30. For any other, the same mode gives a file. The client follows that list."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "A link mode in a zip"
+
+[[facts]]
+kind = "sourced"
+statement = "Paths for 7z: it keeps only the last name of a path that starts with ./, which a leading - or @ needs. The client refuses such a path in a folder, and accepts the whole folder."
+source = "sources/atool-review-runs.txt"
+revision = "0.39.0"
+read = "7z and a path that starts with ./"
 
 [[facts]]
 kind = "inference"

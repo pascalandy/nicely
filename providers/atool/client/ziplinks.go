@@ -11,6 +11,9 @@ const (
 	unixLink = 0o120000
 )
 
+// linkSystems are the systems of the maker for which unzip makes a link. For any other, it writes a file.
+var linkSystems = map[uint16]bool{2: true, 3: true, 5: true, 16: true, 30: true}
+
 // zipLinks marks the links of a zip. The listing of unzip shows a link as a file, and atool cannot ask unzip for more.
 // Both follow the order of the central directory, so an entry has the same place in each.
 func zipLinks(path string, entries []Entry) error {
@@ -23,7 +26,7 @@ func zipLinks(path string, entries []Entry) error {
 		return errShape(path, "the listing names %d members, and the directory of the file %d", len(entries), len(r.File))
 	}
 	for i, f := range r.File {
-		if f.ExternalAttrs>>16&unixKind == unixLink {
+		if linkSystems[f.CreatorVersion>>8] && f.ExternalAttrs>>16&unixKind == unixLink {
 			entries[i].Kind, entries[i].Size, entries[i].Target = KindLink, 0, linkTarget(f)
 		}
 	}

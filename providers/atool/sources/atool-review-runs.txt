@@ -128,3 +128,35 @@ NTFS junction point
 Hard link
 NTFS alternate data stream
 [exit 0]
+
+## A folder that replaces a link in a cpio: cpio follows the link
+$ mkdir a b out x; ln -s ../out a/l; mkdir b/l; echo bad > b/l/f; (cd a; echo l | cpio -o -H newc --quiet) > one; (cd b; printf "l\nl/f\n" | cpio -o -H newc --quiet) > two
+[exit 0]
+$ cpio -tv --quiet < two.cpio | cut -c1-10,58-
+lrwxrwxrwx-> ../out
+drwxr-xr-x
+-rw-r--r--f
+[exit 0]
+$ atool $C -q -X x two.cpio; ls out
+cpio: l not created: newer or same age version exists
+1 block
+f
+[exit 0]
+
+## A link mode in a zip, by the system of its maker: unzip makes a link for some systems only
+$ for h in $(seq 0 31); do mkdir o$h; unzip -q h$h.zip -d o$h >/dev/null 2>&1; [ -L o$h/l ] && echo "system $h: link"; done; true
+system 2: link
+system 3: link
+system 5: link
+system 16: link
+system 30: link
+[exit 0]
+
+## 7z and a path that starts with ./
+$ mkdir -- -x; echo a > -x/f; atool $C -q -a t.7z ./-x/f; 7z l -ba -slt t.7z | grep ^Path; atool $C -q -a u.7z ./-x; 7z l -ba -slt u.7z | grep ^Path
+(the report of 7z is left out)
+Path = f
+(the report of 7z is left out)
+Path = -x
+Path = -x/f
+[exit 0]

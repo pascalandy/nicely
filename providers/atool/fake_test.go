@@ -115,6 +115,10 @@ func fakeAtool(args []string) error {
 		}
 		name := h.Name
 		if h.Typeflag == tar.TypeLink {
+			// tar strips the start of a target that leaves the folder.
+			for strings.HasPrefix(h.Linkname, "/") || strings.HasPrefix(h.Linkname, "../") {
+				_, h.Linkname, _ = strings.Cut(h.Linkname, "/")
+			}
 			name += " link to " + h.Linkname
 		} else if h.Linkname != "" {
 			name += " -> " + h.Linkname

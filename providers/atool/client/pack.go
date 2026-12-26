@@ -105,6 +105,10 @@ func (r PackRequest) plans() ([]plan, error) {
 			return nil, mapOutput(o.Path, err)
 		}
 		p.was = stateOf(o.Path)
+		if p.was.info != nil && !o.Force {
+			// Another program made it after the check.
+			return nil, &OverwriteError{o.Path}
+		}
 		p.out.Replace = p.was.info != nil
 		all = append(all, p)
 	}

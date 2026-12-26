@@ -177,8 +177,8 @@ type selection struct {
 	files int
 	// roots holds the chosen names at the root.
 	roots map[string]bool
-	// hardlink is a chosen member whose content another member holds.
-	hardlink string
+	// link is a chosen link of any kind, which has no content of its own.
+	link string
 }
 
 // choose lists the archive, checks it, and finds the chosen members. A chosen folder brings its files.
@@ -224,10 +224,11 @@ func (c *Client) choose(ctx context.Context, call provider.Call, a archive, memb
 				return pick, fail(CodeUnsupported, "no_cpio_member", a.path)
 			}
 			pick.args = append(pick.args, e.Name)
-			if e.Kind == KindHardlink {
-				if pick.hardlink = e.Name; !files[path.Clean(e.Target)] {
-					return pick, hardlinkAlone(a.path, e.Name)
-				}
+			if e.Kind == KindLink || e.Kind == KindHardlink {
+				pick.link = e.Name
+			}
+			if e.Kind == KindHardlink && !files[path.Clean(e.Target)] {
+				return pick, noContent(a.path, e.Name)
 			}
 		}
 		files[name] = true
@@ -246,8 +247,8 @@ func (c *Client) choose(ctx context.Context, call provider.Call, a archive, memb
 	return pick, nil
 }
 
-func hardlinkAlone(archive, member string) error {
-	e := fail(CodeUnsupported, "hardlink_alone", archive)
+func noContent(archive, member string) error {
+	e := fail(CodeUnsupported, "no_content", archive)
 	e.Detail = member
 	return e
 }

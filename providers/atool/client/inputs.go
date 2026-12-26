@@ -80,6 +80,10 @@ func readInputs(p plan) (load, error) {
 			return l, err
 		}
 		if strings.HasPrefix(name, "-") || strings.HasPrefix(name, "@") {
+			if p.f.shape == "7z" && strings.Contains(name, "/") {
+				// 7z drops the folders of a path that starts with ./
+				return l, unsupported("folders_lost", p.Inputs[i])
+			}
 			name = "./" + name
 		}
 		l.args = append(l.args, name)
