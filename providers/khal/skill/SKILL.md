@@ -14,3 +14,4 @@ Khal 0.14.1 works offline without an account, payment or key. Use a directory of
 - Use `ncly khal import` for one standalone VEVENT with a DTSTART and UID, without nested components
 
 Both writes use UID.ics. Start the UID with a letter or digit. Use up to 150 ASCII letters, digits, dots, underscores, hyphens or @ signs. Try a dry run first. Only use `--force` to replace that file deliberately.
+If another file already contains the UID, resolve the duplicate before writing. Even `--force` cannot redirect a write to a different file name.
