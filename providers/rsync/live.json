@@ -223,7 +223,7 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes_written": 128
+              "skipped": 0
             },
             "Files": {
               "out.batch": {
