@@ -188,6 +188,22 @@ other = "The scanner {{.Value}} does not open."
 description = "Hint for a scanner that does not open"
 other = "Check that it is plugged in and turned on, then run ncly scanimage devices."
 
+["scanimage.error.option_value"]
+description = "Error for a setting without its value"
+other = "The option {{.Value}} needs a value."
+
+["scanimage.hint.option_value"]
+description = "Hint for a setting without its value"
+other = "Write --set name=value. Run ncly scanimage options to see the accepted values."
+
+["scanimage.error.option_button"]
+description = "Error for a value of an option that takes none"
+other = "The option {{.Value}} takes no value."
+
+["scanimage.hint.option_button"]
+description = "Hint for a value of an option that takes none"
+other = "Write --set with the name alone."
+
 ["scanimage.error.option_invalid"]
 description = "Error for a setting that the scanner refuses"
 other = "The scanner refuses a setting: {{.Value}}."
@@ -277,6 +293,10 @@ other = "Scanners: {{.Count}}"
 description = "Error for a batch that stopped after it saved some pages"
 one = "The batch stopped after {{.Count}} saved page. {{.Cause}}"
 other = "The batch stopped after {{.Count}} saved pages. {{.Cause}}"
+
+["scanimage.hint.gap"]
+description = "Hint for a batch with a page that could not be saved"
+other = "The answer lists each saved page with its number. Fix the cause, then scan only the missing pages, with --start and --count."
 
 ["scanimage.hint.incomplete"]
 description = "Hint for a batch that stopped early"

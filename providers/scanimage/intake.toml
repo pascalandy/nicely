@@ -136,3 +136,17 @@ result = "exit 7; 10 files; stderr: sane_start: Document feeder out of documents
 [[experiments]]
 command = "scanimage -d test -x 20 -y 10 --format=pdf -o d.pdf"
 result = "exit 0; startxref 0"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a number that is too large becomes another number with exit 0, also with a unit such as dpi, cm, or in. An option without a range takes such a number without a word. The provider reads the unit, and refuses the number"
+source = "sources/scanimage-experiments.txt"
+revision = "1.4.0"
+read = "the runs under numbers with a unit"
+
+[[facts]]
+kind = "sourced"
+statement = "getopt takes the next argument as the value of an option that needs one, so --set string --set mode=Color would lose the mode. The provider compares each setting with the list of options, and refuses a missing value and a value for a button"
+source = "sources/scanimage-experiments.txt"
+revision = "1.4.0"
+read = "the runs of --string and --button"

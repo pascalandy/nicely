@@ -43,6 +43,8 @@ func TestRefusals(t *testing.T) {
 		"dash setting":         {"scan", "x.png", nil, []string{"-o=x"}, bad},
 		"edge without value":   {"scan", "x.png", nil, []string{"x"}, bad},
 		"own option":           {"scan", "x.png", nil, []string{"output-file=y"}, bad},
+		"option without value": {"scan", "x.png", nil, []string{"mode", "resolution=75"}, option},
+		"button with a value":  {"scan", "x.png", nil, []string{"button=3"}, option},
 		"short option name":    {"scan", "x.png", nil, []string{"res=75"}, option},
 		"occupied":             {"scan", "old.png", nil, nil, usage(contract.ConfirmationRequired)},
 		"no count":             {"batch", "x.png", nil, nil, bad},

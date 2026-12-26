@@ -101,6 +101,31 @@ func (c Client) prepare(ctx context.Context, call provider.Call, r Request, path
 	return s, res, nil
 }
 
+// snapshot records the state of each output before the scanner starts.
+func snapshot(paths []string) []os.FileInfo {
+	list := make([]os.FileInfo, len(paths))
+	for i, path := range paths {
+		list[i], _ = os.Lstat(path)
+	}
+	return list
+}
+
+// unchanged refuses an output that another program wrote since the snapshot. The check of an absent output
+// without consent belongs to Publish.
+func (r Request) unchanged(path string, before os.FileInfo) error {
+	now, err := os.Lstat(path)
+	if before == nil {
+		if err == nil && r.output(path).Replace {
+			return platform.ErrOutputChanged
+		}
+		return nil
+	}
+	if err != nil || !os.SameFile(now, before) || now.Size() != before.Size() || !now.ModTime().Equal(before.ModTime()) || now.Mode() != before.Mode() {
+		return platform.ErrOutputChanged
+	}
+	return nil
+}
+
 var frameLine = regexp.MustCompile(`^scanning image (?:of size (\d+)x(\d+) pixels|(\d+) pixels wide and variable height) at `)
 
 // frames reads the size that the scanner announced for each page. A height of 0 is unknown.
@@ -133,6 +158,7 @@ func (p *Page) verify(format string, frame *Image) func(io.Reader) error {
 
 // Scan writes one page to one file.
 func (c Client) Scan(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	before := snapshot([]string{r.Output})
 	s, res, err := c.prepare(ctx, call, r, []string{r.Output})
 	if err != nil {
 		return res, err
@@ -151,7 +177,12 @@ func (c Client) Scan(ctx context.Context, call provider.Call, r Request) (Result
 				return nil
 			}
 			return runtimeError("unknown size of the page")
-		}, func(in io.Reader) error { return page.verify(res.Format, &frame)(in) })
+		}, func(in io.Reader) error {
+			if err := r.unchanged(r.Output, before[0]); err != nil {
+				return err
+			}
+			return page.verify(res.Format, &frame)(in)
+		})
 	}
 	res.Pages = []Page{page}
 	return res, mapOutput(r.Output, err)
@@ -176,6 +207,7 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 	for i := range paths {
 		paths[i] = r.path(r.Start + i*r.Increment)
 	}
+	before := snapshot(paths)
 	s, res, err := c.prepare(ctx, call, r, paths)
 	if err != nil {
 		return res, err
@@ -197,9 +229,10 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 		return res, mapOutput(r.Output, err)
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	scanned := func(i int) string { return filepath.Join(dir, "page"+strconv.Itoa(r.Start+i*r.Increment)) }
+	// filepath.Join would remove link/.. from the path, which leads elsewhere.
+	scanned := func(i int) string { return dir + "/page" + strconv.Itoa(r.Start+i*r.Increment) }
 	ended, err := s.start(ctx, append(r.args(), "-v", "--format="+res.Format,
-		"--batch="+strings.ReplaceAll(filepath.Join(dir, "page"), "%", "%%")+"%d", "--batch-count="+strconv.Itoa(most),
+		"--batch="+strings.ReplaceAll(dir+"/page", "%", "%%")+"%d", "--batch-count="+strconv.Itoa(most),
 		"--batch-start="+strconv.Itoa(r.Start), "--batch-increment="+strconv.Itoa(r.Increment))...)
 	if ctx.Err() != nil {
 		return res, err
@@ -208,7 +241,7 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 	if !timedOut && ended.Exit != 0 {
 		stopped = mapStderr(ended.Stderr, r.Device)
 	}
-	list := frames(ended.Stderr)
+	list, gap := frames(ended.Stderr), false
 	for i := range most {
 		if _, err := os.Lstat(scanned(i)); err != nil {
 			break
@@ -222,10 +255,18 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 			}
 			frame = &list[i]
 		}
-		page.Bytes, err = r.output(page.Path).Publish(func(stage string) error { return os.Rename(scanned(i), stage) }, page.verify(res.Format, frame))
+		page.Bytes, err = r.output(page.Path).Publish(func(stage string) error { return os.Rename(scanned(i), stage) }, func(in io.Reader) error {
+			if err := r.unchanged(page.Path, before[i]); err != nil {
+				return err
+			}
+			return page.verify(res.Format, frame)(in)
+		})
 		if err != nil {
-			stopped = mapOutput(page.Path, err)
-			break
+			// The paper of the next pages already went through the scanner, so save them too.
+			if !gap {
+				stopped, gap = mapOutput(page.Path, err), true
+			}
+			continue
 		}
 		res.Pages = append(res.Pages, page)
 	}
@@ -238,7 +279,7 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 		stopped = runtimeError("fewer pages than requested")
 	}
 	if stopped != nil && done > 0 {
-		stopped = &IncompleteError{Done: done, Last: res.Pages[done-1].Path, Cause: stopped}
+		stopped = &IncompleteError{Done: done, Last: res.Pages[done-1].Path, Cause: stopped, Gap: gap}
 	}
 	return res, stopped
 }

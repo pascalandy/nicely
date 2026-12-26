@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -115,7 +116,7 @@ func TestDeviceNames(t *testing.T) {
 	for name, network := range map[string]bool{
 		"test": false, "test:0": false, "epson2:libusb:001:004": false, "genesys:libusb:002:003": false, "v4l:/dev/video0": false,
 		"hpaio:/usb/Deskjet?serial=1": false, "pixma:04A91912_1": false,
-		"net": true, "net:host-a:test": true, "escl:https://192.0.2.1": true, "epson2:net:192.0.2.1": true, "airscan:e0:Desk": true,
+		"NET": true, "Escl": true, "net": true, "net:host-a:test": true, "escl:https://192.0.2.1": true, "epson2:net:192.0.2.1": true, "airscan:e0:Desk": true,
 		"hpaio:/net/Deskjet?ip=192.0.2.1": true, "hpaio": true, "pixma:MFNP_host": true, "xerox_mfp:tcp host-a": true, "brother4:net1;dev0": true,
 	} {
 		if networkDevice(name) != network {
@@ -132,5 +133,35 @@ func TestAdjustments(t *testing.T) {
 	}
 	if _, err := adjustments([]byte("scanimage: rounded value of br-x from -32765 to 0\n"), settings); err == nil {
 		t.Error("accepted an overflow of x")
+	}
+	for _, value := range []string{"99999dpi", "99999", "1e9"} {
+		if _, err := adjustments([]byte("scanimage: rounded value of resolution from -32768 to 1\n"), []Setting{{"resolution", value, true}}); err == nil {
+			t.Errorf("accepted an overflow of %s", value)
+		}
+	}
+	for value, read := range map[string]string{"99999cm": "-32768", "2000in": "-32768", "99999mm": "-32768"} {
+		if _, err := adjustments([]byte("scanimage: rounded value of br-x from "+read+" to 0\n"), []Setting{{"x", value, true}}); err == nil {
+			t.Errorf("accepted an overflow of %s", value)
+		}
+	}
+	if got, err := adjustments([]byte("scanimage: rounded value of tl-x from 25.4 to 25\n"), []Setting{{"l", "1in", true}}); err != nil || got[0].Requested != "1in" {
+		t.Errorf("one inch: %+v %v", got, err)
+	}
+}
+
+func TestKnown(t *testing.T) {
+	options := []Option{{Name: "mode", Syntax: "Gray|Color"}, {Name: "text", Syntax: "<string>"}, {Name: "flag", Syntax: "[=(yes|no)]"}, {Name: "button"}, {Name: "int", Syntax: "<int>"}, {Name: "fixed", Syntax: "<float>"}}
+	for text, reason := range map[string]string{
+		"mode=Gray": "", "flag": "", "flag=yes": "", "button": "", "text=": "", "int=2147483647": "", "fixed=-1.5": "",
+		"text": "option_value", "mode": "option_value", "button=3": "option_button", "nope=1": "option_unknown", "int=3000000000": "option_overflow", "fixed=40000": "option_overflow",
+	} {
+		settings, err := ParseSettings([]string{text})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var typed *Error
+		if err := known(settings, options); errors.As(err, &typed) != (reason != "") || typed != nil && typed.Reason != reason {
+			t.Errorf("%s: %v", text, err)
+		}
 	}
 }

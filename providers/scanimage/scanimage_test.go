@@ -233,6 +233,7 @@ func TestToolRefusals(t *testing.T) {
 		"setting of option --mode failed (Invalid argument)":             verdict(client.CodeOptionInvalid, usage),
 		"option --resolution: bad option value (rest of option: )":       verdict(client.CodeOptionInvalid, usage),
 		"option '--mode' requires an argument":                           verdict(client.CodeOptionInvalid, usage),
+		"failed to set option --mode to automatic (Invalid argument)":    verdict(client.CodeOptionInvalid, usage),
 		"attempted to set inactive option three-pass":                    verdict(client.CodeOptionInvalid, usage),
 		"sane_read: Document feeder jammed":                              verdict(client.CodeNotReady, contract.ExitHuman),
 		"sane_start: Document feeder out of documents":                   verdict(client.CodeNotReady, contract.ExitHuman),

@@ -164,10 +164,10 @@ func usesNetwork(line string) bool {
 
 // networkDevice reports whether a device name leads to the network or to a scan server.
 func networkDevice(name string) bool {
-	backend, rest, named := strings.Cut(strings.ToLower(name), ":")
+	backend, rest, _ := strings.Cut(strings.ToLower(name), ":")
 	switch backend {
 	case "net", "escl", "airscan", "dell1600n_net":
-		return named || name == backend
+		return true
 	case "hpaio":
 		return rest == "" || strings.HasPrefix(rest, "/net/")
 	case "bjnp", "mfnp", "http", "https":

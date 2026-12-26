@@ -209,3 +209,27 @@ exit 134
 # Hang of the test backend: scanimage -d test -x 20 -y 10 --format=png -o FILE, each stopped after 4 or 5 seconds
 # no option: 35 of 600 runs hung. --read-delay: 7 of 200. --non-blocking: 6 of 200. --select-fd: 4 of 200
 # --read-limit=yes --read-limit-size=100: 0 of 200
+
+== numbers with a unit, and options without a value (scanimage 1.4.0, -d test -n -v)
+$ scanimage -d test --resolution 99999dpi -n -v
+scanimage: rounded value of resolution from -32768 to 1
+exit 0
+$ scanimage -d test -x 2000in -n -v
+scanimage: rounded value of br-x from -32768 to 0
+exit 0
+$ scanimage -d test -x 1in -n -v
+scanimage: rounded value of br-x from 25.4 to 25
+exit 0
+$ scanimage -d test --enable-test-options=yes --int=3000000000 -n -v
+exit 0
+$ scanimage -d test --enable-test-options=yes --string --mode=Color -A
+the option string has the value --mode=Color, and the mode stays Gray
+exit 0
+$ /usr/bin/scanimage -d test --enable-test-options=yes --button=3 -n
+/usr/bin/scanimage: option '--button' doesn't allow an argument
+exit 1
+
+== messages in the program that no run gave (strings scanimage)
+%s: ignored request to set invalid option %d
+%s: ignored request to set inactive option %s
+%s: failed to set option --%s to automatic (%s)

@@ -44,6 +44,8 @@ type IncompleteError struct {
 	Done  int
 	Last  string
 	Cause error
+	// Gap reports that later pages can be saved, because the scan itself went on.
+	Gap bool
 }
 
 func (e *IncompleteError) Error() string { return "incomplete batch: " + e.Cause.Error() }
@@ -86,11 +88,20 @@ var refusals = []row{
 // notes holds the start of each line that -v adds without a fault.
 var notes = []string{"rounded value of ", "scanning image ", "acquiring ", "min/max graylevel value ", "read ", "ignored request to set "}
 
+// withoutName removes the name of scanimage. getopt writes it with the path of the program.
+func withoutName(text string) string {
+	at := strings.Index(text, "scanimage: ")
+	if at == 0 || at > 0 && text[0] == '/' && text[at-1] == '/' {
+		return text[at+len("scanimage: "):]
+	}
+	return text
+}
+
 // messages returns the lines of stderr, without the name of scanimage.
 func messages(stderr []byte) []string {
 	var lines []string
 	for line := range strings.Lines(strings.ToValidUTF8(string(stderr), "\uFFFD")) {
-		if text := strings.TrimPrefix(strings.TrimSpace(line), "scanimage: "); text != "" {
+		if text := withoutName(strings.TrimSpace(line)); text != "" {
 			lines = append(lines, text)
 		}
 	}

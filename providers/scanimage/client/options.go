@@ -75,11 +75,45 @@ func (t Target) args() []string {
 	return args
 }
 
+// mostOf holds the largest number of the options without a range. A larger one becomes another number without a word.
+var mostOf = map[string]float64{"<int>": math.MaxInt32, "<float>": math.MaxInt16}
+
+var numberText = regexp.MustCompile(`^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(pel|bit|mm|cm|in|dpi|%|us)?$`)
+
+// number reads a value with its unit, as scanimage does. A length is in millimeters.
+func number(text string) (float64, bool) {
+	m := numberText.FindStringSubmatch(text)
+	if m == nil {
+		return 0, false
+	}
+	n, err := strconv.ParseFloat(m[1], 64)
+	switch m[2] {
+	case "cm":
+		n *= 10
+	case "in":
+		n *= 25.4
+	}
+	return n, err == nil || math.IsInf(n, 0)
+}
+
 // known refuses a setting that the scanner does not list, because scanimage also accepts a short form.
+// It also refuses a wrong use of an option with or without a value.
 func known(settings []Setting, options []Option) error {
 	for _, s := range settings {
-		if !slices.ContainsFunc(options, func(o Option) bool { return o.Name == s.Name }) {
+		at := slices.IndexFunc(options, func(o Option) bool { return o.Name == s.Name })
+		if at < 0 {
 			return &Error{Code: CodeOptionInvalid, Reason: "option_unknown", Value: s.Name}
+		}
+		syntax := options[at].Syntax
+		n, numeric := number(s.Value)
+		switch most := mostOf[syntax]; {
+		case !s.HasValue && syntax != "" && !strings.HasPrefix(syntax, "[="):
+			// scanimage would take the next argument as the value.
+			return &Error{Code: CodeOptionInvalid, Reason: "option_value", Value: s.Name}
+		case s.HasValue && syntax == "":
+			return &Error{Code: CodeOptionInvalid, Reason: "option_button", Value: s.Name}
+		case most > 0 && numeric && math.Abs(n) > most:
+			return &Error{Code: CodeOptionInvalid, Reason: "option_overflow", Value: s.Name + "=" + s.Value}
 		}
 	}
 	return nil
@@ -107,10 +141,10 @@ func adjustments(stderr []byte, settings []Setting) ([]Adjustment, error) {
 				a.Requested = s.Value
 			}
 		}
-		asked, err := strconv.ParseFloat(a.Requested, 64)
+		asked, numeric := number(a.Requested)
 		read, readErr := strconv.ParseFloat(m[2], 64)
 		// x and y are read as the far edge, which includes l and t.
-		if err == nil && readErr == nil && (name != "x" && name != "y" || read < 0 && asked > 0) && math.Abs(asked-read) > 1+math.Abs(asked)/100 {
+		if numeric && readErr == nil && (name != "x" && name != "y" || read < 0 && asked > 0) && math.Abs(asked-read) > 1+math.Abs(asked)/100 {
 			return nil, &Error{Code: CodeOptionInvalid, Reason: "option_overflow", Value: name + "=" + a.Requested}
 		}
 		list = append(list, a)

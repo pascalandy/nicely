@@ -58,7 +58,12 @@
         {"Job": "check-options", "ID": "check-options-settings", "Args": ["check", "--device", "test", "--set", "x=300", "--json"], "Expected": {"Fields": {"valid": true, "settings_count": 1, "adjusted_count": 1}}},
         {"Job": "check-options", "ID": "check-options-refused", "Args": ["check", "--device", "test", "--set", "mode=Nope", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
         {"Job": "check-options", "ID": "check-options-inactive", "Args": ["check", "--device", "test", "--set", "three-pass=yes", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
-        {"Job": "check-options", "ID": "check-options-short-name", "Args": ["check", "--device", "test", "--set", "res=75", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}}
+        {"Job": "check-options", "ID": "check-options-short-name", "Args": ["check", "--device", "test", "--set", "res=75", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
+        {"Job": "check-options", "ID": "check-options-no-value", "Args": ["check", "--device", "test", "--set", "enable-test-options=yes", "--set", "string", "--set", "mode=Color", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
+        {"Job": "check-options", "ID": "check-options-button", "Args": ["check", "--device", "test", "--set", "enable-test-options=yes", "--set", "button=3", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
+        {"Job": "check-options", "ID": "check-options-button-press", "Args": ["check", "--device", "test", "--set", "enable-test-options=yes", "--set", "button", "--json"], "Expected": {"Fields": {"valid": true, "settings_count": 2}}},
+        {"Job": "check-options", "ID": "check-options-overflow-unit", "Args": ["check", "--device", "test", "--set", "resolution=99999dpi", "--json"], "Expected": {"Exit": 2, "Code": "SCANIMAGE_OPTION_INVALID"}},
+        {"Job": "check-options", "ID": "check-options-inch", "Args": ["check", "--device", "test", "--set", "x=1in", "--json"], "Expected": {"Fields": {"valid": true, "adjusted_count": 1}}}
       ]
     }
   ]
