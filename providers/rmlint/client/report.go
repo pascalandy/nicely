@@ -1,11 +1,10 @@
 package client
 
 import (
-	"encoding/csv"
 	"encoding/json"
 	"io"
-	"slices"
 	"strconv"
+	"strings"
 )
 
 type row struct {
@@ -13,6 +12,13 @@ type row struct {
 	Size                 *int64
 	Original             *bool `json:"is_original"`
 	Twins                int
+	Inode                json.Number
+	Disk                 json.Number `json:"disk_id"`
+}
+
+// proven accepts a group without a checksum only for hard links: rmlint does not read them, because they are one file.
+func (r row) proven(first row) bool {
+	return r.Checksum != "" || (r.Inode != "" && r.Inode == first.Inode && r.Disk == first.Disk)
 }
 
 type Report struct {
@@ -61,7 +67,7 @@ func decode(src io.Reader, mode string) (Report, error) {
 				return r, errReport
 			}
 		case "duplicate_file":
-			if mode == "empty" || item.Checksum == "" || item.Twins < 2 {
+			if mode == "empty" || item.Twins < 2 {
 				return r, errReport
 			}
 			if *item.Original {
@@ -72,7 +78,7 @@ func decode(src io.Reader, mode string) (Report, error) {
 				remaining = item.Twins - 1
 				r.Originals++
 			} else {
-				if remaining == 0 || item.Twins != first.Twins || item.Checksum != first.Checksum || *item.Size != *first.Size {
+				if remaining == 0 || item.Twins != first.Twins || item.Checksum != first.Checksum || *item.Size != *first.Size || !item.proven(first) {
 					return r, errReport
 				}
 				remaining--
@@ -89,21 +95,30 @@ func decode(src io.Reader, mode string) (Report, error) {
 	return r, nil
 }
 
-// CSV has no footer. Check every row against the same scan's JSON stream.
+// CSV has no footer. Compare each byte with the rows of the same scan's JSON stream.
+// A CSV reader would change a carriage return in a name.
 func (r Report) verifyCSV(src io.Reader) error {
-	c := csv.NewReader(src)
-	head, err := c.Read()
-	if err != nil || !slices.Equal(head, []string{"type", "path", "size", "checksum"}) {
-		return errReport
+	raw, err := io.ReadAll(src)
+	if err != nil {
+		return err
 	}
+	var want strings.Builder
+	want.WriteString("type,path,size,checksum\n")
 	for _, v := range r.Rows {
-		fields, e := c.Read()
-		if e != nil || !slices.Equal(fields, []string{v.Type, v.Path, strconv.FormatInt(*v.Size, 10), v.Checksum}) {
-			return errReport
-		}
+		path := strings.ReplaceAll(v.Path, `"`, `""`)
+		want.WriteString(v.Type + `,"` + path + `",` + strconv.FormatInt(*v.Size, 10) + "," + v.Checksum + "\n")
 	}
-	if _, err = c.Read(); err != io.EOF {
+	if replaceInvalid(string(raw)) != want.String() {
 		return errReport
 	}
 	return nil
+}
+
+// replaceInvalid does what encoding/json did to the paths of the rows: each byte that is not UTF-8 becomes U+FFFD.
+func replaceInvalid(s string) string {
+	var b strings.Builder
+	for _, c := range s {
+		b.WriteRune(c)
+	}
+	return b.String()
 }

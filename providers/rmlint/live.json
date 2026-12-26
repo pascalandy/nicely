@@ -23,6 +23,7 @@
             "Fields": {
               "findings": 2,
               "originals": 1,
+              "unreadable": 0,
               "paranoid": false
             },
             "Files": {
@@ -107,6 +108,7 @@
             "Fields": {
               "findings": 1,
               "originals": 0,
+              "unreadable": 0,
               "paranoid": false
             },
             "Files": {
@@ -192,6 +194,7 @@
             "Fields": {
               "findings": 2,
               "originals": 1,
+              "unreadable": 0,
               "paranoid": false,
               "protected_originals": 1
             },
@@ -280,6 +283,7 @@
             "Fields": {
               "findings": 2,
               "originals": 1,
+              "unreadable": 0,
               "paranoid": true
             },
             "Files": {
@@ -365,6 +369,7 @@
             "Fields": {
               "findings": 0,
               "originals": 0,
+              "unreadable": 0,
               "paranoid": false
             },
             "Files": {
@@ -452,6 +457,7 @@
             "Fields": {
               "findings": 2,
               "originals": 1,
+              "unreadable": 0,
               "paranoid": false
             },
             "Files": {

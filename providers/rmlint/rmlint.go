@@ -70,7 +70,12 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		data["originals"] = result.Originals
 		data["paranoid"] = result.Paranoid
 		data["protected_originals"] = result.Protected
+		data["unreadable"] = result.Unreadable.Count
 		provider.PrintLine(c, c.Printer.N("rmlint.saved", result.Findings, text))
+		if lost := result.Unreadable; lost.Count > 0 {
+			data["first_unreadable"] = lost.First
+			provider.PrintLine(c, c.Printer.N("rmlint.unreadable", lost.Count, map[string]any{"Path": provider.Display(lost.First)}))
+		}
 	}
 	return contract.Outcome{Data: data}
 }
