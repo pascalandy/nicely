@@ -93,7 +93,7 @@ func (c Client) Convert(ctx context.Context, call provider.Call, req Request) (R
 	} else {
 		res.Bytes, err = j.out.Publish(produce, func(r io.Reader) error {
 			// The last step before the replacement looks for a change by another program.
-			return errors.Join(j.verify(r, &res), unchanged(req.Output, was))
+			return errors.Join(j.verify(r, &res), unchanged(req.Output, was, req.Force))
 		})
 	}
 	if err != nil {
@@ -121,11 +121,15 @@ func (j *job) rehearse(produce func(string) error, res *Result) error {
 }
 
 // unchanged refuses to replace a file that another program wrote since the start of the command, also in place.
-func unchanged(path string, was os.FileInfo) error {
+// Without force, the publication itself refuses a file that came after the start.
+func unchanged(path string, was os.FileInfo, force bool) error {
+	now, err := os.Lstat(path)
 	if was == nil {
+		if force && err == nil {
+			return platform.ErrOutputChanged
+		}
 		return nil
 	}
-	now, err := os.Lstat(path)
 	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
 		return platform.ErrOutputChanged
 	}
@@ -167,6 +171,10 @@ func prepare(call provider.Call, req Request) (*job, error) {
 	}
 	if j.doc, err = inspect(j.data, format, j.Hints.Charset, req.Input); err != nil {
 		return nil, err
+	}
+	if strings.HasPrefix(j.Hints.Charset, "utf-16") && hasWideMark(j.data) {
+		// Only the plain name takes the mark out of the text.
+		j.Hints.Charset = "utf-16"
 	}
 	if req.Input != Stdin || !j.Pipe {
 		if err := platform.CheckDistinctPaths(req.Input, req.Output); err != nil {

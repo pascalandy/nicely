@@ -204,7 +204,7 @@ func checkBook(z *zip.Reader) error {
 		}
 		for _, item := range locked.Items {
 			// Encrypted fonts are common and harmless. An encrypted chapter is not.
-			if ext := strings.ToLower(path.Ext(item.URI)); ext == ".html" || ext == ".xhtml" || ext == ".htm" {
+			if ext := strings.ToLower(path.Ext(item.URI)); ext == ".html" || ext == ".xhtml" || ext == ".htm" || ext == ".svg" {
 				return errLocked
 			}
 		}

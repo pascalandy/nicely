@@ -14,14 +14,13 @@ import (
 )
 
 func fitsText(data []byte, format Format, charset string) bool {
-	if !fitsCharset(data, charset) {
-		return false
-	}
 	if hasWideMark(data) || strings.HasPrefix(charset, "utf-16") {
 		var whole bool
 		if data, whole = narrow(data, charset); !whole {
 			return false
 		}
+	} else if !fitsCharset(data, charset) {
+		return false
 	}
 	if bytes.IndexByte(data, 0) >= 0 {
 		return false
@@ -35,11 +34,16 @@ func fitsText(data []byte, format Format, charset string) bool {
 	return true
 }
 
-// narrow writes a UTF-16 text in UTF-8. The mark at the start leads the charset. It refuses a text with half a character.
+// narrow writes a UTF-16 text in UTF-8. The mark at the start and the charset must agree, because markitdown follows the charset.
+// It refuses a text with half a character.
 func narrow(data []byte, charset string) ([]byte, bool) {
-	order := unicode.LittleEndian
+	order, name := unicode.LittleEndian, "utf-16le"
 	if bytes.HasPrefix(data, []byte("\xfe\xff")) || !hasWideMark(data) && charset == "utf-16be" {
-		order = unicode.BigEndian
+		order, name = unicode.BigEndian, "utf-16be"
+	}
+	// The plain name utf-16 needs the mark. Without a charset, there is a mark.
+	if charset != "" && charset != name && (charset != "utf-16" || !hasWideMark(data)) {
+		return nil, false
 	}
 	text, err := unicode.UTF16(order, unicode.UseBOM).NewDecoder().Bytes(data)
 	return text, err == nil && len(data)%2 == 0 && !bytes.ContainsRune(text, utf8.RuneError)
@@ -69,6 +73,8 @@ func charsetName(name string) string {
 	switch plain {
 	case "ascii", "us-ascii":
 		return "ascii"
+	case "utf-16", "utf16":
+		return "utf-16"
 	case "latin-1", "latin1", "iso-8859-1":
 		return "latin1"
 	}

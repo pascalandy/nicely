@@ -181,4 +181,47 @@ func TestWriterBeforeTheWork(t *testing.T) {
 	if raw, _ := os.ReadFile(kept); string(raw) != "kept\nmore\n" {
 		t.Fatalf("the other writer lost its text: %q", raw)
 	}
+	// The same with a file that was not there at the start.
+	for force, want := range map[string]contract.Verdict{"true": {Lead: client.CodeOutputConflict, Exit: contract.ExitRuntime}, "false": {Lead: contract.ConfirmationRequired, Exit: contract.ExitUsage}} {
+		if err := os.Remove(kept); err != nil {
+			t.Fatal(err)
+		}
+		expect(t, run(t, "convert", []string{in("in.csv"), kept}, flags{"force": force}), want.Lead, want.Exit)
+		if raw, _ := os.ReadFile(kept); string(raw) != "more\n" {
+			t.Fatalf("force %s: the other writer lost its file: %q", force, raw)
+		}
+	}
+}
+
+func TestWideCharsets(t *testing.T) {
+	little := wide("a,b")
+	big := []byte(little)
+	for i := 0; i < len(big); i += 2 {
+		big[i], big[i+1] = big[i+1], big[i]
+	}
+	for _, tc := range []struct{ text, charset, sent string }{
+		{little, "UTF-16", "utf-16"},
+		{string(big), "utf16", "utf-16"},
+		{little, "utf-16le", "utf-16"},
+		{string(big), "utf-16be", "utf-16"},
+		{little[2:], "utf-16le", "utf-16le"},
+		{string(big[2:]), "utf-16be", "utf-16be"},
+		{little, "utf-16be", ""},
+		{string(big), "utf-16le", ""},
+		{little[2:], "utf-16", ""},
+		{little, "latin1", ""},
+		{little, "utf-8", ""},
+	} {
+		saved := fake(t, says(t, table))
+		dir := t.TempDir()
+		out := run(t, "pipe", []string{write(t, filepath.Join(dir, "a"), tc.text), filepath.Join(dir, "x.md")}, flags{"extension": "csv", "charset": tc.charset})
+		if tc.sent == "" {
+			expect(t, out, client.CodeInvalidInput, contract.ExitUsage)
+			continue
+		}
+		data(t, out)
+		if args, _ := os.ReadFile(saved); !strings.Contains(string(args), "--charset="+tc.sent+"\n") {
+			t.Errorf("%s: %q", tc.charset, args)
+		}
+	}
 }
