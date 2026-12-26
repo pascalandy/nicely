@@ -1,65 +1,41 @@
 # A status command and a version probe get the ordinary 2-second drain after
-# their exit, even with a limit. Doctor leaves their stdout holder running.
+# their exit, even with a limit. Doctor answers while their stdout holder, which
+# lasts a minute, still runs, and leaves it running. limit_test.go of sdk/runner
+# proves the length of that drain, also when the limit passes during it.
 chmod 755 bin/ncly-hello
 chmod 755 bin/heldtool
 env PATH=$WORK/bin:$PATH
-env HOLD=status TIMEOUT=6s
-exec bash measure.sh
+env HOLD=status
+exec bash hold.sh
 grep '"id":"hello.ready","component":"hello","status":"pass"' answer.json
 grep '^running$' holder.state
-exec awk '$1 < 1.8 || $1 > 4 { print "drain took " $1 " seconds"; exit 1 }' elapsed.txt
 gone holder.pid
-rm draining
 
 env HOLD=probe
-exec bash measure.sh
+exec bash hold.sh
 grep '"id":"hello.heldtool","component":"hello","status":"pass"' answer.json
 grep '^running$' holder.state
-exec awk '$1 < 1.8 || $1 > 4 { print "drain took " $1 " seconds"; exit 1 }' elapsed.txt
-gone holder.pid
-rm draining
-
-# Expiry after the status command's exit neither cuts its drain short nor kills
-# its descendant. The finished check still passes.
-env HOLD=status TIMEOUT=1s
-exec bash measure.sh
-grep '"id":"hello.ready","component":"hello","status":"pass"' answer.json
-grep '^running$' holder.state
-exec awk '$1 < 1.8 || $1 > 4 { print "drain took " $1 " seconds"; exit 1 }' elapsed.txt
 gone holder.pid
 
--- measure.sh --
+-- hold.sh --
 #!/usr/bin/env bash
 set -Eeuo pipefail
 fct_cleanup() {
   kill "$(cat holder.pid)" 2>/dev/null || :
 }
 trap fct_cleanup EXIT
-ncly doctor hello --timeout "$TIMEOUT" --json > answer.json &
-doctor=$!
-# Start the clock once the fixture is ready to exit, after CLI startup.
-while [[ ! -e draining ]]; do
-  if ! kill -0 "$doctor" 2>/dev/null; then
-    wait "$doctor"
-    echo 'doctor exited before fixture readiness' >&2
-    exit 1
-  fi
-  sleep 0.01
-done
-TIMEFORMAT=%R
-{ time wait "$doctor"; } 2> elapsed.txt
+ncly doctor hello --timeout 1h --json > answer.json
 if ps -p "$(cat holder.pid)" -o stat= | awk '$1 !~ /^Z/ { found=1 } END { exit !found }'; then
   echo running > holder.state
 else
   echo gone > holder.state
 fi
-cat elapsed.txt holder.state
+cat holder.state
 -- bin/ncly-hello --
 #!/bin/sh
 if [ "$HOLD" = status ]; then
   sleep 60 &
   echo $! > "$WORK/holder.pid"
-  : > "$WORK/draining"
 fi
 echo '{"ok":true,"contract_version":1,"checks":[{"id":"hello.ready","component":"hello","status":"pass","message":"Ready."}]}'
 -- bin/heldtool --
@@ -67,7 +43,6 @@ echo '{"ok":true,"contract_version":1,"checks":[{"id":"hello.ready","component":
 if [ "$HOLD" = probe ]; then
   sleep 60 &
   echo $! > "$WORK/holder.pid"
-  : > "$WORK/draining"
 fi
 echo 'heldtool 1.0'
 -- bin/ncly-hello.toml --

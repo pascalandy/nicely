@@ -10,8 +10,21 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/runner"
+	"github.com/pascalandy/nicely/sdk/wrap"
+	"github.com/pascalandy/nicely/testdata/providers/hello"
 )
+
+// helloExternal is the hello fixture as an external provider. The timeout of
+// the program that hello count wraps ends as NCLY_TEST_TIMEOUT_AT asks.
+func helloExternal() {
+	shortCleanup()
+	if name := os.Getenv("NCLY_TEST_TIMEOUT_AT"); name != "" {
+		wrap.WithTimeout = timeoutAt(name)
+	}
+	provider.Main(hello.Provider)
+}
 
 // boundaryHook returns the boundary hook of record support that
 // NCLY_TEST_BOUNDARY asks for, which only the test binary reads: none when

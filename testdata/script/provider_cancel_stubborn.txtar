@@ -1,10 +1,13 @@
 # The program runner ends what a signal does not: SIGKILL once cleanup ends, which
-# the test binary shortens to 4 seconds. The drain limit keeps its 2 seconds and
-# counts from the provider's exit, so it never cuts cleanup short.
+# the test binary shortens to 4 seconds unless a case sets NCLY_TEST_STOP_AT. The
+# drain limit keeps its 2 seconds and counts from the provider's exit, so it never
+# cuts cleanup short.
 chmod 755 bin/ncly-hello
 env PATH=$WORK/bin:$PATH
 
-# A provider that answers 3 seconds after Ctrl-C keeps its key under INTERRUPTED
+# A provider that answers 3 seconds after Ctrl-C keeps its key under INTERRUPTED.
+# No force-stop comes here, however late a busy machine makes that answer
+env NCLY_TEST_STOP_AT=never
 exec exitcode exit.txt ncly hello late --json &
 waitfile fixture.pid
 kill -INT
@@ -13,10 +16,13 @@ grep '^130$' exit.txt
 answer stderr INTERRUPTED
 stderr '"output_dir":"/Users/me/out"'
 gone fixture.pid
+grep '^13s$' stops
 
-# The fixture captures its cleanup child's wait diagnostic separately.
-# It keeps a valid JSON answer and returns before the final force-stop.
+# The fixture captures its cleanup child's wait diagnostic separately. The first
+# force-stop, which comes here once that child runs, spares the provider. It keeps a
+# valid JSON answer and returns before the final force-stop.
 rm fixture.pid
+env NCLY_TEST_STOP_AT=cleanup-child.pid
 exec exitcode exit.txt ncly hello cleanup-child --json &
 waitfile fixture.pid
 kill -INT
@@ -30,6 +36,7 @@ exec cat cleanup-child.exit
 stdout '^137\n$'
 gone cleanup-child.pid
 gone fixture.pid
+env NCLY_TEST_STOP_AT=
 
 # A provider that keeps running after Ctrl-C got the signal, and SIGKILL ends it once
 # cleanup ends. A second Ctrl-C during cleanup changes nothing: it never reaches the
@@ -47,9 +54,11 @@ grep -count=1 '^INT$' signals.txt
 gone fixture.pid
 
 # A provider that answers at once keeps its key, although its child, which ignores the
-# signal, writes on its stdout 3 seconds later: the drain limit counts from the
-# provider's exit, so cleanup never lets a descendant write into the answer
+# signal, holds its stdout: the drain limit counts from the provider's exit, so cleanup
+# never lets a descendant write into the answer. The child writes only when nobody closed
+# that stdout 10 seconds after the answer, before the 15 seconds of cleanup end
 rm fixture.pid
+env NCLY_TEST_STOP_AT=never
 exec exitcode exit.txt ncly hello leaky --json &
 waitfile fixture.pid
 kill -INT
@@ -87,8 +96,8 @@ stubborn)
   trap 'echo TERM >> "$WORK/signals.txt"' TERM
   ;;
 leaky)
-  trap 'echo "{\"ok\":true,\"contract_version\":1,\"output_dir\":\"/Users/me/out\"}"; exit 0' INT TERM
-  (trap '' INT TERM; sleep 3; echo late) &
+  trap 'echo "{\"ok\":true,\"contract_version\":1,\"output_dir\":\"/Users/me/out\"}"; : > "$WORK/answered"; exit 0' INT TERM
+  (trap '' INT TERM; exec python3 leaky.py) &
   ;;
 esac
 echo $$ > "$WORK/fixture.tmp"
@@ -98,6 +107,19 @@ while :; do sleep 0.1; done
 echo $$ > "$WORK/cleanup-child.tmp"
 mv "$WORK/cleanup-child.tmp" "$WORK/cleanup-child.pid"
 exec sleep 30
+-- leaky.py --
+import os
+import select
+import time
+from pathlib import Path
+
+while not (Path(os.environ["WORK"]) / "answered").exists():
+    time.sleep(0.01)
+# A pipe reports its closed reader even when no event is asked for.
+stdout = select.poll()
+stdout.register(1, 0)
+if not stdout.poll(10_000):
+    print("late", flush=True)
 -- late.py --
 import json
 import os

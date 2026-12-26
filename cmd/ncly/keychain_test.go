@@ -50,9 +50,13 @@ type callRecord struct {
 var errRefused = errors.New("test keychain: unavailable")
 
 // useTestKeychain makes ncly use the test keychain, with limits short
-// enough for a scenario to wait for one.
+// enough for a scenario to wait for one. Under child, a signal ends the call,
+// so the limits stay long: a busy machine can send that signal late.
 func useTestKeychain() {
 	keys = testKeychain{}
+	if strings.HasSuffix(os.Getenv("NCLY_TEST_KEYCHAIN"), "child") {
+		return
+	}
 	keychain.InteractiveLimit = 2 * time.Second
 	keychain.Limit = 2 * time.Second
 }

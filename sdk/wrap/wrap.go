@@ -38,6 +38,10 @@ const OutputLimit = 1_000_000
 // ProbeLimit bounds the version probe of a program, within its Timeout.
 const ProbeLimit = 10 * time.Second
 
+// WithTimeout starts the timeout of a run. Only the test binary replaces it,
+// to end the timeout at a state that a scenario observes.
+var WithTimeout = context.WithTimeoutCause
+
 // Program is one program that a handler runs through Run.
 type Program struct {
 	// Name is a program that the command declares in requires.bins, such as
@@ -133,7 +137,7 @@ func Run(ctx context.Context, call provider.Call, p Program, decode func(Ended) 
 	work, probe := ctx, ProbeLimit
 	if p.Timeout > 0 {
 		var cancel context.CancelFunc
-		work, cancel = context.WithTimeout(ctx, p.Timeout)
+		work, cancel = WithTimeout(ctx, p.Timeout, context.DeadlineExceeded)
 		defer cancel()
 		probe = min(probe, p.Timeout)
 	}

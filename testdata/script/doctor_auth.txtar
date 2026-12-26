@@ -61,24 +61,16 @@ stdout '\{"id":"auth\.openai","component":"auth","status":"fail","code":"KEYRING
 env NCLY_TEST_KEYCHAIN=
 
 # A keychain that never answers warns once its shortened limit passes within a longer
-# --timeout, and doctor asks it nothing more
+# --timeout, and doctor asks it nothing more. It asks last: the probe of plain, which copies
+# the calls so far, finds none. doctor_timeout_test.go proves a --timeout below that limit
 cp seed.jsonl test-keychain.jsonl
 env NCLY_TEST_KEYCHAIN=hang
 env OPENAI_API_KEY=oa-from-env
-exec ncly doctor --timeout 6s --json
+exec ncly doctor --timeout 1h --json
 stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRING_ENV_ONLY",'
-grep -count=1 '"call":"get"' test-keychain.jsonl
-
-# With a --timeout shorter than that limit, the checks of the fixture's component still
-# pass, because doctor runs auth last, and only the auth checks fail with CHECK_TIMEOUT
-cp seed.jsonl test-keychain.jsonl
-exits 78 ncly doctor --timeout 1 --json
-stdout '\{"id":"auth\.keychain","component":"auth","status":"fail","code":"CHECK_TIMEOUT","message":"The keychain did not answer within --timeout\.","hint":"Run ncly doctor again with a longer --timeout\."\}'
-stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
-stdout '\{"id":"auth\.openai","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
 stdout '\{"id":"hello\.plain","component":"hello","status":"pass",'
-! stdout '"component":"(core|providers|hello)","status":"fail"'
 grep -count=1 '"call":"get"' test-keychain.jsonl
+cmp asked.jsonl seed.jsonl
 env NCLY_TEST_KEYCHAIN=
 
 # A keychain that answers its check, then refuses a read, warns with KEYRING_ENV_ONLY:
@@ -112,18 +104,10 @@ exits 130 ncly doctor auth --json
 ! stdout .
 answer stderr INTERRUPTED
 
-# A keychain that refuses the check before --timeout passes keeps that answer, even when the
-# deadline passes while doctor waits for a signal that could have come with the refusal. The
-# checks of the keys then find the deadline passed
-env NCLY_TEST_KEYCHAIN=unavailable
+# Without a component, doctor lists the auth checks after core and before the providers
+env NCLY_TEST_KEYCHAIN=
 env DEEPGRAM_API_KEY=dg-from-env
 env OPENAI_API_KEY=oa-from-env
-exits 78 ncly doctor auth --timeout 20ms --json
-stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRING_ENV_ONLY",'
-stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
-env NCLY_TEST_KEYCHAIN=
-
-# Without a component, doctor lists the auth checks after core and before the providers
 exec ncly doctor --json
 stdout '"checks":\[\{"id":"core\.config",[^}]*\},\{"id":"auth\.keychain",[^}]*\},\{"id":"auth\.grants",[^}]*\},\{"id":"auth\.deepgram",[^}]*\},\{"id":"auth\.openai",[^}]*\},\{"id":"extensions\.hello",'
 
@@ -147,7 +131,8 @@ pass  auth.openai    The key comes from the keychain.
 {"format_version":1,"grants":[{"service":"deepgram","domain":"hello","path":"@WORK@/bin/ncly-hello","granted_at":"2026-10-17T04:00:00Z"},{"service":"openai","domain":"hello","path":"@WORK@/bin/ncly-hello","granted_at":"2026-10-17T04:00:00Z"}]}
 -- bin/plain --
 #!/bin/sh
-exit 0
+/bin/cat "$WORK/test-keychain.jsonl" > "$WORK/asked.jsonl"
+echo 'plain 1.0'
 -- bin/ncly-hello --
 #!/bin/sh
 echo "$0" >> "$WORK/ran"
@@ -166,6 +151,7 @@ summary = "hello.summary"
 requires = { bins = ["plain"], keys = ["openai", "deepgram"] }
 
 [programs.plain]
+version = "1.0"
 -- bin/ncly-hello.locales/en.toml --
 ["hello.summary"]
 description = "Summary of the fixture."

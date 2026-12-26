@@ -42,6 +42,7 @@ func TestRunReadsACompletionListUntilItsLimit(t *testing.T) {
 		{"a limit below the drain limit", true, time.Second, time.Second},
 		{"a limit above the drain limit", true, 3 * time.Second, 3 * time.Second},
 		{"an ordinary program", false, 3 * time.Second, runner.DrainLimit},
+		{"an ordinary program whose limit passes during the drain", false, time.Second, runner.DrainLimit},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
