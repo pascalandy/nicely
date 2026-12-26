@@ -9,46 +9,63 @@ import (
 	"golang.org/x/net/html"
 )
 
-// scriptEnd needs a character that ends the name of the tag, so </scripts> is no end.
-var scriptEnd = regexp.MustCompile(`(?i)</script[\t\n\f\r />]`)
+var (
+	scriptEnd   = regexp.MustCompile(`^(?i)</script[\t\n\f\r />]`)
+	scriptStart = regexp.MustCompile(`^(?i)<script[\t\n\f\r />]`)
+	// changed matches what monolith can write in another way than the file: spaces, and other characters than ASCII.
+	changed = regexp.MustCompile(`&#[0-9]+;|[^!-~]+`)
+)
 
-// plain keeps what monolith never changes in a script: the ASCII text without the ends of lines of Windows.
-func plain(text []byte) string {
-	return string(bytes.TrimSpace(bytes.Map(func(r rune) rune {
-		if r == '\r' || r > 0x7e {
-			return -1
+// whole reports whether an HTML page that holds the script ends it where the file ends. It follows the script data
+// states of the HTML standard: </script> does not count after <!-- <script> and before the next </script> or -->.
+func whole(script []byte) bool {
+	text := append(bytes.Clone(script), "</script>"...)
+	comment, inner := false, false
+	for i := 0; i < len(text); i++ {
+		rest := text[i:min(i+9, len(text))]
+		switch {
+		case !comment && bytes.HasPrefix(rest, []byte("<!--")):
+			// The same two dashes can also start the end of the comment, as in <!-->.
+			comment, i = true, i+1
+		case comment && bytes.HasPrefix(rest, []byte("-->")):
+			comment, inner = false, false
+		case inner && scriptEnd.Match(rest):
+			inner = false
+		case scriptEnd.Match(rest):
+			return i == len(script)
+		case comment && scriptStart.Match(rest):
+			inner = true
 		}
-		return r
-	}, text)))
+	}
+	return false
 }
 
-// brokenScript finds a file that ends its own script element early, because it holds the text </script. The page then
-// has a script that stops there. The name of the file says nothing, because monolith writes any file inline.
-func (c Contents) brokenScript(files map[string]bool) error {
-	if len(c.inline) == 0 {
-		return nil
-	}
+// suspects returns the files that break a page when they are a script in it, with their text without the changes of monolith.
+func suspects(files map[string]bool) (map[string]string, error) {
+	found := map[string]string{}
 	for path := range files {
 		text, err := os.ReadFile(path)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		// After <!-- <script>, the end that monolith writes does not count. The script then goes on after this end.
-		if bytes.Contains(text, []byte("<!--")) {
-			for script := range c.inline {
-				if rest, long := strings.CutPrefix(script, plain(text)); long && strings.HasPrefix(strings.TrimSpace(rest), "</script>") {
-					return &PageError{path, "script"}
-				}
-			}
-		}
-		// Inside <!-- <script>, the first end does not count, so try each one.
-		for _, at := range scriptEnd.FindAllIndex(text, -1) {
-			if c.inline[plain(text[:at[0]])] {
-				return &PageError{path, "script"}
-			}
+		if !whole(text) {
+			found[path] = changed.ReplaceAllString(string(text), "")
 		}
 	}
-	return nil
+	return found, nil
+}
+
+// findBroken looks for a suspect that monolith wrote as a script. It writes any other file, such as an image, as data.
+func (c *Contents) findBroken(page []byte) {
+	if len(c.suspects) == 0 || c.broken != "" {
+		return
+	}
+	text := changed.ReplaceAllString(string(page), "")
+	for path, script := range c.suspects {
+		if strings.Contains(text, script+"</script>") {
+			c.broken = path
+		}
+	}
 }
 
 // cut reports a page that is empty, or that ends inside a tag, a comment, or an element that holds only text.

@@ -22,19 +22,19 @@ var none = Options{NoAudio: true, NoCSS: true, NoFrames: true, NoFonts: true, No
 func TestVerify(t *testing.T) {
 	for name, options := range map[string]Options{"page": {}, "bare": none, "isolated": {Isolate: true}} {
 		raw, r := file(t, name+".real"), Request{Options: options}
-		if _, err := r.verify(raw, nil, nil); err != nil {
+		if _, err := r.verify(raw, nil, runLog{}); err != nil {
 			t.Fatal(name, err)
 		}
 		for n := range raw {
-			if _, err := r.verify(raw[:n], []byte("<p>"), nil); err == nil {
+			if _, err := r.verify(raw[:n], []byte("<p>"), runLog{}); err == nil {
 				t.Fatalf("%s: a cut at byte %d of %d passes", name, n, len(raw))
 			}
 		}
-		if _, err := r.verify(append(raw, "junk\n"...), nil, nil); err == nil {
+		if _, err := r.verify(append(raw, "junk\n"...), nil, runLog{}); err == nil {
 			t.Errorf("%s: other text after the page passes", name)
 		}
 		r.NoCSS = !r.NoCSS
-		if _, err := r.verify(raw, nil, nil); err == nil {
+		if _, err := r.verify(raw, nil, runLog{}); err == nil {
 			t.Errorf("%s: another policy passes", name)
 		}
 	}

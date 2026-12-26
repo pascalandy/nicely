@@ -43,16 +43,35 @@ func TestBrokenScript(t *testing.T) {
 		"image":             {"data </script> data", `<img src="data:,x"><script>var a=1</script>`, false},
 		"frame":             {"<p>a</p><script>b()</script>", `<iframe src="data:text/html,<p>a</p><script>b()</script>"></iframe>`, false},
 		"in a frame":        {"c('</script>')", `<iframe srcdoc="<script>c('</script>')</script>"></iframe>`, true},
-		"accent":            {"d('\xe9 </script>')", "<script>d('\u00e9 </script>')</script>", true},
+		"accent":            {"d('\xe9 </script>')", "<script>d('&#65533; </script>')</script>", true},
+		"arrow":             {"d('\u2192'); e('<!-- <script>')", "<script>d('&#8594;'); e('<!-- <script>')\n</script><p>f</p>", true},
+		"less than":         {"a='<!--'; i<10; b='<script>'", "<script>a='<!--'; i<10; b='<script>'</script></head><body></body></html>", true},
+		"fallback":          {"a('<!-- <script>')", "<script>// none\na('<!-- <script>')</script>", true},
 	} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, []byte(tc.file), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		var c Contents
-		c.page([]byte(tc.page), nil)
-		if err := c.brokenScript(map[string]bool{path: true}); (err != nil) != tc.want {
-			t.Errorf("%s: %v", name, err)
+		var err error
+		if c.suspects, err = suspects(map[string]bool{path: true}); err != nil {
+			t.Fatal(err)
+		}
+		if c.page([]byte(tc.page), nil); (c.broken != "") != tc.want {
+			t.Errorf("%s: %q", name, c.broken)
+		}
+	}
+}
+
+func TestWhole(t *testing.T) {
+	for text, want := range map[string]bool{
+		"": true, "a()": true, "a='<!--'": true, "a='</scripts>'": true, "a='</script'": true, "a='<\\/script>'": true, "a='<script>'": true,
+		"<!-- <script> -->": true, "<!-- <script> </script> -->": true, "<!--><script>": true, "<!---><script>": true, "<!-- <scripts>": true,
+		"a='</script>'": false, "a='</SCRIPT >'": false, "</script/>": false, "<!-- <script>": false, "<!-- <SCRIPT\n": false, "<!--<!--<script ": false,
+		"a='<!--'; i<10; b='<script>'": false, "<!-- </script>": false, "<!-- <script> --> </script>": false, "<!-- <script> </script> </script>": false,
+	} {
+		if got := whole([]byte(text)); got != want {
+			t.Errorf("%q: %v", text, got)
 		}
 	}
 }

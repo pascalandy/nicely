@@ -65,7 +65,8 @@ func TestSave(t *testing.T) {
 func TestLosses(t *testing.T) {
 	dir := t.TempDir()
 	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
-	tool(t, answer(`<object data="b.png"></object><a href="file:///x">x</a>�`, "file:///gone/c.png (file not found)", "file:///usr/d.png"))
+	outside := writeFile(t, filepath.Join(t.TempDir(), "d.png"), "image")
+	tool(t, answer(`<object data="b.png"></object><a href="file:///x">x</a>�`, "file:///gone/c.png (file not found)", "file://"+outside))
 	v, data := run(t, newCall(t, flags{"allow-missing": "true"}, input, filepath.Join(dir, "x.html")))
 	if v.Exit != 0 || data["missing_assets"] != 2 || data["local_links"] != 1 || data["replaced_characters"] != 1 || data["outside_files"] != 1 {
 		t.Errorf("%+v %v", v, data)

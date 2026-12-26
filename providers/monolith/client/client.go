@@ -182,11 +182,7 @@ func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result
 			return err
 		}
 		res.Files, res.Missing, res.Outside = len(log.files), len(log.missing), log.outside()
-		res.Contents, err = r.verify(raw, page, log.missing)
-		if broken := res.brokenScript(log.files); broken != nil {
-			return broken
-		}
-		if err != nil {
+		if res.Contents, err = r.verify(raw, page, log); err != nil {
 			return err
 		}
 		if lost := res.Missing + res.Left; lost > 0 && !r.AllowMissing {
@@ -272,7 +268,7 @@ func (r Request) checkFiles(log runLog) error {
 var savedMark = regexp.MustCompile(`^<!-- Saved from local source at \S+ using monolith v\S+ -->\n`)
 
 // verify reads the output whole. monolith copies a file that is no HTML without a change and with exit 0.
-func (r Request) verify(raw, page []byte, missing map[string]bool) (Contents, error) {
+func (r Request) verify(raw, page []byte, log runLog) (Contents, error) {
 	var c Contents
 	if !savedMark.Match(raw) {
 		if bytes.Equal(bytes.TrimSuffix(raw, []byte("\n")), bytes.TrimSuffix(page, []byte("\n"))) {
@@ -280,7 +276,14 @@ func (r Request) verify(raw, page []byte, missing map[string]bool) (Contents, er
 		}
 		return c, errors.New("monolith wrote no page")
 	}
-	c.page(raw, missing)
+	var err error
+	if c.suspects, err = suspects(log.files); err != nil {
+		return c, err
+	}
+	c.page(raw, log.missing)
+	if c.broken != "" {
+		return c, &PageError{c.broken, "script"}
+	}
 	if !c.closed || !bytes.HasSuffix(raw, []byte("\n")) {
 		return c, errors.New("the page is cut")
 	}

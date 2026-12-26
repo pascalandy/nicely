@@ -22,9 +22,10 @@ type Contents struct {
 	firstLeft, policy string
 	closed, dropsRule bool
 	missing           map[string]bool
-	// inline holds the plain text of each script in the page, also the empty text.
-	inline map[string]bool
-	other  int
+	// suspects holds the scripts that would break the page, and broken the one that does.
+	suspects map[string]string
+	broken   string
+	other    int
 }
 
 // emptyImage starts the image that takes the place of a removed one.
@@ -87,9 +88,10 @@ func (c *Contents) page(raw []byte, missing map[string]bool) {
 
 // markup reports whether the text ends with its html element, and then only with comments.
 func (c *Contents) markup(raw []byte, top bool) bool {
+	c.findBroken(raw)
 	z := html.NewTokenizer(bytes.NewReader(raw))
 	var inside, media string
-	closed, empty := false, false
+	closed := false
 	for {
 		kind := z.Next()
 		switch kind {
@@ -106,8 +108,6 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			switch inside {
 			case "script":
 				c.Scripts++
-				empty = false
-				c.script(plain(text))
 			case "style":
 				c.Styles++
 				c.css(string(text))
@@ -116,10 +116,7 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			}
 		case html.EndTagToken:
 			name, _ := z.TagName()
-			if empty {
-				c.script("")
-			}
-			closed, inside, empty = string(name) == "html", "", false
+			closed, inside = string(name) == "html", ""
 			if string(name) == media {
 				media = ""
 			}
@@ -138,17 +135,9 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			if top && c.policy == "" && tag.Data == "meta" && strings.EqualFold(attributes["http-equiv"], "Content-Security-Policy") {
 				c.policy = attributes["content"]
 			}
-			empty = tag.Data == "script" && attributes["src"] == ""
 			c.element(tag.Data, media, attributes)
 		}
 	}
-}
-
-func (c *Contents) script(text string) {
-	if c.inline == nil {
-		c.inline = map[string]bool{}
-	}
-	c.inline[text] = true
 }
 
 func (c *Contents) element(name, media string, a map[string]string) {
