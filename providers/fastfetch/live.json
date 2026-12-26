@@ -1,5 +1,6 @@
 {
   "Fixtures": {
+    "custom.jsonc": "eyJtb2R1bGVzIjpbeyJ0eXBlIjoiY3VzdG9tIiwiZm9ybWF0IjoiYWxsbyJ9LCJsb2NhbGUiXX0K",
     "image.png": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4nGP4z8DAAMIM/4EAAB/uBfsL2WiLAAAAAElFTkSuQmCC",
     "logo.txt": "QUIKQ0QK",
     "broken.png": "iVBORw0KGgpyZXN0",
@@ -492,8 +493,8 @@
           "ID": "module-custom",
           "Args": [
             "show",
-            "custom",
-            "locale",
+            "--config",
+            "custom.jsonc",
             "--json"
           ],
           "Expected": {

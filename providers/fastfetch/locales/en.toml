@@ -146,7 +146,7 @@ other = "Number of frames, from 1 to 100"
 
 ["fastfetch.flag.text"]
 description = "Summary of --text"
-other = "Give the report as text instead of facts"
+other = "Give the report as text instead of facts, with a line for each module that found nothing"
 
 ["fastfetch.flag.force"]
 description = "Summary of --force"
@@ -521,6 +521,30 @@ other = "The logo type {{.Value}} needs a size."
 ["fastfetch.hint.logo_needs_size"]
 description = "Hint for an image type that needs a size"
 other = "Pass both --logo-width and --logo-height."
+
+["fastfetch.error.nothing_value"]
+description = "Error when no module found a fact, and the first one gave no reason"
+other = "No module found anything. {{.Value}} gave no value."
+
+["fastfetch.hint.nothing_value"]
+description = "Hint when no module found a fact, and the first one gave no reason"
+other = "This computer may lack the device or the desktop. Run ncly fastfetch show for the default facts."
+
+["fastfetch.error.nothing_drawn"]
+description = "Error when a text report is empty"
+other = "The report is empty."
+
+["fastfetch.hint.nothing_drawn"]
+description = "Hint when a text report is empty"
+other = "Name a module that gives a fact, or add a logo."
+
+["fastfetch.error.config_no_fact"]
+description = "Error when a config names no module that gives a fact"
+other = "The config names no module that gives a fact."
+
+["fastfetch.hint.config_no_fact"]
+description = "Hint when a config names no module that gives a fact"
+other = "Add a module such as os or cpu. Run ncly fastfetch modules list to list the modules."
 
 ["fastfetch.error.nothing_detected"]
 description = "Error when no module found a fact"

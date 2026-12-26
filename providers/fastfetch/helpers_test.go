@@ -40,11 +40,8 @@ func fake(t *testing.T, script string) {
 	t.Setenv("PATH", bin)
 }
 
-// found answers each named module as a fact, as a text report asks for it. The script then only draws.
-const found = `if [ "$3" = "--json" ]; then
-  [ "$4" = "--structure" ] || set -- "$1" "$2" "$3" "$4" OS
-  IFS=:; for m in $5; do list="$list${list:+,}{\"type\":\"$m\",\"result\":\"x\"}"; done; echo "[$list]"; exit 0
-fi
+// found answers the run that looks for missing modules with one line and no error. The script then only draws.
+const found = `case " $* " in *" --show-errors "[tf]*) echo "OS: x"; exit 0 ;; esac
 `
 
 // says prints one answer for a report.
