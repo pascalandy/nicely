@@ -78,11 +78,14 @@ func (c Client) checkLogo(ctx context.Context, s scratch, root map[string]any) e
 		return configError("config_logo")
 	}
 	logo.Type = strings.ToLower(logo.Type)
-	if logo.Type == typeCommandRaw {
+	if logo.Type == typeCommandRaw || logo.Type == logoNone {
 		return nil
 	}
 	if logo.Type == "auto" {
 		logo.Type = ""
+	}
+	if strings.EqualFold(logo.Source, logoNone) && (logo.Type == "" || slices.Contains(namedLogos, logo.Type)) {
+		return nil
 	}
 	if logo.Type == "" && logo.Source != "" {
 		logo.Type = logoBuiltin
@@ -90,7 +93,7 @@ func (c Client) checkLogo(ctx context.Context, s scratch, root map[string]any) e
 	if logo.Type == "" {
 		return nil
 	}
-	if !slices.Contains(slices.Concat(namedLogos, fileLogos, textLogos, []string{logoNone}), logo.Type) {
+	if !slices.Contains(slices.Concat(namedLogos, fileLogos, textLogos), logo.Type) {
 		// An image needs the terminal and the checks of --logo. chafa and kitten are other programs.
 		return &Error{Code: CodeLogoInvalid, Reason: "config_image", Value: logo.Type}
 	}

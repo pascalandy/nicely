@@ -72,3 +72,24 @@ err: Logo: Failed to load / convert the image source
 $ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type chafa   (without imagemagick, on the same terminal)
 err: Logo: Image Magick library not found
 
+## A preset of the user, and logos that a config may hold
+ART is art.txt, XDG_DATA_HOME is data, and data/fastfetch/presets/mine.jsonc holds: {"modules":["nope"],"logo":{"type":"file-raw","source":"$ART"}}
+$ fastfetch --config mine --pipe
+out: ART
+out:
+exit 0
+
+none.jsonc holds: {"logo":"none","modules":["break"]}
+$ fastfetch --config none.jsonc --pipe
+out:
+exit 0
+
+none-arch.jsonc holds: {"logo":{"type":"none","source":"arch"},"modules":["break"]}
+$ fastfetch --config none-arch.jsonc --pipe
+out:
+exit 0
+
+hyphen.jsonc holds: {"logo":{"type":"data-raw","source":"---"},"modules":["break"]}
+$ fastfetch --config hyphen.jsonc --pipe
+out: ---
+exit 0

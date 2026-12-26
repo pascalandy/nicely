@@ -51,6 +51,9 @@ func wholeJPEG(b []byte) bool {
 		case marker == 0xff:
 			b = b[1:]
 			continue
+		case marker == 0x01, marker >= 0xd0 && marker <= 0xd7:
+			b = b[2:]
+			continue
 		case marker == 0xd9:
 			return scanned
 		case len(b) < 4 || int(binary.BigEndian.Uint16(b[2:])) < 2 || 2+int(binary.BigEndian.Uint16(b[2:])) > len(b):
@@ -62,7 +65,7 @@ func wholeJPEG(b []byte) bool {
 			}
 		}
 		scanned = true
-		for len(b) >= 2 && (b[0] != 0xff || b[1] == 0 || b[1] >= 0xd0 && b[1] <= 0xd7) {
+		for len(b) >= 2 && (b[0] != 0xff || b[1] == 0 || b[1] == 0xff || b[1] >= 0xd0 && b[1] <= 0xd7) {
 			b = b[1:]
 		}
 	}
@@ -111,10 +114,15 @@ func wholeGIF(b []byte) bool {
 
 // wholeWebP checks the length of the file and of each chunk.
 func wholeWebP(b []byte) bool {
-	if len(b) < 20 || string(b[8:12]) != "WEBP" || uint64(binary.LittleEndian.Uint32(b[4:]))+8 > uint64(len(b)) {
+	if len(b) < 20 || string(b[8:12]) != "WEBP" {
 		return false
 	}
-	b, pixels := b[12:8+binary.LittleEndian.Uint32(b[4:])], false
+	// The length counts the name WEBP and all that follows it.
+	length := uint64(binary.LittleEndian.Uint32(b[4:]))
+	if length < 4 || length+8 > uint64(len(b)) {
+		return false
+	}
+	b, pixels := b[12:8+length], false
 	for len(b) >= 8 {
 		size := uint64(binary.LittleEndian.Uint32(b[4:]))
 		size += size & 1

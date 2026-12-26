@@ -56,11 +56,18 @@ func (c Client) logoArgs(ctx context.Context, s scratch, l Logo) (args []string,
 	if (l.Width != 0 || l.Height != 0) && !l.IsImage() {
 		return nil, nil, Usage("logo_size", l.Type)
 	}
+	if l.Type == "" && strings.EqualFold(l.Source, logoNone) {
+		l = Logo{Type: logoNone}
+	}
 	if l.Type == "" && l.Source != "" {
 		l.Type = logoBuiltin
 	}
 	if l.Type == "" {
 		return nil, nil, nil
+	}
+	if slices.Contains(textLogos, l.Type) && strings.HasPrefix(l.Source, "-") {
+		// fastfetch would read the text as a flag. The text of a config has no such limit.
+		return nil, nil, Usage("logo_text", l.Source)
 	}
 	source, proof, err := c.logoSource(ctx, s, l)
 	if err != nil {
@@ -93,7 +100,7 @@ func (c Client) logoSource(ctx context.Context, s scratch, l Logo) (source strin
 			err = c.checkLogoName(ctx, l)
 		}
 	case slices.Contains(textLogos, l.Type):
-		if source == "" || source[0] == '-' || strings.Contains(source, "\x00") {
+		if source == "" || strings.Contains(source, "\x00") {
 			err = Usage("logo_text", source)
 		}
 	case slices.Contains(fileLogos, l.Type), l.IsImage():
