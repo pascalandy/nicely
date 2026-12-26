@@ -46,7 +46,7 @@ func put(t *testing.T, path, text string) {
 
 // TestArgumentsAndEnvironment checks that no word of the caller reads as a flag, and that no variable of the caller reaches qsv.
 func TestArgumentsAndEnvironment(t *testing.T) {
-	c := fake(t, `{ for a in "$@"; do echo "$a"; done; echo "$QSV_NO_HEADERS|$QSV_DOTENV_PATH|$HTTPS_PROXY|$HOME|$QSV_NO_UPDATE"; } > "$OUT"`)
+	c := fake(t, `{ for a in "$@"; do echo "$a"; done; echo "$QSV_NO_HEADERS|$QSV_DOTENV_PATH|$HTTPS_PROXY|$HOME|$QSV_NO_UPDATE|$QSV_SKIP_FORMAT_CHECK"; } > "$OUT"`)
 	t.Setenv("QSV_NO_HEADERS", "1")
 	t.Chdir(t.TempDir())
 	put(t, "-in.csv", "a\n1\n")
@@ -71,7 +71,7 @@ func TestArgumentsAndEnvironment(t *testing.T) {
 		}
 	}
 	last := strings.Split(got[9], "|")
-	if last[0] != "" || last[1] != "<NONE>" || last[2] != deadProxy || !strings.Contains(last[3], "ncly-qsv-") || last[4] != "1" {
+	if last[0] != "" || last[1] != "<NONE>" || last[2] != deadProxy || !strings.Contains(last[3], "ncly-qsv-") || last[4] != "1" || last[5] != "" {
 		t.Errorf("environment %q", last)
 	}
 	if !strings.Contains(got[8], "ncly-qsv-") || !strings.HasSuffix(got[8], "/-in.csv") {
@@ -148,14 +148,14 @@ func TestDamagedFormats(t *testing.T) {
 
 // TestScriptsNameTheFileOfTheCaller checks that no private path stays in a load script.
 func TestScriptsNameTheFileOfTheCaller(t *testing.T) {
-	c := fake(t, `for a in "$@"; do last=$a; case "$a" in */out/*) OUT=$a;; esac; done; echo "copy from '$last' or '../..$last' or '../../${last#"$BASE"/}'" > "$OUT"`)
+	c := fake(t, `for a in "$@"; do last=$a; case "$a" in */out/*) OUT=$a;; esac; done; echo "copy from '$last' or '../..$last' or '../../${last#"$BASE"/}' or 'sub/${last#"$BASE"/}' or '${last#"$BASE"/}'" > "$OUT"`)
 	t.Setenv("BASE", os.TempDir())
 	t.Chdir(t.TempDir())
 	put(t, "it's.csv", "a\n1\n")
 	if _, err := c.Run(t.Context(), provider.Call{Path: "qsv to postgresdump"}, Request{Op: "to postgresdump", Args: map[string]string{"out": "out.sql"}, Inputs: []string{"it's.csv"}}); err != nil {
 		t.Fatal(err)
 	}
-	if text, err := os.ReadFile("out.sql"); err != nil || string(text) != "copy from 'it''s.csv' or 'it''s.csv' or 'it''s.csv'\n" {
+	if text, err := os.ReadFile("out.sql"); err != nil || string(text) != "copy from 'it''s.csv' or 'it''s.csv' or 'it''s.csv' or 'it''s.csv' or 'it''s.csv'\n" {
 		t.Fatalf("got %q, %v", text, err)
 	}
 }

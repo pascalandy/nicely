@@ -776,3 +776,60 @@ stdout:
 stderr:
 --forget: could not look up the model `m1` at the LLM API (error sending request for url (http://localhost:1234/v1/models)); using the name as given. If the cached run used a short model name, pass the full one.
 Removed the cached Tags answer
+
+Runs after the second review. With QSV_SKIP_FORMAT_CHECK, qsv reads a cut file as CSV.
+
+$ QSV_SKIP_FORMAT_CHECK=1 qsv count cut.avro
+exit 0
+stdout:
+0
+
+stderr:
+
+$ qsv count cut.avro
+exit 1
+stdout:
+
+stderr:
+io error: Failed to convert special format: out-of-spec: Avro header ends early
+
+$ QSV_SKIP_FORMAT_CHECK=1 qsv count cut.parquet
+exit 0
+stdout:
+0
+
+stderr:
+
+$ qsv count cut.parquet
+exit 1
+stdout:
+
+stderr:
+io error: Failed to convert special format: parquet: File out of specification: The file must end with PAR1 or PARE
+
+$ qsv count d.xlsx
+exit 1
+stdout:
+
+stderr:
+io error: d.xlsx is using an unsupported file format: xlsx. Set QSV_SKIP_FORMAT_CHECK to skip input format checking.
+
+A key that several rows share. The row 1,al,10 of left.csv is missing, and the order changes from run to run.
+
+$ cat left.csv right.csv
+id,name,n
+1,al,10
+4,al,40
+id,name,n
+1,al,11
+5,di,50
+
+$ qsv diff --key name left.csv right.csv
+exit 0
+stdout:
+diffresult,id,name,n
+-,4,al,40
++,1,al,11
++,5,di,50
+
+stderr:

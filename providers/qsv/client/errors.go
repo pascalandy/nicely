@@ -119,6 +119,7 @@ var stderrRules = []struct {
 	{1, "File out of specification", badInput},
 	{1, "kind: InvalidInput", badInput},
 	{1, "Failed to convert special format", badInput},
+	{1, "unsupported file format", badInput},
 	{1, "Cannot compile JSONschema", badInput},
 	{2, "not supported. The excel command", badInput},
 	{2, "", badRequest},
