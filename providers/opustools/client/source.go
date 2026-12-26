@@ -48,6 +48,24 @@ func inspectSource(path string, o EncodeOptions) (Source, error) {
 	return s, nil
 }
 
+// checkForm compares the size of the whole form with the file. end is where the sound ends.
+// A program that writes to a pipe leaves 0 or a very large size. Some programs count the 8 bytes before the form too.
+func checkForm(r *io.SectionReader, order binary.ByteOrder, end int64) error {
+	const header = 8
+	form, err := chunkAt(r, 0, order)
+	switch {
+	case err != nil:
+		return err
+	case form.size == 0 || form.size >= wavStream:
+		return nil
+	case form.at+form.size > r.Size()+header:
+		return errCut
+	case form.at+form.size < end:
+		return errDamaged
+	}
+	return nil
+}
+
 func readSource(r *io.SectionReader, o EncodeOptions) (Source, error) {
 	if o.Raw {
 		return o.rawSource(r.Size())
@@ -166,7 +184,11 @@ func readWAV(r *io.SectionReader, toEnd bool) (Source, error) {
 	size := data.size
 	if toEnd || size == 0 || size >= wavStream {
 		size = rest - rest%frame
-	} else if err := checkEnd(r, data, frame); err != nil {
+		// A pad byte makes the length of the chunk even.
+		if pad := rest%frame == 1 && rest&1 == 0; size < rest && !toEnd && !pad {
+			return s, errCut
+		}
+	} else if err := errors.Join(checkForm(r, binary.LittleEndian, data.at+data.size), checkEnd(r, data, frame)); err != nil {
 		return s, err
 	}
 	s.Frames = size / frame
@@ -185,8 +207,12 @@ func checkEnd(r *io.SectionReader, data chunk, frame int64) error {
 	if data.size%frame != 0 || data.size <= 4*frame && data.next() < r.Size() {
 		return errDamaged
 	}
-	for at := data.next(); at < r.Size(); {
-		c, err := chunkAt(r, at, binary.LittleEndian)
+	return checkChunks(r, data.next(), binary.LittleEndian)
+}
+
+func checkChunks(r *io.SectionReader, at int64, order binary.ByteOrder) error {
+	for at < r.Size() {
+		c, err := chunkAt(r, at, order)
 		if err != nil || c.at+c.size > r.Size() {
 			return errDamaged
 		}
@@ -242,9 +268,13 @@ func readAIFF(r *io.SectionReader, compressed bool) (Source, error) {
 	if binary.BigEndian.Uint32(place[4:]) != 0 {
 		return s, errUnsupported
 	}
-	end := sound.at + 8 + int64(binary.BigEndian.Uint32(place)) + s.Frames*int64(s.Channels*bits/8)
-	if end > sound.at+sound.size || end > r.Size() {
+	frame := int64(s.Channels * bits / 8)
+	end, last := sound.at+8+int64(binary.BigEndian.Uint32(place))+s.Frames*frame, sound.at+sound.size
+	if end > last || last > r.Size() {
 		return s, errCut
 	}
-	return s, nil
+	if last-end >= max(frame, 2) {
+		return s, errDamaged
+	}
+	return s, errors.Join(checkForm(r, binary.BigEndian, last), checkChunks(r, sound.next(), binary.BigEndian))
 }

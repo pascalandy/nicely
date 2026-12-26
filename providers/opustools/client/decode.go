@@ -26,6 +26,8 @@ type Decoded struct {
 	Links                int
 	Channels, Rate, Bits int
 	Peak                 float64
+	// Messages holds what opusdec said of a file that it made.
+	Messages []string
 }
 
 func (r DecodeRequest) args() ([]string, error) {
@@ -154,12 +156,13 @@ func (c Client) Decode(ctx context.Context, call provider.Call, r DecodeRequest)
 	}
 	args = append(args, "--rate="+strconv.Itoa(res.Rate))
 	size, err := r.write(job{
-		run: func(output, ranges string) error {
+		run: func(output, ranges string) (err error) {
 			all := slices.Clone(args)
 			if ranges != "" {
 				all = append(all, "--save-range="+ranges)
 			}
-			return c.run(ctx, call, decoder, r.Input, append(all, "--", local(r.Input), output))
+			res.Messages, err = c.run(ctx, call, decoder, r.Input, append(all, "--", local(r.Input), output))
+			return err
 		},
 		verify: func(file io.Reader) (err error) {
 			res.Peak, err = readSound(file, res, r.Format == "wav")

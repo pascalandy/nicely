@@ -29,19 +29,19 @@ func (c Client) check(ctx context.Context, call provider.Call, name string) erro
 	return nil
 }
 
-// run starts a program that reads input. Exit 0 with a message that blames a file is a failure too.
-func (c Client) run(ctx context.Context, call provider.Call, name, input string, args []string) error {
+// run starts a program that reads input, and gives its messages. Exit 0 with a message that blames a file is a failure too.
+func (c Client) run(ctx context.Context, call provider.Call, name, input string, args []string) ([]string, error) {
 	ended, problem := wrap.Exec(ctx, call, c.program(name, args))
 	if problem != nil {
-		return &WrapError{*problem}
+		return nil, &WrapError{*problem}
 	}
 	if err := mapStderr(input, ended.Stderr); err != nil {
-		return err
+		return nil, err
 	}
 	if ended.Exit != 0 {
-		return errDrift
+		return nil, errDrift
 	}
-	return nil
+	return notes(ended.Stderr), nil
 }
 
 // local keeps a relative path from acting as an option, or as a URL that opusdec would open.

@@ -99,6 +99,13 @@ revision = "0.2"
 read = "the calls of fopen_utf8 with wb"
 
 [[facts]]
+kind = "sourced"
+statement = "opusenc warns when it cannot place the speakers of a WAV file, and opusdec when a chain changes the channels or the rate. Both exit 0. The provider gives these texts as messages, and refuses the messages that blame a file"
+source = "sources/opus-tools-messages.txt"
+revision = "0.2"
+read = "each message with --quiet"
+
+[[facts]]
 kind = "inference"
 statement = "Bounded scope: --quiet, the -v of opusinfo, which does nothing, and --set-ctl-int, which passes a raw number to the encoder library, are not exposed. Neither are --version-short, --no-downmix, and --complexity, which the help does not name. One call of inspect reads one file"
 

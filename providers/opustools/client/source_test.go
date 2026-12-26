@@ -6,6 +6,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -46,6 +47,11 @@ func aiffFile(frames uint32, bits uint16, kind, data string) string {
 	return "FORM\x00\x00\x00\x00" + form + be("COMM", uint32(len(common)), common, "SSND", uint32(len(data)+8), uint64(0), data)
 }
 
+// sized writes the size of the whole form, moved by a difference.
+func sized(file string, order binary.AppendByteOrder, more int) string {
+	return file[:4] + string(order.AppendUint32(nil, uint32(len(file)-8+more))) + file[8:]
+}
+
 func flacInfo(frames uint64) string {
 	return be("\x00\x00\x00\x22", "\x10\x00\x10\x00\x00\x00\x00\x00\x00\x00", uint64(48000)<<44|1<<41|15<<36|frames, "0123456789abcdef")
 }
@@ -84,7 +90,21 @@ func TestSources(t *testing.T) {
 		"compressed aiff":    {aiffFile(10, 16, "ulaw", sound), false, errUnsupported, 0},
 		"aiff of 24 bits":    {aiffFile(6, 24, "", sound), false, errUnsupported, 0},
 		"cut aiff":           {aiffFile(11, 16, "", sound), false, errCut, 0},
+		"long sound chunk":   {strings.Replace(aiffFile(10, 16, "", sound), "SSND\x00\x00\x00\x1c", "SSND\x00\x00\x10\x1c", 1), false, errCut, 0},
 		"shorter aiff":       {aiffFile(10, 16, "", sound)[:60], false, errCut, 0},
+		"sized wav":          {sized(wavFile(1, 16, 20, sound), binary.LittleEndian, 0), false, nil, 10},
+		"size of all":        {sized(wavFile(1, 16, 20, sound), binary.LittleEndian, 8), false, nil, 10},
+		"size too large":     {sized(wavFile(1, 16, 20, sound), binary.LittleEndian, 9), false, errCut, 0},
+		"size too small":     {sized(wavFile(1, 16, 20, sound), binary.LittleEndian, -1), false, errDamaged, 0},
+		"wrong size, to end": {sized(wavFile(1, 16, 22, sound), binary.LittleEndian, 99), true, nil, 10},
+		"half a frame":       {wavFile(1, 16, 0, sound+"0"), false, errCut, 0},
+		"pad of a pipe":      {wavFile(1, 24, 1<<32-1, sound[:9]+"\x00"), false, nil, 3},
+		"sized aiff":         {sized(aiffFile(10, 16, "", sound), binary.BigEndian, 0), false, nil, 10},
+		"aiff too large":     {sized(aiffFile(10, 16, "", sound), binary.BigEndian, 9), false, errCut, 0},
+		"aiff too small":     {sized(aiffFile(10, 16, "", sound), binary.BigEndian, -1), false, errDamaged, 0},
+		"aiff and a chunk":   {aiffFile(10, 16, "", sound) + "NAME\x00\x00\x00\x02ab", false, nil, 10},
+		"bytes after aiff":   {aiffFile(10, 16, "", sound) + "JUNKDATA1234", false, errDamaged, 0},
+		"more sound in aiff": {aiffFile(8, 16, "", sound), false, errDamaged, 0},
 		"flac":               {"fLaC" + flacInfo(1234), false, nil, 1234},
 		"flac of a pipe":     {"fLaC" + flacInfo(0), false, nil, -1},
 		"cut flac":           {"fLaC" + flacInfo(9)[:30], false, errCut, 0},
@@ -111,6 +131,27 @@ func TestOggFLAC(t *testing.T) {
 	}
 	if s, err := inspectSource(path, EncodeOptions{}); err != nil || s.Frames != 77 || s.Format != "ogg-flac" || s.Channels != 2 || s.Rate != 48000 {
 		t.Errorf("%+v %v", s, err)
+	}
+}
+
+func TestFit(t *testing.T) {
+	for _, tc := range []struct {
+		channels         int
+		bitrate, downmix string
+		fits             bool
+	}{{2, "6", "", true}, {2, "512", "", true}, {2, "513", "", false}, {2, "257", "mono", false}, {6, "512", "stereo", true}, {6, "513", "stereo", false}, {9, "", "stereo", false}, {9, "", "mono", true}} {
+		err := EncodeOptions{Bitrate: tc.bitrate, Downmix: tc.downmix}.fit(Source{Channels: tc.channels})
+		if (err == nil) != tc.fits {
+			t.Errorf("%+v: %v", tc, err)
+		}
+	}
+}
+
+func TestNotes(t *testing.T) {
+	// The messages of sources/opus-tools-messages.txt.
+	got := notes([]byte("Skipping chunk of type \"LIST\", length 26\nWARNING: Unknown WAV surround channel mask: 11\nBlindly mapping speakers.\nNotice: Surround bitrate\n"))
+	if len(got) != 2 || got[0] != "WARNING: Unknown WAV surround channel mask: 11 Blindly mapping speakers." || got[1] != "Notice: Surround bitrate" {
+		t.Errorf("%q", got)
 	}
 }
 

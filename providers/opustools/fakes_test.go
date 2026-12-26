@@ -12,9 +12,9 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// fake answers with files that the real programs made. An extra script can act before the answer.
+// fake answers with files that the real programs made. An extra script can act before the answer, and the file first before the version.
 const fake = `#!/bin/sh
-case "$1" in --version|-V) echo "x from opus-tools 0.2 (using libopus 1.6.1)"; exit 0;; esac
+case "$1" in --version|-V) [ ! -f "$DATA/first" ] || . "$DATA/first"; echo "x from opus-tools 0.2 (using libopus 1.6.1)"; exit 0;; esac
 echo "$*" >> "$DATA/calls"
 result=tone.opus; ranges=; quiet=
 case "$0" in *opusdec) result=decoded.pcm;; esac

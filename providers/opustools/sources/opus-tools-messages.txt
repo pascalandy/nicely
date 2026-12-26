@@ -1,0 +1,55 @@
+Messages of opus-tools 0.2 with --quiet, run on 2026-12-26. The files are fixtures of live.json, or are made from them as the name says
+
+$ opusenc --quiet --picture none.png tone.wav x.opus
+Error: cannot open file: none.png
+exit=1
+
+$ opusenc --quiet --picture cover.txt tone.wav x.opus
+Error: invalid picture file: cover.txt
+exit=1
+
+$ opusenc --quiet --picture 1||||cover.png tone.wav x.opus
+Error: invalid icon file (pictures of type 1 MUST be 32x32 PNGs): cover.png
+exit=1
+
+$ opusenc --quiet adpcm.wav x.opus
+ERROR: Unsupported WAV file type.
+Must be standard PCM or type 3 floating point PCM.
+Error: unsupported input file: adpcm.wav
+exit=1
+
+$ opusenc --quiet cut.flac x.opus
+ERROR: Could not open FLAC stream.
+Error: unsupported input file: cut.flac
+exit=1
+
+$ opusenc --quiet 2.1.wav x.opus
+WARNING: Unknown WAV surround channel mask: 11
+Blindly mapping speakers using default SMPTE/ITU ordering.
+exit=0
+
+$ opusenc --quiet --bitrate 60 six.wav x.opus
+exit=0
+
+$ opusdec --quiet cover.txt x.wav
+Failed to open 'cover.txt'.
+exit=1
+
+$ opusdec --quiet gap.opus x.wav
+Failed to open 'gap.opus'.
+exit=1
+
+$ opusdec --quiet chain.opus x.wav
+Warning: Chained stream with multiple input sample rates: forcing decode to 48 kHz.
+Warning: Chained stream with multiple channel counts: forcing decode to stereo.
+exit=0
+
+gap.opus is a file of opusenc with six pages, without its fourth page
+
+$ opusdec --quiet gap.opus x.wav
+Warning: Hole in data.
+exit=0
+
+Text of the program only. No file gave it, not even one with a bad packet, which passes with exit 0:
+$ strings /usr/bin/opusdec | grep 'Decoding error'
+Decoding error.

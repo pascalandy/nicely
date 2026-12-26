@@ -22,6 +22,8 @@ type EncodeRequest struct {
 type Encoded struct {
 	Size   int64
 	Source Source
+	// Messages holds what opusenc said of a file that it made.
+	Messages []string
 	Link
 }
 
@@ -65,12 +67,13 @@ func (c Client) Encode(ctx context.Context, call provider.Call, r EncodeRequest)
 	}
 	args := append([]string{"--quiet"}, append(r.args(), specs...)...)
 	res.Size, err = r.write(job{
-		run: func(output, ranges string) error {
+		run: func(output, ranges string) (err error) {
 			all := slices.Clone(args)
 			if ranges != "" {
 				all = append(all, "--save-range="+ranges)
 			}
-			return c.run(ctx, call, encoder, r.Input, append(all, "--", local(r.Input), output))
+			res.Messages, err = c.run(ctx, call, encoder, r.Input, append(all, "--", local(r.Input), output))
+			return err
 		},
 		verify: func(file io.Reader) error {
 			links, err := readOpus(file, true)

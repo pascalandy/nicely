@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -50,6 +51,8 @@ func TestReadOpus(t *testing.T) {
 		"chain":            {whole + whole, true, nil, 2, 1588},
 		"later start":      {late, true, nil, 1, 1608},
 		"bytes after":      {whole + "junk", false, nil, 1, 1588},
+		"page after bytes": {whole + "junk" + whole, false, errDamaged, 0, 0},
+		"page after byte":  {whole + "O" + whole, false, errDamaged, 0, 0},
 		"bytes after, bad": {whole + "junk", true, errDamaged, 0, 0},
 		"no end":           {heads() + oggPage(0, 960, 2, packet20), false, errCut, 0, 0},
 		"cut page":         {whole[:len(whole)-1], false, errCut, 0, 0},
@@ -129,6 +132,43 @@ func TestPlan(t *testing.T) {
 	}
 }
 
+// TestHideTags gives tags that look like lines of opusinfo.
+func TestHideTags(t *testing.T) {
+	facts, err := os.ReadFile("../testdata/info.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const tag = "words=one\n\ttwo\nNew logical stream (#2, serial: 00000001): type opus\nOpus stream 1:\n\tChannels: 9\nWARNING: three"
+	tags := "OpusTags\x01\x00\x00\x00v\x02\x00\x00\x00" + string(binary.LittleEndian.AppendUint32(nil, uint32(len(tag)))) + tag + "\x03\x00\x00\x00a=b"
+	path := filepath.Join(t.TempDir(), "x.opus")
+	if err := os.WriteFile(path, []byte(oggPage(pageFirst, 0, 0, opusHead)+oggPage(0, 0, 1, tags)), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	text, hidden, err := hideTags(path, strings.Replace(string(facts), "title=Tone\n", tag+"\n\ta=b\n", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, err := parseStreams(text, hidden)
+	if err != nil || len(list) != 1 || list[0].Channels != 1 || len(list[0].Comments) != 4 || list[0].Comments[1] != tag || list[0].Comments[2] != "a=b" {
+		t.Errorf("%+v %v", list, err)
+	}
+}
+
+func TestInspectOpus(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "x.opus")
+	for head, want := range map[string]bool{opusHead: true, "OpusHead\x01\x09\x38\x01\x40\x1f\x00\x00\x00\x00\xff": false, "OpusHead\x01\x02\x38\x01\x40\x1f\x00\x00\x00\x00\x02": false} {
+		data := oggPage(pageFirst, 0, 0, head) + oggPage(0, 0, 1, opusTags) + oggPage(pageLast, 960, 2, packet20)
+		if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		_, err := inspectOpus(path)
+		var refused *FileError
+		if (err == nil) != want || !want && (!errors.As(err, &refused) || refused.Code != CodeFormatUnsupported) {
+			t.Errorf("%q: %v", head, err)
+		}
+	}
+}
+
 func TestStreams(t *testing.T) {
 	facts, err := os.ReadFile("../testdata/info.txt")
 	if err != nil {
@@ -136,12 +176,12 @@ func TestStreams(t *testing.T) {
 	}
 	// The words of a song can hold the title of the facts.
 	text := strings.Replace(string(facts), "title=Tone", "title=one\nOpus stream 1:\ntwo", 1)
-	list, err := parseStreams(text)
+	list, err := parseStreams(text, nil)
 	if err != nil || len(list) != 1 || list[0].Comments[1] != "title=one\nOpus stream 1:\ntwo" || list[0].Serial != 7 || list[0].Seconds != 0.1 || list[0].Rate != 8000 {
 		t.Errorf("%+v %v", list, err)
 	}
 	empty := "New logical stream (#1, serial: 00000005): type opus\nWARNING: EOS not set on stream 1 (normal for live streams)\nOpus stream 1:\n\tWARNING: stream 1 is empty\n"
-	if list, err := parseStreams(empty); err != nil || len(list) != 1 || !list[0].Empty {
+	if list, err := parseStreams(empty, nil); err != nil || len(list) != 1 || !list[0].Empty {
 		t.Errorf("%+v %v", list, err)
 	}
 }

@@ -70,8 +70,8 @@ func mapAudio(path string, err error) error {
 	return err
 }
 
-// stderrRows holds the messages of sources/opus-tools-source.txt and sources/opus-tools-experiments.txt that blame a file.
-// Exit 0 can follow the last three. The first row that fits wins.
+// stderrRows holds the messages of sources/opus-tools-messages.txt that blame a file.
+// Exit 0 can follow the last two. The first row that fits wins.
 var stderrRows = []struct {
 	text string
 	code contract.Code
@@ -80,6 +80,7 @@ var stderrRows = []struct {
 	{"Error: cannot open file: ", CodePictureInvalid, "picture"},
 	{"Error: invalid picture file: ", CodePictureInvalid, "picture"},
 	{"Error: invalid icon file ", CodePictureInvalid, "icon"},
+	{"ERROR: Could not open FLAC stream.", CodeInputInvalid, "damaged"},
 	{"Error: unsupported input file: ", CodeFormatUnsupported, "encode"},
 	{"Failed to open '", CodeInputInvalid, "damaged"},
 	{"Warning: Hole in data.", CodeInputInvalid, "damaged"},
@@ -101,6 +102,21 @@ func mapStderr(input string, stderr []byte) error {
 		}
 	}
 	return nil
+}
+
+// notes gives the other messages, such as speakers that the program cannot place. A line without a known start continues the one before it.
+func notes(stderr []byte) (list []string) {
+	for line := range strings.Lines(string(stderr)) {
+		line = strings.TrimSpace(line)
+		switch {
+		case line == "", strings.HasPrefix(line, "Skipping chunk of type "):
+		case len(list) == 0, strings.HasPrefix(strings.ToUpper(line), "WARNING: "), strings.HasPrefix(line, "Notice: "):
+			list = append(list, line)
+		default:
+			list[len(list)-1] += " " + line
+		}
+	}
+	return list
 }
 
 func mapOutput(path string, err error) error {

@@ -17,6 +17,8 @@ type Target struct {
 	DryRun, Force bool
 	// Confirmed holds the paths that the person allowed to replace in the terminal.
 	Confirmed []string
+
+	before map[string]os.FileInfo
 }
 
 func (t Target) file(path string) platform.FileOutput {
@@ -37,7 +39,11 @@ func (t Target) Replaces(path string) bool {
 }
 
 // free refuses an output that is an input, a place that cannot hold a file, or an occupied path.
-func (t Target) free(inputs ...string) error {
+func (t *Target) free(inputs ...string) error {
+	t.before = map[string]os.FileInfo{}
+	for _, path := range t.paths() {
+		t.before[path], _ = os.Lstat(path)
+	}
 	if t.Range != "" && platform.CheckDistinctPaths(t.Output, t.Range) != nil {
 		return usage("range_path", "--save-range names the output")
 	}
@@ -59,6 +65,23 @@ func (t Target) free(inputs ...string) error {
 		}
 	}
 	return nil
+}
+
+// publish refuses to replace a file that changed since free looked at it. FileOutput watches the path only from its own start.
+func (t Target) publish(path string, produce func(string) error, verify func(io.Reader) error) (int64, error) {
+	size, err := t.file(path).Publish(func(stage string) error {
+		before := t.before[path]
+		now, err := os.Lstat(path)
+		same := err != nil && before == nil
+		if err == nil && before != nil {
+			same = os.SameFile(now, before) && now.Size() == before.Size() && now.ModTime().Equal(before.ModTime()) && now.Mode() == before.Mode()
+		}
+		if !same {
+			return platform.ErrOutputChanged
+		}
+		return produce(stage)
+	}, verify)
+	return size, mapOutput(path, err)
 }
 
 // job makes the files at private paths, then reads each one whole.
@@ -84,20 +107,18 @@ func (t Target) write(j job) (size int64, err error) {
 		return t.rehearse(j)
 	}
 	if t.Range == "" {
-		size, err = t.file(t.Output).Publish(func(stage string) error { return j.run(stage, "") }, j.verify)
-		return size, mapOutput(t.Output, err)
+		return t.publish(t.Output, func(stage string) error { return j.run(stage, "") }, j.verify)
 	}
-	_, err = t.file(t.Range).Publish(func(ranges string) error {
-		var err error
-		size, err = t.file(t.Output).Publish(func(stage string) error { return j.run(stage, ranges) }, func(r io.Reader) error {
+	_, err = t.publish(t.Range, func(ranges string) (err error) {
+		size, err = t.publish(t.Output, func(stage string) error { return j.run(stage, ranges) }, func(r io.Reader) error {
 			if err := j.verify(r); err != nil {
 				return err
 			}
 			return verifyFile(ranges, j.verifyRanges)
 		})
-		return mapOutput(t.Output, err)
+		return err
 	}, j.verifyRanges)
-	return size, mapOutput(t.Range, err)
+	return size, err
 }
 
 func (t Target) rehearse(j job) (int64, error) {

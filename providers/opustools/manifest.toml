@@ -86,7 +86,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial"]
+required = ["output", "bytes_written", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial", "messages"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
@@ -110,10 +110,11 @@ comments = { type = "integer", minimum = 0 }
 pictures = { type = "integer", minimum = 0 }
 padding = { type = "integer", minimum = 0 }
 serial = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial"]
+required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "input_format", "input_channels", "input_sample_rate", "length_checked", "channels", "seconds", "audio_kbps", "gain_db", "packets", "speech_packets", "packet_ms", "smallest_packet", "largest_packet", "pages", "comments", "pictures", "padding", "serial", "messages"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -140,6 +141,7 @@ comments = { type = "integer", minimum = 0 }
 pictures = { type = "integer", minimum = 0 }
 padding = { type = "integer", minimum = 0 }
 serial = { type = "integer", minimum = 0 }
+messages = { type = "array", items = { type = "string" } }
 
 [commands.result.dry_run_schema."$defs".check]
 type = "object"
@@ -172,7 +174,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "bytes_written", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent"]
+required = ["output", "bytes_written", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent", "messages"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
@@ -187,10 +189,11 @@ seconds = { type = "number", minimum = 0 }
 streams = { type = "integer", minimum = 1 }
 peak = { type = "number", minimum = 0 }
 silent = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent"]
+required = ["dry_run", "overwrite", "pending_checks", "output", "bytes_planned", "format", "sample_rate", "channels", "bits", "frames", "seconds", "streams", "peak", "silent", "messages"]
 
 [commands.result.dry_run_schema.properties]
 dry_run = { const = true }
@@ -208,6 +211,7 @@ seconds = { type = "number", minimum = 0 }
 streams = { type = "integer", minimum = 1 }
 peak = { type = "number", minimum = 0 }
 silent = { type = "boolean" }
+messages = { type = "array", items = { type = "string" } }
 
 [commands.result.dry_run_schema."$defs".check]
 type = "object"

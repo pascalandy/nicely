@@ -149,6 +149,9 @@ func checkTags(tags []string) error {
 		if !found || name == "" || strings.ContainsFunc(name, func(r rune) bool { return r < ' ' || r > '}' }) {
 			return usage("comment", "%q is not NAME=value", tag)
 		}
+		if strings.EqualFold(name, "METADATA_BLOCK_PICTURE") {
+			return usage("picture_tag", "%s holds a picture", name)
+		}
 		if !utf8.ValidString(value) {
 			return usage("comment", "the value of %s is not UTF-8 text", name)
 		}

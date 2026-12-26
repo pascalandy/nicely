@@ -20,6 +20,7 @@ What to know before a call:
 - Below 16 kbit/s for each channel, surround sound becomes stereo or mono. Compare `input_channels` with `channels`
 - A cut or damaged input is refused, because opusenc alone encodes the rest and reports success. `length_checked` is false for a FLAC file that names no length
 - `--ignore-length` reads a WAV file whose header gives a wrong length, as after a crash of the recorder
+- Read `messages`: opusenc says there when it can only guess the speakers of a surround file, such as 2.1
 - A file with more than 8 channels can be encoded, but opusdec and most players cannot read it
 - `decode` gives the sample rate of the original sound, not always 48000. `peak` is 1 at full scale, and a higher `--gain` then clips
 - `info` answers with exit 0 for a damaged file. Read `valid` and `problems`

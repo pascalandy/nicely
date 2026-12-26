@@ -23,16 +23,40 @@ const (
 
 var errNoPage = errors.New("no Ogg page")
 
-// readPage gives io.EOF at the end of the file, errNoPage for other bytes, and errCut or errDamaged for a bad page.
+// capture starts each page.
+const capture = "OggS"
+
+// noMorePages reads the rest of the file. The decoder skips other bytes only when no page follows them.
+func noMorePages(r *bufio.Reader) error {
+	for {
+		start, err := r.Peek(len(capture))
+		switch {
+		case string(start) == capture:
+			return errDamaged
+		case errors.Is(err, io.EOF):
+			_, err = io.Copy(io.Discard, r)
+			return err
+		case err != nil:
+			return err
+		}
+		if _, err := r.Discard(1); err != nil {
+			return err
+		}
+	}
+}
+
+// readPage gives io.EOF at the end of the file, errNoPage before other bytes, and errCut or errDamaged for a bad page.
 func readPage(r *bufio.Reader) (page, error) {
 	var p page
-	head := make([]byte, 27, 27+255+255*255)
-	n, err := io.ReadFull(r, head)
-	switch {
-	case errors.Is(err, io.EOF):
+	switch start, err := r.Peek(len(capture)); {
+	case len(start) == 0 && errors.Is(err, io.EOF):
 		return p, io.EOF
-	case string(head[:min(n, 4)]) != "OggS"[:min(n, 4)]:
+	case string(start) != capture[:len(start)]:
 		return p, errNoPage
+	}
+	head := make([]byte, 27, 27+255+255*255)
+	_, err := io.ReadFull(r, head)
+	switch {
 	case errors.Is(err, io.ErrUnexpectedEOF):
 		return p, errCut
 	case err != nil:

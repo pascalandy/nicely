@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"fmt"
+	"io"
 	"strconv"
 	"strings"
 
@@ -53,10 +54,14 @@ func (c Client) Info(ctx context.Context, call provider.Call, input string) (Inf
 	if err != nil {
 		return Info{}, err
 	}
+	full, tags, err := hideTags(input, full)
+	if err != nil {
+		return Info{}, err
+	}
 	if again != problems {
 		return Info{}, errDrift
 	}
-	if info.Streams, err = parseStreams(full); err != nil {
+	if info.Streams, err = parseStreams(full, tags); err != nil {
 		return Info{}, err
 	}
 	if len(info.Streams) == 0 {
@@ -104,8 +109,35 @@ func parseProblems(text string) (Info, error) {
 	return info, nil
 }
 
+// hideTags puts a mark in the place of each tag, because a tag can hold any line of opusinfo.
+// The program ends each text before a zero byte, so a mark that starts with one is no text of it.
+func hideTags(path, text string) (string, []string, error) {
+	var links []*Link
+	var tags []string
+	err := verifyFile(path, func(r io.Reader) error {
+		// The problems of a damaged file come from opusinfo. The tags before the damage still count.
+		links, _ = readOpus(r, false)
+		return nil
+	})
+	at := 0
+	for _, l := range links {
+		for _, tag := range l.Comments {
+			line := "\t" + tag + "\n"
+			found := strings.Index(text[at:], line)
+			if found < 0 {
+				continue
+			}
+			mark := "\t\x00" + strconv.Itoa(len(tags)) + "\n"
+			text = text[:at+found] + mark + text[at+found+len(line):]
+			at += found + len(mark)
+			tags = append(tags, tag)
+		}
+	}
+	return text, tags, err
+}
+
 // parseStreams reads each block from "New logical stream" to its facts. Tags come before the facts of their stream.
-func parseStreams(text string) ([]Stream, error) {
+func parseStreams(text string, hidden []string) ([]Stream, error) {
 	var list []Stream
 	for number := 1; ; number++ {
 		start := fmt.Sprintf("New logical stream (#%d, serial: ", number)
@@ -133,7 +165,7 @@ func parseStreams(text string) ([]Stream, error) {
 		if facts < 0 {
 			return nil, errDrift
 		}
-		s.tags(rest[:facts])
+		s.tags(rest[:facts], hidden)
 		if err := s.facts(rest[facts+len(title):]); err != nil {
 			return nil, err
 		}
@@ -142,7 +174,7 @@ func parseStreams(text string) ([]Stream, error) {
 }
 
 // tags reads the lines before the facts. A line without a tab continues the tag before it, as in the words of a song.
-func (s *Stream) tags(text string) {
+func (s *Stream) tags(text string, hidden []string) {
 	head, tags, _ := strings.Cut(text, "User comments section follows...\n")
 	for line := range strings.Lines(head) {
 		if encoder, found := strings.CutPrefix(line, "Encoded with "); found {
@@ -154,6 +186,10 @@ func (s *Stream) tags(text string) {
 		tag, found := strings.CutPrefix(line, "\t")
 		switch {
 		case strings.HasPrefix(line, "WARNING: "):
+		case strings.HasPrefix(tag, "\x00"):
+			if n, err := strconv.Atoi(tag[1:]); err == nil && n < len(hidden) {
+				s.Comments = append(s.Comments, hidden[n])
+			}
 		case found:
 			s.Comments = append(s.Comments, tag)
 			if strings.HasPrefix(tag, "METADATA_BLOCK_PICTURE=") {

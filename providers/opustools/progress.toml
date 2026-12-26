@@ -10,10 +10,8 @@ flags = []
 class = "command"
 command = "opustools encode"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.2"
-evidence = "providers/opustools/live.json:40"
 
 [[jobs]]
 id = "encode-raw"
@@ -22,10 +20,8 @@ flags = ["--raw"]
 class = "command"
 command = "opustools encode"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.2"
-evidence = "providers/opustools/live.json:1052"
 
 [[jobs]]
 id = "opusenc-show-help"
@@ -69,10 +65,8 @@ flags = []
 class = "command"
 command = "opustools decode"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.2"
-evidence = "providers/opustools/live.json:1234"
 
 [[jobs]]
 id = "decode-raw"
@@ -81,10 +75,8 @@ flags = []
 class = "command"
 command = "opustools decode"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.2"
-evidence = "providers/opustools/live.json:1570"
 
 [[jobs]]
 id = "play"
@@ -135,10 +127,8 @@ flags = []
 class = "command"
 command = "opustools info"
 wave = 1
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "0.2"
-evidence = "providers/opustools/live.json:1644"
 
 [[jobs]]
 id = "inspect-several-files"

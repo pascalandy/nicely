@@ -29,7 +29,7 @@ type Link struct {
 // packetLimit bounds one packet. Only tags with pictures come near it.
 const packetLimit = 1 << 27
 
-// readOpus reads every page of a file. strict refuses bytes after the last page, which the decoder ignores.
+// readOpus reads every page of a file. With an error, it gives the streams before the problem. strict refuses bytes after the last page, which the decoder ignores.
 func readOpus(file io.Reader, strict bool) ([]*Link, error) {
 	r := bufio.NewReaderSize(file, 1<<16)
 	var links []*Link
@@ -38,37 +38,36 @@ func readOpus(file io.Reader, strict bool) ([]*Link, error) {
 		p, err := readPage(r)
 		switch {
 		case errors.Is(err, io.EOF) && link == nil:
-			return nil, errUnsupported
+			return links, errUnsupported
 		case errors.Is(err, io.EOF) && !link.ended:
-			return nil, errCut
+			return links, errCut
 		case errors.Is(err, io.EOF):
 			return links, nil
 		case errors.Is(err, errNoPage) && link == nil:
-			return nil, errUnsupported
+			return links, errUnsupported
 		case errors.Is(err, errNoPage) && link.ended && !strict:
-			_, err := io.Copy(io.Discard, r)
-			return links, err
+			return links, noMorePages(r)
 		case errors.Is(err, errNoPage):
-			return nil, errDamaged
+			return links, errDamaged
 		case err != nil:
-			return nil, err
+			return links, err
 		}
 		if p.flags&pageFirst != 0 {
 			if link != nil && !link.ended {
 				if link.headers < 2 {
 					// Two streams that start together share the file, as in a video.
-					return nil, errUnsupported
+					return links, errUnsupported
 				}
-				return nil, errDamaged
+				return links, errDamaged
 			}
 			link = &Link{Serial: p.serial}
 			links = append(links, link)
 		}
 		if link == nil || link.ended || link.Serial != p.serial || int64(p.number) != link.Pages || link.open != (p.flags&pageContinued != 0) {
-			return nil, errDamaged
+			return links, errDamaged
 		}
 		if err := link.page(p); err != nil {
-			return nil, err
+			return links, err
 		}
 	}
 }

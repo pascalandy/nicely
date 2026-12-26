@@ -102,6 +102,21 @@ func round(value float64, places int) float64 {
 	return math.Round(value*scale) / scale
 }
 
+// messages gives an empty list, not null, and bounds each text.
+func messages(list []string) []string {
+	clipped := []string{}
+	for _, text := range list {
+		clipped = append(clipped, i18n.Clip(text))
+	}
+	return clipped
+}
+
+func printMessages(call provider.Call, list []string) {
+	for _, text := range list {
+		provider.PrintLine(call, i18n.Clip(text))
+	}
+}
+
 func encodeRequest(call provider.Call) client.EncodeRequest {
 	f := call.Flags
 	on := func(name string) bool { return f[name] == "true" }
@@ -146,7 +161,7 @@ func encode(ctx context.Context, call provider.Call) contract.Outcome {
 		"channels": res.Channels, "seconds": round(seconds, 3), "audio_kbps": bitrate, "gain_db": round(float64(res.Gain)/256, 2),
 		"packets": res.Packets, "speech_packets": res.Speech, "packet_ms": float64(res.PacketTime) / 48,
 		"smallest_packet": res.SmallestPacket, "largest_packet": res.LargestPacket, "pages": res.Pages,
-		"comments": len(res.Comments), "pictures": res.Pictures(), "padding": res.Padding, "serial": res.Serial,
+		"comments": len(res.Comments), "pictures": res.Pictures(), "padding": res.Padding, "serial": res.Serial, "messages": messages(res.Messages),
 	}
 	text := "opustools.text.encoded"
 	if r.DryRun {
@@ -158,6 +173,10 @@ func encode(ctx context.Context, call provider.Call) contract.Outcome {
 	if res.Channels < res.Source.Channels {
 		provider.PrintLine(call, call.Printer.T("opustools.text.downmixed", fields{"From": res.Source.Channels, "To": res.Channels}))
 	}
+	if res.Source.Frames < 0 {
+		provider.PrintLine(call, call.Printer.T("opustools.text.unchecked", nil))
+	}
+	printMessages(call, res.Messages)
 	return answer(call, r.Target, data, res.Size, replaces, replacesRange)
 }
 
@@ -181,7 +200,7 @@ func decode(ctx context.Context, call provider.Call) contract.Outcome {
 	seconds := float64(res.Frames) / float64(res.Rate)
 	data := fields{
 		"format": r.Format, "sample_rate": res.Rate, "channels": res.Channels, "bits": res.Bits, "frames": res.Frames, "seconds": round(seconds, 3),
-		"streams": res.Links, "peak": round(res.Peak, 6), "silent": res.Peak == 0,
+		"streams": res.Links, "peak": round(res.Peak, 6), "silent": res.Peak == 0, "messages": messages(res.Messages),
 	}
 	text := "opustools.text.decoded"
 	if r.DryRun {
@@ -190,5 +209,6 @@ func decode(ctx context.Context, call provider.Call) contract.Outcome {
 	provider.PrintLine(call, call.Printer.T(text, fields{
 		"Output": provider.Display(r.Output), "Size": call.Printer.Size(res.Size), "Seconds": round(seconds, 1), "Channels": res.Channels, "Rate": res.Rate,
 	}))
+	printMessages(call, res.Messages)
 	return answer(call, r.Target, data, res.Size, replaces, replacesRange)
 }

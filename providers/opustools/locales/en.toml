@@ -38,7 +38,7 @@ other = "Opus file"
 
 ["opustools.flag.bitrate"]
 description = "Summary of --bitrate"
-other = "Target bitrate in kbit/s, from 6 to 256 for each channel. The default depends on the channels and the sample rate, and is 96 for stereo music"
+other = "Target bitrate in kbit/s, from 6 for the whole sound to 256 for each channel. The default depends on the channels and the sample rate, and is 96 for stereo music"
 
 ["opustools.flag.rate-mode"]
 description = "Summary of --rate-mode"
@@ -258,7 +258,7 @@ other = "Give --save-range a path of its own"
 
 ["opustools.hint.bitrate"]
 description = "Hint after an error"
-other = "Give 6 to 256 kbit/s for each channel of the result"
+other = "Give at least 6 kbit/s, and at most 256 kbit/s for each channel of the result"
 
 ["opustools.hint.complexity"]
 description = "Hint after an error"
@@ -299,6 +299,10 @@ other = "Give 2.5, 5, 10, 20, 40, or 60"
 ["opustools.hint.comment"]
 description = "Hint after an error"
 other = "Give NAME=value, with a name in plain letters"
+
+["opustools.hint.picture_tag"]
+description = "Hint after an error"
+other = "Add the picture with --picture"
 
 ["opustools.hint.track_number"]
 description = "Hint after an error"
@@ -371,6 +375,10 @@ other = "Would write {{.Output}} ({{.Size}}): {{.Seconds}} s, channels {{.Channe
 ["opustools.text.downmixed"]
 description = "Line after encode when the result has fewer channels"
 other = "Mixed {{.From}} channels down to {{.To}}."
+
+["opustools.text.unchecked"]
+description = "Line after encode of a FLAC file without a length"
+other = "The FLAC file names no length, so a cut or damaged part of it cannot be found."
 
 ["opustools.text.decoded"]
 description = "Result of decode. Output is the quoted path, Size the size, Seconds the length"
