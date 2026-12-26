@@ -10,10 +10,8 @@ flags = ["--info"]
 class = "command"
 wave = 1
 command = "gifsicle info"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:27"
 
 [[jobs]]
 id = "merge"
@@ -22,10 +20,8 @@ flags = ["--merge"]
 class = "command"
 wave = 1
 command = "gifsicle merge"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:126"
 
 [[jobs]]
 id = "explode"
@@ -34,10 +30,8 @@ flags = ["--explode"]
 class = "command"
 wave = 1
 command = "gifsicle explode"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:416"
 
 [[jobs]]
 id = "select"
@@ -46,10 +40,8 @@ flags = ["#num"]
 class = "command"
 wave = 1
 command = "gifsicle select"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:614"
 
 [[jobs]]
 id = "delete"
@@ -58,10 +50,8 @@ flags = ["--delete"]
 class = "command"
 wave = 1
 command = "gifsicle delete"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:905"
 
 [[jobs]]
 id = "insert"
@@ -70,10 +60,8 @@ flags = ["--insert-before"]
 class = "command"
 wave = 1
 command = "gifsicle insert"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:998"
 
 [[jobs]]
 id = "append"
@@ -82,10 +70,8 @@ flags = ["--append"]
 class = "command"
 wave = 1
 command = "gifsicle append"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:1143"
 
 [[jobs]]
 id = "replace"
@@ -94,10 +80,8 @@ flags = ["--replace"]
 class = "command"
 wave = 1
 command = "gifsicle replace"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:1236"
 
 [[jobs]]
 id = "resize"
@@ -106,10 +90,8 @@ flags = ["--resize"]
 class = "command"
 wave = 1
 command = "gifsicle resize"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:1379"
 
 [[jobs]]
 id = "crop"
@@ -118,10 +100,8 @@ flags = ["--crop"]
 class = "command"
 wave = 1
 command = "gifsicle crop"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:1857"
 
 [[jobs]]
 id = "rotate"
@@ -130,10 +110,8 @@ flags = ["--rotate-90"]
 class = "command"
 wave = 1
 command = "gifsicle rotate"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:2105"
 
 [[jobs]]
 id = "flip"
@@ -142,10 +120,8 @@ flags = ["--flip-horizontal"]
 class = "command"
 wave = 1
 command = "gifsicle flip"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:2286"
 
 [[jobs]]
 id = "screen"
@@ -154,10 +130,8 @@ flags = ["--logical-screen"]
 class = "command"
 wave = 1
 command = "gifsicle screen"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:2420"
 
 [[jobs]]
 id = "position"
@@ -166,10 +140,8 @@ flags = ["--position"]
 class = "command"
 wave = 1
 command = "gifsicle position"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:2556"
 
 [[jobs]]
 id = "optimize"
@@ -178,10 +150,8 @@ flags = ["--optimize"]
 class = "command"
 wave = 1
 command = "gifsicle optimize"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:2647"
 
 [[jobs]]
 id = "unoptimize"
@@ -190,10 +160,8 @@ flags = ["--unoptimize"]
 class = "command"
 wave = 1
 command = "gifsicle unoptimize"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:3046"
 
 [[jobs]]
 id = "colors"
@@ -202,10 +170,8 @@ flags = ["--colors"]
 class = "command"
 wave = 1
 command = "gifsicle colors"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:3154"
 
 [[jobs]]
 id = "palette"
@@ -214,10 +180,8 @@ flags = ["--use-colormap"]
 class = "command"
 wave = 1
 command = "gifsicle palette"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:3390"
 
 [[jobs]]
 id = "recolor"
@@ -226,10 +190,8 @@ flags = ["--change-color"]
 class = "command"
 wave = 1
 command = "gifsicle recolor"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:3873"
 
 [[jobs]]
 id = "colormap"
@@ -238,10 +200,8 @@ flags = ["--transform-colormap"]
 class = "command"
 wave = 1
 command = "gifsicle colormap"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4033"
 
 [[jobs]]
 id = "transparent"
@@ -250,10 +210,8 @@ flags = ["--transparent"]
 class = "command"
 wave = 1
 command = "gifsicle transparent"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4126"
 
 [[jobs]]
 id = "background"
@@ -262,10 +220,8 @@ flags = ["--background"]
 class = "command"
 wave = 1
 command = "gifsicle background"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4259"
 
 [[jobs]]
 id = "interlace"
@@ -274,10 +230,8 @@ flags = ["--interlace"]
 class = "command"
 wave = 1
 command = "gifsicle interlace"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4397"
 
 [[jobs]]
 id = "delay"
@@ -286,10 +240,8 @@ flags = ["--delay"]
 class = "command"
 wave = 1
 command = "gifsicle delay"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4529"
 
 [[jobs]]
 id = "disposal"
@@ -298,10 +250,8 @@ flags = ["--disposal"]
 class = "command"
 wave = 1
 command = "gifsicle disposal"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4669"
 
 [[jobs]]
 id = "loop"
@@ -310,10 +260,8 @@ flags = ["--loopcount"]
 class = "command"
 wave = 1
 command = "gifsicle loop"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4804"
 
 [[jobs]]
 id = "comment"
@@ -322,10 +270,8 @@ flags = ["--comment"]
 class = "command"
 wave = 1
 command = "gifsicle comment"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:4939"
 
 [[jobs]]
 id = "name"
@@ -334,10 +280,8 @@ flags = ["--name"]
 class = "command"
 wave = 1
 command = "gifsicle name"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:5032"
 
 [[jobs]]
 id = "app-extension"
@@ -346,10 +290,8 @@ flags = ["--app-extension"]
 class = "command"
 wave = 1
 command = "gifsicle app-extension"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:5129"
 
 [[jobs]]
 id = "extension"
@@ -358,10 +300,8 @@ flags = ["--extension"]
 class = "command"
 wave = 1
 command = "gifsicle extension"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:5226"
 
 [[jobs]]
 id = "strip"
@@ -370,10 +310,8 @@ flags = ["--no-comments", "--no-names", "--no-extensions"]
 class = "command"
 wave = 1
 command = "gifsicle strip"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.100"
-evidence = "providers/gifsicle/live.json:5323"
 
 [[jobs]]
 id = "batch"
