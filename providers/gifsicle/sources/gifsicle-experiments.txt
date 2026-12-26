@@ -183,3 +183,27 @@ $ gifsicle --cinfo --xinfo --sinfo accent.gif | grep comment
 $ gifsicle --explode long.gif "#0" "#1000" -o f    (1001 frames)
 f.0000
 f.1000
+
+## Blocks that gifsicle drops, and a name after the last frame
+
+marks.gif has a buffer block of NETSCAPE2.0 before its frame, and a name after it.
+
+$ gifsicle --xinfo marks.gif
+* marks.gif 1 image
+  logical screen 3x2
+  global color table [4]
+  background 0
+  end extension 0xCE
+    00000000: 6162                                     ab
+  + image #0 3x2
+    delay 0.05s
+exit 0
+
+## A geometry on a tall picture of 2x400
+
+$ gifsicle --resize-geometry='1920x1080' tall.gif | gifsicle --info | grep logical
+  logical screen 5x1080
+$ gifsicle --resize-geometry='1920x1080>' tall.gif | gifsicle --info | grep logical
+  logical screen 2x400
+$ gifsicle --resize-geometry='3x3^' tall.gif | gifsicle --info | grep logical
+  logical screen 3x600

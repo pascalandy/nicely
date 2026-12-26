@@ -45,26 +45,46 @@ func (r Request) reserve(f *File) error {
 	return nil
 }
 
-// publish makes the files with work, and writes the checked bytes to the paths of the caller.
-// Each publication starts before work, so a file that another program changes meanwhile is kept.
-func publish(files []File, force bool, work func() error) error {
-	if len(files) == 0 {
-		return work()
+// look keeps the state of an output before the work, so a later change by another program is seen.
+func (f *File) look() { f.was, _ = os.Lstat(f.Path) }
+
+// unchanged reports whether a file to replace is still the one of look.
+func (f *File) unchanged() bool {
+	if !f.Replaces {
+		return true
 	}
-	f := &files[0]
-	_, err := platform.FileOutput{Path: f.Path, Replace: f.Replaces}.Publish(
-		func(stage string) error {
-			if err := publish(files[1:], force, work); err != nil {
-				return err
-			}
-			return os.WriteFile(stage, f.raw, 0o600)
-		},
-		func(content io.Reader) error {
-			got, err := io.ReadAll(content)
-			if err == nil && !bytes.Equal(got, f.raw) {
-				err = io.ErrUnexpectedEOF
-			}
-			return err
-		})
-	return mapOutput(f.Path, force || f.Replaces, err)
+	now, err := os.Lstat(f.Path)
+	return err == nil && f.was != nil && os.SameFile(f.was, now) && f.was.Mode() == now.Mode() && f.was.Size() == now.Size() &&
+		f.was.ModTime().Equal(now.ModTime())
+}
+
+// publish writes the checked bytes to the paths of the caller. A file that another program changed is kept.
+func publish(files []File, force bool) error {
+	for i := range files {
+		// A change that is already there stops the call before the first file.
+		if !files[i].unchanged() {
+			return &ConflictError{files[i].Path}
+		}
+	}
+	for i := range files {
+		f := &files[i]
+		_, err := platform.FileOutput{Path: f.Path, Replace: f.Replaces}.Publish(
+			func(stage string) error { return os.WriteFile(stage, f.raw, 0o600) },
+			func(content io.Reader) error {
+				got, err := io.ReadAll(content)
+				switch {
+				case err != nil:
+					return err
+				case !bytes.Equal(got, f.raw):
+					return io.ErrUnexpectedEOF
+				case !f.unchanged():
+					return platform.ErrOutputChanged
+				}
+				return nil
+			})
+		if err != nil {
+			return mapOutput(f.Path, force || f.Replaces, err)
+		}
+	}
+	return nil
 }

@@ -24,14 +24,15 @@ func resize(s *session, r Request) (task, error) {
 	var ways [][]string
 	limit := [2]float64{}
 	check := func(Facts) bool { return true }
-	// scaled bounds a size that keeps the proportions. A side of 0 is free, and shrink never makes the picture larger.
-	scaled := func(x, y int, grow, shrink bool) {
+	// scaled bounds a size that keeps the proportions. A side of 0 is free. The flags are those of a geometry:
+	// ^ covers the box, and > never enlarges.
+	scaled := func(x, y int, flags string) {
 		a, b := float64(x)/float64(w), float64(y)/float64(h)
 		f := math.Min(a, b)
-		if x == 0 || y == 0 || grow {
+		if x == 0 || y == 0 || strings.Contains(flags, "^") {
 			f = math.Max(a, b)
 		}
-		if shrink {
+		if strings.Contains(flags, ">") {
 			f = math.Min(f, 1)
 		}
 		limit = [2]float64{f*float64(w) + 1, f*float64(h) + 1}
@@ -45,7 +46,7 @@ func resize(s *session, r Request) (task, error) {
 		if err != nil {
 			return task{}, err
 		}
-		scaled(x, y, false, false)
+		scaled(x, y, "")
 		option := "--resize=" + side(x) + "x" + side(y)
 		switch {
 		case x > 0 && y > 0:
@@ -64,7 +65,7 @@ func resize(s *session, r Request) (task, error) {
 			if err != nil {
 				return task{}, err
 			}
-			scaled(x, y, false, name == "fit")
+			scaled(x, y, map[string]string{"fit": ">"}[name])
 			ways = append(ways, []string{"--resize-" + name + "=" + side(x) + "x" + side(y)})
 			check = func(f Facts) bool {
 				inside := (x == 0 || f.Width <= x) && (y == 0 || f.Height <= y)
@@ -85,8 +86,7 @@ func resize(s *session, r Request) (task, error) {
 			}
 			x, y = (x*w+99)/100, (y*h+99)/100
 		}
-		// The free form can grow to either side, so its bound is the larger one.
-		scaled(x, y, true, strings.Contains(m[3], ">"))
+		scaled(x, y, m[3])
 		if strings.Contains(m[3], "!") && x > 0 && y > 0 {
 			limit = [2]float64{float64(x), float64(y)}
 		}

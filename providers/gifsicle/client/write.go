@@ -19,6 +19,7 @@ type File struct {
 	Frame    int // The number of an exploded frame in its input.
 	Replaces bool
 	raw      []byte
+	was      os.FileInfo // The file that stood at Path before the work.
 }
 
 // Result describes what a call wrote, or what a dry run made and dropped.
@@ -34,50 +35,40 @@ type Result struct {
 // Write runs one command that makes GIFs. A dry run makes the same GIFs in a private folder,
 // so it refuses what a run refuses.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	res := Result{Files: []File{{Path: r.Output}}}
+	res.Files[0].look()
 	s, err := c.open(call)
 	if err != nil {
 		return Result{}, err
 	}
 	defer s.close()
-	res, t := Result{Files: []File{{Path: r.Output}}}, task{}
-	prepare := func() error {
-		if err := s.load(append(append([]string{}, r.Inputs...), r.Lists["add"]...)); err != nil {
-			return err
-		}
-		for _, n := range s.bytes {
-			res.InputBytes += n
-		}
-		t, err = plans[r.Verb](s, r)
-		return err
+	if err := s.load(append(append([]string{}, r.Inputs...), r.Lists["add"]...)); err != nil {
+		return Result{}, err
 	}
-	work := func() error {
-		if err := prepare(); err != nil {
-			return err
-		}
-		return s.make(ctx, t, r, &res)
+	for _, n := range s.bytes {
+		res.InputBytes += n
+	}
+	t, err := plans[r.Verb](s, r)
+	if err != nil {
+		return Result{}, err
 	}
 	if r.Verb == "explode" {
-		// The input gives the number of outputs, so it is read before their paths are known.
-		if err := prepare(); err != nil {
-			return Result{}, err
-		}
 		res.Files = nil
 		for _, n := range t.parts {
-			res.Files = append(res.Files, File{Path: s.partPath(t, r.Output, n), Frame: n})
+			f := File{Path: s.partPath(t, r.Output, n), Frame: n}
+			f.look()
+			res.Files = append(res.Files, f)
 		}
-		work = func() error { return s.make(ctx, t, r, &res) }
 	}
 	for i := range res.Files {
 		if err := r.reserve(&res.Files[i]); err != nil {
 			return Result{}, err
 		}
 	}
-	if r.DryRun {
-		err = work()
-	} else {
-		err = publish(res.Files, r.Force, work)
+	if err := s.make(ctx, t, r, &res); err != nil || r.DryRun {
+		return res, err
 	}
-	return res, err
+	return res, publish(res.Files, r.Force)
 }
 
 // make decodes the inputs, runs gifsicle, and decodes and checks what it made.

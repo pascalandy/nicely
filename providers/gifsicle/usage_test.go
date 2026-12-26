@@ -1,5 +1,12 @@
 package gifsicle
 
+import (
+	"path/filepath"
+	"testing"
+
+	"github.com/pascalandy/nicely/sdk/contract"
+)
+
 // wrongUse is one call with a flag or a value that the command refuses.
 type wrongUse struct {
 	verb  string
@@ -71,5 +78,23 @@ func wrongUses(three, words, none string) []wrongUse {
 		{"extension", flags{"number": "255", "data": "x"}, ""},
 		{"extension", flags{"number": "7", "data": ""}, ""},
 		{"strip", nil, ""},
+	}
+}
+
+// TestRefusesBeforeTheConfirmation tells what is wrong with a call before it asks to replace a file.
+func TestRefusesBeforeTheConfirmation(t *testing.T) {
+	dir := t.TempDir()
+	raw := animation(t, 5, 1)
+	in, old := put(t, filepath.Join(dir, "in.gif"), raw), put(t, filepath.Join(dir, "old.gif"), []byte("keep"))
+	cut := put(t, filepath.Join(dir, "cut.gif"), raw[:len(raw)-4])
+	tool(t, save, raw)
+	for _, tc := range []struct {
+		input string
+		flags flags
+		want  contract.Code
+	}{{in, flags{"level": "9"}, contract.UsageInvalid}, {cut, nil, "GIFSICLE_INVALID_IMAGE"}, {in, nil, contract.ConfirmationRequired}} {
+		if v, _ := run(t, call(t, "optimize", tc.flags, tc.input, old)); v.Lead != tc.want {
+			t.Errorf("%+v: got %+v", tc, v)
+		}
 	}
 }

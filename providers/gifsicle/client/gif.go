@@ -158,8 +158,11 @@ func (p *picture) extension(c *cursor, next *frame) {
 	case labelApp:
 		id := string(c.take(c.byte()))
 		data := c.blocks()
-		if (id == "NETSCAPE2.0" || id == "ANIMEXTS1.0") && len(data) == 3 && data[0] == 1 {
-			p.loop = int(data[1]) | int(data[2])<<8
+		// gifsicle keeps the loop of these two, and drops their other blocks.
+		if id == "NETSCAPE2.0" || id == "ANIMEXTS1.0" {
+			if len(data) == 3 && data[0] == 1 {
+				p.loop = int(data[1]) | int(data[2])<<8
+			}
 			return
 		}
 		p.extensions++

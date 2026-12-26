@@ -139,7 +139,7 @@ func TestRefusesInBothModes(t *testing.T) {
 		})
 	}
 	tool(t, save, raw)
-	for _, tc := range []flags{{"fit": "60000x60000"}, {"geometry": "60000x60000>"}, {"geometry": "320x>"}, {"geometry": "x4"}, {"geometry": "5x4!"}} {
+	for _, tc := range []flags{{"fit": "60000x60000"}, {"geometry": "60000x60000>"}, {"geometry": "60000x10"}, {"geometry": "320x>"}, {"geometry": "x4"}, {"geometry": "5x4!"}} {
 		tc["force"] = "true"
 		if v, _ := run(t, call(t, "resize", tc, in, at("sized.gif"))); v.Exit != 0 {
 			t.Errorf("%v: got %+v", tc, v)

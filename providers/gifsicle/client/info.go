@@ -117,7 +117,7 @@ func (i *Info) read(text string, p *picture) error {
 	}
 	// The report has no version, so a new shape must not pass for an answer.
 	ok := width == p.width && height == p.height && turns == p.loop && len(i.List) == len(p.frames) && len(i.Colors) == len(p.table) &&
-		len(i.Comments) == p.comments && len(i.Extensions) == p.extensions
+		len(i.Comments) == p.comments
 	for n, f := range p.frames {
 		ok = ok && i.List[n].Index == n && i.List[n].Width == f.width && i.List[n].Height == f.height &&
 			i.List[n].Left == f.left && i.List[n].Top == f.top && i.List[n].DelayMS == f.delay*10 &&
@@ -128,6 +128,8 @@ func (i *Info) read(text string, p *picture) error {
 	}
 	// gifsicle prints each byte outside ASCII as an octal number, so the texts come from the file.
 	i.Comments = p.texts
+	// gifsicle also counts a name that has no frame after it.
+	i.Facts.Extensions = len(i.Extensions)
 	for n, f := range p.frames {
 		i.List[n].Name = strings.ToValidUTF8(f.name, "\uFFFD")
 	}
