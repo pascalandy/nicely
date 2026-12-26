@@ -322,8 +322,10 @@ command = "sudo pacman -S darktable"
 [tool.gifsicle]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 12,207"
-status = "candidate"
+evidence = "brew 12,207; provider: `ncly gifsicle`"
+status = "distilled"
+provider = "gifsicle"
+access = "open"
 
 [tool.gifsicle.install.macos]
 with = "brew"

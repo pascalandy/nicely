@@ -1,0 +1,1161 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gifsicle"
+executable = "gifsicle"
+public_name = "gifsicle"
+version = "1.100"
+
+[[sources]]
+id = "gifsicle-help"
+kind = "help"
+revision = "1.100"
+sha256 = "fc10c8591968f23f6eaaacb49c8929e4f6b7ec0ce784eaedc02a5e8de8cb8623"
+location = "sources/gifsicle-help.txt"
+items = ["info", "merge", "explode", "explode-by-name-flag", "select", "select-range", "select-open-range", "select-name", "delete", "insert", "append", "replace", "resize", "resize-width-flag", "resize-height-flag", "resize-fit-flag", "resize-touch-flag", "resize-scale-flag", "resize-geometry-flag", "resize-method-flag", "resize-max-colors-flag", "crop", "crop-transparent-borders-flag", "rotate", "rotate-degrees-180-flag", "rotate-degrees-270-flag", "flip", "flip-vertical-flag", "screen", "position", "optimize", "optimize-lossy-flag", "optimize-careful-flag", "unoptimize", "colors", "colors-method-flag", "colors-dither-flag", "colors-gamma-flag", "palette", "gray", "palette-exact-flag", "recolor", "colormap", "transparent", "background", "interlace", "delay", "disposal", "loop", "comment", "name", "app-extension", "extension", "strip", "color-info", "extension-info", "size-info", "merge-output", "batch", "nextfile", "multifile", "info-with-output", "show-help", "show-version"]
+
+[[sources]]
+id = "gifsicle-manual"
+kind = "manual"
+revision = "1.100"
+sha256 = "ee09b2c709572acde02de119a30fd743dd9c53a0a57f4583817cee5afe6eba25"
+location = "sources/gifsicle-manual.txt"
+items = ["example-delay", "example-loop", "explode-selection", "example-overlay", "example-replace", "screen-fit-flag", "optimize-level-flag", "example-optimize", "optimize-gamma-flag", "optimize-keep-empty-flag", "palette-from-flag", "example-web", "example-bw", "palette-gamma-flag", "example-transparent", "transparent-off-flag", "background-off-flag", "example-interlace", "interlace-off-flag", "example-delay-frames", "disposal-selection", "loop-off-flag", "strip-comments-flag", "strip-names-flag", "strip-extensions-flag", "example-info", "example-merge", "example-first-frames", "example-swap", "stream"]
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "explode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "select"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "insert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "resize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "crop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "screen"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "position"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unoptimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "colors"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "palette"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "recolor"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "colormap"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transparent"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "background"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interlace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delay"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "disposal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "loop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "comment"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "name"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "app-extension"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extension"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "strip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "stream"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "nextfile"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "multifile"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "info-with-output"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "info"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--info"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "merge"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--merge"]
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "example-delay"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["--delay", "50"]
+target = "parameter"
+job = "merge"
+name = "delay"
+assertion = "merge-delay"
+
+[[coverage]]
+id = "example-loop"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-d", "50", "--loop=3"]
+target = "parameter"
+job = "merge"
+name = "loop"
+assertion = "merge-loop"
+
+[[coverage]]
+id = "explode"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--explode"]
+target = "result"
+job = "explode"
+
+[[coverage]]
+id = "explode-selection"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--explode", "#0", "#2"]
+target = "parameter"
+job = "explode"
+name = "frames"
+assertion = "explode-frames"
+
+[[coverage]]
+id = "explode-by-name-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--explode-by-name"]
+target = "parameter"
+job = "explode"
+name = "by-name"
+assertion = "explode-by-name"
+
+[[coverage]]
+id = "select"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["#num"]
+target = "result"
+job = "select"
+
+[[coverage]]
+id = "select-range"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["#num1-num2"]
+target = "variant"
+job = "select"
+name = "frames-reversed"
+assertion = "select-frames-reversed"
+
+[[coverage]]
+id = "select-open-range"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["#num1-"]
+target = "variant"
+job = "select"
+name = "frames-open"
+assertion = "select-frames-open"
+
+[[coverage]]
+id = "select-name"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["#name"]
+target = "variant"
+job = "select"
+name = "frames-name"
+assertion = "select-frames-name"
+
+[[coverage]]
+id = "example-overlay"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-U", "#1"]
+target = "variant"
+job = "select"
+name = "frames-overlay"
+assertion = "select-frames-overlay"
+
+[[coverage]]
+id = "delete"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--delete"]
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "insert"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--insert-before"]
+target = "result"
+job = "insert"
+
+[[coverage]]
+id = "append"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--append"]
+target = "result"
+job = "append"
+
+[[coverage]]
+id = "replace"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--replace"]
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "example-replace"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-b", "--unoptimize", "-O2", "--replace", "#1"]
+target = "variant"
+job = "replace"
+name = "one-frame"
+assertion = "replace-one"
+
+[[coverage]]
+id = "resize"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--resize"]
+target = "result"
+job = "resize"
+
+[[coverage]]
+id = "resize-width-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-width"]
+target = "parameter"
+job = "resize"
+name = "width"
+assertion = "resize-width"
+
+[[coverage]]
+id = "resize-height-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-height"]
+target = "parameter"
+job = "resize"
+name = "height"
+assertion = "resize-height"
+
+[[coverage]]
+id = "resize-fit-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-fit"]
+target = "parameter"
+job = "resize"
+name = "fit"
+assertion = "resize-fit"
+
+[[coverage]]
+id = "resize-touch-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-touch"]
+target = "parameter"
+job = "resize"
+name = "touch"
+assertion = "resize-touch"
+
+[[coverage]]
+id = "resize-scale-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--scale"]
+target = "parameter"
+job = "resize"
+name = "scale"
+assertion = "resize-scale"
+
+[[coverage]]
+id = "resize-geometry-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-geometry"]
+target = "parameter"
+job = "resize"
+name = "geometry"
+assertion = "resize-geometry"
+
+[[coverage]]
+id = "resize-method-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-method"]
+target = "parameter"
+job = "resize"
+name = "method"
+assertion = "resize-method"
+
+[[coverage]]
+id = "resize-max-colors-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--resize-colors"]
+target = "parameter"
+job = "resize"
+name = "max-colors"
+assertion = "resize-max-colors"
+
+[[coverage]]
+id = "crop"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--crop"]
+target = "result"
+job = "crop"
+
+[[coverage]]
+id = "crop-transparent-borders-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--crop-transparency"]
+target = "parameter"
+job = "crop"
+name = "transparent-borders"
+assertion = "crop-transparent-borders"
+
+[[coverage]]
+id = "rotate"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--rotate-90"]
+target = "result"
+job = "rotate"
+
+[[coverage]]
+id = "rotate-degrees-180-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--rotate-180"]
+target = "variant"
+job = "rotate"
+name = "degrees-180"
+assertion = "rotate-degrees-180"
+
+[[coverage]]
+id = "rotate-degrees-270-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--rotate-270"]
+target = "variant"
+job = "rotate"
+name = "degrees-270"
+assertion = "rotate-degrees-270"
+
+[[coverage]]
+id = "flip"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--flip-horizontal"]
+target = "result"
+job = "flip"
+
+[[coverage]]
+id = "flip-vertical-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--flip-vertical"]
+target = "parameter"
+job = "flip"
+name = "vertical"
+assertion = "flip-vertical"
+
+[[coverage]]
+id = "screen"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--logical-screen"]
+target = "result"
+job = "screen"
+
+[[coverage]]
+id = "screen-fit-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-logical-screen"]
+target = "parameter"
+job = "screen"
+name = "fit"
+assertion = "screen-fit"
+
+[[coverage]]
+id = "position"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--position"]
+target = "result"
+job = "position"
+
+[[coverage]]
+id = "optimize"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--optimize"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "optimize-level-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["-O1"]
+target = "parameter"
+job = "optimize"
+name = "level"
+assertion = "optimize-level"
+
+[[coverage]]
+id = "example-optimize"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-b", "-O2"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "optimize-lossy-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--lossy"]
+target = "parameter"
+job = "optimize"
+name = "lossy"
+assertion = "optimize-lossy"
+
+[[coverage]]
+id = "optimize-gamma-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--lossy=200", "--gamma=1"]
+target = "parameter"
+job = "optimize"
+name = "gamma"
+assertion = "optimize-gamma"
+
+[[coverage]]
+id = "optimize-keep-empty-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["-Okeep-empty"]
+target = "parameter"
+job = "optimize"
+name = "keep-empty"
+assertion = "optimize-keep-empty"
+
+[[coverage]]
+id = "optimize-careful-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--careful"]
+target = "parameter"
+job = "optimize"
+name = "careful"
+assertion = "optimize-careful"
+
+[[coverage]]
+id = "unoptimize"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--unoptimize"]
+target = "result"
+job = "unoptimize"
+
+[[coverage]]
+id = "colors"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--colors"]
+target = "result"
+job = "colors"
+
+[[coverage]]
+id = "colors-method-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--color-method"]
+target = "parameter"
+job = "colors"
+name = "method"
+assertion = "colors-method"
+
+[[coverage]]
+id = "colors-dither-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--dither"]
+target = "parameter"
+job = "colors"
+name = "dither"
+assertion = "colors-dither"
+
+[[coverage]]
+id = "colors-gamma-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--gamma"]
+target = "parameter"
+job = "colors"
+name = "gamma"
+assertion = "colors-gamma"
+
+[[coverage]]
+id = "palette"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--use-colormap"]
+target = "result"
+job = "palette"
+
+[[coverage]]
+id = "gray"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--gray"]
+target = "result"
+job = "palette"
+
+[[coverage]]
+id = "palette-from-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--use-colormap", "FILE"]
+target = "parameter"
+job = "palette"
+name = "from"
+assertion = "palette-from"
+
+[[coverage]]
+id = "palette-exact-flag"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--use-exact-colormap"]
+target = "parameter"
+job = "palette"
+name = "exact"
+assertion = "palette-exact"
+
+[[coverage]]
+id = "example-web"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["--colors=64", "--use-col=web"]
+target = "parameter"
+job = "palette"
+name = "count"
+assertion = "palette-count"
+
+[[coverage]]
+id = "example-bw"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["--dither", "--use-col=bw"]
+target = "parameter"
+job = "palette"
+name = "dither"
+assertion = "palette-dither"
+
+[[coverage]]
+id = "palette-gamma-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--use-colormap=web", "--gamma=1"]
+target = "parameter"
+job = "palette"
+name = "gamma"
+assertion = "palette-gamma"
+
+[[coverage]]
+id = "recolor"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--change-color"]
+target = "result"
+job = "recolor"
+
+[[coverage]]
+id = "colormap"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--transform-colormap"]
+target = "result"
+job = "colormap"
+
+[[coverage]]
+id = "transparent"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--transparent"]
+target = "result"
+job = "transparent"
+
+[[coverage]]
+id = "example-transparent"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-bII", "--trans", "#000000"]
+target = "result"
+job = "transparent"
+
+[[coverage]]
+id = "transparent-off-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-transparent"]
+target = "parameter"
+job = "transparent"
+name = "off"
+assertion = "transparent-off"
+
+[[coverage]]
+id = "background"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--background"]
+target = "result"
+job = "background"
+
+[[coverage]]
+id = "background-off-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-background"]
+target = "parameter"
+job = "background"
+name = "off"
+assertion = "background-off"
+
+[[coverage]]
+id = "interlace"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--interlace"]
+target = "result"
+job = "interlace"
+
+[[coverage]]
+id = "example-interlace"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["--batch", "-i"]
+target = "result"
+job = "interlace"
+
+[[coverage]]
+id = "interlace-off-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-interlace"]
+target = "parameter"
+job = "interlace"
+name = "off"
+assertion = "interlace-off"
+
+[[coverage]]
+id = "delay"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--delay"]
+target = "result"
+job = "delay"
+
+[[coverage]]
+id = "example-delay-frames"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-d50", "#0", "#1", "-d100", "#2", "#3"]
+target = "parameter"
+job = "delay"
+name = "frames"
+assertion = "delay-frames"
+
+[[coverage]]
+id = "disposal"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--disposal"]
+target = "result"
+job = "disposal"
+
+[[coverage]]
+id = "disposal-selection"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--disposal", "#0"]
+target = "parameter"
+job = "disposal"
+name = "frames"
+assertion = "disposal-frames"
+
+[[coverage]]
+id = "loop"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--loopcount"]
+target = "result"
+job = "loop"
+
+[[coverage]]
+id = "loop-off-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-loopcount"]
+target = "parameter"
+job = "loop"
+name = "off"
+assertion = "loop-off"
+
+[[coverage]]
+id = "comment"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--comment"]
+target = "result"
+job = "comment"
+
+[[coverage]]
+id = "name"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--name"]
+target = "result"
+job = "name"
+
+[[coverage]]
+id = "app-extension"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--app-extension"]
+target = "result"
+job = "app-extension"
+
+[[coverage]]
+id = "extension"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--extension"]
+target = "result"
+job = "extension"
+
+[[coverage]]
+id = "strip"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--no-comments", "--no-names", "--no-extensions"]
+target = "result"
+job = "strip"
+
+[[coverage]]
+id = "strip-comments-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-comments"]
+target = "parameter"
+job = "strip"
+name = "comments"
+assertion = "strip-comments"
+
+[[coverage]]
+id = "strip-names-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-names"]
+target = "parameter"
+job = "strip"
+name = "names"
+assertion = "strip-names"
+
+[[coverage]]
+id = "strip-extensions-flag"
+source_id = "gifsicle-manual"
+kind = "flag"
+source = "gifsicle"
+flags = ["--no-extensions"]
+target = "parameter"
+job = "strip"
+name = "extensions"
+assertion = "strip-extensions"
+
+[[coverage]]
+id = "example-info"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["-I", "#0", "#3"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "color-info"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--color-info"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "extension-info"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--extension-info"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "size-info"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--size-info"]
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "example-merge"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["a.gif", "b.gif", "c.gif", "d.gif"]
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "example-first-frames"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["#0-2"]
+target = "variant"
+job = "select"
+name = "frames-open"
+assertion = "select-frames-open"
+
+[[coverage]]
+id = "example-swap"
+source_id = "gifsicle-manual"
+kind = "example"
+source = "gifsicle"
+flags = ["--change-color", "color1", "color2", "--change-color", "color2", "color1"]
+target = "variant"
+job = "recolor"
+name = "swap"
+assertion = "recolor-swap"
+
+[[coverage]]
+id = "merge-output"
+source_id = "gifsicle-help"
+kind = "flag"
+source = "gifsicle"
+flags = ["--output"]
+target = "parameter"
+job = "merge"
+name = "force"
+assertion = "merge-force"
+
+[[coverage]]
+id = "batch"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--batch"]
+target = "exclusion"
+job = "batch"
+
+[[coverage]]
+id = "stream"
+source_id = "gifsicle-manual"
+kind = "operation"
+source = "gifsicle"
+flags = ["-"]
+target = "exclusion"
+job = "stream"
+
+[[coverage]]
+id = "nextfile"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--nextfile"]
+target = "exclusion"
+job = "nextfile"
+
+[[coverage]]
+id = "multifile"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--multifile"]
+target = "exclusion"
+job = "multifile"
+
+[[coverage]]
+id = "info-with-output"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["-I", "-I"]
+target = "exclusion"
+job = "info-with-output"
+
+[[coverage]]
+id = "show-help"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "gifsicle-help"
+kind = "operation"
+source = "gifsicle"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

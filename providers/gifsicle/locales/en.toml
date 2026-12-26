@@ -1,0 +1,417 @@
+["gifsicle.summary"]
+description = "Summary of the GIF commands"
+other = "Edit local GIF images and animations with gifsicle"
+["gifsicle.info"]
+description = "Summary of gifsicle info"
+other = "Show the size, frames, delays, loop, colors, comments, and extensions of a GIF"
+["gifsicle.arg.input"]
+description = "Input path"
+other = "Path to a local GIF"
+["gifsicle.arg.inputs"]
+description = "Input paths"
+other = "Paths to local GIFs, in order"
+["gifsicle.arg.output"]
+description = "Output path"
+other = "Path for the new GIF"
+["gifsicle.arg.parts"]
+description = "Output path of the frames"
+other = "Path for the new GIFs. The number or name of each frame goes before the extension, as in frame-000.gif"
+["gifsicle.merge"]
+description = "Summary of gifsicle merge"
+other = "Join two GIFs or more into one animation"
+["gifsicle.explode"]
+description = "Summary of gifsicle explode"
+other = "Save each frame of a GIF in its own file"
+["gifsicle.select"]
+description = "Summary of gifsicle select"
+other = "Write a GIF with only the chosen frames, in the order of the choice"
+["gifsicle.delete"]
+description = "Summary of gifsicle delete"
+other = "Write a GIF without some frames"
+["gifsicle.insert"]
+description = "Summary of gifsicle insert"
+other = "Write a GIF with other GIFs added before a frame"
+["gifsicle.append"]
+description = "Summary of gifsicle append"
+other = "Write a GIF with other GIFs added at its end"
+["gifsicle.replace"]
+description = "Summary of gifsicle replace"
+other = "Write a GIF with other GIFs in the place of one frame or of a run of frames"
+["gifsicle.resize"]
+description = "Summary of gifsicle resize"
+other = "Write a GIF at another size"
+["gifsicle.crop"]
+description = "Summary of gifsicle crop"
+other = "Write a rectangle of a GIF, or cut its transparent borders"
+["gifsicle.rotate"]
+description = "Summary of gifsicle rotate"
+other = "Turn a GIF clockwise"
+["gifsicle.flip"]
+description = "Summary of gifsicle flip"
+other = "Mirror a GIF"
+["gifsicle.screen"]
+description = "Summary of gifsicle screen"
+other = "Change the canvas around the frames of a GIF"
+["gifsicle.position"]
+description = "Summary of gifsicle position"
+other = "Move the picture of a GIF on its canvas"
+["gifsicle.optimize"]
+description = "Summary of gifsicle optimize"
+other = "Make a GIF smaller with the same pictures, or with a chosen loss"
+["gifsicle.unoptimize"]
+description = "Summary of gifsicle unoptimize"
+other = "Make each frame of a GIF a whole picture, for editing"
+["gifsicle.colors"]
+description = "Summary of gifsicle colors"
+other = "Reduce the number of colors of a GIF"
+["gifsicle.palette"]
+description = "Summary of gifsicle palette"
+other = "Move a GIF to the colors of a palette, such as gray"
+["gifsicle.recolor"]
+description = "Summary of gifsicle recolor"
+other = "Change exact colors of a GIF to other ones"
+["gifsicle.colormap"]
+description = "Summary of gifsicle colormap"
+other = "Give each slot of the color table of a GIF a new color"
+["gifsicle.transparent"]
+description = "Summary of gifsicle transparent"
+other = "Make one color of a GIF transparent, or remove its transparency"
+["gifsicle.background"]
+description = "Summary of gifsicle background"
+other = "Set the background color of a GIF"
+["gifsicle.interlace"]
+description = "Summary of gifsicle interlace"
+other = "Interlace a GIF, or undo it"
+["gifsicle.delay"]
+description = "Summary of gifsicle delay"
+other = "Set how long the frames of an animation stay"
+["gifsicle.disposal"]
+description = "Summary of gifsicle disposal"
+other = "Set what happens to a frame before the next one shows"
+["gifsicle.loop"]
+description = "Summary of gifsicle loop"
+other = "Set how often an animation repeats"
+["gifsicle.comment"]
+description = "Summary of gifsicle comment"
+other = "Add a comment to a GIF"
+["gifsicle.name"]
+description = "Summary of gifsicle name"
+other = "Give a frame of a GIF a name"
+["gifsicle.app-extension"]
+description = "Summary of gifsicle app-extension"
+other = "Add an application extension to a GIF"
+["gifsicle.extension"]
+description = "Summary of gifsicle extension"
+other = "Add an extension with a number to a GIF"
+["gifsicle.strip"]
+description = "Summary of gifsicle strip"
+other = "Remove the comments, the frame names, or the extensions of a GIF"
+["gifsicle.flag.delay"]
+description = "Help of the flag, key delay"
+other = "Time of each frame, in hundredths of a second, from 0 to 65535"
+["gifsicle.flag.loop"]
+description = "Help of the flag, key loop"
+other = "Repeats after the first showing, from 0 to 65535. 0 repeats without an end"
+["gifsicle.flag.frames"]
+description = "Help of the flag, key frames"
+other = "Frames by number from 0, such as 0,2-4,7-. A negative number counts from the end, and a frame name works too"
+["gifsicle.flag.by-name"]
+description = "Help of the flag, key by-name"
+other = "Name a file after its frame when that frame has a name"
+["gifsicle.flag.before"]
+description = "Help of the flag, key before"
+other = "Frame that follows the added GIFs, by number or name"
+["gifsicle.flag.add"]
+description = "Help of the flag, key add"
+other = "GIF to add. Repeat the flag for more, in order"
+["gifsicle.flag.width"]
+description = "Help of the flag, key width"
+other = "New width. Without a height, the proportions stay"
+["gifsicle.flag.height"]
+description = "Help of the flag, key height"
+other = "New height. Without a width, the proportions stay"
+["gifsicle.flag.fit"]
+description = "Help of the flag, key fit"
+other = "Shrink to fit in WIDTHxHEIGHT. A side can be _"
+["gifsicle.flag.touch"]
+description = "Help of the flag, key touch"
+other = "Shrink or grow until a side touches WIDTHxHEIGHT. A side can be _"
+["gifsicle.flag.scale"]
+description = "Help of the flag, key scale"
+other = "Factor, such as 0.5, or one for each side, such as 2x1.5"
+["gifsicle.flag.geometry"]
+description = "Help of the flag, key geometry"
+other = "ImageMagick geometry, such as 50% or 320x240!"
+["gifsicle.flag.resize-method"]
+description = "Help of the flag, key resize-method"
+other = "Resampling method. The default of gifsicle is mix"
+["gifsicle.flag.max-colors"]
+description = "Help of the flag, key max-colors"
+other = "Let the resize add colors, up to this number, from 2 to 256"
+["gifsicle.flag.area"]
+description = "Help of the flag, key area"
+other = "Rectangle as X,Y+WIDTHxHEIGHT or X1,Y1-X2,Y2. A size of 0 or less counts from the far edge"
+["gifsicle.flag.transparent-borders"]
+description = "Help of the flag, key transparent-borders"
+other = "Cut the transparent borders"
+["gifsicle.flag.degrees"]
+description = "Help of the flag, key degrees"
+other = "Clockwise turn"
+["gifsicle.flag.horizontal"]
+description = "Help of the flag, key horizontal"
+other = "Mirror left and right"
+["gifsicle.flag.vertical"]
+description = "Help of the flag, key vertical"
+other = "Mirror top and bottom"
+["gifsicle.flag.size"]
+description = "Help of the flag, key size"
+other = "Canvas as WIDTHxHEIGHT, large enough for every frame"
+["gifsicle.flag.screen-fit"]
+description = "Help of the flag, key screen-fit"
+other = "Make the canvas just fit the frames"
+["gifsicle.flag.at"]
+description = "Help of the flag, key at"
+other = "Position X,Y of the first frame, from the top left"
+["gifsicle.flag.level"]
+description = "Help of the flag, key level"
+other = "Effort from 1 (fast) to 3 (smallest)"
+["gifsicle.flag.lossy"]
+description = "Help of the flag, key lossy"
+other = "Allowed loss from 1 to 10000. Start at 20"
+["gifsicle.flag.keep-empty"]
+description = "Help of the flag, key keep-empty"
+other = "Keep the frames that change nothing"
+["gifsicle.flag.careful"]
+description = "Help of the flag, key careful"
+other = "Write a slightly larger GIF that old readers show correctly"
+["gifsicle.flag.count"]
+description = "Help of the flag, key count"
+other = "Largest number of colors, from 2 to 256"
+["gifsicle.flag.color-method"]
+description = "Help of the flag, key color-method"
+other = "How to choose the colors. The default is diversity"
+["gifsicle.flag.dither"]
+description = "Help of the flag, key dither"
+other = "Dithering: none, floyd-steinberg, atkinson, ro64, o3, o4, o8, ordered, halftone, squarehalftone, or diagonal"
+["gifsicle.flag.gamma"]
+description = "Help of the flag, key gamma"
+other = "Color comparison: srgb, oklab, or a positive number"
+["gifsicle.flag.palette"]
+description = "Help of the flag, key palette"
+other = "Palette to use: web, gray, or bw"
+["gifsicle.flag.from"]
+description = "Help of the flag, key from"
+other = "GIF, or text file with one color on each line, that gives the palette"
+["gifsicle.flag.slots"]
+description = "Help of the flag, key slots"
+other = "Text file with one color on each line, or GIF, with one color for each slot"
+["gifsicle.flag.exact"]
+description = "Help of the flag, key exact"
+other = "Keep the palette as it is, with its order and its unused colors"
+["gifsicle.flag.change"]
+description = "Help of the flag, key change"
+other = "Color to change and its new color, as #FF0000=#0000FF. Repeat the flag for more"
+["gifsicle.flag.color"]
+description = "Help of the flag, key color"
+other = "Color of the GIF, as #RRGGBB, #RGB, or red,green,blue"
+["gifsicle.flag.off"]
+description = "Help of the flag, key off"
+other = "Remove the setting"
+["gifsicle.flag.time"]
+description = "Help of the flag, key time"
+other = "Time in hundredths of a second, from 0 to 65535"
+["gifsicle.flag.disposal-method"]
+description = "Help of the flag, key disposal-method"
+other = "Disposal: none, asis, background, or previous"
+["gifsicle.flag.text"]
+description = "Help of the flag, key text"
+other = "Text of the comment"
+["gifsicle.flag.frame"]
+description = "Help of the flag, key frame"
+other = "Frame, by number or name"
+["gifsicle.flag.name"]
+description = "Help of the flag, key name"
+other = "Name of the frame: a letter, then letters, digits, dots, or underscores"
+["gifsicle.flag.app"]
+description = "Help of the flag, key app"
+other = "Name of the application, up to 11 characters"
+["gifsicle.flag.data"]
+description = "Help of the flag, key data"
+other = "Text that the extension holds"
+["gifsicle.flag.number"]
+description = "Help of the flag, key number"
+other = "Number of the extension, from 0 to 254, without 1, 206, 249, and 254"
+["gifsicle.flag.comments"]
+description = "Help of the flag, key comments"
+other = "Remove the comments"
+["gifsicle.flag.names"]
+description = "Help of the flag, key names"
+other = "Remove the frame names"
+["gifsicle.flag.extensions"]
+description = "Help of the flag, key extensions"
+other = "Remove the extensions. The loop stays"
+["gifsicle.flag.force"]
+description = "Help of the flag, key force"
+other = "Replace an existing regular output file"
+["gifsicle.error.conflict"]
+description = "Error, key conflict"
+other = "The output changed while gifsicle ran: {{.Path}}"
+["gifsicle.hint.conflict"]
+description = "Hint of the error, key conflict"
+other = "Inspect the file at the output path, or choose another output path"
+["gifsicle.error.image"]
+description = "Error, key image"
+other = "The file is damaged or incomplete, holds more than one GIF, or is no GIF: {{.Path}}"
+["gifsicle.hint.image"]
+description = "Hint of the error, key image"
+other = "Choose a complete GIF file, or convert the image to GIF first"
+["gifsicle.error.frame"]
+description = "Error, key frame"
+other = "The GIF has no frame {{.Frame}}: {{.Path}}"
+["gifsicle.hint.frame"]
+description = "Hint of the error, key frame"
+other = "Choose frames from 0 to {{.Last}}, or a name that ncly gifsicle info shows"
+["gifsicle.error.color"]
+description = "Error, key color"
+other = "The color {{.Color}} is not in the color tables of the GIF, or no frame shows it: {{.Path}}"
+["gifsicle.hint.color"]
+description = "Hint of the error, key color"
+other = "Choose a color that ncly gifsicle info shows, such as #FF0000"
+["gifsicle.error.complex"]
+description = "Error, key complex"
+other = "The frames have too many colors or a transparency that gifsicle cannot turn into whole pictures: {{.Path}}"
+["gifsicle.hint.complex"]
+description = "Hint of the error, key complex"
+other = "Lower the colors first, with ncly gifsicle colors and --count 255"
+["gifsicle.error.large"]
+description = "Error, key large"
+other = "The GIF or its result has too many pixels or bytes: {{.Path}}"
+["gifsicle.hint.large"]
+description = "Hint of the error, key large"
+other = "Use a GIF up to 256 MiB, with up to 50 million pixels in a frame and 500 million in all frames, or ask for a smaller size"
+["gifsicle.error.runtime"]
+description = "Error, key runtime"
+other = "gifsicle gave no usable result: {{.Detail}}"
+["gifsicle.hint.runtime"]
+description = "Hint of the error, key runtime"
+other = "Check the input with ncly gifsicle info, then the free space of the disk"
+["gifsicle.error.invalid"]
+description = "A value of the call is wrong. Detail says which one"
+other = "The call is not valid: {{.Detail}}"
+["gifsicle.usage.input"]
+description = "Hint of a wrong call, key input"
+other = "Give the path of an existing, readable, regular file"
+["gifsicle.usage.output"]
+description = "Hint of a wrong call, key output"
+other = "Give a new .gif path in an existing folder, different from every input"
+["gifsicle.usage.range"]
+description = "Hint of a wrong call, key range"
+other = "Give a number in that range"
+["gifsicle.usage.merge"]
+description = "Hint of a wrong call, key merge"
+other = "Name the output first, then two inputs or more"
+["gifsicle.usage.delete"]
+description = "Hint of a wrong call, key delete"
+other = "Leave one frame or more in the GIF"
+["gifsicle.usage.frames"]
+description = "Hint of a wrong call, key frames"
+other = "Give frames such as 0,2-4 or a frame name, up to 10000 in all"
+["gifsicle.usage.run"]
+description = "Hint of a wrong call, key run"
+other = "Give one frame such as 3, or one run such as 3-5"
+["gifsicle.usage.names"]
+description = "Hint of a wrong call, key names"
+other = "Leave out --by-name to number the files"
+["gifsicle.usage.size"]
+description = "Hint of a wrong call, key size"
+other = "Give a size such as 320x240"
+["gifsicle.usage.geometry"]
+description = "Hint of a wrong call, key geometry"
+other = "Give a geometry such as 50%, 320x240!, or 320x>"
+["gifsicle.usage.scale"]
+description = "Hint of a wrong call, key scale"
+other = "Give a factor above 0, such as 0.5 or 2x1.5"
+["gifsicle.usage.resize"]
+description = "Hint of a wrong call, key resize"
+other = "Give --width and --height, or one of --fit, --touch, --scale, and --geometry"
+["gifsicle.usage.crop"]
+description = "Hint of a wrong call, key crop"
+other = "Add --area, --transparent-borders, or both"
+["gifsicle.usage.area"]
+description = "Hint of a wrong call, key area"
+other = "Give a rectangle inside the picture, such as 10,10+200x100"
+["gifsicle.usage.rotate"]
+description = "Hint of a wrong call, key rotate"
+other = "Set --degrees to 90, 180, or 270"
+["gifsicle.usage.flip"]
+description = "Hint of a wrong call, key flip"
+other = "Add --horizontal, --vertical, or both"
+["gifsicle.usage.screen"]
+description = "Hint of a wrong call, key screen"
+other = "Give one of --size and --fit"
+["gifsicle.usage.smaller"]
+description = "Hint of a wrong call, key smaller"
+other = "Give a larger size, or cut the GIF with ncly gifsicle crop"
+["gifsicle.usage.point"]
+description = "Hint of a wrong call, key point"
+other = "Give a point such as 20,10"
+["gifsicle.usage.dither"]
+description = "Hint of a wrong call, key dither"
+other = "Give a method such as floyd-steinberg, ro64, or halftone,10,3"
+["gifsicle.usage.gamma"]
+description = "Hint of a wrong call, key gamma"
+other = "Give srgb, oklab, or a number above 0"
+["gifsicle.usage.palette"]
+description = "Hint of a wrong call, key palette"
+other = "Give one of --palette and --from"
+["gifsicle.usage.colormap"]
+description = "Hint of a wrong call, key colormap"
+other = "Give a GIF, or a text file with 1 to 256 lines such as #FF0000 or 255 0 0"
+["gifsicle.usage.slots"]
+description = "Hint of a wrong call, key slots"
+other = "Give as many colors as table_colors in ncly gifsicle info. When local_tables is not 0, run ncly gifsicle colors first"
+["gifsicle.usage.color"]
+description = "Hint of a wrong call, key color"
+other = "Give a color such as #FF0000, #F00, or 255,0,0"
+["gifsicle.usage.change"]
+description = "Hint of a wrong call, key change"
+other = "Give each color once, such as --change #FF0000=#0000FF"
+["gifsicle.usage.one"]
+description = "Hint of a wrong call, key one"
+other = "Give one of --color and --off"
+["gifsicle.usage.disposal"]
+description = "Hint of a wrong call, key disposal"
+other = "Use none, asis, background, or previous"
+["gifsicle.usage.loop"]
+description = "Hint of a wrong call, key loop"
+other = "Give one of --count and --off"
+["gifsicle.usage.text"]
+description = "Hint of a wrong call, key text"
+other = "Give a text of one character or more"
+["gifsicle.usage.name"]
+description = "Hint of a wrong call, key name"
+other = "Give a name that no other frame has: a letter, then letters, digits, dots, or underscores"
+["gifsicle.usage.app"]
+description = "Hint of a wrong call, key app"
+other = "Give 1 to 11 characters. The loop has its own command, ncly gifsicle loop"
+["gifsicle.usage.number"]
+description = "Hint of a wrong call, key number"
+other = "Give another number from 0 to 254"
+["gifsicle.usage.strip"]
+description = "Hint of a wrong call, key strip"
+other = "Add --comments, --names, or --extensions"
+["gifsicle.text.done"]
+description = "A written file"
+other = "Wrote {{.Path}}, {{.Size}}"
+["gifsicle.text.plan"]
+description = "A file that a run would write"
+other = "Would write {{.Path}}, {{.Size}}"
+["gifsicle.text.facts"]
+description = "Facts of a GIF. Duration is in milliseconds"
+other = "{{.Width}}x{{.Height}}, frames: {{.Frames}}, duration: {{.Duration}} ms, colors: {{.Colors}}"
+["gifsicle.text.frame"]
+description = "One frame. Name can be empty"
+other = "#{{.Index}}{{if .Name}} {{.Name}}{{end}}: {{.Width}}x{{.Height}} at {{.Left}},{{.Top}}, {{.Delay}} ms"
+["gifsicle.text.message"]
+description = "A warning of gifsicle"
+other = "gifsicle: {{.Text}}"

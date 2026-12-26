@@ -1,0 +1,149 @@
+# Intake record for gifsicle 1.100.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: one executable, gifsicle, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/gifsicle-help.txt"
+revision = "1.100"
+read = "the usage and the general options"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: gifsicle merges, explodes, and edits GIF files with options that apply to the inputs after them. --output names the result."
+source = "sources/gifsicle-help.txt and sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "all options, COMMAND LINE, and OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "Duplicate calls: --batch writes each result over its input, a call without --output or with the input - uses the standard streams, --nextfile and --multifile read several GIFs from one stream, and two --info options give the report beside a normal result. Each gives the result of another job with another way to name its files. The provider writes one new file per call."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "Mode Options, --info, --nextfile, and --multifile"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 without errors and 1 otherwise. There is one exit for every cause."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "COMMAND LINE"
+
+[[facts]]
+kind = "sourced"
+statement = "Frames: numbers start at 0, negative numbers count from the end, and a name set with --name selects a frame. A missing frame exits 1."
+source = "sources/gifsicle-manual.txt and sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "Frame Selections, and the section Frames"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: the report is text for people. It shows a line break of a name or a comment as \\n, so one line stays one fact. The provider reads its lines, compares every number with its own reading of the file, and answers RUNTIME when they differ."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section Report"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a GIF that ends early is repaired with exit 0, and trailing data is dropped with a warning. The provider decodes each input to its end first, and refuses both with GIFSICLE_INVALID_IMAGE."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section Damaged input"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a write to a full disk exits 0. The provider decodes each result to its end before it publishes it."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section A full disk"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: --unoptimize leaves a GIF as it is, with a warning and exit 0, when its colors or transparency are too complex. The provider answers GIFSICLE_TOO_COMPLEX."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section Whole pictures"
+
+[[facts]]
+kind = "sourced"
+statement = "Editing single frames of an optimized GIF is dangerous without --unoptimize, because a later frame holds only a change. The provider asks for whole pictures when it moves frames of such an input."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "EXAMPLES, after the replacement of a frame"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a color that no table holds changes nothing, with a warning or in silence, and exit 0. A wrong line of a colormap file is skipped in silence. The provider checks both before the call."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section Colors"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a crop outside the picture, a logical screen smaller than the first frame, and a negative position each give another result than the one asked for. The provider refuses them before the call. An area outside the picture exits 1 after gifsicle has written a file."
+source = "sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "the section Sizes"
+
+[[facts]]
+kind = "sourced"
+statement = "Limits: 2 to 256 colors, delays and loop counts from 0 to 65535, sides up to 65535, application names up to 11 characters, and extension numbers from 0 to 254. --max-screen refuses a logical screen over 16384x16384."
+source = "sources/gifsicle-manual.txt and sources/gifsicle-experiments.txt"
+revision = "1.100"
+read = "--colors, --max-screen, and the sections Sizes and Extensions"
+
+[[facts]]
+kind = "sourced"
+statement = "--transform-colormap runs a shell command for each color table and reads the new table from it. The provider runs only cat on a checked private copy, so the caller gives a table and never a command."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "--transform-colormap"
+
+[[facts]]
+kind = "sourced"
+statement = "--loopcount=0 repeats without an end, and a count of 1 shows every frame twice. --no-loopcount shows every frame once."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "--loopcount"
+
+[[facts]]
+kind = "sourced"
+statement = "Resizing happens after the frames are combined. A frame of an optimized GIF is resized alone, so its edges can differ by a pixel. The answer gives no same_frames for a resize."
+source = "sources/gifsicle-manual.txt"
+revision = "1.100"
+read = "--resize and --resize-method"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these options are not exposed. --verbose and --no-warnings select messages. --conserve-memory and --threads change only the cost. --no-ignore-errors is not needed after the check of the input. --max-screen keeps its default. The --same-X forms are the default. --no-app-extensions is part of --no-extensions. --resize-fit-width and its three siblings equal a side of _ in --fit and --touch. --optimize levels over 3 equal 3."
+
+[[facts]]
+kind = "inference"
+statement = "A result can join equal frames that follow each other when it is optimized. The provider then compares the shown pictures without repeats, and the total time."
+
+[[facts]]
+kind = "inference"
+statement = "No gap of prompt, self-update, create-repeats, no-finish-check, late-job, rate-limit, out-of-credit, or partial-batch applies to one local edit. gifsicle documents no variable that holds options."
+
+[[facts]]
+kind = "inference"
+statement = "Budgets: 256 MiB for an input, 50 million pixels for a picture, and 500 million pixels for all frames, because gifsicle and the checks hold the pictures in memory."
+
+[[experiments]]
+command = "gifsicle cut2.gif -o o.gif"
+result = "exit 0 with 'read error: GIF truncated' and a repaired file"
+
+[[experiments]]
+command = "gifsicle anim.gif -o /dev/full"
+result = "exit 0, although nothing was written"
+
+[[experiments]]
+command = "gifsicle -U complex.gif -o o.gif"
+result = "exit 0 with 'warning: GIF too complex to unoptimize'"
+
+[[experiments]]
+command = "gifsicle --crop=5,5+100x100 anim.gif -o o.gif"
+result = "exit 1 with 'cropping dimensions don't fit image', and a file of 3x1"
+
+[[experiments]]
+command = "gifsicle --lossy=200 photo.gif -o o.gif"
+result = "exit 0 with the size of the input; --lossy=2000 makes the file smaller"

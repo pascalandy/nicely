@@ -1,0 +1,363 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "e69b7d974b4fa9be009874e3c2a1be8803e4de3b2cdef65838397edec9e423a3"
+
+[[jobs]]
+id = "info"
+source = "gifsicle"
+flags = ["--info"]
+class = "command"
+wave = 1
+command = "gifsicle info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "merge"
+source = "gifsicle"
+flags = ["--merge"]
+class = "command"
+wave = 1
+command = "gifsicle merge"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "explode"
+source = "gifsicle"
+flags = ["--explode"]
+class = "command"
+wave = 1
+command = "gifsicle explode"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "select"
+source = "gifsicle"
+flags = ["#num"]
+class = "command"
+wave = 1
+command = "gifsicle select"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delete"
+source = "gifsicle"
+flags = ["--delete"]
+class = "command"
+wave = 1
+command = "gifsicle delete"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "insert"
+source = "gifsicle"
+flags = ["--insert-before"]
+class = "command"
+wave = 1
+command = "gifsicle insert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "append"
+source = "gifsicle"
+flags = ["--append"]
+class = "command"
+wave = 1
+command = "gifsicle append"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "replace"
+source = "gifsicle"
+flags = ["--replace"]
+class = "command"
+wave = 1
+command = "gifsicle replace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "resize"
+source = "gifsicle"
+flags = ["--resize"]
+class = "command"
+wave = 1
+command = "gifsicle resize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "crop"
+source = "gifsicle"
+flags = ["--crop"]
+class = "command"
+wave = 1
+command = "gifsicle crop"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "rotate"
+source = "gifsicle"
+flags = ["--rotate-90"]
+class = "command"
+wave = 1
+command = "gifsicle rotate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "flip"
+source = "gifsicle"
+flags = ["--flip-horizontal"]
+class = "command"
+wave = 1
+command = "gifsicle flip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "screen"
+source = "gifsicle"
+flags = ["--logical-screen"]
+class = "command"
+wave = 1
+command = "gifsicle screen"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "position"
+source = "gifsicle"
+flags = ["--position"]
+class = "command"
+wave = 1
+command = "gifsicle position"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "optimize"
+source = "gifsicle"
+flags = ["--optimize"]
+class = "command"
+wave = 1
+command = "gifsicle optimize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "unoptimize"
+source = "gifsicle"
+flags = ["--unoptimize"]
+class = "command"
+wave = 1
+command = "gifsicle unoptimize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "colors"
+source = "gifsicle"
+flags = ["--colors"]
+class = "command"
+wave = 1
+command = "gifsicle colors"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "palette"
+source = "gifsicle"
+flags = ["--use-colormap"]
+class = "command"
+wave = 1
+command = "gifsicle palette"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "recolor"
+source = "gifsicle"
+flags = ["--change-color"]
+class = "command"
+wave = 1
+command = "gifsicle recolor"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "colormap"
+source = "gifsicle"
+flags = ["--transform-colormap"]
+class = "command"
+wave = 1
+command = "gifsicle colormap"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "transparent"
+source = "gifsicle"
+flags = ["--transparent"]
+class = "command"
+wave = 1
+command = "gifsicle transparent"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "background"
+source = "gifsicle"
+flags = ["--background"]
+class = "command"
+wave = 1
+command = "gifsicle background"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "interlace"
+source = "gifsicle"
+flags = ["--interlace"]
+class = "command"
+wave = 1
+command = "gifsicle interlace"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "delay"
+source = "gifsicle"
+flags = ["--delay"]
+class = "command"
+wave = 1
+command = "gifsicle delay"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "disposal"
+source = "gifsicle"
+flags = ["--disposal"]
+class = "command"
+wave = 1
+command = "gifsicle disposal"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "loop"
+source = "gifsicle"
+flags = ["--loopcount"]
+class = "command"
+wave = 1
+command = "gifsicle loop"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "comment"
+source = "gifsicle"
+flags = ["--comment"]
+class = "command"
+wave = 1
+command = "gifsicle comment"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "name"
+source = "gifsicle"
+flags = ["--name"]
+class = "command"
+wave = 1
+command = "gifsicle name"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "app-extension"
+source = "gifsicle"
+flags = ["--app-extension"]
+class = "command"
+wave = 1
+command = "gifsicle app-extension"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "extension"
+source = "gifsicle"
+flags = ["--extension"]
+class = "command"
+wave = 1
+command = "gifsicle extension"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "strip"
+source = "gifsicle"
+flags = ["--no-comments", "--no-names", "--no-extensions"]
+class = "command"
+wave = 1
+command = "gifsicle strip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "batch"
+source = "gifsicle"
+flags = ["--batch"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "stream"
+source = "gifsicle"
+flags = ["-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "nextfile"
+source = "gifsicle"
+flags = ["--nextfile"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "multifile"
+source = "gifsicle"
+flags = ["--multifile"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "info-with-output"
+source = "gifsicle"
+flags = ["-I", "-I"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "gifsicle"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gifsicle"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

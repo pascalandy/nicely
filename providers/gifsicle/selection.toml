@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "43a7a2bce2fa1cfa3947822bba69913257646af165201d85dc5404a67d54f503"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["info", "merge", "explode", "select", "delete", "insert", "append", "replace", "resize", "crop", "rotate", "flip", "screen", "position", "optimize", "unoptimize", "colors", "palette", "recolor", "colormap", "transparent", "background", "interlace", "delay", "disposal", "loop", "comment", "name", "app-extension", "extension", "strip"]

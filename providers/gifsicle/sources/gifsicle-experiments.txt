@@ -1,0 +1,172 @@
+Experiments with gifsicle 1.100 on Linux, with LC_ALL=C. anim.gif has 3 frames of 8x6, and complex.gif has local color tables and transparency.
+
+## Report
+
+$ gifsicle --cinfo --xinfo --sinfo ext.gif
+* ext.gif 3 images
+  logical screen 8x6
+  global color table [4]
+  |   0: #FF0000       1: #00FF00       2: #0000FF       3: #FFFFFF
+  background 0
+  loop count 2
+  + image #0 #first 8x6
+    compressed size 18
+    comment hello\n  image #9 1x1
+    extension app 'NETTEST1.0' packetized
+      00000000: 0361 6263                                .abc
+    extension 'M' (0x4D) packetized
+      00000000: 0378 797a                                .xyz
+    delay 0.10s
+  + image #1 8x6
+    compressed size 18
+    delay 0.20s
+  + image #2 8x6
+    compressed size 18
+    delay 0.30s
+[exit 0]
+$ gifsicle --info opt.gif
+* opt.gif 3 images
+  logical screen 8x6
+  global color table [4]
+  background 3
+  loop count 2
+  + image #0 8x6
+    disposal asis delay 0.10s
+  + image #1 8x6 transparent 4
+    disposal asis delay 0.20s
+  + image #2 8x6 transparent 4
+    disposal asis delay 0.30s
+[exit 0]
+
+## Damaged input
+
+$ gifsicle cut2.gif -o o.gif
+gifsicle:cut2.gif: read error: GIF truncated
+gifsicle:cut2.gif:#2: read error: missing 36 pixels of image data
+[exit 0]
+$ gifsicle text.gif -o o.gif
+gifsicle:text.gif: file not in GIF format
+[exit 1]
+$ gifsicle empty.gif -o o.gif
+gifsicle:empty.gif: empty file
+[exit 1]
+$ gifsicle notrail.gif -o o.gif
+[exit 0]
+$ gifsicle junk.gif -o o.gif
+gifsicle:junk.gif: warning: trailing garbage after GIF ignored
+[exit 0]
+$ gifsicle --info cut.gif
+gifsicle:cut.gif: read error: GIF truncated
+[exit 0]
+
+## A full disk
+
+$ gifsicle anim.gif -o /dev/full
+[exit 0]
+
+## Frames
+
+$ gifsicle anim.gif #7 -o o.gif
+gifsicle: frame ‘#7’ out of range, image has 3 frames
+Usage: gifsicle [OPTION | FILE | FRAME]...
+Try ‘gifsicle --help’ for more information.
+[exit 1]
+$ gifsicle anim.gif #nope -o o.gif
+gifsicle:#nope: No such file or directory
+[exit 1]
+$ gifsicle anim.gif --delete #0-2 -o o.gif
+gifsicle: empty output GIF not written
+[exit 1]
+
+## Whole pictures
+
+$ gifsicle -U complex.gif -o o.gif
+gifsicle:complex.gif: warning: GIF too complex to unoptimize
+  (The reason was local color tables or complex transparency.
+  Try running the GIF through ‘gifsicle --colors=255’ first.)
+gifsicle: warning: too many colors, using local colormaps
+  (You may want to try ‘--colors 256’.)
+[exit 0]
+
+## Colors
+
+$ gifsicle --background=#123456 anim.gif -o o.gif
+gifsicle:o.gif: warning: background color not in colormap
+[exit 0]
+$ gifsicle --transparent=#123456 anim.gif -o o.gif
+gifsicle:anim.gif: warning: transparent color not in colormap
+gifsicle:anim.gif: warning: transparent color not in colormap
+gifsicle:anim.gif: warning: transparent color not in colormap
+[exit 0]
+$ gifsicle --change-color #123456 #010203 anim.gif -o o.gif
+[exit 0]
+#ff
+foo
+999 1 1
+$ gifsicle --use-colormap=badmap.txt anim.gif -o o.gif
+[exit 0]
+$ gifsicle --lossy=200 photo.gif -o o.gif
+[exit 0]
+1399 bytes
+1399 bytes
+$ gifsicle --lossy=2000 photo.gif -o o.gif
+[exit 0]
+1313 bytes
+
+## Sizes
+
+$ gifsicle --crop=5,5+100x100 anim.gif -o o.gif
+gifsicle:anim.gif: cropping dimensions don’t fit image
+[exit 1]
+$ gifsicle --logical-screen=2x2 anim.gif -o o.gif
+gifsicle: warning: logical screen grown from 2x2 to 8x6 to fit first frame
+[exit 0]
+$ gifsicle --scale=99999 anim.gif -o o.gif
+gifsicle: new image is too large (max size 65535x65535)
+[exit 1]
+$ gifsicle --max-screen=4x4 anim.gif -o o.gif
+gifsicle:anim.gif: frame size 8x6 too large
+  (The limit is 4x4. Change it with ‘--max-screen’, or
+  set the screen size with ‘--logical-screen’.)
+[exit 1]
+$ gifsicle --position=-3,4 anim.gif -o o.gif
+[exit 0]
+$ gifsicle --colors=1 anim.gif -o o.gif
+gifsicle: argument to --colors must be between 2 and 256
+Usage: gifsicle [OPTION | FILE | FRAME]...
+Try ‘gifsicle --help’ for more information.
+[exit 1]
+$ gifsicle --flip-horizontal --flip-vertical anim.gif -o o.gif
+gifsicle: warning: redundant flip option
+  (The flip option was overridden by another flip option
+  before it had any effect.)
+[exit 0]
+
+## Extensions
+
+$ gifsicle --app-extension TOOLONGNAME1 x anim.gif -o o.gif
+gifsicle: --app-extension: extension name too long
+Usage: gifsicle [OPTION | FILE | FRAME]...
+Try ‘gifsicle --help’ for more information.
+[exit 1]
+$ gifsicle --extension 300 x anim.gif -o o.gif
+gifsicle: --extension: extension type must be number between 0 and 254
+Usage: gifsicle [OPTION | FILE | FRAME]...
+Try ‘gifsicle --help’ for more information.
+[exit 1]
+$ gifsicle --extension 254 x anim.gif -o o.gif
+[exit 0]
+$ gifsicle --xinfo o.gif
+* o.gif 3 images
+  logical screen 8x6
+  global color table [4]
+  background 0
+  loop count 2
+  + image #0 8x6
+    comment x
+    delay 0.10s
+  + image #1 8x6
+    delay 0.20s
+  + image #2 8x6
+    delay 0.30s
+[exit 0]

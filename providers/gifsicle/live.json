@@ -1,0 +1,5543 @@
+{
+  "Fixtures": {
+    "anim.gif": "R0lGODlhCAAGAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQACgAAACwAAAAACAAGAIH/AAAA/wAAAP////8CDwQSIjOGyt5qJ00DqWQuFAAh+QQAFAAAACwAAAAACAAGAIH/AAAA/wAAAP////8CD0wkMwCGyt5qJ00DqWROFAAh+QQAHgAAACwAAAAACAAGAIH/AAAA/wAAAP////8CD5Q2ABGGyt5qJ00DqWRuFAA7",
+    "one.gif": "R0lGODlhCAAGAAAAACwAAAAACAAGAIH/AAAA/wAAAP////8CD9wAESKGyt5qJ00DqWQOFAA7",
+    "moving.gif": "R0lGODlhEAAMAPEBAP8AAPr6+gAAAABmzCH/C05FVFNDQVBFMi4wAwEAAAAh+QQECgD/ACwAAAAAEAAMAAACFlSOqcvtCSJ4R05qaci6+w8iw0iOTQEAIfkEBRQAAgAsAgADAAcABAAAAgiMgWCRerlaAQAh+QQFHgACACwFAAMABwAEAAACCIyBYJF6uVoBACH5BAUoAAIALAgAAwAHAAQAAAIIjIFgkXq5WgEAOw==",
+    "marked.gif": "R0lGODlhCAAGAPEAAP8AAAD/AAAA/////yH/C05FVFNDQVBFMi4wAwECAAAh/hRoZWxsbwogIGltYWdlICM5IDF4MQAhzgVmaXJzdAAh/wtORVRURVNUMS4wAANhYmMAIU0DeHl6ACH5BAAKAP8ALAAAAAAIAAYAAAIPBBIiM4bK3monTQOpZC4UACH5BAAUAP8ALAAAAAAIAAYAAAIPTCQzAIbK3monTQOpZE4UACH5BAAeAP8ALAAAAAAIAAYAAAIPlDYAEYbK3monTQOpZG4UADs=",
+    "photo.gif": "R0lGODlhIAAYAIUAAAD/AAT8IAj5QAz2YBDzgBTwoBjtwBzq4CDnACTkICjhQCzeYDDbgDTYoDjVwDzS4EDPAETMIEjJQEzGYFDDgFTAoFi9wFy64GC3AGS0IGixQGyuYHCrgHSooHilwHyi4ICfAIScIIiZQIyWYJCTgJSQoJiNwJyK4KCHAKSEIKiBQKx+YLB7gLR4oLh1wLxy4MBvAMRsIMhpQMxmYNBjgNRgoNhdwNxa4OBXAORUIOhRQOxOYPBLgPRIoPhFwPxC4CH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAIAAYAAAG/0BAQFAYGAiFw4GhYDwekadkSrlgMBkNR7PpgAKBYmF8UCAaDYcDIpm4J9aKhbvlcDqfAGGQNCQQTU5rTxMUFBYVGVkZXXcfHiJ8AwdJZQsKCwwNbBMSVRZWGHUcIB6QIUcGBQZlaGtsEW1wh6EaHh+kHx8iJGOACQsLaQ9qDxAVFMhzFxsZHhsfHSIhICEkCAV/gE0QTxHfiKAZGBt3udUgIiUjBwntTZkPEhAQEaAYFVYa+48gHyMgSog4gcIPggRqGHR7kMzThQsaLnDYYMqLPxG8SJA4calBJgYOYkVQZoURB2ccTIEYMWKdCRQENcXrxqlQlX0anHkolS7dOv8SJl56ZKBJQiwKEixQwPCwkcp0LEeYOGFCBQoUwhzIm+epAgYLizJMLCUCYAkTJWCmWIEihbEG82JJeOh1XDlT1D6km3oiBQoVLFKoYPCNYacqGOhosbMThMaBJUr4TSG4BSdODy0kbgaNQ4jGIqamfamihQsWMJ5AODQh0ZUNizl8CBGCpYkRJ9KuAMyiBYwXqyvAuULupCnPO0eoS9v3amUXLmJEKNT6QgaJOmWvXFmCxNmqgFeweBEjxgs3hr4Wn5iSmrqg31P0No3axQsZnvBFzNKIdu2WuMGEwm692SfDfTMU8hVssPWzC21lmUAZWym0IF55MMhAwwyJiJMxkgcddLCTNd1JKJgKK9DnGwwxzFBDDVkkFmIHsoWwS2RB/UVZaS280COLNdBAww1BAAAh+QQACgAAACwAAAAAIAAYAAAG/0DDwYBILBALxcMBgTwiFEtlitlgOp0PpyMKgULCQgKBZDSekcmkMoleMpuNpsP5hDz2UGl4OCgYDoBOT1MXFRgXGBkaHhweXl0iJiYJfgwJDIANEGprFBcXGoqLGxwhHyIkJSQmJQYKZZuDEmuJixoaHBobHx8eqSEiJSUnC0YNDA8QERJQFp+IpbocIB8gI6qSJyUoCguZTE4TERXPFqCLjV8hXiMj2ygqKJlnDg4PzRb6FlW7Hv93sK0iQeIEihMrzjCI4AQCmykVQmlI10vEiC+qtqU4kYIFMmVQKNTKcEHOoi0e1rkTaEKFihQqlkCQQKFmxEOlGFHLkorgtv8SJlKkWOFihbImEmhhwGDhVp1qIERYFKERBYqOLVawiMCQVqJQGHDx+vcBWwhsrOQJXdECxotl5doszVVqw6NeIEiM4MbxKtsXLFy8mEDzQtOTHXKBwDPi7DsTHFfEa8GCRYsXMx6C4leFA7VfwUaYGIGipdWOL1zAkBEDRpSlsDtsoHNqhFRhkxCyUOHCxeUYMWTQiKgvAwfjpe58sQ359Aqill3EmEFDhowKJMMy6gCVXYl3pa2qaCGY/GrrMmycWypHncVrk4ipkEz0RYsYL6xPv0FDw5vEY/USAglUkZDCQShQ9gIMvcFAAw02QGjDLlj4sphtQBG0kW7PCRY73AzB2YBDDTlIU0oHwWDETTz0sbAgeSAGd8MNOeigQwaymSJCVAOSYBVHHWkVmAsyUEdDDSTigIMOQQAAOw==",
+    "still.gif": "R0lGODlhCAAGAIAAAP8AAP///yH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAACAAGAAACCoRvoauIzNyBqwAAIfkEAAoAAAAsAAAAAAgABgAAAgqEb6GriMzcgasAACH5BAAKAAAALAAAAAAIAAYAAAIKDI4Qy5vZ2kORFQA7",
+    "clear.gif": "R0lGODlhCgAIAIAAAAAAAAAA/yH5BAEAAAAALAAAAAAKAAgAAAIMhI+pFu3o3olt2bsKADs=",
+    "complex.gif": "R0lGODlhFAAKAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAFAAKAIcAAAABAAACAAADAAAEAAAFAAAGAAAHAAAIAAAJAAAKAAALAAAMAAANAAAOAAAPAAAQAAARAAASAAATAAAUAAAVAAAWAAAXAAAYAAAZAAAaAAAbAAAcAAAdAAAeAAAfAAAgAAAhAAAiAAAjAAAkAAAlAAAmAAAnAAAoAAApAAAqAAArAAAsAAAtAAAuAAAvAAAwAAAxAAAyAAAzAAA0AAA1AAA2AAA3AAA4AAA5AAA6AAA7AAA8AAA9AAA+AAA/AABAAABBAABCAABDAABEAABFAABGAABHAABIAABJAABKAABLAABMAABNAABOAABPAABQAABRAABSAABTAABUAABVAABWAABXAABYAABZAABaAABbAABcAABdAABeAABfAABgAABhAABiAABjAABkAABlAABmAABnAABoAABpAABqAABrAABsAABtAABuAABvAABwAABxAAByAABzAAB0AAB1AAB2AAB3AAB4AAB5AAB6AAB7AAB8AAB9AAB+AAB/AACAAACBAACCAACDAACEAACFAACGAACHAACIAACJAACKAACLAACMAACNAACOAACPAACQAACRAACSAACTAACUAACVAACWAACXAACYAACZAACaAACbAACcAACdAACeAACfAACgAAChAACiAACjAACkAAClAACmAACnAACoAACpAACqAACrAACsAACtAACuAACvAACwAACxAACyAACzAAC0AAC1AAC2AAC3AAC4AAC5AAC6AAC7AAC8AAC9AAC+AAC/AADAAADBAADCAADDAADEAADFAADGAADHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI5AABBBAwgEABAwcQJFCwgEEDBw8gRJAwgUIFCxcwZNCwgUMHDx9AhBAxgkQJEydQpFCxgkULFy9gxJAxg0YNGzdw5NCxg0cPHz+ABBEyhEgRI0eQJFGyhEkTJ0+gRJEyhUoVK1ewZNGyhUsXL1/AhBEzhkwZM2fQpFGzhk0bN2/gxJEzh04dO3fw5NGzh08fP38ABRI0iFAhQ4cQJVK0iFEjR48gRZI0iVIlS5cwZdK0iVMnT59AhRI1ilQpU6dQpVK1ilUrV69gxZI1i1YtW7dw5dK1i1cvX7+ABRM2jFgxY8cCAgAh+QQBCgAAACwAAAAAFAAKAIcAAAABWgACWgADWgAEWgAFWgAGWgAHWgAIWgAJWgAKWgALWgAMWgANWgAOWgAPWgAQWgARWgASWgATWgAUWgAVWgAWWgAXWgAYWgAZWgAaWgAbWgAcWgAdWgAeWgAfWgAgWgAhWgAiWgAjWgAkWgAlWgAmWgAnWgAoWgApWgAqWgArWgAsWgAtWgAuWgAvWgAwWgAxWgAyWgAzWgA0WgA1WgA2WgA3WgA4WgA5WgA6WgA7WgA8WgA9WgA+WgA/WgBAWgBBWgBCWgBDWgBEWgBFWgBGWgBHWgBIWgBJWgBKWgBLWgBMWgBNWgBOWgBPWgBQWgBRWgBSWgBTWgBUWgBVWgBWWgBXWgBYWgBZWgBaWgBbWgBcWgBdWgBeWgBfWgBgWgBhWgBiWgBjWgBkWgBlWgBmWgBnWgBoWgBpWgBqWgBrWgBsWgBtWgBuWgBvWgBwWgBxWgByWgBzWgB0WgB1WgB2WgB3WgB4WgB5WgB6WgB7WgB8WgB9WgB+WgB/WgCAWgCBWgCCWgCDWgCEWgCFWgCGWgCHWgCIWgCJWgCKWgCLWgCMWgCNWgCOWgCPWgCQWgCRWgCSWgCTWgCUWgCVWgCWWgCXWgCYWgCZWgCaWgCbWgCcWgCdWgCeWgCfWgCgWgChWgCiWgCjWgCkWgClWgCmWgCnWgCoWgCpWgCqWgCrWgCsWgCtWgCuWgCvWgCwWgCxWgCyWgCzWgC0WgC1WgC2WgC3WgC4WgC5WgC6WgC7WgC8WgC9WgC+WgC/WgDAWgDBWgDCWgDDWgDEWgDFWgDGWgDHWgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI5AABBBAwgEABAwcQJFCwgEEDBw8gRJAwgUIFCxcwZNCwgUMHDx9AhBAxgkQJEydQpFCxgkULFy9gxJAxg0YNGzdw5NCxg0cPHz+ABBEyhEgRI0eQJFGyhEkTJ0+gRJEyhUoVK1ewZNGyhUsXL1/AhBEzhkwZM2fQpFGzhk0bN2/gxJEzh04dO3fw5NGzh08fP38ABRI0iFAhQ4cQJVK0iFEjR48gRZI0iVIlS5cwZdK0iVMnT59AhRI1ilQpU6dQpVK1ilUrV69gxZI1i1YtW7dw5dK1i1cvX7+ABRM2jFgxY8cCAgAh+QQBCgAAACwAAAAAFAAKAIcAAAABtAACtAADtAAEtAAFtAAGtAAHtAAItAAJtAAKtAALtAAMtAANtAAOtAAPtAAQtAARtAAStAATtAAUtAAVtAAWtAAXtAAYtAAZtAAatAAbtAActAAdtAAetAAftAAgtAAhtAAitAAjtAAktAAltAAmtAAntAAotAAptAAqtAArtAAstAAttAAutAAvtAAwtAAxtAAytAAztAA0tAA1tAA2tAA3tAA4tAA5tAA6tAA7tAA8tAA9tAA+tAA/tABAtABBtABCtABDtABEtABFtABGtABHtABItABJtABKtABLtABMtABNtABOtABPtABQtABRtABStABTtABUtABVtABWtABXtABYtABZtABatABbtABctABdtABetABftABgtABhtABitABjtABktABltABmtABntABotABptABqtABrtABstABttAButABvtABwtABxtABytABztAB0tAB1tAB2tAB3tAB4tAB5tAB6tAB7tAB8tAB9tAB+tAB/tACAtACBtACCtACDtACEtACFtACGtACHtACItACJtACKtACLtACMtACNtACOtACPtACQtACRtACStACTtACUtACVtACWtACXtACYtACZtACatACbtACctACdtACetACftACgtAChtACitACjtACktACltACmtACntACotACptACqtACrtACstACttACutACvtACwtACxtACytACztAC0tAC1tAC2tAC3tAC4tAC5tAC6tAC7tAC8tAC9tAC+tAC/tADAtADBtADCtADDtADEtADFtADGtADHtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI5AABBBAwgEABAwcQJFCwgEEDBw8gRJAwgUIFCxcwZNCwgUMHDx9AhBAxgkQJEydQpFCxgkULFy9gxJAxg0YNGzdw5NCxg0cPHz+ABBEyhEgRI0eQJFGyhEkTJ0+gRJEyhUoVK1ewZNGyhUsXL1/AhBEzhkwZM2fQpFGzhk0bN2/gxJEzh04dO3fw5NGzh08fP38ABRI0iFAhQ4cQJVK0iFEjR48gRZI0iVIlS5cwZdK0iVMnT59AhRI1ilQpU6dQpVK1ilUrV69gxZI1i1YtW7dw5dK1i1cvX7+ABRM2jFgxY8cCAgA7",
+    "four.txt": "IzExMTExMQojMjIyMjIyCiMzMzMzMzMKIzQ0NDQ0NAo=",
+    "brand.txt": "OyBjCjAgMCAwCjI1NSAyNTUgMjU1IDsgdwojZmYwMDAwCg==",
+    "cut.gif": "R0lGODlhCAAGAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQACgAAACwAAAAACAAGAIH/AAAA/wAAAP////8CDwQSIjOGyt5qJ00DqWQuFAAh+QQAFAAAACwAAAAACAAGAIH/AAAA/wAAAP////8CD0wkMwCGyt5qJ00DqWROFAAh+QQAHgAAACwAAAAACAAGAIH/AAAA/wAAAP////8CD5Q2ABGG",
+    "text.gif": "aGVsbG8K",
+    "wrong.txt": "I2ZmMDAwMApmb28K",
+    "old.gif": "a2VlcA=="
+  },
+  "Limits": {
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "info",
+      "Assertions": [
+        {
+          "Job": "info",
+          "ID": "info",
+          "Args": [
+            "info",
+            "marked.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "duration_ms": 600,
+              "compressed_bytes": 54,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 1,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "table_colors": 4,
+              "loops": true
+            }
+          }
+        },
+        {
+          "Job": "info",
+          "ID": "info-optimized",
+          "Args": [
+            "info",
+            "moving.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "duration_ms": 1000,
+              "compressed_bytes": 58,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 1,
+              "table_colors": 4,
+              "loops": true
+            }
+          }
+        },
+        {
+          "Job": "info",
+          "ID": "info-damaged",
+          "Args": [
+            "info",
+            "cut.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_INVALID_IMAGE"
+          }
+        },
+        {
+          "Job": "info",
+          "ID": "info-text",
+          "Args": [
+            "info",
+            "text.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_INVALID_IMAGE"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "merge",
+      "Assertions": [
+        {
+          "Job": "merge",
+          "ID": "merge",
+          "Args": [
+            "merge",
+            "out.gif",
+            "anim.gif",
+            "one.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-delay",
+          "Args": [
+            "merge",
+            "out.gif",
+            "anim.gif",
+            "one.gif",
+            "--delay",
+            "50",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 189,
+              "duration_ms": 2000,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 500,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-loop",
+          "Args": [
+            "merge",
+            "out.gif",
+            "anim.gif",
+            "one.gif",
+            "--loop",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 3,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-optimized-input",
+          "Args": [
+            "merge",
+            "out.gif",
+            "moving.gif",
+            "moving.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 8,
+              "colors": 4,
+              "input_bytes": 350,
+              "file_count": 1,
+              "bytes_written": 383,
+              "duration_ms": 2000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-dry-run",
+          "Args": [
+            "merge",
+            "out.gif",
+            "anim.gif",
+            "one.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "expected_bytes": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-occupied",
+          "Args": [
+            "merge",
+            "old.gif",
+            "anim.gif",
+            "one.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.gif": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-force",
+          "Args": [
+            "merge",
+            "old.gif",
+            "anim.gif",
+            "one.gif",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "old.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "explode",
+      "Assertions": [
+        {
+          "Job": "explode",
+          "ID": "explode",
+          "Args": [
+            "explode",
+            "anim.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 3,
+              "bytes_written": 243,
+              "duration_ms": 600,
+              "same_frames": true,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out-000.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              },
+              "out-001.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              },
+              "out-002.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "explode",
+          "ID": "explode-frames",
+          "Args": [
+            "explode",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "0,2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 2,
+              "bytes_written": 162,
+              "duration_ms": 400,
+              "same_frames": true,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out-000.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              },
+              "out-002.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "explode",
+          "ID": "explode-by-name",
+          "Args": [
+            "explode",
+            "marked.gif",
+            "out.gif",
+            "--by-name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 3,
+              "bytes_written": 302,
+              "duration_ms": 600,
+              "same_frames": true,
+              "comments": 1,
+              "names": 1,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out-first.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              },
+              "out-001.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              },
+              "out-002.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "explode",
+          "ID": "explode-dry-run",
+          "Args": [
+            "explode",
+            "anim.gif",
+            "out.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 3,
+              "expected_bytes": 243,
+              "duration_ms": 600,
+              "same_frames": true,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out-000.gif": {
+                "Exists": false
+              },
+              "out-001.gif": {
+                "Exists": false
+              },
+              "out-002.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "select",
+      "Assertions": [
+        {
+          "Job": "select",
+          "ID": "select",
+          "Args": [
+            "select",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "2,0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 117,
+              "duration_ms": 400,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-frames-reversed",
+          "Args": [
+            "select",
+            "anim.gif",
+            "out.gif",
+            "--frames=-1-0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-frames-open",
+          "Args": [
+            "select",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "1-",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 117,
+              "duration_ms": 500,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-frames-name",
+          "Args": [
+            "select",
+            "marked.gif",
+            "out.gif",
+            "--frames",
+            "first",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 1,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "bytes_written": 140,
+              "duration_ms": 100,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 1,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-frames-overlay",
+          "Args": [
+            "select",
+            "moving.gif",
+            "out.gif",
+            "--frames",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 1,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 87,
+              "duration_ms": 400,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 400,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-dry-run",
+          "Args": [
+            "select",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "2,0",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 117,
+              "duration_ms": 400,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "select",
+          "ID": "select-missing",
+          "Args": [
+            "select",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "7",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_FRAME_NOT_FOUND",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "delete",
+      "Assertions": [
+        {
+          "Job": "delete",
+          "ID": "delete",
+          "Args": [
+            "delete",
+            "moving.gif",
+            "out.gif",
+            "--frames",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 172,
+              "duration_ms": 800,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-dry-run",
+          "Args": [
+            "delete",
+            "moving.gif",
+            "out.gif",
+            "--frames",
+            "1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 172,
+              "duration_ms": 800,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "insert",
+      "Assertions": [
+        {
+          "Job": "insert",
+          "ID": "insert",
+          "Args": [
+            "insert",
+            "anim.gif",
+            "out.gif",
+            "--before",
+            "1",
+            "--add",
+            "one.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "insert",
+          "ID": "insert-two",
+          "Args": [
+            "insert",
+            "anim.gif",
+            "out.gif",
+            "--before",
+            "0",
+            "--add",
+            "one.gif",
+            "--add",
+            "marked.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 7,
+              "colors": 4,
+              "input_bytes": 443,
+              "file_count": 1,
+              "bytes_written": 348,
+              "duration_ms": 1200,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 1,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "insert",
+          "ID": "insert-dry-run",
+          "Args": [
+            "insert",
+            "anim.gif",
+            "out.gif",
+            "--before",
+            "1",
+            "--add",
+            "one.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "expected_bytes": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "append",
+      "Assertions": [
+        {
+          "Job": "append",
+          "ID": "append",
+          "Args": [
+            "append",
+            "anim.gif",
+            "out.gif",
+            "--add",
+            "one.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "append",
+          "ID": "append-dry-run",
+          "Args": [
+            "append",
+            "anim.gif",
+            "out.gif",
+            "--add",
+            "one.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "expected_bytes": 181,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "replace",
+      "Assertions": [
+        {
+          "Job": "replace",
+          "ID": "replace",
+          "Args": [
+            "replace",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "0-1",
+            "--add",
+            "one.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "bytes_written": 117,
+              "duration_ms": 500,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-one",
+          "Args": [
+            "replace",
+            "moving.gif",
+            "out.gif",
+            "--frames",
+            "1",
+            "--add",
+            "moving.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 7,
+              "colors": 4,
+              "input_bytes": 350,
+              "file_count": 1,
+              "bytes_written": 341,
+              "duration_ms": 1800,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-dry-run",
+          "Args": [
+            "replace",
+            "anim.gif",
+            "out.gif",
+            "--frames",
+            "0-1",
+            "--add",
+            "one.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 4,
+              "input_bytes": 231,
+              "file_count": 1,
+              "expected_bytes": 117,
+              "duration_ms": 500,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "resize",
+      "Assertions": [
+        {
+          "Job": "resize",
+          "ID": "resize",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--width",
+            "16",
+            "--height",
+            "6",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 6,
+              "frames": 2,
+              "colors": 31,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 403,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000600f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-width",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--width",
+            "16",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 2,
+              "colors": 43,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 558,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-height",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--height",
+            "12",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 2,
+              "colors": 43,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 558,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-fit",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--fit",
+            "16x20",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 2,
+              "colors": 43,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 558,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-touch",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--touch",
+            "64x60",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 64,
+              "height": 48,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 3207,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396140003000f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-scale",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--scale",
+            "0.5x2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 48,
+              "frames": 2,
+              "colors": 55,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1247,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110003000f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-geometry",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--geometry",
+            "50%",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 2,
+              "colors": 43,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 558,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-method",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--width",
+            "16",
+            "--height",
+            "6",
+            "--method",
+            "sample",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 6,
+              "frames": 2,
+              "colors": 52,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 431,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000600f5000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-max-colors",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--width",
+            "16",
+            "--height",
+            "6",
+            "--max-colors",
+            "256",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 6,
+              "frames": 2,
+              "colors": 183,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1065,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000600f7000000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-dry-run",
+          "Args": [
+            "resize",
+            "photo.gif",
+            "out.gif",
+            "--width",
+            "16",
+            "--height",
+            "6",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 6,
+              "frames": 2,
+              "colors": 31,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 403,
+              "duration_ms": 200,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-large",
+          "Args": [
+            "resize",
+            "anim.gif",
+            "out.gif",
+            "--scale",
+            "9999",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_TOO_LARGE",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "crop",
+      "Assertions": [
+        {
+          "Job": "crop",
+          "ID": "crop",
+          "Args": [
+            "crop",
+            "photo.gif",
+            "out.gif",
+            "--area",
+            "2,3+10x5",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 10,
+              "height": 5,
+              "frames": 2,
+              "colors": 19,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 242,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463839610a000500f400000cf66014f0a018edc01ceae020e70024e42028"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-corners",
+          "Args": [
+            "crop",
+            "photo.gif",
+            "out.gif",
+            "--area",
+            "2,3-12,8",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 10,
+              "height": 5,
+              "frames": 2,
+              "colors": 19,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 242,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463839610a000500f400000cf66014f0a018edc01ceae020e70024e42028"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-edges",
+          "Args": [
+            "crop",
+            "photo.gif",
+            "out.gif",
+            "--area",
+            "2,2+-2x-2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 28,
+              "height": 20,
+              "frames": 2,
+              "colors": 51,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1088,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463839611c001400f500000cf66014f0a018edc01ceae020e70024e42028"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-transparent-borders",
+          "Args": [
+            "crop",
+            "clear.gif",
+            "out.gif",
+            "--transparent-borders",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 6,
+              "height": 3,
+              "frames": 1,
+              "colors": 1,
+              "input_bytes": 53,
+              "file_count": 1,
+              "bytes_written": 45,
+              "duration_ms": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396106000300f000000000000000ff21f90401000000002c00000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-dry-run",
+          "Args": [
+            "crop",
+            "photo.gif",
+            "out.gif",
+            "--area",
+            "2,3+10x5",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 10,
+              "height": 5,
+              "frames": 2,
+              "colors": 19,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 242,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-outside",
+          "Args": [
+            "crop",
+            "anim.gif",
+            "out.gif",
+            "--area",
+            "5,5+100x100",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "rotate",
+      "Assertions": [
+        {
+          "Job": "rotate",
+          "ID": "rotate",
+          "Args": [
+            "rotate",
+            "moving.gif",
+            "out.gif",
+            "--degrees",
+            "90",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 12,
+              "height": 16,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 176,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463839610c001000f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-degrees-180",
+          "Args": [
+            "rotate",
+            "moving.gif",
+            "out.gif",
+            "--degrees",
+            "180",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 174,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-degrees-270",
+          "Args": [
+            "rotate",
+            "moving.gif",
+            "out.gif",
+            "--degrees",
+            "270",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 12,
+              "height": 16,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463839610c001000f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-dry-run",
+          "Args": [
+            "rotate",
+            "moving.gif",
+            "out.gif",
+            "--degrees",
+            "90",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 12,
+              "height": 16,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 176,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "flip",
+      "Assertions": [
+        {
+          "Job": "flip",
+          "ID": "flip",
+          "Args": [
+            "flip",
+            "moving.gif",
+            "out.gif",
+            "--horizontal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-vertical",
+          "Args": [
+            "flip",
+            "moving.gif",
+            "out.gif",
+            "--vertical",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 173,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-dry-run",
+          "Args": [
+            "flip",
+            "moving.gif",
+            "out.gif",
+            "--horizontal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "screen",
+      "Assertions": [
+        {
+          "Job": "screen",
+          "ID": "screen",
+          "Args": [
+            "screen",
+            "anim.gif",
+            "out.gif",
+            "--size",
+            "20x10",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 20,
+              "height": 10,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396114000a00f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "screen",
+          "ID": "screen-fit",
+          "Args": [
+            "screen",
+            "one.gif",
+            "out.gif",
+            "--fit",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 1,
+              "colors": 4,
+              "input_bytes": 54,
+              "file_count": 1,
+              "bytes_written": 54,
+              "duration_ms": 0,
+              "same_frames": true,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638376108000600f10000ff000000ff000000ffffffff2c000000000800"
+              }
+            }
+          }
+        },
+        {
+          "Job": "screen",
+          "ID": "screen-dry-run",
+          "Args": [
+            "screen",
+            "anim.gif",
+            "out.gif",
+            "--size",
+            "20x10",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 20,
+              "height": 10,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "position",
+      "Assertions": [
+        {
+          "Job": "position",
+          "ID": "position",
+          "Args": [
+            "position",
+            "one.gif",
+            "out.gif",
+            "--at",
+            "3,4",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 11,
+              "height": 10,
+              "frames": 1,
+              "colors": 4,
+              "input_bytes": 54,
+              "file_count": 1,
+              "bytes_written": 54,
+              "duration_ms": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 3,
+              "top": 4,
+              "delay_ms": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463837610b000a00f10000ff000000ff000000ffffffff2c030004000800"
+              }
+            }
+          }
+        },
+        {
+          "Job": "position",
+          "ID": "position-dry-run",
+          "Args": [
+            "position",
+            "one.gif",
+            "out.gif",
+            "--at",
+            "3,4",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 11,
+              "height": 10,
+              "frames": 1,
+              "colors": 4,
+              "input_bytes": 54,
+              "file_count": 1,
+              "expected_bytes": 54,
+              "duration_ms": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 3,
+              "top": 4,
+              "delay_ms": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "optimize",
+      "Assertions": [
+        {
+          "Job": "optimize",
+          "ID": "optimize",
+          "Args": [
+            "optimize",
+            "photo.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1399,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 58,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f53a00e85140e45420e05700dc5ae0d85dc0d460a0d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-level",
+          "Args": [
+            "optimize",
+            "photo.gif",
+            "out.gif",
+            "--level",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1399,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 58,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f53a00e85140e45420e05700dc5ae0d85dc0d460a0d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-lossy",
+          "Args": [
+            "optimize",
+            "photo.gif",
+            "out.gif",
+            "--lossy",
+            "2000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1313,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 58,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f53a00e85140e45420e05700dc5ae0d85dc0d460a0d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-gamma",
+          "Args": [
+            "optimize",
+            "photo.gif",
+            "out.gif",
+            "--lossy",
+            "2000",
+            "--gamma",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 770,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 58,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f53a00e85140e45420e05700dc5ae0d85dc0d460a0d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-keep-empty",
+          "Args": [
+            "optimize",
+            "still.gif",
+            "out.gif",
+            "--keep-empty",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 2,
+              "input_bytes": 132,
+              "file_count": 1,
+              "bytes_written": 116,
+              "duration_ms": 300,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 1,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f00100ffffffff000021ff0b4e45545343415045322e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-empty",
+          "Args": [
+            "optimize",
+            "still.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 2,
+              "colors": 2,
+              "input_bytes": 132,
+              "file_count": 1,
+              "bytes_written": 93,
+              "duration_ms": 300,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 1,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f00100ffffffff000021ff0b4e45545343415045322e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-careful",
+          "Args": [
+            "optimize",
+            "anim.gif",
+            "out.gif",
+            "--careful",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 171,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 3,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f20300ffffff0000ff00ff00ff000000000000000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-plain",
+          "Args": [
+            "optimize",
+            "anim.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 3,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10300ffffff0000ff00ff00ff000021ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-dry-run",
+          "Args": [
+            "optimize",
+            "photo.gif",
+            "out.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 1399,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 1,
+              "background_index": 58,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "unoptimize",
+      "Assertions": [
+        {
+          "Job": "unoptimize",
+          "ID": "unoptimize",
+          "Args": [
+            "unoptimize",
+            "moving.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 214,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "unoptimize",
+          "ID": "unoptimize-dry-run",
+          "Args": [
+            "unoptimize",
+            "moving.gif",
+            "out.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 214,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "unoptimize",
+          "ID": "unoptimize-complex",
+          "Args": [
+            "unoptimize",
+            "complex.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_TOO_COMPLEX",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "colors",
+      "Assertions": [
+        {
+          "Job": "colors",
+          "ID": "colors",
+          "Args": [
+            "colors",
+            "photo.gif",
+            "out.gif",
+            "--count",
+            "8",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 8,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 528,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 6,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f2060070ab80b478a07ca2e014f0a01ceae0e4542000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "colors",
+          "ID": "colors-method",
+          "Args": [
+            "colors",
+            "photo.gif",
+            "out.gif",
+            "--count",
+            "8",
+            "--method",
+            "median-cut",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 8,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 605,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 7,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f2070066b23b859a3a839eb461b7b246cb7cc26e92a1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "colors",
+          "ID": "colors-dither",
+          "Args": [
+            "colors",
+            "photo.gif",
+            "out.gif",
+            "--count",
+            "8",
+            "--dither",
+            "floyd-steinberg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 8,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 589,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 3,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f2030070ab80b478a07ca2e000ff0014f0a01ceae0e4"
+              }
+            }
+          }
+        },
+        {
+          "Job": "colors",
+          "ID": "colors-gamma",
+          "Args": [
+            "colors",
+            "photo.gif",
+            "out.gif",
+            "--count",
+            "8",
+            "--gamma",
+            "oklab",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 8,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 593,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 2,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f2020070ab807ca2e000ff00e45420b478a014f0a01c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "colors",
+          "ID": "colors-dry-run",
+          "Args": [
+            "colors",
+            "photo.gif",
+            "out.gif",
+            "--count",
+            "8",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 8,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 528,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 6,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "palette",
+      "Assertions": [
+        {
+          "Job": "palette",
+          "ID": "palette",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "gray",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 39,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1182,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 255,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f5ff009191919e9e9e9f9f9faeaeae888888929292c0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-from",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--from",
+            "brand.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 3,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 192,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f10000000000ff0000ffffff00000021ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-from-gif",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--from",
+            "moving.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 3,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 376,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f100000000000066ccff000000000021ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-exact",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "gray",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 39,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1868,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 220,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f7dc0000000001010102020203030304040405050506"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-count",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "web",
+            "--count",
+            "6",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 6,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 454,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 2,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f202009999006699cc00ff00cc66cc00ffccff333300"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-dither",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "bw",
+            "--dither",
+            "floyd-steinberg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 2,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 292,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 1,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f00100000000ffffff21ff0b4e45545343415045322e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-bw",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "bw",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 2,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 189,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 1,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f00100000000ffffff21ff0b4e45545343415045322e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-gamma",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "web",
+            "--gamma",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 33,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1173,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 32,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f520009999339999006699cc66999933cc3366cccc99"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-web",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "web",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 33,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1174,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 29,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f51d0099990033cc666699666699cc66990066cccc99"
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-dry-run",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--palette",
+            "gray",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 39,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 1182,
+              "duration_ms": 200,
+              "same_frames": false,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 255,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "palette",
+          "ID": "palette-wrong-file",
+          "Args": [
+            "palette",
+            "photo.gif",
+            "out.gif",
+            "--from",
+            "wrong.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "recolor",
+      "Assertions": [
+        {
+          "Job": "recolor",
+          "ID": "recolor",
+          "Args": [
+            "recolor",
+            "moving.gif",
+            "out.gif",
+            "--change",
+            "#FF0000=#0000FF",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f100000000fffafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "recolor",
+          "ID": "recolor-swap",
+          "Args": [
+            "recolor",
+            "anim.gif",
+            "out.gif",
+            "--change",
+            "#FF0000=#0000FF",
+            "--change",
+            "#0000FF=#FF0000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f100000000ff00ff00ff0000ffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "recolor",
+          "ID": "recolor-dry-run",
+          "Args": [
+            "recolor",
+            "moving.gif",
+            "out.gif",
+            "--change",
+            "#FF0000=#0000FF",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "recolor",
+          "ID": "recolor-missing",
+          "Args": [
+            "recolor",
+            "anim.gif",
+            "out.gif",
+            "--change",
+            "#123456=#000000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GIFSICLE_COLOR_NOT_FOUND",
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "colormap",
+      "Assertions": [
+        {
+          "Job": "colormap",
+          "ID": "colormap",
+          "Args": [
+            "colormap",
+            "moving.gif",
+            "out.gif",
+            "--from",
+            "four.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f1000011111122222233333344444421ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "colormap",
+          "ID": "colormap-dry-run",
+          "Args": [
+            "colormap",
+            "moving.gif",
+            "out.gif",
+            "--from",
+            "four.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "transparent",
+      "Assertions": [
+        {
+          "Job": "transparent",
+          "ID": "transparent",
+          "Args": [
+            "transparent",
+            "moving.gif",
+            "out.gif",
+            "--color",
+            "#FF0000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 3,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transparent",
+          "ID": "transparent-off",
+          "Args": [
+            "transparent",
+            "clear.gif",
+            "out.gif",
+            "--off",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 10,
+              "height": 8,
+              "frames": 1,
+              "colors": 2,
+              "input_bytes": 53,
+              "file_count": 1,
+              "bytes_written": 45,
+              "duration_ms": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "4749463837610a000800f000000000000000ff2c000000000a00080000020c84"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transparent",
+          "ID": "transparent-dry-run",
+          "Args": [
+            "transparent",
+            "moving.gif",
+            "out.gif",
+            "--color",
+            "#FF0000",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 3,
+              "input_bytes": 175,
+              "file_count": 1,
+              "expected_bytes": 175,
+              "duration_ms": 1000,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": true,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "background",
+      "Assertions": [
+        {
+          "Job": "background",
+          "ID": "background",
+          "Args": [
+            "background",
+            "photo.gif",
+            "out.gif",
+            "--color",
+            "#78A5C0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "bytes_written": 1399,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 30,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396120001800f51e0000ff0004fc2008f9400cf66010f38014f0a018"
+              }
+            }
+          }
+        },
+        {
+          "Job": "background",
+          "ID": "background-off",
+          "Args": [
+            "background",
+            "moving.gif",
+            "out.gif",
+            "--off",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 16,
+              "height": 12,
+              "frames": 4,
+              "colors": 4,
+              "input_bytes": 175,
+              "file_count": 1,
+              "bytes_written": 175,
+              "duration_ms": 1000,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 1,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396110000c00f10000ff0000fafafa0000000066cc21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "background",
+          "ID": "background-dry-run",
+          "Args": [
+            "background",
+            "photo.gif",
+            "out.gif",
+            "--color",
+            "#78A5C0",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "frames": 2,
+              "colors": 59,
+              "input_bytes": 1399,
+              "file_count": 1,
+              "expected_bytes": 1399,
+              "duration_ms": 200,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 100,
+              "disposal": 0,
+              "background_index": 30,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "interlace",
+      "Assertions": [
+        {
+          "Job": "interlace",
+          "ID": "interlace",
+          "Args": [
+            "interlace",
+            "anim.gif",
+            "out.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 3,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "interlace",
+          "ID": "interlace-off",
+          "Args": [
+            "interlace",
+            "anim.gif",
+            "out.gif",
+            "--off",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "interlace",
+          "ID": "interlace-dry-run",
+          "Args": [
+            "interlace",
+            "anim.gif",
+            "out.gif",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 3,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "delay",
+      "Assertions": [
+        {
+          "Job": "delay",
+          "ID": "delay",
+          "Args": [
+            "delay",
+            "anim.gif",
+            "out.gif",
+            "--time",
+            "50",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 1500,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 500,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "delay",
+          "ID": "delay-frames",
+          "Args": [
+            "delay",
+            "anim.gif",
+            "out.gif",
+            "--time",
+            "50",
+            "--frames=-1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 800,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "delay",
+          "ID": "delay-dry-run",
+          "Args": [
+            "delay",
+            "anim.gif",
+            "out.gif",
+            "--time",
+            "50",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 1500,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "delay_ms": 500,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "disposal",
+      "Assertions": [
+        {
+          "Job": "disposal",
+          "ID": "disposal",
+          "Args": [
+            "disposal",
+            "anim.gif",
+            "out.gif",
+            "--method",
+            "background",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 2,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "disposal",
+          "ID": "disposal-frames",
+          "Args": [
+            "disposal",
+            "anim.gif",
+            "out.gif",
+            "--method",
+            "previous",
+            "--frames",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "disposal",
+          "ID": "disposal-dry-run",
+          "Args": [
+            "disposal",
+            "anim.gif",
+            "out.gif",
+            "--method",
+            "background",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 600,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 2,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "loop",
+      "Assertions": [
+        {
+          "Job": "loop",
+          "ID": "loop",
+          "Args": [
+            "loop",
+            "anim.gif",
+            "out.gif",
+            "--count",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "loop",
+          "ID": "loop-off",
+          "Args": [
+            "loop",
+            "anim.gif",
+            "out.gif",
+            "--off",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 134,
+              "duration_ms": 600,
+              "same_frames": true,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": false
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21f904000a00ff"
+              }
+            }
+          }
+        },
+        {
+          "Job": "loop",
+          "ID": "loop-dry-run",
+          "Args": [
+            "loop",
+            "anim.gif",
+            "out.gif",
+            "--count",
+            "0",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 0,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "comment",
+      "Assertions": [
+        {
+          "Job": "comment",
+          "ID": "comment",
+          "Args": [
+            "comment",
+            "anim.gif",
+            "out.gif",
+            "--text",
+            "Made by Example",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 172,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "comment",
+          "ID": "comment-dry-run",
+          "Args": [
+            "comment",
+            "anim.gif",
+            "out.gif",
+            "--text",
+            "Made by Example",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 172,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "name",
+      "Assertions": [
+        {
+          "Job": "name",
+          "ID": "name",
+          "Args": [
+            "name",
+            "anim.gif",
+            "out.gif",
+            "--frame",
+            "1",
+            "--name",
+            "middle",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 163,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 1,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "name",
+          "ID": "name-dry-run",
+          "Args": [
+            "name",
+            "anim.gif",
+            "out.gif",
+            "--frame",
+            "1",
+            "--name",
+            "middle",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 163,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 1,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "app-extension",
+      "Assertions": [
+        {
+          "Job": "app-extension",
+          "ID": "app-extension",
+          "Args": [
+            "app-extension",
+            "anim.gif",
+            "out.gif",
+            "--app",
+            "EXAMPLE1.0",
+            "--data",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 174,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 1,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "app-extension",
+          "ID": "app-extension-dry-run",
+          "Args": [
+            "app-extension",
+            "anim.gif",
+            "out.gif",
+            "--app",
+            "EXAMPLE1.0",
+            "--data",
+            "hello",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 174,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 1,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "extension",
+      "Assertions": [
+        {
+          "Job": "extension",
+          "ID": "extension",
+          "Args": [
+            "extension",
+            "anim.gif",
+            "out.gif",
+            "--number",
+            "77",
+            "--data",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "bytes_written": 162,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 1,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extension",
+          "ID": "extension-dry-run",
+          "Args": [
+            "extension",
+            "anim.gif",
+            "out.gif",
+            "--number",
+            "77",
+            "--data",
+            "hello",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 177,
+              "file_count": 1,
+              "expected_bytes": 162,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 1,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "strip",
+      "Assertions": [
+        {
+          "Job": "strip",
+          "ID": "strip",
+          "Args": [
+            "strip",
+            "marked.gif",
+            "out.gif",
+            "--comments",
+            "--names",
+            "--extensions",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "bytes_written": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "strip",
+          "ID": "strip-comments",
+          "Args": [
+            "strip",
+            "marked.gif",
+            "out.gif",
+            "--comments",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "bytes_written": 188,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 1,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "strip",
+          "ID": "strip-names",
+          "Args": [
+            "strip",
+            "marked.gif",
+            "out.gif",
+            "--names",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "bytes_written": 203,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 0,
+              "extensions": 2,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "strip",
+          "ID": "strip-extensions",
+          "Args": [
+            "strip",
+            "marked.gif",
+            "out.gif",
+            "--extensions",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "bytes_written": 186,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 1,
+              "names": 1,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": true,
+                "Prefix": "47494638396108000600f10000ff000000ff000000ffffffff21ff0b4e455453"
+              }
+            }
+          }
+        },
+        {
+          "Job": "strip",
+          "ID": "strip-dry-run",
+          "Args": [
+            "strip",
+            "marked.gif",
+            "out.gif",
+            "--comments",
+            "--names",
+            "--extensions",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "width": 8,
+              "height": 6,
+              "frames": 3,
+              "colors": 4,
+              "input_bytes": 212,
+              "file_count": 1,
+              "expected_bytes": 153,
+              "duration_ms": 600,
+              "same_frames": true,
+              "loop_count": 2,
+              "comments": 0,
+              "names": 0,
+              "extensions": 0,
+              "interlaced_frames": 0,
+              "local_tables": 0,
+              "transparent": false,
+              "left": 0,
+              "top": 0,
+              "disposal": 0,
+              "background_index": 0,
+              "loops": true
+            },
+            "Files": {
+              "out.gif": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
