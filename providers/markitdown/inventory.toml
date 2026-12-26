@@ -1,0 +1,394 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "markitdown"
+executable = "markitdown"
+public_name = "markitdown"
+version = "0.1.10"
+
+[[sources]]
+id = "markitdown-help"
+kind = "help"
+revision = "0.1.10"
+location = "sources/markitdown-help.txt"
+sha256 = "e1ea6b1fb1546968e1dce8dc5f7e653bd3eb35eb06a6a0337839474a141b699b"
+items = [
+  "convert-file",
+  "keep-data-uris",
+  "convert-stdin",
+  "extension",
+  "mime-type",
+  "charset",
+  "use-docintel",
+  "use-content-understanding",
+  "list-plugins",
+  "show-help",
+  "show-version",
+  "use-plugins",
+]
+
+[[sources]]
+id = "markitdown-formats"
+kind = "docs"
+revision = "0.1.10"
+location = "sources/markitdown-formats.txt"
+sha256 = "b1864491660bae5925422e418f3e06b58dc00be4238d928eb4b01f2822776181"
+items = [
+  "convert-pdf",
+  "convert-docx",
+  "convert-pptx",
+  "convert-xlsx",
+  "convert-xls",
+  "convert-csv",
+  "convert-html",
+  "convert-epub",
+  "convert-msg",
+  "convert-json",
+  "convert-xml",
+  "convert-zip",
+  "transcribe-audio",
+  "convert-url",
+  "describe-image",
+]
+
+[[jobs]]
+id = "convert-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert-stdin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "describe-image"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "use-plugins"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "use-docintel"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "use-content-understanding"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "transcribe-audio"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "convert-url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "list-plugins"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert-file"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown <file>"
+flags = []
+target = "result"
+job = "convert-file"
+
+[[coverage]]
+id = "convert-pdf"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "pdf"
+assertion = "convert-pdf"
+
+[[coverage]]
+id = "convert-docx"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "docx"
+assertion = "convert-docx"
+
+[[coverage]]
+id = "convert-pptx"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "pptx"
+assertion = "convert-pptx"
+
+[[coverage]]
+id = "convert-xlsx"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "xlsx"
+assertion = "convert-xlsx"
+
+[[coverage]]
+id = "convert-xls"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "xls"
+assertion = "convert-xls"
+
+[[coverage]]
+id = "convert-csv"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "csv"
+assertion = "convert-csv"
+
+[[coverage]]
+id = "convert-html"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "html"
+assertion = "convert-html"
+
+[[coverage]]
+id = "convert-epub"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "epub"
+assertion = "convert-epub"
+
+[[coverage]]
+id = "convert-msg"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "msg"
+assertion = "convert-msg"
+
+[[coverage]]
+id = "convert-json"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "json"
+assertion = "convert-json"
+
+[[coverage]]
+id = "convert-xml"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "xml"
+assertion = "convert-xml"
+
+[[coverage]]
+id = "convert-zip"
+source_id = "markitdown-formats"
+kind = "example"
+source = "markitdown <file>"
+flags = []
+target = "variant"
+job = "convert-file"
+name = "zip"
+assertion = "convert-zip"
+
+[[coverage]]
+id = "keep-data-uris"
+source_id = "markitdown-help"
+kind = "flag"
+source = "markitdown <file>"
+flags = ["--keep-data-uris"]
+target = "parameter"
+job = "convert-file"
+name = "keep-data-uris"
+assertion = "convert-keep-data-uris"
+
+[[coverage]]
+id = "convert-stdin"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown < <file>"
+flags = []
+target = "result"
+job = "convert-stdin"
+
+[[coverage]]
+id = "extension"
+source_id = "markitdown-help"
+kind = "flag"
+source = "markitdown < <file>"
+flags = ["--extension"]
+target = "parameter"
+job = "convert-stdin"
+name = "extension"
+assertion = "pipe-extension"
+
+[[coverage]]
+id = "mime-type"
+source_id = "markitdown-help"
+kind = "flag"
+source = "markitdown < <file>"
+flags = ["--mime-type"]
+target = "parameter"
+job = "convert-stdin"
+name = "mime-type"
+assertion = "pipe-mime-type"
+
+[[coverage]]
+id = "charset"
+source_id = "markitdown-help"
+kind = "flag"
+source = "markitdown < <file>"
+flags = ["--charset"]
+target = "parameter"
+job = "convert-stdin"
+name = "charset"
+assertion = "pipe-charset"
+
+[[coverage]]
+id = "use-docintel"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown <file>"
+flags = ["--use-docintel"]
+target = "exclusion"
+job = "use-docintel"
+
+[[coverage]]
+id = "use-content-understanding"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown <file>"
+flags = ["--use-cu"]
+target = "exclusion"
+job = "use-content-understanding"
+
+[[coverage]]
+id = "transcribe-audio"
+source_id = "markitdown-formats"
+kind = "operation"
+source = "markitdown <audio file>"
+flags = []
+target = "exclusion"
+job = "transcribe-audio"
+
+[[coverage]]
+id = "convert-url"
+source_id = "markitdown-formats"
+kind = "operation"
+source = "markitdown <URL>"
+flags = []
+target = "exclusion"
+job = "convert-url"
+
+[[coverage]]
+id = "list-plugins"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown"
+flags = ["--list-plugins"]
+target = "exclusion"
+job = "list-plugins"
+
+[[coverage]]
+id = "show-help"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "describe-image"
+source_id = "markitdown-formats"
+kind = "operation"
+source = "markitdown <image file>"
+flags = []
+target = "result"
+job = "describe-image"
+
+[[coverage]]
+id = "use-plugins"
+source_id = "markitdown-help"
+kind = "operation"
+source = "markitdown <file>"
+flags = ["--use-plugins"]
+target = "result"
+job = "use-plugins"

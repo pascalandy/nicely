@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d6ccbafdff079033fadef39bf2363d4e908d765eecdd1ded499076622321ea92"
+request = "Conversion of local files and stdin to Markdown. No image input, no Azure option, no audio transcription, no URL input, no plugin"
+
+[[waves]]
+id = 1
+chosen = "Conversion of local files and stdin to Markdown. No image input, no Azure option, no audio transcription, no URL input, no plugin"
+selected = ["convert-file", "convert-stdin"]

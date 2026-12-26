@@ -1,0 +1,198 @@
+# English catalog for ncly markitdown.
+
+["markitdown.summary"]
+description = "One-line summary of the markitdown provider"
+other = "Convert local office files, PDFs, web pages, e-books, and data files to Markdown"
+
+["markitdown.command.convert"]
+description = "Summary of markitdown convert"
+other = "Convert one local file to a Markdown file"
+
+["markitdown.command.pipe"]
+description = "Summary of markitdown pipe. stdin is the standard input of a program"
+other = "Convert stdin to a Markdown file, with hints on its type and charset"
+
+["markitdown.arg.input"]
+description = "Summary of the input of convert"
+other = "Local file: .pdf, .docx, .pptx, .xlsx, .xls, .csv, .html, .epub, .msg, .json, .xml, or .zip"
+
+["markitdown.arg.stream"]
+description = "Summary of the input of pipe. The hyphen in quotes stays as is"
+other = "\"-\" for stdin, or a local file to send to the stdin of markitdown"
+
+["markitdown.arg.output"]
+description = "Summary of the output of both commands"
+other = "Path for the new or replaced Markdown file"
+
+["markitdown.flag.keep_data_uris"]
+description = "Summary of --keep-data-uris"
+other = "Keep the embedded images as data URIs, which are cut short by default"
+
+["markitdown.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing output file without prompting"
+
+["markitdown.flag.extension"]
+description = "Summary of --extension"
+other = "File extension of the input, such as csv"
+
+["markitdown.flag.mime_type"]
+description = "Summary of --mime-type"
+other = "MIME type of the input, such as text/csv"
+
+["markitdown.flag.charset"]
+description = "Summary of --charset"
+other = "Charset of a text input, such as latin1 or utf-8"
+
+["markitdown.text.done"]
+description = "Human output after a conversion. {{.Format}} is an identifier such as docx"
+other = "Converted {{.Input}} ({{.Format}}) to {{.Output}} ({{.Size}})."
+
+["markitdown.text.dry_run"]
+description = "Human output of a dry run. {{.Format}} is an identifier such as docx"
+other = "Planned conversion of {{.Input}} ({{.Format}}) to {{.Output}}."
+
+["markitdown.text.pending"]
+description = "Pending check of a dry run: only the real conversion shows its result"
+other = "markitdown reads the input and finds text in it."
+
+["markitdown.text.skipped"]
+description = "Human output that names the skipped files of a ZIP"
+other = "Skipped: {{.Names}}"
+
+["markitdown.warning.skipped"]
+description = "Warning when files of a ZIP were left out. {{.Count}} is their number"
+one = "markitdown skipped {{.Count}} file of {{.Path}}."
+other = "markitdown skipped {{.Count}} files of {{.Path}}."
+
+["markitdown.hint.skipped"]
+description = "Hint of the skipped files warning"
+other = "Read the skipped names, extract those files, and convert each one with its own tool."
+
+["markitdown.warning.plain"]
+description = "Warning when the structure of a page was dropped"
+other = "{{.Path}} is nested too deeply, so markitdown wrote plain text without headings or tables."
+
+["markitdown.hint.plain"]
+description = "Hint of the plain text warning"
+other = "Check the Markdown, or simplify the page and convert it again."
+
+["markitdown.error.file_not_found"]
+description = "Error when the input does not exist"
+other = "File not found: {{.Path}}."
+
+["markitdown.hint.file_not_found"]
+description = "Hint when the input does not exist"
+other = "Check the path and pass an existing regular file."
+
+["markitdown.error.permission_denied"]
+description = "Error when a path cannot be read or written"
+other = "Permission denied for {{.Path}}."
+
+["markitdown.hint.permission_denied"]
+description = "Hint for a denied permission"
+other = "Check the file and folder permissions before you retry."
+
+["markitdown.error.unsupported_format"]
+description = "Error when the type of the input is not supported"
+other = "{{.Path}} is not a type that this command converts."
+
+["markitdown.hint.unsupported_format"]
+description = "Hint for an unsupported type"
+other = "Pass a PDF, DOCX, PPTX, XLSX, XLS, CSV, HTML, EPUB, MSG, JSON, XML, or ZIP file. Send plain text with ncly markitdown pipe."
+
+["markitdown.error.media_input"]
+description = "Error when the input is an image, a sound, or a video, or a ZIP that holds one"
+other = "{{.Path}} is an image, a sound, or a video."
+
+["markitdown.hint.media_input"]
+description = "Hint for an image, a sound, or a video"
+other = "Remove it from the input. Read the text of an image with ncly tesseract."
+
+["markitdown.error.invalid_input"]
+description = "Error when the content is damaged or does not fit its type or charset"
+other = "{{.Path}} is empty, damaged, incomplete, or not of its stated type or charset."
+
+["markitdown.hint.invalid_input"]
+description = "Hint for a damaged input"
+other = "Open the file in its own app, save it again, and check its extension and charset."
+
+["markitdown.error.protected"]
+description = "Error when the input needs a password"
+other = "{{.Path}} is encrypted or needs a password."
+
+["markitdown.hint.protected"]
+description = "Hint for a protected input"
+other = "Save a copy without a password. For a PDF, use ncly qpdf decrypt."
+
+["markitdown.error.limit_exceeded"]
+description = "Error when the input is over a size limit"
+other = "{{.Path}} is over a limit of the conversion."
+
+["markitdown.hint.limit_exceeded"]
+description = "Hint for a size limit. MiB is a unit of size"
+other = "Pass at most 128 MiB. A ZIP holds at most 10,000 files, of at most 32 MiB each and 128 MiB in total."
+
+["markitdown.error.empty_output"]
+description = "Error when the conversion found no text"
+other = "markitdown found no text in {{.Path}}."
+
+["markitdown.hint.empty_output"]
+description = "Hint when no text was found. OCR reads text from an image"
+other = "A scanned PDF needs OCR first, such as with ocrmypdf. For another file, check that it holds text."
+
+["markitdown.error.output_conflict"]
+description = "Error when the output changed during the write"
+other = "{{.Path}} changed during the write."
+
+["markitdown.hint.output_conflict"]
+description = "Hint for a changed output"
+other = "Check that file, and retry when no other program writes it."
+
+["markitdown.error.missing_extra"]
+description = "Error when markitdown lacks the converter of the input type"
+other = "This markitdown lacks the converter for {{.Path}}."
+
+["markitdown.hint.missing_extra"]
+description = "Hint to install every converter. The command stays as is"
+other = "Install markitdown with every converter: uv tool install --force 'markitdown[all]'"
+
+["markitdown.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid value: {{.Value}}."
+
+["markitdown.hint.input"]
+description = "Hint for an invalid input path"
+other = "Pass the path of a regular local file."
+
+["markitdown.hint.uri"]
+description = "Hint when the input looks like a web address or a data URI"
+other = "Pass a local file. Download a web page first. For a local name such as data:x.csv, use another name or its absolute path."
+
+["markitdown.hint.stdin"]
+description = "Hint when stdin is a terminal"
+other = "Send a file to stdin, such as with < page.html."
+
+["markitdown.hint.output"]
+description = "Hint for an invalid output path"
+other = "Pass a path other than the input, in an existing folder."
+
+["markitdown.hint.extension"]
+description = "Hint for --extension"
+other = "Pass pdf, docx, pptx, xlsx, xls, csv, html, epub, msg, json, xml, zip, txt, or md."
+
+["markitdown.hint.mime_type"]
+description = "Hint for --mime-type"
+other = "Pass the MIME type of a supported format, such as text/csv, that agrees with --extension."
+
+["markitdown.hint.charset"]
+description = "Hint for --charset"
+other = "Pass a known charset, such as utf-8, latin1, or windows-1252, and only for a text input."
+
+["markitdown.error.runtime"]
+description = "Error for an unexpected failure"
+other = "markitdown failed on {{.Path}}."
+
+["markitdown.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Check the free memory and disk space, then run ncly doctor markitdown."

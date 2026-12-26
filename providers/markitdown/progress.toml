@@ -1,0 +1,91 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "dfb20e8072050b39a5715a551b7adc14d45d82bd702bb24e3a1709aca15ce26e"
+
+[[jobs]]
+id = "convert-file"
+source = "markitdown <file>"
+flags = []
+class = "command"
+wave = 1
+command = "markitdown convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert-stdin"
+source = "markitdown < <file>"
+flags = []
+class = "command"
+wave = 1
+command = "markitdown pipe"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "describe-image"
+source = "markitdown <image file>"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "use-plugins"
+source = "markitdown <file>"
+flags = ["--use-plugins"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "use-docintel"
+source = "markitdown <file>"
+flags = ["--use-docintel"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "use-content-understanding"
+source = "markitdown <file>"
+flags = ["--use-cu"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "transcribe-audio"
+source = "markitdown <audio file>"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "convert-url"
+source = "markitdown <URL>"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "list-plugins"
+source = "markitdown"
+flags = ["--list-plugins"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "markitdown"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "markitdown"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

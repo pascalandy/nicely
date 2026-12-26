@@ -1,0 +1,322 @@
+# Runs of markitdown 0.1.10 in a disposable container without exiftool and ffmpeg, on 2026-12-25
+# stdout holds at most the first 400 bytes, and stderr the last three lines
+
+$ markitdown in.pdf  (stdin: -)
+exit 0
+stdout: Garden plan 2026
+stderr: 
+
+$ markitdown in.docx  (stdin: -)
+exit 0
+stdout: # Garden plan
+
+Plant beans in May.
+stderr: 
+
+$ markitdown in.pptx  (stdin: -)
+exit 0
+stdout: <!-- Slide number: 1 -->
+# Garden plan
+Plant beans in May
+stderr: 
+
+$ markitdown in.xlsx  (stdin: -)
+exit 0
+stdout: ## Stock
+| Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown in.xls  (stdin: -)
+exit 0
+stdout: ## Stock
+| Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown in.csv  (stdin: -)
+exit 0
+stdout: | Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown in.html  (stdin: -)
+exit 0
+stdout: # Garden plan
+
+Plant **beans**.
+
+![Dot](data:image/png;base64...)
+stderr: 
+
+$ markitdown in.epub  (stdin: -)
+exit 0
+stdout: **Title:** Garden book
+
+# Beans
+
+Sow in May.
+stderr: 
+
+$ markitdown in.msg  (stdin: -)
+exit 0
+stdout: # Email Message
+
+**From:** ada@example.com
+**To:** bob@example.com
+**Subject:** Garden plan
+
+## Content
+
+Plant beans in May.
+stderr: 
+
+$ markitdown in.json  (stdin: -)
+exit 0
+stdout: {"garden": "beans", "count": 3}
+stderr: 
+
+$ markitdown in.xml  (stdin: -)
+exit 0
+stdout: <?xml version="1.0"?>
+<garden><plant>beans</plant></garden>
+stderr: 
+
+$ markitdown feed.xml  (stdin: -)
+exit 0
+stdout: # Garden news
+
+## Beans
+Sow **now**
+stderr: 
+
+$ markitdown in.zip  (stdin: -)
+exit 0
+stdout: Content from the zip file `in.zip`:
+
+## File: notes/a.csv
+
+| Name | Qty |
+| --- | --- |
+| Apple | 3 |
+
+## File: b.html
+
+# Beans
+stderr: 
+
+$ markitdown scan.pdf  (stdin: -)
+exit 0
+stdout: 
+stderr: 
+
+$ markitdown cut.pdf  (stdin: -)
+exit 1
+stdout: 
+stderr: markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - PdfConverter threw PDFSyntaxError with message: No /Root object! - Is this really a PDF?
+
+$ markitdown locked.pdf  (stdin: -)
+exit 1
+stdout: 
+stderr: markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - PdfConverter threw PDFPasswordIncorrect with message: 
+
+$ markitdown cut.docx  (stdin: -)
+exit 1
+stdout: 
+stderr: markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - DocxConverter threw BadZipFile with message: File is not a zip file
+
+$ markitdown zip-as.docx  (stdin: -)
+exit 0
+stdout: Content from the zip file `zip-as.docx`:
+
+## File: a.csv
+
+| A | B |
+| --- | --- |
+| 1 | 2 |
+stderr: 
+
+$ markitdown locked.docx  (stdin: -)
+exit 1
+stdout: 
+stderr: markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - DocxConverter threw BadZipFile with message: File is not a zip file
+
+$ markitdown cut.msg  (stdin: -)
+exit 1
+stdout: 
+stderr: markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - OutlookMsgConverter threw OleFileError with message: incomplete OLE sector
+
+$ markitdown xls-as.msg  (stdin: -)
+exit 0
+stdout: # Email Message
+
+## Content
+stderr: 
+
+$ markitdown hole.epub  (stdin: -)
+exit 0
+stdout: **Title:** Garden book
+
+# Beans
+
+Sow in May.
+stderr: 
+
+$ markitdown bad.json  (stdin: -)
+exit 0
+stdout: {"garden": "beans"
+stderr: 
+
+$ markitdown bad.xml  (stdin: -)
+exit 0
+stdout: <garden><plant>beans</pl
+stderr: 
+
+$ markitdown skip.zip  (stdin: -)
+exit 0
+stdout: Content from the zip file `skip.zip`:
+
+## File: a.csv
+
+| Name | Qty |
+| --- | --- |
+| Apple | 3 |
+
+## File: empty.txt
+stderr: 
+
+$ markitdown only.zip  (stdin: -)
+exit 0
+stdout: Content from the zip file `only.zip`:
+stderr: 
+
+$ markitdown nest.zip  (stdin: -)
+exit 0
+stdout: Content from the zip file `nest.zip`:
+
+## File: in/inner.zip
+
+Content from the zip file `inner.zip`:
+
+## File: c.csv
+
+| A | B |
+| --- | --- |
+| 1 | 2 |
+
+## File: é.csv
+
+| A | B |
+| --- | --- |
+| 1 | 2 |
+stderr: 
+
+$ markitdown image.zip  (stdin: -)
+exit 0
+stdout: Content from the zip file `image.zip`:
+
+## File: a.csv
+
+| Name | Qty |
+| --- | --- |
+| Apple | 3 |
+
+## File: photo.png
+stderr: 
+
+$ markitdown dot.png  (stdin: -)
+exit 0
+stdout: 
+stderr: 
+
+$ markitdown deep.html  (stdin: -)
+exit 0
+stdout: deep
+stderr: <site-packages>/markitdown/_markitdown.py:736: UserWarning: HTML document is too deeply nested for markdown conversion (RecursionError). Falling back to plain-text extraction.
+  res = converter.convert(file_stream, stream_info, **_kwargs)
+
+$ markitdown noise.bin  (stdin: -)
+exit 1
+stdout: 
+stderr:         "Could not convert stream to Markdown. No converter attempted a conversion, suggesting that the filetype is simply not supported."
+    )
+markitdown._exceptions.UnsupportedFormatException: Could not convert stream to Markdown. No converter attempted a conversion, suggesting that the filetype is simply not supported.
+
+$ markitdown image.docx --keep-data-uris  (stdin: -)
+exit 0
+stdout: # Garden plan
+
+Plant beans in May.
+
+![Dot](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==)
+stderr: 
+
+$ markitdown -x csv  (stdin: in.csv)
+exit 0
+stdout: | Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown -m text/csv  (stdin: in.csv)
+exit 0
+stdout: | Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown -m bad  (stdin: in.csv)
+exit 1
+stdout: Invalid MIME type: bad
+stderr: 
+
+$ markitdown -x csv  (stdin: latin1.csv)
+exit 0
+stdout: | Nom | Prix |
+| --- | --- |
+| Pęche été | 3 |
+stderr: 
+
+$ markitdown -x csv -c latin1  (stdin: latin1.csv)
+exit 0
+stdout: | Nom | Prix |
+| --- | --- |
+| Pêche été | 3 |
+stderr: 
+
+$ markitdown -x csv -c utf-8  (stdin: latin1.csv)
+exit 0
+stdout: | Nom | Prix |
+| --- | --- |
+| Pęche été | 3 |
+stderr: 
+
+$ markitdown -x csv -c nope  (stdin: latin1.csv)
+exit 1
+stdout: Invalid charset: nope
+stderr: 
+
+$ markitdown -x csv -c utf-16le  (stdin: nomark16.csv)
+exit 0
+stdout: | Nom | Prix |
+| --- | --- |
+| Pêche | 3 |
+stderr: 
+
+$ markitdown wide16.csv  (stdin: -)
+exit 0
+stdout: | Name | Qty |
+| --- | --- |
+| Apple | 3 |
+stderr: 
+
+$ markitdown wide.csv  (stdin: -)
+one cell of 140000 characters: exit 0, and the raw CSV text instead of a table

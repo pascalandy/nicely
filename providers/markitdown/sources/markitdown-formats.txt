@@ -1,0 +1,169 @@
+# Excerpts of the source of MarkItDown 0.1.10, MIT License, Microsoft Corporation
+
+## _pdf_converter.py
+82:ACCEPTED_MIME_TYPE_PREFIXES = [
+83:    "application/pdf",
+84:    "application/x-pdf",
+85:]
+87:ACCEPTED_FILE_EXTENSIONS = [".pdf"]
+
+## _docx_converter.py
+24:ACCEPTED_MIME_TYPE_PREFIXES = [
+25:    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+26:]
+28:ACCEPTED_FILE_EXTENSIONS = [".docx"]
+
+## _pptx_converter.py
+27:ACCEPTED_MIME_TYPE_PREFIXES = [
+28:    "application/vnd.openxmlformats-officedocument.presentationml",
+29:]
+31:ACCEPTED_FILE_EXTENSIONS = [".pptx"]
+
+## _xlsx_converter.py
+29:ACCEPTED_XLSX_MIME_TYPE_PREFIXES = [
+30:    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+31:]
+32:ACCEPTED_XLSX_FILE_EXTENSIONS = [".xlsx"]
+34:ACCEPTED_XLS_MIME_TYPE_PREFIXES = [
+35:    "application/vnd.ms-excel",
+36:    "application/excel",
+37:]
+38:ACCEPTED_XLS_FILE_EXTENSIONS = [".xls"]
+
+## _csv_converter.py
+9:ACCEPTED_MIME_TYPE_PREFIXES = [
+10:    "text/csv",
+11:    "application/csv",
+12:]
+13:ACCEPTED_FILE_EXTENSIONS = [".csv"]
+
+## _html_converter.py
+10:ACCEPTED_MIME_TYPE_PREFIXES = [
+11:    "text/html",
+12:    "application/xhtml",
+13:]
+15:ACCEPTED_FILE_EXTENSIONS = [
+16:    ".html",
+17:    ".htm",
+18:]
+
+## _epub_converter.py
+15:ACCEPTED_MIME_TYPE_PREFIXES = [
+16:    "application/epub",
+17:    "application/epub+zip",
+18:    "application/x-epub+zip",
+19:]
+21:ACCEPTED_FILE_EXTENSIONS = [".epub"]
+24:    ".html": "text/html",
+25:    ".xhtml": "application/xhtml+xml",
+
+## _outlook_msg_converter.py
+21:ACCEPTED_MIME_TYPE_PREFIXES = [
+22:    "application/vnd.ms-outlook",
+23:]
+25:ACCEPTED_FILE_EXTENSIONS = [".msg"]
+
+## _plain_text_converter.py
+6:ACCEPTED_MIME_TYPE_PREFIXES = [
+7:    "text/",
+8:    "application/json",
+9:    "application/markdown",
+10:]
+12:ACCEPTED_FILE_EXTENSIONS = [
+13:    ".txt",
+14:    ".text",
+15:    ".md",
+16:    ".markdown",
+17:    ".json",
+18:    ".jsonl",
+19:]
+
+## _rss_converter.py
+15:PRECISE_MIME_TYPE_PREFIXES = [
+16:    "application/rss",
+17:    "application/rss+xml",
+18:    "application/atom",
+19:    "application/atom+xml",
+20:]
+22:PRECISE_FILE_EXTENSIONS = [".rss", ".atom"]
+24:CANDIDATE_MIME_TYPE_PREFIXES = [
+25:    "text/xml",
+26:    "application/xml",
+27:]
+29:CANDIDATE_FILE_EXTENSIONS = [
+30:    ".xml",
+31:]
+
+## _zip_converter.py
+15:ACCEPTED_MIME_TYPE_PREFIXES = [
+16:    "application/zip",
+17:]
+19:ACCEPTED_FILE_EXTENSIONS = [".zip"]
+
+## _image_converter.py
+8:ACCEPTED_MIME_TYPE_PREFIXES = [
+9:    "image/jpeg",
+10:    "image/png",
+11:]
+13:ACCEPTED_FILE_EXTENSIONS = [".jpg", ".jpeg", ".png"]
+
+## _audio_converter.py
+9:ACCEPTED_MIME_TYPE_PREFIXES = [
+10:    "audio/x-wav",
+11:    "audio/mpeg",
+12:    "video/mp4",
+13:]
+15:ACCEPTED_FILE_EXTENSIONS = [
+16:    ".wav",
+17:    ".mp3",
+18:    ".m4a",
+19:    ".mp4",
+20:]
+
+## _markitdown.py: enable_builtins, convert
+            if self._exiftool_path is None:
+                self._exiftool_path = os.getenv("EXIFTOOL_PATH")
+
+            # Still none? Check well-known paths
+            if self._exiftool_path is None:
+                candidate = shutil.which("exiftool")
+                if candidate:
+        # Local path or url
+        if isinstance(source, str):
+            scheme = urlparse(source.strip()).scheme.lower()
+            if scheme in ("http", "https", "file", "data"):
+                # Rename the url argument to mock_url
+                # (Deprecated -- use stream_info)
+                _kwargs = {k: v for k, v in kwargs.items()}
+                if "url" in _kwargs:
+                    _kwargs["mock_url"] = _kwargs["url"]
+                    del _kwargs["url"]
+
+                return self.convert_uri(source, stream_info=stream_info, **_kwargs)
+            else:
+                return self.convert_local(source, stream_info=stream_info, **kwargs)
+
+## _transcribe_audio.py
+    recognizer = sr.Recognizer()
+    with sr.AudioFile(audio_source) as source:
+        audio = recognizer.record(source)
+        transcript = recognizer.recognize_google(
+            audio,
+            language=language,
+            endpoint="https://www.google.com/speech-api/v2/recognize",
+        ).strip()
+        return "[No speech detected]" if transcript == "" else transcript
+
+## _archive.py: ArchiveLimits
+    max_member_bytes: int = 32 * 1024 * 1024
+    max_total_bytes: int = 128 * 1024 * 1024
+    max_entries: int = 10_000
+    max_depth: int = 16
+    max_compression_ratio: float = 100.0
+    ratio_grace_bytes: int = 1024 * 1024
+
+## _pdf_limits.py: PdfLimits
+    max_input_bytes: int = 128 * 1024 * 1024
+    max_chars_per_page: int = 100_000
+    max_total_chars: int = 2_000_000
+    max_output_chars: int = 10_000_000

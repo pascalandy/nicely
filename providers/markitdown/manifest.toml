@@ -1,0 +1,150 @@
+format_version = 1
+contract_version = 1
+domain = "markitdown"
+
+[programs.markitdown]
+version = "0.1.10"
+probe = ["--version"]
+install = { uv = ["uv", "tool", "install", "markitdown[all]"] }
+
+[[errors]]
+code = "MARKITDOWN_FILE_NOT_FOUND"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_PERMISSION_DENIED"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_UNSUPPORTED_FORMAT"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_MEDIA_INPUT"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_PROTECTED"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_LIMIT_EXCEEDED"
+exit = 2
+
+[[errors]]
+code = "MARKITDOWN_EMPTY_OUTPUT"
+exit = 2
+modes = ["run"]
+
+[[errors]]
+code = "MARKITDOWN_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[warnings]]
+code = "MARKITDOWN_SKIPPED_FILES"
+modes = ["run"]
+
+[[warnings]]
+code = "MARKITDOWN_PLAIN_TEXT"
+modes = ["run"]
+
+[[commands]]
+path = "markitdown"
+summary = "markitdown.summary"
+examples = ["ncly markitdown convert report.docx report.md --dry-run", "ncly markitdown pipe - page.md --extension html < page.html"]
+
+[[commands]]
+path = "markitdown convert"
+summary = "markitdown.command.convert"
+examples = ["ncly markitdown convert report.docx report.md --dry-run", "ncly markitdown convert stock.xlsx stock.md --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["markitdown"] }
+args = [
+  { name = "input", required = true, summary = "markitdown.arg.input" },
+  { name = "output", required = true, summary = "markitdown.arg.output" },
+]
+flags = [
+  { name = "keep-data-uris", summary = "markitdown.flag.keep_data_uris" },
+  { name = "force", shorthand = "f", summary = "markitdown.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "format", "keep_data_uris", "bytes_written", "lines"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
+keep_data_uris = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+lines = { type = "integer", minimum = 1 }
+converted_files = { type = "integer", minimum = 1 }
+skipped_files = { type = "integer", minimum = 0 }
+skipped = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "format", "keep_data_uris", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
+keep_data_uris = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "markitdown pipe"
+summary = "markitdown.command.pipe"
+examples = ["ncly markitdown pipe - page.md --extension html < page.html", "ncly markitdown pipe prices.csv prices.md --extension csv --charset latin1 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["markitdown"] }
+args = [
+  { name = "input", required = true, summary = "markitdown.arg.stream" },
+  { name = "output", required = true, summary = "markitdown.arg.output" },
+]
+flags = [
+  { name = "extension", shorthand = "x", value = "ext", summary = "markitdown.flag.extension" },
+  { name = "mime-type", shorthand = "m", value = "type", summary = "markitdown.flag.mime_type" },
+  { name = "charset", shorthand = "c", value = "name", summary = "markitdown.flag.charset" },
+  { name = "keep-data-uris", summary = "markitdown.flag.keep_data_uris" },
+  { name = "force", shorthand = "f", summary = "markitdown.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "format", "keep_data_uris", "bytes_written", "lines"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
+keep_data_uris = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+lines = { type = "integer", minimum = 1 }
+converted_files = { type = "integer", minimum = 1 }
+skipped_files = { type = "integer", minimum = 0 }
+skipped = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "format", "keep_data_uris", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+input = { type = "string" }
+output = { type = "string" }
+format = { type = "string", enum = ["pdf", "docx", "pptx", "xlsx", "xls", "csv", "html", "epub", "msg", "json", "xml", "zip", "text"] }
+keep_data_uris = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

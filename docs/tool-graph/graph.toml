@@ -1355,7 +1355,8 @@ command = "brew install pandoc"
 kind = "cli"
 collections = ["document"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "markitdown"
 access = "open"
 
 [tool.markitdown.install.macos]

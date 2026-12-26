@@ -1,0 +1,70 @@
+# Intake record for MarkItDown 0.1.10.
+# Facts come from its help, its published source, and local runs in a disposable container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the PyPI package markitdown gives the executable markitdown. --version prints 'markitdown 0.1.10'. The extra [all] adds the converters of PDF and Office files. The same package installs with uv on Linux and macOS. It needs no account and no key."
+source = "https://pypi.org/project/markitdown/ and the README of the tag v0.1.10"
+revision = "0.1.10"
+read = "the version, the extras, and the output of --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: one executable without subcommands. It converts a file name, or stdin when no name is given. -x, -m, and -c are hints on the extension, the MIME type, and the charset. --keep-data-uris keeps embedded images. -o writes a file, and replaces an existing one without a question."
+source = "sources/markitdown-help.txt and sources/markitdown-experiments.txt"
+revision = "0.1.10"
+read = "the full help, and the runs with -o, -x, -m, -c, and --keep-data-uris"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: a name that starts with http:, https:, file:, or data: is fetched or decoded. An audio file goes to a web speech service. --use-docintel and --use-cu call billable Azure services. Pascal excluded these jobs. The provider refuses such a name and any image, sound, or video, also by content and inside a ZIP. It also points every proxy variable at a closed local port."
+source = "sources/markitdown-formats.txt and sources/markitdown-help.txt"
+revision = "0.1.10"
+read = "convert and convert_uri in _markitdown.py, transcribe_audio in _transcribe_audio.py, and the Azure options of the help"
+
+[[facts]]
+kind = "sourced"
+statement = "Image input: an image gives only metadata from a second program, exiftool, and an empty text without it. The request leaves it out, as it leaves out --use-plugins, which runs code of other packages. Both stay in the inventory outside the selection. The provider sets EXIFTOOL_PATH to nothing."
+source = "sources/markitdown-formats.txt and sources/markitdown-experiments.txt"
+revision = "0.1.10"
+read = "enable_builtins in _markitdown.py, _image_converter.py, and the run on dot.png"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 for a result, 1 for every failure. A failed conversion prints a Python traceback that ends with the exception name. A bad charset or MIME type prints one line on stdout."
+source = "sources/markitdown-experiments.txt and sources/markitdown-exceptions.txt"
+revision = "0.1.10"
+read = "the last lines of stderr of each failed run, and the exception classes"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: the tool exits 0 with a partial or wrong result for a scanned PDF (no text), damaged JSON or XML (raw text), another compound file named .msg (empty message), an e-book with a missing chapter, a ZIP named .docx (list of its files), a CSV cell over 131072 characters (raw text), a file of a ZIP that it cannot convert (left out), and a charset that does not fit (its own guess). The client checks the content before the run and the Markdown after it. It refuses each case, except that a skipped file of a ZIP is named in the answer with a warning."
+source = "sources/markitdown-experiments.txt"
+revision = "0.1.10"
+read = "the runs on scan.pdf, bad.json, bad.xml, xls-as.msg, hole.epub, zip-as.docx, wide.csv, skip.zip, and latin1.csv"
+
+[[facts]]
+kind = "sourced"
+statement = "Limits: a ZIP has at most 10000 entries, 32 MiB per entry, 128 MiB in total, and 16 levels. A PDF has at most 128 MiB. The provider applies the PDF limit to every input."
+source = "sources/markitdown-formats.txt"
+revision = "0.1.10"
+read = "ArchiveLimits in _archive.py and PdfLimits in _pdf_limits.py"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the Azure settings --endpoint, --cu-endpoint, --cu-analyzer, --cu-file-types, --docintel-model-id, --docintel-query-fields, and --docintel-features only serve excluded jobs. -o is the private output of every conversion. The other gaps (create-repeats, no-finish-check, late-job, prompt, self-update, rate-limit, out-of-credit) do not apply."
+source = "sources/markitdown-help.txt"
+revision = "0.1.10"
+read = "the option list"
+
+[[facts]]
+kind = "inference"
+statement = "A page without text in a PDF that has text on other pages leaves no trace in the Markdown, because the PDF converter joins the text of the pages. The skill says it."
+
+[[experiments]]
+command = "markitdown --version"
+result = "exit 0; markitdown 0.1.10"
+
+[[experiments]]
+command = "every run of sources/markitdown-experiments.txt"
+result = "the exit, the start of stdout, and the end of stderr of each run"
