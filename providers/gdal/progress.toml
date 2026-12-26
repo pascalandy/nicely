@@ -1,0 +1,1253 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "1026e12249f095e93ef825bbe286077d92b4c056c5ac04b5e71154c1258a1fbb"
+
+[[jobs]]
+id = "drivers"
+source = "gdal"
+flags = ["--drivers"]
+class = "command"
+wave = 1
+command = "gdal drivers"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dataset-check"
+source = "dataset check"
+flags = []
+class = "command"
+wave = 1
+command = "gdal dataset check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dataset-identify"
+source = "dataset identify"
+flags = []
+class = "command"
+wave = 1
+command = "gdal dataset identify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dataset-copy"
+source = "dataset copy"
+flags = []
+class = "command"
+wave = 1
+command = "gdal dataset copy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "dataset-rename"
+source = "dataset rename"
+flags = []
+class = "command"
+wave = 1
+command = "gdal dataset rename"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "driver-gpkg-repack"
+source = "driver gpkg repack"
+flags = []
+class = "command"
+wave = 1
+command = "gdal driver gpkg repack"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "driver-gti-create"
+source = "driver gti create"
+flags = []
+class = "command"
+wave = 1
+command = "gdal driver gti create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "driver-openfilegdb-repack"
+source = "driver openfilegdb repack"
+flags = []
+class = "command"
+wave = 1
+command = "gdal driver openfilegdb repack"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "driver-rpftoc-create"
+source = "driver rpftoc create"
+flags = []
+class = "command"
+wave = 1
+command = "gdal driver rpftoc create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mdim-info"
+source = "mdim info"
+flags = []
+class = "command"
+wave = 1
+command = "gdal mdim info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mdim-convert"
+source = "mdim convert"
+flags = []
+class = "command"
+wave = 1
+command = "gdal mdim convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mdim-mosaic"
+source = "mdim mosaic"
+flags = []
+class = "command"
+wave = 1
+command = "gdal mdim mosaic"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pipeline"
+source = "pipeline"
+flags = []
+class = "command"
+wave = 1
+command = "gdal pipeline"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-as-features"
+source = "raster as-features"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster as-features"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-aspect"
+source = "raster aspect"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster aspect"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-blend"
+source = "raster blend"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster blend"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-calc"
+source = "raster calc"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster calc"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-clean-collar"
+source = "raster clean-collar"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster clean-collar"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-clip"
+source = "raster clip"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster clip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-color-map"
+source = "raster color-map"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster color-map"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-compare"
+source = "raster compare"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster compare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-contour"
+source = "raster contour"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster contour"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-convert"
+source = "raster convert"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-create"
+source = "raster create"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-edit"
+source = "raster edit"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster edit"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-fill-nodata"
+source = "raster fill-nodata"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster fill-nodata"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-footprint"
+source = "raster footprint"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster footprint"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-hillshade"
+source = "raster hillshade"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster hillshade"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-index"
+source = "raster index"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster index"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-info"
+source = "raster info"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-mosaic"
+source = "raster mosaic"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster mosaic"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-neighbors"
+source = "raster neighbors"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster neighbors"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-nodata-to-alpha"
+source = "raster nodata-to-alpha"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster nodata-to-alpha"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-overview-add"
+source = "raster overview add"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster overview add"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-overview-delete"
+source = "raster overview delete"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster overview delete"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-overview-refresh"
+source = "raster overview refresh"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster overview refresh"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-pansharpen"
+source = "raster pansharpen"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster pansharpen"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-pipeline"
+source = "raster pipeline"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster pipeline"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-pixel-info"
+source = "raster pixel-info"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster pixel-info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-polygonize"
+source = "raster polygonize"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster polygonize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-proximity"
+source = "raster proximity"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster proximity"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-reclassify"
+source = "raster reclassify"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster reclassify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-reproject"
+source = "raster reproject"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster reproject"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-resize"
+source = "raster resize"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster resize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-rgb-to-palette"
+source = "raster rgb-to-palette"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster rgb-to-palette"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-roughness"
+source = "raster roughness"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster roughness"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-scale"
+source = "raster scale"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster scale"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-select"
+source = "raster select"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster select"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-set-type"
+source = "raster set-type"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster set-type"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-sieve"
+source = "raster sieve"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster sieve"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-slope"
+source = "raster slope"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster slope"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-stack"
+source = "raster stack"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster stack"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-tile"
+source = "raster tile"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster tile"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-tpi"
+source = "raster tpi"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster tpi"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-tri"
+source = "raster tri"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster tri"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-unscale"
+source = "raster unscale"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster unscale"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-update"
+source = "raster update"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-viewshed"
+source = "raster viewshed"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster viewshed"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "raster-zonal-stats"
+source = "raster zonal-stats"
+flags = []
+class = "command"
+wave = 1
+command = "gdal raster zonal-stats"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-buffer"
+source = "vector buffer"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector buffer"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-check-coverage"
+source = "vector check-coverage"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector check-coverage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-check-geometry"
+source = "vector check-geometry"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector check-geometry"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-clean-coverage"
+source = "vector clean-coverage"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector clean-coverage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-clip"
+source = "vector clip"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector clip"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-combine"
+source = "vector combine"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector combine"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-concat"
+source = "vector concat"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector concat"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-concave-hull"
+source = "vector concave-hull"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector concave-hull"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-convert"
+source = "vector convert"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-convex-hull"
+source = "vector convex-hull"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector convex-hull"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-create"
+source = "vector create"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-dissolve"
+source = "vector dissolve"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector dissolve"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-edit"
+source = "vector edit"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector edit"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-explode-collections"
+source = "vector explode-collections"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector explode-collections"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-export-schema"
+source = "vector export-schema"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector export-schema"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-filter"
+source = "vector filter"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector filter"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-invdist"
+source = "vector grid invdist"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-invdistnn"
+source = "vector grid invdistnn"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-average"
+source = "vector grid average"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-nearest"
+source = "vector grid nearest"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-linear"
+source = "vector grid linear"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-minimum"
+source = "vector grid minimum"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-maximum"
+source = "vector grid maximum"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-range"
+source = "vector grid range"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-count"
+source = "vector grid count"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-average-distance"
+source = "vector grid average-distance"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-grid-average-distance-points"
+source = "vector grid average-distance-points"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector grid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-index"
+source = "vector index"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector index"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-info"
+source = "vector info"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector info"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-layer-algebra"
+source = "vector layer-algebra"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector layer-algebra"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-make-point"
+source = "vector make-point"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector make-point"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-make-valid"
+source = "vector make-valid"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector make-valid"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-partition"
+source = "vector partition"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector partition"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-pipeline"
+source = "vector pipeline"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector pipeline"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-rasterize"
+source = "vector rasterize"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector rasterize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-rename-layer"
+source = "vector rename-layer"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector rename-layer"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-reproject"
+source = "vector reproject"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector reproject"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-segmentize"
+source = "vector segmentize"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector segmentize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-select"
+source = "vector select"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector select"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-set-field-type"
+source = "vector set-field-type"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector set-field-type"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-set-geom-type"
+source = "vector set-geom-type"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector set-geom-type"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-simplify"
+source = "vector simplify"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector simplify"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-simplify-coverage"
+source = "vector simplify-coverage"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector simplify-coverage"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-sort"
+source = "vector sort"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector sort"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-sql"
+source = "vector sql"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector sql"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-swap-xy"
+source = "vector swap-xy"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector swap-xy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vector-update"
+source = "vector update"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vector update"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-copy"
+source = "vsi copy"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi copy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-list"
+source = "vsi list"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-move"
+source = "vsi move"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi move"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-sync"
+source = "vsi sync"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi sync"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-sozip-create"
+source = "vsi sozip create"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi sozip create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-sozip-list"
+source = "vsi sozip list"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi sozip list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-sozip-optimize"
+source = "vsi sozip optimize"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi sozip optimize"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "vsi-sozip-validate"
+source = "vsi sozip validate"
+flags = []
+class = "command"
+wave = 1
+command = "gdal vsi sozip validate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "driver-cog-validate"
+source = "driver cog validate"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "Pascal"
+last_failure = "ModuleNotFoundError: No module named 'osgeo_utils'. The package python-gdal is missing, and the dependencies grant is denied"
+
+[[jobs]]
+id = "driver-gpkg-validate"
+source = "driver gpkg validate"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "Pascal"
+last_failure = "ModuleNotFoundError: No module named 'osgeo_utils'. The package python-gdal is missing, and the dependencies grant is denied"
+
+[[jobs]]
+id = "driver-pdf-list-layers"
+source = "driver pdf list-layers"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "Pascal"
+last_failure = "libpoppler.so.167: cannot open shared object file. The package poppler is missing, and the dependencies grant is denied"
+
+[[jobs]]
+id = "driver-parquet-create-metadata-file"
+source = "driver parquet create-metadata-file"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "Pascal"
+last_failure = "libarrow_dataset.so.2600: cannot open shared object file. The package arrow is missing, and the dependencies grant is denied"
+
+[[jobs]]
+id = "dataset-delete"
+source = "dataset delete"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "a maintainer of the SDK"
+last_failure = "The SDK has no OS trash yet (COR-629), and principle P09 allows no other deletion of a user file"
+
+[[jobs]]
+id = "vsi-delete"
+source = "vsi delete"
+flags = []
+class = "command"
+wave = 1
+status = "blocked"
+owner = "a maintainer of the SDK"
+last_failure = "The SDK has no OS trash yet (COR-629), and principle P09 allows no other deletion of a user file"
+
+[[jobs]]
+id = "convert"
+source = "convert"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "info"
+source = "info"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "gdal-filename"
+source = "gdal"
+flags = ["<filename>"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "gdal-read"
+source = "gdal"
+flags = ["read"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+source = "gdal"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "json-usage"
+source = "gdal"
+flags = ["--json-usage"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "gdal"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,1956 @@
+gdal 3.13.4, from "gdal --json-usage": each command, its description, and its arguments. "*" marks a required argument.
+
+gdal : Main gdal entry point.
+gdal dataset: Commands to manage datasets.
+gdal dataset check: Check whether there are errors when reading the content of a dataset.
+  --input* dataset: Input raster, vector or multidimensional raster dataset
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+gdal dataset copy: Copy files of a dataset.
+  --source* string: Source dataset name
+  --destination* string: Destination dataset name
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --format string: Dataset format
+gdal dataset delete: Delete dataset(s).
+  --filename* string_list: File or directory name
+  --format string: Dataset format
+gdal dataset identify: Identify driver opening dataset(s).
+  --filename* string_list: File or directory name
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --output-layer string: Output layer name
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --recursive boolean: Recursively scan files/folders for datasets
+  --force-recursive boolean: Recursively scan folders for datasets, forcing recursion in folders recognized as valid formats
+  --detailed boolean: Most detailed output. Reports the presence of georeferencing, if a GeoTIFF file is cloud optimized, etc.
+  --report-failures boolean: Report failures if file type is unidentified
+  --output dataset: Output vector dataset
+gdal dataset rename: Rename files of a dataset.
+  --source* string: Source dataset name
+  --destination* string: Destination dataset name
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --format string: Dataset format
+gdal driver: Command for driver specific operations.
+gdal driver cog: Command for COG driver specific operations.
+gdal driver cog validate: Validate if a TIFF file is a Cloud Optimized GeoTIFF
+  --dataset* dataset: COG dataset
+  --full-check string {auto|yes|no} = auto: Whether to perform full check
+gdal driver gpkg: Command for GPKG driver specific operations.
+gdal driver gpkg repack: Repack/vacuum in-place a GeoPackage dataset
+  --dataset* dataset: GeoPackage dataset
+gdal driver gpkg validate: Validate conformance of a GeoPackage dataset against the GeoPackage specification
+  --dataset* dataset: GeoPackage dataset
+  --full-check boolean: Whether to perform full check
+  --verbose boolean: Turn on verbose mode
+gdal driver gti: Command for GTI driver specific operations.
+gdal driver gti create: Create an index of raster datasets compatible of the GDAL Tile Index (GTI) driver.
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-layer string: Output layer name
+  --recursive boolean: Whether input directories should be explored recursively.
+  --filename-filter string_list: Pattern that the filenames in input directories should follow ('*' and '?' wildcard)
+  --min-pixel-size real: Minimum pixel size in term of geospatial extent per pixel (resolution) that a raster should have to be selected.
+  --max-pixel-size real: Maximum pixel size in term of geospatial extent per pixel (resolution) that a raster should have to be selected.
+  --location-name string = location: Name of the field with the raster path
+  --absolute-path boolean: Whether the path to the input datasets should be stored as an absolute path
+  --output-crs string: Output CRS
+  --metadata string_list: Add dataset metadata item
+  --skip-errors boolean: Skip errors related to input datasets
+  --profile string {none|STAC-GeoParquet} = none: Profile of output dataset
+  --base-url string: Base URL for STAC-GeoParquet href
+  --id-method string {filename|md5|metadata-item} = filename: How to derive STAC-GeoParquet 'id'
+  --id-metadata-item string = id: Name of metadata item used to set STAC-GeoParquet 'id'
+  --xml-filename string: Filename of the XML Virtual Tile Index file to generate, that can be used as an input for the GDAL GTI / Virtual Raster Tile Index driver
+  --resolution real_list: Resolution (in destination CRS units) of the virtual mosaic
+  --bbox real_list: Bounding box (in destination CRS units) of the virtual mosaic
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Datatype of the virtual mosaic
+  --band-count integer: Number of bands of the virtual mosaic
+  --nodata real_list: Nodata value(s) of the bands of the virtual mosaic
+  --color-interpretation string_list {red|green|blue|alpha|gray|undefined}: Color interpretation(s) of the bands of the virtual mosaic
+  --mask boolean: Defines that the virtual mosaic has a mask band
+  --fetch-metadata string_list: Fetch a metadata item from source rasters and write it as a field in the index.
+  --output* dataset: Output vector dataset
+gdal driver openfilegdb: Command for OpenFileGDB driver specific operations.
+gdal driver openfilegdb repack: Repack a FileGeoDatabase dataset
+  --dataset* dataset: FileGeoDatabase dataset
+gdal driver parquet: Command for Parquet driver specific operations.
+gdal driver pdf: Command for PDF driver specific operations.
+gdal driver rpftoc: Command for RPFTOC driver specific operations.
+gdal driver rpftoc create: Create a A.TOC index from CADRG frames.
+  --input* string: Input directory
+  --output string: Output filename
+  --scale integer: (Reciprocal) scale (e.g. 1000000)
+  --producer-id string: Producer (short) identification
+  --producer-name string: Producer name
+  --country-code string: ISO country code for security
+  --classification string {U|R|C|S|T} = U: Index classification
+gdal mdim: Multidimensional commands.
+gdal mdim convert: Convert a multidimensional dataset.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset: Input raster or multidimensional raster dataset
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --array string_list: Select a single array instead of converting the whole dataset.
+  --array-option string_list: Option passed to GDALGroup::GetMDArrayNames() to filter arrays.
+  --group string_list: Select a single group instead of converting the whole dataset.
+  --subset string_list: Select a subset of the data.
+  --scale-axes string_list: Applies a integral scale factor to one or several dimensions
+  --strict boolean: Turn warnings into failures.
+  --output* dataset: Output multidimensional raster dataset
+gdal mdim info: Return information on a multidimensional dataset.
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset: Input multidimensional raster dataset
+  --summary boolean: Report only group and array hierarchy, without detailed information on attributes or dimensions.
+  --detailed boolean: Most verbose output. Report attribute data types and array values.
+  --array string: Name of the array, used to restrict the output to the specified array.
+  --limit integer: Number of values in each dimension that is used to limit the display of array values.
+  --array-option string_list: Option passed to GDALGroup::GetMDArrayNames() to filter reported arrays.
+  --stats boolean: Read and display image statistics.
+gdal mdim mosaic: Build a mosaic, either virtual (VRT) or materialized, from multidimensional datasets.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input multidimensional raster datasets
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --array string_list: Name of array(s) to mosaic.
+  --output* dataset: Output multidimensional raster dataset
+gdal pipeline: Process a dataset applying several steps.
+  --input dataset_list: Input raster or vector datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --pipeline string: Pipeline string or filename
+  --output dataset: Output raster or vector dataset
+gdal raster: Raster commands.
+gdal raster as-features: Create features from pixels of a raster dataset
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-layer string: Output layer name
+  --band integer_list: Input band(s) (1-based index)
+  --geometry-type string {none|point|polygon} = none: Geometry type
+  --skip-nodata boolean: Omit NoData pixels from the result
+  --include-xy boolean: Include fields for cell center coordinates
+  --include-row-col boolean: Include columns for row and column
+  --output* dataset: Output vector dataset
+gdal raster aspect: Generate an aspect map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --convention string {azimuth|trigonometric-angle} = azimuth: Convention for output angles
+  --gradient-alg string {Horn|ZevenbergenThorne} = Horn: Algorithm used to compute terrain gradient
+  --zero-for-flat boolean: Whether to output zero for flat areas
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster blend: Blend/compose two raster datasets
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster dataset
+  --overlay* dataset: Overlay dataset
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --operator string {src-over|hsv-value|multiply|screen|overlay|hard-light|darken|lighten|color-dodge|color-burn} = src-over: Composition operator
+  --opacity integer = 100: Opacity percentage to apply to the overlay dataset (0=fully transparent, 100=full use of overlay opacity)
+  --output* dataset: Output raster dataset
+gdal raster calc: Perform raster algebra
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --no-check-crs boolean: Do not check consistency of input coordinate reference systems
+  --no-check-extent boolean: Do not check consistency of input extents
+  --propagate-nodata boolean: Whether to set pixels to the output NoData value if any of the input pixels is NoData
+  --calc* string_list: Expression(s) to evaluate
+  --dialect string {muparser|builtin} = muparser: Expression dialect
+  --flatten boolean: Generate a single band output raster per expression, even if input datasets are multiband
+  --nodata string: Assign a specified nodata value to output bands ('none', numeric value, 'nan', 'inf', '-inf')
+  --output* dataset: Output raster dataset
+gdal raster clean-collar: Clean the collar of a raster dataset, removing noise.
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset: Input raster dataset
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --color string_list = black: Transparent color(s): tuple of integer (like 'r,g,b'), 'black', 'white'
+  --color-threshold integer = 15: Select how far from specified transparent colors the pixel values are considered transparent.
+  --pixel-distance integer = 2: Number of consecutive transparent pixels that can be encountered before the giving up search inwards.
+  --add-alpha boolean: Adds an alpha band to the output dataset.
+  --add-mask boolean: Adds a mask band to the output dataset.
+  --algorithm string {floodfill|twopasses} = floodfill: Algorithm to apply
+  --output dataset: Output raster dataset
+gdal raster clip: Clip a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --bbox real_list: Clipping bounding box as xmin,ymin,xmax,ymax
+  --bbox-crs string: CRS of clipping bounding box
+  --window integer_list: Raster window as col,line,width,height in pixels
+  --geometry string: Clipping geometry (WKT or GeoJSON)
+  --geometry-crs string: CRS of clipping geometry
+  --like dataset: Dataset to use as a template for bounds
+  --like-sql string: SELECT statement to run on the 'like' dataset
+  --like-layer string: Name of the layer of the 'like' dataset
+  --like-where string: WHERE SQL clause to run on the 'like' dataset
+  --only-bbox boolean: For 'geometry' and 'like', only consider their bounding box
+  --allow-bbox-outside-source boolean: Allow clipping box to include pixels outside input dataset
+  --add-alpha boolean: Adds an alpha mask band to the destination when the source raster have none.
+  --output* dataset: Output raster dataset
+gdal raster color-map: Generate a RGB or RGBA dataset from a single band, using a color map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --color-map string: Color map filename
+  --add-alpha boolean: Adds an alpha mask band to the destination.
+  --color-selection string {interpolate|exact|nearest} = interpolate: How to compute output colors from input values
+  --output* dataset: Output raster dataset
+gdal raster compare: Compare two raster datasets.
+  --reference* dataset: Reference dataset
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster dataset
+  --skip-all-optional boolean: Skip all optional comparisons
+  --skip-binary boolean: Skip binary file comparison
+  --skip-crs boolean: Skip CRS comparison
+  --skip-geotransform boolean: Skip geotransform comparison
+  --skip-overview boolean: Skip overview comparison
+  --skip-metadata boolean: Skip metadata comparison
+  --skip-rpc boolean: Skip RPC metadata comparison
+  --skip-geolocation boolean: Skip Geolocation metadata comparison
+  --skip-subdataset boolean: Skip subdataset comparison
+gdal raster contour: Creates a vector contour from a raster elevation model (DEM).
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --output-layer string: Output layer name
+  --band integer = 1: Input band (1-based index)
+  --elevation-name string: Name of the elevation field
+  --min-name string: Name of the minimum elevation field
+  --max-name string: Name of the maximum elevation field
+  --3d boolean: Force production of 3D vectors instead of 2D
+  --input-nodata real: Input pixel value to treat as 'nodata'
+  --interval real: Elevation interval between contours
+  --levels string_list: List of contour levels
+  --exp-base integer: Base for exponential contour level generation
+  --offset real: Offset to apply to contour levels
+  --polygonize boolean: Create polygons instead of lines
+  --group-transactions integer: Group n features per transaction (default 100 000)
+  --output* dataset: Output vector dataset
+gdal raster convert: Convert a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output* dataset: Output raster dataset
+gdal raster create: Create a new raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input dataset_list: Template raster dataset
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --size integer_list: Output size in pixels
+  --band-count integer = 1: Number of bands
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Byte: Output data type
+  --nodata string: Assign a specified nodata value to output bands ('none', numeric value, 'nan', 'inf', '-inf')
+  --burn real_list: Burn value
+  --crs string: Set CRS
+  --bbox real_list: Bounding box as xmin,ymin,xmax,ymax
+  --metadata string_list: Add metadata item
+  --copy-metadata boolean: Copy metadata from input dataset
+  --copy-overviews boolean: Create same overview levels as input dataset
+  --output* dataset: Output raster dataset
+gdal raster edit: Edit a raster dataset.
+  --dataset* dataset: Dataset (to be updated in-place, unless --auxiliary)
+  --open-option string_list: Open options
+  --auxiliary boolean: Ask for an auxiliary .aux.xml file to be edited
+  --band integer: Active band (1-based index)
+  --crs string: Override CRS (without reprojection)
+  --bbox real_list: Bounding box as xmin,ymin,xmax,ymax
+  --nodata string: Assign a specified nodata value to output bands ('none', numeric value, 'nan', 'inf', '-inf')
+  --color-interpretation string_list: Set band color interpretation
+  --color-map string: Color map filename
+  --scale string_list: Override band scale factor
+  --offset string_list: Override band offset constant
+  --metadata string_list: Add/update dataset metadata item
+  --unset-color-table boolean: Unset color table on 1st band or the one specified with --band
+  --unset-metadata string_list: Remove dataset metadata item(s)
+  --unset-metadata-domain string_list: Remove dataset metadata domain(s)
+  --gcp string_list: Add ground control point, formatted as pixel,line,easting,northing[,elevation], or @filename
+  --stats boolean: Compute statistics, using all pixels
+  --approx-stats boolean: Compute statistics, using a subset of pixels
+  --hist boolean: Compute histogram
+gdal raster fill-nodata: Fill nodata raster regions by interpolation from edges.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --max-distance integer = 100: The maximum distance (in pixels) that the algorithm will search out for values to interpolate.
+  --smoothing-iterations integer: The number of 3x3 average filter smoothing iterations to run after the interpolation to dampen artifacts. The default is zero smoothing iterations.
+  --mask dataset: Use the first band of the specified file as a validity mask (zero is invalid, non-zero is valid).
+  --strategy string {invdist|nearest} = invdist: By default, pixels are interpolated using an inverse distance weighting (invdist). It is also possible to choose a nearest neighbour (nearest) strategy.
+  --output* dataset: Output raster dataset
+gdal raster footprint: Compute the footprint of a raster dataset.
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input raster dataset
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --append boolean: Whether appending to existing layer is allowed
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --output-layer string = footprint: Output layer name
+  --band integer_list: Input band(s) (1-based index)
+  --combine-bands string {union|intersection} = union: Defines how the mask bands of the selected bands are combined to generate a single mask band, before being vectorized.
+  --overview integer: Which overview level of source file must be used
+  --input-nodata real_list: Set nodata values for input bands.
+  --coordinate-system string {georeferenced|pixel}: Target coordinate system
+  --output-crs string: Output CRS
+  --split-multipolygons boolean: Whether to split multipolygons as several features each with one single polygon
+  --convex-hull boolean: Whether to compute the convex hull of the footprint
+  --densify-distance real: Maximum distance between 2 consecutive points of the output geometry.
+  --simplify-tolerance real: Tolerance used to merge consecutive points of the output geometry.
+  --min-ring-area real: Minimum value for the area of a ring
+  --max-points string = 100: Maximum number of points of each output geometry
+  --location-field string = location: Name of the field where the path of the input dataset will be stored.
+  --no-location-field boolean: Disable creating a field with the path of the input dataset
+  --absolute-path boolean: Whether the path to the input dataset should be stored as an absolute path
+  --output* dataset: Output vector dataset
+gdal raster hillshade: Generate a shaded relief map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --zfactor real: Vertical exaggeration used to pre-multiply the elevations
+  --xscale real: Ratio of vertical units to horizontal X axis units
+  --yscale real: Ratio of vertical units to horizontal Y axis units
+  --azimuth real = 315.0: Azimuth of the light, in degrees
+  --altitude real = 45.0: Altitude of the light, in degrees
+  --gradient-alg string {Horn|ZevenbergenThorne} = Horn: Algorithm used to compute terrain gradient
+  --variant string {regular|combined|multidirectional|Igor} = regular: Variant of the hillshading algorithm
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster index: Create a vector index of raster datasets.
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-layer string: Output layer name
+  --recursive boolean: Whether input directories should be explored recursively.
+  --filename-filter string_list: Pattern that the filenames in input directories should follow ('*' and '?' wildcard)
+  --min-pixel-size real: Minimum pixel size in term of geospatial extent per pixel (resolution) that a raster should have to be selected.
+  --max-pixel-size real: Maximum pixel size in term of geospatial extent per pixel (resolution) that a raster should have to be selected.
+  --location-name string = location: Name of the field with the raster path
+  --absolute-path boolean: Whether the path to the input datasets should be stored as an absolute path
+  --output-crs string: Output CRS
+  --metadata string_list: Add dataset metadata item
+  --skip-errors boolean: Skip errors related to input datasets
+  --profile string {none|STAC-GeoParquet} = none: Profile of output dataset
+  --base-url string: Base URL for STAC-GeoParquet href
+  --id-method string {filename|md5|metadata-item} = filename: How to derive STAC-GeoParquet 'id'
+  --id-metadata-item string = id: Name of metadata item used to set STAC-GeoParquet 'id'
+  --source-crs-field-name string: Name of the field to store the CRS of each dataset
+  --source-crs-format string {auto|WKT|EPSG|PROJ} = auto: Format in which the CRS of each dataset must be written
+  --output* dataset: Output vector dataset
+gdal raster info: Return information on a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster dataset
+  --output-format string {json|text}: Output format
+  --min-max boolean: Compute minimum and maximum value
+  --stats boolean: Retrieve or compute statistics, using all pixels
+  --approx-stats boolean: Retrieve or compute statistics, using a subset of pixels
+  --hist boolean: Retrieve or compute histogram
+  --no-gcp boolean: Suppress ground control points list printing
+  --no-md boolean: Suppress metadata printing
+  --no-ct boolean: Suppress color table printing
+  --no-fl boolean: Suppress file list printing
+  --checksum boolean: Compute pixel checksum
+  --list-mdd boolean: List all metadata domains available for the dataset
+  --metadata-domain string: Report metadata for the specified domain. 'all' can be used to report metadata in all domains
+  --no-nodata boolean: Suppress retrieving nodata value
+  --no-mask boolean: Suppress mask band information
+  --subdataset integer: Use subdataset of specified index (starting at 1), instead of the source dataset itself
+  --crs-format string {AUTO|WKT2|PROJJSON} = AUTO: Which format to use to report CRS
+gdal raster mosaic: Build a mosaic, either virtual (VRT) or materialized.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets (or specify a @<filename> to point to a file containing filenames)
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer_list: Input band(s) (1-based index)
+  --absolute-path boolean: Whether the path to the input datasets should be stored as an absolute path
+  --resolution string = same: Target resolution (in destination CRS units)
+  --bbox real_list: Target bounding box as xmin,ymin,xmax,ymax (in destination CRS units)
+  --target-aligned-pixels boolean: Round target extent to target resolution
+  --input-nodata real_list: Set nodata values for input bands.
+  --output-nodata real_list: Set nodata values at the destination band level.
+  --hide-nodata boolean: Makes the destination band not report the NoData.
+  --add-alpha boolean: Adds an alpha mask band to the destination when the source raster have none.
+  --pixel-function string {area|argmax|argmin|cmul|complex|conj|dB|dB2amp|dB2pow|diff|div|exp|expression|geometric_mean|harmonic_mean|imag|intensity|interpolate_exp|interpolate_linear|inv|log10|max|mean|median|min|mod|mode|mul|norm_diff|phase|polar|pow|quantile|real|reclassify|replace_nodata|round|scale|sqrt|sum}: Specify a pixel function to calculate output value from overlapping inputs
+  --pixel-function-arg string_list: Specify argument(s) to pass to the pixel function
+  --output* dataset: Output raster dataset
+gdal raster neighbors: Compute the value of each pixel from its neighbors (focal statistics)
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer: Input band (1-based index)
+  --method string_list {mean|sum|min|max|stddev|median|mode}: Method to combine weighed source pixels
+  --size integer: Neighborhood size
+  --kernel* string_list: Convolution kernel(s) to apply
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --nodata string: Assign a specified nodata value to output bands ('none', numeric value, 'nan', 'inf', '-inf')
+  --output* dataset: Output raster dataset
+gdal raster nodata-to-alpha: Replace nodata value(s) with an alpha band.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --nodata real_list: Override nodata value of input band(s) (numeric value, 'nan', 'inf', '-inf')
+  --output* dataset: Output raster dataset
+gdal raster overview: Manage overviews of a raster dataset.
+gdal raster overview add: Adding overviews.
+  --open-option string_list: Open options
+  --input* dataset_list: Dataset (to be updated in-place, unless --external)
+  --overview-src dataset_list: Source overview dataset
+  --external boolean: Add external overviews
+  --resampling string {nearest|average|cubic|cubicspline|lanczos|bilinear|gauss|average_magphase|rms|mode}: Resampling method
+  --levels integer_list: Levels / decimation factors
+  --min-size integer: Maximum width or height of the smallest overview level.
+  --creation-option string_list: Overview creation option
+gdal raster overview delete: Deleting overviews.
+  --open-option string_list: Open options
+  --input* dataset: Dataset (to be updated in-place, unless --external)
+  --external boolean: Delete external overviews
+gdal raster overview refresh: Refresh overviews.
+  --open-option string_list: Open options
+  --input* dataset: Dataset (to be updated in-place, unless --external)
+  --external boolean: Refresh external overviews
+  --resampling string {nearest|average|cubic|cubicspline|lanczos|bilinear|gauss|average_magphase|rms|mode}: Resampling method
+  --levels integer_list: Levels / decimation factors
+  --bbox real_list: Bounding box to refresh
+  --like string_list: Use extent of dataset(s)
+  --use-source-timestamp boolean: Use timestamp of VRT or GTI sources as refresh criterion
+gdal raster pansharpen: Perform a pansharpen operation.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input panchromatic raster dataset
+  --spectral* dataset_list: Input spectral band dataset
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average} = cubic: Resampling algorithm
+  --weights real_list: Weight for each input spectral band
+  --nodata real: Override nodata value of input bands
+  --bit-depth integer: Override bit depth of input bands
+  --spatial-extent-adjustment string {union|intersection|none|none-without-warning} = union: Select behavior when bands have not the same extent
+  --num-threads string = ALL_CPUS: Number of jobs (or ALL_CPUS)
+  --output* dataset: Output raster dataset
+gdal raster pipeline: Process a raster dataset applying several steps.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input dataset_list: Input raster datasets
+  --pipeline string: Pipeline string
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output dataset: Output raster dataset
+gdal raster pixel-info: Return information on a pixel of a raster dataset.
+  --output-format string: Output format (default is 'GeoJSON' if 'position-dataset' not specified)
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input raster datasets
+  --position-dataset dataset: Vector dataset with coordinates
+  --input-layer string_list: Input layer name
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --band integer_list: Input band(s) (1-based index)
+  --overview integer: Which overview level of source file must be used
+  --position real_list: Pixel position
+  --position-crs string: CRS of position (default is 'pixel' if 'position-dataset' not specified)
+  --resampling string {nearest|bilinear|cubic|cubicspline} = nearest: Resampling algorithm for interpolation
+  --promote-pixel-value-to-z boolean: Whether to set the pixel value as Z component of GeoJSON geometry
+  --include-field string_list = ALL: Fields from coordinate dataset to include in output (special values: ALL and NONE)
+  --output dataset: Output vector dataset
+gdal raster polygonize: Create a polygon feature dataset from a raster band.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-layer string: Output layer name
+  --band integer = 1: Input band (1-based index)
+  --attribute-name string = DN: Name of the field with the pixel value
+  --connect-diagonal-pixels boolean: Consider diagonal pixels as connected
+  --output* dataset: Output vector dataset
+gdal raster proximity: Produces a raster proximity map.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64|Byte|UInt16|Int16|UInt32|Int32|Float32|Float64} = Float32: Output data type
+  --band integer: Input band (1-based index)
+  --target-values real_list: Target pixel values
+  --distance-units string {pixel|geo} = pixel: Distance units
+  --max-distance real: Maximum distance. The nodata value will be used for pixels beyond this distance
+  --fixed-value real: Fixed value for the pixels that are within the maximum distance (instead of the actual distance)
+  --nodata real: Specify a nodata value to use for pixels that are beyond the maximum distance
+  --output* dataset: Output raster dataset
+gdal raster reclassify: Reclassify values in a raster dataset
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --mapping* string: Reclassification mappings (or specify a @<filename> to point to a file containing mappings
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --output* dataset: Output raster dataset
+gdal raster reproject: Reproject a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --input-crs string: Input CRS
+  --like dataset: Dataset to use as a template for target bounds, CRS, size and nodata
+  --output-crs string: Output CRS
+  --resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average|rms|mode|min|max|med|q1|q3|sum} = nearest: Resampling method
+  --resolution real_list: Target resolution (in destination CRS units)
+  --size integer_list: Target size in pixels
+  --bbox real_list: Target bounding box (in destination CRS units)
+  --bbox-crs string: CRS of target bounding box
+  --target-aligned-pixels boolean: Round target extent to target resolution
+  --input-nodata string_list: Set nodata values for input bands ('None' to unset).
+  --output-nodata string_list: Set nodata values for output bands ('None' to unset).
+  --add-alpha boolean: Adds an alpha mask band to the destination when the source raster have none.
+  --warp-option string_list: Warping option(s)
+  --transform-option string_list: Transform option(s)
+  --error-threshold real: Error threshold
+  --num-threads string = ALL_CPUS: Number of jobs (or ALL_CPUS)
+  --output* dataset: Output raster dataset
+gdal raster resize: Resize a raster dataset without changing the georeferenced extents.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --resolution real_list: Target resolution (in destination CRS units)
+  --size* string_list: Target size in pixels (or percentage if using '%' suffix)
+  --resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average|mode} = nearest: Resampling method
+  --output* dataset: Output raster dataset
+gdal raster rgb-to-palette: Convert a RGB image into a pseudo-color / paletted image.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --color-count integer = 256: Select the number of colors in the generated color table
+  --color-map string: Color map filename
+  --output-nodata integer: Output nodata value
+  --no-dither boolean: Disable Floyd-Steinberg dithering
+  --bit-depth integer {5|8} = 5: Bit depth of color palette component (8 bit causes longer computation time)
+  --output* dataset: Output raster dataset
+gdal raster roughness: Generate a roughness map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster scale: Scale the values of the bands of a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --band integer: Select band to restrict the scaling (1-based index)
+  --input-min real: Minimum value of the source range
+  --input-max real: Maximum value of the source range
+  --output-min real: Minimum value of the destination range
+  --output-max real: Maximum value of the destination range
+  --exponent real: Exponent to apply non-linear scaling with a power function
+  --no-clip boolean: Do not clip input values to [innput-min, input-max]
+  --output* dataset: Output raster dataset
+gdal raster select: Select a subset of bands from a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band* string_list: Band(s) (1-based index, 'mask', 'mask:<band>' or color interpretation such as 'red')
+  --exclude boolean: Exclude specified bands
+  --mask string: Mask band (1-based index, 'mask', 'mask:<band>' or 'none')
+  --output* dataset: Output raster dataset
+gdal raster set-type: Modify the data type of bands of a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output-data-type* string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --output* dataset: Output raster dataset
+gdal raster sieve: Remove small polygons from a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --mask dataset: Use the first band of the specified file as a validity mask (all pixels with a value other than zero will be considered suitable for inclusion in polygons)
+  --band integer: Input band (1-based index)
+  --size-threshold integer = 2: Minimum size of polygons to keep
+  --connect-diagonal-pixels boolean: Consider diagonal pixels as connected
+  --output* dataset: Output raster dataset
+gdal raster slope: Generate a slope map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --unit string {degree|percent} = degree: Unit in which to express slopes
+  --xscale real: Ratio of vertical units to horizontal X axis units
+  --yscale real: Ratio of vertical units to horizontal Y axis units
+  --gradient-alg string {Horn|ZevenbergenThorne} = Horn: Algorithm used to compute terrain gradient
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster stack: Combine together input bands into a multi-band output, either virtual (VRT) or materialized.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets (or specify a @<filename> to point to a file containing filenames)
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer_list: Input band(s) (1-based index)
+  --absolute-path boolean: Whether the path to the input datasets should be stored as an absolute path
+  --resolution string = same: Target resolution (in destination CRS units)
+  --bbox real_list: Target bounding box as xmin,ymin,xmax,ymax (in destination CRS units)
+  --target-aligned-pixels boolean: Round target extent to target resolution
+  --input-nodata real_list: Set nodata values for input bands.
+  --output-nodata real_list: Set nodata values at the destination band level.
+  --hide-nodata boolean: Makes the destination band not report the NoData.
+  --output* dataset: Output raster dataset
+gdal raster tile: Generate tiles in separate files from a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string = PNG: Output format
+  --creation-option string_list: Creation option
+  --output* string: Output directory
+  --tiling-scheme string {raster|WebMercatorQuad|WorldCRS84Quad|WorldMercatorWGS84Quad|GoogleCRS84Quad|PseudoTMS_GlobalMercator|GlobalGeodeticOriginLat270|LINZAntarticaMapTilegrid|APSTILE|CBMTILE|NZTM2000} = WebMercatorQuad: Tiling scheme
+  --min-zoom integer: Minimum zoom level
+  --max-zoom integer: Maximum zoom level
+  --min-x integer: Minimum tile X coordinate
+  --max-x integer: Maximum tile X coordinate
+  --min-y integer: Minimum tile Y coordinate
+  --max-y integer: Maximum tile Y coordinate
+  --no-intersection-ok boolean: Whether dataset extent not intersecting tile matrix is only a warning
+  --resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average|rms|mode|min|max|med|q1|q3|sum} = cubic: Resampling method for max zoom
+  --overview-resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average|rms|mode|min|max|med|q1|q3|sum}: Resampling method for overviews
+  --convention string {xyz|tms} = xyz: Tile numbering convention: xyz (from top) or tms (from bottom)
+  --tile-size integer: Override default tile size
+  --add-alpha boolean: Whether to force adding an alpha channel
+  --no-alpha boolean: Whether to disable adding an alpha channel
+  --output-nodata real: Output nodata value
+  --skip-blank boolean: Do not generate blank tiles
+  --metadata string_list: Add metadata item to output tiles
+  --copy-src-metadata boolean: Whether to copy metadata from source dataset
+  --aux-xml boolean: Generate .aux.xml sidecar files when needed
+  --kml boolean: Generate KML files
+  --resume boolean: Generate only missing files
+  --num-threads string = ALL_CPUS: Number of jobs (or ALL_CPUS)
+  --parallel-method string {thread|spawn|fork}: Parallelization method (thread, spawn, fork)
+  --excluded-values string: Tuples of values (e.g. <R>,<G>,<B> or (<R1>,<G1>,<B1>),(<R2>,<G2>,<B2>)) that must beignored as contributing source pixels during (average) resampling
+  --excluded-values-pct-threshold real = 50.0: Minimum percentage of source pixels that must be set at one of the --excluded-values to cause the excluded value to be used as the target pixel value
+  --nodata-values-pct-threshold real = 100.0: Minimum percentage of source pixels that must be set at one of nodata (or alpha=0 or any other way to express transparent pixelto cause the target pixel value to be transparent
+  --webviewer string_list {none|all|leaflet|openlayers|mapml|stac} = all: Web viewer to generate
+  --url string: URL address where the generated tiles are going to be published
+  --title string: Title of the map
+  --copyright string: Copyright for the map
+  --mapml-template string: Filename of a template mapml file where variables will be substituted
+gdal raster tpi: Generate a Topographic Position Index (TPI) map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster tri: Generate a Terrain Ruggedness Index (TRI) map
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --band integer = 1: Input band (1-based index)
+  --algorithm string {Riley|Wilson} = Riley: Algorithm to compute TRI
+  --no-edges boolean: Do not try to interpolate values at dataset edges or close to nodata values
+  --output* dataset: Output raster dataset
+gdal raster unscale: Convert scaled values of a raster dataset into unscaled values.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --output* dataset: Output raster dataset
+gdal raster update: Update the destination raster with the content of the input one.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --geometry string: Clipping geometry (WKT or GeoJSON)
+  --geometry-crs string: CRS of clipping geometry
+  --resampling string {nearest|bilinear|cubic|cubicspline|lanczos|average|rms|mode|min|max|med|q1|q3|sum} = nearest: Resampling method
+  --warp-option string_list: Warping option(s)
+  --transform-option string_list: Transform option(s)
+  --error-threshold real: Error threshold
+  --no-update-overviews boolean: Do not update existing overviews
+  --output* dataset: Output raster dataset
+gdal raster viewshed: Compute the viewshed of a raster dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Append as a subdataset to existing output
+  --position real_list: Observer position
+  --height real = 2.0: Observer height
+  --sd-filename dataset: Filename of standard-deviation raster
+  --target-height real: Height of the target above the DEM surface in the height unit of the DEM.
+  --mode string {normal|DEM|ground|cumulative} = normal: Sets what information the output contains.
+  --max-distance real: Maximum distance from observer to compute visibility. It is also used to clamp the extent of the output raster.
+  --min-distance real: Mask all cells less than this distance from the observer. Must be less than 'max-distance'.
+  --start-angle real: Mask all cells outside of the arc ('start-angle', 'end-angle'). Clockwise degrees from north. Also used to clamp the extent of the output raster.
+  --end-angle real: Mask all cells outside of the arc ('start-angle', 'end-angle'). Clockwise degrees from north. Also used to clamp the extent of the output raster.
+  --high-pitch real: Mark all cells out-of-range where the observable height would be higher than the 'high-pitch' angle from the observer. Degrees from horizontal - positive is up. Must be greater than 'low-pitch'.
+  --low-pitch real: Bound observable height to be no lower than the 'low-pitch' angle from the observer. Degrees from horizontal - positive is up. Must be less than 'high-pitch'.
+  --curvature-coefficient real: Coefficient to consider the effect of the curvature and refraction.
+  --band integer = 1: Input band (1-based index)
+  --visible-value real = 255.0: Pixel value to set for visible areas
+  --invisible-value real: Pixel value to set for invisible areas
+  --maybe-visible-value real = 2.0: Pixel value to set for potentially visible areas
+  --out-of-range-value real: Pixel value to set for the cells that fall outside of the range specified by the observer location and the maximum distance
+  --output-nodata real: The value to be set for the cells in the output raster that have no data.
+  --observer-spacing integer = 10: Cell Spacing between observers
+  --num-threads string = 3: Number of jobs (or ALL_CPUS)
+  --output* dataset: Output raster dataset
+gdal raster zonal-stats: Calculate raster zonal statistics
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input raster datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --band integer_list: Input band(s) (1-based index)
+  --zones* dataset: Dataset containing zone definitions
+  --zones-band integer: Band from which zones should be read
+  --zones-layer string: Layer from which zones should be read
+  --weights dataset: Weighting raster dataset
+  --weights-band integer = 1: Band from which weights should be read
+  --pixels string {default|fractional|all-touched}: Method to determine which pixels are included in stat calculation.
+  --stat* string_list {center_x|center_y|count|coverage|frac|max|max_center_x|max_center_y|mean|min|minority|min_center_x|min_center_y|mode|stdev|sum|unique|values|variance|variety|weighted_mean|weighted_stdev|weighted_sum|weighted_variance|weights}: Statistic(s) to compute for each zone
+  --include-field string_list: Fields from polygon zones to include in output
+  --include-geom boolean: Include polygon zone geometry in the output
+  --strategy string {feature|raster} = feature: For polygon zones, whether to iterate over input features or raster chunks
+  --chunk-size string = 5%: Maximum size of raster chunks read into memory
+  --output* dataset: Output vector dataset
+gdal vector: Vector commands.
+gdal vector buffer: Compute a buffer around geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --distance* real: Distance to which to extend the geometry.
+  --endcap-style string {round|flat|square} = round: Endcap style.
+  --join-style string {round|mitre|bevel} = round: Join style.
+  --mitre-limit real = 5.0: Mitre ratio limit (only affects mitered join style).
+  --quadrant-segments integer = 8: Number of line segments used to approximate a quarter circle.
+  --side string {both|left|right} = both: Sets whether the computed buffer should be single-sided or not.
+  --output* dataset: Output vector dataset
+gdal vector check-coverage: Check a polygon coverage for validity
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --no-create-empty-layers boolean: Avoid creating layers to which no features will be written
+  --include-valid boolean: Include valid inputs in output, with empty geometry
+  --geometry-field string: Name of geometry field to check
+  --maximum-gap-width real: Maximum width of a gap to be flagged
+  --output* dataset: Output vector dataset
+gdal vector check-geometry: Check a dataset for invalid geometries
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --no-create-empty-layers boolean: Avoid creating layers to which no features will be written
+  --include-field string_list = NONE: Fields from input layer to include in output (special values: ALL and NONE)
+  --include-valid boolean: Include valid inputs in output, with empty geometry
+  --geometry-field string: Name of geometry field to check
+  --output* dataset: Output vector dataset
+gdal vector clean-coverage: Alter polygon boundaries to make shared edges identical, removing gaps and overlaps
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --snapping-distance real: Distance tolerance for snapping nodes
+  --merge-strategy string {longest-border|max-area|min-area|min-index}: Algorithm to assign overlaps to neighboring polygons
+  --maximum-gap-width real: Maximum width of a gap to be closed
+  --output* dataset: Output vector dataset
+gdal vector clip: Clip a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --bbox real_list: Clipping bounding box as xmin,ymin,xmax,ymax
+  --bbox-crs string: CRS of clipping bounding box
+  --geometry string: Clipping geometry (WKT or GeoJSON)
+  --geometry-crs string: CRS of clipping geometry
+  --like dataset: Dataset to use as a template for bounds
+  --like-sql string: SELECT statement to run on the 'like' dataset
+  --like-layer string: Name of the layer of the 'like' dataset
+  --like-where string: WHERE SQL clause to run on the 'like' dataset
+  --output* dataset: Output vector dataset
+gdal vector combine: Combine features into collections
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --group-by string_list: Names of field(s) by which inputs should be grouped
+  --keep-nested boolean: Avoid combining the components of multipart geometries
+  --add-extra-fields string {no|sometimes-identical|always-identical} = no: Whether to add extra fields, depending on if they have identical values within each group
+  --output* dataset: Output vector dataset
+gdal vector concat: Concatenate vector datasets.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --skip-errors boolean: Skip errors when writing features
+  --mode string {merge-per-layer-name|stack|single} = merge-per-layer-name: Determine the strategy to create output layers from source layers 
+  --output-layer string: Name of the output vector layer (single mode), or template to name the output vector layers (stack mode)
+  --source-layer-field-name string: Name of the new field to add to contain identification of the source layer, with value determined from 'source-layer-field-content'
+  --source-layer-field-content string: A string, possibly using {AUTO_NAME}, {DS_NAME}, {DS_BASENAME}, {DS_INDEX}, {LAYER_NAME}, {LAYER_INDEX}
+  --field-strategy string {union|intersection} = union: How to determine target fields from source fields
+  --input-crs string: Input CRS
+  --output-crs string: Output CRS
+  --output* dataset: Output vector dataset
+gdal vector concave-hull: Compute the concave hull of geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --ratio* real: Ratio controlling the concavity
+  --allow-holes boolean: Allow holes in the output polygon
+  --tight boolean: Whether the hull must follow the outer boundaries of the input polygons
+  --output* dataset: Output vector dataset
+gdal vector convert: Convert a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --no-create-empty-layers boolean: Avoid creating layers to which no features will be written
+  --output* dataset: Output vector dataset
+gdal vector convex-hull: Compute the convex hull of geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --output* dataset: Output vector dataset
+gdal vector create: Create a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --output-layer string: Output layer name
+  --geometry-type string: Layer geometry type
+  --geometry-field string = geom: Name of the geometry field to create (if supported by the output format)
+  --crs string: Set CRS
+  --fid string: FID column name
+  --schema string: Read OGR_SCHEMA and populate field definitions from it
+  --field string_list: Add a field definition to the output layer
+  --output* dataset: Output vector dataset
+gdal vector dissolve: Dissolves multipart features
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --output* dataset: Output vector dataset
+gdal vector edit: Edit metadata of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --geometry-type string: Layer geometry type
+  --crs string: Override CRS (without reprojection)
+  --metadata string_list: Add/update dataset metadata item
+  --unset-metadata string_list: Remove dataset metadata item
+  --layer-metadata string_list: Add/update layer metadata item
+  --unset-layer-metadata string_list: Remove layer metadata item
+  --unset-fid boolean: Unset the identifier of each feature and the FID column name
+  --output* dataset: Output vector dataset
+gdal vector explode-collections: Explode geometries of type collection of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --geometry-type string: Geometry type
+  --skip-on-type-mismatch boolean: Skip feature when change of feature geometry type failed
+  --output* dataset: Output vector dataset
+gdal vector export-schema: Export the OGR_SCHEMA from a vector dataset.
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name
+gdal vector filter: Filter a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --bbox real_list: Bounding box as xmin,ymin,xmax,ymax
+  --where string: Attribute query in a restricted form of the queries used in the SQL WHERE statement
+  --update-extent boolean: Update layer extent to take into account the filter
+  --output* dataset: Output vector dataset
+gdal vector grid: Create a regular grid from scattered points.
+gdal vector grid average: Create a regular grid from scattered points using moving average interpolation.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --max-points integer = 2147483647: Maximum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid average-distance: Create a regular grid from scattered points using the average distance between the grid node (center of the search ellipse) and all of the data points in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid average-distance-points: Create a regular grid from scattered points using the average distance between the data points in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid count: Create a regular grid from scattered points using the number of points in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid invdist: Create a regular grid from scattered points using weighted inverse distance interpolation.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --power real = 2.0: Weighting power
+  --smoothing real: Smoothing parameter
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --max-points integer = 2147483647: Maximum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid invdistnn: Create a regular grid from scattered points using weighted inverse distance interpolation nearest neighbour.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --power real = 2.0: Weighting power
+  --smoothing real: Smoothing parameter
+  --radius real: Radius of the search circle
+  --min-points integer: Minimum number of data points to use
+  --max-points integer = 12: Maximum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid linear: Create a regular grid from scattered points using linear/barycentric interpolation.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real = inf: Radius of the search circle
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid maximum: Create a regular grid from scattered points using the maximum value in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid minimum: Create a regular grid from scattered points using the minimum value in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid nearest: Create a regular grid from scattered points using nearest neighbor interpolation.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector grid range: Create a regular grid from scattered points using the difference between the minimum and maximum values in the search ellipse.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64} = Float64: Output data type
+  --crs string: Override the projection for the output file
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --input-layer string_list: Input layer name
+  --sql string: SQL statement
+  --bbox real_list: Select only points contained within the specified bounding box
+  --zfield string: Field name from which to get Z values.
+  --zoffset real: Value to add to the Z field value (applied before zmultiply)
+  --zmultiply real = 1.0: Multiplication factor for the Z field value (applied after zoffset)
+  --radius real: Radius of the search circle
+  --radius1 real: First axis of the search ellipse
+  --radius2 real: Second axis of the search ellipse
+  --angle real: Angle of search ellipse rotation in degrees (counter clockwise)
+  --min-points integer: Minimum number of data points to use
+  --min-points-per-quadrant integer: Minimum number of data points to use per quadrant
+  --max-points-per-quadrant integer = 2147483647: Maximum number of data points to use per quadrant
+  --nodata real: Target nodata value
+  --output* dataset: Output raster dataset
+gdal vector index: Create a vector index of vector datasets.
+  --input* dataset_list: Input vector datasets
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-layer string: Output layer name
+  --recursive boolean: Whether input directories should be explored recursively.
+  --filename-filter string_list: Pattern that the filenames in input directories should follow ('*' and '?' wildcard)
+  --location-name string = location: Name of the field with the vector path
+  --absolute-path boolean: Whether the path to the input datasets should be stored as an absolute path
+  --output-crs string: Output CRS
+  --metadata string_list: Add dataset metadata item
+  --source-crs-field-name string: Name of the field to store the CRS of each dataset
+  --source-crs-format string {auto|WKT|EPSG|PROJ} = auto: Format in which the CRS of each dataset must be written
+  --source-layer-name string_list: Add layer of specified name from each source file in the tile index
+  --source-layer-index integer_list: Add layer of specified index (0-based) from each source file in the tile index
+  --accept-different-crs boolean: Whether layers with different CRS are accepted
+  --accept-different-schemas boolean: Whether layers with different schemas are accepted
+  --dataset-name-only boolean: Whether to write the dataset name only, instead of suffixed with the layer index
+  --output* dataset: Output vector dataset
+gdal vector info: Return information on a vector dataset.
+  --output-format string {json|text}: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name
+  --features boolean: List all features (beware of RAM consumption on large layers)
+  --summary boolean: List the layer names and the geometry type
+  --limit integer: Limit the number of features per layer (implies --features)
+  --sql string: Execute the indicated SQL statement and return the result
+  --where string: Attribute query in a restricted form of the queries used in the SQL WHERE statement
+  --fid integer: Feature identifier
+  --dialect string: SQL dialect
+  --crs-format string {AUTO|WKT2|PROJJSON} = AUTO: Which format to use to report CRS
+gdal vector layer-algebra: Perform algebraic operation between 2 layers.
+  --operation* string {union|intersection|sym-difference|identity|update|clip|erase}: Operation to perform
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset: Input vector dataset
+  --method* dataset: Method vector dataset
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --input-layer string: Input layer name
+  --method-layer string: Method layer name
+  --output-layer string: Output layer name
+  --geometry-type string: Geometry type
+  --input-prefix string: Prefix for fields corresponding to input layer
+  --input-field string_list: Input field(s) to add to output layer
+  --no-input-field boolean: Do not add any input field to output layer
+  --all-input-field boolean: Add all input fields to output layer
+  --method-prefix string: Prefix for fields corresponding to method layer
+  --method-field string_list: Method field(s) to add to output layer
+  --no-method-field boolean: Do not add any method field to output layer
+  --all-method-field boolean: Add all method fields to output layer
+  --output* dataset: Output vector dataset
+gdal vector make-point: Create point geometries from attribute fields
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --x* string: Field from which X coordinate should be read
+  --y* string: Field from which Y coordinate should be read
+  --z string: Optional field from which Z coordinate should be read
+  --m string: Optional field from which M coordinate should be read
+  --output-crs string: Output CRS
+  --output* dataset: Output vector dataset
+gdal vector make-valid: Fix validity of geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --method string {linework|structure} = linework: Algorithm to use when repairing invalid geometries.
+  --keep-lower-dim boolean: Keep components of lower dimension after MakeValid()
+  --output* dataset: Output vector dataset
+gdal vector partition: Partition a vector dataset into multiple files.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --output* string: Output directory
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --output-format string: Output format
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --field string_list: Attribute or geometry field(s) on which to partition
+  --scheme string {hive|flat} = hive: Partitioning scheme
+  --pattern string: Filename pattern ('part_%010d' for scheme=hive, '{LAYER_NAME}_{FIELD_VALUE}_%010d' for scheme=flat)
+  --feature-limit integer: Maximum number of features per file
+  --max-file-size string: Maximum file size (MB or GB suffix can be used)
+  --omit-partitioned-field boolean: Whether to omit partitioned fields from target layer definition
+  --skip-errors boolean: Skip errors when writing features
+gdal vector pipeline: Process a vector dataset applying several steps.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --pipeline string: Pipeline string
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --output dataset: Output vector dataset
+gdal vector rasterize: Burns vector geometries into a raster.
+  --output-format string: Output format
+  --open-option string_list: Open options
+  --input-format string_list: Input formats
+  --input* dataset_list: Input vector datasets
+  --creation-option string_list: Creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --band integer_list: The band(s) to burn values into (1-based index)
+  --invert boolean: Invert the rasterization
+  --all-touched boolean: Enables the ALL_TOUCHED rasterization option
+  --burn real_list: Burn value
+  --attribute-name string: Attribute name
+  --3d boolean: Indicates that a burn value should be extracted from the Z values of the feature
+  --input-layer string: Input layer name
+  --where string: SQL where clause
+  --sql string: SQL select statement
+  --dialect string: SQL dialect
+  --nodata real: Assign a specified nodata value to output bands
+  --init real_list: Pre-initialize output bands with specified value
+  --crs string: Override the projection for the output file
+  --transformer-option string_list: Set a transformer option suitable to pass to GDALCreateGenImgProjTransformer2
+  --extent real_list: Set the target georeferenced extent
+  --resolution real_list: Set the target resolution
+  --target-aligned-pixels boolean: (target aligned pixels) Align the coordinates of the extent of the output file to the values of the resolution
+  --size integer_list: Set the target size in pixels and lines
+  --output-data-type string {UInt8|Int8|UInt16|Int16|UInt32|Int32|UInt64|Int64|CInt16|CInt32|Float16|Float32|Float64|CFloat32|CFloat64}: Output data type
+  --optimization string {AUTO|RASTER|VECTOR} = AUTO: Force the algorithm used (results are identical)
+  --add boolean: Add to existing raster
+  --update boolean: Whether to open existing dataset in update mode
+  --output* dataset: Output raster dataset
+gdal vector rename-layer: Rename layer(s) of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --input-layer string: Input layer name
+  --ascii boolean: Force names to ASCII character
+  --lower-case boolean: Force names to lower case (only on ASCII characters)
+  --filename-compatible boolean: Force names to be usable as filenames
+  --reserved-characters string: Reserved character(s) to be removed
+  --replacement-character string: Replacement character when ASCII conversion not possible
+  --max-length integer: Maximum length of layer names
+  --output* dataset: Output vector dataset
+gdal vector reproject: Reproject a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --input-crs string: Input CRS
+  --output-crs* string: Output CRS
+  --output* dataset: Output vector dataset
+gdal vector segmentize: Segmentize geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --max-length* real: Maximum length of a segment
+  --output* dataset: Output vector dataset
+gdal vector select: Select a subset of fields from a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --fields* string_list: Fields to select (or exclude if --exclude)
+  --exclude boolean: Exclude specified fields
+  --ignore-missing-fields boolean: Ignore missing fields
+  --output* dataset: Output vector dataset
+gdal vector set-field-type: Modify the type of a field of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --field-name* string: Field name
+  --input-field-type* string: Source field type or subtype
+  --field-type* string: Target field type or subtype
+  --output* dataset: Output vector dataset
+gdal vector set-geom-type: Modify the geometry type of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --layer-only boolean: Only modify the layer geometry type
+  --feature-only boolean: Only modify the geometry type of features
+  --geometry-type string: Geometry type
+  --multi boolean: Force geometries to MULTI geometry types
+  --single boolean: Force geometries to non-MULTI geometry types
+  --linear boolean: Convert curve geometries to linear types
+  --curve boolean: Convert linear geometries to curve types
+  --dim string {XY|XYZ|XYM|XYZM}: Force geometries to the specified dimension
+  --skip boolean: Skip feature when change of feature geometry type failed
+  --output* dataset: Output vector dataset
+gdal vector simplify: Simplify geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --tolerance* real: Distance tolerance for simplification.
+  --output* dataset: Output vector dataset
+gdal vector simplify-coverage: Simplify shared boundaries of a polygonal vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --tolerance* real: Distance tolerance for simplification.
+  --preserve-boundary boolean: Whether the exterior boundary should be preserved.
+  --output* dataset: Output vector dataset
+gdal vector sort: Spatially order the features in a layer
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --geometry-field string: Name of geometry field to use in sort
+  --method string {hilbert|strtree} = hilbert: Geometry sorting algorithm
+  --use-tempfile boolean: Write features to a temporary file to avoid reading the entire input dataset into memory
+  --output* dataset: Output vector dataset
+gdal vector sql: Apply SQL statement(s) to a dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --skip-errors boolean: Skip errors when writing features
+  --sql* string_list: SQL statement(s)
+  --output-layer string_list: Output layer name(s)
+  --dialect string: SQL dialect (e.g. OGRSQL, SQLITE)
+  --output dataset: Output vector dataset
+gdal vector swap-xy: Swap X and Y coordinates of geometries of a vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name(s)
+  --output-format string: Output format ("GDALG" allowed)
+  --output-open-option string_list: Output open options
+  --creation-option string_list: Creation option
+  --layer-creation-option string_list: Layer creation option
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --update boolean: Whether to open existing dataset in update mode
+  --overwrite-layer boolean: Whether overwriting existing output layer is allowed
+  --append boolean: Whether appending to existing layer is allowed
+  --upsert boolean: Upsert features (implies 'append')
+  --output-layer string: Output layer name
+  --skip-errors boolean: Skip errors when writing features
+  --active-layer string: Set active layer (if not specified, all)
+  --active-geometry string: Geometry field name to which to restrict the processing (if not specified, all)
+  --output* dataset: Output vector dataset
+gdal vector update: Update an existing vector dataset with an input vector dataset.
+  --input-format string_list: Input formats
+  --open-option string_list: Open options
+  --input* dataset_list: Input vector datasets
+  --input-layer string_list: Input layer name
+  --output-open-option string_list: Output open options
+  --output-layer string: Output layer name
+  --mode string {merge|update-only|append-only} = merge: Set update mode
+  --key string_list: Field(s) used as a key to identify features
+  --output* dataset: Output vector dataset
+gdal vsi: GDAL Virtual System Interface (VSI) commands.
+gdal vsi copy: Copy files located on GDAL Virtual System Interface (VSI).
+  --source* string: Source file or directory name
+  --destination* string: Destination file or directory name
+  --recursive boolean: Copy subdirectories recursively
+  --skip-errors boolean: Skip errors
+gdal vsi delete: Delete files located on GDAL Virtual System Interface (VSI).
+  --filename* string: File or directory name to delete
+  --recursive boolean: Delete directories recursively
+gdal vsi list: List files of one of the GDAL Virtual System Interface (VSI).
+  --filename* string: File or directory name
+  --output-format string {json|text}: Output format
+  --long-listing boolean: Use a long listing format
+  --recursive boolean: List subdirectories recursively
+  --depth integer: Maximum depth in recursive mode
+  --absolute-path boolean: Display absolute path
+  --tree boolean: Use a hierarchical presentation for JSON output
+gdal vsi move: Move/rename a file/directory located on GDAL Virtual System Interface (VSI).
+  --source* string: Source file or directory name
+  --destination* string: Destination file or directory name
+gdal vsi sozip: Seek-optimized ZIP (SOZIP) commands.
+gdal vsi sozip create: Create a Seek-optimized ZIP (SOZIP) file.
+  --input* string_list: Input filenames
+  --output* string: Output ZIP filename
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --recursive boolean: Travels the directory structure of the specified directories recursively
+  --no-paths boolean: Store just the name of a saved file, and do not store directory names
+  --enable-sozip string {auto|yes|no} = auto: Whether to automatically/systematically/never apply the SOZIP optimization
+  --sozip-chunk-size string = 32768: Chunk size for a seek-optimized file
+  --sozip-min-file-size string = 1 MB: Minimum file size to decide if a file should be seek-optimized
+  --content-type string: Store the Content-Type of the file being added.
+gdal vsi sozip list: List content of a ZIP file, with SOZIP related information.
+  --input* string: Input ZIP filename
+gdal vsi sozip optimize: Create a Seek-optimized ZIP (SOZIP) file from a regular ZIP file.
+  --input* string_list: Input ZIP filename
+  --output* string: Output ZIP filename
+  --overwrite boolean: Whether overwriting existing output dataset is allowed
+  --enable-sozip string {auto|yes|no} = auto: Whether to automatically/systematically/never apply the SOZIP optimization
+  --sozip-chunk-size string = 32768: Chunk size for a seek-optimized file
+  --sozip-min-file-size string = 1 MB: Minimum file size to decide if a file should be seek-optimized
+gdal vsi sozip validate: Validate a ZIP file, possibly using SOZIP optimization.
+  --input* string: Input ZIP filename
+gdal vsi sync: Synchronize source and target file/directory located on GDAL Virtual System Interface (VSI).
+  --source* string: Source file or directory name
+  --destination* string: Destination file or directory name
+  --recursive boolean: Synchronize recursively
+  --strategy string {timestamp|ETag|overwrite} = timestamp: Synchronization strategy
+  --num-threads string: Number of jobs (or ALL_CPUS)
