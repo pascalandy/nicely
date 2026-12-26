@@ -71,6 +71,14 @@ func TestExportSavesTheFile(t *testing.T) {
 	if got["row_count"] != 3 || got["column_count"] != 3 || got["uneven_rows"] != 1 || got["without_data_count"] != 1 || !strings.Contains(text, "off the interval: 1") {
 		t.Fatalf("got %+v, %q", got, text)
 	}
+	if got["complete"] != true {
+		t.Fatalf("got %+v", got)
+	}
+	// Six cycles must give four rows at least, and this table has three.
+	got, text = run(t, newCall(t, "export-csv", []string{out}, "plugin", "cpu", "cycles", "6", "force", "true"))
+	if got["complete"] != false || !strings.Contains(text, "Some cycles gave no row") {
+		t.Fatalf("got %+v, %q", got, text)
+	}
 	fake(t, saves(`{"cpu":{"total":1}}`))
 	got, _ = run(t, newCall(t, "export-json", []string{out}, "plugin", "cpu", "force", "true"))
 	holds(t, out, `{"cpu":{"total":1}}`+"\n")

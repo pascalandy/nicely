@@ -38,6 +38,8 @@ type Saved struct {
 	// Rows, Columns, and Uneven describe a CSV file. Uneven counts the rows that
 	// came over a second too early or too late.
 	Rows, Columns, Uneven int
+	// Complete tells that each cycle after the first two gave its row. Under load, glances can start one row earlier.
+	Complete bool
 }
 
 // Export checks the output, and saves the statistics unless it is a dry run.
@@ -118,7 +120,7 @@ func (s *Saved) describe(e Export, data []byte) error {
 	var held []string
 	var err error
 	if e.Format == "csv" {
-		held, err = s.describeCSV(data, e.Interval)
+		held, err = s.describeCSV(data, e)
 	} else {
 		held, err = pluginsOfJSON(data)
 	}
@@ -156,7 +158,7 @@ func pluginsOfJSON(data []byte) ([]string, error) {
 }
 
 // describeCSV reads the whole file and returns the plugins of its columns.
-func (s *Saved) describeCSV(data []byte, interval int) ([]string, error) {
+func (s *Saved) describeCSV(data []byte, e Export) ([]string, error) {
 	if len(data) == 0 {
 		return nil, nil
 	}
@@ -176,11 +178,12 @@ func (s *Saved) describeCSV(data []byte, interval int) ([]string, error) {
 		if err != nil {
 			return nil, runtimeError()
 		}
-		if gap := at.Sub(last) - time.Duration(interval)*time.Second; i > 0 && gap.Abs() > time.Second {
+		if gap := at.Sub(last) - time.Duration(e.Interval)*time.Second; i > 0 && gap.Abs() > time.Second {
 			s.Uneven++
 		}
 		last = at
 	}
 	s.Rows, s.Columns = len(records)-1, len(records[0])
+	s.Complete = s.Rows >= e.Cycles-(MinCycles-1)
 	return held, nil
 }

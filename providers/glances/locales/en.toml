@@ -92,6 +92,10 @@ other = "Planned export to {{.Output}} of {{.Names}}."
 description = "Human output with the size of a CSV file"
 other = "Rows: {{.Rows}}, columns: {{.Columns}}."
 
+["glances.text.incomplete"]
+description = "Human note about a CSV export with fewer rows than its cycles give"
+other = "Some cycles gave no row."
+
 ["glances.text.uneven"]
 description = "Human note about rows that came too early or too late"
 other = "Rows over a second off the interval: {{.Rows}}."

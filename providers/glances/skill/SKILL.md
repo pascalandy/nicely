@@ -15,7 +15,7 @@ description: See how busy this machine is now, its CPU, memory, load, disks, net
 - Use `ncly glances modules` to see which command can use a plugin
 
 A command waits for its refreshes: `read` takes about two intervals, and an export takes `--cycles` times `--interval`. Set a timeout that is long enough.
-The first two cycles of a CSV export give no row, so `--cycles 4` gives about two rows.
+The first two cycles of a CSV export give no row, so `--cycles 4` gives two or three rows. `complete` is false when a later cycle gave no row.
 A CSV export saves nothing when a disk or a network interface comes or goes during the run. Choose plugins such as `cpu`, `mem`, and `load` for a long one.
 
 Read `without_data` before you conclude. It names the plugins that found nothing, such as `raid` on a machine without an array. In `read`, `complete` is false when a plugin failed, and `failed` names it.

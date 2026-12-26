@@ -241,7 +241,10 @@ func export(ctx context.Context, call provider.Call, format string) contract.Out
 		if saved.Uneven > 0 {
 			provider.PrintLine(call, call.Printer.T("glances.text.uneven", fields{"Rows": saved.Uneven}))
 		}
-		data["row_count"], data["column_count"], data["uneven_rows"] = saved.Rows, saved.Columns, saved.Uneven
+		if !saved.Complete {
+			provider.PrintLine(call, call.Printer.T("glances.text.incomplete", nil))
+		}
+		data["row_count"], data["column_count"], data["uneven_rows"], data["complete"] = saved.Rows, saved.Columns, saved.Uneven, saved.Complete
 	}
 	return contract.Outcome{Data: data}
 }

@@ -150,7 +150,7 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "plugins", "interval_seconds", "cycles", "bytes_written", "without_data", "without_data_count", "row_count", "column_count", "uneven_rows"]
+required = ["output", "plugins", "interval_seconds", "cycles", "bytes_written", "without_data", "without_data_count", "row_count", "column_count", "uneven_rows", "complete"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
@@ -163,6 +163,7 @@ without_data_count = { type = "integer", minimum = 0 }
 row_count = { type = "integer", minimum = 0 }
 column_count = { type = "integer", minimum = 0 }
 uneven_rows = { type = "integer", minimum = 0 }
+complete = { type = "boolean" }
 
 [commands.result.dry_run_schema]
 type = "object"

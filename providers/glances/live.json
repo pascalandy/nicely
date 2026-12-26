@@ -28,10 +28,10 @@
     {
       "ID": "exports",
       "Assertions": [
-        {"Job": "export-csv", "ID": "export-csv", "Args": ["export-csv", "out.csv", "--plugin", "load", "--plugin", "mem", "--json"], "Expected": {"Fields": {"column_count": 16, "row_count": 2, "without_data_count": 0}, "Files": {"out.csv": {"Exists": true, "Prefix": "74696d657374616d702c6c6f61642e"}}}},
+        {"Job": "export-csv", "ID": "export-csv", "Args": ["export-csv", "out.csv", "--plugin", "load", "--plugin", "mem", "--json"], "Expected": {"Fields": {"column_count": 16, "complete": true, "without_data_count": 0}, "Files": {"out.csv": {"Exists": true, "Prefix": "74696d657374616d702c6c6f61642e"}}}},
         {"Job": "export-csv", "ID": "export-csv-plugin", "Args": ["export-csv", "out.csv", "--plugin", "core", "--json"], "Expected": {"Fields": {"column_count": 3}, "Files": {"out.csv": {"Exists": true, "Prefix": "74696d657374616d702c636f72652e"}}}},
-        {"Job": "export-csv", "ID": "export-csv-stop-after", "Args": ["export-csv", "out.csv", "--plugin", "core", "--cycles", "6", "--json"], "Expected": {"Fields": {"row_count": 4}, "Files": {"out.csv": {"Exists": true}}}},
-        {"Job": "export-csv", "ID": "export-csv-time", "Args": ["export-csv", "out.csv", "--plugin", "core", "--interval", "5", "--json"], "Expected": {"Fields": {"row_count": 2, "uneven_rows": 0}, "Files": {"out.csv": {"Exists": true}}}},
+        {"Job": "export-csv", "ID": "export-csv-stop-after", "Args": ["export-csv", "out.csv", "--plugin", "core", "--cycles", "6", "--json"], "Expected": {"Fields": {"cycles": 6, "complete": true}, "Files": {"out.csv": {"Exists": true}}}},
+        {"Job": "export-csv", "ID": "export-csv-time", "Args": ["export-csv", "out.csv", "--plugin", "core", "--interval", "5", "--json"], "Expected": {"Fields": {"complete": true, "uneven_rows": 0}, "Files": {"out.csv": {"Exists": true}}}},
         {"Job": "export-csv", "ID": "export-csv-overwrite", "Args": ["export-csv", "kept.csv", "--plugin", "core", "--force", "--json"], "Expected": {"Fields": {"column_count": 3}, "Files": {"kept.csv": {"Exists": true, "Prefix": "74696d657374616d70"}}}},
         {"Job": "export-csv", "ID": "export-csv-occupied", "Args": ["export-csv", "kept.csv", "--plugin", "core", "--json"], "Expected": {"Exit": 2, "Code": "CONFIRMATION_REQUIRED", "Files": {"kept.csv": {"Exists": true, "Same": true}}}},
         {"Job": "export-csv", "ID": "export-csv-dry-run", "Args": ["export-csv", "out.csv", "--plugin", "core", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true, "overwrite": false}, "Files": {"out.csv": {"Exists": false}}}},
