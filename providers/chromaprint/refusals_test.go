@@ -82,6 +82,8 @@ func TestToolAnswers(t *testing.T) {
 		"read error":      {say("ERROR: Error reading from the audio source (Invalid data)", 3), nil, refusal(client.CodeDamaged)},
 		"decoding error":  {say("ERROR: Error decoding the audio source (Invalid data)", 3), nil, refusal(client.CodeDamaged)},
 		"lost end":        {lost, nil, refusal(client.CodeDamaged)},
+		"more than said":  {give(`{"duration": 9.00, "fingerprint": "` + text(2) + `"}`), flags{"stated": "true"}, refusal(client.CodeDamaged)},
+		"allowed more":    {give(`{"duration": 9.00, "fingerprint": "` + text(2) + `"}`), flags{"stated": "true", "allow-damaged": "true"}, contract.Verdict{}},
 		"allowed loss":    {lost, flags{"allow-damaged": "true"}, contract.Verdict{}},
 		"allowed error":   {noted, flags{"allow-damaged": "true"}, contract.Verdict{}},
 		"error, exit 0":   {noted, nil, refusal(client.CodeDamaged)},
@@ -102,7 +104,12 @@ func TestToolAnswers(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			fake(t, tc.script)
-			out, v, _ := run(t, newCall(t, "fingerprint", tc.flags, writeFile(t, filepath.Join(t.TempDir(), "a.mp3"), "x")))
+			content := "x"
+			if tc.flags["stated"] == "true" {
+				content = "FORM....AIFF"
+				delete(tc.flags, "stated")
+			}
+			out, v, _ := run(t, newCall(t, "fingerprint", tc.flags, writeFile(t, filepath.Join(t.TempDir(), "a.mp3"), content)))
 			if v != tc.want {
 				t.Fatalf("%+v %v", v, out)
 			}

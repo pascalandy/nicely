@@ -1,6 +1,7 @@
 package chromaprint
 
 import (
+	"encoding/base64"
 	"os"
 	"path/filepath"
 	"strings"
@@ -18,7 +19,9 @@ func TestProvider(t *testing.T) {
 }
 
 func TestFingerprint(t *testing.T) {
-	log := fake(t, "")
+	// 7.5 seconds of audio give 39 items.
+	part := base64.RawURLEncoding.EncodeToString([]byte{1, 0, 0, 39, 1})
+	log := fake(t, `case "$all" in *"-length 7.5"*) echo '{"duration": 20.00, "fingerprint": "`+part+`"}'; exit 0;; esac`)
 	dir := t.TempDir()
 	a, b := writeFile(t, filepath.Join(dir, "a.mp3"), "x"), writeFile(t, filepath.Join(dir, "b.mp3"), "y")
 	for name, tc := range map[string]struct {
@@ -166,6 +169,7 @@ func TestGuessedLength(t *testing.T) {
 		"aac":          {aac, "157.41", "120", 20, 20, 1},
 		"longer aac":   {aac, "157.41", "7", 20, 7, 2},
 		"no duration":  {"x", "0.00", "120", 20, 20, 2},
+		"ogg chain":    {"OggS........", "9.00", "120", 20, 20, 2},
 		"no duration0": {"x", "0.00", "0", 20, 20, 1},
 	} {
 		log := fake(t, `echo '{"duration": `+tc.stated+`, "fingerprint": "`+text(2)+`"}'; exit 0`)

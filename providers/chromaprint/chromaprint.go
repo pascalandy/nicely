@@ -108,7 +108,7 @@ func describe(call provider.Call, a client.Audio, o client.Options) fields {
 	}
 	if a.Analyzed > 0 {
 		analyzed := a.Analyzed
-		if a.Duration > 0 {
+		if a.Duration > 0 && !a.Damaged {
 			analyzed = min(analyzed, a.Duration)
 		}
 		data["analyzed_seconds"] = round(analyzed, 1)

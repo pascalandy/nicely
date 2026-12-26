@@ -21,8 +21,9 @@ const (
 )
 
 // headers holds the first bytes of the formats that state their length.
+// WMA and Wave64 also state one, but FFmpeg gives the length of what is left.
 var headers = [][]byte{
-	[]byte("FORM"), []byte("wvpk"), []byte("\x1a\x45\xdf\xa3"), []byte("\x30\x26\xb2\x75\x8e\x66\xcf\x11"),
+	[]byte("FORM"), []byte("wvpk"), []byte("\x1a\x45\xdf\xa3"),
 }
 
 // readLength reads the start of a file. broken means a WAV file whose sizes disagree with its content.

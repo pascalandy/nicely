@@ -126,14 +126,16 @@ func (c Client) survey(ctx context.Context, call provider.Call, input string, o 
 	found := answers[0].print
 	a := Audio{Duration: *answers[0].Duration, Analyzed: seconds(found.Items), Damaged: damaged || broken}
 	a.Checked = kind == stated && a.Duration > 0
-	if a.Duration == 0 && plain.Length > 0 {
+	// A chain of Ogg streams holds more than the duration that FFmpeg gives.
+	unknown := kind == guessed || a.Duration == 0 || kind == unstated && a.Analyzed-o.within(a.Duration) > tolerance
+	if unknown && plain.Length > 0 {
 		plain.Length = 0
 		if answers, damaged, err = c.run(ctx, call, input, plain); err != nil {
 			return Audio{}, Print{}, err
 		}
 		a.Damaged = a.Damaged || damaged
 	}
-	if kind == guessed || a.Duration == 0 {
+	if unknown {
 		// The whole file was read, so its own length is known.
 		// The middle between this number of items and the next is closest.
 		items := answers[0].print.Items
@@ -165,9 +167,9 @@ func (c Client) shortSurvey(ctx context.Context, call provider.Call, input strin
 	return a, Print{}, a.compare(input, o, seconds(1))
 }
 
-// compare refuses or marks a file that lost more than the tolerance.
+// compare refuses or marks a file whose audio is shorter or longer than it states, by more than the tolerance.
 func (a *Audio) compare(input string, o Options, read float64) error {
-	if a.Duration == 0 || o.within(a.Duration)-read <= tolerance {
+	if a.Duration == 0 || math.Abs(o.within(a.Duration)-read) <= tolerance {
 		return nil
 	}
 	if !o.AllowDamaged {

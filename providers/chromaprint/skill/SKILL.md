@@ -23,7 +23,7 @@ Chromaprint and its program fpcalc are free and local. They need no account or k
 
 - Audio needs about 3 seconds, or 8 with algorithm 3. `chunks` leaves out an end that is shorter, and `covered_seconds` shows where it stopped
 - A damaged or cut file is refused, because fpcalc often reports a success for it. Use `--allow-damaged` only when the user accepts a partial fingerprint, and then check `analyzed_seconds`. It also helps for a video whose sound ends early
-- `length_checked` is false for a file that does not state its length, such as an Ogg, Opus, AAC, or AC-3 file. A cut end of it stays unseen. Losses under a second stay unseen too
+- `length_checked` is false for a file that does not state its length, such as an Ogg, Opus, AAC, WMA, or AC-3 file. A cut end of it stays unseen. Losses under a second stay unseen too
 - `--format`, `--rate`, and `--channels` describe samples without a header. A wrong value gives a wrong fingerprint without an error
 - `--clock` gives the time of the reading, not a time in the audio
 - Commands read local files and never the network. Download a remote file first. The lookup on AcoustID is another service, which needs its own key

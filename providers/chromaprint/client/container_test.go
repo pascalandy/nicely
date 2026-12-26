@@ -55,6 +55,7 @@ func TestReadLength(t *testing.T) {
 		"flac":                  {flac("\xf0\x00\x00\x00\x09"), stated, false},
 		"flac of a pipe":        {flac("\xf0\x00\x00\x00\x00"), unstated, false},
 		"zero bytes":            {strings.Repeat("\x00", 9000), unstated, false},
+		"wma":                   {"\x30\x26\xb2\x75\x8e\x66\xcf\x11....", unstated, false},
 		"nothing":               {"", unstated, false},
 	} {
 		if err := os.WriteFile(path, []byte(tc.data), 0o600); err != nil {
