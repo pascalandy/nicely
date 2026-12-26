@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "pdftk rewrite"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:40"
 
 [[jobs]]
 id = "encrypt"
@@ -20,8 +22,10 @@ flags = ["owner_pw"]
 class = "command"
 wave = 1
 command = "pdftk encrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:1201"
 
 [[jobs]]
 id = "decrypt"
@@ -30,8 +34,10 @@ flags = ["input_pw"]
 class = "command"
 wave = 1
 command = "pdftk decrypt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:1306"
 
 [[jobs]]
 id = "cat"
@@ -40,8 +46,10 @@ flags = ["cat"]
 class = "command"
 wave = 1
 command = "pdftk cat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:1039"
 
 [[jobs]]
 id = "shuffle"
@@ -50,8 +58,10 @@ flags = ["shuffle"]
 class = "command"
 wave = 1
 command = "pdftk shuffle"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:1089"
 
 [[jobs]]
 id = "burst"
@@ -60,8 +70,10 @@ flags = ["burst"]
 class = "command"
 wave = 1
 command = "pdftk burst"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:1139"
 
 [[jobs]]
 id = "rotate"
@@ -70,8 +82,10 @@ flags = ["rotate"]
 class = "command"
 wave = 1
 command = "pdftk rotate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:389"
 
 [[jobs]]
 id = "generate-fdf"
@@ -80,8 +94,10 @@ flags = ["generate_fdf"]
 class = "command"
 wave = 1
 command = "pdftk generate-fdf"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:433"
 
 [[jobs]]
 id = "fill-form"
@@ -90,8 +106,10 @@ flags = ["fill_form"]
 class = "command"
 wave = 1
 command = "pdftk fill-form"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:474"
 
 [[jobs]]
 id = "background"
@@ -100,8 +118,10 @@ flags = ["background"]
 class = "command"
 wave = 1
 command = "pdftk background"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:617"
 
 [[jobs]]
 id = "multibackground"
@@ -110,8 +130,10 @@ flags = ["multibackground"]
 class = "command"
 wave = 1
 command = "pdftk background"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:641"
 
 [[jobs]]
 id = "stamp"
@@ -120,8 +142,10 @@ flags = ["stamp"]
 class = "command"
 wave = 1
 command = "pdftk stamp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:666"
 
 [[jobs]]
 id = "multistamp"
@@ -130,8 +154,10 @@ flags = ["multistamp"]
 class = "command"
 wave = 1
 command = "pdftk stamp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:690"
 
 [[jobs]]
 id = "dump-data"
@@ -140,8 +166,10 @@ flags = ["dump_data"]
 class = "command"
 wave = 1
 command = "pdftk export-info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:715"
 
 [[jobs]]
 id = "dump-data-utf8"
@@ -150,8 +178,10 @@ flags = ["dump_data_utf8"]
 class = "command"
 wave = 1
 command = "pdftk info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:739"
 
 [[jobs]]
 id = "dump-data-fields-utf8"
@@ -160,8 +190,10 @@ flags = ["dump_data_fields_utf8"]
 class = "command"
 wave = 1
 command = "pdftk fields"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:756"
 
 [[jobs]]
 id = "dump-data-annots"
@@ -170,8 +202,10 @@ flags = ["dump_data_annots"]
 class = "command"
 wave = 1
 command = "pdftk annotations"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:771"
 
 [[jobs]]
 id = "update-info"
@@ -180,8 +214,10 @@ flags = ["update_info"]
 class = "command"
 wave = 1
 command = "pdftk update-info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:786"
 
 [[jobs]]
 id = "update-info-utf8"
@@ -190,8 +226,10 @@ flags = ["update_info_utf8"]
 class = "command"
 wave = 1
 command = "pdftk update-info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:811"
 
 [[jobs]]
 id = "attach-files"
@@ -200,8 +238,10 @@ flags = ["attach_files"]
 class = "command"
 wave = 1
 command = "pdftk attach"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:875"
 
 [[jobs]]
 id = "unpack-files"
@@ -210,8 +250,10 @@ flags = ["unpack_files"]
 class = "command"
 wave = 1
 command = "pdftk unpack"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.3.3"
+evidence = "providers/pdftk/live.json:970"
 
 [[jobs]]
 id = "dump-data-fields"
