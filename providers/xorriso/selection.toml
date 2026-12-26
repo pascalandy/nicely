@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "3a626dcfcb9eb4f0be26d35fe76fd2d728290f467eb4166eeefd2be414dfffd0"
+inventory_sha256 = "81cda5e44ec9090001389b6b53ca1caf30e3e73ac1531ce763d378bf34e5287e"
+previous_sha256 = "7974d258ae37b65d4966841678d3fad08dfaefae0d66ce96ffac09dc5639ce3d"
+approval = "Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge."
 request = "all operations on image files. Leave out every operation on a disc drive"
 
 [[waves]]

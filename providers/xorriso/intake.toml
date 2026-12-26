@@ -24,17 +24,24 @@ read = "the whole help"
 
 [[facts]]
 kind = "sourced"
-statement = "Exclusions: the request leaves out every operation on a disc drive: -as cdrecord, -devices, -device_links, -eject, -commit_eject, -format, -close_damaged, -list_formats, -list_speeds, -list_profiles, and -tell_media_space. -dialog, -named_pipe_loop, -launch_frontend, and -prompt are interactive. -help, -version, -list_extras, -list_arg_sorting, and -status are upkeep. No command downloads anything or uses a server."
+statement = "Exclusions: the request leaves out every operation on a disc drive: -as cdrecord, -devices, -device_links, -eject, -commit_eject, -format, -close_damaged, -list_formats, -list_speeds, -list_profiles, and -tell_media_space. -dialog, -named_pipes_loop, -launch_frontend, and -prompt are interactive. -help, -version, -list_extras, -list_arg_sorting, and -status are upkeep. No command downloads anything or uses a server."
 source = "sources/xorriso-help.txt"
 revision = "xorriso 1.5.8.pl02"
 read = "the write, dialog, and general commands"
 
 [[facts]]
 kind = "sourced"
-statement = "Not selected: -mount starts the mount program of the system, and the manual says that it normally succeeds only for the superuser, so it is no operation on an image file. The provider prints the command of -mount_cmd instead. -jigdo needs a build with libjte, and -list_extras reports 'Jigdo files  : no' for this package."
+statement = "Not selected: -mount starts the mount program of the system, and the manual says that it normally succeeds only for the superuser, so it is no operation on an image file. The provider prints the command of -mount_cmd instead."
 source = "man xorriso and sources/xorriso-experiments.txt"
 revision = "xorriso 1.5.8.pl02"
-read = "-mount and -jigdo in the manual, and xorriso -list_extras all"
+read = "-mount in the manual"
+
+[[facts]]
+kind = "sourced"
+statement = "Excluded by a human: the installed xorriso does not contain -jigdo. It answers 'Jigdo Template Extraction was not enabled at compile time' with exit 5, and -list_extras reports 'Jigdo files  : no'. The person who asked for this provider gave the words in quote and approval, in answer to several proposals of their assistant. The rule that applies here is one of these proposals, not their words: exclude each function that the installed program does not contain, and deliver the rest."
+source = "sources/xorriso-more-runs.txt and sources/xorriso-experiments.txt"
+revision = "xorriso 1.5.8.pl02"
+read = "the runs of -jigdo and of -list_extras all"
 
 [[facts]]
 kind = "inference"

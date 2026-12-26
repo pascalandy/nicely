@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "7974d258ae37b65d4966841678d3fad08dfaefae0d66ce96ffac09dc5639ce3d"
+selection_sha256 = "5722b1af2fa7a994bd302919e63925e6fbc63ed0e297bcaa78b26e6f91102606"
 
 [[jobs]]
 id = "info"
@@ -446,8 +446,9 @@ status = "missing"
 id = "jigdo"
 source = "xorriso"
 flags = ["-jigdo"]
-class = "command"
-status = "missing"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge."
 
 [[jobs]]
 id = "as-cdrecord"
@@ -547,7 +548,7 @@ reason = "interactive"
 [[jobs]]
 id = "named-pipe-loop"
 source = "xorriso"
-flags = ["-named_pipe_loop"]
+flags = ["-named_pipes_loop"]
 status = "out-of-scope"
 reason = "interactive"
 

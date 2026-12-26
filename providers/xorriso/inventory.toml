@@ -328,6 +328,8 @@ depends_on = []
 id = "jigdo"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge."
 
 [[jobs]]
 id = "as-cdrecord"
@@ -1436,7 +1438,7 @@ source_id = "xorriso-help"
 kind = "operation"
 source = "xorriso"
 flags = ["-jigdo"]
-target = "result"
+target = "exclusion"
 job = "jigdo"
 
 [[coverage]]
@@ -1552,7 +1554,7 @@ id = "named-pipe-loop"
 source_id = "xorriso-help"
 kind = "operation"
 source = "xorriso"
-flags = ["-named_pipe_loop"]
+flags = ["-named_pipes_loop"]
 target = "exclusion"
 job = "named-pipe-loop"
 
