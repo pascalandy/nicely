@@ -1,0 +1,43 @@
+Runs of buku 5.1 on files that were cut, and in a closed folder. Every run is local. Options before the shown ones: --nostdin --np --nc --tacit --db=new.db
+
+cut.html: DATE="1798255561" LAST_MODIFIED="1798255561">T1</A>         <DT><A HREF="https://example.c
+$ buku --import=cut.html
+exit 0
+bookmarks after: 1 of 2
+
+cut.xbel: le.com/1">         <title>T1</title>     </bookmark>     <bookmark href="https://example.c
+$ buku --import=cut.xbel
+/usr/local/share/uv-tools/buku/lib/python3.14/site-packages/buku.py:3055: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(infp, 'html.parser')
+exit 0
+bookmarks after: 1 of 2
+
+cut.md: - [T1](https://example.com/1) - [T2](https://example.c
+$ buku --import=cut.md
+exit 0
+bookmarks after: 1 of 2
+
+cut.org: * [[https://example.com/1][T1]] * [[https://example.c
+$ buku --import=cut.org
+exit 0
+bookmarks after: 1 of 2
+
+cut.db: 5 pages in the header, 4 in the file, 63 bookmarks
+$ buku --import=cut.db
+[ERROR] database disk image is malformed
+exit 0
+bookmarks after: 0 of 63
+
+$ buku --db=ro/sub/bookmarks.db --offline --add=https://example.com
+[ERROR] [Errno 13] Permission denied: '/tmp/work/ro/sub'
+exit 1

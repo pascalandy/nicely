@@ -1,0 +1,963 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "buku"
+executable = "buku"
+public_name = "buku"
+version = "5.1"
+
+[[sources]]
+id = "buku-help"
+kind = "help"
+revision = "5.1"
+location = "sources/buku-help.txt"
+sha256 = "51c8d576dd6820fe2b10839369f7d367982b0c563247364943f79e2767beab17"
+items = [
+  "add-bookmark",
+  "list-bookmarks",
+  "search-any",
+  "search-all",
+  "search-regex",
+  "search-tags",
+  "update-fields",
+  "delete-bookmarks",
+  "import-bookmarks",
+  "export-bookmarks",
+  "rename-tag",
+  "import-from-browsers",
+  "list-tags",
+  "swap-bookmarks",
+  "reorder-bookmarks",
+  "random-bookmarks",
+  "write-in-editor",
+  "open-bookmark",
+  "open-results",
+  "encrypt-database",
+  "decrypt-database",
+  "suggest-tags",
+  "delete-all",
+  "delete-tag",
+  "add-online",
+  "refresh-bookmarks",
+  "clear-tags",
+  "update-url",
+  "follow-redirect",
+  "tag-redirects",
+  "tag-errors",
+  "delete-on-error",
+  "export-on-status",
+  "open-cached",
+  "check-release",
+  "set-colors",
+  "show-help",
+  "show-version",
+  "add-title",
+  "add-tag",
+  "add-note",
+  "search-deep",
+  "update-title",
+  "update-note",
+  "update-tag",
+  "append-tag",
+  "take-off-tag",
+  "list-by-index",
+  "search-all-tags",
+  "import-html",
+  "import-xbel",
+  "import-json",
+  "import-md",
+  "import-org",
+  "import-rss",
+  "import-atom",
+  "import-db",
+  "export-html",
+  "export-xbel",
+  "export-md",
+  "export-org",
+  "export-rss",
+  "export-atom",
+  "export-db",
+]
+
+[[sources]]
+id = "buku-source"
+kind = "docs"
+revision = "5.1"
+location = "sources/buku-source-excerpt.txt"
+sha256 = "9c0954ae677cfc26ae088ac14a58f184f7c53186b5eacaf00ba458b329507aec"
+items = []
+
+[[sources]]
+id = "buku-runs"
+kind = "docs"
+revision = "5.1"
+location = "sources/buku-runs.txt"
+sha256 = "831813dbefa7f943161bc458ca19737400fd8d7fbc9345e279dbbe0675d0a132"
+items = []
+
+[[sources]]
+id = "buku-request-runs"
+kind = "docs"
+revision = "5.1"
+location = "sources/buku-request-runs.txt"
+sha256 = "6cd992b277185750305c52018f9fb1ee95aaeca1d6dfeba456c6716a54010385"
+items = []
+
+[[sources]]
+id = "buku-access-runs"
+kind = "docs"
+revision = "5.1"
+location = "sources/buku-access-runs.txt"
+sha256 = "a63fb4e3d9b3940076bd15937e6dc633a75d274a154cd43bf3a3ba8eda79457b"
+items = []
+
+[[jobs]]
+id = "add-bookmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search-any"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search-all"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search-regex"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update-fields"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename-tag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import-from-browsers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "swap-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reorder-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "random-bookmarks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "write-in-editor"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "open-bookmark"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "open-results"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "encrypt-database"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "decrypt-database"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "suggest-tags"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "delete-all"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "delete-tag"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "add-online"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "refresh-bookmarks"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "clear-tags"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "update-url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "follow-redirect"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tag-redirects"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tag-errors"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "delete-on-error"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "export-on-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "open-cached"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "check-release"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "set-colors"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "add-bookmark"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-a", "--offline"]
+target = "result"
+job = "add-bookmark"
+
+[[coverage]]
+id = "list-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-p", "-j"]
+target = "result"
+job = "list-bookmarks"
+
+[[coverage]]
+id = "search-any"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-s"]
+target = "result"
+job = "search-any"
+
+[[coverage]]
+id = "search-all"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-S"]
+target = "result"
+job = "search-all"
+
+[[coverage]]
+id = "search-regex"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-r"]
+target = "result"
+job = "search-regex"
+
+[[coverage]]
+id = "search-tags"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-t"]
+target = "result"
+job = "search-tags"
+
+[[coverage]]
+id = "update-fields"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-u", "--title", "--tag", "-c"]
+target = "result"
+job = "update-fields"
+
+[[coverage]]
+id = "delete-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-d"]
+target = "result"
+job = "delete-bookmarks"
+
+[[coverage]]
+id = "import-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i"]
+target = "result"
+job = "import-bookmarks"
+
+[[coverage]]
+id = "export-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e"]
+target = "result"
+job = "export-bookmarks"
+
+[[coverage]]
+id = "rename-tag"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--replace"]
+target = "result"
+job = "rename-tag"
+
+[[coverage]]
+id = "import-from-browsers"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--ai"]
+target = "result"
+job = "import-from-browsers"
+
+[[coverage]]
+id = "list-tags"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-t", "--np"]
+target = "result"
+job = "list-tags"
+
+[[coverage]]
+id = "swap-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--swap"]
+target = "result"
+job = "swap-bookmarks"
+
+[[coverage]]
+id = "reorder-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--reorder"]
+target = "result"
+job = "reorder-bookmarks"
+
+[[coverage]]
+id = "random-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--random"]
+target = "result"
+job = "random-bookmarks"
+
+[[coverage]]
+id = "write-in-editor"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-w"]
+target = "exclusion"
+job = "write-in-editor"
+
+[[coverage]]
+id = "open-bookmark"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-o"]
+target = "exclusion"
+job = "open-bookmark"
+
+[[coverage]]
+id = "open-results"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--oa"]
+target = "exclusion"
+job = "open-results"
+
+[[coverage]]
+id = "encrypt-database"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-l"]
+target = "exclusion"
+job = "encrypt-database"
+
+[[coverage]]
+id = "decrypt-database"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-k"]
+target = "exclusion"
+job = "decrypt-database"
+
+[[coverage]]
+id = "suggest-tags"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--suggest"]
+target = "exclusion"
+job = "suggest-tags"
+
+[[coverage]]
+id = "delete-all"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-d", "--np"]
+target = "exclusion"
+job = "delete-all"
+
+[[coverage]]
+id = "delete-tag"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--replace", "--np"]
+target = "exclusion"
+job = "delete-tag"
+
+[[coverage]]
+id = "add-online"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-a"]
+target = "exclusion"
+job = "add-online"
+
+[[coverage]]
+id = "refresh-bookmarks"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-u"]
+target = "exclusion"
+job = "refresh-bookmarks"
+
+[[coverage]]
+id = "clear-tags"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-u", "--tag"]
+target = "exclusion"
+job = "clear-tags"
+
+[[coverage]]
+id = "update-url"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-u", "--url"]
+target = "exclusion"
+job = "update-url"
+
+[[coverage]]
+id = "follow-redirect"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--url-redirect"]
+target = "exclusion"
+job = "follow-redirect"
+
+[[coverage]]
+id = "tag-redirects"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--tag-redirect"]
+target = "exclusion"
+job = "tag-redirects"
+
+[[coverage]]
+id = "tag-errors"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--tag-error"]
+target = "exclusion"
+job = "tag-errors"
+
+[[coverage]]
+id = "delete-on-error"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--del-error"]
+target = "exclusion"
+job = "delete-on-error"
+
+[[coverage]]
+id = "export-on-status"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--export-on"]
+target = "exclusion"
+job = "export-on-status"
+
+[[coverage]]
+id = "open-cached"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--cached"]
+target = "exclusion"
+job = "open-cached"
+
+[[coverage]]
+id = "check-release"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-V"]
+target = "exclusion"
+job = "check-release"
+
+[[coverage]]
+id = "set-colors"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["--colors"]
+target = "exclusion"
+job = "set-colors"
+
+[[coverage]]
+id = "show-help"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-v"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "add-title"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-a", "--title"]
+target = "parameter"
+job = "add-bookmark"
+name = "title"
+assertion = "add-title"
+
+[[coverage]]
+id = "add-tag"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-a", "--tag"]
+target = "parameter"
+job = "add-bookmark"
+name = "tag"
+assertion = "add-tag"
+
+[[coverage]]
+id = "add-note"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-a", "-c"]
+target = "parameter"
+job = "add-bookmark"
+name = "note"
+assertion = "add-note"
+
+[[coverage]]
+id = "search-deep"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-s", "--deep"]
+target = "parameter"
+job = "search-any"
+name = "deep"
+assertion = "search-deep"
+
+[[coverage]]
+id = "update-title"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-u", "--title"]
+target = "parameter"
+job = "update-fields"
+name = "title"
+assertion = "update-title"
+
+[[coverage]]
+id = "update-note"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-u", "-c"]
+target = "parameter"
+job = "update-fields"
+name = "note"
+assertion = "update-note"
+
+[[coverage]]
+id = "update-tag"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-u", "--tag", "tags"]
+target = "parameter"
+job = "update-fields"
+name = "tag"
+assertion = "update-tag"
+
+[[coverage]]
+id = "append-tag"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-u", "--tag", "+"]
+target = "parameter"
+job = "update-fields"
+name = "add-tag"
+assertion = "append-tag"
+
+[[coverage]]
+id = "take-off-tag"
+source_id = "buku-help"
+kind = "flag"
+source = "buku"
+flags = ["-u", "--tag", "-"]
+target = "parameter"
+job = "update-fields"
+name = "remove-tag"
+assertion = "take-off-tag"
+
+[[coverage]]
+id = "list-by-index"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-p", "N"]
+target = "variant"
+job = "list-bookmarks"
+name = "index"
+assertion = "list-by-index"
+
+[[coverage]]
+id = "search-all-tags"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-t", "+"]
+target = "variant"
+job = "search-tags"
+name = "all"
+assertion = "search-all-tags"
+
+[[coverage]]
+id = "import-html"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.html"]
+target = "variant"
+job = "import-bookmarks"
+name = "html"
+assertion = "import-html"
+
+[[coverage]]
+id = "import-xbel"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.xbel"]
+target = "variant"
+job = "import-bookmarks"
+name = "xbel"
+assertion = "import-xbel"
+
+[[coverage]]
+id = "import-json"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.json"]
+target = "variant"
+job = "import-bookmarks"
+name = "json"
+assertion = "import-json"
+
+[[coverage]]
+id = "import-md"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.md"]
+target = "variant"
+job = "import-bookmarks"
+name = "md"
+assertion = "import-md"
+
+[[coverage]]
+id = "import-org"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.org"]
+target = "variant"
+job = "import-bookmarks"
+name = "org"
+assertion = "import-org"
+
+[[coverage]]
+id = "import-rss"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.rss"]
+target = "variant"
+job = "import-bookmarks"
+name = "rss"
+assertion = "import-rss"
+
+[[coverage]]
+id = "import-atom"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.atom"]
+target = "variant"
+job = "import-bookmarks"
+name = "atom"
+assertion = "import-atom"
+
+[[coverage]]
+id = "import-db"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-i", "file.db"]
+target = "variant"
+job = "import-bookmarks"
+name = "db"
+assertion = "import-db"
+
+[[coverage]]
+id = "export-html"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.html"]
+target = "variant"
+job = "export-bookmarks"
+name = "html"
+assertion = "export-html"
+
+[[coverage]]
+id = "export-xbel"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.xbel"]
+target = "variant"
+job = "export-bookmarks"
+name = "xbel"
+assertion = "export-xbel"
+
+[[coverage]]
+id = "export-md"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.md"]
+target = "variant"
+job = "export-bookmarks"
+name = "md"
+assertion = "export-md"
+
+[[coverage]]
+id = "export-org"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.org"]
+target = "variant"
+job = "export-bookmarks"
+name = "org"
+assertion = "export-org"
+
+[[coverage]]
+id = "export-rss"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.rss"]
+target = "variant"
+job = "export-bookmarks"
+name = "rss"
+assertion = "export-rss"
+
+[[coverage]]
+id = "export-atom"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.atom"]
+target = "variant"
+job = "export-bookmarks"
+name = "atom"
+assertion = "export-atom"
+
+[[coverage]]
+id = "export-db"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
+flags = ["-e", "file.db"]
+target = "variant"
+job = "export-bookmarks"
+name = "db"
+assertion = "export-db"

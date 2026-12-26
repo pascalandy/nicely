@@ -1,0 +1,42 @@
+---
+name: buku
+description: Save a web address as a bookmark in buku, find saved bookmarks by word, tag, or expression, change their title, note, or tags, delete them, rename a tag, and import or export bookmarks of a browser as HTML, XBEL, Markdown, Org, RSS, JSON, or a buku database.
+---
+
+# buku
+
+The provider needs `buku` 5.1 or later. It is free, needs no account, and never opens a saved page.
+It works on the bookmarks of the user. To work on another database, pass `--database`.
+
+## Find
+
+- Use `ncly buku search` for words in the address, title, tags, or note. It matches whole words. Add `--deep` for a part of a word
+- Several words match when one of them does. Add `--all` to require each one
+- Use `ncly buku tagged` for a tag, and `list` for everything. Pass `--limit`, because a collection can hold thousands
+- No result exits 0 with a `total` of 0
+
+## Change
+
+- Find the index first, in the same session. After `remove`, buku gives the free index to another bookmark
+- Dry-run a change first. It runs on a private copy and shows the bookmarks as they would be
+- Give `add` a title, because the provider never reads the page
+- `add` refuses a known address, so a repeat after a lost answer adds nothing
+- `update` changes only the fields that you give. `--tag` replaces all tags, and `--add-tag` keeps them
+- To change an address, add the new one and remove the old one
+- `remove` needs `--force`, and nothing brings a bookmark back. Ask the user first
+- `tag rename` to a tag in use joins both tags. `merged` in the answer says so
+- buku stores tags in lowercase
+
+## Move
+
+- `import` keeps the title and the note of a known address, and adds the new tags. From a `db` file, it adds only new addresses. A repeat is safe
+- `import` refuses a file that was cut. A Markdown or Org file has no end mark, so a cut between two lines stays unseen. A cut database is refused by every command
+- `import` of HTML or JSON also turns the name of the folder of a bookmark into a tag
+- buku skips addresses such as `file://`, `about:`, and `chrome://` in an import, except from a `db` file. Compare `found` with the file
+- `export` to `db` keeps everything. Markdown and Org leave out the notes, and Org changes tags with spaces
+- Read `altered` and `lost_notes` after an `export`. A title with `&` breaks RSS, and the command then refuses
+
+## Leave to a person
+
+A person opens a bookmark, encrypts or unlocks the database, and imports straight from a browser with `buku` in a terminal.
+The provider never refreshes titles or checks links, because that opens every saved page.

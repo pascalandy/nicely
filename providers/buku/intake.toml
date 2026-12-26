@@ -1,0 +1,148 @@
+# Intake record for buku 5.1.
+# Facts come from buku --help, buku.py of the release, and isolated runs with throwaway databases.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package buku installs one executable, buku. Install it with uv tool install buku or brew install buku. No account, key, or payment. buku --version prints 5.1."
+source = "https://pypi.org/pypi/buku/json, https://formulae.brew.sh/formula/buku, and sources/buku-runs.txt"
+revision = "5.1"
+read = "the current release, and the part Version"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: buku has no subcommand. The flags -a, -p, -s, -S, -r, -t, -u, -d, -i, -e, and --replace each select one result."
+source = "sources/buku-help.txt"
+revision = "5.1"
+read = "the whole help"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: --order, --count, --format, --exclude, --markers, --retain-order, --immutable, --default-scheme, --nc, --threads, and --debug tune another job and stay unexposed. So do a search that ends in an export, an update, or a deletion, and the special words blank and immutable of --sall."
+source = "sources/buku-help.txt"
+revision = "5.1"
+read = "the whole help"
+
+[[facts]]
+kind = "sourced"
+statement = "Database: buku uses BUKU_DEFAULT_DBDIR, then XDG_DATA_HOME/buku, then ~/.local/share/buku, and the file bookmarks.db. The hidden flag --db names another file. A lock with --lock leaves a file with the suffix .enc, and buku then exits 1."
+source = "sources/buku-source-excerpt.txt and sources/buku-runs.txt"
+revision = "5.1"
+read = "get_default_dbdir, initdb, and the part Damaged or foreign input"
+
+[[facts]]
+kind = "sourced"
+statement = "A read creates a missing database, and adds the table bookmarks to the database of another program. So a read gets a private copy, and the client checks the schema first."
+source = "sources/buku-access-runs.txt"
+revision = "5.1"
+read = "the part about the database of another program"
+
+[[facts]]
+kind = "sourced"
+statement = "Requests: an add with --offline, and an update with a title, a note, or a tag, make no request. An add without --offline, an update without a field, an empty --tag, and --url without --title open the page. So do --url-redirect, --tag-redirect, --tag-error, --del-error, and --export-on with a status. --cached asks archive.org."
+source = "sources/buku-request-runs.txt"
+revision = "5.1"
+read = "every line"
+
+[[facts]]
+kind = "sourced"
+statement = "exit-lies: buku exits 0 for a known address, an unknown index, an invalid expression, a refused write, and an unreadable import. Only a line with [ERROR] on stderr tells it, and an update of an unknown index tells nothing. So the client treats each such line as a failure and reads every write back."
+source = "sources/buku-runs.txt and sources/buku-access-runs.txt"
+revision = "5.1"
+read = "every part"
+
+[[facts]]
+kind = "sourced"
+statement = "prompt: without --tacit, an import and a deletion ask questions, and --nostdin and --np do not stop them. An export to an existing file asks too, and ends with EOFError and exit 1. The client passes --tacit, and exports to a private file."
+source = "sources/buku-source-excerpt.txt and sources/buku-runs.txt"
+revision = "5.1"
+read = "delete_rec, importdb, and the part Exporting"
+
+[[facts]]
+kind = "sourced"
+statement = "Addresses are unique in a database. So a repeated add is refused and create-repeats does not apply. A repeated import changes nothing more."
+source = "sources/buku-runs.txt"
+revision = "5.1"
+read = "the part Adding"
+
+[[facts]]
+kind = "sourced"
+statement = "Deletion: buku gives the free index to the last bookmark. An index is only valid until the next deletion."
+source = "sources/buku-runs.txt"
+revision = "5.1"
+read = "the part Deleting"
+
+[[facts]]
+kind = "sourced"
+statement = "Search: a word matches whole words without case, and --deep matches a part of a word. Several words match any of them with --sany and all of them with --sall. A search without a result prints nothing."
+source = "sources/buku-runs.txt"
+revision = "5.1"
+read = "the part Searching"
+
+[[facts]]
+kind = "sourced"
+statement = "Tag search: a comma joins tags with or, and a plus between spaces with and. _ and % in a tag act as wildcards, so the client checks each result."
+source = "sources/buku-runs.txt and sources/buku-source-excerpt.txt"
+revision = "5.1"
+read = "the part Searching, and prep_tag_search"
+
+[[facts]]
+kind = "sourced"
+statement = "Import: the end of the file name selects the format. A known address keeps its title and note and gets the new tags, except from a database. HTML and JSON also give the name of the folder as a tag. Addresses such as file:// and about: are skipped, except from a database."
+source = "sources/buku-runs.txt and sources/buku-source-excerpt.txt"
+revision = "5.1"
+read = "the parts Exporting and Damaged or foreign input, importdb, mergedb, and is_nongeneric_url"
+
+[[facts]]
+kind = "sourced"
+statement = "Export: Markdown and Org hold no notes, and Org replaces characters in tags. RSS does not escape a title, so a title with & gives a file that buku itself cannot read. HTML does not escape any text. Atom and RSS give the same content."
+source = "sources/buku-runs.txt"
+revision = "5.1"
+read = "the part Exporting"
+
+[[facts]]
+kind = "sourced"
+statement = "Failures: SQLite names a locked, read-only, or damaged database in the line with [ERROR]."
+source = "sources/buku-runs.txt and sources/buku-access-runs.txt"
+revision = "5.1"
+read = "the parts Damaged or foreign input, A database that another program holds, and A file without the write permission"
+
+[[facts]]
+kind = "sourced"
+statement = "Tag rename: --replace takes no old tag that starts with a dash. A space before the new tag keeps its dash from being an option, and buku removes the space."
+source = "sources/buku-access-runs.txt"
+revision = "5.1"
+read = "the part Wildcards and dashes"
+
+[[facts]]
+kind = "inference"
+statement = "No older release was tested, so the client asks for 5.1 or newer."
+
+[[facts]]
+kind = "inference"
+statement = "The exclusions as excluded-by-human follow the words of the human of 2026-12-25, quoted in inventory.toml. Each one opens a page or asks a server, as sources/buku-request-runs.txt shows."
+
+[[experiments]]
+command = "buku --nostdin --np --db=b.db --tacit -u 9 --title=x"
+result = "exit 0 without a message, and nothing changed"
+
+[[experiments]]
+command = "buku --nostdin --np --db=other.db -p -j"
+result = "exit 0, and the database of another program has a new table bookmarks"
+
+[[experiments]]
+command = "buku --nostdin --np --tacit --import=x.rss, after an export with the title C & D"
+result = "exit 1 with a ParseError"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: buku reads a cut HTML, XBEL, Markdown, or Org file up to the cut, and exits 0. It also takes a cut SQLite file when the lost pages hold no bookmark. The provider checks the end marks, and the size of a database. A cut between two lines of Markdown or Org stays unseen"
+source = "sources/buku-cut-runs.txt"
+revision = "5.1"
+read = "each run"
+
+[[facts]]
+kind = "sourced"
+statement = "In a folder without write permission, buku cannot make the folder of a new database, and says [Errno 13] Permission denied"
+source = "sources/buku-cut-runs.txt"
+revision = "5.1"
+read = "the last run"
