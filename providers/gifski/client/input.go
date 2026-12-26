@@ -1,0 +1,148 @@
+package client
+
+import (
+	"bufio"
+	"encoding/binary"
+	"errors"
+	"io"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
+)
+
+const pngSignature = "\x89PNG\r\n\x1a\n"
+
+var errDamaged = errors.New("the file is damaged")
+
+func isY4M(path string) bool { return strings.EqualFold(filepath.Ext(path), ".y4m") }
+
+// scanPNG walks the chunks of a PNG. gifski then decodes the pixels and checks each checksum.
+func scanPNG(path string) (width, height int, code contract.Code) {
+	file, err := os.Open(path)
+	if err != nil {
+		return 0, 0, CodeImageInvalid
+	}
+	defer func() { _ = file.Close() }()
+	in := bufio.NewReader(file)
+	head := make([]byte, 8+8+13+4)
+	if _, err := io.ReadFull(in, head); err != nil || string(head[:8]) != pngSignature || string(head[12:16]) != "IHDR" {
+		return 0, 0, CodeImageInvalid
+	}
+	width, height = int(binary.BigEndian.Uint32(head[16:])), int(binary.BigEndian.Uint32(head[20:]))
+	for data := false; ; {
+		if _, err := io.ReadFull(in, head[:8]); err != nil {
+			return 0, 0, CodeImageInvalid
+		}
+		switch name := string(head[4:8]); {
+		case name == "acTL":
+			return 0, 0, CodeImageAnimated
+		case name == "IDAT":
+			data = true
+		case name == "IEND" && data:
+			if _, err := io.ReadFull(in, head[:4]); err != nil {
+				return 0, 0, CodeImageInvalid
+			}
+			return width, height, ""
+		}
+		if err := skip(in, int64(binary.BigEndian.Uint32(head))+4); err != nil {
+			return 0, 0, CodeImageInvalid
+		}
+	}
+}
+
+func skip(in io.Reader, n int64) error {
+	_, err := io.CopyN(io.Discard, in, n)
+	return err
+}
+
+// checkImages refuses what gifski would drop in silence, and names the image that differs in size.
+func (r Request) checkImages() (width, height int, err error) {
+	for i, path := range r.Inputs {
+		w, h, code := scanPNG(path)
+		if code != "" {
+			return 0, 0, &InputError{Code: code, Path: path}
+		}
+		if i == 0 {
+			width, height = w, h
+		} else if w != width || h != height {
+			return 0, 0, &InputError{Code: CodeSizeMismatch, Path: path}
+		}
+	}
+	return width, height, nil
+}
+
+// checkVideo reads each frame header of a Y4M video, because gifski drops a cut end in silence.
+func (r Request) checkVideo() error {
+	path := r.Inputs[0]
+	if !isY4M(path) {
+		return nil
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = file.Close() }()
+	if scanY4M(bufio.NewReaderSize(file, 1<<16)) != nil {
+		return &InputError{Code: CodeVideoInvalid, Path: path}
+	}
+	return nil
+}
+
+func scanY4M(in *bufio.Reader) error {
+	size, err := frameSize(in)
+	if err != nil {
+		return err
+	}
+	for frames := 0; ; frames++ {
+		line, err := in.ReadSlice('\n')
+		if err == io.EOF && len(line) == 0 && frames > 0 {
+			return nil
+		}
+		if err != nil || !strings.HasPrefix(string(line), "FRAME") {
+			return errDamaged
+		}
+		if err := skip(in, size); err != nil {
+			return err
+		}
+	}
+}
+
+// frameSize reads the header of a Y4M video. The formats are those of
+// sources/gifski-video.txt, section Y4M color formats. gifski crashes on Cmono.
+func frameSize(in *bufio.Reader) (int64, error) {
+	line, err := in.ReadSlice('\n')
+	words := strings.Fields(string(line))
+	if err != nil || len(words) == 0 || words[0] != "YUV4MPEG2" {
+		return 0, errDamaged
+	}
+	var w, h int64
+	format := "420"
+	for _, word := range words[1:] {
+		switch word[0] {
+		case 'W':
+			w, err = strconv.ParseInt(word[1:], 10, 32)
+		case 'H':
+			h, err = strconv.ParseInt(word[1:], 10, 32)
+		case 'C':
+			format = word[1:]
+		}
+		if err != nil {
+			return 0, err
+		}
+	}
+	if w < 1 || h < 1 {
+		return 0, errDamaged
+	}
+	switch format {
+	case "420", "420jpeg", "420mpeg2", "420paldv":
+		return w*h + 2*((w+1)/2)*((h+1)/2), nil
+	case "422":
+		return w*h + 2*((w+1)/2)*h, nil
+	case "444":
+		return 3 * w * h, nil
+	}
+	return 0, errDamaged
+}

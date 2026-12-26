@@ -1,0 +1,354 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gifski"
+executable = "gifski"
+public_name = "gifski"
+version = "1.34.0"
+
+[[sources]]
+id = "gifski-help"
+kind = "help"
+revision = "1.34.0"
+sha256 = "b57eb78ea9c4255378788ba4630ec3e398869fe9e174288408c3e5d00db05f68"
+location = "sources/gifski-help.txt"
+items = ["animate", "convert", "fps", "fast", "extra", "quality", "motion-quality", "lossy-quality", "width", "height", "no-sort", "repeat", "bounce", "fixed-color", "matte", "video-fps", "fast-forward", "y4m-color-override", "output-stream", "show-help", "show-version"]
+
+[[sources]]
+id = "gifski-readme"
+kind = "docs"
+revision = "1.34.0"
+sha256 = "770549527dfdbcbb6b5903db83c6a29bf36040e4fd1b1e67245247df1090cb7e"
+location = "sources/gifski-readme.md"
+items = ["example-frames", "example-video", "example-width", "example-quality", "example-lossy-quality", "example-motion-quality", "input-stream"]
+
+[[jobs]]
+id = "animate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "output-stream"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "input-stream"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "animate"
+source_id = "gifski-help"
+kind = "operation"
+source = "gifski"
+flags = ["file", "file"]
+target = "result"
+job = "animate"
+
+[[coverage]]
+id = "convert"
+source_id = "gifski-help"
+kind = "operation"
+source = "gifski"
+flags = ["file"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "fps"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--fps", "5"]
+target = "parameter"
+job = "animate"
+name = "fps"
+assertion = "animate-fps"
+
+[[coverage]]
+id = "fast"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--fast"]
+target = "parameter"
+job = "animate"
+name = "fast"
+assertion = "animate-fast"
+
+[[coverage]]
+id = "extra"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--extra"]
+target = "parameter"
+job = "animate"
+name = "extra"
+assertion = "animate-extra"
+
+[[coverage]]
+id = "quality"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--quality", "50"]
+target = "parameter"
+job = "animate"
+name = "quality"
+assertion = "animate-quality"
+
+[[coverage]]
+id = "motion-quality"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--motion-quality", "1"]
+target = "parameter"
+job = "animate"
+name = "motion-quality"
+assertion = "animate-motion-quality"
+
+[[coverage]]
+id = "lossy-quality"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--lossy-quality", "1"]
+target = "parameter"
+job = "animate"
+name = "lossy-quality"
+assertion = "animate-lossy-quality"
+
+[[coverage]]
+id = "width"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--width", "24"]
+target = "parameter"
+job = "animate"
+name = "width"
+assertion = "animate-width"
+
+[[coverage]]
+id = "height"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--height", "18"]
+target = "parameter"
+job = "animate"
+name = "height"
+assertion = "animate-height"
+
+[[coverage]]
+id = "no-sort"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--no-sort"]
+target = "parameter"
+job = "animate"
+name = "no-sort"
+assertion = "animate-no-sort"
+
+[[coverage]]
+id = "repeat"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--repeat", "3"]
+target = "parameter"
+job = "animate"
+name = "repeat"
+assertion = "animate-repeat"
+
+[[coverage]]
+id = "bounce"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--bounce"]
+target = "parameter"
+job = "animate"
+name = "bounce"
+assertion = "animate-bounce"
+
+[[coverage]]
+id = "fixed-color"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--fixed-color", "12fe34"]
+target = "parameter"
+job = "animate"
+name = "fixed-color"
+assertion = "animate-fixed-color"
+
+[[coverage]]
+id = "matte"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--matte", "00ff00"]
+target = "parameter"
+job = "animate"
+name = "matte"
+assertion = "animate-matte"
+
+[[coverage]]
+id = "video-fps"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["-r", "5"]
+target = "parameter"
+job = "convert"
+name = "fps"
+assertion = "convert-fps"
+
+[[coverage]]
+id = "fast-forward"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--fast-forward", "2"]
+target = "parameter"
+job = "convert"
+name = "fast-forward"
+assertion = "convert-fast-forward"
+
+[[coverage]]
+id = "y4m-color-override"
+source_id = "gifski-help"
+kind = "flag"
+source = "gifski"
+flags = ["--y4m-color-override", "bt709"]
+target = "parameter"
+job = "convert"
+name = "y4m-color-override"
+assertion = "convert-y4m-color-override"
+
+[[coverage]]
+id = "output-stream"
+source_id = "gifski-help"
+kind = "operation"
+source = "gifski"
+flags = ["--output", "-"]
+target = "exclusion"
+job = "output-stream"
+
+[[coverage]]
+id = "show-help"
+source_id = "gifski-help"
+kind = "operation"
+source = "gifski"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "gifski-help"
+kind = "operation"
+source = "gifski"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "example-frames"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["-o", "anim.gif", "frame*.png"]
+target = "variant"
+job = "animate"
+name = "numbered-frames"
+assertion = "animate-numbered-frames"
+
+[[coverage]]
+id = "example-video"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["-o", "out.gif", "video.mp4"]
+target = "variant"
+job = "convert"
+name = "mp4"
+assertion = "convert-mp4"
+
+[[coverage]]
+id = "example-width"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["--width=1280"]
+target = "variant"
+job = "convert"
+name = "width-1280"
+assertion = "convert-width-1280"
+
+[[coverage]]
+id = "example-quality"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["--quality=80"]
+target = "variant"
+job = "animate"
+name = "quality-80"
+assertion = "animate-quality-80"
+
+[[coverage]]
+id = "example-lossy-quality"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["--lossy-quality=60"]
+target = "variant"
+job = "animate"
+name = "lossy-quality-60"
+assertion = "animate-lossy-quality-60"
+
+[[coverage]]
+id = "example-motion-quality"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["--motion-quality=60"]
+target = "variant"
+job = "animate"
+name = "motion-quality-60"
+assertion = "animate-motion-quality-60"
+
+[[coverage]]
+id = "input-stream"
+source_id = "gifski-readme"
+kind = "example"
+source = "gifski"
+flags = ["-o", "anim.gif", "-"]
+target = "exclusion"
+job = "input-stream"

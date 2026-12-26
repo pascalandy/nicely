@@ -1,0 +1,75 @@
+https://gif.ski by Kornel Lesiński
+
+Usage: gifski [OPTIONS] --output <a.gif> <FILES>...
+
+Arguments:
+  <FILES>...
+          one video file supported by FFmpeg, or multiple PNG image files
+
+Options:
+  -o, --output <a.gif>
+          Destination file to write to; "-" means stdout
+
+  -r, --fps <num>
+          Frame rate of animation. If using PNG files as input, this means the speed, as all frames are kept.
+          If video is used, it will be resampled to this constant rate by dropping and/or duplicating frames
+          
+          [default: 20]
+
+      --fast-forward <x>
+          Multiply speed of video by a factor
+          
+          [default: 1]
+
+      --fast
+          50% faster encoding, but 10% worse quality and larger file size
+
+      --extra
+          50% slower encoding, but 1% better quality and usually larger file size
+
+  -Q, --quality <1-100>
+          Lower quality may give smaller file
+          
+          [default: 90]
+
+      --motion-quality <1-100>
+          Lower values reduce motion
+
+      --lossy-quality <1-100>
+          Lower values introduce noise and streaks
+
+  -W, --width <px>
+          Maximum width.
+          By default anims are limited to about 800x600
+
+  -H, --height <px>
+          Maximum height (stretches if the width is also set)
+
+      --no-sort
+          Use files exactly in the order given, rather than sorted
+
+  -q, --quiet
+          Do not display anything on standard output/console
+
+      --repeat <num>
+          Number of times the animation is repeated (-1 none, 0 forever or <value> repetitions)
+
+      --bounce
+          Make animation play forwards then backwards
+
+      --fixed-color <RGBHEX>
+          Always include this color in the palette
+
+      --matte <RGBHEX>
+          Background color for semitransparent pixels
+
+      --y4m-color-override <bt709>
+          The color space of the input YUV4MPEG2 video
+          Possible values: bt709 fcc bt470bg bt601 smpte240 ycgco
+          Defaults to bt709 for HD and bt601 for SD resolutions
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

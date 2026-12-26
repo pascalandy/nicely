@@ -1,0 +1,183 @@
+# English catalog for ncly gifski.
+
+["gifski.summary"]
+description = "One-line summary of the gifski provider"
+other = "Make high-quality animated GIF files from PNG images or a video"
+
+["gifski.animate"]
+description = "Summary of gifski animate"
+other = "Make an animated GIF from PNG images, one frame per image"
+
+["gifski.convert"]
+description = "Summary of gifski convert"
+other = "Make an animated GIF from one local video"
+
+["gifski.arg.output"]
+description = "Summary of the output argument"
+other = "Path of the GIF to write, which ends in .gif"
+
+["gifski.arg.image"]
+description = "Summary of the image argument"
+other = "Paths of 2 PNG images or more, all of one size"
+
+["gifski.arg.input"]
+description = "Summary of the input argument"
+other = "Path of a local video"
+
+["gifski.flag.fps"]
+description = "Summary of --fps"
+other = "Frames per second, from 0.01 to 50"
+
+["gifski.flag.quality"]
+description = "Summary of --quality"
+other = "Overall quality from 1 to 100. A lower one can give a smaller file"
+
+["gifski.flag.motion-quality"]
+description = "Summary of --motion-quality"
+other = "Quality of the motion from 1 to 100. A lower one smears moving parts"
+
+["gifski.flag.lossy-quality"]
+description = "Summary of --lossy-quality"
+other = "Quality of the compression from 1 to 100. A lower one adds noise and streaks"
+
+["gifski.flag.width"]
+description = "Summary of --width"
+other = "Largest width. A large input is otherwise reduced to about 800 x 600"
+
+["gifski.flag.height"]
+description = "Summary of --height"
+other = "Largest height. With --width too, the frames are stretched"
+
+["gifski.flag.repeat"]
+description = "Summary of --repeat"
+other = "Repetitions of the animation: 0 for no end, -1 for none, or a count up to 32767"
+
+["gifski.flag.fixed-color"]
+description = "Summary of --fixed-color"
+other = "Color that the palettes must hold, as 6 hexadecimal digits such as ff8800"
+
+["gifski.flag.matte"]
+description = "Summary of --matte"
+other = "Color behind the semitransparent pixels, as 6 hexadecimal digits"
+
+["gifski.flag.fast"]
+description = "Summary of --fast"
+other = "Encode faster, with a lower quality and a larger file"
+
+["gifski.flag.extra"]
+description = "Summary of --extra"
+other = "Encode slower, with a slightly better quality"
+
+["gifski.flag.no-sort"]
+description = "Summary of --no-sort"
+other = "Keep the images in the given order. They are otherwise sorted by name"
+
+["gifski.flag.bounce"]
+description = "Summary of --bounce"
+other = "Play the images forwards, then backwards"
+
+["gifski.flag.fast-forward"]
+description = "Summary of --fast-forward"
+other = "Multiply the speed of the video, from 0.01 to 1000"
+
+["gifski.flag.y4m-color-override"]
+description = "Summary of --y4m-color-override"
+other = "Color space of a .y4m video, when its colors look wrong"
+
+["gifski.flag.force"]
+description = "Summary of --force"
+other = "Replace an existing regular output file"
+
+["gifski.error.invalid"]
+description = "A wrong argument or flag. Detail says what is wrong"
+other = "gifski cannot use this call: {{.Detail}}"
+
+["gifski.hint.range"]
+description = "A number is out of its range"
+other = "Give the flag a number in that range, and a whole number except for --fps and --fast-forward"
+
+["gifski.hint.color"]
+description = "A color is wrong"
+other = "Write the color as 6 hexadecimal digits, such as ff8800"
+
+["gifski.hint.speed"]
+description = "Two flags conflict"
+other = "Keep --fast or --extra, and drop the other"
+
+["gifski.hint.y4m"]
+description = "The color space does not apply"
+other = "Drop --y4m-color-override"
+
+["gifski.hint.input"]
+description = "The input cannot be opened"
+other = "Check the path, and choose one regular file"
+
+["gifski.hint.images"]
+description = "Too few images"
+other = "Give 2 PNG images or more, or use ncly gifski convert for a video"
+
+["gifski.hint.extension"]
+description = "The output has another extension"
+other = "End the output path in .gif"
+
+["gifski.hint.output"]
+description = "The output cannot be used"
+other = "Choose a .gif path in an existing folder, which is not an input, a folder, or a link"
+
+["gifski.error.image"]
+description = "An image is no complete PNG"
+other = "The file is damaged or is not a PNG image: {{.Path}}"
+
+["gifski.hint.image"]
+description = "Provide PNG images"
+other = "Choose complete PNG files, or convert the image to PNG first"
+
+["gifski.error.animated"]
+description = "An image is itself animated"
+other = "The PNG is animated, and gifski would keep only its first frame: {{.Path}}"
+
+["gifski.hint.animated"]
+description = "Provide still images"
+other = "Save each frame of the animation as its own PNG image first"
+
+["gifski.error.size"]
+description = "An image differs in size from the first"
+other = "The image does not have the size of the first image: {{.Path}}"
+
+["gifski.hint.size"]
+description = "Give the images one size"
+other = "Resize or crop the images to one width and height first"
+
+["gifski.error.video"]
+description = "The video is damaged or unsuitable"
+other = "The file is damaged, or gifski cannot read it as a video: {{.Path}}"
+
+["gifski.hint.video"]
+description = "Provide another video"
+other = "Choose a complete video, or convert it to MP4 first. For PNG images, use ncly gifski animate"
+
+["gifski.error.conflict"]
+description = "Output changed during the run"
+other = "The output changed while gifski ran: {{.Path}}"
+
+["gifski.hint.conflict"]
+description = "Inspect the output or choose another"
+other = "Inspect the file at the output path, or choose another output path"
+
+["gifski.error.runtime"]
+description = "gifski failed without a known cause"
+other = "gifski could not make the GIF"
+
+["gifski.hint.runtime"]
+description = "Inspect the input, the folder, and the build"
+other = "Check that the input opens in another program, that the output folder is writable, and that this gifski supports video"
+
+["gifski.text.done"]
+description = "Result line. Total is the number of frames"
+one = "Wrote {{.Output}}: {{.Width}} x {{.Height}}, {{.Total}} frame, {{.Seconds}} s, {{.Size}}"
+other = "Wrote {{.Output}}: {{.Width}} x {{.Height}}, {{.Total}} frames, {{.Seconds}} s, {{.Size}}"
+
+["gifski.text.plan"]
+description = "Result line. Total is the number of frames"
+one = "Would write {{.Output}}: {{.Width}} x {{.Height}}, {{.Total}} frame, {{.Seconds}} s, {{.Size}}"
+other = "Would write {{.Output}}: {{.Width}} x {{.Height}}, {{.Total}} frames, {{.Seconds}} s, {{.Size}}"

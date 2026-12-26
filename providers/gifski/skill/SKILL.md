@@ -1,0 +1,19 @@
+---
+name: gifski
+description: Make an animated GIF of high quality from a local video, a screen recording, or numbered PNG images, and control its size, speed, repeats, and file size.
+---
+
+# gifski
+
+gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 or newer of `gifski` is required.
+
+- Use `ncly gifski convert` to turn a video or a screen recording into a GIF
+- Use `ncly gifski animate` to turn 2 PNG images or more into a GIF. The images need one size. They are sorted by name unless you ask to keep your order
+- A GIF is large. To get a smaller file, reduce the width first, then the frame rate, then the quality
+- Run `--dry-run` first. It makes the same GIF in a temporary folder, so `expected_bytes` lets you compare settings. It takes as long as the real run
+- A GIF never shows more than 50 frames per second, so a higher rate is refused
+- gifski never enlarges a frame, and it joins equal frames. So `frames` can be lower than the number of images, while `duration_ms` stays right
+- `fixed_color_used` is false when no palette holds the color that you asked for
+- For a GIF from a part of a video, trim the video first with another tool, such as `ncly ffmpeg`
+- `GIFSKI_VIDEO_INVALID` means that a part of the video is lost, or that gifski cannot read it. Some damage leaves no trace, so look at the GIF of an incomplete download
+- The input never changes. An existing output needs `--force`

@@ -336,8 +336,10 @@ command = "sudo pacman -S gifsicle"
 [tool.gifski]
 kind = "cli"
 collections = ["image"]
-evidence = "brew 3,080"
-status = "candidate"
+evidence = "brew 3,080; provider: `ncly gifski`"
+status = "distilled"
+provider = "gifski"
+access = "open"
 
 [tool.gifski.install.macos]
 with = "brew"

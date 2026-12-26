@@ -1,0 +1,52 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "d1c124c326591e57607c2f57b162b5c03818656b71bb44965fd9f2738b3e5285"
+
+[[jobs]]
+id = "animate"
+source = "gifski"
+flags = ["file", "file"]
+class = "command"
+wave = 1
+command = "gifski animate"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "convert"
+source = "gifski"
+flags = ["file"]
+class = "command"
+wave = 1
+command = "gifski convert"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "output-stream"
+source = "gifski"
+flags = ["--output", "-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "input-stream"
+source = "gifski"
+flags = ["-o", "anim.gif", "-"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "gifski"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gifski"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

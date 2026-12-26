@@ -1,0 +1,183 @@
+# Intake record for gifski 1.34.0.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: one executable, gifski, without subcommands. It is local, free, and needs no account or key. Its version probe is --version."
+source = "sources/gifski-version.txt and sources/gifski-help.txt"
+revision = "1.34.0"
+read = "the version line and the usage"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the input selects the job. Two or more PNG images become the frames of a GIF, and one video becomes a GIF. Help and version are upkeep."
+source = "sources/gifski-help.txt and sources/gifski-readme.md"
+revision = "1.34.0"
+read = "the arguments, and the sections From ffmpeg video and From PNG frames"
+
+[[facts]]
+kind = "sourced"
+statement = "Duplicate calls: - as the output or as the input moves the same bytes through a pipe. A file gives the same GIF."
+source = "sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Streams"
+
+[[facts]]
+kind = "sourced"
+statement = "Order: gifski sorts the images by name, with numbers in number order, unless --no-sort is given."
+source = "sources/gifski-help.txt and sources/gifski-images.txt"
+revision = "1.34.0"
+read = "--no-sort, and the first three calls of the section Frames"
+
+[[facts]]
+kind = "sourced"
+statement = "Rate: gifski accepts at most 100 fps, and also nan. No frame of a GIF lasts less than 2 hundredths of a second, so images at more than 50 fps play too slowly. The provider refuses more than 50 fps."
+source = "sources/gifski-images.txt and sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Rates, and the call with -r100"
+
+[[facts]]
+kind = "sourced"
+statement = "Longest frame: one frame lasts at most 300 seconds, and gifski cuts the rest with exit 0."
+source = "sources/gifski-images.txt"
+revision = "1.34.0"
+read = "the last call of the section Rates"
+
+[[facts]]
+kind = "sourced"
+statement = "Merged frames: gifski joins equal frames, so a GIF can hold fewer frames than the input. The duration stays."
+source = "sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Video"
+
+[[facts]]
+kind = "sourced"
+statement = "Size: gifski never enlarges an image. A width or a height alone keeps the proportions, and both stretch the image."
+source = "sources/gifski-images.txt"
+revision = "1.34.0"
+read = "the section Settings"
+
+[[facts]]
+kind = "sourced"
+statement = "Repeat: -1 plays once, 0 plays forever, and a number from 1 to 32767 is stored as it is. A number below -1 gives a wrong large number."
+source = "sources/gifski-images.txt"
+revision = "1.34.0"
+read = "the section Settings"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounce: gifski plays the images forwards then backwards, so n images give 2n-1 frames. For a video it only warns and ignores the flag, so convert does not have it."
+source = "sources/gifski-images.txt and sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Frames, and the calls with --bounce v.y4m"
+
+[[facts]]
+kind = "sourced"
+statement = "Colors: a fixed color and a matte have 6 hexadecimal digits. --fast and --extra exclude each other."
+source = "sources/gifski-help.txt"
+revision = "1.34.0"
+read = "--fixed-color, --matte, --fast, and --extra"
+
+[[facts]]
+kind = "sourced"
+statement = "Color space: --y4m-color-override changes the colors of a Y4M video only, and has no effect on another video."
+source = "sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Color space of a Y4M video, and the call with v.mp4"
+
+[[facts]]
+kind = "sourced"
+statement = "Fast-forward: the value is over 0 and at most 1000."
+source = "sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the calls with --fast-forward"
+
+[[facts]]
+kind = "sourced"
+statement = "Damaged images: gifski names the file after 'error: Can't load', with exit 1. Images of different sizes give 'error: Frame 2 has wrong size'."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the section Damaged and unsuitable input"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: an animated PNG loses each frame but the first, with exit 0. The provider refuses an image with an acTL chunk."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the call with moving.png"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a truncated Y4M video loses its end with exit 0, and Cmono makes gifski crash. The provider counts the bytes of each frame first, and accepts the 8-bit formats 420, 422, and 444."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the calls with cut.y4m, mono.y4m, and deep.y4m"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a truncated or damaged video can give a partial GIF with exit 0, while FFmpeg reports the damage on stderr. The provider refuses such a result."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the section Damaged video that a decoder of FFmpeg reads in part"
+
+[[facts]]
+kind = "sourced"
+statement = "Limit: FFmpeg reports nothing for some damage, such as an MPEG-TS file that stops early, so the provider cannot refuse it."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the calls with short.ts, hurt.ts, and hurt.webm"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a write to a full disk exits 0, and a failed run leaves an empty or partial file. The provider decodes each staged GIF to its end before publication."
+source = "sources/gifski-damage.txt and sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section Full disk, and the results of failed calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: gifski prints only progress for a person. The provider reads the size, the frames, the duration, and the repeat from the GIF."
+source = "sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the call without -q"
+
+[[facts]]
+kind = "sourced"
+statement = "A playlist cannot start a download: FFmpeg opens only the protocols file, crypto, and data from a local file."
+source = "sources/gifski-damage.txt"
+revision = "1.34.0"
+read = "the call with p.m3u8"
+
+[[facts]]
+kind = "sourced"
+statement = "Video support is optional when gifski is built. The Arch package has it."
+source = "sources/gifski-readme.md and sources/gifski-video.txt"
+revision = "1.34.0"
+read = "the section With built-in video support, and the section Video"
+
+[[facts]]
+kind = "inference"
+statement = "A gifski without video support reads a Y4M video and refuses each other video. No such build was at hand, so its message has no row in the error map and gives RUNTIME. The Homebrew build was not tried."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --quiet selects messages, and --output is the output argument. No gap of prompt, self-update, create-repeats, no-finish-check, late-job, rate-limit, out-of-credit, or partial-batch applies to one local conversion."
+
+[[experiments]]
+command = "gifski -q -o d.gif moving.png moving.png"
+result = "exit 0; a GIF with 1 frame, although the images hold 3 each"
+
+[[experiments]]
+command = "gifski -q -o d.gif cut.y4m"
+result = "exit 0; 50 hundredths of a second in place of 60"
+
+[[experiments]]
+command = "gifski -q -o z.gif short.mkv"
+result = "exit 0; 'File ended prematurely' on stderr, and 10 hundredths of a second in place of 100"
+
+[[experiments]]
+command = "gifski -q -o c.gif -r 100 f1.png f2.png f3.png"
+result = "exit 0; 6 hundredths of a second in place of 3"
+
+[[experiments]]
+command = "gifski -q -o /dev/full f1.png f2.png"
+result = "exit 0, although nothing was written"
