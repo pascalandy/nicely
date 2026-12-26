@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli inbox"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:11"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli today"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:26"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli upcoming"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:41"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli anytime"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:56"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli completed"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:71"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli someday"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:86"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli canceled"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:101"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli trash"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:116"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli todos"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:131"
 owner = "codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli all"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:146"
 owner = "codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli areas"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:161"
 owner = "codex"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli projects"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:176"
 owner = "codex"
 
 [[jobs]]
@@ -130,7 +154,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli logbook"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:191"
 owner = "codex"
 
 [[jobs]]
@@ -140,7 +166,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli logtoday"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:206"
 owner = "codex"
 
 [[jobs]]
@@ -150,7 +178,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli createdtoday"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:221"
 owner = "codex"
 
 [[jobs]]
@@ -160,7 +190,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli tags"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:236"
 owner = "codex"
 
 [[jobs]]
@@ -170,7 +202,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli deadlines"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:251"
 owner = "codex"
 
 [[jobs]]
@@ -180,7 +214,9 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli search"
-status = "implemented"
+status = "tested"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:266"
 owner = "codex"
 
 [[jobs]]
