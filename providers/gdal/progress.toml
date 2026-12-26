@@ -10,8 +10,10 @@ flags = ["--drivers"]
 class = "command"
 wave = 1
 command = "gdal drivers"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:97"
 
 [[jobs]]
 id = "dataset-check"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal dataset check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:117"
 
 [[jobs]]
 id = "dataset-identify"
@@ -30,8 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal dataset identify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:152"
 
 [[jobs]]
 id = "dataset-copy"
@@ -40,8 +46,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal dataset copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:191"
 
 [[jobs]]
 id = "dataset-rename"
@@ -50,8 +58,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal dataset rename"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:279"
 
 [[jobs]]
 id = "driver-gpkg-repack"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal driver gpkg repack"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:379"
 
 [[jobs]]
 id = "driver-gti-create"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal driver gti create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:490"
 
 [[jobs]]
 id = "driver-openfilegdb-repack"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal driver openfilegdb repack"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:692"
 
 [[jobs]]
 id = "driver-rpftoc-create"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal driver rpftoc create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:818"
 
 [[jobs]]
 id = "mdim-info"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal mdim info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:929"
 
 [[jobs]]
 id = "mdim-convert"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal mdim convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:986"
 
 [[jobs]]
 id = "mdim-mosaic"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal mdim mosaic"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:1286"
 
 [[jobs]]
 id = "pipeline"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal pipeline"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:1410"
 
 [[jobs]]
 id = "raster-as-features"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster as-features"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:1562"
 
 [[jobs]]
 id = "raster-aspect"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster aspect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:1841"
 
 [[jobs]]
 id = "raster-blend"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster blend"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:2191"
 
 [[jobs]]
 id = "raster-calc"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster calc"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:2455"
 
 [[jobs]]
 id = "raster-clean-collar"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster clean-collar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:2826"
 
 [[jobs]]
 id = "raster-clip"
@@ -190,8 +226,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster clip"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:3170"
 
 [[jobs]]
 id = "raster-color-map"
@@ -200,8 +238,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster color-map"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:3579"
 
 [[jobs]]
 id = "raster-compare"
@@ -210,8 +250,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster compare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:3890"
 
 [[jobs]]
 id = "raster-contour"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster contour"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:4047"
 
 [[jobs]]
 id = "raster-convert"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:4639"
 
 [[jobs]]
 id = "raster-create"
@@ -240,8 +286,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:4890"
 
 [[jobs]]
 id = "raster-edit"
@@ -250,8 +298,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster edit"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:5377"
 
 [[jobs]]
 id = "raster-fill-nodata"
@@ -260,8 +310,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster fill-nodata"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:5935"
 
 [[jobs]]
 id = "raster-footprint"
@@ -270,8 +322,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster footprint"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:6241"
 
 [[jobs]]
 id = "raster-hillshade"
@@ -280,8 +334,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster hillshade"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:6724"
 
 [[jobs]]
 id = "raster-index"
@@ -290,8 +346,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster index"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:7268"
 
 [[jobs]]
 id = "raster-info"
@@ -300,8 +358,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:7465"
 
 [[jobs]]
 id = "raster-mosaic"
@@ -310,8 +370,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster mosaic"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:7521"
 
 [[jobs]]
 id = "raster-neighbors"
@@ -320,8 +382,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster neighbors"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:8023"
 
 [[jobs]]
 id = "raster-nodata-to-alpha"
@@ -330,8 +394,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster nodata-to-alpha"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:8438"
 
 [[jobs]]
 id = "raster-overview-add"
@@ -340,8 +406,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster overview add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:8606"
 
 [[jobs]]
 id = "raster-overview-delete"
@@ -350,8 +418,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster overview delete"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:8884"
 
 [[jobs]]
 id = "raster-overview-refresh"
@@ -360,8 +430,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster overview refresh"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:9005"
 
 [[jobs]]
 id = "raster-pansharpen"
@@ -370,8 +442,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster pansharpen"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:9177"
 
 [[jobs]]
 id = "raster-pipeline"
@@ -380,8 +454,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster pipeline"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:9489"
 
 [[jobs]]
 id = "raster-pixel-info"
@@ -390,8 +466,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster pixel-info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:9688"
 
 [[jobs]]
 id = "raster-polygonize"
@@ -400,8 +478,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster polygonize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:9843"
 
 [[jobs]]
 id = "raster-proximity"
@@ -410,8 +490,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster proximity"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:10034"
 
 [[jobs]]
 id = "raster-reclassify"
@@ -420,8 +502,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster reclassify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:10495"
 
 [[jobs]]
 id = "raster-reproject"
@@ -430,8 +514,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster reproject"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:10711"
 
 [[jobs]]
 id = "raster-resize"
@@ -440,8 +526,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster resize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:11442"
 
 [[jobs]]
 id = "raster-rgb-to-palette"
@@ -450,8 +538,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster rgb-to-palette"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:11709"
 
 [[jobs]]
 id = "raster-roughness"
@@ -460,8 +550,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster roughness"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:11962"
 
 [[jobs]]
 id = "raster-scale"
@@ -470,8 +562,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster scale"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:12173"
 
 [[jobs]]
 id = "raster-select"
@@ -480,8 +574,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster select"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:12731"
 
 [[jobs]]
 id = "raster-set-type"
@@ -490,8 +586,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster set-type"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:12946"
 
 [[jobs]]
 id = "raster-sieve"
@@ -500,8 +598,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster sieve"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:13117"
 
 [[jobs]]
 id = "raster-slope"
@@ -510,8 +610,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster slope"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:13416"
 
 [[jobs]]
 id = "raster-stack"
@@ -520,8 +622,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster stack"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:13819"
 
 [[jobs]]
 id = "raster-tile"
@@ -530,8 +634,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster tile"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:14226"
 
 [[jobs]]
 id = "raster-tpi"
@@ -540,8 +646,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster tpi"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:14449"
 
 [[jobs]]
 id = "raster-tri"
@@ -550,8 +658,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster tri"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:14660"
 
 [[jobs]]
 id = "raster-unscale"
@@ -560,8 +670,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster unscale"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:14918"
 
 [[jobs]]
 id = "raster-update"
@@ -570,8 +682,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster update"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:15083"
 
 [[jobs]]
 id = "raster-viewshed"
@@ -580,8 +694,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster viewshed"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:15300"
 
 [[jobs]]
 id = "raster-zonal-stats"
@@ -590,8 +706,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal raster zonal-stats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:15954"
 
 [[jobs]]
 id = "vector-buffer"
@@ -600,8 +718,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector buffer"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:16303"
 
 [[jobs]]
 id = "vector-check-coverage"
@@ -610,8 +730,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector check-coverage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:16681"
 
 [[jobs]]
 id = "vector-check-geometry"
@@ -620,8 +742,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector check-geometry"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:16872"
 
 [[jobs]]
 id = "vector-clean-coverage"
@@ -630,8 +754,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector clean-coverage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:17063"
 
 [[jobs]]
 id = "vector-clip"
@@ -640,8 +766,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector clip"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:17213"
 
 [[jobs]]
 id = "vector-combine"
@@ -650,8 +778,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector combine"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:17453"
 
 [[jobs]]
 id = "vector-concat"
@@ -660,8 +790,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector concat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:17603"
 
 [[jobs]]
 id = "vector-concave-hull"
@@ -670,8 +802,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector concave-hull"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:17890"
 
 [[jobs]]
 id = "vector-convert"
@@ -680,8 +814,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18046"
 
 [[jobs]]
 id = "vector-convex-hull"
@@ -690,8 +826,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector convex-hull"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18156"
 
 [[jobs]]
 id = "vector-create"
@@ -700,8 +838,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18264"
 
 [[jobs]]
 id = "vector-dissolve"
@@ -710,8 +850,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector dissolve"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18503"
 
 [[jobs]]
 id = "vector-edit"
@@ -720,8 +862,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector edit"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18611"
 
 [[jobs]]
 id = "vector-explode-collections"
@@ -730,8 +874,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector explode-collections"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18855"
 
 [[jobs]]
 id = "vector-export-schema"
@@ -740,8 +886,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector export-schema"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18963"
 
 [[jobs]]
 id = "vector-filter"
@@ -750,8 +898,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:18999"
 
 [[jobs]]
 id = "vector-grid-invdist"
@@ -760,8 +910,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:19199"
 
 [[jobs]]
 id = "vector-grid-invdistnn"
@@ -770,8 +922,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20235"
 
 [[jobs]]
 id = "vector-grid-average"
@@ -780,8 +934,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20377"
 
 [[jobs]]
 id = "vector-grid-nearest"
@@ -790,8 +946,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20513"
 
 [[jobs]]
 id = "vector-grid-linear"
@@ -800,8 +958,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20649"
 
 [[jobs]]
 id = "vector-grid-minimum"
@@ -810,8 +970,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20785"
 
 [[jobs]]
 id = "vector-grid-maximum"
@@ -820,8 +982,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:20921"
 
 [[jobs]]
 id = "vector-grid-range"
@@ -830,8 +994,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21057"
 
 [[jobs]]
 id = "vector-grid-count"
@@ -840,8 +1006,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21193"
 
 [[jobs]]
 id = "vector-grid-average-distance"
@@ -850,8 +1018,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21329"
 
 [[jobs]]
 id = "vector-grid-average-distance-points"
@@ -860,8 +1030,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector grid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21465"
 
 [[jobs]]
 id = "vector-index"
@@ -870,8 +1042,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector index"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21601"
 
 [[jobs]]
 id = "vector-info"
@@ -880,8 +1054,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:21844"
 
 [[jobs]]
 id = "vector-layer-algebra"
@@ -890,8 +1066,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector layer-algebra"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:22031"
 
 [[jobs]]
 id = "vector-make-point"
@@ -900,8 +1078,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector make-point"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:22329"
 
 [[jobs]]
 id = "vector-make-valid"
@@ -910,8 +1090,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector make-valid"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:22624"
 
 [[jobs]]
 id = "vector-partition"
@@ -920,8 +1102,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector partition"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:22774"
 
 [[jobs]]
 id = "vector-pipeline"
@@ -930,8 +1114,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector pipeline"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:22933"
 
 [[jobs]]
 id = "vector-rasterize"
@@ -940,8 +1126,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector rasterize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:23095"
 
 [[jobs]]
 id = "vector-rename-layer"
@@ -950,8 +1138,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector rename-layer"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:23835"
 
 [[jobs]]
 id = "vector-reproject"
@@ -960,8 +1150,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector reproject"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:23994"
 
 [[jobs]]
 id = "vector-segmentize"
@@ -970,8 +1162,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector segmentize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:24150"
 
 [[jobs]]
 id = "vector-select"
@@ -980,8 +1174,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector select"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:24306"
 
 [[jobs]]
 id = "vector-set-field-type"
@@ -990,8 +1186,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector set-field-type"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:24501"
 
 [[jobs]]
 id = "vector-set-geom-type"
@@ -1000,8 +1198,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector set-geom-type"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:24681"
 
 [[jobs]]
 id = "vector-simplify"
@@ -1010,8 +1210,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector simplify"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:24959"
 
 [[jobs]]
 id = "vector-simplify-coverage"
@@ -1020,8 +1222,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector simplify-coverage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25115"
 
 [[jobs]]
 id = "vector-sort"
@@ -1030,8 +1234,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector sort"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25314"
 
 [[jobs]]
 id = "vector-sql"
@@ -1040,8 +1246,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector sql"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25422"
 
 [[jobs]]
 id = "vector-swap-xy"
@@ -1050,8 +1258,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector swap-xy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25578"
 
 [[jobs]]
 id = "vector-update"
@@ -1060,8 +1270,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vector update"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25686"
 
 [[jobs]]
 id = "vsi-copy"
@@ -1070,8 +1282,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25891"
 
 [[jobs]]
 id = "vsi-list"
@@ -1080,8 +1294,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:25996"
 
 [[jobs]]
 id = "vsi-move"
@@ -1090,8 +1306,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi move"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26052"
 
 [[jobs]]
 id = "vsi-sync"
@@ -1100,8 +1318,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi sync"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26131"
 
 [[jobs]]
 id = "vsi-sozip-create"
@@ -1110,8 +1330,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi sozip create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26280"
 
 [[jobs]]
 id = "vsi-sozip-list"
@@ -1120,8 +1342,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi sozip list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26430"
 
 [[jobs]]
 id = "vsi-sozip-optimize"
@@ -1130,8 +1354,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi sozip optimize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26469"
 
 [[jobs]]
 id = "vsi-sozip-validate"
@@ -1140,8 +1366,10 @@ flags = []
 class = "command"
 wave = 1
 command = "gdal vsi sozip validate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.13.4"
+evidence = "providers/gdal/live.json:26626"
 
 [[jobs]]
 id = "driver-cog-validate"
