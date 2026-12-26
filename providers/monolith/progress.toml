@@ -10,8 +10,10 @@ flags = ["-d", "-o"]
 class = "command"
 wave = 1
 command = "monolith save"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:40"
 
 [[jobs]]
 id = "save-without-assets"
@@ -20,8 +22,10 @@ flags = ["-d", "-o", "-a", "-c", "-f", "-F", "-i", "-j", "-v"]
 class = "command"
 wave = 1
 command = "monolith save"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:588"
 
 [[jobs]]
 id = "save-isolated"
@@ -30,8 +34,10 @@ flags = ["-d", "-o", "-I"]
 class = "command"
 wave = 1
 command = "monolith save"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:937"
 
 [[jobs]]
 id = "rebase-page"
