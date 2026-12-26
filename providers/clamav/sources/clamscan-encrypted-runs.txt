@@ -1,0 +1,26 @@
+# enc.zip holds bad.txt behind a password. mix.zip holds enc.zip and bad.txt. cut.zip and cut.gz end too early. t.hdb knows bad.txt.
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary enc.zip
+enc.zip: OK
+exit 0
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary --alert-encrypted enc.zip
+enc.zip: Heuristics.Encrypted.Zip FOUND
+exit 1
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary --alert-encrypted mix.zip
+mix.zip: Test.Bad.UNOFFICIAL FOUND
+exit 1
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary --alert-encrypted --allmatch mix.zip
+mix.zip: Test.Bad.UNOFFICIAL FOUND
+mix.zip: Heuristics.Encrypted.Zip FOUND
+exit 1
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary --alert-encrypted --alert-broken --alert-broken-media --alert-exceeds-max cut.zip
+cut.zip: OK
+exit 0
+
+$ clamscan --cvdcertsdir=certs --database=t.hdb --no-summary --alert-encrypted --alert-broken --alert-broken-media --alert-exceeds-max cut.gz
+cut.gz: OK
+exit 0

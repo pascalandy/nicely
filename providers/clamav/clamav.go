@@ -45,6 +45,7 @@ var pathMessages = map[contract.Code]string{
 	client.CodePermissionDenied:    "permission_denied",
 	client.CodeNoFiles:             "no_files",
 	client.CodeScanLimit:           "scan_limit",
+	client.CodeEncrypted:           "encrypted",
 	client.CodeNotInfected:         "not_infected",
 	client.CodeOutputConflict:      "output_conflict",
 }
@@ -104,7 +105,7 @@ func answer(call provider.Call, report client.Report, err error) contract.Outcom
 	}
 	onlyInfected := call.Flags["infected"] == "true"
 	out := contract.Outcome{Warnings: warnings(call, report)}
-	infected, failed := 0, 0
+	infected, failed, matches := 0, 0, 0
 	for _, file := range report.Files {
 		shown := fields{"Path": provider.Display(file.Path), "Matches": matchText(file.Matches)}
 		item := contract.Item{Data: fields{"input": file.Path}}
@@ -117,6 +118,7 @@ func answer(call provider.Call, report client.Report, err error) contract.Outcom
 			shown["Reason"] = item.Errors[0].Message
 		case len(file.Matches) > 0:
 			infected++
+			matches += len(file.Matches)
 			line = "infected"
 			item.Data = fields{"input": file.Path, "infected": true, "matches": file.Matches}
 		default:
@@ -131,7 +133,7 @@ func answer(call provider.Call, report client.Report, err error) contract.Outcom
 	total := len(report.Files)
 	data := fields{
 		"files": total, "clean": total - infected - failed, "infected": infected, "failed": failed,
-		"skipped": report.Skipped, "listed": len(out.Results), "database_signatures": report.Signatures,
+		"skipped": report.Skipped, "listed": len(out.Results), "match_count": matches, "database_signatures": report.Signatures,
 	}
 	out.Data = data
 	provider.PrintLine(call, call.Printer.T("clamav.text.summary", fields{

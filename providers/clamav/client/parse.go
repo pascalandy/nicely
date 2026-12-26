@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 const summary = "----------- SCAN SUMMARY -----------"
@@ -25,6 +27,7 @@ func parse(text, prefix string, files []File, exit int) (Report, error) {
 	}
 	report.Signatures = signatures
 	seen := make([]string, len(files))
+	missed := make([]contract.Code, len(files))
 	found := false
 	for line := range strings.Lines(lines) {
 		rest, ok := strings.CutPrefix(strings.TrimSuffix(line, "\n"), prefix)
@@ -34,9 +37,10 @@ func parse(text, prefix string, files []File, exit int) (Report, error) {
 			continue
 		}
 		name, match := strings.CutSuffix(verdict, " FOUND")
+		code, partial := unread(name)
 		switch {
-		case match && strings.HasPrefix(name, limitPrefix):
-			seen[i], found = "limit", true
+		case match && partial:
+			missed[i], found = code, true
 		case match:
 			found = true
 			// clamscan can report one signature twice for the raw and the normalized text.
@@ -53,12 +57,12 @@ func parse(text, prefix string, files []File, exit int) (Report, error) {
 		if file.Err != nil || len(file.Matches) > 0 {
 			continue
 		}
-		switch seen[i] {
-		case "OK", "Empty file":
+		switch verdict := seen[i]; {
+		case missed[i] != "":
+			file.Err = &PathError{Code: missed[i], Path: file.Path}
+		case verdict == "OK", verdict == "Empty file":
 			continue
-		case "limit":
-			file.Err = &PathError{Code: CodeScanLimit, Path: file.Path}
-		case "Access denied":
+		case verdict == "Access denied":
 			file.Err = &PathError{Code: CodePermissionDenied, Path: file.Path}
 		default:
 			file.Err = &RuntimeError{Err: fmt.Errorf("no verdict: %q", seen[i])}

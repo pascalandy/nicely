@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -62,11 +63,14 @@ func (c Client) single(ctx context.Context, call provider.Call, o Options, work,
 
 func readMetadata(temp, path string) (Inspection, error) {
 	// clamscan names the folder of the file after its link.
-	found, err := filepath.Glob(filepath.Join(temp, "*", "metadata.json"))
-	if err != nil || len(found) != 1 {
-		return Inspection{}, fmt.Errorf("%d metadata files", len(found))
+	entries, err := os.ReadDir(temp)
+	if err != nil {
+		return Inspection{}, err
 	}
-	file, err := os.Open(found[0])
+	if entries = slices.DeleteFunc(entries, func(e os.DirEntry) bool { return !e.IsDir() }); len(entries) != 1 {
+		return Inspection{}, fmt.Errorf("%d metadata folders", len(entries))
+	}
+	file, err := os.Open(filepath.Join(temp, entries[0].Name(), "metadata.json"))
 	if err != nil {
 		return Inspection{}, err
 	}

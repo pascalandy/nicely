@@ -94,10 +94,10 @@ read = "the strings of libclamav.so"
 
 [[facts]]
 kind = "sourced"
-statement = "Limit: an encrypted or damaged archive reads OK, because clamscan cannot open its content. The skill says so."
-source = "sources/clamscan-experiments.txt"
+statement = "Gap exit-lies: an encrypted archive reads OK. With --alert-encrypted it reads Heuristics.Encrypted instead. The client always passes that flag, and reports such a file as not scanned. A damaged or cut archive also reads OK, and neither an option nor the metadata tells it. The skill says so."
+source = "sources/clamscan-experiments.txt and sources/clamscan-encrypted-runs.txt"
 revision = "1.5.5"
-read = "the runs on enc.zip and cut.zip"
+read = "the runs on enc.zip, mix.zip, and cut.zip"
 
 [[facts]]
 kind = "sourced"
@@ -108,7 +108,7 @@ read = "the option list and EXAMPLES"
 
 [[facts]]
 kind = "sourced"
-statement = "Bounded scope: these flags stay unexposed at their defaults. They are the switches of the detection engine (--scan-*, --alert-* except --alert-exceeds-max, --detect-*, --heuristic-*, --phishing-*, --bytecode*, --normalize, --nocerts, --official-db-only, --fips-limits, --fail-if-cvd-older-than), the other limits (--max-*, --pcre-*), the name filters and link rules (--include*, --exclude*, --cross-fs, --follow-*), the hash and type hints, --json-store-*, and the output and diagnostic switches (--verbose, --debug, --quiet, --bell, --statistics, --dumpcerts, --log-hash, --log-file-type, --disable-cache, --force-to-disk)."
+statement = "Bounded scope: these flags stay unexposed at their defaults. They are the switches of the detection engine (--scan-*, --alert-* except --alert-exceeds-max and --alert-encrypted, --detect-*, --heuristic-*, --phishing-*, --bytecode*, --normalize, --nocerts, --official-db-only, --fips-limits, --fail-if-cvd-older-than), the other limits (--max-*, --pcre-*), the name filters and link rules (--include*, --exclude*, --cross-fs, --follow-*), the hash and type hints, --json-store-*, and the output and diagnostic switches (--verbose, --debug, --quiet, --bell, --statistics, --dumpcerts, --log-hash, --log-file-type, --disable-cache, --force-to-disk)."
 source = "sources/clamscan-help.txt"
 revision = "1.5.5"
 read = "the full --help output"

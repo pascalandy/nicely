@@ -16,11 +16,11 @@ const (
 	CodePermissionDenied     contract.Code = "CLAMAV_PERMISSION_DENIED"
 	CodeNoFiles              contract.Code = "CLAMAV_NO_FILES"
 	CodeScanLimit            contract.Code = "CLAMAV_SCAN_LIMIT"
+	CodeEncrypted            contract.Code = "CLAMAV_ENCRYPTED"
 	CodeNotInfected          contract.Code = "CLAMAV_NOT_INFECTED"
 	CodeOutputConflict       contract.Code = "CLAMAV_OUTPUT_CONFLICT"
 	WarningDatabaseOld       contract.Code = "CLAMAV_DATABASE_OLD"
 	databaseOld                            = "the virus database is older than 7 days"
-	limitPrefix                            = "Heuristics.Limits.Exceeded"
 	maxFileBytes             int64         = 2147483647
 	scanSizeFactor                         = 4
 	outputLimit, metadataCap               = 64_000_000, 32_000_000
@@ -55,6 +55,24 @@ type RuntimeError struct{ Err error }
 func (e *RuntimeError) Error() string { return "clamscan failed: " + e.Err.Error() }
 
 func (e *RuntimeError) Unwrap() error { return e.Err }
+
+// notScanned maps the alerts that mean that clamscan did not read a file in full. They are no malware.
+var notScanned = []struct {
+	prefix string
+	code   contract.Code
+}{
+	{"Heuristics.Limits.Exceeded", CodeScanLimit},
+	{"Heuristics.Encrypted", CodeEncrypted},
+}
+
+func unread(alert string) (contract.Code, bool) {
+	for _, rule := range notScanned {
+		if strings.HasPrefix(alert, rule.prefix) {
+			return rule.code, true
+		}
+	}
+	return "", false
+}
 
 // stderrRules maps the messages that sources/clamscan-database-experiments.txt records, in order.
 // Each message means that the database did not load in full. installed is the code

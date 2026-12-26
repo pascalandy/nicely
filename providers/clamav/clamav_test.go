@@ -90,7 +90,7 @@ func TestProviderCheck(t *testing.T) {
 func TestScanAccountsForEachFile(t *testing.T) {
 	dir := t.TempDir()
 	t.Chdir(dir)
-	for _, name := range []string{"-a: OK", "b", "c", "d", "tree/e", "tree/sub/f"} {
+	for _, name := range []string{"-a: OK", "b", "c", "d", "tree/e", "tree/sub/f", "x.zip", "y.zip"} {
 		write(t, name, name)
 	}
 	if err := os.Symlink("../b", "tree/link"); err != nil {
@@ -101,12 +101,14 @@ func TestScanAccountsForEachFile(t *testing.T) {
 1) echo "$f: Access denied" ;;
 2) echo "$f: Heuristics.Limits.Exceeded.MaxFileSize FOUND"; echo "$f: Virus(es) detected ERROR" ;;
 4) echo "$f: OK" ;;
+5) echo "$f: Heuristics.Encrypted.Zip FOUND" ;;
+6) echo "$f: Heuristics.Encrypted.Zip FOUND"; echo "$f: Test.Body FOUND" ;;
 esac; n=$((n+1)); done < "$list"; echo '***  The virus database is older than 7 days!  ***' >&2; total 5; exit 1`)
-	out := run(t, "clamav scan", nil, "-a: OK", "b", "c", "d", "tree")
+	out := run(t, "clamav scan", nil, "-a: OK", "b", "c", "d", "tree", "x.zip", "y.zip")
 	if v := registry(t).Decide(out); v.Lead != contract.Runtime || v.Exit != contract.ExitRuntime {
 		t.Fatalf("got %+v", v)
 	}
-	codes := []contract.Code{"", client.CodePermissionDenied, client.CodeScanLimit, contract.Runtime, ""}
+	codes := []contract.Code{"", client.CodePermissionDenied, client.CodeScanLimit, contract.Runtime, "", client.CodeEncrypted, ""}
 	for i, item := range out.Results {
 		got := contract.Code("")
 		if len(item.Errors) > 0 {
@@ -117,7 +119,7 @@ esac; n=$((n+1)); done < "$list"; echo '***  The virus database is older than 7 
 		}
 	}
 	data := out.Data.(fields)
-	for key, want := range map[string]int{"files": 5, "infected": 1, "clean": 1, "failed": 3, "skipped": 2, "listed": 5} {
+	for key, want := range map[string]int{"files": 7, "infected": 2, "clean": 1, "failed": 4, "skipped": 2, "listed": 7, "match_count": 3} {
 		if data[key] != want {
 			t.Errorf("%s: got %v, want %d", key, data[key], want)
 		}
@@ -130,6 +132,17 @@ esac; n=$((n+1)); done < "$list"; echo '***  The virus database is older than 7 
 	}
 	if out := run(t, "clamav scan", map[string]string{"infected": "true"}, "-a: OK", "tree"); len(out.Results) != 2 {
 		t.Errorf("--infected lists %d results", len(out.Results))
+	}
+}
+
+// TestAllMatches finds a second signature only when the call passes the flag on.
+func TestAllMatches(t *testing.T) {
+	bad := write(t, filepath.Join(t.TempDir(), "bad.txt"), "bad")
+	fake(t, `case "$*" in *--allmatch*) say 'Test.Body FOUND' ;; esac; `+infected)
+	for flag, want := range map[string]int{"true": 2, "false": 1} {
+		if data, ok := run(t, "clamav scan", map[string]string{"all-matches": flag}, bad).Data.(fields); !ok || data["match_count"] != want {
+			t.Errorf("%s: %+v", flag, data)
+		}
 	}
 }
 
@@ -152,6 +165,11 @@ func TestCertificates(t *testing.T) {
 
 func TestInspect(t *testing.T) {
 	bad := write(t, filepath.Join(t.TempDir(), "bad.zip"), "bad")
+	temp := filepath.Join(t.TempDir(), "odd[1]*")
+	if err := os.Mkdir(temp, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TMPDIR", temp)
 	hash := strings.Repeat("a", 64)
 	fake(t, `/bin/mkdir "$temp/a"; echo '{"FileName":"0","FilePath":"/x","FileSize":3,"FileType":"CL_TYPE_ZIP","sha2-256":"`+hash+
 		`","ContainedObjects":[{"FilePath":"/y","ContainedObjects":[{"FileName":"in"}]}]}' > "$temp/a/metadata.json"; `+infected)

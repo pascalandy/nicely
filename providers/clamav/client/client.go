@@ -115,8 +115,8 @@ func (c Client) prepare(ctx context.Context, call provider.Call, o Options) ([]s
 	if _, problem := wrap.Check(ctx, call, c.program("", nil)); problem != nil {
 		return nil, &WrapOutcomeError{Outcome: *problem}
 	}
-	// Without --alert-exceeds-max, a file over a limit reads OK although clamscan did not scan it.
-	args := []string{"--alert-exceeds-max"}
+	// Without these flags, a file over a limit and an encrypted file read OK although clamscan did not scan them.
+	args := []string{"--alert-exceeds-max", "--alert-encrypted"}
 	if o.MaxBytes != "" {
 		limit, err := strconv.ParseInt(o.MaxBytes, 10, 64)
 		if err != nil || limit < 1 || limit > maxFileBytes {

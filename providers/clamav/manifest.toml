@@ -36,6 +36,10 @@ code = "CLAMAV_SCAN_LIMIT"
 exit = 2
 
 [[errors]]
+code = "CLAMAV_ENCRYPTED"
+exit = 2
+
+[[errors]]
 code = "CLAMAV_NOT_INFECTED"
 exit = 2
 commands = ["clamav copy"]
@@ -80,12 +84,13 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["files", "clean", "infected", "failed", "skipped", "listed", "database_signatures"]
+required = ["files", "clean", "infected", "failed", "skipped", "listed", "match_count", "database_signatures"]
 
 [commands.result.schema.properties]
 files = { type = "integer", minimum = 0 }
 clean = { type = "integer", minimum = 0 }
 infected = { type = "integer", minimum = 0 }
+match_count = { type = "integer", minimum = 0 }
 failed = { type = "integer", minimum = 0 }
 skipped = { type = "integer", minimum = 0 }
 listed = { type = "integer", minimum = 0 }
@@ -118,12 +123,13 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["files", "clean", "infected", "failed", "skipped", "listed", "database_signatures"]
+required = ["files", "clean", "infected", "failed", "skipped", "listed", "match_count", "database_signatures"]
 
 [commands.result.schema.properties]
 files = { type = "integer", minimum = 0 }
 clean = { type = "integer", minimum = 0 }
 infected = { type = "integer", minimum = 0 }
+match_count = { type = "integer", minimum = 0 }
 failed = { type = "integer", minimum = 0 }
 skipped = { type = "integer", minimum = 0 }
 listed = { type = "integer", minimum = 0 }

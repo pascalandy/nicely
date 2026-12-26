@@ -140,6 +140,14 @@ other = "No file to scan in {{.Path}}."
 description = "Hint when nothing is left to scan"
 other = "Pass a folder or a list with files. Add --recursive for the files of subfolders. Pass a symbolic link by its own path."
 
+["clamav.error.encrypted"]
+description = "Error for a file with encrypted content"
+other = "{{.Path}} is encrypted, or holds an encrypted file, and was not scanned in full."
+
+["clamav.hint.encrypted"]
+description = "Hint for a file with encrypted content"
+other = "Decrypt it into a private folder, and scan the result. Do not open it before that."
+
 ["clamav.error.scan_limit"]
 description = "Error for a file over a limit of the scan"
 other = "{{.Path}} is over a limit of size, time, or depth, and was not scanned in full."

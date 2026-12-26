@@ -14,7 +14,8 @@
     "list.txt": "YmFkLnR4dApvay50eHQK",
     "folders.txt": "dHJlZQo=",
     "missing.txt": "YmFkLnR4dAphYnNlbnQudHh0Cg==",
-    "kept.bin": "ZXhpc3Rpbmcgb3V0cHV0Cg=="
+    "kept.bin": "ZXhpc3Rpbmcgb3V0cHV0Cg==",
+    "locked.zip": "UEsDBBQAAQAAAAAAIQC5mkeSIwAAABcAAAAHAAAAYmFkLnR4dEmw0jTgJu7C3uRNKTkCPhhBSjUoFv7m4v6KHdq6ednCfYPPUEsBAhQAFAABAAAAAAAhALmaR5IjAAAAFwAAAAcAAAAAAAAAAAAAAAAAAAAAAGJhZC50eHRQSwUGAAAAAAEAAQA1AAAASAAAAAAA"
   },
   "Limits": {
     "AssertionSeconds": 60,
@@ -69,6 +70,21 @@
         },
         {
           "Job": "scan",
+          "ID": "scan-encrypted",
+          "Args": [
+            "scan",
+            "locked.zip",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME"
+          }
+        },
+        {
+          "Job": "scan",
           "ID": "scan-folder",
           "Args": [
             "scan",
@@ -106,6 +122,24 @@
               "failed": 0,
               "listed": 1,
               "database_signatures": 2
+            }
+          }
+        },
+        {
+          "Job": "scan",
+          "ID": "scan-first-match",
+          "Args": [
+            "scan",
+            "sample.zip",
+            "--database",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "infected": 1,
+              "match_count": 1
             }
           }
         },
@@ -268,7 +302,8 @@
               "clean": 0,
               "failed": 0,
               "listed": 1,
-              "database_signatures": 2
+              "database_signatures": 2,
+              "match_count": 2
             }
           }
         },
@@ -421,6 +456,21 @@
               "contained_files": 0,
               "bytes": 12
             }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect-encrypted",
+          "Args": [
+            "inspect",
+            "locked.zip",
+            "--database",
+            "alpha.hsb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CLAMAV_ENCRYPTED"
           }
         },
         {
