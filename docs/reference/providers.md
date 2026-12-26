@@ -9,7 +9,7 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all fifty-one external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all fifty-two external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
@@ -29,5 +29,6 @@ Each other provider has its row on the page of its theme:
 - [Archive](providers/archives.md)
 - [File and disk](providers/files.md)
 - [Password, encryption, and privacy](providers/security.md)
+- [Task and calendar](providers/tasks.md)
 
 [Inspect providers](providers/inspect.md) holds the live commands, the check of the offline records, and the providers outside this repository.

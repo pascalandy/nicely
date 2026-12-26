@@ -14,7 +14,7 @@ brew install pascalandy/tap/ncly
 
 On Linux, install the release archive from the [releases page](https://github.com/pascalandy/nicely/releases).
 Releases ship `ncly` and its bundled `skill` provider.
-From a checkout, `just install` builds `ncly` and all fifty-one external first-party providers.
+From a checkout, `just install` builds `ncly` and all fifty-two external first-party providers.
 See [Install Nicely](docs/how-to/installation.md) for Linux steps, shell completion, and standalone providers.
 
 ## Set up your agent
@@ -63,9 +63,10 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled archive providers in `providers/`: `gzip`, `ouch`, `sevenzip`, `tar`, `xz`, and `zstd`
 - Distilled file and disk providers in `providers/`: `ddrescue`, `duf`, `dust`, `fd`, `ncdu`, and `testdisk`
 - Distilled password, encryption, and privacy provider in `providers/`: `oathtool`
+- Distilled task and calendar provider in `providers/`: `taskwarrior`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
-The forty-nine distilled CLI providers build with `just install` and pass offline Go tests.
+The fifty distilled CLI providers build with `just install` and pass offline Go tests.
 Their live verification uses the distillation records introduced in [W27B](plan/waves/W27B-provider-distillation.md).
 See [First-party providers](docs/reference/providers.md) for prerequisites, keys, and verification details.
 
@@ -89,7 +90,7 @@ Start with the [documentation map](docs/INDEX.md) or jump straight to a guide:
 - [Install Nicely](docs/how-to/installation.md): Homebrew, Linux archives, completions, and checkout builds
 - [Manage keys and grants](docs/how-to/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/reference/commands.md): core commands, global flags, bundled skills, and cancellation
-- [First-party providers](docs/reference/providers.md): all fifty-two in-repo providers and live discovery commands
+- [First-party providers](docs/reference/providers.md): all fifty-three in-repo providers and live discovery commands
 - [How Nicely works](docs/explanation/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/how-to/official-provider.md): propose or distill a new CLI or HTTP API provider
 
