@@ -33,11 +33,17 @@ func TestBrokenScript(t *testing.T) {
 		"other name": {`a="</scripts>"`, `<script>a="</scripts>"</script>`, false},
 		"in comment": {"<!-- <script> </script> -->\nb='</script>'", "<script><!-- <script> </script> -->\nb='</script>'</script>", true},
 		"open":       {"a()<!-- <script>", "<script>a()<!-- <script></script></head><body></body></html>", true},
-		"no end":     {"var a=1", "<script>var a=1</script>", false},
-		"image":      {"data </script> data", `<img src="data:,x"><script>var a=1</script>`, false},
-		"frame":      {"<p>a</p><script>b()</script>", `<iframe src="data:text/html,<p>a</p><script>b()</script>"></iframe>`, false},
-		"in a frame": {"c('</script>')", `<iframe srcdoc="<script>c('</script>')</script>"></iframe>`, true},
-		"accent":     {"d('\xe9 </script>')", "<script>d('\u00e9 </script>')</script>", true},
+		"open, then a comment": {
+			"a('<!-- <script>')", "<html><head><script>a('<!-- <script>')</script></head><body><!-- b --><script>c()</script></body></html>", true,
+		},
+		"open, then an end": {"a('<!-- <script>')\n", "<script>a('<!-- <script>')\n</script><script>b('-->')</script>", true},
+		"open in a frame":   {"a('<!-- <script>')", `<iframe srcdoc="<script>a('<!-- <script>')</script><p>b</p>"></iframe></html>`, true},
+		"safe, then a cut":  {"a('<!--')", "<html><head><script>a('<!--')</script></head><body><p>b", false},
+		"no end":            {"var a=1", "<script>var a=1</script>", false},
+		"image":             {"data </script> data", `<img src="data:,x"><script>var a=1</script>`, false},
+		"frame":             {"<p>a</p><script>b()</script>", `<iframe src="data:text/html,<p>a</p><script>b()</script>"></iframe>`, false},
+		"in a frame":        {"c('</script>')", `<iframe srcdoc="<script>c('</script>')</script>"></iframe>`, true},
+		"accent":            {"d('\xe9 </script>')", "<script>d('\u00e9 </script>')</script>", true},
 	} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, []byte(tc.file), 0o600); err != nil {

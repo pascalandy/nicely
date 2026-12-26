@@ -33,10 +33,10 @@ func (c Contents) brokenScript(files map[string]bool) error {
 		if err != nil {
 			return err
 		}
-		// After <!-- <script>, the end that monolith writes does not count, and the script takes the rest of the page.
-		if !c.closed && bytes.Contains(text, []byte("<!--")) {
+		// After <!-- <script>, the end that monolith writes does not count. The script then goes on after this end.
+		if bytes.Contains(text, []byte("<!--")) {
 			for script := range c.inline {
-				if strings.HasPrefix(script, plain(text)) {
+				if rest, long := strings.CutPrefix(script, plain(text)); long && strings.HasPrefix(strings.TrimSpace(rest), "</script>") {
 					return &PageError{path, "script"}
 				}
 			}
