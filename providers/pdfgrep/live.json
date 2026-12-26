@@ -94,13 +94,29 @@
           "ID": "search-regexp",
           "Args": [
             "search",
-            "a.c",
+            "gam+a|fi.e",
             "two.pdf",
             "--json"
           ],
           "Expected": {
             "Fields": {
               "count": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-line-break",
+          "Args": [
+            "search",
+            "one.beta",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "first_page": 1
             }
           }
         },

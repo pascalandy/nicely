@@ -37,7 +37,7 @@ read = "the parts files and folders"
 
 [[facts]]
 kind = "sourced"
-statement = "Patterns: a wrong pattern exits 2 with one message of the C library, or with Error compiling PCRE pattern. An empty pattern, or a blank line in a pattern file, matches everywhere. A CRLF line end becomes part of a pattern. -i with -F does not fold an accented letter, and -i with -P does, so the provider quotes such a text and passes -P. ^ and $ match only at the ends of a page."
+statement = "Patterns: a wrong pattern exits 2 with one message of the C library, or with Error compiling PCRE pattern. An empty pattern, or a blank line in a pattern file, matches everywhere. A CRLF line end becomes part of a pattern. Every -e after a -f is ignored without a message, so the provider passes one -f, and passes it last. -i with -F does not fold an accented letter, and -i with -P does, so the provider quotes such a text and passes -P. ^ and $ match only at the ends of a page."
 source = "sources/pdfgrep-runs.txt"
 revision = "2.2.0"
 read = "the parts patterns, and refused patterns"

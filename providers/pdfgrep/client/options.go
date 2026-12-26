@@ -165,11 +165,12 @@ func (r Request) patterns() ([]string, error) {
 	case r.Perl:
 		mode = append(mode, "-P")
 	}
-	args := append(mode, file...)
+	args := mode
 	for _, pattern := range list {
 		args = append(args, "-e", pattern)
 	}
-	return args, nil
+	// pdfgrep ignores each pattern after a -f, so the file comes last.
+	return append(args, file...), nil
 }
 
 func ascii(list []string) bool {

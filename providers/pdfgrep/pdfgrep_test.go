@@ -102,7 +102,7 @@ func TestArguments(t *testing.T) {
 		{"search", flags{"max-count": "5", "before": "0", "after": "2", "pages": "2-3,5"}, nil, []string{"x", "link/../d.pdf"}, "-n -m 5 -B 0 -A 2 --page-range 2-3,5 -e x -- link/../d.pdf"},
 		{"matches", flags{"page-labels": "true", "perl-regexp": "true"}, map[string][]string{"also": {"y", "z"}}, []string{"x", "a.pdf"}, "-o --page-number=label -P -e x -e y -e z -- a.pdf"},
 		{"count", flags{"recursive": "true", "ignore-case": "true"}, map[string][]string{"include": {"*.txt"}, "exclude": {"a*", "b*"}}, []string{"é", "docs"}, "-c -r --include=*.txt --exclude=a* --exclude=b* -i -e é -- docs"},
-		{"pages", flags{"fixed-strings": "true", "ignore-case": "true", "pattern-file": "list"}, nil, []string{"x\ny", "a.pdf"}, "-p -i -F -f list -e x -e y -- a.pdf"},
+		{"pages", flags{"fixed-strings": "true", "ignore-case": "true", "pattern-file": "list"}, nil, []string{"x\ny", "a.pdf"}, "-p -i -F -e x -e y -f list -- a.pdf"},
 		{"files", flags{"fixed-strings": "true", "ignore-case": "true", "pattern-file": "accent"}, nil, []string{"a.c", "a.pdf"}, `-l -i -P -e a\.c -e é\. -- a.pdf`},
 		{"without", flags{"fixed-strings": "true"}, nil, []string{"é", "a.pdf"}, "-L -F -e é -- a.pdf"},
 		{"check", nil, nil, []string{"x", "a.pdf"}, "-q -e x -- a.pdf"},

@@ -112,6 +112,14 @@ beta two alpha
 gamma: three
 alpha five alpha
 exit 0
+$ pdfgrep -f list -e beta two.pdf
+gamma: three
+alpha five alpha
+exit 0
+$ pdfgrep -f list two.pdf
+gamma: three
+alpha five alpha
+exit 0
 $ pdfgrep -c -f list two.pdf
 58
 exit 0
