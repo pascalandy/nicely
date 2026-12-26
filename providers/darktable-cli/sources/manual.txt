@@ -1,0 +1,105 @@
+.SH SYNOPSIS
+.IX Header "SYNOPSIS"
+.Vb 1
+\&    darktable\-cli IMG_1234.{RAW,...} [<xmp file>] <output file> [options] [\-\-core <darktable options>]
+.Ve
+.PP
+Options:
+.PP
+.Vb 12
+\&    \-\-width <max width>
+\&    \-\-height <max height>
+\&    \-\-bpp <bpp>
+\&    \-\-hq <0|1|false|true>
+\&    \-\-upscale <0|1|false|true>
+\&    \-\-export_masks <0|1|false|true>
+\&    \-\-style <style name>
+\&    \-\-style\-overwrite
+\&    \-\-apply\-custom\-presets <0|1|false|true>
+\&    \-\-verbose
+\&    \-\-help
+\&    \-\-version
+.Ve
+.SH DESCRIPTION
+.IX Header "DESCRIPTION"
+\&\fBdarktable\fR is a digital photography workflow application for \fBLinux\fR, \fBMac OS X\fR and several other \fBUnices\fR.
+It\*(Aqs described further in \fBdarktable\fR\|(1).
+.PP
+\&\fBdarktable\-cli\fR is a command line variant to be used to export images
+given the raw file and the accompanying xmp file.
+.SH OPTIONS
+.IX Header "OPTIONS"
+The user needs to supply an input filename and an output filename.
+All other parameters are optional.
+.IP "\fB<input file>\fR" 4
+.IX Item "<input file>"
+The name of the input file to export.
+.IP "\fB<xmp file>\fR" 4
+.IX Item "<xmp file>"
+The optional name of an XMP sidecar file containing the history stack
+data to be applied during export.
+If this option is not given darktable will search for an XMP file that
+belongs to the given input file.
+.IP "\fB<output file>\fR" 4
+.IX Item "<output file>"
+The name of the output file.
+darktable derives the export file format from the file extension.
+You can also use all the variables available in \fBdarktable\fR\*(Aqs export module in the output filename.
+.IP "\fB\-\-width <max width>\fR" 4
+.IX Item "--width <max width>"
+This optional parameter allows one to limit the width of the exported
+image to that number of pixels.
+.IP "\fB\-\-height <max height>\fR" 4
+.IX Item "--height <max height>"
+This optional parameter allows one to limit the height of the exported
+image to that number of pixels.
+.IP "\fB\-\-bpp <bpp>\fR" 4
+.IX Item "--bpp <bpp>"
+An optional parameter to define the bit depth of the exported image;
+allowed values depend on the file format.
+Currently this option is not yet functional.
+If you need to define the bit depth you need to use the following workaround:
+.Sp
+.Vb 1
+\&    \-\-core \-\-conf plugins/imageio/format/<FORMAT>/bpp=<VALUE>
+.Ve
+.Sp
+where \fBFORMAT\fR is the name of the selected output format, for example \fBpng\fR.
+.IP "\fB\-\-hq <0|1|true|false>\fR" 4
+.IX Item "--hq <0|1|true|false>"
+A flag that defines whether to use high quality resampling during export.
+Defaults to true.
+.IP "\fB\-\-upscale <0|1|true|false>\fR" 4
+.IX Item "--upscale <0|1|true|false>"
+A flag that defines whether to allow upscaling during export.
+Defaults to false.
+.IP "\fB\-\-export_masks <0|1|true|false>\fR" 4
+.IX Item "--export_masks <0|1|true|false>"
+A flag that defines whether masks used in the image will be stored as layers in the
+exported image (provided the format supports it).
+Defaults to false.
+.IP "\fB\-\-style <style name>\fR" 4
+.IX Item "--style <style name>"
+Specify the name of a style to be applied during export.  If a style
+is specified, the path to the darktable configuration directory must
+also be specified (i.e. \-\-core \-\-configdir ~/.config/darktable).
+Defaults to no style specified.
+.IP \fB\-\-style\-overwrite\fR 4
+.IX Item "--style-overwrite"
+The specified style overwrites the history stack instead of being
+appended to it.
+.IP \fB\-\-apply\-custom\-presets\fR 4
+.IX Item "--apply-custom-presets"
+With this option you can decide if darktable loads its set of default parameters from
+\&\fBdata.db\fR and applies them. Otherwise the defaults that ship with darktable are used.
+.Sp
+Set this flag to false in order to run multiple instances.
+.IP \fB\-\-verbose\fR 4
+.IX Item "--verbose"
+Enables verbose output.
+.IP "\fB\-\-core <darktable options>\fR" 4
+.IX Item "--core <darktable options>"
+All command line parameters following \fB\-\-core\fR are passed
+to the darktable core and handled as standard parameters.
+See \fBdarktable\fR\|(1) for a detailed description of the options.
+.SH "SEE ALSO"

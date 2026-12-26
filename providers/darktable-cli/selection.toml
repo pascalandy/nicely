@@ -1,0 +1,8 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4d2a83610794f0afdd5338d8fa0d2621b9a51377b1ddea233371a8e8d5043ebd"
+request = "export one image with its size, its XMP edits and its colour profile. Leave out the named styles"
+[[waves]]
+id = 1
+chosen = "export one image with its size, its XMP edits and its colour profile. Leave out the named styles"
+selected = ["export"]

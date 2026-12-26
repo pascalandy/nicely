@@ -1,0 +1,111 @@
+darktable 5.6.2
+Copyright (C) 2012-2026 Johannes Hanika and other contributors.
+
+<https://www.darktable.org>
+darktable is an open source photography workflow application and
+non-destructive raw developer for photographers.
+GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Usage:
+
+  darktable-cli [IMAGE_FILE | IMAGE_FOLDER]
+                [XMP_FILE] DIR [OPTIONS]
+                [--core DARKTABLE_OPTIONS]
+
+Options:
+   --apply-custom-presets <0|1|false|true>, default: true
+                          disable for multiple instances
+   --bpp <bpp>, unsupported
+   --export_masks <0|1|false|true>, default: false
+   --height <max height> default: 0 = full resolution
+   --width <max width> default: 0 = full resolution
+   --hq <0|1|false|true> default: true
+   --upscale <0|1|false|true>, default: false
+   --style <style name>
+   --style-overwrite
+   --out-ext <extension>, default from output destination or '.jpg'
+                          if specified, takes preference over output
+   --import <file or dir> specify input file or dir, can be used'
+                          multiple times instead of input file
+   --library <path> read the history stack from library database
+                    instead of XMP sidecar files
+   --icc-type <type> specify icc type, default to NONE
+                     use --help icc-type for list of supported types
+   --icc-file <file> specify icc filename, default to NONE
+   --icc-intent <intent> specify icc intent, default to LAST
+                     use --help icc-intent for list of supported intents
+   --verbose
+   -h, --help [option]
+   -v, --version
+darktable 5.6.2
+Copyright (C) 2012-2026 Johannes Hanika and other contributors.
+
+<https://www.darktable.org>
+darktable is an open source photography workflow application and
+non-destructive raw developer for photographers.
+GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Usage:
+
+  darktable-cli [IMAGE_FILE | IMAGE_FOLDER]
+                [XMP_FILE] DIR [OPTIONS]
+                [--core DARKTABLE_OPTIONS]
+
+Options:
+   --apply-custom-presets <0|1|false|true>, default: true
+                          disable for multiple instances
+   --bpp <bpp>, unsupported
+   --export_masks <0|1|false|true>, default: false
+   --height <max height> default: 0 = full resolution
+   --width <max width> default: 0 = full resolution
+   --hq <0|1|false|true> default: true
+   --upscale <0|1|false|true>, default: false
+   --style <style name>
+   --style-overwrite
+   --out-ext <extension>, default from output destination or '.jpg'
+                          if specified, takes preference over output
+   --import <file or dir> specify input file or dir, can be used'
+                          multiple times instead of input file
+   --library <path> read the history stack from library database
+                    instead of XMP sidecar files
+   --icc-type <type> specify icc type, default to NONE
+                     use --help icc-type for list of supported types
+   --icc-file <file> specify icc filename, default to NONE
+   --icc-intent <intent> specify icc intent, default to LAST
+                     use --help icc-intent for list of supported intents
+   --verbose
+   -h, --help [option]
+   -v, --version
+available ICC types:
+ NONE
+ FILE
+ SRGB
+ ADOBERGB
+ LIN_REC709
+ LIN_REC2020
+ XYZ
+ LAB
+ INFRARED
+ DISPLAY
+ EMBEDDED_ICC
+ EMBEDDED_MATRIX
+ STANDARD_MATRIX
+ ENHANCED_MATRIX
+ VENDOR_MATRIX
+ ALTERNATE_MATRIX
+ BRG
+ EXPORT
+ SOFTPROOF
+ WORK
+ DISPLAY2
+ REC709
+ PROPHOTO_RGB
+ PQ_REC2020
+ HLG_REC2020
+ PQ_P3
+ HLG_P3
+ DISPLAY_P3
