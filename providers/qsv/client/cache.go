@@ -177,6 +177,11 @@ func (j *job) cacheWrite() (Result, error) {
 			return Result{}, &OverwriteRequiredError{Path: name}
 		}
 	}
+	if j.req.Args["source"] != "" || adds {
+		if err := j.rehearse(); err != nil {
+			return Result{}, err
+		}
+	}
 	if j.req.DryRun {
 		if err := j.checkSource(); err != nil {
 			return Result{}, err
@@ -207,10 +212,10 @@ func (j *job) cacheWrite() (Result, error) {
 }
 
 func (j *job) cacheDelete() (Result, error) {
+	if err := j.rehearse(); err != nil {
+		return Result{}, err
+	}
 	if j.req.DryRun || !j.req.Force {
-		if err := j.checkAge(); err != nil {
-			return Result{}, err
-		}
 		if err := j.checkSource(); err != nil {
 			return Result{}, err
 		}

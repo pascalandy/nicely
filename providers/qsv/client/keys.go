@@ -91,9 +91,15 @@ func places(header []string, key string) ([]int, error) {
 		key = "0"
 	}
 	var found []int
+	// qsv reads a key as numbers only when each part is a number.
+	numbers := strings.Trim(key, "0123456789,") == ""
 	for _, part := range strings.Split(key, ",") {
 		at := slices.Index(header, part)
-		if n, err := strconv.Atoi(part); err == nil {
+		if numbers {
+			n, err := strconv.Atoi(part)
+			if err != nil {
+				n = -1
+			}
 			at = n
 		}
 		if at < 0 {

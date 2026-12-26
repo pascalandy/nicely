@@ -32,7 +32,7 @@ func TestRepeatedKey(t *testing.T) {
 			t.Errorf("%q: got %q, %v", key, got, err)
 		}
 	}
-	for _, key := range []string{"zork", "id,zork", "3", "0,3", "-1"} {
+	for _, key := range []string{"zork", "id,zork", "3", "0,3", "-1", "id,1", "+1", "0,"} {
 		var columns []int
 		var request *InvalidRequestError
 		if _, err := repeatedKey(strings.NewReader(text), key, &columns); !errors.As(err, &request) {
