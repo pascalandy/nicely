@@ -21,6 +21,7 @@ type Client struct{ Manifest []byte }
 type Request struct {
 	Job, DB, Query string
 	ChatID         int64
+	Size           int64
 }
 
 type Failure struct {
@@ -70,6 +71,7 @@ func prepare(call provider.Call) (Request, *Failure) {
 	if err != nil {
 		return r, inputError(err)
 	}
+	r.Size = info.Size()
 	if info.Size() == 0 {
 		return r, failure("IMSG_EMPTY")
 	}
@@ -122,11 +124,12 @@ func (c Client) Read(ctx context.Context, call provider.Call) (Result, *Failure)
 			return Result{}, &Failure{Outcome: problem}
 		}
 	}
-	raw, f := c.run(ctx, call, "sqlite3", "-batch", "-readonly", "-safe", "-init", "/dev/null", platform.FileArg(r.DB), "pragma integrity_check")
+	raw, f := c.run(ctx, call, "sqlite3", "-batch", "-readonly", "-safe", "-init", "/dev/null", platform.FileArg(r.DB), "pragma integrity_check; select page_size*page_count from pragma_page_size,pragma_page_count")
 	if f != nil {
 		return Result{}, f
 	}
-	if string(raw) != "ok\n" {
+	// SQLite can report ok when the last page is short or has trailing bytes.
+	if string(raw) != "ok\n"+strconv.FormatInt(r.Size, 10)+"\n" {
 		return Result{}, failure("IMSG_CORRUPT")
 	}
 	check, f := c.fetch(ctx, call, r, "database-check")
