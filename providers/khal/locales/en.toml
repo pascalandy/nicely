@@ -101,7 +101,7 @@ other = "Show a month grid with its agenda"
 
 ["khal.command.printcalendars"]
 description = "Khal command printcalendars"
-other = "Show the calendar mapped to this directory"
+other = "List calendar directories in a collection"
 
 ["khal.command.printics"]
 description = "Khal command printics"
@@ -114,3 +114,7 @@ other = "Create an event with a stable file name"
 ["khal.command.import"]
 description = "Khal command import"
 other = "Import a single event by UID"
+
+["khal.arg.root"]
+description = "Parent directory for calendar discovery"
+other = "Folder whose visible subdirectories are calendars with UID-safe names"

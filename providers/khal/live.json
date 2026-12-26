@@ -2,8 +2,10 @@
   "Fixtures": {
     "work/meeting.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
     "event.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6aW5jb21pbmcNCkRUU1RBUlQ6MjAyNjEyMjVUMTAwMDAwWg0KRFRFTkQ6MjAyNjEyMjVUMTEwMDAwWg0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K",
-    "existing.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
-    "bad.ics": "QkVHSU46VkNBTEVOREFS"
+    "existing.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOkNoYW5nZWQNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "bad.ics": "QkVHSU46VkNBTEVOREFS",
+    "calendars/work/": "",
+    "calendars/family/": ""
   },
   "Cases": [
     {
@@ -76,12 +78,12 @@
           "ID": "printcalendars",
           "Args": [
             "printcalendars",
-            "work",
+            "calendars",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "count": 1
+              "count": 2
             }
           }
         },
@@ -246,6 +248,29 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "replace",
+          "Args": [
+            "import",
+            "work",
+            "existing.ics",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": true,
+              "count": 1
+            },
+            "Files": {
+              "work/meeting.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            }
           }
         }
       ]
