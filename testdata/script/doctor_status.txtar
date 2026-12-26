@@ -86,12 +86,7 @@ stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRI
 stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"KEYRING_UNAVAILABLE",'
 grep -count=1 '"call":"get"' test-keychain.jsonl
 
-# A --timeout shorter than that limit fails hello.status with CHECK_TIMEOUT, and the command
-# never starts, so it writes no args.txt
-rm args.txt
-exits 78 ncly doctor hello --live --timeout 1s --json
-stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"The keychain did not answer within --timeout, so hello status never started\.","hint":"Run ncly doctor again with a longer --timeout\."\}\]\}$'
-! exists args.txt
+# doctor_timeout_test.go proves a --timeout shorter than that limit
 env NCLY_TEST_KEYCHAIN=
 env STATUS=
 
@@ -99,14 +94,15 @@ env STATUS=
 exec ncly describe doctor --json
 stdout '"effects":\{"user_writes":false,"network":true,"paid":false\}'
 
-# An answer that never comes fails with CHECK_TIMEOUT, and the command dies at the limit
-env STATUS=hang
-exits 78 ncly doctor hello --timeout 1s --json
+# An answer that never comes fails with CHECK_TIMEOUT, and the command dies at the limit,
+# which ends here once the command runs
+env STATUS=hang NCLY_TEST_STOP_AT=status.pid
+exits 78 ncly doctor hello --json
 stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"The status command of hello did not answer within --timeout\.","hint":"Run ncly doctor again with a longer --timeout\."\}\]\}$'
 gone status.pid
-exits 78 ncly --lang en-XA doctor hello --timeout 1s
+exits 78 ncly --lang en-XA doctor hello
 pseudo stdout hello.plain hello.status
-env STATUS=
+env STATUS= NCLY_TEST_STOP_AT=
 
 # With a broken manifest, doctor starts nothing for the provider and answers EXTENSION_INVALID
 rm args.txt
@@ -162,7 +158,8 @@ unmapped)
   exit 78
   ;;
 hang)
-  echo $$ > "$WORK/status.pid"
+  echo $$ > "$WORK/status.tmp"
+  /bin/mv "$WORK/status.tmp" "$WORK/status.pid"
   exec /bin/sleep 30
   ;;
 esac

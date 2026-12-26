@@ -8,14 +8,17 @@ env PATH=$WORK/stub:$PATH
 env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
 
 # At the timeout, the whole process tree stops, a child in its own process group included,
-# with exit 1, and the folder of the worker goes
-env STUB=hang
+# with exit 1, and the folder of the worker goes. It ends here once that tree runs, and the
+# version probe before it gets no real limit
+env STUB=hang NCLY_TEST_TIMEOUT_AT=hang.pid NCLY_TEST_STOP_AT=never
 exits 1 ncly hello count input.md --timeout 1s --json
 answer stderr RUNTIME
 stderr '"message":"bash did not finish its work on input\.md within 1 s, so it was stopped\.'
 gone hang.pid
 gone child.pid
 exec /bin/sh -c 'test ! -e "$(cat worker.path)"'
+grep '^1s$' stops
+env NCLY_TEST_TIMEOUT_AT= NCLY_TEST_STOP_AT=
 
 # Ctrl-C stops the process tree too, with exit 130, and the folder of the worker goes. The
 # answer names the input
@@ -69,15 +72,17 @@ gone stubborn.pid
 exec /bin/sh -c 'test ! -e "$(cat worker.path)"'
 
 # A version probe that uses up the timeout of the command gives the timeout, with exit 1,
-# before work. So does a timeout too short for any probe
-rm worker.path
-env STUB=probe-hang
+# before work. So does a timeout too short for any probe. The limit of that probe ends here
+# once the probe outlasted the timeout
+rm worker.path stops
+env STUB=probe-hang NCLY_TEST_STOP_AT=probe.pid
 exits 1 ncly hello count input.md --timeout 1s --json
 answer stderr RUNTIME
 stderr '"message":"bash did not finish its work on input\.md within 1 s, so it was stopped\.'
 gone probe.pid
 ! exists worker.path
-env STUB=
+grep '^1s$' stops
+env STUB= NCLY_TEST_STOP_AT=
 exits 1 ncly hello count input.md --timeout 1ms --json
 answer stderr RUNTIME
 stderr '"message":"bash did not finish its work on input\.md within 1 ms, so it was stopped\.'
@@ -85,16 +90,18 @@ stderr '"message":"bash did not finish its work on input\.md within 1 ms, so it 
 
 # A version probe that reaches its own limit of 10 s within a longer timeout is
 # PREREQ_MISSING with exit 78, before work
-env STUB=probe-hang
-exits 78 ncly hello count input.md --timeout 15s --json
+rm probe.pid stops
+env STUB=probe-hang NCLY_TEST_STOP_AT=probe.pid
+exits 78 ncly hello count input.md --timeout 1h --json
 answer stderr PREREQ_MISSING
 stderr '"message":"bash --version did not print its version in time\."'
 gone probe.pid
+grep '^10s$' stops
 ! exists worker.path
 
 # A version probe that fails is PREREQ_MISSING with exit 78, before work
-env STUB=probe-fail
-exits 78 ncly hello count input.md --timeout 1s --json
+env STUB=probe-fail NCLY_TEST_STOP_AT=
+exits 78 ncly hello count input.md --timeout 1h --json
 answer stderr PREREQ_MISSING
 stderr '"message":"bash --version exited with 2, so its version is unknown\."'
 ! exists worker.path
@@ -105,7 +112,9 @@ One line
 #!/bin/sh
 if [ "$1" = --version ]; then
   if [ "$STUB" = probe-hang ]; then
-    echo $$ > "$WORK/probe.pid"
+    /bin/sleep 1.1
+    echo $$ > "$WORK/probe.tmp"
+    mv "$WORK/probe.tmp" "$WORK/probe.pid"
     exec /bin/sleep 30
   fi
   [ "$STUB" = probe-fail ] && exit 2

@@ -38,7 +38,7 @@ func TestMain(m *testing.M) {
 		// because no command of ncly lists its codes.
 		"codes":                   printCodes,
 		"holdlock":                holdLock,
-		"hello-external":          func() { shortCleanup(); provider.Main(hello.Provider) },
+		"hello-external":          helloExternal,
 		"keyed-external":          func() { shortCleanup(); provider.Main(keyed.Provider) },
 		"video-convert-external":  func() { provider.Main(convert.Provider) },
 		"video-subtitle-external": func() { provider.Main(subtitle.Provider) },
