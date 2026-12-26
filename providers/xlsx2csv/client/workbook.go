@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"encoding/xml"
 	"errors"
-	"hash/crc32"
 	"io"
 	"os"
 	"path"
@@ -20,40 +19,47 @@ type sheet struct {
 	Name             string `xml:"name,attr"`
 	ID               string `xml:"id,attr"`
 	State            string `xml:"state,attr"`
-	review, position int
+	hidden, position int
 	rows             []rowCheck
 }
 
-func snapshot(input, dest string) ([]sheet, error) {
+func (o options) snapshot(input, dest string) ([]sheet, error) {
 	f, err := os.Open(input)
 	if err != nil {
 		return nil, invalid
 	}
 	defer func() { _ = f.Close() }()
+	if info, err := f.Stat(); err == nil && info.Size() > limit {
+		return nil, tooLarge
+	}
 	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
 	if err != nil || len(raw) > limit {
 		return nil, invalid
 	}
+	if bytes.HasPrefix(raw, []byte("\xd0\xcf\x11\xe0")) {
+		return nil, password
+	}
+	if !bytes.HasPrefix(raw, []byte("PK")) {
+		return nil, notBook
+	}
 	z, err := zip.NewReader(bytes.NewReader(raw), int64(len(raw)))
-	if err != nil || len(z.File) > 10000 {
+	if err != nil {
+		return nil, cut
+	}
+	if len(z.File) > 10000 {
 		return nil, invalid
 	}
 	parts := map[string][]byte{}
 	left := int64(2 * limit)
 	for _, m := range z.File {
-		if _, ok := parts[m.Name]; ok || m.Flags&1 != 0 || m.UncompressedSize64 > uint64(left) {
+		if _, ok := parts[m.Name]; ok {
 			return nil, invalid
 		}
-		r, err := m.Open()
+		b, err := member(raw, m, left)
 		if err != nil {
-			return nil, invalid
+			return nil, err
 		}
-		b, err := io.ReadAll(io.LimitReader(r, left+1))
-		_ = r.Close()
 		left -= int64(len(b))
-		if err != nil || left < 0 || crc32.ChecksumIEEE(b) != m.CRC32 {
-			return nil, invalid
-		}
 		if strings.HasSuffix(m.Name, ".xml") || strings.HasSuffix(m.Name, ".rels") {
 			if !wellFormed(b) {
 				return nil, invalid
@@ -71,7 +77,10 @@ func snapshot(input, dest string) ([]sheet, error) {
 			Target string `xml:"Target,attr"`
 		} `xml:"Relationship"`
 	}
-	if parts["[Content_Types].xml"] == nil || xml.Unmarshal(parts["xl/workbook.xml"], &book) != nil || len(book.Sheets) == 0 || xml.Unmarshal(parts["xl/_rels/workbook.xml.rels"], &links) != nil {
+	if parts["[Content_Types].xml"] == nil || parts["xl/workbook.xml"] == nil {
+		return nil, notBook
+	}
+	if xml.Unmarshal(parts["xl/workbook.xml"], &book) != nil || len(book.Sheets) == 0 || xml.Unmarshal(parts["xl/_rels/workbook.xml.rels"], &links) != nil {
 		return nil, invalid
 	}
 	targets := map[string]string{}
@@ -88,14 +97,15 @@ func snapshot(input, dest string) ([]sheet, error) {
 	if b, ok := parts["xl/sharedStrings.xml"]; ok && xml.Unmarshal(b, &shared) != nil {
 		return nil, invalid
 	}
+	styles := readStyles(parts["xl/styles.xml"])
 	for i := range book.Sheets {
 		s := &book.Sheets[i]
 		s.position = i + 1
-		if s.Name == "" || s.ID == "" || !s.inspect(parts[targets[s.ID]], shared.Items) {
+		if s.Name == "" || s.ID == "" || !s.inspect(parts[targets[s.ID]], shared.Items, styles, o) {
 			return nil, invalid
 		}
 	}
-	return book.Sheets, os.WriteFile(dest, raw, 0o600)
+	return book.Sheets, writeSnapshot(dest, z.File, parts)
 }
 
 // Reject DTDs and bound nesting before handing XML to a second parser.
@@ -131,11 +141,11 @@ type textValue struct {
 	} `xml:"r"`
 }
 type rowCheck struct {
-	width    int
-	literals map[int]string
+	width int
+	cells []cellCheck
 }
 
-func (s *sheet) inspect(b []byte, shared []textValue) bool {
+func (s *sheet) inspect(b []byte, shared []textValue, styles []string, o options) bool {
 	d := xml.NewDecoder(bytes.NewReader(b))
 	root := false
 	for {
@@ -148,13 +158,14 @@ func (s *sheet) inspect(b []byte, shared []textValue) bool {
 			continue
 		}
 		switch start.Name.Local {
-		case "worksheet":
+		case "worksheet", "chartsheet":
 			root = true
 		case "row":
 			var row struct {
 				Index  int  `xml:"r,attr"`
 				Hidden bool `xml:"hidden,attr"`
 				Cells  []struct {
+					Style   int       `xml:"s,attr"`
 					Type    string    `xml:"t,attr"`
 					Value   string    `xml:"v"`
 					Formula *string   `xml:"f"`
@@ -165,7 +176,8 @@ func (s *sheet) inspect(b []byte, shared []textValue) bool {
 			if d.DecodeElement(&row, &start) != nil || row.Index > 1048576 || len(row.Cells) > 16384 {
 				return false
 			}
-			if row.Hidden {
+			if row.Hidden && !o.on("include-hidden-rows") {
+				s.hidden++
 				continue
 			}
 			if len(row.Cells) == 0 {
@@ -195,33 +207,36 @@ func (s *sheet) inspect(b []byte, shared []textValue) bool {
 					}
 					text = shared[index]
 				}
-				if c.Formula != nil || c.Type == "e" || len(text.Runs) > 0 || ((c.Type == "" || c.Type == "n") && c.Value != "") {
-					s.review++
+				v := cellCheck{col: col - 1, ref: c.Ref, value: c.Value, kind: c.Type}
+				if v.ref == "" {
+					v.ref = column(col) + strconv.Itoa(max(row.Index, len(s.rows)+1))
 				}
-				if c.Type == "s" || c.Type == "inlineStr" || c.Type == "str" || c.Type == "b" {
-					value := text.Text
+				if c.Style >= 0 && c.Style < len(styles) {
+					v.style = styles[c.Style]
+				}
+				if c.Formula != nil && c.Value == "" {
+					v.kind = "uncached"
+				} else if c.Type == "s" || c.Type == "inlineStr" {
+					v.value = text.Text
 					if len(text.Runs) > 0 {
 						var b strings.Builder
 						for _, run := range text.Runs {
 							b.WriteString(run.Text)
 						}
-						value = b.String()
+						v.value = b.String()
 					}
-					if c.Type == "str" {
-						value = c.Value
+					if c.Type == "s" {
+						v.value = strings.ReplaceAll(v.value, "_x000D_\n", "\n")
 					}
-					if c.Type == "b" {
-						if c.Value == "1" {
-							value = "TRUE"
-						} else {
-							value = "FALSE"
-						}
+				} else if c.Type == "b" {
+					if c.Value == "1" {
+						v.value = "TRUE"
+					} else {
+						v.value = "FALSE"
 					}
-					if check.literals == nil {
-						check.literals = map[int]string{}
-					}
-					check.literals[col-1] = strings.ReplaceAll(value, "\r\n", "\n")
 				}
+				v.value = strings.ReplaceAll(v.value, "\r\n", "\n")
+				check.cells = append(check.cells, v)
 			}
 			s.rows = append(s.rows, check)
 		}

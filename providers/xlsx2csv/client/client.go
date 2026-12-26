@@ -14,9 +14,12 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -39,12 +42,13 @@ var (
 
 // Result describes the checked bytes, including a dry run.
 type Result struct {
-	Bytes, Sheets, Review int
-	Overwrite             bool
+	Bytes, Sheets, Rows int
+	Losses
+	Names     string
+	Overwrite bool
 }
 
-// Convert stages both modes beside the destination. Returning errRehearsal from
-// verification prevents FileOutput from publishing the dry run.
+// Convert verifies a private file before publishing. Dry runs use temporary storage.
 func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func() *contract.Outcome) (Result, *contract.Outcome, *Failure) {
 	var res Result
 	if len(c.Args) != 2 {
@@ -58,10 +62,14 @@ func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func
 	}
 	res.Overwrite = old != nil
 	dest := platform.FileOutput{Path: out, Replace: res.Overwrite}
-	if dest.Check() != nil {
+	dir, _ := filepath.Split(out)
+	if dir == "" {
+		dir = "."
+	}
+	if dest.Check() != nil || unix.Access(dir, unix.W_OK|unix.X_OK) != nil {
 		return res, nil, usage
 	}
-	prog := wrap.Program{Name: "xlsx2csv", Manifest: manifest, OutputLimit: limit, Timeout: 60 * time.Second, Env: map[string]string{"PYTHONIOENCODING": "utf-8"}}
+	prog := wrap.Program{Name: "xlsx2csv", Manifest: manifest, Timeout: 60 * time.Second, Env: pythonEnv()}
 	if _, bad := wrap.Check(ctx, c, prog); bad != nil {
 		return res, bad, nil
 	}
@@ -78,36 +86,45 @@ func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func
 	produce := func(stage string) error {
 		dir, _ := filepath.Split(stage)
 		file := dir + "source.xlsx"
-		sheets, err := snapshot(in, file)
+		sheets, err := o.snapshot(in, file)
 		if err != nil {
 			return err
 		}
+		var names []string
+		for _, s := range sheets {
+			if len(names) < 12 {
+				names = append(names, s.Name)
+			}
+		}
+		res.Names = strings.Join(names, ", ")
 		selected, args, err := o.selectSheets(sheets)
 		if err != nil {
 			return err
 		}
 		res.Sheets = len(selected)
 		for _, s := range selected {
-			res.Review += s.review
+			res.Hidden += s.hidden
+			res.Rows += len(s.rows)
 		}
 		prog.Args = append(args, "--", platform.FileArg(file))
+		capture := runner.Capture{Limit: limit}
+		prog.Stdout = &capture
 		ended, bad := wrap.Exec(ctx, c, prog)
 		if bad != nil {
 			problem = bad
 			return runtimeError
 		}
 		if ended.Exit != 0 {
-			// sources/quoting.txt records the specific csv.writer refusal.
-			if o["quoting"] == "none" && strings.HasSuffix(strings.TrimSpace(string(ended.Stderr)), "_csv.Error: need to escape, but no escapechar set") {
-				return invalid
-			}
-			return runtimeError
+			return o.failed(ended.Stderr)
 		}
-		data = ended.Stdout
-		if len(data) == 0 {
-			return invalid
+		data = capture.Bytes()
+		if len(data) == 0 && res.Rows == 0 && !o.on("all") {
+			return empty
 		}
-		if len(data) >= limit || len(ended.Stderr) > 0 || !o.validCSV(data, selected) {
+		if capture.Over() {
+			return tooLarge
+		}
+		if len(ended.Stderr) > 0 || !o.validCSV(data, selected, &res.Losses) {
 			return runtimeError
 		}
 		res.Bytes = len(data)
@@ -127,6 +144,14 @@ func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func
 		}
 		return nil
 	}
+	if o.on("dry-run") {
+		tmp, err := os.MkdirTemp("", "ncly-xlsx2csv-")
+		if err != nil {
+			return res, nil, runtimeError
+		}
+		defer func() { _ = os.RemoveAll(tmp) }()
+		dest = platform.FileOutput{Path: filepath.Join(tmp, "preview.csv")}
+	}
 	_, err := dest.Publish(produce, verify)
 	var fail *Failure
 	switch {
@@ -144,8 +169,8 @@ func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func
 }
 
 // Section lines are outside CSV quoting. Only recognize them at record boundaries.
-func (o options) validCSV(data []byte, sheets []sheet) bool {
-	if !utf8.Valid(data) || data[len(data)-1] != '\n' {
+func (o options) validCSV(data []byte, sheets []sheet, loss *Losses) bool {
+	if len(data) == 0 || !utf8.Valid(data) || data[len(data)-1] != '\n' {
 		return false
 	}
 	delimiter := ','
@@ -181,14 +206,8 @@ func (o options) validCSV(data []byte, sheets []sheet) bool {
 			if rows >= len(s.rows) || len(record) < s.rows[rows].width {
 				return false
 			}
-			for col, value := range s.rows[rows].literals {
-				if record[col] == value || o.on("hyperlinks") && strings.HasPrefix(record[col], "<a href=") && strings.HasSuffix(record[col], ">"+value+"</a>") {
-					continue
-				}
-				if o.on("merge") && value == "" {
-					continue
-				}
-				return false
+			for _, cell := range s.rows[rows].cells {
+				loss.compare(o, s.Name, cell, record[cell.col])
 			}
 			rows++
 		}

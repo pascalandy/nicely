@@ -11,7 +11,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:15"
+evidence = "providers/xlsx2csv/live.json:24"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -23,7 +23,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:85"
+evidence = "providers/xlsx2csv/live.json:100"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -35,7 +35,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:109"
+evidence = "providers/xlsx2csv/live.json:127"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -47,7 +47,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:133"
+evidence = "providers/xlsx2csv/live.json:154"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -59,7 +59,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:156"
+evidence = "providers/xlsx2csv/live.json:177"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -71,7 +71,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:255"
+evidence = "providers/xlsx2csv/live.json:279"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -83,7 +83,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:301"
+evidence = "providers/xlsx2csv/live.json:325"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -95,7 +95,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:370"
+evidence = "providers/xlsx2csv/live.json:394"
 command = "xlsx2csv convert"
 owner = "Codex"
 
@@ -107,7 +107,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "0.8.8"
-evidence = "providers/xlsx2csv/live.json:393"
+evidence = "providers/xlsx2csv/live.json:417"
 command = "xlsx2csv convert"
 owner = "Codex"
 

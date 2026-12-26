@@ -1,0 +1,27 @@
+xlsx2csv 0.8.8, disposable workbook with a single empty field in row two
+xlsx2csv -q none empty_cell_row.xlsx
+exit 1, final stderr line
+_csv.Error: single empty field record must be quoted
+
+xlsx2csv -m merge.xlsx
+m,,c
+,,d
+x,y,z
+The same data appeared without -m. The blank merged positions have no cell nodes.
+xlsx2csv -m book.xlsx
+One,One,01-01-24,12:00,1.25
+B1 has a blank cell node in this workbook.
+
+xlsx2csv -a chart.xlsx
+-------- 1 - Feuille é 1
+1
+2
+3
+-------- 2 - Graphe
+-------- 3 - Après
+fin
+
+ncly xlsx2csv convert big.xlsx preview.csv --dry-run --json
+40,000 ordinary rows with consecutive integers, text, multiples of 1.5 and dates.
+rows 40000, bytes 1410372, rounded_numbers 0, wrapped_durations 0,
+uncached_formulas 0, changed_cells 0, omitted_hidden_rows 0, examples [].

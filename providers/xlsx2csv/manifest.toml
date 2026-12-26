@@ -18,6 +18,10 @@ exit = 2
 code = "XLSX2CSV_OUTPUT_CONFLICT"
 exit = 1
 
+[[errors]]
+code = "XLSX2CSV_SHEET_EMPTY"
+exit = 2
+
 [[commands]]
 path = "xlsx2csv"
 summary = "xlsx2csv.summary"
@@ -42,6 +46,7 @@ flags = [
   { name = "date", value = "format", summary = "xlsx2csv.flag.date" },
   { name = "time", value = "format", summary = "xlsx2csv.flag.time" },
   { name = "float", value = "format", summary = "xlsx2csv.flag.float" },
+  { name = "include-hidden-rows", summary = "xlsx2csv.flag.include-hidden-rows" },
   { name = "merge", summary = "xlsx2csv.flag.merge" },
   { name = "hyperlinks", summary = "xlsx2csv.flag.hyperlinks" },
   { name = "force", summary = "xlsx2csv.flag.force" },
@@ -49,24 +54,36 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["output", "sheets", "bytes", "review_cells", "bytes_written"]
+required = ["output", "sheets", "bytes", "rows", "rounded_numbers", "wrapped_durations", "uncached_formulas", "changed_cells", "omitted_hidden_rows", "examples", "bytes_written"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
 sheets = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
-review_cells = { type = "integer", minimum = 0 }
+rows = { type = "integer", minimum = 0 }
+rounded_numbers = { type = "integer", minimum = 0 }
+wrapped_durations = { type = "integer", minimum = 0 }
+uncached_formulas = { type = "integer", minimum = 0 }
+changed_cells = { type = "integer", minimum = 0 }
+omitted_hidden_rows = { type = "integer", minimum = 0 }
+examples = { type = "array", items = { type = "string" } }
 bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "sheets", "bytes", "review_cells", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "sheets", "bytes", "rows", "rounded_numbers", "wrapped_durations", "uncached_formulas", "changed_cells", "omitted_hidden_rows", "examples", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 sheets = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
-review_cells = { type = "integer", minimum = 0 }
+rows = { type = "integer", minimum = 0 }
+rounded_numbers = { type = "integer", minimum = 0 }
+wrapped_durations = { type = "integer", minimum = 0 }
+uncached_formulas = { type = "integer", minimum = 0 }
+changed_cells = { type = "integer", minimum = 0 }
+omitted_hidden_rows = { type = "integer", minimum = 0 }
+examples = { type = "array", items = { type = "string" } }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }

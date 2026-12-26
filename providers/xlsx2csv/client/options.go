@@ -39,14 +39,8 @@ func (o options) selectSheets(sheets []sheet) ([]sheet, []string, error) {
 				}
 			}
 			sheets = keep
-			flag := "-I="
-			if key == "exclude" {
-				flag = "-E="
-			}
-			args = append(args, flag+pattern)
 		}
 		if o.on("visible") {
-			args = append(args, "--exclude_hidden_sheets")
 			var keep []sheet
 			for _, s := range sheets {
 				if s.State != "hidden" && s.State != "veryHidden" {
@@ -55,6 +49,11 @@ func (o options) selectSheets(sheets []sheet) ([]sheet, []string, error) {
 			}
 			sheets = keep
 		}
+		var names []string
+		for _, s := range sheets {
+			names = append(names, regexp.QuoteMeta(s.Name))
+		}
+		args = append(args, "-I=^(?:"+strings.Join(names, "|")+")$")
 	} else if name := o["name"]; name != "" {
 		args = append(args, "--sheetname="+name)
 		var found []sheet
@@ -115,6 +114,9 @@ func (o options) selectSheets(sheets []sheet) ([]sheet, []string, error) {
 	}
 	if o.on("hyperlinks") {
 		args = append(args, "--hyperlinks")
+	}
+	if o.on("include-hidden-rows") {
+		args = append(args, "--include-hidden-rows")
 	}
 	return sheets, args, nil
 }
