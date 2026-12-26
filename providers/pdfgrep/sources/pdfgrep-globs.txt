@@ -1,0 +1,45 @@
+# pdfgrep 2.2.0 on Arch Linux, with LC_ALL=C.UTF-8
+## which files --include takes. The folder globs holds B.pdf, é.pdf, [.pdf, !.pdf, .dot.pdf and link.pdf, a link to a file
+$ pdfgrep -r -l alpha globs
+globs/!.pdf
+globs/B.pdf
+globs/[.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '[!b].pdf' alpha globs
+globs/!.pdf
+globs/B.pdf
+globs/[.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '[^B].pdf' alpha globs
+globs/!.pdf
+globs/[.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '[[:alpha:]].pdf' alpha globs
+globs/B.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '[A-Z].pdf' alpha globs
+globs/B.pdf
+$ pdfgrep -r -l --include '[.pdf' alpha globs
+globs/[.pdf
+$ pdfgrep -r -l --include '\[.pdf' alpha globs
+globs/[.pdf
+$ pdfgrep -r -l --include '[\B].pdf' alpha globs
+globs/B.pdf
+$ pdfgrep -r -l --include '[]B].pdf' alpha globs
+globs/B.pdf
+$ pdfgrep -r -l --include '[[.B.]].pdf' alpha globs
+globs/B.pdf
+$ pdfgrep -r -l --include '?.pdf' alpha globs
+globs/!.pdf
+globs/B.pdf
+globs/[.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '*' alpha globs
+globs/!.pdf
+globs/B.pdf
+globs/[.pdf
+globs/é.pdf
+$ pdfgrep -r -l --include '.*' alpha globs
+globs/.dot.pdf
+$ pdfgrep -r -l --include 'b.pdf' alpha globs
+$ pdfgrep -r -l --exclude '[!b].pdf' alpha globs
