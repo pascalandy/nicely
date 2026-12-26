@@ -8,72 +8,60 @@ id = "duplicates"
 source = "rmlint"
 flags = ["-T", "duplicates"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint duplicates"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "empty"
 source = "rmlint"
 flags = ["-T", "emptyfiles"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint empty"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "protect"
 source = "rmlint"
 flags = ["-T", "duplicates", "//"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint protect"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "compare"
 source = "rmlint"
 flags = ["-T", "duplicates", "-p"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint compare"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "replay"
 source = "rmlint"
 flags = ["--replay"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint replay"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "csv"
 source = "rmlint"
 flags = ["-T", "duplicates", "-o", "csv"]
 class = "command"
-status = "tested"
+status = "implemented"
 wave = 1
 command = "rmlint csv"
 owner = "Codex"
-tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json"
 
 [[jobs]]
 id = "script"

@@ -11,4 +11,6 @@ Use `duplicates` for a JSON list of groups, including the original of each group
 
 Use `replay` with a previous rmlint JSON report and a search root to filter saved results. Missing or changed files may disappear. Run a fresh scan to discover new copies.
 
+Hidden files and symbolic links are not scanned. When `unreadable` is not 0, the report lacks files that rmlint could not read. Fix their permissions and scan again before you trust it. Hard links to one file count as copies, but removing one frees no space.
+
 Findings count all rows, including originals. Keep reports outside the scanned folders. Preview publication with `--dry-run`. Only replace an existing report with permission. None of these commands generates a cleanup script.

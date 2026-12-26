@@ -14,12 +14,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
-)
-
-var (
-	ErrInput  = errors.New("invalid report input")
-	ErrOutput = errors.New("invalid report destination")
-	errReport = errors.New("incomplete rmlint report")
+	"golang.org/x/sys/unix"
 )
 
 type Request struct {
@@ -32,6 +27,7 @@ type Result struct {
 	Bytes                          int64
 	Findings, Originals, Protected int
 	Paranoid                       bool
+	Unreadable                     Unreadable
 	Problem                        *contract.Outcome
 }
 
@@ -44,6 +40,9 @@ func (r Request) checkInput(path string, replay bool) error {
 		return ErrInput
 	}
 	if info.IsDir() && !replay {
+		if unix.Access(path, unix.R_OK|unix.X_OK) != nil {
+			return ErrInput
+		}
 		return nil
 	}
 	if platform.CheckRegularInput(path) != nil {
@@ -116,7 +115,17 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 	}
 
 	var report Report
-	produce := func(stage string) error {
+	produce := func(stage string) (e error) {
+		switch r.Mode {
+		case "replay":
+		case "protect":
+			res.Unreadable, e = r.findUnreadable(ctx, r.Input, r.Other)
+		default:
+			res.Unreadable, e = r.findUnreadable(ctx, r.Input)
+		}
+		if e != nil {
+			return e
+		}
 		p.Args = r.args(stage)
 		jsonPath := stage
 		if r.Mode == "csv" {
@@ -131,11 +140,7 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 			return e
 		}
 		if end.Exit != 0 {
-			// intake.toml, malformed --replay experiment.
-			if r.Mode == "replay" && strings.Contains(string(end.Stderr), "No valid .json files given") {
-				return ErrInput
-			}
-			return errReport
+			return mapStderr(r.Mode, string(end.Stderr))
 		}
 		if r.Mode == "csv" {
 			f, e := os.Open(jsonPath)

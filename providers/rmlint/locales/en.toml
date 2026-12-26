@@ -4,7 +4,7 @@ other = "Write local duplicate and empty file reports with rmlint"
 
 ["rmlint.source"]
 description = "Text for the rmlint source message"
-other = "File or folder to scan"
+other = "File or folder to scan, without its hidden files"
 
 ["rmlint.saved_input"]
 description = "Text for the rmlint saved input message"
@@ -66,6 +66,11 @@ other = "Would write a report to {{.Output}}"
 description = "Text for the rmlint saved message"
 one = "Saved one finding to {{.Output}}"
 other = "Saved {{.Count}} findings to {{.Output}}"
+
+["rmlint.unreadable"]
+description = "Text for the files that rmlint could not read"
+one = "One file or folder could not be read and is not in the report: {{.Path}}"
+other = "{{.Count}} files or folders could not be read and are not in the report. The first is {{.Path}}"
 
 ["rmlint.duplicates"]
 description = "Text for the rmlint duplicates command"
