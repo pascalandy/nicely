@@ -1,0 +1,115 @@
+["jdupes.summary"]
+description = "jdupes summary message"
+other = "Find duplicate files and manage local hash databases"
+
+["jdupes.folder"]
+description = "jdupes folder message"
+other = "Folder to scan"
+
+["jdupes.seed"]
+description = "jdupes seed message"
+other = "Existing full hash database for this folder"
+
+["jdupes.output"]
+description = "jdupes output message"
+other = "Destination outside the scan folder"
+
+["jdupes.recursive"]
+description = "jdupes recursive message"
+other = "Include subfolders"
+
+["jdupes.force"]
+description = "jdupes force message"
+other = "Authorize changes without a prompt"
+
+["jdupes.invalid"]
+description = "jdupes invalid message"
+other = "Invalid folder, database or destination."
+
+["jdupes.input"]
+description = "jdupes input message"
+other = "Use a readable folder and distinct database files outside it. Supply a full database for the same folder."
+
+["jdupes.failed"]
+description = "jdupes failed message"
+other = "jdupes could not verify the result."
+
+["jdupes.retry"]
+description = "jdupes retry message"
+other = "Check file permissions, names, database format and filesystem support before retrying."
+
+["jdupes.linux"]
+description = "jdupes linux message"
+other = "Shared extents require Linux."
+
+["jdupes.linux_hint"]
+description = "jdupes linux_hint message"
+other = "Use a Linux filesystem with same-extents support."
+
+["jdupes.group"]
+description = "jdupes group message"
+other = "Group {{.Number}}"
+
+["jdupes.total"]
+description = "jdupes total message"
+other = "Unique files: {{.Total}}"
+
+["jdupes.totals"]
+description = "jdupes totals message"
+other = "Sets: {{.Sets}}, extra copies: {{.Copies}}, redundant bytes: {{.Bytes}}"
+
+["jdupes.pending"]
+description = "jdupes pending message"
+other = "Execution must check whether the filesystem can share extents."
+
+["jdupes.shared"]
+description = "jdupes shared message"
+other = "Shared extent requests acknowledged: {{.Total}}"
+
+["jdupes.verify"]
+description = "jdupes verify message"
+other = "Execution must produce a complete hash database."
+
+["jdupes.plan"]
+description = "jdupes plan message"
+other = "Would write a database to {{.Path}}."
+
+["jdupes.saved"]
+description = "jdupes saved message"
+other = "Saved {{.Path}}. Entries: {{.Total}}."
+
+["jdupes.command.find"]
+description = "jdupes command find message"
+other = "Group identical files by content"
+
+["jdupes.command.summary"]
+description = "jdupes command summary message"
+other = "Count duplicate sets, extra copies and redundant bytes"
+
+["jdupes.command.report"]
+description = "jdupes command report message"
+other = "List duplicate groups with totals"
+
+["jdupes.command.check"]
+description = "jdupes command check message"
+other = "Check whether a folder contains duplicates"
+
+["jdupes.command.unique"]
+description = "jdupes command unique message"
+other = "List files with no match"
+
+["jdupes.command.dedupe"]
+description = "jdupes command dedupe message"
+other = "Request shared extents for identical files on Linux"
+
+["jdupes.command.index"]
+description = "jdupes command index message"
+other = "Build a full hash database for a folder"
+
+["jdupes.command.clean"]
+description = "jdupes command clean message"
+other = "Refresh a database and discard stale entries in the new copy"
+
+["jdupes.command.backup"]
+description = "jdupes command backup message"
+other = "Save the previous database when a refresh rewrites it"

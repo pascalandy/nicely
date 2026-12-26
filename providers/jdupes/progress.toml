@@ -1,0 +1,148 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "cdf79d5c3a819ebf06f37dd967b3240a236b5d22afc4bbf7f0e9f045ef09d075"
+
+[[jobs]]
+id = "find"
+source = "jdupes"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes find"
+owner = "Codex"
+
+[[jobs]]
+id = "summary"
+source = "jdupes"
+flags = ["-m"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes summary"
+owner = "Codex"
+
+[[jobs]]
+id = "report"
+source = "jdupes"
+flags = ["-M"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes report"
+owner = "Codex"
+
+[[jobs]]
+id = "check"
+source = "jdupes"
+flags = ["-e"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes check"
+owner = "Codex"
+
+[[jobs]]
+id = "unique"
+source = "jdupes"
+flags = ["-u"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes unique"
+owner = "Codex"
+
+[[jobs]]
+id = "dedupe"
+source = "jdupes"
+flags = ["-B"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes dedupe"
+owner = "Codex"
+
+[[jobs]]
+id = "index"
+source = "jdupes"
+flags = ["-Y", "-y"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes index"
+owner = "Codex"
+
+[[jobs]]
+id = "clean"
+source = "jdupes"
+flags = ["-b", "cleanup"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes clean"
+owner = "Codex"
+
+[[jobs]]
+id = "backup"
+source = "jdupes"
+flags = ["-b", "backup"]
+class = "command"
+wave = 1
+status = "implemented"
+command = "jdupes backup"
+owner = "Codex"
+
+[[jobs]]
+id = "delete"
+source = "jdupes"
+flags = ["-d", "-N"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "human"
+last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+
+[[jobs]]
+id = "hardlink"
+source = "jdupes"
+flags = ["-L"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "human"
+last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+
+[[jobs]]
+id = "symlink"
+source = "jdupes"
+flags = ["-l"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "human"
+last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+
+[[jobs]]
+id = "split"
+source = "jdupes"
+flags = ["-K"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "human"
+last_failure = "Principle 4 requires SDK trash support (COR-629) before removing or unlinking original files."
+
+[[jobs]]
+id = "help"
+source = "jdupes"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "jdupes"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

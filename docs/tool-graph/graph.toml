@@ -2026,7 +2026,9 @@ command = "sudo pacman -S fclones"
 kind = "cli"
 collections = ["file"]
 evidence = "brew 3,593"
-status = "candidate"
+status = "distilled"
+provider = "jdupes"
+access = "open"
 
 [tool.jdupes.install.macos]
 with = "brew"

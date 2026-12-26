@@ -1,0 +1,50 @@
+[[facts]]
+kind = "sourced"
+statement = "jdupes is a local CLI with a permissive license. It requires no service, account or key."
+source = "sources/version.txt"
+revision = "1.31.3"
+read = "jdupes -v"
+
+[[facts]]
+kind = "sourced"
+statement = "The default action groups duplicates. Summary, combined report and duplicate detection are projections of the same verified sets. Unique files use NUL output. The provider exposes recursion on find. Formatting, debug and matching diagnostics (-P), filters, ordering, traversal tuning, unsafe hash shortcuts, progress, chunk sizes and signal handling are not exposed."
+source = "sources/help.txt"
+revision = "1.31.3"
+read = "usage and action flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Linux dedupe uses the same-extents ioctl. Link replacement and splitting unlink originals. Noninteractive deletion uses -d -N. All four unlinking actions need SDK trash support."
+source = "sources/manual.txt and sources/manual-notes.txt"
+revision = "1.31.3"
+read = "OPTIONS and CAVEATS"
+
+[[facts]]
+kind = "sourced"
+statement = "Hash database population uses -Y with -y. Cleanup invalidates stale entries. Backup renames the prior database on rewrite."
+source = "sources/database.txt"
+revision = "1.31.3"
+read = "jdupes -b help"
+
+[[facts]]
+kind = "sourced"
+statement = "The JSON object carries exitStatus and matchSets with fileSize and fileList entries containing filePath."
+source = "sources/matches.txt"
+revision = "1.31.3"
+read = "jdupes -qj probe"
+
+[[experiments]]
+command = "jdupes -qj empty"
+result = "Exit 0 with plain No duplicates found. instead of JSON. Accept only this exact fallback. Missing directories exit 1."
+
+[[experiments]]
+command = "jdupes -qu0 probe"
+result = "Exit 0 with NUL-delimited paths and a final newline. Reject incomplete records and unexpected diagnostics."
+
+[[experiments]]
+command = "jdupes -qB probe"
+result = "Exit 0 with source and destination arrows in sources/extents.txt. Check each pair against a prior scan on Linux."
+
+[[experiments]]
+command = "jdupes -qY -y tmpdb -b cleanup -b backup=prev -- probe"
+result = "Exit 0 with experimental database notices. The new database in sources/hashdb.txt drops probe/gone and prev matches the seed."

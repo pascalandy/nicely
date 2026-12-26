@@ -1,0 +1,33 @@
+{
+  "Fixtures": {"probe/a": "YWJjCg==", "probe/b": "YWJjCg==", "probe/c": "Zm9vCg==", "probe/sub/d": "eA==", "probe/sub/e": "eA==", "empty/": "", "taken": "YQ==", "old.db": "amR1cGVzIGhhc2hkYjoyLDAsNmIyZjUyNTQKMiwwYWMzNDgyNzIyZTlmZGFlLDBhYzM0ODI3MjJlOWZkYWUsMDAwMDAwMDA2YjJmNTI1NCwwMDAwMDAwMDAwMDAwMDAyLDAwMDAwMDAwMDE1ZDQ4ZjcscHJvYmUvZ29uZQo="},
+  "Cases": [{"ID": "local", "Assertions": [
+    {"Job": "find", "ID": "find", "Args": ["find", "probe", "--json"], "Expected": {"Fields": {"sets": 1}}},
+    {"Job": "find", "ID": "find-missing", "Args": ["find", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "summary", "ID": "summary", "Args": ["summary", "probe", "--json"], "Expected": {"Fields": {"sets": 1, "duplicates": 1, "bytes": 4}}},
+    {"Job": "summary", "ID": "summary-missing", "Args": ["summary", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "report", "ID": "report", "Args": ["report", "probe", "--json"], "Expected": {"Fields": {"sets": 1, "duplicates": 1, "bytes": 4}}},
+    {"Job": "report", "ID": "report-missing", "Args": ["report", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "check", "ID": "check", "Args": ["check", "probe", "--json"], "Expected": {"Fields": {"sets": 1, "found": true}}},
+    {"Job": "check", "ID": "check-missing", "Args": ["check", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "unique", "ID": "unique", "Args": ["unique", "probe", "--json"], "Expected": {"Fields": {"count": 1}}},
+    {"Job": "unique", "ID": "unique-missing", "Args": ["unique", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "dedupe", "ID": "dedupe-plan", "Args": ["dedupe", "probe", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true}, "Files": {"probe/b": {"Exists": true, "Same": true}}}},
+    {"Job": "dedupe", "ID": "dedupe-refuse", "Args": ["dedupe", "probe", "--json"], "Expected": {"Code": "CONFIRMATION_REQUIRED", "Exit": 2}},
+    {"Job": "dedupe", "ID": "dedupe", "Args": ["dedupe", "probe", "--force", "--json"], "Expected": {"Fields": {"duplicates": 1}, "Files": {"probe/b": {"Exists": true, "Same": true}}}},
+    {"Job": "dedupe", "ID": "dedupe-missing", "Args": ["dedupe", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "index", "ID": "index-plan", "Args": ["index", "probe", "new.db", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true}, "Files": {"new.db": {"Exists": false}}}},
+    {"Job": "index", "ID": "index-refuse", "Args": ["index", "probe", "old.db", "--json"], "Expected": {"Code": "CONFIRMATION_REQUIRED", "Exit": 2}},
+    {"Job": "index", "ID": "index", "Args": ["index", "probe", "new.db", "--json"], "Expected": {"Fields": {"entries": 3}, "Files": {"new.db": {"Exists": true, "Prefix": "6a6475706573206861736864623a32"}}}},
+    {"Job": "index", "ID": "index-missing", "Args": ["index", "absent", "new.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "clean", "ID": "clean-plan", "Args": ["clean", "probe", "old.db", "new.db", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true}, "Files": {"new.db": {"Exists": false}}}},
+    {"Job": "clean", "ID": "clean-refuse", "Args": ["clean", "probe", "old.db", "taken", "--json"], "Expected": {"Code": "CONFIRMATION_REQUIRED", "Exit": 2}},
+    {"Job": "clean", "ID": "clean", "Args": ["clean", "probe", "old.db", "new.db", "--json"], "Expected": {"Fields": {"entries": 3}, "Files": {"new.db": {"Exists": true, "Prefix": "6a6475706573206861736864623a32"}}}},
+    {"Job": "clean", "ID": "clean-missing", "Args": ["clean", "absent", "old.db", "new.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "backup", "ID": "backup-plan", "Args": ["backup", "probe", "old.db", "new.db", "--dry-run", "--json"], "Expected": {"Fields": {"dry_run": true}, "Files": {"new.db": {"Exists": false}}}},
+    {"Job": "backup", "ID": "backup-refuse", "Args": ["backup", "probe", "old.db", "taken", "--json"], "Expected": {"Code": "CONFIRMATION_REQUIRED", "Exit": 2}},
+    {"Job": "backup", "ID": "backup", "Args": ["backup", "probe", "old.db", "new.db", "--json"], "Expected": {"Fields": {"entries": 1}, "Files": {"new.db": {"Exists": true, "Prefix": "6a6475706573206861736864623a32"}}}},
+    {"Job": "backup", "ID": "backup-missing", "Args": ["backup", "absent", "old.db", "new.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "find", "ID": "recursive", "Args": ["find", "probe", "--recursive", "--json"], "Expected": {"Fields": {"sets": 2}}},
+    {"Job": "check", "ID": "no-match", "Args": ["check", "empty", "--json"], "Expected": {"Fields": {"found": false, "sets": 0}}}
+  ]}]
+}

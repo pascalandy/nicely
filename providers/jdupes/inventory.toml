@@ -1,0 +1,247 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "jdupes"
+public_name = "jdupes"
+executable = "jdupes"
+version = "1.31.3"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.31.3"
+location = "sources/help.txt"
+sha256 = "8666589f38d057dabfa595fedd624b14c5580ed0832c93928b5cf57f7e8fc401"
+items = ["find", "summary", "report", "check", "unique", "dedupe", "index", "delete", "hardlink", "symlink", "split", "help", "version", "recursive"]
+
+[[sources]]
+id = "database"
+kind = "help"
+revision = "1.31.3"
+location = "sources/database.txt"
+sha256 = "1b5313ddbe781c1c4889d91992d3df3407ee31725d79036040984c7887b57ce3"
+items = ["clean", "backup"]
+
+[[jobs]]
+id = "find"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "summary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unique"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dedupe"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "backup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hardlink"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "symlink"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "find"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = []
+target = "result"
+job = "find"
+
+[[coverage]]
+id = "summary"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-m"]
+target = "result"
+job = "summary"
+
+[[coverage]]
+id = "report"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-M"]
+target = "result"
+job = "report"
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-e"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "unique"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-u"]
+target = "result"
+job = "unique"
+
+[[coverage]]
+id = "dedupe"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-B"]
+target = "result"
+job = "dedupe"
+
+[[coverage]]
+id = "index"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-Y", "-y"]
+target = "result"
+job = "index"
+
+[[coverage]]
+id = "clean"
+source_id = "database"
+kind = "operation"
+source = "jdupes"
+flags = ["-b", "cleanup"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "backup"
+source_id = "database"
+kind = "operation"
+source = "jdupes"
+flags = ["-b", "backup"]
+target = "result"
+job = "backup"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-d", "-N"]
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "hardlink"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-L"]
+target = "result"
+job = "hardlink"
+
+[[coverage]]
+id = "symlink"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-l"]
+target = "result"
+job = "symlink"
+
+[[coverage]]
+id = "split"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-K"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-h"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "jdupes"
+flags = ["-v"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "recursive"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-r"]
+target = "parameter"
+job = "find"
+name = "recursive"
+assertion = "recursive"

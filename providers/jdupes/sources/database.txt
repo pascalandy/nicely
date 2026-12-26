@@ -1,0 +1,14 @@
+
+Detailed help for jdupes -b/--hash-db-opts options
+General format: jdupes -b option[[:|=]option_modifiers]
+
+cleanup
+
+  Invalidates all entries in the loaded hash database that have either
+  been deleted or changed since the database was last written. This is
+  a destructive cleanup that can significantly reduce the size of the
+  database after large deletions. Changes are written on program exit.
+
+backup=backup_hashdb_name
+  If a new hashdb is written, rename the old hashdb to given backup_hashdb_name
+  Using backup=. will set the backup database name to 'jdupes_hashdb_old.txt'

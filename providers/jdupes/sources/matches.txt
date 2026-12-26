@@ -1,0 +1,18 @@
+{
+  "jdupesVersion": "1.31.3",
+  "jdupesVersionDate": "2026-10-20",
+  "libjodycodeVersion": "4.3.1",
+  "libjodycodeVersionDate": "2026-11-23",
+  "commandLine": "jdupes -qj probe",
+  "extensionFlags": "dedupe",
+  "exitStatus": 0,
+  "matchSets": [
+    {
+      "fileSize": 4,
+      "fileList": [
+        { "filePath": "probe/a" },
+        { "filePath": "probe/b" }
+      ]
+    }
+  ]
+}

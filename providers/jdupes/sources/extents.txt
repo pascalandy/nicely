@@ -1,0 +1,2 @@
+  [SRC] probe/a
+  ====> probe/b

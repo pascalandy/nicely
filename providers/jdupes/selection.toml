@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "816d8bc0439c80846f7c74640cca0b0418654dbf18d34e784e58acc5a8b4df3c"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["find", "summary", "report", "check", "unique", "dedupe", "index", "clean", "backup", "delete", "hardlink", "symlink", "split"]
