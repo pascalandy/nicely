@@ -10,10 +10,8 @@ flags = ["-L"]
 class = "command"
 wave = 1
 command = "scanimage devices"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.4.0"
-evidence = "providers/scanimage/live.json:7"
 
 [[jobs]]
 id = "scan"
@@ -22,10 +20,8 @@ flags = ["-o"]
 class = "command"
 wave = 1
 command = "scanimage scan"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.4.0"
-evidence = "providers/scanimage/live.json:15"
 
 [[jobs]]
 id = "batch"
@@ -34,10 +30,8 @@ flags = ["--batch"]
 class = "command"
 wave = 1
 command = "scanimage batch"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.4.0"
-evidence = "providers/scanimage/live.json:36"
 
 [[jobs]]
 id = "list-options"
@@ -46,10 +40,8 @@ flags = ["-A"]
 class = "command"
 wave = 1
 command = "scanimage options"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.4.0"
-evidence = "providers/scanimage/live.json:49"
 
 [[jobs]]
 id = "check-options"
@@ -58,10 +50,8 @@ flags = ["-n"]
 class = "command"
 wave = 1
 command = "scanimage check"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "1.4.0"
-evidence = "providers/scanimage/live.json:57"
 
 [[jobs]]
 id = "scan-server"
