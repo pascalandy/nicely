@@ -70,13 +70,21 @@ func (c Client) Split(ctx context.Context, call provider.Call, r Request, allow 
 		return res, drift(err.Error())
 	}
 	defer func() { _ = os.RemoveAll(private) }()
+	copies, err := os.MkdirTemp("", "ncly-miller-")
+	if err != nil {
+		return res, drift(err.Error())
+	}
+	defer func() { _ = os.RemoveAll(copies) }()
+	if err := c.copyParts(ctx, call, p, copies); err != nil {
+		return res, err
+	}
 	if _, err := c.answer(ctx, call, p, append(formatOption("o", p.to), "--folder", private)); err != nil {
 		return res, err
 	}
 	if err := res.collect(p, private, folder); err != nil {
 		return res, err
 	}
-	if err := c.checkParts(ctx, call, p, private); err != nil {
+	if err := c.sameParts(ctx, call, p, private, copies); err != nil {
 		return res, err
 	}
 	forced := make([]bool, len(res.Files))

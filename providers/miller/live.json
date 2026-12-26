@@ -6455,6 +6455,52 @@
               }
             }
           }
+        },
+        {
+          "Job": "split",
+          "ID": "split-mixed",
+          "Args": [
+            "split",
+            "kinds.jsonl",
+            "--parts",
+            "1",
+            "--to",
+            "csv",
+            "--output-dir",
+            ".",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_MIXED_FIELDS",
+            "Files": {
+              "split_1.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tee",
+          "ID": "tee-mixed",
+          "Args": [
+            "tee",
+            "kinds.jsonl",
+            "--to",
+            "csv",
+            "--output",
+            "o.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MILLER_MIXED_FIELDS",
+            "Files": {
+              "o.txt": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     }

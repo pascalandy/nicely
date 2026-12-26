@@ -1,6 +1,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -76,7 +77,7 @@ func (c Client) read(ctx context.Context, call provider.Call, p plan, own []stri
 func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage string, res *Result) error {
 	switch {
 	case p.Verb.Name == "tee":
-		return private(func(dir string) error { return c.tee(ctx, call, p, stage, filepath.Join(dir, "copy"), res) })
+		return private(func(dir string) error { return c.tee(ctx, call, p, stage, filepath.Join(dir, "first"), res) })
 	case p.Verb.Aux || nested(p.to):
 		return c.write(ctx, call, p, p.args(p.to, nil), stage)
 	}
@@ -84,21 +85,36 @@ func (c Client) produce(ctx context.Context, call provider.Call, p plan, stage s
 }
 
 // tee answers with the records, while mlr writes the file itself. So the file must exist with private permissions first.
-func (c Client) tee(ctx context.Context, call provider.Call, p plan, stage, copied string, res *Result) error {
+// When its writer fails, mlr exits 0, exits 1, or never ends. So the same records go through cat first, and both files must be equal.
+func (c Client) tee(ctx context.Context, call provider.Call, p plan, stage, first string, res *Result) error {
+	if !nested(p.to) {
+		same := p
+		same.Verb, same.words = Verb{Name: "cat"}, words{main: p.words.main}
+		if err := c.guarded(ctx, call, same, first); err != nil {
+			return err
+		}
+	}
 	if err := os.WriteFile(stage, nil, 0o600); err != nil {
 		return err
 	}
-	own := append(formatOption("o", p.to), stage)
-	if !nested(p.to) {
-		own = append(append(append(own, "then", "tee"), copyOptions...), copied)
-	}
-	if err := c.read(ctx, call, p, own, res); err != nil {
+	if err := c.read(ctx, call, p, append(formatOption("o", p.to), stage), res); err != nil {
 		return err
 	}
 	if err := notEmpty(stage); err != nil || nested(p.to) {
 		return err
 	}
-	return c.sameRecords(ctx, call, p, []string{stage}, []string{copied})
+	want, err := os.ReadFile(first)
+	if err != nil {
+		return drift(err.Error())
+	}
+	got, err := os.ReadFile(stage)
+	if err != nil {
+		return drift(err.Error())
+	}
+	if !bytes.Equal(got, want) {
+		return drift("mlr tee wrote another file than mlr cat")
+	}
+	return nil
 }
 
 func notEmpty(path string) error {

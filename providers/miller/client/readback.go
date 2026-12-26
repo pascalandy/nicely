@@ -38,6 +38,7 @@ func (c Client) guarded(ctx context.Context, call provider.Call, p plan, stage s
 	})
 }
 
+// private gives work a folder that nobody else can read, and removes it.
 func private(work func(dir string) error) error {
 	dir, err := os.MkdirTemp("", "ncly-miller-")
 	if err != nil {
@@ -277,9 +278,50 @@ func (p plan) compare(want, got rows) error {
 	return nil
 }
 
-// checkParts splits the records once more to JSON Lines, and compares each written file with its copy.
-// The names of both files differ only in their extension.
-func (c Client) checkParts(ctx context.Context, call provider.Call, p plan, folder string) error {
+// copyParts splits the records to JSON Lines, and refuses names that do not fit one table before mlr writes the real files.
+// When a writer of split fails, mlr exits 0, exits 1, or never ends.
+func (c Client) copyParts(ctx context.Context, call provider.Call, p plan, dir string) error {
+	if nested(p.to) {
+		return nil
+	}
+	if _, err := c.answer(ctx, call, p, append(slices.Clone(copyOptions), "--folder", dir)); err != nil {
+		return err
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil || !oneTable(p.to) {
+		return err
+	}
+	for _, e := range entries {
+		if err := checkColumns(filepath.Join(dir, e.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func checkColumns(path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return drift(err.Error())
+	}
+	defer func() { _ = f.Close() }()
+	next, table := readRows(f), columns{}
+	for {
+		r, err := next()
+		if errors.Is(err, io.EOF) {
+			return nil
+		}
+		if err != nil {
+			return drift(err.Error())
+		}
+		if err := table.fit(&r); err != nil {
+			return err
+		}
+	}
+}
+
+// sameParts compares each written file with its copy. The names of both differ only in their extension.
+func (c Client) sameParts(ctx context.Context, call provider.Call, p plan, folder, dir string) error {
 	if nested(p.to) {
 		return nil
 	}
@@ -287,15 +329,10 @@ func (c Client) checkParts(ctx context.Context, call provider.Call, p plan, fold
 	if err != nil {
 		return drift(err.Error())
 	}
-	return private(func(dir string) error {
-		if _, err := c.answer(ctx, call, p, append(slices.Clone(copyOptions), "--folder", dir)); err != nil {
-			return err
-		}
-		var written, copies []string
-		for _, e := range entries {
-			written = append(written, filepath.Join(folder, e.Name()))
-			copies = append(copies, filepath.Join(dir, strings.TrimSuffix(e.Name(), filepath.Ext(e.Name()))+".jsonl"))
-		}
-		return c.sameRecords(ctx, call, p, written, copies)
-	})
+	var written, copies []string
+	for _, e := range entries {
+		written = append(written, filepath.Join(folder, e.Name()))
+		copies = append(copies, filepath.Join(dir, strings.TrimSuffix(e.Name(), filepath.Ext(e.Name()))+".jsonl"))
+	}
+	return c.sameRecords(ctx, call, p, written, copies)
 }

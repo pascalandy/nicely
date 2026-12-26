@@ -384,3 +384,25 @@ $ cat -v copy
 {"n": "+1418", "z": "0.300"}
 {"n": "0xff", "z": "0.300"}
 {"n": "0.500", "z": "0.300"}
+
+## A writer of tee or split that fails
+
+$ cat j.jsonl
+{"a":2.5}
+{"b":2.5}
+
+Exits of six runs of each command, with a time limit of three seconds:
+
+$ mlr --ijsonl --from j.jsonl --ojsonl tee --ocsv o
+0 0 0 0 0 1
+
+$ mlr --ijsonl --from j.jsonl --ojsonl tee --otsv o
+0 0 0 1 1 1
+
+$ mlr --ijsonl --from j.jsonl --ojsonl split -n 5 --ocsv --folder s
+0 0 0 1 1 1
+
+$ mlr --ijsonl --from j.jsonl --ocsv cat then tee --ojsonl c
+1 1 1 1 1 1
+
+One earlier run of mlr --ijsonl --ojsonl --from i.jsonl flatten then tee --otsv o then tee --ojsonl --jvquoteall c, on records with other names, never ended. It was stopped after some minutes.

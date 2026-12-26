@@ -126,6 +126,18 @@ func TestNumberedFiles(t *testing.T) {
 	}
 }
 
+func TestCheckColumns(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "x")
+	for text, ok := range map[string]bool{`{"a":"1"}{"a":"2"}`: true, `{"a":"1"}{"b":"2"}`: false, `{"a"`: false} {
+		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkColumns(path); (err == nil) != ok {
+			t.Errorf("%s: %v", text, err)
+		}
+	}
+}
+
 func TestSplits(t *testing.T) {
 	for value, want := range map[string]bool{"-xI": true, "-ab": true, "-9x": true, "-a1": true, "-a": false, "-": false, "--": false, "-12": false, "-1.5": false, "-a b": false, "-a-b": false, "--xI": false, "x-I": false, "": false} {
 		if splits.MatchString(value) != want {
