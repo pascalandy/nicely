@@ -1,0 +1,326 @@
+# English catalog for ncly age.
+
+["age.summary"]
+description = "Summary of the provider"
+other = "Encrypt and decrypt files with age keys, SSH keys, or a passphrase"
+
+["age.command.passphrase"]
+description = "Summary of the passphrase group"
+other = "Work with files that a passphrase protects"
+
+["age.command.decrypt"]
+description = "Summary of decrypt"
+other = "Decrypt a file with the secret key of one of its recipients"
+
+["age.command.encrypt"]
+description = "Summary of encrypt"
+other = "Encrypt a file so that only the owners of the given keys can open it"
+
+["age.command.passphrase_decrypt"]
+description = "Summary of passphrase decrypt"
+other = "Decrypt a file with its passphrase"
+
+["age.command.passphrase_encrypt"]
+description = "Summary of passphrase encrypt"
+other = "Encrypt a file with a passphrase"
+
+["age.arg.input_encrypt"]
+description = "Summary of the input of an encrypt command"
+other = "File to encrypt. It stays as it is"
+
+["age.arg.input_decrypt"]
+description = "Summary of the input of a decrypt command"
+other = "Encrypted file, binary or armored. It stays as it is"
+
+["age.arg.output"]
+description = "Summary of the output argument"
+other = "File to write"
+
+["age.flag.recipient"]
+description = "Summary of --recipient"
+other = "Public key of one reader: an age key or an ssh-ed25519 or ssh-rsa key. Repeat it for more readers"
+
+["age.flag.recipients_file"]
+description = "Summary of --recipients-file"
+other = "File with one public key per line. Repeat it for more files"
+
+["age.flag.identity_encrypt"]
+description = "Summary of --identity of encrypt"
+other = "Secret key file whose owner can open the result. Repeat it for more files"
+
+["age.flag.identity_decrypt"]
+description = "Summary of --identity of decrypt"
+other = "Secret key file: an age key or an SSH private key. Repeat it to try more files"
+
+["age.flag.armor"]
+description = "Summary of --armor"
+other = "Write text that fits in an email instead of binary data"
+
+["age.flag.passphrase_file"]
+description = "Summary of --passphrase-file"
+other = "File that holds the passphrase, on one line"
+
+["age.flag.work_factor"]
+description = "Summary of --work-factor"
+other = "Cost of each guess at the passphrase, from 1 to 22. One more doubles the time and the memory"
+
+["age.flag.max_work_factor"]
+description = "Summary of --max-work-factor"
+other = "Highest work factor to accept, from 1 to 30"
+
+["age.flag.force"]
+description = "Summary of --force"
+other = "Replace the output when it exists"
+
+["age.text.encrypt_plan"]
+description = "Human output of a dry run of encrypt"
+other = "The keys work. The run would encrypt {{.Input}} into {{.Output}}."
+
+["age.text.encrypt_done"]
+description = "Human output after encryption"
+other = "Encrypted {{.Input}} into {{.Output}} ({{.Size}})."
+
+["age.text.decrypt_plan"]
+description = "Human output of a dry run of decrypt"
+other = "The key opens {{.Input}}. The run would write {{.Output}} ({{.Size}})."
+
+["age.text.decrypt_done"]
+description = "Human output after decryption"
+other = "Decrypted {{.Input}} into {{.Output}} ({{.Size}})."
+
+["age.text.skipped"]
+description = "Human output when age ignored some keys of a recipients file"
+one = "age skipped {{.Count}} key that it does not support. Its owner cannot open the file."
+other = "age skipped {{.Count}} keys that it does not support. Their owners cannot open the file."
+
+["age.error.file_not_found"]
+description = "Error for a missing file"
+other = "File not found: {{.Path}}."
+
+["age.hint.file_not_found"]
+description = "Hint for a missing file"
+other = "Check the path."
+
+["age.error.permission_denied"]
+description = "Error for a file or folder without the needed right"
+other = "Permission denied: {{.Path}}."
+
+["age.hint.permission_denied"]
+description = "Hint for a file or folder without the needed right"
+other = "Give your user the right to read the input and to write in the output folder."
+
+["age.error.invalid_recipient"]
+description = "Error for a public key that age cannot read"
+other = "A value of --recipient is not a valid public key."
+
+["age.hint.invalid_recipient"]
+description = "Hint for a public key that age cannot read"
+other = "Pass a complete public key that starts with age1, ssh-ed25519, or ssh-rsa."
+
+["age.error.recipient_secret"]
+description = "Error for a secret key given as a public key"
+other = "A secret key stands where a public key belongs."
+
+["age.hint.recipient_secret"]
+description = "Hint for a secret key given as a public key"
+other = "Give the file of the secret key to --identity instead. When a secret key was in a command line, replace that key."
+
+["age.error.invalid_recipients_file"]
+description = "Error for a recipients file that age cannot read"
+other = "{{.Path}} is not a valid recipients file."
+
+["age.hint.invalid_recipients_file"]
+description = "Hint for a recipients file that age cannot read"
+other = "Put one public key on each line: an age, ssh-ed25519, or ssh-rsa key. At least one is needed, and an RSA key needs 2048 bits or more."
+
+["age.error.mixed_recipients"]
+description = "Error for post-quantum and classic keys in one call"
+other = "Post-quantum and classic keys cannot protect the same file."
+
+["age.hint.mixed_recipients"]
+description = "Hint for post-quantum and classic keys in one call"
+other = "Use only post-quantum keys, which start with age1pq1, or only classic keys."
+
+["age.error.invalid_identity"]
+description = "Error for an identity file that age cannot read"
+other = "{{.Path}} is not a valid secret key file."
+
+["age.hint.invalid_identity"]
+description = "Hint for an identity file that age cannot read"
+other = "Give a file with age secret keys, or an ssh-ed25519 or ssh-rsa private key."
+
+["age.error.identity_public_key"]
+description = "Error for an SSH key whose public key is missing"
+other = "The SSH key {{.Path}} needs its public key."
+
+["age.hint.identity_public_key"]
+description = "Hint for an SSH key whose public key is missing"
+other = "Put the public key beside it, in a file with the same name and .pub."
+
+["age.error.identity_locked"]
+description = "Error for a secret key that needs a passphrase"
+other = "A secret key file is locked with a passphrase."
+
+["age.hint.identity_locked"]
+description = "Hint for a secret key that needs a passphrase"
+other = "For an age key file, run ncly age passphrase decrypt on it first, and give the result to --identity. For an SSH key, make a copy without a password with ssh-keygen -p."
+
+["age.error.invalid_passphrase_file"]
+description = "Error for a passphrase file with a wrong shape"
+other = "{{.Path}} does not hold one passphrase."
+
+["age.hint.invalid_passphrase_file"]
+description = "Hint for a passphrase file with a wrong shape"
+other = "Put the passphrase alone on one line of UTF-8 text, up to 4096 bytes."
+
+["age.error.no_match"]
+description = "Error for a file that no given key opens"
+other = "No given secret key opens {{.Path}}."
+
+["age.hint.no_match"]
+description = "Hint for a file that no given key opens"
+other = "Give the secret key of a recipient of this file."
+
+["age.error.passphrase_required"]
+description = "Error for a file that only a passphrase opens"
+other = "{{.Path}} is protected by a passphrase, not by a key."
+
+["age.hint.passphrase_required"]
+description = "Hint for a file that only a passphrase opens"
+other = "Use ncly age passphrase decrypt."
+
+["age.error.identity_required"]
+description = "Error for a file that only a key opens"
+other = "{{.Path}} is protected by a key, not by a passphrase."
+
+["age.hint.identity_required"]
+description = "Hint for a file that only a key opens"
+other = "Use ncly age decrypt with --identity."
+
+["age.error.wrong_passphrase"]
+description = "Error for a wrong passphrase"
+other = "The passphrase does not open {{.Path}}."
+
+["age.hint.wrong_passphrase"]
+description = "Hint for a wrong passphrase"
+other = "Check the passphrase in the file, such as a space at its end."
+
+["age.error.work_factor_too_high"]
+description = "Error for a passphrase file above the accepted cost"
+other = "The work factor of {{.Path}} is higher than the limit."
+
+["age.hint.work_factor_too_high"]
+description = "Hint for a passphrase file above the accepted cost"
+other = "Raise --max-work-factor, up to 30, when you trust the file. A factor of 23 needs 8 GB of memory, and each step doubles it."
+
+["age.error.invalid_file"]
+description = "Error for a file that age cannot decrypt"
+other = "{{.Path}} is not an age file, or it is damaged."
+
+["age.hint.invalid_file"]
+description = "Hint for a file that age cannot decrypt"
+other = "Get the file again. A missing end, a changed byte, or added data each stop the decryption."
+
+["age.error.empty_output"]
+description = "Error for an encrypted file with no content"
+other = "{{.Path}} decrypts to an empty file."
+
+["age.hint.empty_output"]
+description = "Hint for an encrypted file with no content"
+other = "Nothing was written, because the content has no bytes."
+
+["age.error.post_quantum_encrypt"]
+description = "Error for classic keys that the user forbids"
+other = "AGE_PQC_REQUIRED forbids a key that is not post-quantum."
+
+["age.hint.post_quantum_encrypt"]
+description = "Hint for classic keys that the user forbids"
+other = "Use a key that starts with age1pq1. Only the user can change the variable AGE_PQC_REQUIRED."
+
+["age.error.post_quantum_decrypt"]
+description = "Error for a file with classic keys that the user forbids"
+other = "AGE_PQC_REQUIRED forbids {{.Path}}, which is not post-quantum."
+
+["age.hint.post_quantum_decrypt"]
+description = "Hint for a file with classic keys that the user forbids"
+other = "Only the user can change the variable AGE_PQC_REQUIRED. The value ALLOW_ONLY_DECRYPT allows this command."
+
+["age.error.plugin_missing"]
+description = "Error for a key that needs a missing plugin"
+other = "A key needs a plugin of age that is not installed."
+
+["age.hint.plugin_missing"]
+description = "Hint for a key that needs a missing plugin"
+other = "Install the program age-plugin-NAME, where NAME follows age1 or AGE-PLUGIN- in the key."
+
+["age.error.plugin_failed"]
+description = "Error for a plugin of age that failed"
+other = "A plugin of age failed."
+
+["age.hint.plugin_failed"]
+description = "Hint for a plugin of age that failed"
+other = "Run age in a terminal with the same key, because a plugin can ask for a PIN or a touch. For a passphrase, use ncly age passphrase."
+
+["age.error.output_conflict"]
+description = "Error for an output that changed during the run"
+other = "{{.Path}} changed during the run, so it stays as it is."
+
+["age.hint.output_conflict"]
+description = "Hint for an output that changed during the run"
+other = "Look at the file, then run the command again."
+
+["age.error.runtime"]
+description = "Error for a failure of age without a known cause"
+other = "age failed on {{.Path}}, or its result was not complete."
+
+["age.hint.runtime"]
+description = "Hint for a failure of age without a known cause"
+other = "Nothing was written. Check the free space of the disk, then run age itself to see its message."
+
+["age.error.passphrase_stopped"]
+description = "Error for a passphrase helper that stopped"
+other = "The passphrase helper of age stopped on {{.Path}}."
+
+["age.hint.passphrase_stopped"]
+description = "Hint for a passphrase helper that stopped"
+other = "The memory was probably too small. Use a lower --work-factor, or a machine with more memory. A factor of 22 needs 4 GB."
+
+["age.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["age.error.system"]
+description = "Error for a failure of the system"
+other = "The system refused a step: {{.Detail}}."
+
+["age.hint.input"]
+description = "Hint for an input that is no regular file"
+other = "Pass the path of a regular file."
+
+["age.hint.same_file"]
+description = "Hint for an output that is also an input"
+other = "Choose another output."
+
+["age.hint.output"]
+description = "Hint for an unusable output path"
+other = "Choose a file name in an existing folder."
+
+["age.hint.recipient"]
+description = "Hint for a call without a recipient"
+other = "Give --recipient, --recipients-file, or --identity."
+
+["age.hint.identity"]
+description = "Hint for a call without an identity"
+other = "Give --identity with a secret key file."
+
+["age.hint.work_factor"]
+description = "Hint for an invalid work factor"
+other = "Pass a number from 1 to 22. The default of 18 suits most files."
+
+["age.hint.max_work_factor"]
+description = "Hint for an invalid work factor limit"
+other = "Pass a number from 1 to 30."
+
+["age.hint.pqc_setting"]
+description = "Hint for an unknown value of AGE_PQC_REQUIRED"
+other = "Set it to YES, ALLOW_ONLY_DECRYPT, or ALLOW_INSECURE, or remove it."

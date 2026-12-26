@@ -1,0 +1,287 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "age"
+executable = "age"
+public_name = "age"
+version = "1.4.0"
+
+[[programs]]
+executable = "age-plugin-batchpass"
+version = "1.4.0"
+
+[[sources]]
+id = "age-help"
+kind = "help"
+revision = "1.4.0"
+location = "sources/age-help.txt"
+sha256 = "035d87d187a1a0c9453386d56469a566bdf7652d2342cfac7f30360f0f4a77db"
+items = [
+  "encrypt",
+  "encrypt-recipient",
+  "encrypt-recipients-file",
+  "encrypt-identity",
+  "encrypt-armor",
+  "encrypt-passphrase",
+  "encrypt-passphrase-armor",
+  "decrypt",
+  "decrypt-passphrase",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "age-manual"
+kind = "manual"
+revision = "1.4.0"
+location = "sources/age-manual.txt"
+sha256 = "ec98914e9c41e65ca7e8dd601e906e98f0e186c9c866c6810344e7d409f1be6d"
+items = [
+  "encrypt-ssh",
+  "encrypt-many",
+  "decrypt-many",
+]
+
+[[sources]]
+id = "age-batchpass-help"
+kind = "help"
+revision = "1.4.0"
+location = "sources/age-batchpass-help.txt"
+sha256 = "7bb42f96aea9ec7e2be928277b2296334cc2c035182e7983a8bdde420dddd2ef"
+items = []
+
+[[sources]]
+id = "age-batchpass-manual"
+kind = "manual"
+revision = "1.4.0"
+location = "sources/age-batchpass-manual.txt"
+sha256 = "0599f65818b32bdc08f05f3658cf34845cb6278d8eeff1a72a8390b6ece4e15b"
+items = [
+  "encrypt-plugin-batchpass",
+  "decrypt-plugin-batchpass",
+  "encrypt-work-factor",
+  "decrypt-max-work-factor",
+]
+
+[[sources]]
+id = "age-experiments"
+kind = "docs"
+revision = "1.4.0"
+location = "sources/age-experiments.txt"
+sha256 = "b44e14446845ea168f8fca605a2b98ea5f57cfc144fe7626c8d57dd3467a3073"
+items = []
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encrypt-passphrase"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decrypt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decrypt-passphrase"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encrypt"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--encrypt"]
+target = "result"
+job = "encrypt"
+
+[[coverage]]
+id = "encrypt-recipient"
+source_id = "age-help"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "--recipient"]
+target = "parameter"
+job = "encrypt"
+name = "recipient"
+assertion = "encrypt-recipient"
+
+[[coverage]]
+id = "encrypt-recipients-file"
+source_id = "age-help"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "--recipients-file"]
+target = "parameter"
+job = "encrypt"
+name = "recipients-file"
+assertion = "encrypt-recipients-file"
+
+[[coverage]]
+id = "encrypt-identity"
+source_id = "age-help"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "--identity"]
+target = "parameter"
+job = "encrypt"
+name = "identity"
+assertion = "encrypt-identity"
+
+[[coverage]]
+id = "encrypt-armor"
+source_id = "age-help"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "--armor"]
+target = "parameter"
+job = "encrypt"
+name = "armor"
+assertion = "encrypt-armor"
+
+[[coverage]]
+id = "encrypt-passphrase"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--encrypt", "--passphrase"]
+target = "result"
+job = "encrypt-passphrase"
+
+[[coverage]]
+id = "encrypt-passphrase-armor"
+source_id = "age-help"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "--passphrase", "--armor"]
+target = "parameter"
+job = "encrypt-passphrase"
+name = "armor"
+assertion = "encrypt-passphrase-armor"
+
+[[coverage]]
+id = "decrypt"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--decrypt", "--identity"]
+target = "result"
+job = "decrypt"
+
+[[coverage]]
+id = "decrypt-passphrase"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--decrypt"]
+target = "result"
+job = "decrypt-passphrase"
+
+[[coverage]]
+id = "show-help"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "age-help"
+kind = "operation"
+source = "age"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "encrypt-ssh"
+source_id = "age-manual"
+kind = "example"
+source = "age"
+flags = ["--encrypt", "--recipient"]
+target = "variant"
+job = "encrypt"
+name = "ssh-recipient"
+assertion = "encrypt-ssh"
+
+[[coverage]]
+id = "encrypt-many"
+source_id = "age-manual"
+kind = "example"
+source = "age"
+flags = ["--encrypt", "--recipient", "--recipient"]
+target = "variant"
+job = "encrypt"
+name = "several-recipients"
+assertion = "encrypt-many"
+
+[[coverage]]
+id = "decrypt-many"
+source_id = "age-manual"
+kind = "flag"
+source = "age"
+flags = ["--decrypt", "--identity", "--identity"]
+target = "parameter"
+job = "decrypt"
+name = "identity"
+assertion = "decrypt-many"
+
+[[coverage]]
+id = "encrypt-plugin-batchpass"
+source_id = "age-batchpass-manual"
+kind = "example"
+source = "age"
+flags = ["--encrypt", "-j", "batchpass"]
+target = "result"
+job = "encrypt-passphrase"
+
+[[coverage]]
+id = "decrypt-plugin-batchpass"
+source_id = "age-batchpass-manual"
+kind = "example"
+source = "age"
+flags = ["--decrypt", "-j", "batchpass"]
+target = "result"
+job = "decrypt-passphrase"
+
+[[coverage]]
+id = "encrypt-work-factor"
+source_id = "age-batchpass-manual"
+kind = "flag"
+source = "age"
+flags = ["--encrypt", "-j", "batchpass"]
+target = "parameter"
+job = "encrypt-passphrase"
+name = "work-factor"
+assertion = "encrypt-work-factor"
+
+[[coverage]]
+id = "decrypt-max-work-factor"
+source_id = "age-batchpass-manual"
+kind = "flag"
+source = "age"
+flags = ["--decrypt", "-j", "batchpass"]
+target = "parameter"
+job = "decrypt-passphrase"
+name = "max-work-factor"
+assertion = "decrypt-max-work-factor"
