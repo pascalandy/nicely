@@ -1,9 +1,6 @@
 package client
 
 import (
-	"bytes"
-	"io"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -238,9 +235,6 @@ func (r Request) problems(stderr string) ([]Problem, error) {
 		if !ok || problem.Kind == "unreadable_page" && problem.Page == 0 {
 			return nil, errShape
 		}
-		if problem.Kind == "no_text" && !hasEnd(file) {
-			problem.Kind = "unreadable"
-		}
 		// A file that the caller named must open. In a folder, the search goes on without it.
 		if named := r.original(name); named != "" && problem.Kind == "unreadable" {
 			return nil, &DocumentError{named}
@@ -249,22 +243,4 @@ func (r Request) problems(stderr string) ([]Problem, error) {
 		list = append(list, problem)
 	}
 	return list, nil
-}
-
-// tail is the part at the end of a PDF that holds its end mark.
-const tail = 1024
-
-// hasEnd reports a PDF with its end mark. A cut linearized file opens without a page, so pdfgrep calls it a file without text.
-func hasEnd(path string) bool {
-	file, err := os.Open(path)
-	if err != nil {
-		return false
-	}
-	defer func() { _ = file.Close() }()
-	info, err := file.Stat()
-	if err != nil {
-		return false
-	}
-	data, err := io.ReadAll(io.NewSectionReader(file, max(0, info.Size()-tail), tail))
-	return err == nil && bytes.Contains(data, []byte("%%EOF"))
 }

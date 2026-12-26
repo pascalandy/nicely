@@ -3,9 +3,7 @@ package client
 
 import (
 	"context"
-	"io/fs"
 	"os"
-	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
@@ -48,9 +46,6 @@ func (r Request) checkPaths() error {
 		if info, err := os.Stat(path); err == nil && info.IsDir() {
 			if !r.Recursive {
 				return invalid("folder", "folder", "Path", path)
-			}
-			if special := r.special(path); special != "" {
-				return invalid("special", "special", "Path", special)
 			}
 			continue
 		}
@@ -99,13 +94,13 @@ func (c Client) Search(ctx context.Context, call provider.Call, r Request) (Resu
 	return res, nil
 }
 
-// sameMatch compares a match of both searches. Only lines "--" can be missing with context.
+// sameMatch compares a match of both searches without its lines "--", because only those can differ.
 func sameMatch(line, exact Line) bool {
-	text := strings.ReplaceAll("\n"+exact.Text+"\n", "\n--\n", "\n")
-	for strings.Contains(text, "\n--\n") {
-		text = strings.ReplaceAll(text, "\n--\n", "\n")
-	}
-	return line.File == exact.File && line.Page == exact.Page && strings.Trim("\n"+line.Text, "\n") == strings.Trim(text, "\n") || line == exact
+	return line.File == exact.File && line.Page == exact.Page && slices.Equal(withoutDashes(line.Text), withoutDashes(exact.Text))
+}
+
+func withoutDashes(text string) []string {
+	return slices.DeleteFunc(strings.Split(text, "\n"), func(line string) bool { return line == "--" })
 }
 
 // Matches finds only the matched texts.
@@ -203,41 +198,18 @@ func (c Client) run(ctx context.Context, call provider.Call, r Request) (Result,
 	return res, nil
 }
 
-// complete reports a count for each file that the caller named.
+// complete reports a count for each file that the caller named. "-a.pdf" and "./-a.pdf" are the same file.
 func (r Request) complete(counts []FileCount) bool {
 	seen := map[string]bool{}
 	for _, count := range counts {
-		seen[count.File] = true
+		seen[platform.FileArg(count.File)] = true
 	}
 	for _, path := range r.Paths {
-		if info, err := os.Stat(path); err == nil && !info.IsDir() && !seen[path] {
+		if info, err := os.Stat(path); err == nil && !info.IsDir() && !seen[platform.FileArg(path)] {
 			return false
 		}
 	}
 	return true
-}
-
-// special finds a pipe, a socket, or a device that pdfgrep would open in a folder. A pipe would block the search.
-func (r Request) special(root string) string {
-	globs := r.Include
-	if len(globs) == 0 {
-		globs = []string{"*.[pP][dD][fF]"}
-	}
-	fits := func(globs []string, name string) bool {
-		return slices.ContainsFunc(globs, func(glob string) bool { ok, err := filepath.Match(glob, name); return ok || err != nil })
-	}
-	found := ""
-	_ = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil || entry.IsDir() || entry.Type().IsRegular() || !fits(globs, entry.Name()) || fits(r.Exclude, entry.Name()) {
-			return nil
-		}
-		if info, err := os.Stat(path); err == nil && !info.IsDir() && !info.Mode().IsRegular() {
-			found = path
-			return filepath.SkipAll
-		}
-		return nil
-	})
-	return found
 }
 
 // total counts what the result lists as a match.
