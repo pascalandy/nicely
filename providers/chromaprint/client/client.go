@@ -6,7 +6,6 @@ import (
 	"errors"
 	"math"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -33,8 +32,10 @@ type Print struct {
 
 // Audio describes what fpcalc read of one file.
 type Audio struct {
-	// Duration is what the file states, or 0 when it states nothing.
+	// Duration is what the file states, or what fpcalc read of a whole file that states nothing. It is 0 for unknown.
 	Duration float64
+	// Checked means that the file states its length, so that a lost part shows.
+	Checked bool
 	// Analyzed is the length of the audio that fpcalc read, within an eighth of a second.
 	// It is 0 when the audio is too short to measure.
 	Analyzed float64
@@ -85,42 +86,95 @@ func (c Client) run(ctx context.Context, call provider.Call, input string, o Opt
 	if problem != nil {
 		return nil, false, &WrapError{*problem}
 	}
-	if err := mapExit(input, ended, o.AllowDamaged); err != nil {
+	damaged, err := mapExit(input, ended, o.AllowDamaged)
+	if err != nil {
 		return nil, false, err
 	}
 	answers, ok := parse(ended.Stdout, o)
 	if !ok {
 		return nil, false, &WrapError{ended.Malformed()}
 	}
-	return answers, strings.Contains(string(ended.Stderr), "ERROR: "), nil
+	return answers, damaged, nil
 }
 
-// survey reads the audio once with algorithm 2, whose number of items gives the length of the audio.
+// survey reads the audio with algorithm 2, whose number of items gives the length of the audio.
 // fpcalc exits 0 for many cut files, and prints the duration that their header states.
+// The fingerprint is empty when the caller needs another run.
 func (c Client) survey(ctx context.Context, call provider.Call, input string, o Options) (Audio, Print, error) {
-	cut, err := cutWAV(input)
-	if err != nil {
-		return Audio{}, Print{}, err
+	kind, broken := unstated, false
+	if o.Format == "" {
+		var err error
+		if kind, broken, err = readLength(input); err != nil {
+			return Audio{}, Print{}, err
+		}
 	}
-	if cut && !o.AllowDamaged {
+	if broken && !o.AllowDamaged {
 		return Audio{}, Print{}, &DamagedError{input}
 	}
-	answers, damaged, err := c.run(ctx, call, input, o.plain())
+	plain := o.plain()
+	if kind == guessed {
+		plain.Length = 0
+	}
+	answers, damaged, err := c.run(ctx, call, input, plain)
 	var short *TooShortError
 	if errors.As(err, &short) && o.Algorithm == shortestAlgorithm {
-		return Audio{Damaged: cut}, Print{}, nil
+		return c.shortSurvey(ctx, call, input, o, kind, broken)
 	}
 	if err != nil {
 		return Audio{}, Print{}, err
 	}
-	a := Audio{Duration: *answers[0].Duration, Analyzed: seconds(answers[0].print.Items), Damaged: damaged || cut}
-	if a.Duration > 0 && o.within(a.Duration)-a.Analyzed > tolerance {
-		if !o.AllowDamaged {
-			return Audio{}, Print{}, &DamagedError{input}
+	found := answers[0].print
+	a := Audio{Duration: *answers[0].Duration, Analyzed: seconds(found.Items), Damaged: damaged || broken}
+	a.Checked = kind == stated && a.Duration > 0
+	if a.Duration == 0 && plain.Length > 0 {
+		plain.Length = 0
+		if answers, damaged, err = c.run(ctx, call, input, plain); err != nil {
+			return Audio{}, Print{}, err
 		}
-		a.Damaged = true
+		a.Damaged = a.Damaged || damaged
 	}
-	return a, answers[0].print, nil
+	if kind == guessed || a.Duration == 0 {
+		// The whole file was read, so its own length is known.
+		// The middle between this number of items and the next is closest.
+		items := answers[0].print.Items
+		a.Duration = math.Round((seconds(items)+seconds(items+1))*5) / 10
+		a.Analyzed = o.within(a.Duration)
+		if kind == guessed && a.Duration > a.Analyzed {
+			// This fingerprint covers more than the caller wants.
+			found = Print{}
+		}
+		return a, found, nil
+	}
+	return a, found, a.compare(input, o, a.Analyzed)
+}
+
+// shortSurvey reads audio that is too short for algorithm 2. Its length is then below that of the first item.
+func (c Client) shortSurvey(ctx context.Context, call provider.Call, input string, o Options, kind length, broken bool) (Audio, Print, error) {
+	plain := o.plain()
+	plain.Algorithm = shortestAlgorithm
+	answers, damaged, err := c.run(ctx, call, input, plain)
+	if err != nil {
+		return Audio{}, Print{}, err
+	}
+	a := Audio{Damaged: damaged || broken}
+	if kind == guessed {
+		return a, Print{}, nil
+	}
+	a.Duration = *answers[0].Duration
+	a.Checked = kind == stated && a.Duration > 0
+	return a, Print{}, a.compare(input, o, seconds(1))
+}
+
+// compare refuses or marks a file that lost more than the tolerance.
+func (a *Audio) compare(input string, o Options, read float64) error {
+	if a.Duration == 0 || o.within(a.Duration)-read <= tolerance {
+		return nil
+	}
+	if !o.AllowDamaged {
+		return &DamagedError{input}
+	}
+	a.Damaged = true
+	return nil
 }
 
 // seconds gives the length of the audio behind n items of algorithm 2.
@@ -136,14 +190,13 @@ func (c Client) Whole(ctx context.Context, call provider.Call, input string, o O
 	if err != nil {
 		return Whole{}, err
 	}
-	if o == o.plain() {
+	if o == o.plain() && found.Items > 0 {
 		return Whole{audio, found}, nil
 	}
 	answers, damaged, err := c.run(ctx, call, input, o)
 	if err != nil {
 		return Whole{}, err
 	}
-	audio.Duration = *answers[0].Duration
 	audio.Damaged = audio.Damaged || damaged
 	return Whole{audio, answers[0].print}, nil
 }

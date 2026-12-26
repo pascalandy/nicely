@@ -114,33 +114,71 @@ func TestPaths(t *testing.T) {
 
 func TestShortest(t *testing.T) {
 	fake(t, `case "$all" in *"-algorithm 5"*) ;; *) echo 'ERROR: Empty fingerprint' >&2; exit 2;; esac`)
-	input := writeFile(t, filepath.Join(t.TempDir(), "a.mp3"), "x")
-	if out, v, _ := run(t, newCall(t, "fingerprint", flags{"algorithm": "5"}, input)); v.Exit != 0 {
+	whole := writeFile(t, filepath.Join(t.TempDir(), "a.aac"), "\xff\xf1\x50\x80........")
+	if out, v, _ := run(t, newCall(t, "fingerprint", flags{"algorithm": "5"}, whole)); v.Exit != 0 {
 		t.Errorf("%+v %v", v, out)
 	}
-	if _, v, _ := run(t, newCall(t, "fingerprint", flags{"algorithm": "1"}, input)); v != refusal(client.CodeTooShort) {
+	// The program reads under three seconds, and says that the file holds 20.
+	cut := writeFile(t, filepath.Join(t.TempDir(), "a.mp3"), "x")
+	for _, verb := range []string{"fingerprint", "chunks"} {
+		f := flags{"algorithm": "5", "chunk": "15"}
+		if _, v, _ := run(t, newCall(t, verb, f, cut)); v != refusal(client.CodeDamaged) {
+			t.Errorf("%s: %+v", verb, v)
+		}
+		f["allow-damaged"] = "true"
+		out, v, _ := run(t, newCall(t, verb, f, cut))
+		if data, _ := out.Data.(fields); v.Exit != 0 || data["damaged"] != true && data["damaged_count"] != 1 {
+			t.Errorf("allowed %s: %+v %v", verb, v, data)
+		}
+	}
+	if _, v, _ := run(t, newCall(t, "fingerprint", flags{"algorithm": "1"}, cut)); v != refusal(client.CodeTooShort) {
 		t.Errorf("%+v", v)
 	}
 }
 
-func TestCutWAV(t *testing.T) {
-	fake(t, "")
-	dir := t.TempDir()
+func TestBrokenWAV(t *testing.T) {
+	log := fake(t, "")
+	input := writeFile(t, filepath.Join(t.TempDir(), "a.wav"), "RIFF\x20\x00\x00\x00WAVEdata\x09\x00\x00\x0012345678")
+	if _, v, _ := run(t, newCall(t, "fingerprint", nil, input)); v != refusal(client.CodeDamaged) {
+		t.Errorf("%+v", v)
+	}
+	if _, err := os.Stat(log); err == nil {
+		t.Error("fpcalc read a broken file")
+	}
+	out, v, _ := run(t, newCall(t, "fingerprint", flags{"allow-damaged": "true"}, input))
+	if data, _ := out.Data.(fields); v.Exit != 0 || data["damaged_count"] != 1 {
+		t.Errorf("%+v %v", v, data)
+	}
+	// Samples without a header can start with any bytes.
+	if _, v, _ := run(t, newCall(t, "fingerprint", flags{"format": "u8"}, input)); v.Exit != 0 {
+		t.Errorf("%+v", v)
+	}
+}
+
+// TestGuessedLength gives the durations of the program that it takes from the first frames, or not at all.
+func TestGuessedLength(t *testing.T) {
+	const aac = "\xff\xf1\x50\x80........"
 	for name, tc := range map[string]struct {
-		size string
-		want contract.Verdict
+		data, stated, length string
+		duration, analyzed   float64
+		calls                int
 	}{
-		"whole": {"\x08\x00\x00\x00", contract.Verdict{}},
-		"cut":   {"\x40\x00\x00\x00", refusal(client.CodeDamaged)},
-		"piped": {"\xff\xff\xff\xff", contract.Verdict{}},
+		"aac":          {aac, "157.41", "120", 20, 20, 1},
+		"longer aac":   {aac, "157.41", "7", 20, 7, 2},
+		"no duration":  {"x", "0.00", "120", 20, 20, 2},
+		"no duration0": {"x", "0.00", "0", 20, 20, 1},
 	} {
-		input := writeFile(t, filepath.Join(dir, name), "RIFF"+tc.size+"WAVEdata")
-		if _, v, _ := run(t, newCall(t, "fingerprint", nil, input)); v != tc.want {
-			t.Errorf("%s: %+v", name, v)
+		log := fake(t, `echo '{"duration": `+tc.stated+`, "fingerprint": "`+text(2)+`"}'; exit 0`)
+		input := writeFile(t, filepath.Join(t.TempDir(), "a"), tc.data)
+		call := newCall(t, "fingerprint", flags{"length": tc.length}, input)
+		out := Provider.Handlers[call.Path](t.Context(), call)
+		if len(out.Errors) > 0 {
+			t.Fatalf("%s: %+v", name, out.Errors)
 		}
-		out, v, _ := run(t, newCall(t, "fingerprint", flags{"allow-damaged": "true"}, input))
-		if data, _ := out.Data.(fields); v.Exit != 0 || (data["damaged_count"] == 1) != (name == "cut") {
-			t.Errorf("allowed %s: %+v %v", name, v, data)
+		data, _ := out.Results[0].Data.(fields)
+		calls, err := os.ReadFile(log)
+		if err != nil || data["duration_seconds"] != tc.duration || data["analyzed_seconds"] != tc.analyzed || data["length_checked"] != false || data["damaged"] != false || strings.Count(string(calls), "\n") != tc.calls {
+			t.Errorf("%s: %v %s", name, data, calls)
 		}
 	}
 }

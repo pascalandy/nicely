@@ -67,27 +67,32 @@ var stderrRows = []struct {
 }
 
 // mapExit reads exit 2, which means no result, and exit 3, which means a result of damaged audio.
-func mapExit(path string, ended wrap.Ended, allowDamaged bool) error {
-	if ended.Exit == 0 {
-		return nil
+// It also reads the error line that can come with exit 0. broken means damaged audio that the caller allows.
+func mapExit(path string, ended wrap.Ended, allowDamaged bool) (broken bool, err error) {
+	line := "\n" + string(ended.Stderr)
+	if ended.Exit == 0 && !strings.Contains(line, "\nERROR: ") {
+		return false, nil
 	}
-	if ended.Exit != 2 && ended.Exit != 3 {
-		return &WrapError{ended.Failed()}
+	if ended.Exit != 0 && ended.Exit != 2 && ended.Exit != 3 {
+		return false, &WrapError{ended.Failed()}
 	}
 	for _, row := range stderrRows {
-		if row.cause == damaged && allowDamaged || !strings.Contains("\n"+string(ended.Stderr), "\n"+row.start) {
+		if !strings.Contains(line, "\n"+row.start) {
 			continue
 		}
 		switch row.cause {
 		case gone:
-			return &UsageError{"input", "the file is gone or closed: " + path}
+			return false, &UsageError{"input", "the file is gone or closed: " + path}
 		case unreadable:
-			return &UnreadableError{path}
+			return false, &UnreadableError{path}
 		case short:
-			return &TooShortError{path}
+			return false, &TooShortError{path}
 		case damaged:
-			return &DamagedError{path}
+			if allowDamaged && ended.Exit != 2 {
+				return true, nil
+			}
+			return false, &DamagedError{path}
 		}
 	}
-	return errors.New("fpcalc failed")
+	return false, errors.New("fpcalc failed")
 }

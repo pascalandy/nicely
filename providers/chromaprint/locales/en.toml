@@ -76,6 +76,10 @@ other = "Only the first {{.Seconds}} s were read"
 description = "Line for a file that was read in part"
 other = "The file is damaged, so its fingerprint covers only the part that could be read"
 
+["chromaprint.text.unchecked"]
+description = "Line for a file that does not state its length"
+other = "The file does not state its length, so a lost part cannot be found"
+
 ["chromaprint.text.chunk"]
 description = "Line above the fingerprint of a part"
 other = "From {{.Start}} s, for {{.Seconds}} s"

@@ -102,7 +102,7 @@ func round(v float64, digits int) float64 {
 
 // describe gives the keys that tell how much of the audio fpcalc read, and prints a line for each limit.
 func describe(call provider.Call, a client.Audio, o client.Options) fields {
-	data := fields{"duration_seconds": nil, "analyzed_seconds": nil, "stopped_at_length": o.Length > 0 && a.Duration > o.Length, "damaged": a.Damaged}
+	data := fields{"duration_seconds": nil, "analyzed_seconds": nil, "stopped_at_length": o.Length > 0 && a.Duration > o.Length, "damaged": a.Damaged, "length_checked": a.Checked}
 	if a.Duration > 0 {
 		data["duration_seconds"] = a.Duration
 	}
@@ -118,6 +118,8 @@ func describe(call provider.Call, a client.Audio, o client.Options) fields {
 	}
 	if a.Damaged {
 		say(call, "damaged", nil)
+	} else if !a.Checked {
+		say(call, "unchecked", nil)
 	}
 	return data
 }

@@ -1,0 +1,40 @@
+Runs of fpcalc 1.6.2 on synthetic audio that show how a length can be wrong. Lines are cut at 130 characters.
+quiet.aac and quiet.mp3 hold 12 s: 4 s of silence, then 8 s of sound. quiet.mp3 has no Xing header. s.wav holds 8 s.
+small.wav and large.wav are copies of s.wav whose data chunk states half and double the size. cut.ogg is half of t.ogg, which holds 8 s.
+start.mp3 is the first 2.3 s of an MP3 file of 20 s.
+
+$ fpcalc -json quiet.aac
+{"duration": 157.41, "fingerprint": "AQAATEmUaEkSRZEGAAAA4DgeAgQe4MeP44eWZynyH_6k4yEqJjxeXOCPHz-SHdGPB0-i4sKVBn-MZhn6p7jwZ8iDHxc8v
+[exit 0]
+
+$ fpcalc -json -length 0 quiet.mp3
+{"duration": 30.74, "fingerprint": "AQAATEmUaEkSRZEGAAAA4DgeHiDwAPhx_NDy7MifHP4UPDgTHj1OgT9-_Eh2RD-OJ1GDC1ca_DGaZeif4sKfIQ9-XPD84j
+[exit 0]
+
+$ fpcalc -json s.wav
+{"duration": 8.00, "fingerprint": "AQAAK9FSKc8SJDl-PGtwJbhS_HFQZmh-48E_5HiOC_6Lx8ePK8eOLPs1fABnHOfxH4eO4z8e_PjRJ8iJ5D7xRMeFPTi8HBc
+[exit 0]
+
+$ fpcalc -json small.wav
+{"duration": 4.00, "fingerprint": "AQAAC9FSKc8SJDl-PGtwJbhS_HFQZmh-48E_AOCZcQwTJAgYFg"}
+[exit 0]
+
+$ fpcalc -json large.wav
+{"duration": 8.00, "fingerprint": "AQAAK9FSKc8SJDl-PGtwJbhS_HFQZmh-48E_5HiOC_6Lx8ePK8eOLPs1fABnHOfxH4eO4z8e_PjRJ8iJ5D7xRMeFPTi8HBc
+[exit 0]
+
+$ fpcalc -json t.ogg
+{"duration": 8.00, "fingerprint": "AQAAK9FSKc8SJDl-PFmDJ7hS_HFQZmh-48E_5HiOC_7x-MRzfMeOLPs1fDh4HOfxH4eO4z8e_PjRJ8iJ5D7xRMeFPTi8HBc
+[exit 0]
+
+$ fpcalc -json cut.ogg
+{"duration": 3.04, "fingerprint": "AQAAA9FSKc8SJDl-AOCZAQ"}
+[exit 0]
+
+$ fpcalc -json start.mp3
+ERROR: Empty fingerprint
+[exit 2]
+
+$ fpcalc -json -algorithm 5 start.mp3
+{"duration": 20.07, "fingerprint": "BAAABAorJRd-4ABhCQQ"}
+[exit 0]

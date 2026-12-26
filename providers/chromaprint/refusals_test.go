@@ -18,23 +18,36 @@ func TestUsage(t *testing.T) {
 	log := fake(t, "")
 	dir := t.TempDir()
 	song := writeFile(t, filepath.Join(dir, "a.mp3"), "x")
-	for name, f := range map[string]flags{
-		"negative length": {"length": "-1"},
-		"length NaN":      {"length": "NaN"},
-		"long":            {"length": "1000001"},
-		"algorithm 6":     {"algorithm": "6"},
-		"signed only":     {"signed": "true"},
-		"rate only":       {"rate": "8000"},
-		"channels only":   {"channels": "2"},
-		"other format":    {"format": "mp3"},
-		"rate 0":          {"format": "u8", "rate": "0"},
-		"high rate":       {"format": "u8", "rate": "768001"},
-		"many channels":   {"format": "u8", "channels": "17"},
-		"chunk 0":         {"chunk": "0"},
-		"no chunk":        {"chunk": "x"},
+	hints := newCall(t, "chunks", nil).Printer
+	for name, tc := range map[string]struct {
+		flags flags
+		hint  string
+	}{
+		"negative length": {flags{"length": "-1"}, "length"},
+		"length NaN":      {flags{"length": "NaN"}, "length"},
+		"long":            {flags{"length": "1000001"}, "length"},
+		"algorithm 0":     {flags{"algorithm": "0"}, "algorithm"},
+		"algorithm 6":     {flags{"algorithm": "6"}, "algorithm"},
+		"signed only":     {flags{"signed": "true"}, "signed"},
+		"rate only":       {flags{"rate": "8000"}, "format"},
+		"channels only":   {flags{"channels": "2"}, "format"},
+		"other format":    {flags{"format": "mp3"}, "format"},
+		"rate 0":          {flags{"format": "u8", "rate": "0"}, "rate"},
+		"high rate":       {flags{"format": "u8", "rate": "768001"}, "rate"},
+		"channels 0":      {flags{"format": "u8", "channels": "0"}, "channels"},
+		"many channels":   {flags{"format": "u8", "channels": "17"}, "channels"},
+		"chunk 0":         {flags{"chunk": "0"}, "chunk"},
+		"negative chunk":  {flags{"chunk": "-1"}, "chunk"},
+		"long chunk":      {flags{"chunk": "1000001"}, "chunk"},
+		"chunk NaN":       {flags{"chunk": "NaN"}, "chunk"},
+		"no chunk":        {flags{"chunk": "x"}, "chunk"},
 	} {
-		if _, v, _ := run(t, newCall(t, "chunks", f, song)); v != refusal(contract.UsageInvalid) {
-			t.Errorf("%s: %+v", name, v)
+		if _, given := tc.flags["chunk"]; !given {
+			tc.flags["chunk"] = "5"
+		}
+		out, v, _ := run(t, newCall(t, "chunks", tc.flags, song))
+		if v != refusal(contract.UsageInvalid) || out.Errors[0].Hint != hints.T("chromaprint.hint."+tc.hint, nil) {
+			t.Errorf("%s: %+v %+v", name, v, out.Errors)
 		}
 	}
 	for name, content := range map[string]string{"hls": "#EXTM3U\n", "concat": "\ufeffffconcat version 1.0\n", "dash": "<?xml version=\"1.0\"?>\n<MPD>"} {
@@ -71,6 +84,9 @@ func TestToolAnswers(t *testing.T) {
 		"lost end":        {lost, nil, refusal(client.CodeDamaged)},
 		"allowed loss":    {lost, flags{"allow-damaged": "true"}, contract.Verdict{}},
 		"allowed error":   {noted, flags{"allow-damaged": "true"}, contract.Verdict{}},
+		"error, exit 0":   {noted, nil, refusal(client.CodeDamaged)},
+		"unknown, exit 0": {"echo 'ERROR: odd' >&2", nil, failed},
+		"allowed, exit 3": {say("ERROR: Error reading from the audio source (Invalid data)", 3), flags{"allow-damaged": "true"}, failed},
 		"unknown error":   {say("ERROR: odd", 2), nil, failed},
 		"unknown exit":    {say("ERROR: Empty fingerprint", 4), nil, failed},
 		"no output":       {"exit 0", nil, failed},

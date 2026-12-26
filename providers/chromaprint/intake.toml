@@ -30,14 +30,14 @@ read = "Every run with exit 2 or 3"
 
 [[facts]]
 kind = "sourced"
-statement = "Gap exit-lies: fpcalc exits 0 for many cut files, such as MP3 and Matroska, and prints the duration that the header states. The number of items of algorithm 2 shows the audio that was read, so the client compares both and refuses a loss over one second. A cut WAV file changes the printed duration, so the client compares its header with its size."
+statement = "Gap exit-lies: fpcalc exits 0 for many cut files, such as MP3 and Matroska, and prints the duration that the header states. The number of items of algorithm 2 shows the audio that was read, so the client compares both and refuses a loss over one second. A WAV file with a wrong size changes the printed duration, so the client compares its sizes with its content."
 source = "sources/fpcalc-experiments.txt"
 revision = "1.6.2"
 read = "The runs on trunc.mp3, zc.mka, vs.mkv and trunc.wav"
 
 [[facts]]
 kind = "sourced"
-statement = "Unseen losses: a cut Ogg file gives a shorter duration and exit 0, so nothing shows the loss. The skill states this limit."
+statement = "Unseen losses: a cut Ogg file gives a shorter duration and exit 0, so nothing shows the loss. The answer has length_checked false for a file that does not state its length."
 source = "sources/fpcalc-experiments.txt"
 revision = "1.6.2"
 read = "The run on zc.ogg"
@@ -89,8 +89,11 @@ kind = "inference"
 statement = "The message 'Could not open the codec' stands in the text of the executable, and one run with 999 channels gave it. It means audio that this build cannot decode."
 
 [[facts]]
-kind = "inference"
-statement = "A file whose stated duration is only an estimate, such as an MP3 file with a variable bitrate and no header, can be refused as damaged. The option --allow-damaged then gives its fingerprint."
+kind = "sourced"
+statement = "FFmpeg only guesses the duration of an AAC file, and of an MP3 file without a Xing, Info or VBRI header. One AAC file of 12 s gave 157 s. The client then reads the whole file, and takes the duration from the number of items."
+source = "sources/fpcalc-durations.txt"
+revision = "1.6.2"
+read = "quiet.aac, quiet.mp3, and small.wav"
 
 [[experiments]]
 command = "fpcalc -json trunc.mp3"
