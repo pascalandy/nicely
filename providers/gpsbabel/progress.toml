@@ -10,8 +10,10 @@ flags = ["-w"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:42"
 
 [[jobs]]
 id = "convert-tracks"
@@ -20,8 +22,10 @@ flags = ["-t"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:71"
 
 [[jobs]]
 id = "convert-routes"
@@ -30,8 +34,10 @@ flags = ["-r"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:97"
 
 [[jobs]]
 id = "convert-custom-style"
@@ -40,8 +46,10 @@ flags = ["-i", "xcsv,style"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:473"
 
 [[jobs]]
 id = "convert-shapefile"
@@ -50,8 +58,10 @@ flags = ["-o", "shape"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:520"
 
 [[jobs]]
 id = "split-text"
@@ -60,8 +70,10 @@ flags = ["-o", "text,splitoutput"]
 class = "command"
 wave = 1
 command = "gpsbabel convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:554"
 
 [[jobs]]
 id = "merge-files"
@@ -70,8 +82,10 @@ flags = ["-f", "-f"]
 class = "command"
 wave = 1
 command = "gpsbabel merge"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:592"
 
 [[jobs]]
 id = "show-points"
@@ -80,8 +94,10 @@ flags = ["-i", "-f"]
 class = "command"
 wave = 1
 command = "gpsbabel show"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:663"
 
 [[jobs]]
 id = "tag-photo"
@@ -90,8 +106,10 @@ flags = ["-o", "exif"]
 class = "command"
 wave = 1
 command = "gpsbabel tag-photo"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:700"
 
 [[jobs]]
 id = "last-position"
@@ -100,8 +118,10 @@ flags = ["-T"]
 class = "command"
 wave = 1
 command = "gpsbabel last-position"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:866"
 
 [[jobs]]
 id = "list-formats"
@@ -110,8 +130,10 @@ flags = ["-h", "formats"]
 class = "command"
 wave = 1
 command = "gpsbabel formats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:911"
 
 [[jobs]]
 id = "list-filters"
@@ -120,8 +142,10 @@ flags = ["-h", "filters"]
 class = "command"
 wave = 1
 command = "gpsbabel filters"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:951"
 
 [[jobs]]
 id = "filter-arc"
@@ -130,8 +154,10 @@ flags = ["-x", "arc"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:1074"
 
 [[jobs]]
 id = "filter-bend"
@@ -140,8 +166,10 @@ flags = ["-x", "bend"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3978"
 
 [[jobs]]
 id = "filter-discard"
@@ -150,8 +178,10 @@ flags = ["-x", "discard"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:2757"
 
 [[jobs]]
 id = "filter-duplicate"
@@ -160,8 +190,10 @@ flags = ["-x", "duplicate"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:2536"
 
 [[jobs]]
 id = "filter-height"
@@ -170,8 +202,10 @@ flags = ["-x", "height"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:1601"
 
 [[jobs]]
 id = "filter-interpolate"
@@ -180,8 +214,10 @@ flags = ["-x", "interpolate"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:1508"
 
 [[jobs]]
 id = "filter-nuketypes"
@@ -190,8 +226,10 @@ flags = ["-x", "nuketypes"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:2439"
 
 [[jobs]]
 id = "filter-polygon"
@@ -200,8 +238,10 @@ flags = ["-x", "polygon"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:978"
 
 [[jobs]]
 id = "filter-position"
@@ -210,8 +250,10 @@ flags = ["-x", "position"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:2660"
 
 [[jobs]]
 id = "filter-radius"
@@ -220,8 +262,10 @@ flags = ["-x", "radius"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:1266"
 
 [[jobs]]
 id = "filter-resample"
@@ -230,8 +274,10 @@ flags = ["-x", "resample"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3064"
 
 [[jobs]]
 id = "filter-reverse"
@@ -240,8 +286,10 @@ flags = ["-x", "reverse"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3433"
 
 [[jobs]]
 id = "filter-simplify"
@@ -250,8 +298,10 @@ flags = ["-x", "simplify"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3479"
 
 [[jobs]]
 id = "filter-sort"
@@ -260,8 +310,10 @@ flags = ["-x", "sort"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:2158"
 
 [[jobs]]
 id = "filter-stack"
@@ -270,8 +322,10 @@ flags = ["-x", "stack"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3158"
 
 [[jobs]]
 id = "filter-swap"
@@ -280,8 +334,10 @@ flags = ["-x", "swap"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3663"
 
 [[jobs]]
 id = "filter-track"
@@ -290,8 +346,10 @@ flags = ["-x", "track"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:1676"
 
 [[jobs]]
 id = "filter-transform"
@@ -300,8 +358,10 @@ flags = ["-x", "transform"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3688"
 
 [[jobs]]
 id = "filter-validate"
@@ -310,8 +370,10 @@ flags = ["-x", "validate"]
 class = "command"
 wave = 1
 command = "gpsbabel filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5.6"
+tool_version = "1.10.0"
+evidence = "providers/gpsbabel/live.json:3884"
 
 [[jobs]]
 id = "device-download"
