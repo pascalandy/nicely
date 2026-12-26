@@ -69,8 +69,9 @@ type report struct{ errors, warnings, rest []string }
 var line = regexp.MustCompile(`^(ERROR|Warning) \d+: (.*)$`)
 
 // harmless matches what gdal calls an error in a call that worked.
-// The causes are a plugin without its library, a band without a valid pixel, and a schema that gdal first tries as a path.
-var harmless = regexp.MustCompile(`cannot open shared object file|no valid pixels found|Cannot open file '\{`)
+// One cause is a plugin without its library. Another is a band without a valid pixel, or an array of texts, which has no statistics.
+// The last one is a schema that gdal first tries as a path.
+var harmless = regexp.MustCompile(`cannot open shared object file|no valid pixels found|Statistics can only be computed on|Cannot open file '\{`)
 
 // help matches the lines that gdal adds to an error about its arguments.
 var help = regexp.MustCompile(`^(Usage: |Try ')`)
