@@ -2,6 +2,7 @@ package client
 
 import (
 	"strconv"
+	"strings"
 	"testing"
 )
 
@@ -38,5 +39,28 @@ func TestLossReferences(t *testing.T) {
 		if loss.Examples[i] != want {
 			t.Fatal(loss.Examples)
 		}
+	}
+}
+
+// TestNumberFormats keeps the letters of a colour, a unit or a currency apart from a date.
+func TestNumberFormats(t *testing.T) {
+	for code, want := range map[string]string{
+		"[Red]0.00": "", "[Magenta]0": "", `0 "days"`: "", "0\\d": "", "[$-409]h:mm AM/PM": "date",
+		"yyyy": "date", "dd/mm/yyyy hh:mm:ss": "date", "[h]:mm:ss": "duration", "[mm]:ss": "duration",
+	} {
+		code = strings.ReplaceAll(code, `"`, "&quot;")
+		got := readStyles([]byte(`<styleSheet><numFmts><numFmt numFmtId="170" formatCode="` + code + `"/></numFmts><cellXfs><xf numFmtId="170"/></cellXfs></styleSheet>`))
+		if len(got) != 1 || got[0] != want {
+			t.Errorf("%s: %q", code, got)
+		}
+	}
+}
+
+// TestDurationWithFormats counts a lost day also when the caller chose the format.
+func TestDurationWithFormats(t *testing.T) {
+	var loss Losses
+	loss.compare(options{"date": "%Y", "time": "%H:%M"}, "Test", cellCheck{ref: "B1", value: "1.25", kind: "n", style: "duration"}, "06:00")
+	if loss.Durations != 1 {
+		t.Fatal(loss)
 	}
 }
