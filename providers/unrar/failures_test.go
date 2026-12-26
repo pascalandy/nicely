@@ -1,6 +1,7 @@
 package unrar
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -84,6 +85,27 @@ func TestUnsafeEntryIsNamed(t *testing.T) {
 	c := call(t, "extract", flags{"flat": "true"}, put(t, filepath.Join(dir, "x.rar"), whole), filepath.Join(dir, "o"))
 	if out := Provider.Handlers[c.Path](t.Context(), c); len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Message, "docs/l") {
 		t.Errorf("%+v", out.Errors)
+	}
+}
+
+// --existing never skips a file because of a pipe in its place, or because of a file behind a link.
+func TestInTheWayOfExisting(t *testing.T) {
+	dir := t.TempDir()
+	archive := put(t, filepath.Join(dir, "x.rar"), whole)
+	pipe, link := filepath.Join(dir, "pipe"), filepath.Join(dir, "link")
+	put(t, filepath.Join(pipe, "x"), "")
+	put(t, filepath.Join(link, "x"), "")
+	put(t, filepath.Join(dir, "outside/c.txt"), "newer")
+	if err := errors.Join(syscall.Mkfifo(filepath.Join(pipe, "a.txt"), 0o600), os.Symlink("../outside", filepath.Join(link, "docs"))); err != nil {
+		t.Fatal(err)
+	}
+	tool(t, `[ "$1" != x ] || exit 10`)
+	for _, existing := range []string{"skip", "update", "freshen"} {
+		for _, dry := range []string{"false", "true"} {
+			for _, folder := range []string{pipe, link} {
+				fails(t, call(t, "extract", flags{"existing": existing, "dry-run": dry}, archive, folder), client.CodeOutputExists, contract.ExitUsage)
+			}
+		}
 	}
 }
 

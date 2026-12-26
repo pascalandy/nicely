@@ -87,6 +87,9 @@ func (c *Client) Extract(req ExtractRequest) (Extracted, error) {
 // unpack runs unrar on the private folder. An empty file with the time of the existing one stands for
 // each file that exists, so that unrar itself decides which ones to replace.
 func (c *Client) unpack(req ExtractRequest, l Listing, switches []string, stage string, done *Extracted) (content, error) {
+	if err := req.clear(l); err != nil {
+		return content{}, err
+	}
 	seeds, before, expected := map[string]time.Time{}, map[string]fs.FileInfo{}, 0
 	for _, e := range l.Entries {
 		if e.Kind == KindFolder {
@@ -99,7 +102,7 @@ func (c *Client) unpack(req ExtractRequest, l Listing, switches []string, stage 
 			continue
 		}
 		expected++
-		if err != nil || req.Existing == "" || info.IsDir() {
+		if err != nil || req.Existing == "" {
 			continue
 		}
 		seed := stage + "/" + name
@@ -148,6 +151,28 @@ func (c *Client) unpack(req ExtractRequest, l Listing, switches []string, stage 
 		return got, fail(CodeInvalidArchive, req.Archive)
 	}
 	return got, nil
+}
+
+// clear refuses a folder that holds something of another type at the place of an entry, before any work.
+// A link at the place of a folder could lead out of the output folder.
+func (r *ExtractRequest) clear(l Listing) error {
+	seen := map[string]bool{}
+	for _, e := range l.Entries {
+		if e.Kind == KindFolder && (r.Flat || e.Path == r.Strip) {
+			continue
+		}
+		name := path.Clean(r.rename(e.Path))
+		for up := name; up != "." && !seen[up]; up = path.Dir(up) {
+			folder := up != name || e.Kind == KindFolder
+			seen[up] = folder
+			target := strings.TrimSuffix(r.Folder, "/") + "/" + up
+			info, err := os.Lstat(target)
+			if err == nil && (folder && !info.IsDir() || !folder && info.Mode().Type()&^fs.ModeSymlink != 0) {
+				return fail(CodeOutputExists, target)
+			}
+		}
+	}
+	return nil
 }
 
 func linked(e Entry) bool { return e.Kind != KindFile && e.Kind != KindFolder }

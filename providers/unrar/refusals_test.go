@@ -72,6 +72,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		"longer size, skip":  {longer, "extract", []string{archive, at("o")}, flags{"existing": "skip"}, nil, client.CodeInvalidArchive},
 		"longer size, entry": {longer, "entry", []string{archive, "a.txt", at("o")}, nil, nil, client.CodeInvalidArchive},
 		"link in the way":    {"", "extract", []string{archive, at("linked")}, flags{"force": "true"}, nil, client.CodeOutputExists},
+		"folder, freshen":    {`[ "$1" != x ] || exit 10`, "extract", []string{archive, at("odd")}, flags{"existing": "freshen"}, nil, client.CodeOutputExists},
 		"one new name":       {twice, "extract", []string{archive, at("o")}, flags{"flat": "true", "existing": "skip"}, nil, contract.UsageInvalid},
 		"half of the names":  {half, "extract", []string{archive, at("o")}, nil, map[string][]string{"entry": {"a.txt", "nope"}}, client.CodeEntryNotFound},
 		"entry in old case":  {"", "extract", []string{archive, at("o")}, flags{"uppercase": "true"}, map[string][]string{"entry": {"a.txt"}}, contract.UsageInvalid},
