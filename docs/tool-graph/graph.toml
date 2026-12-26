@@ -1151,9 +1151,12 @@ command = "sudo pacman -S beets"
 
 [tool.chromaprint]
 kind = "cli"
+executable = "fpcalc"
 collections = ["music"]
 evidence = "brew 6,745"
-status = "candidate"
+status = "distilled"
+provider = "chromaprint"
+access = "open"
 
 [tool.chromaprint.install.macos]
 with = "brew"

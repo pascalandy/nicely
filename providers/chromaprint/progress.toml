@@ -1,0 +1,46 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "3c77b7cdf4f156cdbc17b8fd638f49279ffa5e06562bda4ad6891d05a565f6f5"
+
+[[jobs]]
+id = "fingerprint"
+source = "fpcalc"
+flags = ["-json"]
+class = "command"
+command = "chromaprint fingerprint"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "chunks"
+source = "fpcalc"
+flags = ["-json", "-chunk"]
+class = "command"
+command = "chromaprint chunks"
+wave = 1
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "remote-stream"
+source = "fpcalc"
+flags = ["-json", "URL"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "show-help"
+source = "fpcalc"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "fpcalc"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

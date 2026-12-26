@@ -1,0 +1,161 @@
+# English catalog for ncly chromaprint.
+
+["chromaprint.summary"]
+description = "Summary of the chromaprint provider"
+other = "Make acoustic fingerprints that recognize the same recording in different audio files"
+
+["chromaprint.fingerprint"]
+description = "Summary of chromaprint fingerprint"
+other = "Make the fingerprint of each audio file, as AcoustID expects it"
+
+["chromaprint.chunks"]
+description = "Summary of chromaprint chunks"
+other = "Make one fingerprint for each part of a long audio file"
+
+["chromaprint.arg.files"]
+description = "Summary of the files argument"
+other = "Local audio or video files"
+
+["chromaprint.arg.file"]
+description = "Summary of the file argument"
+other = "Local audio or video file"
+
+["chromaprint.flag.length"]
+description = "Summary of --length"
+other = "How many seconds to read from the start, or 0 for the whole file. The default is 120"
+
+["chromaprint.flag.algorithm"]
+description = "Summary of --algorithm"
+other = "Version of the fingerprint method, from 1 to 5. AcoustID needs the default, 2"
+
+["chromaprint.flag.raw"]
+description = "Summary of --raw"
+other = "Give the fingerprint as a list of 32-bit numbers"
+
+["chromaprint.flag.signed"]
+description = "Summary of --signed"
+other = "With --raw, give signed numbers, as PostgreSQL stores them"
+
+["chromaprint.flag.format"]
+description = "Summary of --format"
+other = "Sample format of a file without a header"
+
+["chromaprint.flag.rate"]
+description = "Summary of --rate"
+other = "With --format, sample rate in hertz. The default is 44100"
+
+["chromaprint.flag.channels"]
+description = "Summary of --channels"
+other = "With --format, number of channels, up to 16. The default is 1"
+
+["chromaprint.flag.allow-damaged"]
+description = "Summary of --allow-damaged"
+other = "Use the readable part of a damaged file"
+
+["chromaprint.flag.chunk"]
+description = "Summary of --chunk"
+other = "Length of each part in seconds, at least 3"
+
+["chromaprint.flag.overlap"]
+description = "Summary of --overlap"
+other = "Make each part a little longer, so that no sound between two parts is lost"
+
+["chromaprint.flag.clock"]
+description = "Summary of --clock"
+other = "Add the time at which each part was read, in Unix seconds"
+
+["chromaprint.text.file"]
+description = "Line above the fingerprint of a file. Path is quoted. Seconds is 0 when the file states no duration"
+other = "{{.Path}}: {{.Seconds}} s"
+
+["chromaprint.text.stopped"]
+description = "Line for audio that is longer than --length"
+other = "Only the first {{.Seconds}} s were read"
+
+["chromaprint.text.damaged"]
+description = "Line for a file that was read in part"
+other = "The file is damaged, so its fingerprint covers only the part that could be read"
+
+["chromaprint.text.chunk"]
+description = "Line above the fingerprint of a part"
+other = "From {{.Start}} s, for {{.Seconds}} s"
+
+["chromaprint.text.timed"]
+description = "Line above the fingerprint of a part, with --clock"
+other = "From {{.Start}} s, for {{.Seconds}} s, read at {{.Time}}"
+
+["chromaprint.text.rest"]
+description = "Line for an end that is too short for a part"
+other = "The audio after {{.Seconds}} s is too short for a fingerprint"
+
+["chromaprint.error.usage"]
+description = "Error for a refused option or input"
+other = "The call is not valid: {{.Detail}}"
+
+["chromaprint.error.unreadable"]
+description = "Error for a file without readable audio"
+other = "No audio can be read in {{.Path}}"
+
+["chromaprint.error.short"]
+description = "Error for audio that is too short"
+other = "The audio is too short for a fingerprint: {{.Path}}"
+
+["chromaprint.error.damaged"]
+description = "Error for a file that fpcalc reads in part"
+other = "The audio of {{.Path}} is damaged, or ends before the duration that the file states"
+
+["chromaprint.error.runtime"]
+description = "Error for an unknown failure of fpcalc"
+other = "fpcalc failed, or gave an unexpected answer"
+
+["chromaprint.hint.input"]
+description = "Hint for a wrong path"
+other = "Give an existing local file that you can read"
+
+["chromaprint.hint.playlist"]
+description = "Hint for a playlist"
+other = "Give the audio files that the playlist names"
+
+["chromaprint.hint.length"]
+description = "Hint for --length"
+other = "Give a number of seconds from 0 to 1000000. 0 reads the whole file"
+
+["chromaprint.hint.chunk"]
+description = "Hint for --chunk"
+other = "Give a number of seconds above 0 and up to 1000000. Most algorithms need at least 3"
+
+["chromaprint.hint.algorithm"]
+description = "Hint for --algorithm"
+other = "Give a number from 1 to 5"
+
+["chromaprint.hint.signed"]
+description = "Hint for --signed"
+other = "Add --raw, or remove --signed"
+
+["chromaprint.hint.format"]
+description = "Hint for --format, --rate and --channels"
+other = "Give --format with a name that --help lists. Without --format, remove --rate and --channels"
+
+["chromaprint.hint.rate"]
+description = "Hint for --rate"
+other = "Give a sample rate from 1 to 768000"
+
+["chromaprint.hint.channels"]
+description = "Hint for --channels"
+other = "Give a number of channels from 1 to 16"
+
+["chromaprint.hint.unreadable"]
+description = "Hint for a file without readable audio"
+other = "Give a file with an audio track. For samples without a header, add --format, --rate, and --channels"
+
+["chromaprint.hint.short"]
+description = "Hint for audio that is too short"
+other = "Give at least 3 seconds of audio, or 8 with algorithm 3. Raise --length or --chunk if you set them"
+
+["chromaprint.hint.damaged"]
+description = "Hint for damaged audio"
+other = "Get a whole copy of the file, or add --allow-damaged to use the part that can be read. A video can also end after its sound"
+
+["chromaprint.hint.runtime"]
+description = "Hint for an unknown failure"
+other = "Run ncly doctor chromaprint, then try another copy of the file"

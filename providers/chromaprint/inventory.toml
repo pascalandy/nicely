@@ -1,0 +1,237 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "chromaprint"
+executable = "fpcalc"
+public_name = "chromaprint"
+version = "1.6.2"
+
+[[sources]]
+id = "fpcalc-help"
+kind = "help"
+revision = "1.6.2"
+location = "sources/fpcalc-help.txt"
+sha256 = "fd73953e50cf6d1c511d602a0586794da70da71bcce78fa6de6b2cbd041c6d7f"
+items = [
+  "fingerprint",
+  "several-files",
+  "format",
+  "rate",
+  "channels",
+  "length",
+  "algorithm",
+  "raw",
+  "signed",
+  "chunk",
+  "overlap",
+  "ts",
+  "remote-stream",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "chromaprint-news"
+kind = "docs"
+revision = "1.6.2"
+location = "sources/chromaprint-news.txt"
+sha256 = "e8c7e280c96ab0ea6d6f3f169d44e42639ad92ccaa20a8321a591b4db4a1b920"
+items = [
+  "ignore-errors",
+]
+
+[[jobs]]
+id = "fingerprint"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chunks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remote-stream"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "fingerprint"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-json"]
+target = "result"
+job = "fingerprint"
+
+[[coverage]]
+id = "several-files"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-json"]
+target = "variant"
+job = "fingerprint"
+name = "files"
+assertion = "files"
+
+[[coverage]]
+id = "format"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-format"]
+target = "parameter"
+job = "fingerprint"
+name = "format"
+assertion = "format"
+
+[[coverage]]
+id = "rate"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-rate"]
+target = "parameter"
+job = "fingerprint"
+name = "rate"
+assertion = "rate"
+
+[[coverage]]
+id = "channels"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-channels"]
+target = "parameter"
+job = "fingerprint"
+name = "channels"
+assertion = "channels"
+
+[[coverage]]
+id = "length"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-length"]
+target = "parameter"
+job = "fingerprint"
+name = "length"
+assertion = "length"
+
+[[coverage]]
+id = "algorithm"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-algorithm"]
+target = "parameter"
+job = "fingerprint"
+name = "algorithm"
+assertion = "algorithm"
+
+[[coverage]]
+id = "raw"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-raw"]
+target = "parameter"
+job = "fingerprint"
+name = "raw"
+assertion = "raw"
+
+[[coverage]]
+id = "signed"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-raw", "-signed"]
+target = "parameter"
+job = "fingerprint"
+name = "signed"
+assertion = "signed"
+
+[[coverage]]
+id = "chunk"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-json", "-chunk"]
+target = "result"
+job = "chunks"
+
+[[coverage]]
+id = "overlap"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-overlap"]
+target = "parameter"
+job = "chunks"
+name = "overlap"
+assertion = "overlap"
+
+[[coverage]]
+id = "ts"
+source_id = "fpcalc-help"
+kind = "flag"
+source = "fpcalc"
+flags = ["-ts"]
+target = "parameter"
+job = "chunks"
+name = "clock"
+assertion = "clock"
+
+[[coverage]]
+id = "remote-stream"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-json", "URL"]
+target = "exclusion"
+job = "remote-stream"
+
+[[coverage]]
+id = "show-help"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "fpcalc-help"
+kind = "operation"
+source = "fpcalc"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "ignore-errors"
+source_id = "chromaprint-news"
+kind = "flag"
+source = "fpcalc"
+flags = ["-ignore-errors"]
+target = "parameter"
+job = "fingerprint"
+name = "allow-damaged"
+assertion = "allow-damaged"

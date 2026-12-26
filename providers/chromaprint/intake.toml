@@ -1,0 +1,109 @@
+# Intake record for fpcalc of Chromaprint 1.6.2. Facts come from the installed package and free local runs on synthetic audio.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the package chromaprint 1.6.2 installs one executable, fpcalc. It is free and needs no account. The library libchromaprint has a C API, which is no job of the executable."
+source = "sources/fpcalc-help.txt"
+revision = "1.6.2"
+read = "The version line and the usage line"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: the default gives one fingerprint for each file, and -chunk gives one for each part of a file. -format, -rate, -channels, -length, -algorithm, -raw and -signed tune both. -overlap and -ts act only with -chunk."
+source = "sources/fpcalc-help.txt and sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The option list, and the runs with -overlap, -ts and -chunk"
+
+[[facts]]
+kind = "sourced"
+statement = "The option -ignore-errors turns exit 3 of damaged audio into exit 0. The help does not list it."
+source = "sources/chromaprint-news.txt and sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The notes of version 1.4.3, and the run on trunc.flac"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 for a result, 2 without a result, and 3 for a result of damaged audio. Each failure is one line on stderr that starts with ERROR."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "Every run with exit 2 or 3"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: fpcalc exits 0 for many cut files, such as MP3 and Matroska, and prints the duration that the header states. The number of items of algorithm 2 shows the audio that was read, so the client compares both and refuses a loss over one second. A cut WAV file changes the printed duration, so the client compares its header with its size."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The runs on trunc.mp3, zc.mka, vs.mkv and trunc.wav"
+
+[[facts]]
+kind = "sourced"
+statement = "Unseen losses: a cut Ogg file gives a shorter duration and exit 0, so nothing shows the loss. The skill states this limit."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The run on zc.ogg"
+
+[[facts]]
+kind = "sourced"
+statement = "Numbers: fpcalc reads a bad number such as abc as 0 in silence. The client checks each number before the call."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The run with -length abc"
+
+[[facts]]
+kind = "sourced"
+statement = "Minimum length: algorithms 1, 2 and 4 need about 2.75 s, algorithm 5 needs 2 s, and algorithm 3 more than 6 s. A shorter end of a chunked file is left out in silence. The provider gives covered_seconds."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The runs with -length 2.5, -chunk 2.7 and -chunk 3, and with algorithms 3 and 5"
+
+[[facts]]
+kind = "sourced"
+statement = "Network: fpcalc opens a URL, and a local test server received its request. The human excluded this function. The client puts ./ before each relative path, so a name such as concat:a or http:/a stays a local file."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The note on the server, and the runs with a URL and with concat:"
+
+[[facts]]
+kind = "sourced"
+statement = "Playlists: a local playlist without an end makes fpcalc wait without end, and an ffconcat list gives a damaged result. The client refuses both kinds, and names the fix."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The runs on live.m3u8, l.m3u8 and c.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: -json, -text and -plain only change how fpcalc prints one result. The provider reads -json, and prints its own text or JSON. The name - reads standard input, which a wrapped program gets empty, so the provider takes files only."
+source = "sources/fpcalc-help.txt"
+revision = "1.6.2"
+read = "The option list"
+
+[[facts]]
+kind = "sourced"
+statement = "The options -rate and -channels change nothing for a file with a header. The provider accepts them only with --format, which takes the headerless PCM formats of FFmpeg."
+source = "sources/fpcalc-experiments.txt"
+revision = "1.6.2"
+read = "The runs with -rate 8000 and with -format s16le"
+
+[[facts]]
+kind = "inference"
+statement = "The message 'Could not open the codec' stands in the text of the executable, and one run with 999 channels gave it. It means audio that this build cannot decode."
+
+[[facts]]
+kind = "inference"
+statement = "A file whose stated duration is only an estimate, such as an MP3 file with a variable bitrate and no header, can be refused as damaged. The option --allow-damaged then gives its fingerprint."
+
+[[experiments]]
+command = "fpcalc -json trunc.mp3"
+result = "exit 0; the stated duration of the whole file, and fewer items"
+
+[[experiments]]
+command = "fpcalc -json -length abc t.wav"
+result = "exit 0; the whole file is read"
+
+[[experiments]]
+command = "timeout 5 fpcalc -json live.m3u8"
+result = "no end within 5 s"
+
+[[experiments]]
+command = "fpcalc -json http://127.0.0.1:8099/direct.wav"
+result = "the local server received GET /direct.wav"

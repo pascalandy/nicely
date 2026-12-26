@@ -1,0 +1,229 @@
+Runs of fpcalc 1.6.2 on synthetic audio. Lines are cut at 130 characters. t.wav holds 20 s, n.wav 400 s.
+x.mp3 to trunc.* are encodings of t.wav, and trunc.* are cut copies. trunc.mp3 is half of x.mp3. t.raw holds headerless 16-bit mono samples at 11025 Hz.
+zc.mka is half of a 60 s file. live.m3u8 is a playlist without an end. The server on port 8099 logged one contact, for the URL.
+
+$ fpcalc t.wav
+DURATION=20
+FINGERPRINT=AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH8RHj_RH39wHm-N5kdvHM-hM4
+[exit 0]
+
+$ fpcalc -json t.wav
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json -raw t.wav
+{"duration": 20.00, "fingerprint": [235038790,251816006,469956934,1010997831,1019382343,613124695,612928103,612932199,617134695,60
+[exit 0]
+
+$ fpcalc -json -raw -signed t.wav
+{"duration": 20.00, "fingerprint": [235038790,251816006,469956934,1010997831,1019382343,613124695,612928103,612932199,617134695,60
+[exit 0]
+
+$ fpcalc -plain t.wav
+AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH8RHj_RH39wHm-N5kdvHM-hM4cf4cE_POiPKR
+[exit 0]
+
+$ fpcalc -json t.wav t.flac
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json nope.wav t.wav
+ERROR: Could not open the input file (No such file or directory)
+[exit 2]
+
+$ fpcalc -json -chunk 5 t.wav
+{"timestamp": 0.00, "duration": 5.00, "fingerprint": "AQAAEwqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5uAEEKEQIwpBBzRCNonEGcCEKE
+{"timestamp": 5.00, "duration": 5.00, "fingerprint": "AQAAE86k7Unw4DyehT1-B36FB_eRG8me6Giu4Dn-DA-2HxcuHOc-AMGJIEQQTJphRhHhiONAQEmJ
+{"timestamp": 10.00, "duration": 5.00, "fingerprint": "AQAAE2KaqGGCB9uF4wmOc8-Qh_nxo98aNA-OY4d-hNfR58KD8wAOqCSFCAEYUog5jqBxBnEiAA"
+{"timestamp": 15.00, "duration": 5.00, "fingerprint": "AQAAE0mWKRGXDXugH-F19Lnw4DyehT1-B36FB_eRG8kTHb6C5_gzPNh-AI2gcQZxIggRBJNmGFN
+[exit 0]
+
+$ fpcalc -json -chunk 5 -overlap t.wav
+{"timestamp": 0.00, "duration": 7.60, "fingerprint": "AQAAKAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx
+{"timestamp": 5.00, "duration": 7.60, "fingerprint": "AQAAKE0mbVfQH39wHm-N5kdvHM-hM4cf4cE_POiPKRcuHN-HPAzOx3hm-Dnw4NgfIhmenOh9_MF5
+{"timestamp": 10.00, "duration": 7.60, "fingerprint": "AQAAKWKayFmCCw-2C09wPHimnMiZH2eK5kmOHsePPdB-5Dr6XHjw7DjDHr8Dv8KD-8iNZE90NFf
+{"timestamp": 15.00, "duration": 5.00, "fingerprint": "AQAAE0mWKRG5YYd-hBf6XMKDH-fx1vCPG_dxQ5cOPwke_MODKT8AjqAxiDNhrEDMNOOYIoJADgQ
+[exit 0]
+
+$ fpcalc -json -chunk 5 -ts t.wav
+{"timestamp": 1798251266.70, "duration": 5.00, "fingerprint": "AQAAEwqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5uAEEKEQIwpBBzRCN
+{"timestamp": 1798251266.70, "duration": 5.00, "fingerprint": "AQAAE86k7Unw4DyehT1-B36FB_eRG8me6Giu4Dn-DA-2HxcuHOc-AMGJIEQQTJphRhH
+{"timestamp": 1798251266.70, "duration": 5.00, "fingerprint": "AQAAE2KaqGGCB9uF4wmOc8-Qh_nxo98aNA-OY4d-hNfR58KD8wAOqCSFCAEYUog5jqB
+{"timestamp": 1798251266.70, "duration": 5.00, "fingerprint": "AQAAE0mWKRGXDXugH-F19Lnw4DyehT1-B36FB_eRG8kTHb6C5_gzPNh-AI2gcQZxIgg
+[exit 0]
+
+$ fpcalc -json -chunk 3 t.wav
+{"timestamp": 0.00, "duration": 3.00, "fingerprint": "AQAAAwqr7AmOc88AQQoB"}
+{"timestamp": 3.00, "duration": 3.00, "fingerprint": "AQAAA2KaqGGCB9sFDgA"}
+{"timestamp": 6.00, "duration": 3.00, "fingerprint": "AQAAA3GYMJM0JHuio7kCowg"}
+{"timestamp": 9.00, "duration": 3.00, "fingerprint": "AQAAA05oSUwS-BUeAEwC"}
+{"timestamp": 12.00, "duration": 3.00, "fingerprint": "AQAAA86k7Unw4DwAwYkA"}
+{"timestamp": 15.00, "duration": 3.00, "fingerprint": "AQAAA0mWKRGXDXugH40g"}
+[exit 0]
+
+$ fpcalc -json -chunk 2.7 t.wav
+ERROR: Empty fingerprint
+[exit 2]
+
+$ fpcalc -json -chunk 50 n.wav
+{"timestamp": 0.00, "duration": 50.00, "fingerprint": "AQABfpEkKUmkRFISvIez8figXehxpLnw4zeM7PggDuSPHz-t4oMf45CPL_BxnDCOWyaOHzd-vCR
+{"timestamp": 50.00, "duration": 50.00, "fingerprint": "AQABfkkSJZSSJFGiCAfVDX2FozkOUPzQg0cPSjJ0_MVh6MbhVPhxwvpx0H_w4YePj7iCQ_wWyI
+{"timestamp": 100.00, "duration": 20.00, "fingerprint": "AQAAjFGiRBKTZNGgD9cFf_jxcRT8SDj0w7LRHv3hfNCPD98G18dNx3BM4jB_4y1RbSGe40NXN
+[exit 0]
+
+$ fpcalc -json -length 5 t.wav
+{"duration": 20.00, "fingerprint": "AQAAEwqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5uAEEKEQIwpBBzRCNonEGcCEKEOAE"}
+[exit 0]
+
+$ fpcalc -json -length 0 n.wav
+{"duration": 400.00, "fingerprint": "AQAMiZEkKUmkRFISvIez8figXehxpLnw4zeM7PggDuSPHz-t4oMf45CPL_BxnDCOWyaOHzd-vCRwrvBx0_hgQsdz6PAOm
+[exit 0]
+
+$ fpcalc -json -length 2.5 t.wav
+ERROR: Empty fingerprint
+[exit 2]
+
+$ fpcalc -json -length -3 t.wav
+ERROR: The argument for -length must be a positive number
+[exit 2]
+
+$ fpcalc -length abc -json t.wav
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json -algorithm 1 t.wav
+{"duration": 20.00, "fingerprint": "AAAAjPSSKJEUJUj2HGGU43kH-U1xEtdjPAnwQzuaXRne4wtx5ERyNxH8BDuWJ8eO1Yd-BRNZojlTHMvz44decgj_Ill0_A
+[exit 0]
+
+$ fpcalc -json -algorithm 3 t.wav
+{"duration": 20.00, "fingerprint": "AgAAIs60cEyEfHqE5FnQk4YfNHu0BGWWC42qCMkRnkez9EkY6L3QXUdzJOcRhgstND8eXXgKv0Vy5hGRH88SGf3wbwqahT
+[exit 0]
+
+$ fpcalc -json -algorithm 3 -length 6 n.wav
+ERROR: Empty fingerprint
+[exit 2]
+
+$ fpcalc -json -algorithm 5 -length 2 n.wav
+{"duration": 400.00, "fingerprint": "BAAAAYoSJVKSJUmSJAE"}
+[exit 0]
+
+$ fpcalc -json -algorithm 6 t.wav
+ERROR: The argument for -algorithm must be 1 - 5
+[exit 2]
+
+$ fpcalc -json t.raw
+ERROR: Could not find any audio stream in the file (Stream not found)
+[exit 2]
+
+$ fpcalc -json -format s16le t.raw
+{"duration": 5.00, "fingerprint": "AQAAE0kWbbmi4Ycf4sEf_DCPB4dPPPiD5zBXPDh84sEfAMAMIMc5JUAY5DimQBjkOA"}
+[exit 0]
+
+$ fpcalc -json -format s16le -rate 11025 -channels 1 t.raw
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json -format s16le -channels 17 t.raw
+ERROR: Could not create an audio converter instance (Invalid argument)
+ERROR: Not enough audio data
+[exit 2]
+
+$ fpcalc -json -format nope t.wav
+ERROR: Invalid format
+[exit 2]
+
+$ fpcalc -json -rate 8000 t.wav
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json bad.wav
+ERROR: Could not open the input file (Invalid data found when processing input)
+[exit 2]
+
+$ fpcalc -json empty.wav
+ERROR: Could not open the input file (Invalid data found when processing input)
+[exit 2]
+
+$ fpcalc -json v.mp4
+ERROR: Could not find any audio stream in the file (Stream not found)
+[exit 2]
+
+$ fpcalc -json trunc.flac
+ERROR: Error reading from the audio source (Invalid data found when processing input)
+{"duration": 20.00, "fingerprint": "AQAAbAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 3]
+
+$ fpcalc -json -ignore-errors trunc.flac
+ERROR: Error reading from the audio source (Invalid data found when processing input)
+{"duration": 20.00, "fingerprint": "AQAAbAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json trunc.wav
+{"duration": 9.07, "fingerprint": "AQAANAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH8
+[exit 0]
+
+$ fpcalc -json x.mp3
+{"duration": 20.05, "fingerprint": "AQAAjAqrKE9wnPuQM8d545nh58CDB8pfhMdP9McfnMdbo0dzCsdz6Dn8BM_xD8cfbMcTHN_x9MiZxziN5kmOHg-OPYR25M
+[exit 0]
+
+$ fpcalc -json trunc.mp3
+{"duration": 20.05, "fingerprint": "AQAAOwqrKE9wnPuQM8d545nh58CDB8pfhMdP9McfnMdbo0dzCsdz6Dn8BM_xD8cfbMcTHN_x9MiZxziN5kmOHg-OPYR25M
+[exit 0]
+
+$ fpcalc -json zc.mka
+{"duration": 60.02, "fingerprint": "AQAA2pEkKUmkRFISvHA2vvigXejxI83x4zeMHPwgafiP_zgtnPArCD--wMdxwviPWwf-4_jxksC5wsdNfIcJHc8F_Yd3wL
+[exit 0]
+
+$ fpcalc -json zc.ogg
+{"duration": 29.61, "fingerprint": "AQAA2pEkKUmkRFISvHA2vvigXejxI83x4zeMHPwgafiP_zgtnPArCD--wMdxwviPWwf-4_jxksC5wsdNfIcJHc8F_Yd3wL
+[exit 0]
+
+$ fpcalc -json vs.mkv
+{"duration": 40.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OY4d-hNfR58KD83jIHi8d-LhxH7mRXDr8JHiOP8ODKT964cJx7kMe5viNz_CP43ig_E
+[exit 0]
+
+$ fpcalc -json l.m3u8
+{"duration": 20.00, "fingerprint": "AQAAjAqrKE9wnPuQh_nxo9-M5jmOYw_0F-HxS-jxB-fx1mh-9MaN-9B5-BEe_MOD_phy4cJx7kPOHOeNZ4afAw-O_SGSHc
+[exit 0]
+
+$ fpcalc -json live.m3u8
+[exit 124]
+
+$ fpcalc -json h2.m3u8
+ERROR: Could not open the input file (Invalid data found when processing input)
+[exit 2]
+
+$ fpcalc -json c.txt
+ERROR: Error decoding the audio source (Invalid data found when processing input)
+{"duration": 0.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH8
+[exit 3]
+
+$ fpcalc -json c2.txt
+ERROR: Could not open the input file (Operation not permitted)
+[exit 2]
+
+$ fpcalc -json http://127.0.0.1:9/x.wav
+ERROR: Could not open the input file (Connection refused)
+[exit 2]
+
+$ fpcalc -json concat:q.wav
+{"duration": 30.00, "fingerprint": "AQAA3UmUaEkSRZEGAAAAAAAAAAAAAAAAAAAAAAAAAAAA4DjkI8eB5wOeZ_hxvOghPzijDc0jNXhIw-vxww964cLx4JlyIm
+[exit 0]
+
+$ fpcalc -json ./concat:q.wav
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -json ./-x.wav
+{"duration": 20.00, "fingerprint": "AQAAjAqr7AmOc8-Qh_nxo98aNA-OH3ugH-F19Lnw4DwessdLBz5u3McNXTr8JHiOP8ODKT964cJx7kMe5viNb4af4zgeKH
+[exit 0]
+
+$ fpcalc -bogus t.wav
+ERROR: Unknown option -bogus
+[exit 2]
+
+$ fpcalc -json
+ERROR: No input files
+[exit 2]
+

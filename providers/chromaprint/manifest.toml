@@ -1,0 +1,109 @@
+format_version = 1
+contract_version = 1
+domain = "chromaprint"
+
+[programs.fpcalc]
+version = "1.6.2"
+probe = ["-version"]
+install = { brew = ["brew", "install", "chromaprint"], pacman = ["sudo", "pacman", "-S", "chromaprint"] }
+
+[[errors]]
+code = "CHROMAPRINT_AUDIO_UNREADABLE"
+exit = 2
+
+[[errors]]
+code = "CHROMAPRINT_AUDIO_TOO_SHORT"
+exit = 2
+
+[[errors]]
+code = "CHROMAPRINT_AUDIO_DAMAGED"
+exit = 2
+
+[[commands]]
+path = "chromaprint"
+summary = "chromaprint.summary"
+examples = ["ncly chromaprint fingerprint song.flac", "ncly chromaprint chunks show.mp3 --chunk 30 --length 0"]
+
+[[commands]]
+path = "chromaprint fingerprint"
+summary = "chromaprint.fingerprint"
+examples = [
+  "ncly chromaprint fingerprint song.flac",
+  "ncly chromaprint fingerprint song.flac song.mp3 --json",
+  "ncly chromaprint fingerprint song.flac --raw --signed --json",
+  "ncly chromaprint fingerprint tape.raw --format s16le --rate 48000 --channels 2",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fpcalc"] }
+args = [{ name = "files", required = true, variadic = true, summary = "chromaprint.arg.files" }]
+flags = [
+  { name = "length", shorthand = "l", value = "seconds", type = "number", default = 120, summary = "chromaprint.flag.length" },
+  { name = "algorithm", shorthand = "a", value = "number", type = "integer", values = ["1", "2", "3", "4", "5"], default = 2, summary = "chromaprint.flag.algorithm" },
+  { name = "raw", shorthand = "r", summary = "chromaprint.flag.raw" },
+  { name = "signed", summary = "chromaprint.flag.signed" },
+  { name = "format", value = "name", values = ["s8", "u8", "s16le", "s16be", "u16le", "u16be", "s24le", "s24be", "u24le", "u24be", "s32le", "s32be", "u32le", "u32be", "f32le", "f32be", "f64le", "f64be", "alaw", "mulaw"], summary = "chromaprint.flag.format" },
+  { name = "rate", value = "hertz", type = "integer", summary = "chromaprint.flag.rate" },
+  { name = "channels", value = "number", type = "integer", summary = "chromaprint.flag.channels" },
+  { name = "allow-damaged", summary = "chromaprint.flag.allow-damaged" },
+]
+
+[commands.result]
+kind = "batch"
+
+[commands.result.schema]
+type = "object"
+required = ["count", "damaged_count", "algorithm", "total_items"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+damaged_count = { type = "integer", minimum = 0 }
+algorithm = { type = "integer", minimum = 1, maximum = 5 }
+total_items = { type = "integer", minimum = 1 }
+lowest_value = { type = "integer" }
+highest_value = { type = "integer" }
+results = { type = "array", minItems = 1, items = { type = "object", required = ["input", "duration_seconds", "analyzed_seconds", "stopped_at_length", "damaged", "items"], properties = { input = { type = "string" }, duration_seconds = { type = ["number", "null"] }, analyzed_seconds = { type = ["number", "null"] }, stopped_at_length = { type = "boolean" }, damaged = { type = "boolean" }, items = { type = "integer", minimum = 1 }, fingerprint = { type = "string" }, values = { type = "array", minItems = 1, items = { type = "integer" } } } } }
+
+[[commands]]
+path = "chromaprint chunks"
+summary = "chromaprint.chunks"
+examples = [
+  "ncly chromaprint chunks show.mp3 --chunk 30",
+  "ncly chromaprint chunks show.mp3 --chunk 30 --overlap --length 0 --json",
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["fpcalc"] }
+args = [{ name = "file", required = true, summary = "chromaprint.arg.file" }]
+flags = [
+  { name = "chunk", shorthand = "c", value = "seconds", type = "number", required = true, summary = "chromaprint.flag.chunk" },
+  { name = "overlap", shorthand = "o", summary = "chromaprint.flag.overlap" },
+  { name = "clock", summary = "chromaprint.flag.clock" },
+  { name = "length", shorthand = "l", value = "seconds", type = "number", default = 120, summary = "chromaprint.flag.length" },
+  { name = "algorithm", shorthand = "a", value = "number", type = "integer", values = ["1", "2", "3", "4", "5"], default = 2, summary = "chromaprint.flag.algorithm" },
+  { name = "raw", shorthand = "r", summary = "chromaprint.flag.raw" },
+  { name = "signed", summary = "chromaprint.flag.signed" },
+  { name = "format", value = "name", values = ["s8", "u8", "s16le", "s16be", "u16le", "u16be", "s24le", "s24be", "u24le", "u24be", "s32le", "s32be", "u32le", "u32be", "f32le", "f32be", "f64le", "f64be", "alaw", "mulaw"], summary = "chromaprint.flag.format" },
+  { name = "rate", value = "hertz", type = "integer", summary = "chromaprint.flag.rate" },
+  { name = "channels", value = "number", type = "integer", summary = "chromaprint.flag.channels" },
+  { name = "allow-damaged", summary = "chromaprint.flag.allow-damaged" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "duration_seconds", "analyzed_seconds", "stopped_at_length", "damaged", "chunk_seconds", "longest_chunk_seconds", "covered_seconds", "clock", "count", "chunks", "algorithm", "total_items"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+duration_seconds = { type = ["number", "null"] }
+analyzed_seconds = { type = ["number", "null"] }
+stopped_at_length = { type = "boolean" }
+damaged = { type = "boolean" }
+chunk_seconds = { type = "number" }
+longest_chunk_seconds = { type = "number" }
+covered_seconds = { type = "number" }
+clock = { type = "boolean" }
+count = { type = "integer", minimum = 1 }
+algorithm = { type = "integer", minimum = 1, maximum = 5 }
+total_items = { type = "integer", minimum = 1 }
+lowest_value = { type = "integer" }
+highest_value = { type = "integer" }
+chunks = { type = "array", minItems = 1, items = { type = "object", required = ["start_seconds", "duration_seconds", "items"], properties = { start_seconds = { type = "number" }, duration_seconds = { type = "number" }, unix_time = { type = "number" }, items = { type = "integer", minimum = 1 }, fingerprint = { type = "string" }, values = { type = "array", minItems = 1, items = { type = "integer" } } } } }

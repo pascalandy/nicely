@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `chromaprint` | external | `fpcalc` | none | none | Make acoustic fingerprints that recognize the same recording in different audio files | Distilled; verified with `just distill verify` |
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
 | `lame` | external | `lame` | none | none | Encode and decode local audio and list ID3 genres | Distilled; verified with `just distill verify` |
 | `opustools` | external | `opusenc`, `opusdec`, `opusinfo` | none | none | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files | Distilled; verified with `just distill verify` |

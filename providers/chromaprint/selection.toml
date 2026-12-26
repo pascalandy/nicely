@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6215548f39f21c6bf1ba3c13d36aa174f7209e74b153ec26cc86b9f02e0e4153"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["fingerprint", "chunks"]
