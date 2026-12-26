@@ -221,6 +221,19 @@
         },
         {
           "Job": "show",
+          "ID": "show-hollow",
+          "Args": [
+            "show",
+            "bios",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "FASTFETCH_NOTHING_DETECTED"
+          }
+        },
+        {
+          "Job": "show",
           "ID": "show-two-sources",
           "Args": [
             "show",
@@ -262,7 +275,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -278,7 +291,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -342,7 +355,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -374,7 +387,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -726,7 +739,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -790,7 +803,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -950,7 +963,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -1236,7 +1249,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -1316,7 +1329,7 @@
           "Expected": {
             "Fields": {
               "count": 2,
-              "undetected": 0
+              "undetected": 1
             }
           }
         },
@@ -1477,8 +1490,24 @@
             "Fields": {
               "bytes": 10,
               "image": false,
-              "lines": 1
+              "lines": 1,
+              "undetected": 1
             }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-nothing",
+          "Args": [
+            "render",
+            "battery",
+            "--logo-type",
+            "none",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "FASTFETCH_NOTHING_DETECTED"
           }
         },
         {
@@ -2089,6 +2118,21 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "watch",
+          "ID": "watch-nothing",
+          "Args": [
+            "watch",
+            "battery",
+            "--frames",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "FASTFETCH_NOTHING_DETECTED"
           }
         },
         {

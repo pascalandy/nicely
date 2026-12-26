@@ -17,7 +17,7 @@ import (
 const lists = `#!/bin/sh
 if [ "$1" = "--version" ]; then echo "fastfetch 2.72.0 (x86_64)"; exit 0; fi
 case "$3" in
---list-modules) printf 'Battery:Print battery\nBreak:Print an empty line\nColors:Colors\nCommand:Run scripts\nCPU:Print CPU\nDisplay:Print screens\nMonitor:Same as Display\nOS:Print OS\nWeather:Print weather\n'; exit 0 ;;
+--list-modules) printf 'Battery:Print battery\nBIOS:Print BIOS\nBreak:Print an empty line\nColors:Colors\nCommand:Run scripts\nCPU:Print CPU\nCustom:Print a text\nDisplay:Print screens\nMonitor:Same as Display\nOS:Print OS\nWeather:Print weather\n'; exit 0 ;;
 --list-logos) printf 'Builtin logos:\n1)  "arch" "archmerge" \n2)  "arch_small" "arch_small" \n3)  "z/OS" \n\nCustom logos:\nmine.txt\n'; exit 0 ;;
 --print-logos) printf 'arch:\n /\\\n\narch_small:\n ^\nz/OS:\n zz: \n'; exit 0 ;;
 --list-presets) printf 'ci.jsonc\nexamples/2.jsonc\nlost.jsonc\n'; exit 0 ;;
@@ -39,6 +39,13 @@ func fake(t *testing.T, script string) {
 	}
 	t.Setenv("PATH", bin)
 }
+
+// found answers each named module as a fact, as a text report asks for it. The script then only draws.
+const found = `if [ "$3" = "--json" ]; then
+  [ "$4" = "--structure" ] || set -- "$1" "$2" "$3" "$4" OS
+  IFS=:; for m in $5; do list="$list${list:+,}{\"type\":\"$m\",\"result\":\"x\"}"; done; echo "[$list]"; exit 0
+fi
+`
 
 // says prints one answer for a report.
 func says(answer string) string { return "/bin/cat <<'END'\n" + answer + "\nEND\n" }

@@ -42,14 +42,14 @@ func TestConfigShape(t *testing.T) {
 
 // TestValidLogos accepts each config that draws no logo, and a text that starts with a hyphen.
 func TestValidLogos(t *testing.T) {
-	fake(t, `/bin/cat "$2"`)
+	fake(t, found+`/bin/cat "$2"`)
 	for _, logo := range []string{`"none"`, `"NONE"`, `{"source":"none"}`, `{"source":"none","type":"auto"}`, `{"source":"none","type":"small"}`, `{"source":"arch","type":"none"}`, `{"source":"---","type":"data-raw"}`} {
 		config := write(t, filepath.Join(t.TempDir(), "c.jsonc"), `{"modules":["os"],"logo":`+logo+`}`)
 		if got := data(t, call("render", nil, "config", config)); !strings.Contains(got["text"].(string), logo) {
 			t.Errorf("%s: got %+v", logo, got)
 		}
 	}
-	fake(t, `echo "$*"`)
+	fake(t, found+`echo "$*"`)
 	if text := data(t, call("render", []string{"os"}, "logo", "none"))["text"].(string); !strings.Contains(text, "--logo-type none") {
 		t.Errorf("got %q", text)
 	}
@@ -84,7 +84,7 @@ func TestShapeInEachCommand(t *testing.T) {
 func TestConfigReachesTheTool(t *testing.T) {
 	t.Chdir(t.TempDir())
 	write(t, "$HOME.txt", "ART")
-	fake(t, `case " $* " in *" --json "*) case "$(/bin/cat "$2")" in *'"display"'*) echo '[{"type":"Display","result":{}}]' ;; esac ;; *) /bin/cat "$2" ;; esac`)
+	fake(t, `case " $* " in *" --json "*) case "$(/bin/cat "$2")" in *'"display"'*) echo '[{"type":"Display","result":{"name":"x"}}]' ;; esac ;; *) /bin/cat "$2" ;; esac`)
 	config := write(t, "c.jsonc", `{"modules":[{"type":"Monitor"}],"logo":{"type":"file","source":"$HOME.txt","padding":{"top":1}}}`)
 	if got := data(t, call("show", nil, "config", config)); got["count"] != 1 {
 		t.Fatalf("got %+v", got)

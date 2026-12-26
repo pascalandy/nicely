@@ -26,11 +26,11 @@ const (
 	frameEnd   = "\x1b[J"
 )
 
-// Watch repeats a text report, and returns count frames. It takes only a logo that
+// Watch repeats a text report, and returns count frames and the modules that found nothing. It takes only a logo that
 // turns, because fastfetch draws any other logo in the first frame alone.
-func (c Client) Watch(ctx context.Context, from Source, style Style, interval, count int) ([]string, error) {
+func (c Client) Watch(ctx context.Context, from Source, style Style, interval, count int) ([]string, []Fact, error) {
 	if err := c.check(ctx); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	switch {
 	case style.Logo.Type == "" && style.Logo.Source != "":
@@ -38,20 +38,24 @@ func (c Client) Watch(ctx context.Context, from Source, style Style, interval, c
 	case style.Logo.Type == "":
 		style.Logo.Type = logoNone
 	case style.Logo.Type != logoSpin && style.Logo.Type != logoNone:
-		return nil, Usage("watch_logo", style.Logo.Type)
+		return nil, nil, Usage("watch_logo", style.Logo.Type)
 	}
 	s, err := newScratch()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	defer s.remove()
 	what, err := c.quiet(ctx, s, from)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
+	}
+	missing, err := c.missing(ctx, from)
+	if err != nil {
+		return nil, nil, err
 	}
 	args, _, err := c.logoArgs(ctx, s, style.Logo)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	args = append(append([]string{"--config", what.config}, args...), what.args...)
 	args = append(args, "--dynamic-interval", strconv.Itoa(interval), "--pipe", strconv.FormatBool(!style.Color))
@@ -65,15 +69,16 @@ func (c Client) Watch(ctx context.Context, from Source, style Style, interval, c
 	ended, problem := wrap.Exec(work, c.Call, program)
 	switch {
 	case ctx.Err() != nil && problem != nil:
-		return nil, &WrapOutcomeError{Outcome: *problem}
+		return nil, nil, &WrapOutcomeError{Outcome: *problem}
 	case frames.done:
-		return frames.split(style.Color)
+		kept, err := frames.split(style.Color)
+		return kept, missing, err
 	case problem != nil && work.Err() == nil:
-		return nil, &WrapOutcomeError{Outcome: *problem}
+		return nil, nil, &WrapOutcomeError{Outcome: *problem}
 	case problem == nil && ended.Exit != 0:
-		return nil, mapStderr(ended.Stderr)
+		return nil, nil, mapStderr(ended.Stderr)
 	}
-	return nil, runtimeError()
+	return nil, nil, runtimeError()
 }
 
 // frameWriter keeps the output until it holds enough frames, then ends the run,

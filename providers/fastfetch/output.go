@@ -21,8 +21,31 @@ func line(value string) string {
 	return value
 }
 
+// explained gives a reason to each module that found nothing and named none.
+func explained(call provider.Call, facts []client.Fact) {
+	for i, fact := range facts {
+		if !fact.Detected && fact.Reason == "" {
+			facts[i].Reason = call.Printer.T("fastfetch.text.no_value")
+		}
+	}
+}
+
+// absent prints the names of the modules that a text report leaves out, unless the report shows them.
+func absent(call provider.Call, missing []client.Fact, shown bool) []client.Fact {
+	explained(call, missing)
+	if len(missing) > 0 && !shown {
+		names := make([]string, len(missing))
+		for i, fact := range missing {
+			names[i] = line(fact.Module)
+		}
+		provider.PrintLine(call, call.Printer.T("fastfetch.text.missing", fields{"Modules": strings.Join(names, ", ")}))
+	}
+	return missing
+}
+
 // report prints facts, and returns them as data.
 func report(call provider.Call, facts []client.Fact) fields {
+	explained(call, facts)
 	for _, fact := range facts {
 		text := call.Printer.T("fastfetch.text.undetected", fields{"Module": line(fact.Module), "Reason": line(fact.Reason)})
 		if fact.Detected {

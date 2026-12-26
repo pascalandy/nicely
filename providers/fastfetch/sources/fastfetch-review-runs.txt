@@ -93,3 +93,24 @@ hyphen.jsonc holds: {"logo":{"type":"data-raw","source":"---"},"modules":["break
 $ fastfetch --config hyphen.jsonc --pipe
 out: ---
 exit 0
+
+## Modules that find nothing without an error in --json, on a system without devices
+$ fastfetch --config none -s BIOS --json
+out: [{"type":"BIOS","result":{"date":"","release":"","vendor":"","version":"","type":"BIOS"}}]
+$ fastfetch --config none -s BIOS --logo none --show-errors --pipe true
+out: BIOS: bios_version is not set.
+
+$ fastfetch --config none -s Bluetooth --json
+out: [{"type":"Bluetooth","result":[]}]
+$ fastfetch --config none -s Bluetooth --logo none --show-errors --pipe true
+out: Bluetooth: No bluetooth devices found
+
+$ fastfetch --config none -s Packages --json
+out: [{"type":"Packages","result":{"all":0}}]
+$ fastfetch --config none -s Packages --logo none --show-errors --pipe true
+out: Packages: No packages from known package managers found
+
+$ fastfetch --config none -s Users --json
+out: [{"type":"Users","result":[]}]
+$ fastfetch --config none -s Users --logo none --show-errors --pipe true
+out: Users: Unable to detect any users

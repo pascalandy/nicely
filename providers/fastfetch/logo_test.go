@@ -68,7 +68,7 @@ func TestLogoRefusals(t *testing.T) {
 func TestImages(t *testing.T) {
 	image := write(t, filepath.Join(t.TempDir(), "i.png"), png)
 	t.Setenv("DIRECT", base64.StdEncoding.EncodeToString([]byte(resolved(t, image))))
-	fake(t, `[ -t 1 ] || exit 3
+	fake(t, found+`[ -t 1 ] || exit 3
 last=; for word do case "$last" in --logo) logo=$word ;; --logo-type) kind=$word ;; --logo-cache) cache=$word ;; esac; last=$word; done
 [ "$cache" = false ] || exit 4
 case "$kind" in
@@ -108,7 +108,7 @@ func resolved(t *testing.T, path string) string {
 
 func TestTextLogos(t *testing.T) {
 	art := write(t, filepath.Join(t.TempDir(), "-$HOME*.txt"), "ART")
-	fake(t, `last=; for word do [ "$last" = --logo ] && logo=$word; last=$word; done
+	fake(t, found+`last=; for word do [ "$last" = --logo ] && logo=$word; last=$word; done
 case "$logo" in /*) /bin/cat "$logo" ;; *) printf '%s' "$logo" ;; esac
 echo " $*"
 `)
