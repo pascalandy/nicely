@@ -10,8 +10,10 @@ flags = ["-json"]
 class = "command"
 command = "chromaprint fingerprint"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.6.2"
+evidence = "providers/chromaprint/live.json:22"
 
 [[jobs]]
 id = "chunks"
@@ -20,8 +22,10 @@ flags = ["-json", "-chunk"]
 class = "command"
 command = "chromaprint chunks"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.6.2"
+evidence = "providers/chromaprint/live.json:467"
 
 [[jobs]]
 id = "remote-stream"
