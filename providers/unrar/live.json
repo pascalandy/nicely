@@ -259,7 +259,7 @@
        "out/big.log": {
         "Exists": false
        },
-       "out/docs": {
+       "out/docs/": {
         "Exists": true
        }
       }
@@ -290,7 +290,7 @@
        "out/a.txt": {
         "Exists": false
        },
-       "out/docs": {
+       "out/docs/": {
         "Exists": true
        }
       }
