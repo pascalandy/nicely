@@ -79,6 +79,9 @@ func (c Client) Import(ctx context.Context, call provider.Call, w Write, input, 
 		if err := copyParts(input, file); err != nil {
 			return step{}, err
 		}
+		if cut, err := cutFile(kind, file); err != nil || cut {
+			return step{}, errors.Join(err, &CodeError{Code: CodeInputInvalid, Detail: input})
+		}
 		found, err := c.contents(ctx, dir, file, input)
 		if err != nil {
 			return step{}, err
@@ -145,12 +148,21 @@ func (c Client) Export(ctx context.Context, call provider.Call, w Write, output,
 	}
 	result := Exported{Database: d.path, Format: kind, Overwrite: missing == nil}
 	err = private(func(dir string) error {
-		content, err := c.staged(ctx, d, dir, &result)
-		if err != nil || w.Dry {
+		if w.Dry {
+			_, err := c.staged(ctx, d, dir, &result)
 			return err
 		}
+		var content []byte
+		var err error
+		// buku runs inside Publish, which then sees every change of the output since its start.
 		result.Bytes, err = out.Publish(
-			func(stage string) error { return os.WriteFile(stage, content, 0o600) },
+			func(stage string) error {
+				var err error
+				if content, err = c.staged(ctx, d, dir, &result); err != nil {
+					return err
+				}
+				return os.WriteFile(stage, content, 0o600)
+			},
 			func(r io.Reader) error {
 				got, err := io.ReadAll(r)
 				if err == nil && !bytes.Equal(got, content) {

@@ -31,12 +31,17 @@ func TestConflicts(t *testing.T) {
 			}
 		})
 	}
-	t.Run("output", func(t *testing.T) {
-		out := failure(request(t, t.TempDir(), "export", nil, nil), &client.CodeError{Code: client.CodeConflict, Detail: "x"})
-		if v := registry(t).Decide(out); v != verdict(client.CodeConflict) {
-			t.Errorf("%+v", v)
-		}
-	})
+	for _, name := range []string{"new.md", "kept.md"} {
+		t.Run("output "+name, func(t *testing.T) {
+			fakeTool(t, `case "$1" in --export=*) echo other > "$REAL";; esac`, flags{"CONTENTS": "[" + one + "]"})
+			dir := folder(t)
+			t.Setenv("REAL", filepath.Join(dir, name))
+			if v, _ := run(t, request(t, dir, "export", []string{"$D/" + name}, flags{"force": "true"})); v != verdict(client.CodeConflict) {
+				t.Errorf("%+v", v)
+			}
+			holds(t, filepath.Join(dir, name), "other\n")
+		})
+	}
 }
 
 func TestNewDatabase(t *testing.T) {

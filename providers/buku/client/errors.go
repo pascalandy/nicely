@@ -67,6 +67,7 @@ var failures = []struct {
 	{"database is locked", CodeDatabaseLocked},
 	{"readonly database", CodePermissionDenied},
 	{"unable to open database file", CodePermissionDenied},
+	{"[Errno 13] Permission denied", CodePermissionDenied},
 	{"file is not a database", CodeDatabaseInvalid},
 	{"database disk image is malformed", CodeDatabaseInvalid},
 }

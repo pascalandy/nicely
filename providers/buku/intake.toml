@@ -132,3 +132,17 @@ result = "exit 0, and the database of another program has a new table bookmarks"
 [[experiments]]
 command = "buku --nostdin --np --tacit --import=x.rss, after an export with the title C & D"
 result = "exit 1 with a ParseError"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: buku reads a cut HTML, XBEL, Markdown, or Org file up to the cut, and exits 0. It also takes a cut SQLite file when the lost pages hold no bookmark. The provider checks the end marks, and the size of a database. A cut between two lines of Markdown or Org stays unseen"
+source = "sources/buku-cut-runs.txt"
+revision = "5.1"
+read = "each run"
+
+[[facts]]
+kind = "sourced"
+statement = "In a folder without write permission, buku cannot make the folder of a new database, and says [Errno 13] Permission denied"
+source = "sources/buku-cut-runs.txt"
+revision = "5.1"
+read = "the last run"

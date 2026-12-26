@@ -60,6 +60,13 @@ func open(given string, create, write bool) (database, error) {
 	if err != nil {
 		return database{}, err
 	}
+	// Without its folder, a path such as none/../b.db leads nowhere. The names below would drop none/.. from it.
+	if _, err := os.Stat(trimmed(path)); given != "" && errors.Is(err, fs.ErrNotExist) {
+		if create {
+			return database{}, &InvalidError{Hint: "database", Detail: path}
+		}
+		return database{}, &CodeError{Code: CodeDatabaseNotFound, Detail: path}
+	}
 	// buku removes ".." from a path before it follows a link, so it gets the real path.
 	d := database{path: path}
 	if real, err := filepath.EvalSymlinks(path); err == nil {
