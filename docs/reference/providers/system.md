@@ -1,6 +1,6 @@
-# System state providers
+# System providers
 
-Which system state providers live in this repository, and what do they require?
+Which system providers live in this repository, and what do they require?
 
 This page is part of [First-party providers](../providers.md).
 
