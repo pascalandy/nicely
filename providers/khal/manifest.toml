@@ -6,6 +6,16 @@ domain = "khal"
 version = "0.14.1"
 install = { brew = ["brew", "install", "khal"], pacman = ["sudo", "pacman", "-S", "khal"] }
 
+[[errors]]
+code = "KHAL_DUPLICATE_UID"
+exit = 2
+commands = ["khal new", "khal import"]
+
+[[errors]]
+code = "KHAL_OUTPUT_CONFLICT"
+exit = 1
+commands = ["khal new", "khal import"]
+
 [[commands]]
 path = "khal"
 summary = "khal.summary"
@@ -25,9 +35,12 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "events"]
+required = ["count", "events", "timezone", "complete", "skipped"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+complete = { type = "boolean" }
+skipped = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
@@ -49,9 +62,12 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "events"]
+required = ["count", "events", "timezone", "complete", "skipped"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+complete = { type = "boolean" }
+skipped = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
@@ -73,9 +89,12 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "events"]
+required = ["count", "events", "timezone", "complete", "skipped"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+complete = { type = "boolean" }
+skipped = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
@@ -98,9 +117,12 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "text"]
+required = ["count", "text", "timezone", "complete", "skipped"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+complete = { type = "boolean" }
+skipped = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 text = { type = "string" }
 
@@ -134,9 +156,10 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "text"]
+required = ["count", "text", "timezone"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
 count = { type = "integer" }
 text = { type = "string" }
 
@@ -158,18 +181,22 @@ flags = [{ name = "force", summary = "khal.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "output", "overwrite"]
+required = ["count", "output", "overwrite", "timezone", "outputs"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+outputs = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 output = { type = "string" }
 overwrite = { type = "boolean" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "output", "overwrite", "pending_checks"]
+required = ["dry_run", "output", "overwrite", "pending_checks", "timezone", "outputs"]
 
 [commands.result.dry_run_schema.properties]
+timezone = { type = "string" }
+outputs = { type = "array", items = { type = "string" } }
 dry_run = { const = true }
 output = { type = "string" }
 overwrite = { type = "boolean" }
@@ -195,18 +222,22 @@ flags = [{ name = "force", summary = "khal.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "output", "overwrite"]
+required = ["count", "output", "overwrite", "timezone", "outputs"]
 
 [commands.result.schema.properties]
+timezone = { type = "string" }
+outputs = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 output = { type = "string" }
 overwrite = { type = "boolean" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["dry_run", "output", "overwrite", "pending_checks"]
+required = ["dry_run", "output", "overwrite", "pending_checks", "timezone", "outputs"]
 
 [commands.result.dry_run_schema.properties]
+timezone = { type = "string" }
+outputs = { type = "array", items = { type = "string" } }
 dry_run = { const = true }
 output = { type = "string" }
 overwrite = { type = "boolean" }

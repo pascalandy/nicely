@@ -10,9 +10,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal list"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -22,9 +20,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal at"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -34,9 +30,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal search"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -46,9 +40,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal new"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -58,9 +50,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal import"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -70,9 +60,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal printics"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -82,9 +70,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal printcalendars"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -94,9 +80,7 @@ flags = []
 class = "command"
 wave = 1
 command = "khal calendar"
-status = "tested"
-tool_version = "0.14.1"
-evidence = "providers/khal/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]

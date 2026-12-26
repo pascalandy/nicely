@@ -1,4 +1,4 @@
-// Package khal exposes local calendar queries and single-event publication.
+// Package khal exposes local calendar queries and event imports.
 package khal
 
 import (
@@ -29,19 +29,38 @@ type fields = map[string]any
 func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	r, problem := (client.Client{Manifest: manifest}).Run(ctx, call)
 	if problem != nil {
+		if len(r.Outputs) > 0 {
+			problem.Data = fields{"outputs": r.Outputs, "count": r.Count, "overwrite": r.Overwrite, "output": r.Outputs[0], "timezone": "UTC"}
+			for _, path := range r.Outputs {
+				provider.PrintLine(call, call.Printer.T("khal.saved", fields{"Path": provider.Display(path)}))
+			}
+		}
 		return *problem
 	}
 	data := fields{"count": r.Count}
+	if call.Path != "khal printcalendars" {
+		provider.PrintLine(call, call.Printer.T("khal.utc", nil))
+	}
+	if r.Skipped != nil {
+		data["complete"] = len(r.Skipped) == 0
+		data["skipped"] = r.Skipped
+		for _, file := range r.Skipped {
+			provider.PrintLine(call, call.Printer.T("khal.skipped", fields{"Path": provider.Display(file)}))
+		}
+	}
 	switch {
-	case r.Output != "":
+	case len(r.Outputs) > 0:
 		key := "khal.saved"
 		if call.Flags["dry-run"] == "true" {
 			key = "khal.plan"
 			data = fields{"dry_run": true, "pending_checks": provider.PendingWrite(call.Printer, r.Overwrite)}
 		}
-		data["output"] = r.Output
+		data["output"] = r.Outputs[0]
+		data["outputs"] = r.Outputs
 		data["overwrite"] = r.Overwrite
-		provider.PrintLine(call, call.Printer.T(key, fields{"Path": provider.Display(r.Output)}))
+		for _, path := range r.Outputs {
+			provider.PrintLine(call, call.Printer.T(key, fields{"Path": provider.Display(path)}))
+		}
 	case r.Events != nil:
 		data["events"] = r.Events
 		provider.PrintLine(call, call.Printer.T("khal.matches", fields{"Count": r.Count}))
@@ -56,6 +75,9 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 			}
 			return c
 		}, r.Text)}))
+	}
+	if call.Path != "khal printcalendars" {
+		data["timezone"] = "UTC"
 	}
 	return contract.Outcome{Data: data}
 }

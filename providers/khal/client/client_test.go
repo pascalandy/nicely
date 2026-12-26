@@ -20,11 +20,11 @@ func TestDays(t *testing.T) {
 
 func TestEvent(t *testing.T) {
 	data := newEvent([]string{".", "test", "2026-12-25 10:00", "2026-12-25 11:00", "A,B;C"})
-	if identity(data) != "test" || !bytes.Contains(data, []byte(`SUMMARY:A\,B\;C`)) {
+	if components(data)["test"] != 1 || !bytes.Contains(data, []byte(`SUMMARY:A\,B\;C`)) {
 		t.Fatal(string(data))
 	}
-	for _, bad := range [][]byte{data[:len(data)-6], bytes.Repeat(data, 2), bytes.ReplaceAll(data, []byte("UID:test"), []byte("UID:../bad"))} {
-		if identity(bad) != "" {
+	for _, bad := range [][]byte{data[:len(data)-6], bytes.Repeat(data, 2), bytes.ReplaceAll(data, []byte("UID:test"), []byte("UID:"))} {
+		if components(bad) != nil {
 			t.Fatal(string(bad))
 		}
 	}

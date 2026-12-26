@@ -7,7 +7,37 @@ read = "Command help, ikhal help and companion inventory"
 
 [[facts]]
 kind = "inference"
-statement = "Bounded scope: select a local directory and UTC, omit display, locale, logging, recurrence and other tuning switches. Use batch import in private staging for one event per file, including new events with caller-chosen run identifiers. This avoids prompts, random names, partial batches and duplicate creates. Check the resulting file and reject malformed output. No account, billing or remote job is involved."
+statement = "Use explicit directories and UTC. Keep logging, formatting and other tuning switches private. Import into temporary storage in both modes and publish one file per UID only after checking every destination. A later publication failure reports files already saved. No account, billing or remote job is involved."
+
+[[facts]]
+kind = "sourced"
+source = "sources/calendar-runs.txt"
+revision = "0.14.1"
+read = "Inclusive range probes, index warnings, printics and batch imports"
+statement = "Both dates are inclusive. List, at, search and calendar can succeed while skipping damaged files. Read stderr for Skipping local/ warnings. A calendar with no events prints a zero count. Junk can raise ValueError. Invalid DTSTART, DTEND or reversed times fail batch import with an import diagnostic."
+
+[[facts]]
+kind = "sourced"
+source = "sources/calendar-runs.txt"
+revision = "0.14.1"
+read = "Batch output names and component headers, followed by provider trials"
+statement = "Khal groups a recurring series and its exceptions by UID and preserves VTIMEZONE and VALARM. It hashes the filename for an identifier containing spaces and a slash. Remove an initial UTF-8 BOM before passing data to Khal. Check parameterized UID properties against existing files."
+
+[[experiments]]
+command = "khal -c cfg list --json uid 2026-12-25 2026-12-25"
+result = "One day, exit 0 with a skipped-file warning. Extending the end to 2026-12-26 returned two days."
+
+[[experiments]]
+command = "khal -c cfg import --batch -a local batch.ics"
+result = "Three event files from four VEVENT components. Separate invalid-date probes failed with exit 1, mapped to USAGE_INVALID in both provider modes."
+
+[[experiments]]
+command = "ncly khal import batch batch.ics --json"
+result = "The BOM-prefixed invitation, all-day holiday and recurring series produced three paths. The saved files retained the alarm, time zone and recurrence change."
+
+[[experiments]]
+command = "go test ./providers/khal/... -run 'TestLateWriter|TestLinkedPaths|TestInvalidWrites|TestPartialPublication'"
+result = "A competing write survived, including with force. A late collision reported the first saved path. Regular input links, leading dashes and link/.. worked under umask 077. Missing parents, loops, files as folders and overlong components were refused."
 
 [[experiments]]
 command = "khal -c cfg import --batch -a local event.ics"
