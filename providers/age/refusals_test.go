@@ -13,7 +13,7 @@ import (
 
 const stop = `failed to wrap key for recipient #0: `
 
-// messages holds one message of age 1.4.0 for each text of the catalog, as sources/age-experiments.txt shows them.
+// messages holds one message of age 1.4.0 for each text of the catalog, as the runs in sources show them.
 var messages = map[string]struct {
 	line, message string
 	code          contract.Code
@@ -26,14 +26,14 @@ var messages = map[string]struct {
 	"invalid_recipients_file": {listed, `failed to parse recipient file "k": "k": no recipients found`, client.CodeInvalidRecipient, 2},
 	"invalid_recipient":       {named, `unknown recipient type: "foo"`, client.CodeInvalidRecipient, 2},
 	"mixed_recipients":        {named, `incompatible recipients: can't mix post-quantum and classic recipients, or the file`, client.CodeMixedRecipients, 2},
-	"post_quantum_encrypt":    {named, `refusing to encrypt to recipients that are not post-quantum`, client.CodePostQuantumRequired, 2},
-	"post_quantum_decrypt":    {opened, `refusing to decrypt a file that is not encrypted to post-quantum recipients`, client.CodePostQuantumRequired, 2},
+	"post_quantum_encrypt":    {named, `refusing to encrypt to recipients that are not post-quantum`, client.CodePostQuantumRequired, 78},
+	"post_quantum_decrypt":    {opened, `refusing to decrypt a file that is not encrypted to post-quantum recipients`, client.CodePostQuantumRequired, 78},
 	"no_match":                {opened, `no identity matched any of the recipients`, client.CodeNoMatch, 2},
 	"passphrase_required":     {opened, `file is passphrase-encrypted but identities were specified with -i/--identity or -j`, client.CodePassphraseRequired, 2},
 	"identity_required":       {unlocked, `batchpass plugin: file is not passphrase-encrypted`, client.CodeIdentityRequired, 2},
 	"wrong_passphrase":        {unlocked, `batchpass plugin: incorrect passphrase`, client.CodeWrongPassphrase, 2},
 	"work_factor_too_high":    {unlocked, `batchpass plugin: scrypt work factor too large: 23`, client.CodeWorkFactorTooHigh, 2},
-	"plugin_missing":          {named, stop + `demo plugin: couldn't start plugin: "demo" plugin not found: exec: "age-plugin-demo"`, client.CodePluginMissing, 2},
+	"plugin_missing":          {named, stop + `demo plugin: couldn't start plugin: "demo" plugin not found: exec: "age-plugin-demo"`, client.CodePluginMissing, 78},
 	"plugin_failed":           {named, stop + `demo plugin: failed to read line: EOF`, client.CodePluginFailed, 1},
 	"passphrase_stopped":      {locked, stop + `batchpass plugin: failed to read line: EOF`, contract.Runtime, 1},
 	"runtime":                 {named, `write /dev/stdout: no space left on device`, contract.Runtime, 1},
@@ -68,6 +68,8 @@ func TestMessagesOfAge(t *testing.T) {
 	for _, message := range []string{
 		`failed to read header: parsing age header: file is empty`, `failed to read nonce: EOF`, `unexpected EOF`, `invalid armor: trailing data after armored file`,
 		`failed to decrypt and authenticate payload chunk, file may be corrupted or tampered with`,
+		`invalid mlkem768x25519 recipient block`, `invalid mlkem768x25519 recipient: invalid encapsulated key size`, `encrypted value has unexpected length`,
+		`failed to parse X25519 recipient: illegal base64 data at input byte 38`, `invalid X25519 recipient block: incorrect file key size`,
 	} {
 		useFake(t, "fail:"+message)
 		refuses(t, opened, client.CodeInvalidFile, 2)
@@ -127,6 +129,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"passphrase encrypt in out --passphrase-file p --work-factor 23", contract.UsageInvalid},
 		{"passphrase encrypt in out --passphrase-file p --work-factor x", contract.UsageInvalid},
 		{"passphrase decrypt in out --passphrase-file p --max-work-factor 31", contract.UsageInvalid},
+		{"passphrase decrypt in out --passphrase-file p --max-work-factor 0", contract.UsageInvalid},
+		{"passphrase decrypt in out --passphrase-file p --max-work-factor x", contract.UsageInvalid},
 	} {
 		t.Run(tc.line, func(t *testing.T) {
 			providertest.Refuses(t, Provider, newCall(t, tc.line), contract.Verdict{Lead: tc.code, Exit: contract.ExitUsage}, dir)

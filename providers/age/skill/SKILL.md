@@ -27,7 +27,7 @@ These commands make no keys. A user without one runs `age-keygen -o key.txt`, wh
 
 ## Read the answer
 
-- `recipients` counts the keys that open the file. Compare it with the number of readers
+- `recipients` counts the keys that open the file. Compare it with the number of readers. The same key given twice counts twice
 - `skipped_recipients` above 0 means that a recipients file holds SSH keys that age ignores. Tell the user, because their owners cannot open the file
 - `post_quantum` is false when a future quantum computer could open the file, as with classic `age1` keys and all SSH keys. Keys that start with `age1pq1` avoid that
 - A dry run of a decryption opens the whole file and writes nothing, so it proves the key and the file

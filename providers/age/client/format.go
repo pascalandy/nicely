@@ -46,17 +46,8 @@ var errFormat = errors.New("this is not the shape of an age file")
 func readSealed(r io.Reader) (Sealed, error) {
 	var s Sealed
 	outer := bufio.NewReaderSize(r, lineLimit)
-	for {
-		c, _, err := outer.ReadRune()
-		if err != nil {
-			return s, errFormat
-		}
-		if !unicode.IsSpace(c) {
-			if err := outer.UnreadRune(); err != nil {
-				return s, err
-			}
-			break
-		}
+	if err := skipSpace(outer); err != nil {
+		return s, errFormat
 	}
 	inner := outer
 	if head, _ := outer.Peek(len(armorStart)); string(head) == armorStart {
@@ -79,8 +70,27 @@ func readSealed(r io.Reader) (Sealed, error) {
 		return s, errFormat
 	}
 	s.Content = body - chunks*tagSize
-	_, err = io.Copy(io.Discard, outer)
-	return s, err
+	// Only white space can follow the armor.
+	switch err := skipSpace(outer); {
+	case err == nil:
+		return s, errFormat
+	case !errors.Is(err, io.EOF):
+		return s, err
+	}
+	return s, nil
+}
+
+// skipSpace stops before the first character that is no white space. It gives io.EOF when there is none.
+func skipSpace(r *bufio.Reader) error {
+	for {
+		c, _, err := r.ReadRune()
+		if err != nil {
+			return err
+		}
+		if !unicode.IsSpace(c) {
+			return r.UnreadRune()
+		}
+	}
 }
 
 func (s *Sealed) readHeader(r *bufio.Reader) error {
@@ -131,6 +141,8 @@ func (a *armorBody) Read(p []byte) (int, error) {
 		case text == armorEnd:
 			return 0, io.EOF
 		case err == io.EOF:
+			return 0, errFormat
+		case !a.inside && text != armorStart:
 			return 0, errFormat
 		case !a.inside:
 			a.inside = true

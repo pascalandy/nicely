@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
@@ -45,6 +46,8 @@ type job struct {
 	keys []string
 	out  platform.FileOutput
 	size int64
+	// opens marks a decryption, whose content can be empty.
+	opens bool
 }
 
 // environment removes what would change a result behind the caller's back. An empty value removes a variable.
@@ -174,9 +177,19 @@ func (c Client) produce(ctx context.Context, call provider.Call, j job, stage st
 	}
 	info, err := os.Stat(stage)
 	if err == nil && info.Size() == 0 {
-		return e, fail(CodeEmptyOutput, "empty_output", j.Input)
+		return e, j.nothing()
 	}
 	return e, err
+}
+
+// nothing explains a run that wrote no byte. Only a file that shows an empty content explains it, so anything else is a failure of age.
+func (j job) nothing() error {
+	if j.opens {
+		if sealed, err := readFile(j.Input); err == nil && sealed.Content == 0 {
+			return fail(CodeEmptyOutput, "empty_output", j.Input)
+		}
+	}
+	return fail(contract.Runtime, "runtime", j.Input)
 }
 
 // environ reads the passphrase, and gives the variables that carry it to the plugin.

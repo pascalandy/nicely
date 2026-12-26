@@ -564,7 +564,7 @@
             "--json"
           ],
           "Expected": {
-            "Exit": 2,
+            "Exit": 78,
             "Code": "AGE_PLUGIN_MISSING",
             "Files": {
               "out.age": {

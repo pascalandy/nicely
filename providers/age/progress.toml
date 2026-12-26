@@ -10,10 +10,8 @@ flags = ["--encrypt"]
 class = "command"
 wave = 1
 command = "age encrypt"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "1.4.0"
-evidence = "providers/age/live.json:33"
 
 [[jobs]]
 id = "encrypt-passphrase"
@@ -22,10 +20,8 @@ flags = ["--encrypt", "--passphrase"]
 class = "command"
 wave = 1
 command = "age passphrase encrypt"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "1.4.0"
-evidence = "providers/age/live.json:583"
 
 [[jobs]]
 id = "decrypt"
@@ -34,10 +30,8 @@ flags = ["--decrypt", "--identity"]
 class = "command"
 wave = 1
 command = "age decrypt"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "1.4.0"
-evidence = "providers/age/live.json:770"
 
 [[jobs]]
 id = "decrypt-passphrase"
@@ -46,10 +40,8 @@ flags = ["--decrypt"]
 class = "command"
 wave = 1
 command = "age passphrase decrypt"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "1.4.0"
-evidence = "providers/age/live.json:1087"
 
 [[jobs]]
 id = "show-help"

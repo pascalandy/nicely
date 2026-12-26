@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/age/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -118,8 +119,12 @@ func refuses(t *testing.T, line string, code contract.Code, exit contract.ExitCo
 // refusesTwice expects one code from the run and from its dry run.
 func refusesTwice(t *testing.T, line string, code contract.Code) {
 	t.Helper()
-	refuses(t, line, code, contract.ExitUsage)
-	refuses(t, line+" --dry-run", code, contract.ExitUsage)
+	exit := contract.ExitUsage
+	if code == client.CodePluginMissing || code == client.CodePostQuantumRequired {
+		exit = contract.ExitHuman
+	}
+	refuses(t, line, code, exit)
+	refuses(t, line+" --dry-run", code, exit)
 }
 
 // noStage checks that no private folder stays behind.
