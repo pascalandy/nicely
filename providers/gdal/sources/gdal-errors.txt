@@ -97,3 +97,16 @@ ERROR 1: sqlite3_exec(CREATE TABLE gpkg_spatial_ref_sys (srs_name
 database or disk is full
 ERROR 1: GPKG driver failed to create /tmp/full/x.gpkg
 exit 1
+
+$ gdal mdim info --stats txt.zarr, a dataset whose array Band holds texts. The answer is complete
+ERROR 6: Statistics can only be computed on non-complex numeric data type
+ERROR 6: Statistics can only be computed on non-complex numeric data type
+exit 0
+
+$ gdal raster pipeline read b.tif ! overview add --levels=2 ! write c.tif, then the number of overviews in c.tif
+exit 0
+0
+
+$ gdal raster pipeline read dem.tif ! edit --gcp 0,0,500000,5001000 ! write g.tif, then the number of control points in g.tif
+exit 0
+0

@@ -7,9 +7,9 @@ import (
 )
 
 // steps lists the pipeline steps that only transform, by the group of commands that they belong to.
-// read and write belong to the client. external runs a command, tee and materialize write files, and the rest gives no dataset.
+// read and write belong to the client. external runs a command, tee and materialize write files, overview is lost when gdal writes the output, and the rest gives no dataset.
 var steps = map[string][]string{
-	"raster": {"aspect", "blend", "clip", "color-map", "edit", "fill-nodata", "hillshade", "neighbors", "nodata-to-alpha", "overview", "pansharpen", "proximity", "reclassify", "reproject", "resize", "rgb-to-palette", "roughness", "scale", "select", "set-type", "sieve", "slope", "tpi", "tri", "unscale", "viewshed"},
+	"raster": {"aspect", "blend", "clip", "color-map", "edit", "fill-nodata", "hillshade", "neighbors", "nodata-to-alpha", "pansharpen", "proximity", "reclassify", "reproject", "resize", "rgb-to-palette", "roughness", "scale", "select", "set-type", "sieve", "slope", "tpi", "tri", "unscale", "viewshed"},
 	"vector": {"buffer", "check-coverage", "check-geometry", "clean-coverage", "clip", "combine", "concave-hull", "convex-hull", "dissolve", "edit", "explode-collections", "filter", "limit", "make-point", "make-valid", "rename-layer", "reproject", "segmentize", "select", "set-field-type", "set-geom-type", "simplify", "simplify-coverage", "sort", "sql", "swap-xy"},
 }
 
@@ -30,10 +30,10 @@ var (
 	integer = regexp.MustCompile(`^[0-9]+$`)
 )
 
-// split cuts a step into words. Quotes keep spaces, as in where='kind = 1'.
+// split cuts a step into words. Quotes keep spaces, as in where='kind = 1'. A quote without its partner gives nil.
 func split(step string) []string {
 	var list []string
-	end := -1
+	end := 0
 	for _, m := range word.FindAllStringSubmatchIndex(step, -1) {
 		// One group matched: the text inside the outer quotes, or a text without quotes.
 		text := ""
@@ -42,12 +42,18 @@ func split(step string) []string {
 				text = step[m[i]:m[i+1]]
 			}
 		}
-		if m[0] == end {
+		if strings.TrimSpace(step[end:m[0]]) != "" {
+			return nil
+		}
+		if m[0] == end && len(list) > 0 {
 			list[len(list)-1] += text
 		} else {
 			list = append(list, text)
 		}
 		end = m[1]
+	}
+	if strings.TrimSpace(step[end:]) != "" {
+		return nil
 	}
 	return list
 }
@@ -79,6 +85,9 @@ func readSteps(r Request, t *task) error {
 			group = map[string]string{"raster": "vector", "vector": "raster"}[group]
 		}
 	}
+	if (group == "raster") != (t.out == raster) {
+		return invalid("any-format", "the last step gives %s data, and %q holds the other kind", group, t.output)
+	}
 	return nil
 }
 
@@ -105,13 +114,6 @@ func (r Request) step(group string, words []string) ([]string, []flagFile, error
 		}
 		return words, nil, nil
 	}
-	if name[0] == "overview" {
-		if len(rest) == 0 || rest[0] != "add" {
-			return nil, nil, invalid("step", "overview needs the word add")
-		}
-
-		name, rest = words[:2], words[2:]
-	}
 	sub := Request{Verb: group + " " + strings.Join(name, " "), Flags: map[string]string{}, Lists: map[string][]string{}, declared: r.declared}
 	declared := r.declared(sub.Verb)
 	if declared == nil {
@@ -127,7 +129,8 @@ func (r Request) step(group string, words []string) ([]string, []flagFile, error
 		rest = rest[1:]
 		f, ok := declared[flag]
 		_, twice := sub.Flags[flag]
-		if !ok || twice || flag == "force" {
+		// gdal writes no control point at the end of a pipeline, and says nothing.
+		if !ok || twice || flag == "force" || flag == "gcp" {
 			return nil, nil, invalid("step", "%s does not accept %q", sub.Verb, whole)
 		}
 		switch {

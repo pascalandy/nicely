@@ -1,6 +1,9 @@
 package gdal
 
 import (
+	"archive/zip"
+	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -108,8 +111,11 @@ func TestLoss(t *testing.T) {
 			t.Errorf("%s %s: %+v %q", tc.verb, tc.args, v, list)
 		}
 	}
-	if _, data := run(t, newCall(t, "vector info", "map.gpkg", flags{"limit": "2"})); len(data["feature_list"].([]any)) != 1 {
-		t.Errorf("%v", data)
+	for _, flag := range []string{"limit", "fid"} {
+		_, data := run(t, newCall(t, "vector info", "map.gpkg", flags{flag: "2"}))
+		if list, _ := data["feature_list"].([]any); len(list) != 1 {
+			t.Errorf("%s: %v", flag, data)
+		}
 	}
 }
 
@@ -150,5 +156,38 @@ func TestOptionalParts(t *testing.T) {
 		if made := slices.ContainsFunc(entries, func(e os.DirEntry) bool { return e.Name() == "_metadata" }); err != nil || made != (name == "index") {
 			t.Errorf("%s: _metadata %v %v", name, made, err)
 		}
+	}
+}
+
+// TestDamage covers damage that the first answer of gdal does not show.
+func TestDamage(t *testing.T) {
+	// The first call refuses, and the private copy of the input shows the cause.
+	tool(t, `case "$2 $out" in "convert "*probe.zarr) echo "ERROR 1: chunk" >&2; exit 0;; "convert "*) echo "ERROR 1: odd" >&2; exit 0;; esac`)
+	dir := inputs(t)
+	providertest.Refuses(t, Provider, newCall(t, "mdim convert", "map.tif x.zarr", nil), usage(client.CodeDatasetInvalid), dir)
+	tool(t, `[ "$3" = validate ] && echo "a.zip is a valid .zip file, but does not contain any SOZip-enabled files" && exit 0`)
+	var whole bytes.Buffer
+	z := zip.NewWriter(&whole)
+	w, err := z.CreateHeader(&zip.FileHeader{Name: "a.txt", Method: zip.Store})
+	if err == nil {
+		_, err = w.Write([]byte("content"))
+	}
+	if err = errors.Join(err, z.Close()); err != nil {
+		t.Fatal(err)
+	}
+	for data, want := range map[string]contract.Verdict{whole.String(): {}, strings.Replace(whole.String(), "content", "contend", 1): usage(client.CodeDatasetInvalid)} {
+		write1(t, "a.zip", data)
+		if v, _ := run(t, newCall(t, "vsi sozip validate", "a.zip", nil)); v != want {
+			t.Errorf("%+v, want %+v", v, want)
+		}
+	}
+}
+
+// TestTextArray publishes a dataset with an array of texts, which has no statistics.
+func TestTextArray(t *testing.T) {
+	tool(t, `[ "$2" = info ] && echo "ERROR 6: Statistics can only be computed on non-complex numeric data type" >&2 && echo '{"type":"group","arrays":{}}' && exit 0`)
+	inputs(t)
+	if v, data := run(t, newCall(t, "mdim convert", "map.tif x.zarr", nil)); v.Exit != 0 || content(t, "x.zarr/a.png") != "new\n" {
+		t.Errorf("%+v %v", v, data)
 	}
 }

@@ -70,7 +70,7 @@ statement = "Bounded scope: an output has one of the formats that hold everythin
 
 [[facts]]
 kind = "inference"
-statement = "Bounded scope: vector partition always uses the flat scheme, which names a file after its value. A pipeline takes steps that transform data. The steps external (runs a command), tee and materialize (write other files), and the final steps other than write are refused."
+statement = "Bounded scope: vector partition always uses the flat scheme, which names a file after its value. A pipeline takes steps that transform data. The steps external (runs a command), overview and the option --gcp of edit (gdal loses both when it writes the output), tee and materialize (write other files), and the final steps other than write are refused."
 
 [[facts]]
 kind = "sourced"

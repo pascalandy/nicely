@@ -10,6 +10,8 @@ import (
 
 func TestSplit(t *testing.T) {
 	for step, want := range map[string][]string{
+		"select 'kind":                nil,
+		"":                            nil,
 		"buffer 0.1":                  {"buffer", "0.1"},
 		"filter --where='kind = 1'":   {"filter", "--where=kind = 1"},
 		`filter --where="kind = 'a'"`: {"filter", "--where=kind = 'a'"},
