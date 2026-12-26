@@ -1,0 +1,101 @@
+# Intake record for age 1.4.0. Facts come from the installed package and free local experiments with keys made for them.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: age 1.4.0 is one executable without subcommands. It works offline and needs no account. Its package also ships age-keygen, age-inspect, and age-plugin-batchpass. The first two are other tools, so their jobs are not in this record. The third is a plugin that age starts, so the provider declares it as its second program."
+source = "sources/age-help.txt and sources/age-batchpass-manual.txt"
+revision = "1.4.0"
+read = "Usage, and DESCRIPTION"
+
+[[facts]]
+kind = "sourced"
+statement = "Jobs: age encrypts to recipients or identities, encrypts with a passphrase, decrypts with identities, and decrypts with a passphrase. A file that a passphrase protects accepts no other key."
+source = "sources/age-help.txt and sources/age-manual.txt"
+revision = "1.4.0"
+read = "Usage, Options, and Encryption options"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: --passphrase, and --decrypt without an identity, ask on the terminal. Without one they stop with exit 1. age-plugin-batchpass gives both results without a prompt, through -j batchpass and AGE_PASSPHRASE. The provider reads the passphrase from a file and passes it in that variable, only to age and its plugin. It does not offer the passphrase that age proposes at its prompt."
+source = "sources/age-batchpass-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "DESCRIPTION, ENVIRONMENT, and passphrase"
+
+[[facts]]
+kind = "sourced"
+statement = "Work factor: from 1 to 30, 18 by default. age refuses to decrypt above 22 unless AGE_PASSPHRASE_MAX_WORK_FACTOR allows it. The provider writes at most 22, so that plain age can always open the file. A factor of 22 stopped the plugin in a container with 4 GB of memory, and age then said only: failed to read line: EOF."
+source = "sources/age-batchpass-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "ENVIRONMENT, and passphrase"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 only when the full input is encrypted or decrypted, and 1 for a failure of any cause. The first line that starts with age: error: gives the cause. The error table of the client holds the patterns seen here. A quoted value of the caller can be in that line, so the client removes quoted text before it matches."
+source = "sources/age-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "EXIT STATUS, and every run that exits 1"
+
+[[facts]]
+kind = "sourced"
+statement = "Partial output: a failed decryption can leave the part that age already authenticated. age also replaces an existing output without a question. The provider gives age a private file, and publishes it only after a full success."
+source = "sources/age-manual.txt and sources/age-help.txt"
+revision = "1.4.0"
+read = "EXIT STATUS, and Usage"
+
+[[facts]]
+kind = "sourced"
+statement = "Damage: a cut header, nonce, chunk, or armor, a changed byte, and data after the end each stop decryption with exit 1. White space around the armor and Windows line ends are accepted."
+source = "sources/age-experiments.txt"
+revision = "1.4.0"
+read = "damage"
+
+[[facts]]
+kind = "sourced"
+statement = "Silent loss: a recipients file can hold an SSH key that age does not support. age then warns, skips that key, and exits 0, so its owner cannot open the file. The provider counts these keys in skipped_recipients."
+source = "sources/age-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "SSH keys, and encrypt"
+
+[[facts]]
+kind = "sourced"
+statement = "Post-quantum keys: a file cannot have post-quantum and classic recipients at once. AGE_PQC_REQUIRED can forbid classic keys. It is a safety choice of the user, so the provider keeps it and names its refusal. The provider removes AGE_PQC_WARNINGS, AGEDEBUG, and each AGE_PASSPHRASE variable of the caller."
+source = "sources/age-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "POST-QUANTUM SECURITY, and environment"
+
+[[facts]]
+kind = "sourced"
+statement = "Locked identities: an identity file under a passphrase, and an SSH key with a password, need the terminal. The provider refuses them with their own code. The caller can decrypt such an identity file first with the passphrase command."
+source = "sources/age-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "Decryption options, and locked identities"
+
+[[facts]]
+kind = "sourced"
+statement = "Plugins: age starts age-plugin-NAME from PATH when a recipient or an identity names it. The option -j NAME equals an identity file with one bare plugin identity, so the provider passes such files and has no option of its own for it. A plugin that is missing or stops has its own code."
+source = "sources/age-manual.txt and sources/age-experiments.txt"
+revision = "1.4.0"
+read = "-j PLUGIN, Plugins, and plugins"
+
+[[facts]]
+kind = "inference"
+statement = "Size: a file holds its header, a nonce of 16 bytes, and the content in chunks of 65536 bytes with 16 bytes each. The provider compares the size of the content that this gives with the real content. The manual gives about the same overhead, and the experiments with 0, 6, and 200000 bytes agree."
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the provider reads one regular file and writes one file. It does not expose standard input, standard output, or --output as a flag. The saved manual has one example identity removed, because a secret scan of this repository refuses it."
+source = "sources/age-manual.txt"
+revision = "1.4.0"
+read = "OPTIONS"
+
+[[experiments]]
+command = "age with each option, key type, damaged file, passphrase, plugin, and variable of sources/age-experiments.txt"
+result = "The exits, messages, and output sizes that the file shows"
+
+[[experiments]]
+command = "age-keygen, for the fixtures reader.txt and stranger.txt of live.json"
+result = "Two post-quantum secret keys, made for the live plan. They protect nothing else. A decryption has no proof without a committed key. The leak scan refuses such a fixture under the name key.txt, so the names say who holds the key"
+
+[[experiments]]
+command = "age-plugin-batchpass --version"
+result = "Prints 1.4.0 and exits 0. The options -V and -v fail"
