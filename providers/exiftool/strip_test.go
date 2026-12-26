@@ -110,6 +110,18 @@ func TestDamagedInput(t *testing.T) {
 	}
 }
 
+// TestRenameWithoutDate tells a cut photo from a complete one that holds no date.
+func TestRenameWithoutDate(t *testing.T) {
+	installFake(t, "exit 0")
+	for warning, want := range map[string]contract.Code{"Warning: JPEG format error": client.CodeInvalidFile, "": client.CodeTagNotFound} {
+		t.Setenv("FAKE_WARNING", warning)
+		dir := t.TempDir()
+		photo := write(t, filepath.Join(dir, "photo.jpg"), "photo")
+		call := provider.Call{Path: "exiftool rename", Args: []string{photo, dir}, Printer: testPrinter(t)}
+		refuses(t, call, contract.Verdict{Lead: want, Exit: contract.ExitUsage}, dir)
+	}
+}
+
 // TestSameImageOfAnotherType accepts the type that a first write of tags gives.
 func TestSameImageOfAnotherType(t *testing.T) {
 	for kind, minor := range map[string]bool{"WEBP (lossless)": false, "JXL Codestream": true} {

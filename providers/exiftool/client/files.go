@@ -92,6 +92,10 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 	}
 	base := strings.TrimSpace(string(name))
 	if base == "" {
+		// A cut photo can lose its date, so tell the damage first.
+		if _, err := c.whole(ctx, call, input); err != nil {
+			return Written{}, err
+		}
 		return Written{}, tagNotFound(tag)
 	}
 	if strings.ContainsAny(base, "/\x00\n") || strings.HasPrefix(base, ".") {
