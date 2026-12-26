@@ -1,0 +1,56 @@
+ffprobe n9.1 and gifski 1.34.0 (Arch 1.34.0-3), experiments of 2026-12-26.
+
+== Report of ffprobe, the same call as the provider ==
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./clip.mp4
+{ "streams": [ { "width": 48, "height": 36, "duration": "0.600000", "tags": { } } ] } 
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./turned.mp4
+{ "streams": [ { "width": 48, "height": 36, "duration": "0.600000", "tags": { }, "side_data_list": [ { "rotation": 90 } ] } ] } 
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./hurt.webm
+{ "streams": [ { "width": 48, "height": 36, "tags": { "DURATION": "00:00:02.000000000" } } ] } 
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./sound.wav
+{ "streams": [ ] } 
+
+== What gifski makes of them. The last value is the duration of the GIF ==
+$ gifski -q -o z.gif clip.mp4
+exit 0
+48,36
+0.600000
+$ gifski -q -o z.gif turned.mp4
+exit 0
+48,36
+0.600000
+$ gifski -q -o z.gif hurt.webm
+exit 0
+48,36
+1.300000
+
+== A name that starts like a protocol ==
+$ gifski -q -o z.gif 12:30.mp4
+error: Unable to open video file 12:30.mp4: Protocol not found
+exit 1
+$ gifski -q -o z.gif http:/x.mp4
+[tcp] Failed to resolve hostname x.mp4: Name or service not known
+error: Unable to open video file http:/x.mp4: Input/output error
+exit 1
+$ gifski -q -o z.gif ./12:30.mp4
+exit 0
+
+== Y4M and GIF by content, and their damage ==
+$ gifski -q -o z.gif cut.yuv
+exit 0
+$ gifski -q -o z.gif joined.y4m
+error: Error parsing y4m header
+exit 1
+$ gifski -q -o z.gif rate.y4m
+error: y4m contains invalid data: General parsing error
+exit 1
+$ gifski -q -o z.gif clip.gif
+exit 0
+$ gifski -q -o z.gif cut.gif
+error: unexpected end of file
+exit 1
+$ gifski -q -o z.gif hurt.gif
+error: image truncated
+exit 1
+$ gifski -q -r 5 -o z.gif clip.gif
+the same bytes as with -r 20

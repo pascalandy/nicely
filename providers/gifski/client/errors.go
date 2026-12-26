@@ -17,6 +17,7 @@ const (
 	CodeImageAnimated  contract.Code = "GIFSKI_IMAGE_ANIMATED"
 	CodeSizeMismatch   contract.Code = "GIFSKI_SIZE_MISMATCH"
 	CodeVideoInvalid   contract.Code = "GIFSKI_VIDEO_INVALID"
+	CodeVideoRotated   contract.Code = "GIFSKI_VIDEO_ROTATED"
 	CodeOutputConflict contract.Code = "GIFSKI_OUTPUT_CONFLICT"
 )
 
@@ -46,6 +47,7 @@ func (e *InputError) Error() string { return string(e.Code) + ": " + e.Path }
 func (e *InputError) Part() string {
 	return map[contract.Code]string{
 		CodeImageInvalid: "image", CodeImageAnimated: "animated", CodeSizeMismatch: "size", CodeVideoInvalid: "video",
+		CodeVideoRotated: "rotated",
 	}[e.Code]
 }
 
@@ -75,7 +77,7 @@ func mapOutput(path string, err error) error {
 const imageError = "error: Can't load "
 
 // videoErrors match the last line of a refused video. The sources are sources/gifski-damage.txt,
-// and the sections Y4M color formats and Images as a video of sources/gifski-video.txt.
+// sources/gifski-probe.txt, and the sections Y4M color formats and Images as a video of sources/gifski-video.txt.
 var videoErrors = regexp.MustCompile(`(?m)^error: (?:` + strings.Join([]string{
 	`The file has no video tracks$`,
 	`Unable to open video file .*: Invalid data found when processing input$`,
@@ -83,6 +85,10 @@ var videoErrors = regexp.MustCompile(`(?m)^error: (?:` + strings.Join([]string{
 	`ffmpeg format error$`,
 	`Found no usable frames to encode$`,
 	`Only a single image file was given as an input\.`,
+	`Error parsing y4m header$`,
+	`y4m contains invalid data: `,
+	`unexpected end of file$`,
+	`image truncated$`,
 }, "|") + `)`)
 
 // damage matches what the libraries of FFmpeg report when a part of a video is lost, also with exit 0.

@@ -82,7 +82,7 @@ other = "Multiply the speed of the video, from 0.01 to 1000"
 
 ["gifski.flag.y4m-color-override"]
 description = "Summary of --y4m-color-override"
-other = "Color space of a .y4m video, when its colors look wrong"
+other = "Color space of a Y4M video, when its colors look wrong"
 
 ["gifski.flag.force"]
 description = "Summary of --force"
@@ -107,6 +107,14 @@ other = "Keep --fast or --extra, and drop the other"
 ["gifski.hint.y4m"]
 description = "The color space does not apply"
 other = "Drop --y4m-color-override"
+
+["gifski.hint.gif"]
+description = "The rate does not apply to a GIF"
+other = "Drop --fps. Use --fast-forward to change the speed"
+
+["gifski.hint.small"]
+description = "The size leaves no pixel in one direction"
+other = "Give a larger --width or --height, or give both"
 
 ["gifski.hint.input"]
 description = "The input cannot be opened"
@@ -155,6 +163,14 @@ other = "The file is damaged, or gifski cannot read it as a video: {{.Path}}"
 ["gifski.hint.video"]
 description = "Provide another video"
 other = "Choose a complete video, or convert it to MP4 first. For PNG images, use ncly gifski animate"
+
+["gifski.error.rotated"]
+description = "The video carries a rotation that gifski ignores"
+other = "The video is stored on its side, and gifski would not turn it: {{.Path}}"
+
+["gifski.hint.rotated"]
+description = "Turn the video first"
+other = "Encode the video again with ffmpeg, which turns the picture, then convert the new file"
 
 ["gifski.error.conflict"]
 description = "Output changed during the run"

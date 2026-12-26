@@ -58,6 +58,7 @@ func TestRefusesImages(t *testing.T) {
 		{"low lossy quality", save, good, flags{"lossy-quality": "0"}, []string{out, a, a}, usage},
 		{"no width", save, good, flags{"width": "0"}, []string{out, a, a}, usage},
 		{"part of a pixel", save, good, flags{"height": "1.5"}, []string{out, a, a}, usage},
+		{"no height left", save, good, flags{"width": "1"}, []string{out, a, a}, usage},
 		{"low repeat", save, good, flags{"repeat": "-2"}, []string{out, a, a}, usage},
 		{"short color", save, good, flags{"fixed-color": "abc"}, []string{out, a, a}, usage},
 		{"wrong color", save, good, flags{"matte": "gggggg"}, []string{out, a, a}, usage},

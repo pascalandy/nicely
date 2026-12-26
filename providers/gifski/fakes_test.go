@@ -20,7 +20,8 @@ import (
 )
 
 const (
-	version = "if [ \"$1\" = --version ]; then echo 'gifski 1.34.0'; exit 0; fi\n"
+	version      = "if [ \"$1\" = --version ]; then echo 'gifski 1.34.0'; exit 0; fi\n"
+	probeVersion = "if [ \"$1\" = -version ]; then echo 'ffprobe version n9.1 Copyright'; exit 0; fi\n"
 	// save copies the GIF of the variable MADE to the value of --output.
 	save = "for a; do case \"$a\" in --output=*) /bin/cat \"$MADE\" > \"${a#*=}\";; esac; done\n"
 )
@@ -36,7 +37,7 @@ func registry(t *testing.T) contract.Registry {
 	return m.Registry()
 }
 
-// tool puts a fake gifski alone on PATH, or nothing for an empty script. The fake saves made.
+// tool puts a fake gifski and a fake ffprobe alone on PATH, or nothing for an empty script. The fake gifski saves made.
 func tool(t *testing.T, script string, made []byte) {
 	t.Helper()
 	bin := t.TempDir()
@@ -48,7 +49,24 @@ func tool(t *testing.T, script string, made []byte) {
 	if err := os.WriteFile(filepath.Join(bin, "gifski"), []byte("#!/bin/sh\n"+version+script), 0o700); err != nil {
 		t.Fatal(err)
 	}
+	probe(t, says(`"width":40,"height":30`))
 }
+
+// probe replaces the fake ffprobe of tool. An empty script removes it.
+func probe(t *testing.T, script string) {
+	t.Helper()
+	path := filepath.Join(os.Getenv("PATH"), "ffprobe")
+	err := os.Remove(path)
+	if script != "" {
+		err = os.WriteFile(path, []byte("#!/bin/sh\n"+probeVersion+script), 0o700)
+	}
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+}
+
+// says prints the report of ffprobe about one stream.
+func says(stream string) string { return "echo '{\"streams\":[{" + stream + "}]}'\n" }
 
 func put(t *testing.T, path string, data []byte) string {
 	t.Helper()
