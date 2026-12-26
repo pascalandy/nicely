@@ -6,12 +6,10 @@ var statistics = map[string]Op{
 		Flags: "everything",
 	},
 	"frequency": {
-		Call: "frequency --force --select=$?select $in", Args: "in select", Kind: Rows,
-		Flags: "limit=",
+		Call: "frequency --force --select=$?select --limit=$?limit $in", Args: "in select limit", Kind: Rows,
 	},
 	"moarstats": {
 		Call: "moarstats --force $in", Args: "in out", Kind: CSV,
-		Flags: "advanced",
 	},
 	"moarstats bivariate": {
 		Call: "moarstats --force --bivariate $in", Args: "in out", Kind: CSV,
@@ -47,8 +45,7 @@ var statistics = map[string]Op{
 		Call: "profile $in", Args: "in out", Kind: JSON,
 	},
 	"synthesize": {
-		Call: "synthesize --rows=$rows $in", Args: "in rows out", Kind: Synth,
-		Flags: "seed=",
+		Call: "synthesize --rows=$rows --seed=$?seed $in", Args: "in rows out seed", Kind: Synth,
 	},
 	"synthesize fit": {
 		Call: "synthesize --rows=1 --save-model=$result $in", Args: "in out", Kind: JSON,

@@ -2,6 +2,7 @@ package client
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -143,6 +144,16 @@ func argument(word string) (string, use) {
 	return name, plain
 }
 
+// names reports whether Call holds one of these arguments.
+func (o Op) names(wanted ...string) bool {
+	for _, word := range strings.Fields(o.Call) {
+		if name, _ := argument(word); slices.Contains(wanted, name) {
+			return true
+		}
+	}
+	return false
+}
+
 // argv builds the call. Each free word follows "--", so qsv never reads it as a flag.
 func (j *job) argv() []string {
 	var head, tail []string
@@ -191,10 +202,18 @@ func (j *job) argv() []string {
 			head = append(head, "--"+f.name)
 		}
 	}
+	// A place is a pair of columns, or one column with a WKT shape.
+	if place := j.req.Args["place"]; place != "" {
+		if latitude, longitude, pair := strings.Cut(place, ","); pair {
+			head = append(head, "--latitude="+latitude, "--longitude="+longitude)
+		} else {
+			head = append(head, "--geometry="+place)
+		}
+	}
 	if strings.HasPrefix(j.op.Call, "extsort ") {
 		head = append(head, "--tmp-dir="+j.ws.path("tmp"))
 	}
-	if !strings.Contains(j.op.Call, "$dir") && !strings.Contains(j.op.Call, "$out") && !strings.Contains(j.op.Call, "$result") && j.op.Side == "" && !j.toStdout() && j.req.Args["out"] != "" {
+	if !j.op.names("dir", "out", "result") && j.op.Side == "" && !j.toStdout() && j.req.Args["out"] != "" {
 		head = append(head, "--output="+j.result())
 	}
 	if len(tail) == 0 {

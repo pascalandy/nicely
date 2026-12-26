@@ -44,7 +44,7 @@ func TestRefusals(t *testing.T) {
 		{"row out of range", good + "; echo 'Warning: row 9 not found; input passed through unchanged.' >&2", "edit", []string{"in", "a", "9", "x", "out"}, nil, client.CodeInvalidRequest},
 		{"unknown column of a template", "echo a", "apply dynfmt", []string{"in", "{b}", "k", "out"}, nil, client.CodeInvalidRequest},
 		{"error text in a cell", `if [ "$1" = headers ]; then echo a; else printf 'a,k\n1,ERROR: x\n' > "$OUT"; fi`, "apply calcconv", []string{"in", "{a} +", "k", "out"}, nil, client.CodeInvalidRequest},
-		{"unknown sheet", `echo '{"sheet_count":1,"sheet":[{"name":"a","row_count":1}]}'`, "excel", []string{"in", "out"}, map[string]string{"sheet": "b"}, client.CodeInvalidRequest},
+		{"unknown sheet", `echo '{"sheet_count":1,"sheet":[{"name":"a","row_count":1}]}'`, "excel", []string{"in", "out", "b"}, nil, client.CodeInvalidRequest},
 		{"folder that holds a result", "for a in \"$@\"; do case \"$a\" in */out) printf 'a\\n1\\n' > \"$a/kept\";; esac; done", "split", []string{"in", "1", "."}, nil, contract.ConfirmationRequired},
 		{"folder without a parent", good, "split", []string{"in", "1", "nope/new"}, nil, contract.UsageInvalid},
 		{"answers without a response", good, "describegpt process", []string{"in", "phases", "tags", "out"}, nil, client.CodeInvalidInput},

@@ -8,9 +8,8 @@ var scripts = map[string]Op{
 		Call: "sqlp --quiet --format=$format $inputs $sql", Args: "sql format out inputs", Kind: SQL,
 	},
 	"luau map": {
-		Call: "luau map $columns $script $in", Args: "columns script in out", Kind: CSV,
-		Flags: "begin=",
-		Keep:  true,
+		Call: "luau map --begin=$?begin $columns $script $in", Args: "columns script in out begin", Kind: CSV,
+		Keep: true,
 	},
 	"luau filter": {
 		Call: "luau filter $script $in", Args: "script in out", Kind: CSV,
