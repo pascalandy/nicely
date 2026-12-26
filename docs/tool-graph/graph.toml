@@ -3005,7 +3005,9 @@ command = "sudo pacman -S gpsbabel"
 kind = "cli"
 collections = ["map"]
 evidence = "brew 56,173 (#329)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "gdal"
 
 [tool.gdal.install.macos]
 with = "brew"
