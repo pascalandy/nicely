@@ -1,0 +1,117 @@
+# Intake record for unrar 7.30. Facts come from the installed package and free local experiments in a throwaway container.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: unrar 7.30 ships one executable, unrar, which only reads RAR archives. It needs no account. Arch installs it with pacman -S unrar. It has no version flag: a call without a command, such as unrar -version, prints the banner UNRAR 7.30 and exits 0."
+source = "sources/unrar-help.txt"
+revision = "7.30"
+read = "the banner, the commands, and the switches"
+
+[[facts]]
+kind = "sourced"
+statement = "Commands: x extracts with paths, e without them, p prints a file on stdout, t tests, and l and v list. The letters a, b, and t choose another layout of the same list. lt holds all that l, v, lb, and la show, and vt, vb, and va print the same as lt, lb, and la. So one list command covers them."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Listings"
+
+[[facts]]
+kind = "sourced"
+statement = "Exits: 0 is success, 1 a warning such as a cut archive or a skipped link, 3 a wrong checksum, 6 a file or volume that does not open, 9 a file that cannot be made, 10 nothing to do, 11 a wrong password, 12 a prompt without an answer, and 13 a file that is no archive. Messages go to stderr."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "each run with its exit"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: lt prints one key per line for humans. A name can hold a line break and so forge keys. The provider compares its reading with the count and the size at the end of the table of l, and refuses a listing that differs."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Listings"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on reading: l exits 0 on a file that is no archive. l and t exit 0 on a RAR 5 file that is cut between two blocks. The provider walks the blocks of RAR 5 to the end block. RAR 4 has an optional end, and encrypted headers hide the blocks, so such a cut stays unseen there."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Damage"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies on writing: with -o-, unrar drops the second of two files with one name and exits 0. It writes ../out.txt as out.txt. The provider renames the second file with -or, refuses names and links that leave the folder, and compares the number and the size of the written files with the listing."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Extraction"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: unrar asks for a password, and before it replaces a file. The client gives -p- without a password, and extracts only into a private folder with an overwrite mode set."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Passwords, and Existing files"
+
+[[facts]]
+kind = "sourced"
+statement = "Passwords: with -p and no value, unrar reads one line of stdin, up to 511 characters, and uses it for the whole archive. So the password never appears in the arguments. An archive without a check value gives a checksum error for a wrong password."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Passwords"
+
+[[facts]]
+kind = "sourced"
+statement = "Settings: RARINISWITCHES and the file .rarrc add switches to each call. -cfg- turns both off. The locale C replaces the letters outside ASCII with a question mark, so the client sets C.UTF-8. A .rarrc with -inul also hides the version, so the client removes HOME. ncly doctor keeps HOME, and then reports no version."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Settings of the caller"
+
+[[facts]]
+kind = "sourced"
+statement = "Masks: * and ? work in the names of entries and also in the name of the archive, where one call then reads several archives. The provider refuses these characters in the path of the archive. An operand that ends with a slash is the output folder, so the client removes that slash from an entry."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Filters, and Extraction"
+
+[[facts]]
+kind = "sourced"
+statement = "Existing files: -o- keeps them, -o+ -u replaces only older ones, and -o+ -f does so without any new file. The provider puts an empty file with the time of each existing file into the private folder, so unrar itself decides, and publishes only what unrar wrote."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Existing files"
+
+[[facts]]
+kind = "sourced"
+statement = "unrar gives a folder its mode at once. An archive that stores a folder without write permission before its content stops with exit 9, and the provider answers RUNTIME. After its content, the same folder extracts."
+source = "sources/unrar-runs.txt"
+revision = "7.30"
+read = "Extraction, the run on mode.rar"
+
+[[facts]]
+kind = "inference"
+statement = "-sm<size> works like -sl for files that are larger, though the help of this version does not name it."
+
+[[facts]]
+kind = "inference"
+statement = "No function of unrar 7.30 downloads data or contacts a server: its help shows no such option, its binary links no network library, and each live assertion passes in a sandbox without a network. So no job is excluded by the human."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, not exposed, because another option gives the same result: -ep is the flat extraction, -ep4 repeats -ap, -n repeats the entry names, -r changes nothing on an archive, -op and -ad only name the output folder, which is an argument, -tn and -to are ages that --after and --before express, -ver<n> takes one of the files of --versions, and -or serves the client on its own."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, not exposed, because they tune the run or its messages: -ai, -dh, -id, -ierr, -inul, -lim, -mt, -om, -ow, -sc, -tk, -ts, -vp, -y, -ag, -me, -ola, and -si. -ola writes links that leave the folder. A wrapped program gets no data on stdin, and a saved file gives the same result."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope, not exposed: -da deletes the archive, and principle 4 allows a deletion of a user file only through the OS trash of the SDK, which COR-629 still holds."
+
+[[facts]]
+kind = "inference"
+statement = "The fixtures are stored RAR files made by hand from the public format note, because no free program creates a RAR file. So no run here covers a compressed member, a solid stream, a recovery record, or an encrypted RAR 4 file."
+
+[[experiments]]
+command = "unrar l and unrar t on notes.rar cut at each of its 456 lengths"
+result = "Both exit 0 at 39, 80, 115, and 448 bytes, which are the ends of blocks"
+
+[[experiments]]
+command = "unrar t -p -idq on a stored RAR 5 file with a declared size of 7 and a content of 6 bytes"
+result = "Exit 0. unrar does not compare the declared size, so the provider does"

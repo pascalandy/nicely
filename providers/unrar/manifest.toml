@@ -1,0 +1,249 @@
+format_version = 1
+contract_version = 1
+domain = "unrar"
+
+# unrar has no version flag. A call without a command prints the version and exits 0.
+[programs.unrar]
+version = "7.30"
+probe = ["-version"]
+install = { pacman = ["sudo", "pacman", "-S", "unrar"] }
+
+[[errors]]
+code = "UNRAR_FILE_NOT_FOUND"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_PERMISSION_DENIED"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_INVALID_ARCHIVE"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_VOLUME_MISSING"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_PASSWORD_REQUIRED"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_PASSWORD_WRONG"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar list", "unrar test"]
+
+[[errors]]
+code = "UNRAR_ENTRY_NOT_FOUND"
+exit = 2
+commands = ["unrar extract", "unrar entry", "unrar test"]
+
+[[errors]]
+code = "UNRAR_EMPTY_ENTRY"
+exit = 2
+commands = ["unrar entry"]
+
+[[errors]]
+code = "UNRAR_UNSAFE_ENTRY"
+exit = 2
+commands = ["unrar extract"]
+
+[[errors]]
+code = "UNRAR_OUTPUT_EXISTS"
+exit = 2
+commands = ["unrar extract"]
+
+[[errors]]
+code = "UNRAR_OUTPUT_CONFLICT"
+exit = 1
+commands = ["unrar extract", "unrar entry"]
+modes = ["run"]
+
+[[commands]]
+path = "unrar"
+summary = "unrar.summary"
+examples = ["ncly unrar list photos.rar", "ncly unrar extract photos.rar photos --dry-run"]
+
+[[commands]]
+path = "unrar extract"
+summary = "unrar.command.extract"
+examples = ["ncly unrar extract photos.rar photos --dry-run", "ncly unrar extract photos.rar photos --entry '*.jpg' --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["unrar"] }
+args = [
+  { name = "archive", required = true, summary = "unrar.arg.archive" },
+  { name = "folder", required = true, summary = "unrar.arg.folder" },
+]
+flags = [
+  { name = "entry", shorthand = "e", value = "path", variadic = true, summary = "unrar.flag.entry" },
+  { name = "exclude", shorthand = "x", value = "path", variadic = true, summary = "unrar.flag.exclude" },
+  { name = "smaller-than", value = "bytes", type = "integer", summary = "unrar.flag.smaller_than" },
+  { name = "larger-than", value = "bytes", type = "integer", summary = "unrar.flag.larger_than" },
+  { name = "after", value = "time", summary = "unrar.flag.after" },
+  { name = "before", value = "time", summary = "unrar.flag.before" },
+  { name = "flat", summary = "unrar.flag.flat" },
+  { name = "strip", value = "path", summary = "unrar.flag.strip" },
+  { name = "lowercase", summary = "unrar.flag.lowercase" },
+  { name = "uppercase", summary = "unrar.flag.uppercase" },
+  { name = "skip-links", summary = "unrar.flag.skip_links" },
+  { name = "versions", summary = "unrar.flag.versions" },
+  { name = "keep-broken", summary = "unrar.flag.keep_broken" },
+  { name = "existing", value = "action", values = ["skip", "update", "freshen"], summary = "unrar.flag.existing" },
+  { name = "password-file", shorthand = "p", value = "file", summary = "unrar.flag.password_file" },
+  { name = "force", shorthand = "f", summary = "unrar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "folder", "format", "flat", "creates_folder", "files", "folders", "links", "total_bytes", "replaced", "skipped", "broken_files"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+folder = { type = "string" }
+format = { type = "string" }
+flat = { type = "boolean" }
+creates_folder = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+replaced = { type = "integer", minimum = 0 }
+skipped = { type = "integer", minimum = 0 }
+broken_files = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "archive", "folder", "format", "flat", "creates_folder", "files", "folders", "links", "total_bytes", "replaced", "skipped", "broken_files", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+archive = { type = "string" }
+folder = { type = "string" }
+format = { type = "string" }
+flat = { type = "boolean" }
+creates_folder = { type = "boolean" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+replaced = { type = "integer", minimum = 0 }
+skipped = { type = "integer", minimum = 0 }
+broken_files = { type = "integer", minimum = 0 }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "unrar entry"
+summary = "unrar.command.entry"
+examples = ["ncly unrar entry photos.rar 2024/a.jpg a.jpg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["unrar"] }
+args = [
+  { name = "archive", required = true, summary = "unrar.arg.archive" },
+  { name = "entry", required = true, summary = "unrar.arg.entry" },
+  { name = "output", required = true, summary = "unrar.arg.output" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "unrar.flag.password_file" },
+  { name = "force", shorthand = "f", summary = "unrar.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "entry", "output", "format", "encrypted", "bytes_written", "overwritten"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+entry = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+encrypted = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 0 }
+overwritten = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "archive", "entry", "output", "format", "encrypted", "overwrite", "expected_bytes", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+archive = { type = "string" }
+entry = { type = "string" }
+output = { type = "string" }
+format = { type = "string" }
+encrypted = { type = "boolean" }
+overwrite = { type = "boolean" }
+expected_bytes = { type = "integer", minimum = 0 }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "unrar list"
+summary = "unrar.command.list"
+examples = ["ncly unrar list photos.rar --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unrar"] }
+args = [
+  { name = "archive", required = true, summary = "unrar.arg.archive" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "unrar.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "format", "files", "folders", "links", "old_versions", "total_bytes", "encrypted", "volume_count", "packed_bytes", "entry_count", "solid", "locked", "names_encrypted", "has_comment", "comment", "entries"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+format = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+old_versions = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+volume_count = { type = "integer", minimum = 0 }
+packed_bytes = { type = "integer", minimum = 0 }
+entry_count = { type = "integer", minimum = 0 }
+solid = { type = "boolean" }
+locked = { type = "boolean" }
+names_encrypted = { type = "boolean" }
+has_comment = { type = "boolean" }
+comment = { type = "string" }
+entries = { type = "array", items = { type = "object", required = ["path", "kind", "size", "packed", "encrypted"], properties = { path = { type = "string" }, kind = { type = "string" }, target = { type = "string" }, size = { type = "integer", minimum = 0 }, packed = { type = "integer", minimum = 0 }, modified = { type = "string" }, attributes = { type = "string" }, crc32 = { type = "string" }, version = { type = "integer", minimum = 0 }, encrypted = { type = "boolean" } } } }
+
+[[commands]]
+path = "unrar test"
+summary = "unrar.command.test"
+examples = ["ncly unrar test photos.rar --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unrar"] }
+args = [
+  { name = "archive", required = true, summary = "unrar.arg.archive" },
+]
+flags = [
+  { name = "password-file", shorthand = "p", value = "file", summary = "unrar.flag.password_file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["archive", "format", "files", "folders", "links", "old_versions", "total_bytes", "encrypted", "volume_count", "valid"]
+
+[commands.result.schema.properties]
+archive = { type = "string" }
+format = { type = "string" }
+files = { type = "integer", minimum = 0 }
+folders = { type = "integer", minimum = 0 }
+links = { type = "integer", minimum = 0 }
+old_versions = { type = "integer", minimum = 0 }
+total_bytes = { type = "integer", minimum = 0 }
+encrypted = { type = "boolean" }
+volume_count = { type = "integer", minimum = 0 }
+valid = { type = "boolean" }

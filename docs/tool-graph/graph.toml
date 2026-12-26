@@ -2166,7 +2166,9 @@ command = "sudo pacman -S zip unzip"
 kind = "cli"
 collections = ["archive"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "unrar"
+access = "open"
 
 [tool.unrar.install.linux]
 with = "pacman"

@@ -1,0 +1,429 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "unrar"
+executable = "unrar"
+public_name = "unrar"
+version = "7.30"
+
+[[sources]]
+id = "unrar-help"
+kind = "help"
+revision = "7.30"
+location = "sources/unrar-help.txt"
+sha256 = "720a338663aa07967bf5f75a6bb109098041dc9c9c57da38313b6c15448d565a"
+items = [
+  "extract",
+  "extract-flat",
+  "entry",
+  "list",
+  "test",
+  "show-help",
+  "list-verbose",
+  "list-technical",
+  "list-bare",
+  "list-all",
+  "list-volumes",
+  "list-comment",
+  "list-password",
+  "test-password",
+  "entry-password",
+  "extract-password",
+  "extract-exclude",
+  "extract-smaller",
+  "extract-after",
+  "extract-before",
+  "extract-lowercase",
+  "extract-uppercase",
+  "extract-strip",
+  "extract-skip-links",
+  "extract-versions",
+  "extract-keep-broken",
+  "extract-force",
+  "extract-skip",
+  "extract-update",
+  "extract-freshen",
+  "extract-select",
+]
+
+[[sources]]
+id = "unrar-runs"
+kind = "docs"
+revision = "7.30"
+location = "sources/unrar-runs.txt"
+sha256 = "1471ae4a3fab4aea1dbf1f69673de00e3be6a3938a070598183664c2aa28b1e8"
+items = [
+  "extract-larger",
+]
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-flat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "entry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "extract"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar x"
+flags = []
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "extract-flat"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar e"
+flags = []
+target = "result"
+job = "extract-flat"
+
+[[coverage]]
+id = "entry"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar p"
+flags = []
+target = "result"
+job = "entry"
+
+[[coverage]]
+id = "list"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar l"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "test"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar t"
+flags = []
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "show-help"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "list-verbose"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar v"
+flags = []
+target = "variant"
+job = "list"
+name = "verbose"
+assertion = "list-verbose"
+
+[[coverage]]
+id = "list-technical"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar lt"
+flags = []
+target = "variant"
+job = "list"
+name = "technical"
+assertion = "list-technical"
+
+[[coverage]]
+id = "list-bare"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar lb"
+flags = []
+target = "variant"
+job = "list"
+name = "bare"
+assertion = "list-bare"
+
+[[coverage]]
+id = "list-all"
+source_id = "unrar-help"
+kind = "operation"
+source = "unrar la"
+flags = []
+target = "variant"
+job = "list"
+name = "all"
+assertion = "list-all"
+
+[[coverage]]
+id = "list-volumes"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar l"
+flags = ["-v"]
+target = "parameter"
+job = "list"
+name = "volumes"
+assertion = "list-volumes"
+
+[[coverage]]
+id = "list-comment"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar l"
+flags = ["-c-"]
+target = "parameter"
+job = "list"
+name = "comment"
+assertion = "list-comment"
+
+[[coverage]]
+id = "list-password"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar l"
+flags = ["-p"]
+target = "parameter"
+job = "list"
+name = "password-file"
+assertion = "list-password"
+
+[[coverage]]
+id = "test-password"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar t"
+flags = ["-p"]
+target = "parameter"
+job = "test"
+name = "password-file"
+assertion = "test-password"
+
+[[coverage]]
+id = "entry-password"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar p"
+flags = ["-p"]
+target = "parameter"
+job = "entry"
+name = "password-file"
+assertion = "entry-password"
+
+[[coverage]]
+id = "extract-password"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-p"]
+target = "parameter"
+job = "extract"
+name = "password-file"
+assertion = "extract-password"
+
+[[coverage]]
+id = "extract-exclude"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-x"]
+target = "parameter"
+job = "extract"
+name = "exclude"
+assertion = "extract-exclude"
+
+[[coverage]]
+id = "extract-smaller"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-sl"]
+target = "parameter"
+job = "extract"
+name = "smaller-than"
+assertion = "extract-smaller"
+
+[[coverage]]
+id = "extract-after"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-ta"]
+target = "parameter"
+job = "extract"
+name = "after"
+assertion = "extract-after"
+
+[[coverage]]
+id = "extract-before"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-tb"]
+target = "parameter"
+job = "extract"
+name = "before"
+assertion = "extract-before"
+
+[[coverage]]
+id = "extract-lowercase"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-cl"]
+target = "parameter"
+job = "extract"
+name = "lowercase"
+assertion = "extract-lowercase"
+
+[[coverage]]
+id = "extract-uppercase"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-cu"]
+target = "parameter"
+job = "extract"
+name = "uppercase"
+assertion = "extract-uppercase"
+
+[[coverage]]
+id = "extract-strip"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-ap"]
+target = "parameter"
+job = "extract"
+name = "strip"
+assertion = "extract-strip"
+
+[[coverage]]
+id = "extract-skip-links"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-ol-"]
+target = "parameter"
+job = "extract"
+name = "skip-links"
+assertion = "extract-skip-links"
+
+[[coverage]]
+id = "extract-versions"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-ver"]
+target = "parameter"
+job = "extract"
+name = "versions"
+assertion = "extract-versions"
+
+[[coverage]]
+id = "extract-keep-broken"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-kb"]
+target = "parameter"
+job = "extract"
+name = "keep-broken"
+assertion = "extract-keep-broken"
+
+[[coverage]]
+id = "extract-force"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-o+"]
+target = "parameter"
+job = "extract"
+name = "force"
+assertion = "extract-force"
+
+[[coverage]]
+id = "extract-skip"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-o-"]
+target = "parameter"
+job = "extract"
+name = "existing-skip"
+assertion = "extract-skip"
+
+[[coverage]]
+id = "extract-update"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-u"]
+target = "parameter"
+job = "extract"
+name = "existing-update"
+assertion = "extract-update"
+
+[[coverage]]
+id = "extract-freshen"
+source_id = "unrar-help"
+kind = "flag"
+source = "unrar x"
+flags = ["-f"]
+target = "parameter"
+job = "extract"
+name = "existing-freshen"
+assertion = "extract-freshen"
+
+[[coverage]]
+id = "extract-select"
+source_id = "unrar-help"
+kind = "example"
+source = "unrar x"
+flags = []
+target = "parameter"
+job = "extract"
+name = "entry"
+assertion = "extract-select"
+
+[[coverage]]
+id = "extract-larger"
+source_id = "unrar-runs"
+kind = "flag"
+source = "unrar x"
+flags = ["-sm"]
+target = "parameter"
+job = "extract"
+name = "larger-than"
+assertion = "extract-larger"

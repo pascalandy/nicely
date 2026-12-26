@@ -1,0 +1,563 @@
+# Runs of unrar 7.30 on small stored RAR files made by hand, in a throwaway container. Banners, empty lines, and two constant keys are left out.
+
+## Listings
+$ unrar l notes.rar
+Archive: notes.rar
+Details: RAR 5
+ Attributes       Size     Date    Time   Name
+----------- ----------  ---------- -----  ----
+ drwxr-xr-x          0  2023-11-14 22:13  docs
+ -rw-r--r--          7  2023-11-14 22:13  docs/c.txt
+ -rw-r--r--          6  2023-11-14 22:13  a.txt
+ -rw-r--r--        300  2025-06-15 15:06  big.log
+----------- ----------  ---------- -----  ----
+                   313                    4
+exit 0
+
+$ unrar v notes.rar
+Archive: notes.rar
+Details: RAR 5
+ Attributes       Size     Packed Ratio    Date    Time   Checksum  Name
+----------- ---------- ---------- ----- ---------- -----  --------  ----
+ drwxr-xr-x          0          0   0%  2023-11-14 22:13            docs
+ -rw-r--r--          7          7 100%  2023-11-14 22:13  EBAB958D  docs/c.txt
+ -rw-r--r--          6          6 100%  2023-11-14 22:13  363A3020  a.txt
+ -rw-r--r--        300        300 100%  2025-06-15 15:06  C054B7F4  big.log
+----------- ---------- ---------- ----- ---------- -----  --------  ----
+                   313        313 100%                              4
+exit 0
+
+$ unrar lt links.rar
+Archive: links.rar
+Details: RAR 5
+        Name: a.txt
+        Type: File
+        Size: 6
+ Packed size: 6
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: 363A3020
+        Name: link
+        Type: Unix symbolic link
+      Target: a.txt
+        Size: 0
+ Packed size: 0
+       Ratio: 0%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: lrwxrwxrwx
+       CRC32: 00000000
+exit 0
+
+$ unrar lb notes.rar
+docs
+docs/c.txt
+a.txt
+big.log
+exit 0
+
+$ unrar lt set.part1.rar
+Archive: set.part1.rar
+Details: RAR 5, volume 1
+        Name: vol.txt
+        Type: File
+        Size: 100
+ Packed size: 60
+       Ratio: -->
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+  Pack-CRC32: F6D29A1F
+exit 0
+
+$ unrar l -v set.part1.rar
+Archive: set.part1.rar
+Details: RAR 5, volume 1
+ Attributes       Size     Date    Time   Name
+----------- ----------  ---------- -----  ----
+ -rw-r--r--        100  2023-11-14 22:13  vol.txt
+----------- ----------  ---------- -----  ----
+                   100                    1
+Archive: set.part2.rar
+Details: RAR 5, volume 2
+ Attributes       Size     Date    Time   Name
+----------- ----------  ---------- -----  ----
+ -rw-r--r--        100  2023-11-14 22:13  vol.txt
+ -rw-r--r--          5  2023-11-14 22:13  last.txt
+----------- ----------  ---------- -----  ----
+                     5                    1
+                  105                    2
+exit 0
+
+$ unrar lt versions.rar
+Archive: versions.rar
+Details: RAR 5
+        Name: a.txt;1
+        Type: File
+        Size: 3
+ Packed size: 3
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: 89B5235C
+File version: 1
+        Name: a.txt;2
+        Type: File
+        Size: 4
+ Packed size: 4
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: A32DF190
+File version: 2
+        Name: a.txt
+        Type: File
+        Size: 6
+ Packed size: 6
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: B7B73CE8
+exit 0
+
+$ unrar lt comment.rar
+Archive comment:
+A short comment
+in two lines
+Archive: comment.rar
+Details: RAR 5
+        Name: CMT
+        Type: Service
+        Size: 28
+ Packed size: 28
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: .B
+       CRC32: 6C290B63
+        Name: docs
+        Type: Directory
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: drwxr-xr-x
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 7
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+        Name: a.txt
+        Type: File
+        Size: 6
+ Packed size: 6
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: 363A3020
+        Name: big.log
+        Type: File
+        Size: 300
+ Packed size: 300
+       Ratio: 100%
+       mtime: 2025-06-15 15:06:40,000000000
+  Attributes: -rw-r--r--
+       CRC32: C054B7F4
+exit 0
+
+$ unrar lt secret.rar
+Archive: secret.rar
+Details: RAR 5
+        Name: docs
+        Type: Directory
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: drwxr-xr-x
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 16
+       Ratio: 228%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+       Flags: encrypted
+        Name: a.txt
+        Type: File
+        Size: 6
+ Packed size: 16
+       Ratio: 266%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: 363A3020
+       Flags: encrypted
+        Name: big.log
+        Type: File
+        Size: 300
+ Packed size: 304
+       Ratio: 101%
+       mtime: 2025-06-15 15:06:40,000000000
+  Attributes: -rw-r--r--
+       CRC32: C054B7F4
+       Flags: encrypted
+exit 0
+
+$ unrar lt solid.rar docs
+Archive: solid.rar
+Details: RAR 5, solid
+        Name: docs
+        Type: Directory
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: drwxr-xr-x
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 7
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+exit 0
+
+$ unrar lt locked.rar docs
+Archive: locked.rar
+Details: RAR 5, lock
+        Name: docs
+        Type: Directory
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: drwxr-xr-x
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 7
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+exit 0
+
+$ unrar lt sfx.bin docs
+Archive: sfx.bin
+Details: RAR 5, SFX
+        Name: docs
+        Type: Directory
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: drwxr-xr-x
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 7
+       Ratio: 100%
+       mtime: 2023-11-14 22:13:20,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+exit 0
+
+$ unrar lt old.rar docs
+Archive: old.rar
+Details: RAR 1.5
+        Name: docs/c.txt
+        Type: File
+        Size: 7
+ Packed size: 7
+       Ratio: 100%
+       mtime: 2024-03-14 10:00:00,000000000
+  Attributes: -rw-r--r--
+       CRC32: EBAB958D
+exit 0
+
+## Damage
+$ unrar lb text.rar
+exit 0
+
+$ unrar l text.rar
+text.rar is not RAR archive
+exit 0
+
+$ unrar t text.rar
+No files to extract
+exit 13
+ERROR: Bad archive text.rar
+
+$ unrar lb cut.rar
+docs
+docs/c.txt
+a.txt
+big.log
+exit 1
+Unexpected end of archive
+$ unrar t cut.rar
+Testing archive cut.rar
+Testing     docs                                                      OK
+Testing     docs/c.txt                                                    19%  OK
+Testing     a.txt                                                         27%  OK
+Testing     big.log                                                      100%
+Total errors: 2
+exit 3
+big.log              - checksum error
+Unexpected end of archive
+$ unrar t -idq noend.rar
+exit 0
+
+$ unrar t -idq onefile-cut.rar
+exit 0
+
+$ unrar lb badhead.rar
+docs
+docs/c.txt
+b.txt
+big.log
+exit 3
+Corrupt header is found
+b.txt - the file header is corrupt
+$ unrar t -idq badcrc.rar
+exit 3
+a.txt                - checksum error
+
+$ unrar t -idq lone.part1.rar
+exit 6
+Cannot find volume lone.part2.rar
+vol.txt              - checksum error
+
+$ unrar l -v lone.part1.rar
+Archive: lone.part1.rar
+Details: RAR 5, volume 1
+ Attributes       Size     Date    Time   Name
+----------- ----------  ---------- -----  ----
+ -rw-r--r--        100  2023-11-14 22:13  vol.txt
+----------- ----------  ---------- -----  ----
+                   100                    1
+
+exit 6
+Cannot find volume lone.part2.rar
+$ unrar t -idq lone2.part2.rar
+exit 6
+WARNING: You need to start extraction from a previous volume to unpack vol.txt
+
+$ unrar t -idq empty.rar
+exit 10
+
+$ unrar t missing.rar
+No files to extract
+exit 10
+Cannot open missing.rar
+No such file or directory
+$ unrar t -idq latin.rar
+exit 0
+
+Cut of notes.rar (456 bytes) at each length: l and t both exit 0 at 39, 80, 115, and 448 bytes, which are the ends of blocks.
+
+## Extraction
+$ unrar x -idq notes.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: big.log -rw-r--r-- 300 2025
+tree: docs drwxr-xr-x 10 2026
+tree: docs/c.txt -rw-r--r-- 7 2023
+
+$ unrar e -idq flat.rar -o- OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 4 2023
+
+$ unrar e -idq -or flat.rar OUT/
+exit 0
+
+tree: a(1).txt -rw-r--r-- 5 2023
+tree: a.txt -rw-r--r-- 4 2023
+
+$ unrar x -idq -o- dup.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 4 2023
+
+$ unrar x -idq evil.rar OUT/
+exit 1
+Skipping the potentially unsafe link -> /etc link. For archives from a trustworthy source use -ola to extract it anyway.
+Skipping the potentially unsafe up -> ../../x link. For archives from a trustworthy source use -ola to extract it anyway.
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: abs.txt -rw-r--r-- 4 2023
+tree: out.txt -rw-r--r-- 4 2023
+
+$ unrar x -idq versions.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+
+$ unrar x -idq -ver versions.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: a.txt;1 -rw-r--r-- 3 2023
+tree: a.txt;2 -rw-r--r-- 4 2023
+
+$ unrar x -idq -kb badcrc.rar OUT/
+exit 3
+a.txt                - checksum error
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: b.txt -rw-r--r-- 6 2023
+
+$ unrar x -idq -ol- links.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+
+$ unrar x -idq -cu notes.rar OUT/
+exit 0
+
+tree: A.TXT -rw-r--r-- 6 2023
+tree: BIG.LOG -rw-r--r-- 300 2025
+tree: DOCS drwxr-xr-x 10 2026
+tree: DOCS/C.TXT -rw-r--r-- 7 2023
+
+$ unrar x -idq -cl notes.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: big.log -rw-r--r-- 300 2025
+tree: docs drwxr-xr-x 10 2026
+tree: docs/c.txt -rw-r--r-- 7 2023
+
+$ unrar x -idq -xdocs notes.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: big.log -rw-r--r-- 300 2025
+
+$ unrar x -idq notes.rar docs/c.txt OUT/
+exit 0
+
+tree: docs drwxr-xr-x 10 2026
+tree: docs/c.txt -rw-r--r-- 7 2023
+
+$ unrar x -idq notes.rar docs/ OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: big.log -rw-r--r-- 300 2025
+tree: docs drwxr-xr-x 10 2026
+tree: docs/c.txt -rw-r--r-- 7 2023
+
+$ unrar x -idq notes.rar nope OUT/
+exit 10
+
+$ unrar x -idq -apdocs notes.rar OUT/
+exit 0
+
+tree: a.txt -rw-r--r-- 6 2023
+tree: big.log -rw-r--r-- 300 2025
+tree: c.txt -rw-r--r-- 7 2023
+
+$ unrar x -idq -ad notes.rar OUT/
+exit 0
+
+tree: notes drwxr-xr-x 32 2026
+tree: notes/a.txt -rw-r--r-- 6 2023
+tree: notes/big.log -rw-r--r-- 300 2025
+tree: notes/docs drwxr-xr-x 10 2026
+tree: notes/docs/c.txt -rw-r--r-- 7 2023
+
+$ unrar x -idq mode.rar OUT/
+exit 9
+Cannot create OUT/ro/x
+Permission denied
+
+tree: none ---------- 2 2023
+tree: ro dr-xr-xr-x 0 2023
+
+## Filters
+$ unrar lb -sl7 notes.rar
+docs
+a.txt
+exit 0
+
+$ unrar lb -sm7 notes.rar
+docs
+big.log
+exit 0
+
+$ unrar lb -ta20240101000000 notes.rar
+big.log
+exit 0
+
+$ unrar lb -tb20240101000000 notes.rar
+docs
+docs/c.txt
+a.txt
+exit 0
+
+$ unrar lb s*r.rar
+literal.txt
+other.txt
+exit 0
+
+## Existing files. OUT holds an empty a.txt of 2001 or 2040.
+$ unrar x -idq -o- future.rar OUT/ with 2001: exit 0
+tree: a.txt 0 2001
+tree: new.txt 4 2033
+$ unrar x -idq -o- future.rar OUT/ with 2040: exit 0
+tree: a.txt 0 2040
+tree: new.txt 4 2033
+$ unrar x -idq -o+ -u future.rar OUT/ with 2001: exit 0
+tree: a.txt 6 2033
+tree: new.txt 4 2033
+$ unrar x -idq -o+ -u future.rar OUT/ with 2040: exit 0
+tree: a.txt 0 2040
+tree: new.txt 4 2033
+$ unrar x -idq -o+ -f future.rar OUT/ with 2001: exit 0
+tree: a.txt 6 2033
+$ unrar x -idq -o+ -f future.rar OUT/ with 2040: exit 10
+tree: a.txt 0 2040
+
+## Passwords
+$ unrar t -idq secret.rar
+exit 12
+Enter password (will not be echoed) for docs/c.txt: Read error in the file stdin
+Inappropriate ioctl for device
+$ unrar t -idq -p- secret.rar
+exit 11
+Incorrect password for docs/c.txt
+Incorrect password for a.txt
+Incorrect password for big.log
+
+$ unrar lb -p- hidden.rar
+exit 11
+Incorrect password for hidden.rar
+$ printf 'open sesame\n' | unrar x -idq secret.rar OUT/pw/
+Enter password (will not be echoed) for docs/c.txt:
+a.txt - use current password? [Y]es, [N]o, [A]ll Read error in the file stdin
+Inappropriate ioctl for device
+exit 12
+
+$ printf 'open sesame\n' | unrar t -p -idq secret.rar
+Enter password (will not be echoed):
+exit 0
+
+$ printf 'bad\n' | unrar t -p -idq secret.rar
+Enter password (will not be echoed):
+Incorrect password for docs/c.txt
+Incorrect password for a.txt
+Incorrect password for big.log
+exit 11
+
+$ printf 'bad\n' | unrar lb -p hidden.rar
+Enter password (will not be echoed):
+Incorrect password for hidden.rar
+exit 11
+
+$ printf 'bad\n' | unrar t -p -idq nocheck.rar
+Enter password (will not be echoed):
+Checksum error in the encrypted file a.txt. Corrupt file or wrong password.
+exit 3
+
+$ printf '\n' | unrar t -p -idq secret.rar
+Enter password (will not be echoed):
+Enter password (will not be echoed) for docs/c.txt: Read error in the file stdin
+Inappropriate ioctl for device
+exit 12
+
+## Settings of the caller
+$ RARINISWITCHES=-inul unrar lt notes.rar | wc -c
+0
+$ RARINISWITCHES=-inul unrar lt -cfg- notes.rar | wc -c
+1003

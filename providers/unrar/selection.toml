@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "8880e6584a7baf257214f6de1eb264653c3dc0dc3c4a8383c4052f7d79ae05ff"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["extract", "extract-flat", "entry", "list", "test"]

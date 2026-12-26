@@ -1,0 +1,1700 @@
+{
+ "Fixtures": {
+  "notes.rar": "UmFyIRoHAQDFGjMyAwEAAMaLJs0SAgADAO2DAQDxU2UAAQRkb2NzqvEpzx0CAgcGB6SDAgDxU2WNlavrAAEKZG9jcy9jLnR4dG5lc3RlZAq4uPk2GAICBgYGpIMCAPFTZSAwOjYAAQVhLnR4dGhlbGxvCmaCB2ocAgKsAgasAqSDAoDhTmj0t1TAAAEHYmlnLmxvZzAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4ORmyOjUDBQAA",
+  "comment.rar": "UmFyIRoHAQDFGjMyAwEAAHqvWi4WAwIcBhykgwIA8VNlYwspbAABA0NNVEEgc2hvcnQgY29tbWVudAppbiB0d28gbGluZXPGiybNEgIAAwDtgwEA8VNlAAEEZG9jc6rxKc8dAgIHBgekgwIA8VNljZWr6wABCmRvY3MvYy50eHRuZXN0ZWQKuLj5NhgCAgYGBqSDAgDxU2UgMDo2AAEFYS50eHRoZWxsbwpmggdqHAICrAIGrAKkgwKA4U5o9LdUwAABB2JpZy5sb2cwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkZsjo1AwUAAA==",
+  "shut.rar": "UmFyIRoHAQDFGjMyAwEAAMaLJs0SAgADAO2DAQDxU2UAAQRkb2NzrryEQE8CAzEQBgekgwIA8VNljZWr6wABCmRvY3MvYy50eHQwAQABBFRUVFRUVFRUVFRUVFRUVFScA9t38SoQHzmibSpuQWu/xOugG+wPeVhfCbbIA9y+0dKbCAlVmHEA0HzGPBQUm65KAgMxEAYGpIMCAPFTZSAwOjYAAQVhLnR4dDABAAEEVFRUVFRUVFRUVFRUVFRUVG7NnSnNXjM3Ue9HCWpUyUjE66Ab7A95WF8JtsjnhOR/CqQvgq2+jgoGdsBRFI8nl04CAzGwAgasAqSDAoDhTmj0t1TAAAEHYmlnLmxvZzABAAEEVFRUVFRUVFRUVFRUVFRUVBSX/uop8NRI6frqekKPHXzE66Ab7A95WF8Jtshb8gtuDula5JFBEe5Tb+DW40cV4ONOgiTtzni9Lw+hax8RTNlBWTSmZHkW5eS0jtFGH0rxH8lUjuH5xpcw4xgzoFOFbmDFgkzHORYXwNjYtjqjdQI3fRJsq7Vx+wBVcGrJGZY+XNgLZWs7j7NOXwCGLGuQM/0ngAxOiXZWNkNpO3SByf1jHnXGH16X8B++uT11vu1BbsM7J5It6n2ByKUvBT1bPfY4rcMvswJ5YmaQfKliZDk7ZASKlRnuxJDnuqGPMuvKgbbWij6QdZmEx1FHBGCbYzFV6jLJwSqiipSy4p7s0KApNruFxCAzkLwD/5z0RKNLQpyJKmZ1U/RBkFVjwf2hSBXDaOFWcsq+wzLvr/CeRQlb102QPac1tJ7wXp7Vs21TNlddCVmWTU/rb+wdGbI6NQMFAAA=",
+  "veiled.rar": "UmFyIRoHAQCs0YKJIQQAAAEEU1NTU1NTU1NTU1NTU1NTU6Xyl73Bgb52UNpWopwD23fxKhAfOaJtKm5Ba788XrMHK6/7hRZiIFSJqHmkbs2dKc1eMzdR70cJalTJSGDtTLhjX7kVmFPq+EY2inrRAImiEJ8ed8+61ODl0r2W5wldqt955LteI2m2seDGyocfxdF5pc6MOY20k5yBXQBvWvHbofUqcaqq2W2kw3NXMbsWzBHZ3k+OFJzkYEuYFsINVVqEy33JH3qKyF5qZfuiTpnx7V5rHSBghtBGABmiOKapp+ws5OzvoAeSxy2XiAl0WKH8BsvrEjBYqtFNQrxWwrHbsUH2JtETD3zVx3OIxMxMLkfULLJhCBuOdqAApnLMPD5Elzs5Fl+z8qDSam+bYKbt/IBG4cKad5SCOU1jLdOVsDDaLrOGFjX5WMOcMJvK6hH3kP82gQe9VF5y4FCTZ+7yLnu+OwKy1Q5GAI3MYGQDa6OELaFivQdMFcYrBu6ilnCmTt/mOVo7tFWOBC5CJGOlOxyQJxglPe7/yIGhwgNnPdhgcHoyie8k3C7wxs4D21PdvXSwAWKRvnroKaJLYT45ABm0c7JBSuIyLCGjQB4wTWzcYhZgtw/eAyKngezO/UG4SWgRf4n7bzPWGyJsi7DxJbJBjFQMRo9FBzbFfSWM1Bn16RI/rlbnGszpwdjCbeUh7LbFiae22uOvaA1fAZP6271uXb43rtXeSI+qF3vAGV4YP4IQ5l3jRM9N7ppqKaxrrcSWj5L77VeSVDXpGl17rnDbMe/7Tl8mDwFN2EiFtbnbxvLtl7WLHGd+EklIb7gd+8I4u3PEkl8DUp+ZDH7pKBhMhy8X/wD+eVBSwW7ONRosBKliLqbQXpJGxFAytOtAEc19UOnsYQ4FLTM+uCKpYX5/vVFpuafN6CAC54RTsxohL+vPlNKNynTvOd7SFUeS8+rD/FM09lbTsCPsRjvxwuVyoLqu6md5/0275bqsBjnR5P37hZJBWuQe7taEAXLwEefglNDX2PlYlYIq4XXB1JdqYKHSI46GeZgndFy3i32oA/y5DikyCroQfg==",
+  "links.rar": "UmFyIRoHAQDFGjMyAwEAALi4+TYYAgIGBgakgwIA8VNlIDA6NgABBWEudHh0aGVsbG8KyqqG3CECAQoGAP/DAgDxU2UAAAAAAAEEbGluawkFAQAFYS50eHQZsjo1AwUAAA==",
+  "evil.rar": "UmFyIRoHAQDFGjMyAwEAALi4+TYYAgIGBgakgwIA8VNlIDA6NgABBWEudHh0aGVsbG8Kp3nkiiACAQkGAP/DAgDxU2UAAAAAAAEEbGluawgFAQAEL2V0Yxi0a4YhAgEMBgD/wwIA8VNlAAAAAAABAnVwCwUBAAcuLi8uLi94Os+VWB0CAgQGBKSDAgDxU2Uex727AAEKLi4vb3V0LnR4dG91dAoqX8tMGwICBAYEpIMCAPFTZR+TSg0AAQgvYWJzLnR4dGFicwoZsjo1AwUAAA==",
+  "flat.rar": "UmFyIRoHAQDFGjMyAwEAAPeZxUoaAgIEBgSkgwIA8VNln6gX+AABB3gvYS50eHRvbmUKFDD+3RoCAgUGBaSDAgDxU2VFGLZyAAEHeS9hLnR4dHR3bzIKGbI6NQMFAAA=",
+  "dup.rar": "UmFyIRoHAQDFGjMyAwEAAIqBb30YAgIEBgSkgwIA8VNln6gX+AABBWEudHh0b25lCjyWwVMYAgIFBgWkgwIA8VNlRRi2cgABBWEudHh0dHdvMgoZsjo1AwUAAA==",
+  "versions.rar": "UmFyIRoHAQDFGjMyAwEAAEoaG9odAgMEAwYDpIMCAPFTZVwjtYkAAQVhLnR4dAMEAAF2MQoUiklIHQIDBAQGBKSDAgDxU2WQ8S2jAAEFYS50eHQDBAACdjIuCiwSnggYAgIGBgakgwIA8VNl6Dy3twABBWEudHh0bm93Li4KGbI6NQMFAAA=",
+  "set.part1.rar": "UmFyIRoHAQBTKjRFAwEAAWQ0Y9oaAhI8BmSkgwIA8VNlH5rS9gABB3ZvbC50eHRhYmNkZWZnaGlqYWJjZGVmZ2hpamFiY2RlZmdoaWphYmNkZWZnaGlqYWJjZGVmZ2hpamFiY2RlZmdoaWqPgj1CAwUAAQ==",
+  "set.part2.rar": "UmFyIRoHAQDtVTTXBAEAAwFBR/ADGgIKKAZkpIMCAPFTZWCWmboAAQd2b2wudHh0YWJjZGVmZ2hpamFiY2RlZmdoaWphYmNkZWZnaGlqYWJjZGVmZ2hpanbkB2cbAgIFBgWkgwIA8VNl0n5L5AABCGxhc3QudHh0bGFzdAoZsjo1AwUAAA==",
+  "lone.part1.rar": "UmFyIRoHAQBTKjRFAwEAAWQ0Y9oaAhI8BmSkgwIA8VNlH5rS9gABB3ZvbC50eHRhYmNkZWZnaGlqYWJjZGVmZ2hpamFiY2RlZmdoaWphYmNkZWZnaGlqYWJjZGVmZ2hpamFiY2RlZmdoaWqPgj1CAwUAAQ==",
+  "badcrc.rar": "UmFyIRoHAQDFGjMyAwEAAJrP/b8YAgIGBgakgwIA8VNlAQAAAAABBWEudHh0aGVsbG8KmRY0EhgCAgYGBqSDAgDxU2WoYTjdAAEFYi50eHR3b3JsZAoZsjo1AwUAAA==",
+  "noend.rar": "UmFyIRoHAQDFGjMyAwEAAMaLJs0SAgADAO2DAQDxU2UAAQRkb2NzqvEpzx0CAgcGB6SDAgDxU2WNlavrAAEKZG9jcy9jLnR4dG5lc3RlZAq4uPk2GAICBgYGpIMCAPFTZSAwOjYAAQVhLnR4dGhlbGxvCmaCB2ocAgKsAgasAqSDAoDhTmj0t1TAAAEHYmlnLmxvZzAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OQ==",
+  "text.rar": "dGhpcyBpcyBubyBhcmNoaXZlCnRoaXMgaXMgbm8gYXJjaGl2ZQp0aGlzIGlzIG5vIGFyY2hpdmUKdGhpcyBpcyBubyBhcmNoaXZlCnRoaXMgaXMgbm8gYXJjaGl2ZQo=",
+  "future.rar": "UmFyIRoHAQDFGjMyAwEAAK2btmEYAgIGBgakgwIAlDV3wifD+wABBWEudHh0ZnJlc2gKErOINRoCAgQGBKSDAgCUNXfIUAo0AAEHbmV3LnR4dG5ldwoZsjo1AwUAAA==",
+  "old.rar": "UmFyIRoHAM+QcwAADQAAAAAAAADqv3QAgCUABgAAAAYAAAADIDA6NgBQblgdMAUApIEAAGEudHh0aGVsbG8Ksp90AIAqAAcAAAAHAAAAA42Vq+sAUG5YHTAKAKSBAABkb2NzXGMudHh0bmVzdGVkCsQ9ewBABwA=",
+  "solid.rar": "UmFyIRoHAQDc3l41AwEABMaLJs0SAgADAO2DAQDxU2UAAQRkb2NzqvEpzx0CAgcGB6SDAgDxU2WNlavrAAEKZG9jcy9jLnR4dG5lc3RlZAq4uPk2GAICBgYGpIMCAPFTZSAwOjYAAQVhLnR4dGhlbGxvCmaCB2ocAgKsAgasAqSDAoDhTmj0t1TAAAEHYmlnLmxvZzAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4ORmyOjUDBQAA",
+  "locked.rar": "UmFyIRoHAQChCoQvAwEAEMaLJs0SAgADAO2DAQDxU2UAAQRkb2NzqvEpzx0CAgcGB6SDAgDxU2WNlavrAAEKZG9jcy9jLnR4dG5lc3RlZAq4uPk2GAICBgYGpIMCAPFTZSAwOjYAAQVhLnR4dGhlbGxvCmaCB2ocAgKsAgasAqSDAoDhTmj0t1TAAAEHYmlnLmxvZzAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4ORmyOjUDBQAA",
+  "mixed.rar": "UmFyIRoHAQDFGjMyAwEAAKizKckcAgIGBgakgwIA8VNlIDA6NgABCVBob3RvLkpQR2hlbGxvChmyOjUDBQAA",
+  "word.txt": "b3BlbiBzZXNhbWUK",
+  "wrong.txt": "YmFkCg==",
+  "there/a.txt": "bWluZQo=",
+  "taken.txt": "bWluZQo="
+ },
+ "Limits": {
+  "AssertionSeconds": 60,
+  "RunSeconds": 900
+ },
+ "Cases": [
+  {
+   "ID": "unrar-extract",
+   "Assertions": [
+    {
+     "Job": "extract",
+     "ID": "extract",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "folders": 1,
+       "total_bytes": 313,
+       "creates_folder": true,
+       "replaced": 0
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-plan",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-volumes",
+     "Args": [
+      "extract",
+      "set.part1.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "total_bytes": 105
+      },
+      "Files": {
+       "out/vol.txt": {
+        "Exists": true,
+        "Prefix": "6162636465666768696a6162636465666768696a6162636465666768696a6162"
+       },
+       "out/last.txt": {
+        "Exists": true,
+        "Prefix": "6c6173740a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-rar4",
+     "Args": [
+      "extract",
+      "old.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-select",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--entry",
+      "docs",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "total_bytes": 7
+      },
+      "Files": {
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/a.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-mask",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--entry",
+      "*.txt",
+      "--exclude",
+      "docs",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-exclude",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--exclude",
+      "docs",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "folders": 0,
+       "total_bytes": 306
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       },
+       "out/docs": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-smaller",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--smaller-than",
+      "7",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "total_bytes": 6
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/big.log": {
+        "Exists": false
+       },
+       "out/docs": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-larger",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--larger-than",
+      "7",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "total_bytes": 300
+      },
+      "Files": {
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       },
+       "out/a.txt": {
+        "Exists": false
+       },
+       "out/docs": {
+        "Exists": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-after",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--after",
+      "2024-01-01",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "total_bytes": 300
+      },
+      "Files": {
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       },
+       "out/a.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-before",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--before",
+      "2024-01-01T00:00:00",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "total_bytes": 13
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-lowercase",
+     "Args": [
+      "extract",
+      "mixed.rar",
+      "out",
+      "--lowercase",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1
+      },
+      "Files": {
+       "out/photo.jpg": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/Photo.JPG": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-uppercase",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--uppercase",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3
+      },
+      "Files": {
+       "out/A.TXT": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/DOCS/C.TXT": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/BIG.LOG": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-strip",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--strip",
+      "docs",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "folders": 0
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-skip-links",
+     "Args": [
+      "extract",
+      "links.rar",
+      "out",
+      "--skip-links",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "links": 0
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/link": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-versions",
+     "Args": [
+      "extract",
+      "versions.rar",
+      "out",
+      "--versions",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "total_bytes": 13
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "6e6f772e2e0a"
+       },
+       "out/a.txt;1": {
+        "Exists": true,
+        "Prefix": "76310a"
+       },
+       "out/a.txt;2": {
+        "Exists": true,
+        "Prefix": "76322e0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-latest",
+     "Args": [
+      "extract",
+      "versions.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "6e6f772e2e0a"
+       },
+       "out/a.txt;1": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-same-names",
+     "Args": [
+      "extract",
+      "dup.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "total_bytes": 9
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "6f6e650a"
+       },
+       "out/a(1).txt": {
+        "Exists": true,
+        "Prefix": "74776f320a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-keep-broken",
+     "Args": [
+      "extract",
+      "badcrc.rar",
+      "out",
+      "--keep-broken",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "broken_files": 1
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/b.txt": {
+        "Exists": true,
+        "Prefix": "776f726c640a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-password",
+     "Args": [
+      "extract",
+      "shut.rar",
+      "out",
+      "--password-file",
+      "word.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "total_bytes": 313
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-hidden-names",
+     "Args": [
+      "extract",
+      "veiled.rar",
+      "out",
+      "--password-file",
+      "word.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-force",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "there",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "replaced": 1,
+       "creates_folder": false
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "there/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "there/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-force-plan",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "there",
+      "--force",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "replaced": 1,
+       "overwrite": true
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Same": true
+       },
+       "there/big.log": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-skip",
+     "Args": [
+      "extract",
+      "future.rar",
+      "there",
+      "--existing",
+      "skip",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "skipped": 1,
+       "replaced": 0
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Same": true
+       },
+       "there/new.txt": {
+        "Exists": true,
+        "Prefix": "6e65770a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-update",
+     "Args": [
+      "extract",
+      "future.rar",
+      "there",
+      "--existing",
+      "update",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "skipped": 0,
+       "replaced": 1
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Prefix": "66726573680a"
+       },
+       "there/new.txt": {
+        "Exists": true,
+        "Prefix": "6e65770a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-update-older",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "there",
+      "--existing",
+      "update",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "skipped": 1,
+       "replaced": 0
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Same": true
+       },
+       "there/docs/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "there/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-freshen",
+     "Args": [
+      "extract",
+      "future.rar",
+      "there",
+      "--existing",
+      "freshen",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 1,
+       "skipped": 0,
+       "replaced": 1
+      },
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Prefix": "66726573680a"
+       },
+       "there/new.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-occupied",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "there",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Same": true
+       },
+       "there/big.log": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-on-a-file",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "taken.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_OUTPUT_EXISTS",
+      "Files": {
+       "taken.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-unsafe",
+     "Args": [
+      "extract",
+      "evil.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_UNSAFE_ENTRY",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-damaged",
+     "Args": [
+      "extract",
+      "badcrc.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-cut",
+     "Args": [
+      "extract",
+      "noend.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-no-volume",
+     "Args": [
+      "extract",
+      "lone.part1.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_VOLUME_MISSING",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-no-password",
+     "Args": [
+      "extract",
+      "shut.rar",
+      "out",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_PASSWORD_REQUIRED",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-wrong-password",
+     "Args": [
+      "extract",
+      "shut.rar",
+      "out",
+      "--password-file",
+      "wrong.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_PASSWORD_WRONG",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract",
+     "ID": "extract-no-entry",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--entry",
+      "nope",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_ENTRY_NOT_FOUND",
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "unrar-extract-flat",
+   "Assertions": [
+    {
+     "Job": "extract-flat",
+     "ID": "extract-flat",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--flat",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "folders": 0,
+       "flat": true,
+       "total_bytes": 313
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       },
+       "out/c.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       },
+       "out/big.log": {
+        "Exists": true,
+        "Prefix": "3031323334353637383930313233343536373839303132333435363738393031"
+       },
+       "out/docs": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract-flat",
+     "ID": "extract-flat-same-names",
+     "Args": [
+      "extract",
+      "flat.rar",
+      "out",
+      "--flat",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2
+      },
+      "Files": {
+       "out/a.txt": {
+        "Exists": true,
+        "Prefix": "6f6e650a"
+       },
+       "out/a(1).txt": {
+        "Exists": true,
+        "Prefix": "74776f320a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract-flat",
+     "ID": "extract-flat-plan",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "out",
+      "--flat",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "dry_run": true
+      },
+      "Files": {
+       "out": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "extract-flat",
+     "ID": "extract-flat-occupied",
+     "Args": [
+      "extract",
+      "notes.rar",
+      "there",
+      "--flat",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "there/a.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "unrar-entry",
+   "Assertions": [
+    {
+     "Job": "entry",
+     "ID": "entry",
+     "Args": [
+      "entry",
+      "notes.rar",
+      "docs/c.txt",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 7,
+       "overwritten": false
+      },
+      "Files": {
+       "new.txt": {
+        "Exists": true,
+        "Prefix": "6e65737465640a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-password",
+     "Args": [
+      "entry",
+      "shut.rar",
+      "a.txt",
+      "new.txt",
+      "--password-file",
+      "word.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 6,
+       "encrypted": true
+      },
+      "Files": {
+       "new.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-volumes",
+     "Args": [
+      "entry",
+      "set.part1.rar",
+      "vol.txt",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 100
+      },
+      "Files": {
+       "new.txt": {
+        "Exists": true,
+        "Prefix": "6162636465666768696a6162636465666768696a6162636465666768696a6162"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-version",
+     "Args": [
+      "entry",
+      "versions.rar",
+      "a.txt;1",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 3
+      },
+      "Files": {
+       "new.txt": {
+        "Exists": true,
+        "Prefix": "76310a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-force",
+     "Args": [
+      "entry",
+      "notes.rar",
+      "a.txt",
+      "taken.txt",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "bytes_written": 6,
+       "overwritten": true
+      },
+      "Files": {
+       "taken.txt": {
+        "Exists": true,
+        "Prefix": "68656c6c6f0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-plan",
+     "Args": [
+      "entry",
+      "notes.rar",
+      "a.txt",
+      "new.txt",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "dry_run": true,
+       "expected_bytes": 6
+      },
+      "Files": {
+       "new.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-occupied",
+     "Args": [
+      "entry",
+      "notes.rar",
+      "a.txt",
+      "taken.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "CONFIRMATION_REQUIRED",
+      "Files": {
+       "taken.txt": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-missing",
+     "Args": [
+      "entry",
+      "notes.rar",
+      "nope",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_ENTRY_NOT_FOUND",
+      "Files": {
+       "new.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-link",
+     "Args": [
+      "entry",
+      "links.rar",
+      "link",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_EMPTY_ENTRY",
+      "Files": {
+       "new.txt": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "entry",
+     "ID": "entry-damaged",
+     "Args": [
+      "entry",
+      "badcrc.rar",
+      "a.txt",
+      "new.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE",
+      "Files": {
+       "new.txt": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "unrar-list",
+   "Assertions": [
+    {
+     "Job": "list",
+     "ID": "list",
+     "Args": [
+      "list",
+      "notes.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 3,
+       "folders": 1,
+       "total_bytes": 313,
+       "encrypted": false,
+       "has_comment": false
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-verbose",
+     "Args": [
+      "list",
+      "shut.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "packed_bytes": 336,
+       "encrypted": true,
+       "names_encrypted": false
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-technical",
+     "Args": [
+      "list",
+      "links.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "links": 1,
+       "files": 1
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-bare",
+     "Args": [
+      "list",
+      "versions.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "entry_count": 3,
+       "old_versions": 2
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-all",
+     "Args": [
+      "list",
+      "solid.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "solid": true,
+       "locked": false,
+       "entry_count": 4
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-locked",
+     "Args": [
+      "list",
+      "locked.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "solid": false,
+       "locked": true
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-volumes",
+     "Args": [
+      "list",
+      "set.part1.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "volume_count": 2,
+       "files": 2,
+       "packed_bytes": 105
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-comment",
+     "Args": [
+      "list",
+      "comment.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "has_comment": true,
+       "entry_count": 4
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-password",
+     "Args": [
+      "list",
+      "veiled.rar",
+      "--password-file",
+      "word.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "names_encrypted": true,
+       "files": 3
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-rar4",
+     "Args": [
+      "list",
+      "old.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "files": 2,
+       "total_bytes": 13
+      }
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-no-archive",
+     "Args": [
+      "list",
+      "text.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-no-password",
+     "Args": [
+      "list",
+      "veiled.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_PASSWORD_REQUIRED"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-second-volume",
+     "Args": [
+      "list",
+      "set.part2.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "list",
+     "ID": "list-missing",
+     "Args": [
+      "list",
+      "nope.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_FILE_NOT_FOUND"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "unrar-test",
+   "Assertions": [
+    {
+     "Job": "test",
+     "ID": "test",
+     "Args": [
+      "test",
+      "notes.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "valid": true,
+       "files": 3,
+       "total_bytes": 313
+      }
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-password",
+     "Args": [
+      "test",
+      "shut.rar",
+      "--password-file",
+      "word.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "valid": true,
+       "encrypted": true
+      }
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-volumes",
+     "Args": [
+      "test",
+      "set.part1.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "valid": true,
+       "volume_count": 2
+      }
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-damaged",
+     "Args": [
+      "test",
+      "badcrc.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-cut",
+     "Args": [
+      "test",
+      "noend.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_INVALID_ARCHIVE"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-wrong-password",
+     "Args": [
+      "test",
+      "shut.rar",
+      "--password-file",
+      "wrong.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_PASSWORD_WRONG"
+     }
+    },
+    {
+     "Job": "test",
+     "ID": "test-no-volume",
+     "Args": [
+      "test",
+      "lone.part1.rar",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "UNRAR_VOLUME_MISSING"
+     }
+    }
+   ]
+  }
+ ]
+}

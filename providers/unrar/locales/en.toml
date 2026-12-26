@@ -1,0 +1,305 @@
+# English catalog for ncly unrar.
+
+["unrar.summary"]
+description = "One-line summary of the unrar provider"
+other = "List, test, and extract RAR archives with unrar"
+
+["unrar.command.extract"]
+description = "Summary of unrar extract"
+other = "Extract a RAR archive, or a part of it, into a folder"
+
+["unrar.command.entry"]
+description = "Summary of unrar entry"
+other = "Save one file of a RAR archive to a path"
+
+["unrar.command.list"]
+description = "Summary of unrar list"
+other = "List the entries of a RAR archive with their size, time, and checksum"
+
+["unrar.command.test"]
+description = "Summary of unrar test"
+other = "Decode a RAR archive to check that it is intact"
+
+["unrar.arg.archive"]
+description = "Summary of the argument archive"
+other = "Path to the RAR archive. For a set of volumes, the first one"
+
+["unrar.arg.folder"]
+description = "Summary of the argument folder"
+other = "Folder to extract into. The command creates it when it is missing"
+
+["unrar.arg.entry"]
+description = "Summary of the argument entry"
+other = "Path of one file inside the archive, as the list command shows it"
+
+["unrar.arg.output"]
+description = "Summary of the argument output"
+other = "Path for the new or replaced file"
+
+["unrar.flag.entry"]
+description = "Summary of --entry"
+other = "Extract only this file, or this folder with its content. * and ? match any text. Repeat it for more"
+
+["unrar.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out this file or folder. * and ? match any text. Repeat it for more"
+
+["unrar.flag.smaller_than"]
+description = "Summary of --smaller-than"
+other = "Extract only files smaller than this number of bytes"
+
+["unrar.flag.larger_than"]
+description = "Summary of --larger-than"
+other = "Extract only files larger than this number of bytes"
+
+["unrar.flag.after"]
+description = "Summary of --after"
+other = "Extract only what changed at or after this local time, such as 2026-01-31 or 2026-01-31T18:30:00"
+
+["unrar.flag.before"]
+description = "Summary of --before"
+other = "Extract only what changed before this local time, such as 2026-01-31 or 2026-01-31T18:30:00"
+
+["unrar.flag.flat"]
+description = "Summary of --flat"
+other = "Put all files in the folder itself, without the folders of the archive"
+
+["unrar.flag.strip"]
+description = "Summary of --strip"
+other = "Take this folder path of the archive off the start of the names"
+
+["unrar.flag.lowercase"]
+description = "Summary of --lowercase"
+other = "Write all names in lower case"
+
+["unrar.flag.uppercase"]
+description = "Summary of --uppercase"
+other = "Write all names in upper case"
+
+["unrar.flag.skip_links"]
+description = "Summary of --skip-links"
+other = "Leave out the symbolic links"
+
+["unrar.flag.versions"]
+description = "Summary of --versions"
+other = "Also extract the old versions of files, such as notes.txt;1"
+
+["unrar.flag.keep_broken"]
+description = "Summary of --keep-broken"
+other = "Also save damaged files, to rescue what is left"
+
+["unrar.flag.existing"]
+description = "Summary of --existing"
+other = "For files that exist: skip keeps them, update replaces older ones, and freshen does the same and adds no new file"
+
+["unrar.flag.password_file"]
+description = "Summary of --password-file"
+other = "File whose first line holds the password of the archive"
+
+["unrar.flag.force"]
+description = "Summary of --force"
+other = "Replace each file that exists"
+
+["unrar.error.usage"]
+description = "Error for an argument or a flag that no run accepts"
+other = "The value {{.Value}} does not fit."
+
+["unrar.error.runtime"]
+description = "Error for an unexpected failure"
+other = "unrar failed, or gave an answer that this version of Nicely does not know."
+
+["unrar.hint.runtime"]
+description = "Fix for an unexpected failure"
+other = "Check the free space, then run ncly doctor unrar."
+
+["unrar.error.file_not_found"]
+description = "Error UNRAR_FILE_NOT_FOUND"
+other = "No file is at {{.Path}}."
+
+["unrar.hint.file_not_found"]
+description = "Fix for UNRAR_FILE_NOT_FOUND"
+other = "Check the path of the archive and of the password file."
+
+["unrar.error.permission_denied"]
+description = "Error UNRAR_PERMISSION_DENIED"
+other = "The permissions of {{.Path}} stop this command."
+
+["unrar.hint.permission_denied"]
+description = "Fix for UNRAR_PERMISSION_DENIED"
+other = "Change the permissions, or choose another path."
+
+["unrar.error.invalid_archive"]
+description = "Error UNRAR_INVALID_ARCHIVE"
+other = "{{.Path}} is no complete and intact RAR archive."
+
+["unrar.hint.invalid_archive"]
+description = "Fix for UNRAR_INVALID_ARCHIVE"
+other = "Get the file again. To rescue what is left, run ncly unrar extract with --keep-broken."
+
+["unrar.error.volume_missing"]
+description = "Error UNRAR_VOLUME_MISSING"
+other = "A volume that goes with {{.Path}} is missing."
+
+["unrar.hint.volume_missing"]
+description = "Fix for UNRAR_VOLUME_MISSING"
+other = "Put all volumes of the set in one folder, with their original names."
+
+["unrar.error.password_required"]
+description = "Error UNRAR_PASSWORD_REQUIRED"
+other = "{{.Path}} needs a password."
+
+["unrar.hint.password_required"]
+description = "Fix for UNRAR_PASSWORD_REQUIRED"
+other = "Write the password on the first line of a private file, and pass that file with --password-file."
+
+["unrar.error.password_wrong"]
+description = "Error UNRAR_PASSWORD_WRONG"
+other = "The password does not open {{.Path}}."
+
+["unrar.hint.password_wrong"]
+description = "Fix for UNRAR_PASSWORD_WRONG"
+other = "Check the first line of the password file. A damaged archive can give the same answer."
+
+["unrar.error.entry_not_found"]
+description = "Error UNRAR_ENTRY_NOT_FOUND"
+other = "Nothing in the archive matches {{.Path}}."
+
+["unrar.hint.entry_not_found"]
+description = "Fix for UNRAR_ENTRY_NOT_FOUND"
+other = "Copy a path from ncly unrar list, or change the filters."
+
+["unrar.error.empty_entry"]
+description = "Error UNRAR_EMPTY_ENTRY"
+other = "{{.Path}} holds no content to save."
+
+["unrar.hint.empty_entry"]
+description = "Fix for UNRAR_EMPTY_ENTRY"
+other = "Use ncly unrar extract for an empty file or a link."
+
+["unrar.error.unsafe_entry"]
+description = "Error UNRAR_UNSAFE_ENTRY"
+other = "The entry {{.Path}} points outside the folder."
+
+["unrar.hint.unsafe_entry"]
+description = "Fix for UNRAR_UNSAFE_ENTRY"
+other = "Leave it out with --exclude, or with --skip-links for a link."
+
+["unrar.error.output_exists"]
+description = "Error UNRAR_OUTPUT_EXISTS"
+other = "{{.Path}} exists and has another type."
+
+["unrar.hint.output_exists"]
+description = "Fix for UNRAR_OUTPUT_EXISTS"
+other = "Choose another folder, or move what is in the way."
+
+["unrar.error.output_conflict"]
+description = "Error UNRAR_OUTPUT_CONFLICT"
+other = "{{.Path}} changed while the command ran."
+
+["unrar.hint.output_conflict"]
+description = "Fix for UNRAR_OUTPUT_CONFLICT"
+other = "Check that file, then run the command again."
+
+["unrar.hint.mask"]
+description = "Fix for a usage error"
+other = "Rename the archive, or use a path without * and ?."
+
+["unrar.hint.input"]
+description = "Fix for a usage error"
+other = "Give a regular file."
+
+["unrar.hint.output"]
+description = "Fix for a usage error"
+other = "Choose a file in a folder that exists, and not the archive itself."
+
+["unrar.hint.password"]
+description = "Fix for a usage error"
+other = "Put one line of 1 to 511 characters of UTF-8 text in the password file."
+
+["unrar.hint.entry"]
+description = "Fix for a usage error"
+other = "Give the path of an entry, without a slash at its end."
+
+["unrar.hint.exclude"]
+description = "Fix for a usage error"
+other = "Give a path that is not empty and does not start with @."
+
+["unrar.hint.size"]
+description = "Fix for a usage error"
+other = "Give a whole number of bytes, 0 or more."
+
+["unrar.hint.time"]
+description = "Fix for a usage error"
+other = "Give a date such as 2026-01-31, or a time such as 2026-01-31T18:30:00."
+
+["unrar.hint.folder"]
+description = "Fix for a usage error"
+other = "Give a folder whose parent folder exists."
+
+["unrar.hint.case"]
+description = "Fix for a usage error"
+other = "Give one of --lowercase and --uppercase."
+
+["unrar.hint.existing"]
+description = "Fix for a usage error"
+other = "Give --force, or --existing with skip, update, or freshen."
+
+["unrar.hint.strip"]
+description = "Fix for a usage error"
+other = "Give a folder path inside the archive."
+
+["unrar.hint.same_name"]
+description = "Fix for a usage error"
+other = "Two files get this name. Extract without --existing into a new folder."
+
+["unrar.hint.same_file"]
+description = "Fix for a usage error"
+other = "This file is a part of the archive, or the password file. Choose another folder."
+
+["unrar.hint.ambiguous"]
+description = "Fix for a usage error"
+other = "Several files match. Give the exact path of one file."
+
+["unrar.hint.first_volume"]
+description = "Fix for a usage error"
+other = "Give the first volume of the set, such as photos.part1.rar."
+
+["unrar.text.extract"]
+description = "Human output after an extraction"
+one = "Extracted {{.Count}} file into {{.Folder}} ({{.Size}}). Replaced: {{.Replaced}}. Skipped: {{.Skipped}}. Damaged: {{.Broken}}."
+other = "Extracted {{.Count}} files into {{.Folder}} ({{.Size}}). Replaced: {{.Replaced}}. Skipped: {{.Skipped}}. Damaged: {{.Broken}}."
+
+["unrar.text.extract_plan"]
+description = "Human output for a dry run of an extraction"
+one = "Checked {{.Count}} file for {{.Folder}} ({{.Size}}). Would replace: {{.Replaced}}. Nothing is written."
+other = "Checked {{.Count}} files for {{.Folder}} ({{.Size}}). Would replace: {{.Replaced}}. Nothing is written."
+
+["unrar.text.entry"]
+description = "Human output after saving one entry"
+other = "Saved {{.Entry}} to {{.Output}} ({{.Size}})."
+
+["unrar.text.entry_plan"]
+description = "Human output for a dry run of saving one entry"
+other = "Found {{.Entry}} for {{.Output}} ({{.Size}}). Nothing is written."
+
+["unrar.text.comment"]
+description = "The comment of the archive"
+other = "Comment: {{.Comment}}"
+
+["unrar.text.entry_row"]
+description = "One entry of a listing"
+other = "{{.Name}}  {{.Size}}  {{.Time}}"
+
+["unrar.text.entry_link"]
+description = "One link of a listing, with the path that it names"
+other = "{{.Name}} -> {{.Target}}"
+
+["unrar.text.list"]
+description = "Last line of a listing"
+one = "{{.Count}} entry, {{.Size}}."
+other = "{{.Count}} entries, {{.Size}}."
+
+["unrar.text.test"]
+description = "Human output after a test"
+one = "{{.Archive}} is intact: {{.Count}} file, {{.Size}}."
+other = "{{.Archive}} is intact: {{.Count}} files, {{.Size}}."
