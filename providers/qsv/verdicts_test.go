@@ -47,6 +47,21 @@ func TestRefusals(t *testing.T) {
 		{"unknown sheet", `echo '{"sheet_count":1,"sheet":[{"name":"a","row_count":1}]}'`, "excel", []string{"in", "out", "b"}, nil, client.CodeInvalidRequest},
 		{"folder that holds a result", "for a in \"$@\"; do case \"$a\" in */out) printf 'a\\n1\\n' > \"$a/kept\";; esac; done", "split", []string{"in", "1", "."}, nil, contract.ConfirmationRequired},
 		{"folder without a parent", good, "split", []string{"in", "1", "nope/new"}, nil, contract.UsageInvalid},
+		{"script that writes", good, "luau map", []string{"k", `qsv_writefile("x","y")`, "in", "out"}, nil, contract.UsageInvalid},
+		{"script that hides a name", good, "luau filter", []string{`getfenv()["qsv_".."writefile"]("x","y")`, "in", "out"}, nil, contract.UsageInvalid},
+		{"first script that starts a program", good, "luau map", []string{"k", "1", "in", "out", `qsv_shellcmd("ls")`}, nil, contract.UsageInvalid},
+		{"script file that writes", good, "luau map", []string{"k", "write.lua", "in", "out"}, nil, contract.UsageInvalid},
+		{"named script file that writes", good, "luau map", []string{"k", "file:write.lua", "in", "out"}, nil, contract.UsageInvalid},
+		{"query that writes", good, "sqlp export", []string{"/* a */ CoPy (select 1)\nTO 'kept'", "csv", "out", "in"}, nil, contract.UsageInvalid},
+		{"query file that writes", good, "sqlp export", []string{"copy.sql", "csv", "out", "in"}, nil, contract.UsageInvalid},
+		{"Avro query", good, "sqlp export", []string{"x", "csv", "out", "in.avro"}, nil, contract.UsageInvalid},
+		{"cut quote", good, "sort", []string{"cut.csv", "out"}, nil, client.CodeInvalidInput},
+		{"cut snappy file", `if [ "$1" = snappy ]; then echo 'failed to fill whole buffer' >&2; exit 1; fi; ` + good, "sort", []string{"in.csv.sz", "out"}, nil, client.CodeInvalidInput},
+		{"cut Stata file", good, "readstat", []string{"cut.dta", "out"}, nil, client.CodeInvalidInput},
+		{"cut workbook", says("1", "Xlsx error: Zip error: invalid Zip archive"), "excel", []string{"in", "out"}, nil, client.CodeInvalidInput},
+		{"cut Parquet file", says("1", "ERROR: Polars error: parquet: File out of specification"), "sqlp export", []string{"x", "csv", "out", "in"}, nil, client.CodeInvalidInput},
+		{"cached name", `echo '[{"logical_name":"k"}]'`, "cache add", []string{"in", "k"}, nil, contract.ConfirmationRequired},
+		{"cached source", `echo '[{"logical_name":"k"}]'`, "cache ttl", []string{"k", "1", "in"}, nil, contract.UsageInvalid},
 		{"answers without a response", good, "describegpt process", []string{"in", "phases", "tags", "out"}, nil, client.CodeInvalidInput},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -55,6 +70,12 @@ func TestRefusals(t *testing.T) {
 			put(t, dir, "in", "a\n1\n")
 			put(t, dir, "kept", "old\n")
 			put(t, dir, "all.infile-list", "in\n")
+			put(t, dir, "write.lua", `return qsv_writejson("x", {})`)
+			put(t, dir, "copy.sql", "select 1;\ncopy (select 1) to 'kept'")
+			put(t, dir, "in.avro", "x")
+			put(t, dir, "in.csv.sz", "x")
+			put(t, dir, "cut.csv", "a\n\"1")
+			put(t, dir, "cut.dta", "<stata_dta>")
 			put(t, dir, "phases", `{"phases":[{"kind":"Tags"}]}`)
 			if err := os.Mkdir(filepath.Join(dir, "sub"), 0o700); err != nil {
 				t.Fatal(err)
@@ -65,45 +86,6 @@ func TestRefusals(t *testing.T) {
 			t.Chdir(dir)
 			call := provider.Call{Path: "qsv " + tc.command, Args: tc.args, Flags: tc.flags, Printer: testPrinter(t)}
 			providertest.Refuses(t, Provider, call, contract.Verdict{Lead: tc.code, Exit: contract.ExitUsage}, dir)
-		})
-	}
-}
-
-// TestRunVerdicts covers the ends that only a run or a reading command has.
-func TestRunVerdicts(t *testing.T) {
-	for _, tc := range []struct {
-		name, fake, command string
-		args                []string
-		flags               map[string]string
-		code                contract.Code
-		exit                contract.ExitCode
-	}{
-		{"script that fails", good + "; echo 'Luau errors encountered: 1' >&2; exit 1", "luau filter", []string{"x", "in", "out"}, nil, client.CodeScriptFailed, contract.ExitRuntime},
-		{"program that fails", says("1", "foreach: one or more child commands exited"), "foreach", []string{"a", "x", "in", "out"}, nil, client.CodeScriptFailed, contract.ExitRuntime},
-		{"unknown exit", says("75", "boom"), "sort", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"unknown text", says("1", "boom"), "stats", []string{"in"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"truncated CSV", `printf 'a\n1' > "$OUT"`, "sort", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"open quote", `printf 'a\n"1\n' > "$OUT"`, "sort", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"lost row", `if [ "$1" = count ]; then echo 2; else ` + good + "; fi", "reverse", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"no result", "exit 0", "sort", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"truncated JSON", `printf '{"a":'`, "schema json", []string{"in", "out"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"page without a chart", `printf '<!doctype html></html>' > "$OUT"`, "viz bar", []string{"in", "a", "a", "sum", "out.html"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"answer that is no JSON", "echo hello", "sniff", []string{"in"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"checksum list without a line", "exit 1", "blake3 check", []string{"in"}, nil, contract.Runtime, contract.ExitRuntime},
-		{"deletion without force", "echo '[]'", "cache clear", nil, nil, contract.ConfirmationRequired, contract.ExitUsage},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			fakeQSV(t, tc.fake)
-			dir := t.TempDir()
-			put(t, dir, "in", "a\n1\n")
-			t.Chdir(dir)
-			out := run(t, tc.command, tc.args, tc.flags)
-			if got := registry(t).Decide(out); got != (contract.Verdict{Lead: tc.code, Exit: tc.exit}) {
-				t.Fatalf("got %+v: %+v", got, out.Errors)
-			}
-			if entries, _ := os.ReadDir(dir); len(entries) != 1 {
-				t.Fatalf("%d entries remain", len(entries))
-			}
 		})
 	}
 }

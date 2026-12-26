@@ -257,7 +257,7 @@ id = "qsv-failures"
 kind = "docs"
 revision = "30.0.0"
 location = "sources/qsv-failures.txt"
-sha256 = "53d88919ba2c6fc2ed2efcff8a6d29aab05aff887bee89caca5606634f3c12c3"
+sha256 = "4ec15ee2cc3bff291341328ab13026dc32c48d4ac5a10b28a33ad2ce95279bc9"
 items = [
 ]
 
@@ -817,6 +817,11 @@ class = "command"
 depends_on = []
 
 [[jobs]]
+id = "describegpt-forget"
+class = "command"
+depends_on = []
+
+[[jobs]]
 id = "describegpt-flush"
 class = "command"
 depends_on = []
@@ -1146,13 +1151,6 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 
 [[jobs]]
 id = "describegpt-infer"
-class = "command"
-depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
-
-[[jobs]]
-id = "describegpt-forget"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
@@ -3119,7 +3117,7 @@ source_id = "qsv-help"
 kind = "operation"
 source = "describegpt"
 flags = ["--forget"]
-target = "exclusion"
+target = "result"
 job = "describegpt-forget"
 
 [[coverage]]

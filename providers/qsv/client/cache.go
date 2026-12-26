@@ -2,9 +2,11 @@ package client
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -52,16 +54,52 @@ func (j *job) entry(name string) (cached, error) {
 	return cached{}, &NotCachedError{Name: name}
 }
 
-// seed puts the file of --source in the cache first.
+// held reports a name in the cache of the caller, also for a dry run that works on a private cache.
+func (j *job) held(name string) (bool, error) {
+	p := j.program([]string{"get", "cache-list", "--json"})
+	p.Env["QSV_CACHE_DIR"] = os.Getenv("QSV_CACHE_DIR")
+	if p.Env["HOME"] != "" {
+		p.Env["HOME"] = os.Getenv("HOME")
+	}
+	end, err := j.exec(p)
+	if err != nil {
+		return false, err
+	}
+	list := []cached{}
+	err = decodeJSON(end.Stdout, &list)
+	return slices.ContainsFunc(list, func(e cached) bool { return e.Name == strings.TrimPrefix(name, "dc:") }), err
+}
+
+// checkSource refuses a source whose name the cache already holds. Only cache add --force replaces an entry.
+func (j *job) checkSource() error {
+	source := j.req.Args["source"]
+	if source == "" {
+		return nil
+	}
+	found, err := j.held(j.sourceName())
+	if err == nil && found {
+		err = &UsageError{Hint: "cached", Detail: j.sourceName()}
+	}
+	return err
+}
+
+func (j *job) sourceName() string {
+	if name := j.req.Args["name"]; name != "" {
+		return name
+	}
+	return filepath.Base(j.req.Args["source"])
+}
+
+// seed puts the file of the argument source in the cache first.
 func (j *job) seed() error {
+	if err := j.checkSource(); err != nil {
+		return err
+	}
 	source := j.req.Args["source"]
 	if source == "" || j.req.DryRun && j.op.Kind != Any {
 		return nil
 	}
-	name := j.req.Args["name"]
-	if name == "" {
-		name = filepath.Base(source)
-	}
+	name := j.sourceName()
 	_, err := j.exec(j.program([]string{"get", "--quiet", "--name=" + name, "--", platform.FileArg(source)}))
 	return err
 }
@@ -74,6 +112,8 @@ func (j *job) cache() (Result, error) {
 		return j.geoInfo()
 	case ModelDelete:
 		return j.modelDelete()
+	case ModelForget:
+		return j.modelForget()
 	case GeoDelete:
 		return j.geoDelete()
 	case CacheWrite:
@@ -125,7 +165,15 @@ func (j *job) cacheVerify() (Result, error) {
 func (j *job) cacheWrite() (Result, error) {
 	name := j.req.Args["name"]
 	adds := strings.Contains(j.op.Call, "$&in")
+	if adds && !j.req.Force {
+		if found, err := j.held(name); err != nil || found {
+			return Result{}, errors.Join(err, &OverwriteRequiredError{Path: name})
+		}
+	}
 	if j.req.DryRun {
+		if err := j.checkSource(); err != nil {
+			return Result{}, err
+		}
 		if !adds && j.req.Args["source"] == "" {
 			if _, err := j.entry(name); err != nil {
 				return Result{}, err
@@ -152,6 +200,16 @@ func (j *job) cacheWrite() (Result, error) {
 }
 
 func (j *job) cacheDelete() (Result, error) {
+	if !j.req.DryRun && !j.req.Force {
+		if err := j.checkSource(); err != nil {
+			return Result{}, err
+		}
+		list, err := j.entries()
+		if err != nil {
+			return Result{}, err
+		}
+		return Result{}, &DeleteRequiredError{Count: len(list)}
+	}
 	if err := j.seed(); err != nil {
 		return Result{}, err
 	}
@@ -167,9 +225,6 @@ func (j *job) cacheDelete() (Result, error) {
 	if j.req.DryRun {
 		return Result{Data: facts{"cached": names}}, nil
 	}
-	if !j.req.Force {
-		return Result{}, &DeleteRequiredError{Count: len(before)}
-	}
 	if _, err := j.start(); err != nil {
 		return Result{}, err
 	}
@@ -183,6 +238,9 @@ func (j *job) cacheDelete() (Result, error) {
 // cleanLine is a line of qsv clean (sources/qsv-runs.txt).
 var cleanLine = regexp.MustCompile(`^(?:would remove|removed): (.+) \(([0-9,]+) bytes\)$`)
 
+// cleanEnd is the last line of qsv clean, which tells that its list is whole.
+var cleanEnd = regexp.MustCompile(`^(?:Dry-run: would remove|Removed) [0-9,]+ file\(s\), [0-9,]+ bytes\.|^No qsv cache files found to clean\.$`)
+
 func (j *job) cleanFolder() (Result, error) {
 	folder := j.req.Args["folder"]
 	if info, err := os.Stat(folder); err != nil || !info.IsDir() {
@@ -194,11 +252,20 @@ func (j *job) cleanFolder() (Result, error) {
 		if err != nil {
 			return nil, err
 		}
-		found := []string{}
+		found, whole := []string{}, false
 		for _, line := range lines(string(end.Stdout) + string(end.Stderr)) {
-			if m := cleanLine.FindStringSubmatch(line); m != nil {
+			m := cleanLine.FindStringSubmatch(line)
+			switch {
+			case m != nil:
 				found = append(found, m[1])
+			case cleanEnd.MatchString(line):
+				whole = true
+			case line != "":
+				return nil, malformed("list of files")
 			}
+		}
+		if !whole {
+			return nil, malformed("list of files")
 		}
 		return found, nil
 	}

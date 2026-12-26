@@ -119,7 +119,7 @@ func (j *job) stage() error {
 			return "", &RuntimeError{Detail: err.Error()}
 		}
 		j.staged[private] = path
-		return private, nil
+		return private, j.checkWhole(private, path)
 	}
 	for _, word := range strings.Fields(j.op.Call) {
 		name, kind := argument(word)

@@ -37,7 +37,7 @@ func (j *job) measure(path string) (facts, error) {
 	case Index:
 		return indexFile(path)
 	case Parquet:
-		return j.parquetFile(path)
+		return j.tableFile(path, "read_parquet", "Parquet")
 	case XLSX, ODS:
 		return j.bookFile(path)
 	case SQLite:

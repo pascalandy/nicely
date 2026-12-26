@@ -35,7 +35,9 @@ func (j *job) restoreNames(path string) error {
 			name = strings.Trim(string(quoted), `"`)
 		}
 		// The SQLite script holds a path relative to the current folder, such as ../../tmp/x/in0/a.csv.
-		spelled := regexp.MustCompile(`(?:(?:\.\./)+|/)` + regexp.QuoteMeta(strings.TrimPrefix(private, "/")))
+		// It is shorter when both folders share a parent, such as ../x/in0/a.csv.
+		end := regexp.QuoteMeta(strings.TrimPrefix(private, filepath.Dir(j.ws.dir)))
+		spelled := regexp.MustCompile(`(?:(?:\.\./)+|/)` + regexp.QuoteMeta(strings.TrimPrefix(private, "/")) + `|\.\.(?:/[^'"\s]*)?` + end)
 		fixed = spelled.ReplaceAllLiteral(fixed, []byte(name))
 	}
 	fixed = bytes.ReplaceAll(fixed, []byte(j.ws.dir+string(filepath.Separator)), nil)

@@ -26,7 +26,7 @@ func (j *job) read() (Result, error) {
 		if err != nil {
 			return Result{}, err
 		}
-		if end.Exit == 1 && !strings.Contains(string(end.Stderr), "snappy file") {
+		if end.Exit == 1 && !notSnappy(string(end.Stderr)) {
 			return Result{}, mapFailure(1, j.clean(string(end.Stderr)))
 		}
 		return Result{Data: facts{"valid": end.Exit == 0}}, nil

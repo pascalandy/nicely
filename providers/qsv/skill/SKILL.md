@@ -42,7 +42,8 @@ Every command keeps its input files unchanged. A command that writes refuses an 
 ## Be careful
 
 - `ncly qsv foreach` runs a program for each row, with the values of the file. Read `ncly qsv foreach plan` first. A dry run does not start the programs
-- Run only Luau scripts and templates that you trust
+- A Luau script that writes a file or starts a program is refused, and so is a query with `COPY TO`. Run only templates that you trust
 - `ncly qsv clean`, `ncly qsv cache clear`, and the other deletions need `--force`. Run them with `--dry-run` first
 - `ncly qsv describegpt prepare` writes the prompts for a language model. Answer each phase yourself under the key `response`, then run `ncly qsv describegpt process`
+- A CSV file that ends inside a quoted text is refused, because it looks cut. `ncly qsv validate csv` reports it under `problem`
 - Geocoding, `fetch`, and a PostgreSQL server are not available here, because they need a download or a server

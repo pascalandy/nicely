@@ -73,7 +73,12 @@ func (j *job) wellFormed() (Result, error) {
 			Detail string `json:"detail"`
 		} `json:"errors"`
 	}
-	if err := decodeJSON(end.Stdout, &answer); err != nil {
+	report := end.Stdout
+	if len(report) == 0 {
+		// qsv writes the report of a bad file on stderr.
+		report = end.Stderr
+	}
+	if err := decodeJSON(report, &answer); err != nil {
 		return Result{}, mapFailure(max(end.Exit, 1), j.clean(string(end.Stderr)))
 	}
 	if (len(answer.Errors) == 0) != (end.Exit == 0) {
@@ -82,6 +87,10 @@ func (j *job) wellFormed() (Result, error) {
 	if len(answer.Errors) > 0 {
 		problem := j.clean(answer.Errors[0].Detail)
 		return Result{Data: facts{"passed": false, "problem": problem}, Text: problem + "\n"}, nil
+	}
+	in := j.req.Args["in"]
+	if open, err := openQuote(in, delimiter(in)); err != nil || open {
+		return Result{Data: facts{"passed": false, "problem": cutQuote}, Text: cutQuote + "\n"}, err
 	}
 	return Result{Data: facts{"passed": true, "count": answer.Records, "columns": answer.Fields}}, nil
 }
@@ -95,8 +104,9 @@ func (j *job) schemaCheck() (Result, error) {
 		return Result{Data: facts{"passed": true}}, nil
 	}
 	problem := detail(j.clean(string(end.Stderr)), "")
-	if strings.Contains(problem, "network error") || strings.Contains(problem, "offline") {
-		return Result{}, &NetworkRefusedError{Detail: problem}
+	var remote *NetworkRefusedError
+	if errors.As(mapFailure(1, problem), &remote) {
+		return Result{}, remote
 	}
 	if problem == "" {
 		return Result{}, malformed("check")
