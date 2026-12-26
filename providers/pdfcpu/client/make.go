@@ -129,7 +129,7 @@ func sources(value any, images map[string]bool, names map[string]string) {
 			case isTable && (strings.EqualFold(key, "files") || strings.EqualFold(key, "dirs")):
 				for name, path := range table {
 					if s, ok := path.(string); ok {
-						names[key+"/"+name] = s
+						names[strings.ToLower(key)+"/"+name] = s
 					}
 				}
 			default:

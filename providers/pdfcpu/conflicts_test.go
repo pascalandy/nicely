@@ -51,6 +51,7 @@ func TestOutputIsNoInput(t *testing.T) {
 		"stamp image":     {"stamp add", []string{pdf, picture}, flags{"image": picture}},
 		"watermark PDF":   {"watermark add", []string{pdf, mark}, flags{"pdf": mark}},
 		"image of create": {"create", []string{drawn, picture}, nil},
+		"capital folder":  {"create", []string{put(t, at("folder.json"), `{"Dirs":{"D":"`+dir+`"},"Files":{"F":"$D/a.png"},"pages":{"1":{"content":{"image":[{"src":"$F"}]}}}}`), picture}, nil},
 		"capital source":  {"create", []string{put(t, at("capital.json"), `{"pages":{"1":{"content":{"image":[{"Src":"`+picture+`"}]}}}}`), picture}, nil},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -109,6 +110,7 @@ func TestDamagedPictures(t *testing.T) {
 		"no end":          {"", "import", []string{at("out"), put(t, at("b.jpg"), whole[:len(whole)-2])}, nil},
 		"other height":    {"", "import", []string{at("out"), put(t, at("c.jpg"), strings.Replace(whole, "\x08\x00\x40\x00\x40", "\x08\x01\x90\x00\x40", 1))}, nil},
 		"stamp":           {"", "stamp add", []string{pdf, at("out")}, flags{"image": cut}},
+		"capital create":  {"", "create", []string{put(t, at("capital.json"), `{"Dirs":{"d":"`+dir+`"},"FILES":{"f":"$d/a.jpg"},"pages":{"1":{"content":{"image":[{"SRC":"$f"}]}}}}`), at("out")}, nil},
 		"create":          {"", "create", []string{drawn, at("out")}, nil},
 		"PNG":             {says("import", "import images: create decoded image resources: unexpected EOF"), "import", []string{at("out"), picture}, nil},
 		"TIFF":            {says("import", "create TIFF image resources: decode TIFF image at offset 8: EOF"), "import", []string{at("out"), picture}, nil},
