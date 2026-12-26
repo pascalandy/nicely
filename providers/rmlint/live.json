@@ -1,0 +1,529 @@
+{
+  "Fixtures": {
+    "scan/a": "YWJj",
+    "scan/b": "YWJj",
+    "scan/zero": "",
+    "kept": "a2VwdA==",
+    "old.json": "W3siZGVzY3JpcHRpb24iOiAicm1saW50IGpzb24tZHVtcCBvZiBsaW50IGZpbGVzIiwgImN3ZCI6ICIvZXhhbXBsZS8iLCAiYXJncyI6ICJybWxpbnQgLVQgZHVwbGljYXRlcyAtbyBqc29uOnN0ZG91dCBzYW1wbGUiLCAidmVyc2lvbiI6ICIyLjExLjAiLCAicmV2IjogImZkMjA0MzBlIiwgInByb2dyZXNzIjogMCwgImNoZWNrc3VtX3R5cGUiOiAiYmxha2UyYiIsICJtZXJnZV9kaXJlY3RvcmllcyI6IGZhbHNlfSwgeyJhYm9ydGVkIjogZmFsc2UsICJwcm9ncmVzcyI6IDEwMCwgInRvdGFsX2ZpbGVzIjogMSwgImlnbm9yZWRfZmlsZXMiOiAwLCAiaWdub3JlZF9mb2xkZXJzIjogMCwgImR1cGxpY2F0ZXMiOiAwLCAiZHVwbGljYXRlX3NldHMiOiAwLCAidG90YWxfbGludF9zaXplIjogMH1d"
+  },
+  "Cases": [
+    {
+      "ID": "reports",
+      "Assertions": [
+        {
+          "Job": "duplicates",
+          "ID": "duplicates",
+          "Args": [
+            "duplicates",
+            "scan",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "paranoid": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicates",
+          "ID": "duplicates-plan",
+          "Args": [
+            "duplicates",
+            "scan",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicates",
+          "ID": "duplicates-occupied",
+          "Args": [
+            "duplicates",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicates",
+          "ID": "duplicates-invalid",
+          "Args": [
+            "duplicates",
+            "missing",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty",
+          "ID": "empty",
+          "Args": [
+            "empty",
+            "scan",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 1,
+              "originals": 0,
+              "paranoid": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty",
+          "ID": "empty-plan",
+          "Args": [
+            "empty",
+            "scan",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty",
+          "ID": "empty-occupied",
+          "Args": [
+            "empty",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty",
+          "ID": "empty-invalid",
+          "Args": [
+            "empty",
+            "missing",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "protect",
+          "ID": "protect",
+          "Args": [
+            "protect",
+            "scan/a",
+            "scan/b",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "paranoid": false,
+              "protected_originals": 1
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "protect",
+          "ID": "protect-plan",
+          "Args": [
+            "protect",
+            "scan/a",
+            "scan/b",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "protect",
+          "ID": "protect-occupied",
+          "Args": [
+            "protect",
+            "scan/a",
+            "scan/b",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "protect",
+          "ID": "protect-invalid",
+          "Args": [
+            "protect",
+            "missing",
+            "scan/b",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare",
+          "Args": [
+            "compare",
+            "scan",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "paranoid": true
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-plan",
+          "Args": [
+            "compare",
+            "scan",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-occupied",
+          "Args": [
+            "compare",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-invalid",
+          "Args": [
+            "compare",
+            "missing",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "replay",
+          "ID": "replay",
+          "Args": [
+            "replay",
+            "old.json",
+            "scan",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 0,
+              "originals": 0,
+              "paranoid": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replay",
+          "ID": "replay-plan",
+          "Args": [
+            "replay",
+            "old.json",
+            "scan",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "replay",
+          "ID": "replay-occupied",
+          "Args": [
+            "replay",
+            "old.json",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "replay",
+          "ID": "replay-invalid",
+          "Args": [
+            "replay",
+            "missing",
+            "scan",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv",
+          "Args": [
+            "csv",
+            "scan",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "paranoid": false
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "747970652c70617468"
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv-plan",
+          "Args": [
+            "csv",
+            "scan",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv-occupied",
+          "Args": [
+            "csv",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv-invalid",
+          "Args": [
+            "csv",
+            "missing",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "18bccf7ac18643e3ad66a3bc99408eb425b33ba292a56532c097a61611454a84"
+
+[[jobs]]
+id = "duplicates"
+source = "rmlint"
+flags = ["-T", "duplicates"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint duplicates"
+owner = "Codex"
+
+[[jobs]]
+id = "empty"
+source = "rmlint"
+flags = ["-T", "emptyfiles"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint empty"
+owner = "Codex"
+
+[[jobs]]
+id = "protect"
+source = "rmlint"
+flags = ["-T", "duplicates", "//"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint protect"
+owner = "Codex"
+
+[[jobs]]
+id = "compare"
+source = "rmlint"
+flags = ["-T", "duplicates", "-p"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint compare"
+owner = "Codex"
+
+[[jobs]]
+id = "replay"
+source = "rmlint"
+flags = ["--replay"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint replay"
+owner = "Codex"
+
+[[jobs]]
+id = "csv"
+source = "rmlint"
+flags = ["-T", "duplicates", "-o", "csv"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "rmlint csv"
+owner = "Codex"
+
+[[jobs]]
+id = "script"
+source = "rmlint"
+flags = ["-o", "sh"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "write-attributes"
+source = "rmlint"
+flags = ["--xattr-write"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "bad-links"
+source = "rmlint"
+flags = ["-T", "badlinks"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "empty-directories"
+source = "rmlint"
+flags = ["-T", "emptydirs"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "duplicate-directories"
+source = "rmlint"
+flags = ["-T", "duplicatedirs"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "equal"
+source = "rmlint"
+flags = ["--equal"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "dedupe"
+source = "rmlint"
+flags = ["--dedupe"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "reflink"
+source = "rmlint"
+flags = ["--is-reflink"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "hash"
+source = "rmlint"
+flags = ["--hash"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "gui"
+source = "rmlint"
+flags = ["--gui"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "help"
+source = "rmlint"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "rmlint"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

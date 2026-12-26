@@ -1,0 +1,270 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "rmlint"
+public_name = "rmlint"
+executable = "rmlint"
+version = "2.11.0+gfd20430e"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.11.0+gfd20430e"
+location = "sources/help.txt"
+sha256 = "37375f5d2b6b969578ce23ec6616f48576733c9932a90041512fc3ca7601a223"
+items = ["duplicates", "empty", "protect", "compare", "replay", "csv", "script", "write-attributes", "bad-links", "empty-directories", "duplicate-directories", "equal", "dedupe", "reflink", "hash", "gui", "help", "version"]
+
+[[jobs]]
+id = "duplicates"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "empty"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "protect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replay"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "write-attributes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bad-links"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "empty-directories"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "duplicate-directories"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "equal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dedupe"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reflink"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "hash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gui"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "duplicates"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "duplicates"]
+target = "result"
+job = "duplicates"
+
+[[coverage]]
+id = "empty"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "emptyfiles"]
+target = "result"
+job = "empty"
+
+[[coverage]]
+id = "protect"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "duplicates", "//"]
+target = "result"
+job = "protect"
+
+[[coverage]]
+id = "compare"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "duplicates", "-p"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "replay"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--replay"]
+target = "result"
+job = "replay"
+
+[[coverage]]
+id = "csv"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "duplicates", "-o", "csv"]
+target = "result"
+job = "csv"
+
+[[coverage]]
+id = "script"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-o", "sh"]
+target = "result"
+job = "script"
+
+[[coverage]]
+id = "write-attributes"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--xattr-write"]
+target = "result"
+job = "write-attributes"
+
+[[coverage]]
+id = "bad-links"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "badlinks"]
+target = "result"
+job = "bad-links"
+
+[[coverage]]
+id = "empty-directories"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "emptydirs"]
+target = "result"
+job = "empty-directories"
+
+[[coverage]]
+id = "duplicate-directories"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["-T", "duplicatedirs"]
+target = "result"
+job = "duplicate-directories"
+
+[[coverage]]
+id = "equal"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--equal"]
+target = "result"
+job = "equal"
+
+[[coverage]]
+id = "dedupe"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--dedupe"]
+target = "result"
+job = "dedupe"
+
+[[coverage]]
+id = "reflink"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--is-reflink"]
+target = "result"
+job = "reflink"
+
+[[coverage]]
+id = "hash"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--hash"]
+target = "result"
+job = "hash"
+
+[[coverage]]
+id = "gui"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--gui"]
+target = "result"
+job = "gui"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "rmlint"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

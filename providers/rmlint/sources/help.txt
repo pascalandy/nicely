@@ -1,0 +1,67 @@
+Usage:
+  rmlint [OPTION…] [TARGET_DIR_OR_FILES …] [//] [TAGGED_TARGET_DIR_OR_FILES …] [-]
+
+rmlint finds space waste and other broken things on your filesystem and offers to remove it.
+It is especially good at finding duplicates and offers a big variety of options to handle them.
+
+Help Options:
+  -h, --help                               Show help options
+  --help-all                               Show all help options
+
+Application Options:
+  -d, --max-depth=N                        Specify max traversal depth
+  -S, --rank-by=[dlamprxhofDLAMPRXHOF]     Select originals by given criteria
+  -y, --sort-by=[moansMOANS]               Sort rmlint output by given criteria
+  -T, --types=T                            Specify lint types
+  -s, --size=m-M[,d]                       Specify size limits
+  -a, --algorithm=A                        Choose hash algorithm
+  -o, --output=FMT[:PATH]                  Add output (override default)
+  -O, --add-output=FMT[:PATH]              Add output (add to defaults)
+  -n, --newer-than-stamp=PATH              Newer than stamp file
+  -N, --newer-than=STAMP                   Newer than timestamp
+  -c, --config=FMT:K[=V]                   Configure a formatter
+  -C, --xattr=                             Enable xattr based caching
+  -v, --loud                               Be more verbose (-vv for much more)
+  -V, --quiet                              Be less verbose (-VV for much less)
+  -Y, --replay=path/to/rmlint.json         Re-output a json file
+  --equal=PATHS                            Test for equality of PATHS
+  -g, --progress                           Enable progressbar
+  -W, --no-with-color                      Be not that colorful
+  -r, --hidden                             Find hidden files
+  -f, --followlinks                        Follow symlinks
+  -F, --no-followlinks                     Ignore symlinks
+  -p, --paranoid                           Use more paranoid hashing
+  -x, --no-crossdev                        Do not cross mountpoints
+  --ignore-bad-paths                       Don't abort run if bad path passed to rmlint
+  -k, --keep-all-tagged                    Keep all tagged files
+  -K, --keep-all-untagged                  Keep all untagged files
+  -m, --must-match-tagged                  Must have twin in tagged dir
+  -M, --must-match-untagged                Must have twin in untagged dir
+  -b, --match-basename                     Only find twins with same basename
+  -e, --match-extension                    Only find twins with same extension
+  -i, --match-without-extension            Only find twins with same basename minus extension
+  --case-insensitive                       --match options are treated case-insensitively
+  -D, --merge-directories                  Find duplicate directories
+  -j, --honour-dir-layout                  Only find directories with same file layout
+  -z, --perms=[RWX]+                       Only use files with certain permissions
+  -L, --no-hardlinked                      Ignore hardlink twins
+  --keep-hardlinked                        Keep hardlink that are linked to any original
+  --partial-hidden                         Find hidden files in duplicate folders only
+  -Z, --mtime-window=T                     Consider duplicates only equal when mtime differs at max. T seconds
+  -0, --stdin0                             Read null-separated file list from stdin
+  --backup                                 Do create backups of previous result files
+  --dedupe                                 Dedupe matching extents from source to dest (if filesystem supports)
+  --dedupe-xattr                           Deprecated, use --dedupe --xattr
+  --dedupe-readonly                        Deprecated, use --dedupe --readonly
+  --is-reflink                             Test if two files are reflinks (share same data extents)
+  -H, --show-man                           Show the manpage
+  --version                                Show the version & features
+  --gui                                    If installed, start the optional gui with all following args
+  --hash                                   Work like sha1sum for all supported hash algorithms (see also --hash --help)
+  -q, --clamp-low=P                        Limit lower reading barrier
+  -Q, --clamp-top=P                        Limit upper reading barrier
+
+Only the most important options and options that alter the defaults are shown above.
+See the manpage (man 1 rmlint or rmlint --show-man) for far more detailed usage information,
+or http://rmlint.rtfd.org/en/latest/rmlint.1.html for the online manpage.
+Complementary tutorials can be found at: http://rmlint.rtfd.org

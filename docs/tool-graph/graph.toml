@@ -2040,7 +2040,8 @@ command = "sudo pacman -S jdupes"
 kind = "cli"
 collections = ["file"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "rmlint"
 access = "open"
 
 [tool.rmlint.install.macos]

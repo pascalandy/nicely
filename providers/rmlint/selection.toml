@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "94ea6bb413140640545049bed2c77c77cd779e88ee5d36d9b510f967a1ace647"
+request = "all reports in JSON or CSV. Leave out the shell script, --xattr-write, and the types badlinks, emptydirs and duplicatedirs"
+
+[[waves]]
+id = 1
+chosen = "all reports in JSON or CSV. Leave out the shell script, --xattr-write, and the types badlinks, emptydirs and duplicatedirs"
+selected = ["duplicates", "empty", "protect", "compare", "replay", "csv"]

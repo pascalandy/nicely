@@ -1,0 +1,254 @@
+format_version = 1
+contract_version = 1
+domain = "rmlint"
+
+[programs.rmlint]
+version = "2.11.0"
+install = { brew = ["brew", "install", "rmlint"] }
+
+[[commands]]
+path = "rmlint"
+summary = "rmlint.summary"
+examples = ["ncly rmlint duplicates photos report.json --dry-run"]
+
+[[commands]]
+path = "rmlint duplicates"
+summary = "rmlint.duplicates"
+examples = ["ncly rmlint duplicates photos report.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "source", required = true, summary = "rmlint.source" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rmlint empty"
+summary = "rmlint.empty"
+examples = ["ncly rmlint empty photos report.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "source", required = true, summary = "rmlint.source" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rmlint protect"
+summary = "rmlint.protect"
+examples = ["ncly rmlint protect copies originals report.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "source", required = true, summary = "rmlint.source" },
+  { name = "protected", required = true, summary = "rmlint.protected" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rmlint compare"
+summary = "rmlint.compare"
+examples = ["ncly rmlint compare photos report.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "source", required = true, summary = "rmlint.source" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rmlint replay"
+summary = "rmlint.replay"
+examples = ["ncly rmlint replay old.json photos report.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "saved-input", required = true, summary = "rmlint.saved_input" },
+  { name = "root", required = true, summary = "rmlint.root" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rmlint csv"
+summary = "rmlint.csv"
+examples = ["ncly rmlint csv photos report.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rmlint"] }
+args = [
+  { name = "source", required = true, summary = "rmlint.source" },
+  { name = "destination", required = true, summary = "rmlint.destination" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "rmlint.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "findings", "originals", "protected_originals", "paranoid"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+findings = { type = "integer", minimum = 0 }
+originals = { type = "integer", minimum = 0 }
+protected_originals = { type = "integer", minimum = 0 }
+paranoid = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
