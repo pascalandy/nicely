@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:17"
 
 [[jobs]]
 id = "smarten-punctuation"
@@ -20,8 +22,10 @@ flags = ["--smarten-punctuation"]
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:306"
 
 [[jobs]]
 id = "extra-css"
@@ -30,8 +34,10 @@ flags = ["--css"]
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:372"
 
 [[jobs]]
 id = "hyphenation"
@@ -40,8 +46,10 @@ flags = ["--hyphenate"]
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:463"
 
 [[jobs]]
 id = "replace-text"
@@ -50,8 +58,10 @@ flags = ["--replace"]
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:564"
 
 [[jobs]]
 id = "reprocess-kepub"
@@ -60,8 +70,10 @@ flags = ["--reprocess-kepub"]
 class = "command"
 wave = 1
 command = "kepubify convert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "5.1.0"
+evidence = "providers/kepubify/live.json:678"
 
 [[jobs]]
 id = "calibre-name"
