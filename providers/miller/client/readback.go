@@ -288,34 +288,41 @@ func (c Client) copyParts(ctx context.Context, call provider.Call, p plan, dir s
 		return err
 	}
 	entries, err := os.ReadDir(dir)
-	if err != nil || !oneTable(p.to) {
+	if err != nil {
 		return err
 	}
 	for _, e := range entries {
-		if err := checkColumns(filepath.Join(dir, e.Name())); err != nil {
+		if err := checkColumns(filepath.Join(dir, e.Name()), oneTable(p.to)); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func checkColumns(path string) error {
+// checkColumns refuses a file whose records have no field, and for one table a record with other names.
+func checkColumns(path string, one bool) error {
 	f, err := os.Open(path)
 	if err != nil {
 		return drift(err.Error())
 	}
 	defer func() { _ = f.Close() }()
-	next, table := readRows(f), columns{}
+	next, table, some := readRows(f), columns{}, false
 	for {
 		r, err := next()
 		if errors.Is(err, io.EOF) {
+			if !some {
+				return &Error{Code: CodeEmptyOutput}
+			}
 			return nil
 		}
 		if err != nil {
 			return drift(err.Error())
 		}
-		if err := table.fit(&r); err != nil {
-			return err
+		some = some || len(r.names) > 0
+		if one {
+			if err := table.fit(&r); err != nil {
+				return err
+			}
 		}
 	}
 }

@@ -128,12 +128,15 @@ func TestNumberedFiles(t *testing.T) {
 
 func TestCheckColumns(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "x")
-	for text, ok := range map[string]bool{`{"a":"1"}{"a":"2"}`: true, `{"a":"1"}{"b":"2"}`: false, `{"a"`: false} {
+	for text, ok := range map[string]bool{`{"a":"1"}{"a":"2"}`: true, `{"a":"1"}{"b":"2"}`: false, `{"a"`: false, `{}`: false} {
 		if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if err := checkColumns(path); (err == nil) != ok {
+		if err := checkColumns(path, true); (err == nil) != ok {
 			t.Errorf("%s: %v", text, err)
+		}
+		if err := checkColumns(path, false); (err == nil) != (ok || strings.Contains(text, `"b"`)) {
+			t.Errorf("%s as blocks: %v", text, err)
 		}
 	}
 }
