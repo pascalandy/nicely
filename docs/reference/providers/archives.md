@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `atool` | external | `atool` | `tar`, `gzip`, `bzip2`, `xz`, `lzma`, `lzop`, `7z`, `zip`, `unzip`, `unrar`, `cpio`, `cat`, `find`, `ar`, `diff` | none | Make, unpack, read, compare, and convert archives of many formats | Distilled; verified with `just distill verify` |
 | `gzip` | external | `gzip` | none | none | Compress, decompress, verify, and inspect local gzip archives | Distilled; verified with `just distill verify` |
 | `ouch` | external | `ouch` | none | none | Pack, unpack, and list local archives of many formats | Distilled; verified with `just distill verify` |
 | `sevenzip` | external | `7z` | none | none | Read, create, change, and check archives with 7-Zip, such as 7z, zip, rar, tar, and iso | Distilled; verified with `just distill verify` |
