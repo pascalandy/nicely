@@ -39,7 +39,7 @@ func setup(t *testing.T, script string) provider.Call {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
-	write(t, dir+"/sqlite3", "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 3.55.0; else echo ok; fi\n")
+	write(t, dir+"/sqlite3", "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 3.55.0; else echo ok; echo 8; fi\n")
 	write(t, dir+"/imsg", `#!/bin/sh
 if [ "$1" = --version ]; then echo 0.22.3; exit; fi
 `+script+"\n")

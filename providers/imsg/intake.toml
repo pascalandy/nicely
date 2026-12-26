@@ -15,3 +15,7 @@ read = "Synthetic database results and exits"
 [[experiments]]
 command = "sqlite3 -batch -readonly -safe -init /dev/null chat.db 'pragma integrity_check'"
 result = "SQLite 3.55.0 returned ok for the invented fixture. Check integrity separately because imsg database-check only checks schema."
+
+[[experiments]]
+command = "sqlite3 -readonly -safe -init /dev/null tail.db 'pragma integrity_check; select page_size*page_count from pragma_page_size,pragma_page_count'"
+result = "SQLite reported ok and 5120 bytes even after truncation to 5119 bytes. Compare against file size for every read."
