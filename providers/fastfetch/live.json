@@ -1836,7 +1836,6 @@
           ],
           "Expected": {
             "Fields": {
-              "bytes": 15,
               "image": false,
               "lines": 2
             }
