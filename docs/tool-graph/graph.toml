@@ -527,7 +527,8 @@ command = "sudo pacman -S potrace"
 kind = "cli"
 collections = ["image"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "inkscape"
 access = "open"
 
 [tool.inkscape.install.macos]

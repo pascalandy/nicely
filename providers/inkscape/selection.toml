@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "e482373e97ef0f989c8e05104d9f15c127961df34a54dc7199239142f00243ae"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["render", "vector", "plain", "outline", "object", "page", "bounds", "clean"]

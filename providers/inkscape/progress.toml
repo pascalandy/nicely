@@ -1,0 +1,154 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "f2d0638d0be68e23e4adf9d097f9ab0d2d793616bd31e4a9d42b6970b48d771a"
+
+[[jobs]]
+id = "render"
+source = "inkscape"
+flags = ["--export-type=png"]
+class = "command"
+wave = 1
+command = "inkscape render"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "vector"
+source = "inkscape"
+flags = ["--export-type=pdf"]
+class = "command"
+wave = 1
+command = "inkscape vector"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "plain"
+source = "inkscape"
+flags = ["--export-plain-svg"]
+class = "command"
+wave = 1
+command = "inkscape plain"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "outline"
+source = "inkscape"
+flags = ["--export-text-to-path"]
+class = "command"
+wave = 1
+command = "inkscape outline"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "object"
+source = "inkscape"
+flags = ["--export-id", "--export-id-only"]
+class = "command"
+wave = 1
+command = "inkscape object"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "page"
+source = "inkscape"
+flags = ["--pages"]
+class = "command"
+wave = 1
+command = "inkscape page"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "bounds"
+source = "inkscape"
+flags = ["--query-all"]
+class = "command"
+wave = 1
+command = "inkscape bounds"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "clean"
+source = "inkscape"
+flags = ["--vacuum-defs"]
+class = "command"
+wave = 1
+command = "inkscape clean"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "with-gui"
+source = "inkscape"
+flags = ["--with-gui"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "shell"
+source = "inkscape"
+flags = ["--shell"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "active-window"
+source = "inkscape"
+flags = ["--active-window"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "action-list"
+source = "inkscape"
+flags = ["--action-list"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-info"
+source = "inkscape"
+flags = ["--debug-info"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "inkscape"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "inkscape"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "system-data-directory"
+source = "inkscape"
+flags = ["--system-data-directory"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "user-data-directory"
+source = "inkscape"
+flags = ["--user-data-directory"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-input-types"
+source = "inkscape"
+flags = ["--list-input-types"]
+status = "out-of-scope"
+reason = "tool-upkeep"
