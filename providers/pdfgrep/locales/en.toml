@@ -218,7 +218,7 @@ other = "Give the flag a value, or leave it out."
 
 ["pdfgrep.hint.special"]
 description = "Hint for a pipe, a socket, or a device in a folder"
-other = "Leave it out with --exclude, or search another folder. Opening it could block the search or stop another program."
+other = "Give --exclude its exact name, or search another folder. Opening it could block the search or stop another program."
 
 ["pdfgrep.hint.pattern"]
 description = "Hint for an empty pattern"

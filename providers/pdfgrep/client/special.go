@@ -4,6 +4,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -34,35 +35,16 @@ func (r Request) special(folder string) string {
 	return ""
 }
 
-// skips reports a name that pdfgrep surely leaves out. A glob with a bracket or a backslash is never sure.
+// skips reports a name that pdfgrep surely leaves out. It reads no pattern, because pdfgrep reads some in its own way.
+// So only the exact name in --exclude is sure, and any pattern in --include can take the file.
 func (r Request) skips(name string) bool {
-	if !utf8.ValidString(name) {
-		return false
-	}
-	for _, glob := range r.Exclude {
-		if fits, sure := match(glob, name); fits && sure {
-			return true
-		}
+	exact := func(glob string) bool { return utf8.ValidString(glob) && !strings.ContainsAny(glob, `*?[\`) }
+	if exact(name) && slices.Contains(r.Exclude, name) {
+		return true
 	}
 	if len(r.Include) == 0 {
+		// Without --include, pdfgrep takes "*.pdf" in any case. That leaves out a name with a dot at the start.
 		return strings.HasPrefix(name, ".") || !strings.EqualFold(filepath.Ext(name), ".pdf")
 	}
-	for _, glob := range r.Include {
-		if fits, sure := match(glob, name); fits || !sure {
-			return false
-		}
-	}
-	return true
-}
-
-// match reads "*" and "?" as pdfgrep does. Only a dot in the glob takes a dot at the start of a name.
-func match(glob, name string) (fits, sure bool) {
-	if strings.ContainsAny(glob, `[\`) || !utf8.ValidString(glob) {
-		return false, false
-	}
-	if strings.HasPrefix(name, ".") && !strings.HasPrefix(glob, ".") {
-		return false, true
-	}
-	fits, err := filepath.Match(glob, name)
-	return fits, err == nil
+	return !slices.ContainsFunc(r.Include, func(glob string) bool { return glob == name || !exact(glob) })
 }
