@@ -17,7 +17,7 @@ import (
 
 func TestFreshEvents(t *testing.T) {
 	const child = "TestDistill/read"
-	obs := observation{"pages", "count", Outcome{Fields: map[string]any{"pages": float64(2)}}, hash([]byte("answer"))}
+	obs := observation{"pages", "count", Outcome{Fields: map[string]any{"pages": float64(2)}, Files: map[string]File{"report (cached).pdf": {Exists: true}}}, hash([]byte("answer"))}
 	raw, err := json.Marshal(obs)
 	must(t, err)
 	events := []event{{Action: "start"}, {Action: "run", Test: "TestDistill"}, {Action: "run", Test: child}, {Action: "output", Test: child, Output: "DISTILL_OBSERVATION " + string(raw)}, {Action: "pass", Test: child}, {Action: "pass", Test: "TestDistill"}, {Action: "pass"}}

@@ -16,7 +16,8 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 `Program` is the absolute path of the upstream program.
 `Programs` maps each second program of the [inventory](distillation-records.md#inventory) to its absolute path.
 `Fixtures` holds small input files by name, with their bytes in base64.
-A name can start with one dot, such as `.ignore`. It can be in folders, such as `notes/a.md`.
+A name can start with one dot or one underscore, such as `.ignore`. It can be in folders, such as `notes/a.md`.
+It can hold spaces and parentheses, such as `Alien (1979).mkv`, but no space at either end, no accent and no control character.
 A name that ends with a slash, such as `inbox/`, is an empty folder with no bytes.
 `Models` maps the name of a large input, such as `models/tiny.bin`, to its SHA-256. `ModelFiles` maps that name to the absolute path of the file.
 A model is a regular file that is not executable. Each command reads it in its folder, and cannot change it.

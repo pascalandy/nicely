@@ -69,9 +69,9 @@ func TestPlanIsOneValue(t *testing.T) {
 
 func TestFixturePaths(t *testing.T) {
 	for name, want := range map[string]bool{
-		"two.pdf": true, "a/b.pdf": true, ".data/a/b": true, "empty/": true, "a/empty/": true,
+		"two.pdf": true, "Alien (1979)/Alien (1979).mkv": true, "out/_resources/": true, "a/b.pdf": true, ".data/a/b": true, "empty/": true, "a/empty/": true,
 		"": false, "/": false, "/a": false, "a//b": false, "a//": false, "./a": false, "a/./b": false,
-		"../a": false, "a/../b": false, "a/..": false, "a/../": false, "..": false, "../": false, "a/-b": false, "a\\b": false, "a\n/b": false,
+		"../a": false, "a/../b": false, "a/..": false, "a/../": false, "..": false, "../": false, "a/-b": false, "a/ b": false, "a /b": false, "a (1)/../b": false, "a\\b": false, "a\n/b": false,
 	} {
 		if err := checkFixtures(map[string][]byte{name: nil}); (err == nil) != want {
 			t.Errorf("%q: %v", name, err)
@@ -95,7 +95,10 @@ func TestFixturePaths(t *testing.T) {
 
 func TestFixtureName(t *testing.T) {
 	for name, want := range map[string]bool{
-		"two.pdf": true, "a-b_c.1": true, ".ignore": true, ".hidden.txt": true,
+		"two.pdf": true, "a b.txt": true, "Alien (1979)": true, "a  b": true, "_resources": true, "_a (1)": true, "a_": true, "a.": true,
+		" a": false, "a ": false, " ": false, "_": false, "__a": false, "_.a": false, "._a": false, "_-a": false, "_ a": false, "(a)": false, "- a": false,
+		"a\tb": false, "a\x00b": false, "a\rb": false, "a\x7fb": false, "a\\b": false, "a (1)/b": false, "a\u00a0b": false, "\u00e9": false, "a:b": false, "a*": false,
+		"a-b_c.1": true, ".ignore": true, ".hidden.txt": true,
 		"": false, ".": false, "..": false, "..a": false, ".-a": false, "-a": false,
 		"a/b": false, "./a": false, "../a": false, ".a/b": false, "a\n": false,
 	} {

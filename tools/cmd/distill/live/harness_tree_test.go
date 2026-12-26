@@ -30,6 +30,8 @@ case "$3" in
   void-gone.pdf) printf x > void-gone.pdf; rmdir void ;;
   void/in.pdf) printf x > void/in.pdf ;;
   pipe.pdf) mkfifo pipe.pdf ;;
+  "Alien (1979)/a b.pdf") mkdir "Alien (1979)" _resources; printf x > "Alien (1979)/a b.pdf" ;;
+  "Alien (1979)/a c.pdf") mkdir "Alien (1979)"; printf x > "Alien (1979)/a c.pdf"; printf x > "Alien (1979)/a d.pdf" ;;
 esac
 echo '{"ok":true,"contract_version":1,"count":1}'
 `
@@ -65,6 +67,8 @@ func TestHarnessTree(t *testing.T) {
 		{id: "folder-gone", output: "void-gone.pdf", expected: Outcome{Files: file("void-gone.pdf", File{Exists: true})}, refusal: "fixture changed"},
 		{id: "filled-folder", output: "void/in.pdf", expected: Outcome{Files: file("void/in.pdf", File{Exists: true})}, observed: file("void/in.pdf", File{Exists: true})},
 		{id: "filled-undeclared", output: "void/in.pdf", expected: Outcome{Files: file("void/", File{Exists: true})}, refusal: "undeclared entry"},
+		{id: "spaces", output: "Alien (1979)/a b.pdf", expected: Outcome{Files: map[string]File{"Alien (1979)/a b.pdf": {Exists: true}, "_resources/": {Exists: true}}}, observed: map[string]File{"Alien (1979)/a b.pdf": {Exists: true}, "_resources/": {Exists: true}}},
+		{id: "spaces-stray", output: "Alien (1979)/a c.pdf", expected: Outcome{Files: file("Alien (1979)/a c.pdf", File{Exists: true})}, refusal: "undeclared entry"},
 		{id: "pipe", output: "pipe.pdf", expected: Outcome{Files: file("pipe.pdf", File{Exists: true})}, refusal: "undeclared entry"},
 	}
 	for _, test := range tests {

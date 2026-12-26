@@ -42,7 +42,8 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 		if err := json.Unmarshal(scanner.Bytes(), &e); err != nil {
 			return nil, fmt.Errorf("invalid go test event")
 		}
-		if strings.Contains(e.Output, "(cached)") {
+		// Go writes this mark on the line of the package. A file of a test can have it in its name.
+		if e.Test == "" && strings.Contains(e.Output, "(cached)") {
 			return nil, fmt.Errorf("cached test events cannot prove execution")
 		}
 		switch e.Action {

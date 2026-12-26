@@ -102,7 +102,8 @@ var (
 	// One dot, underscore or hyphen can join two parts, as in todo.sh. So the name is never a path or a hidden file.
 	programName = regexp.MustCompile("^[a-z0-9]+([._-][a-z0-9]+)*$")
 	digest      = regexp.MustCompile("^[0-9a-f]{64}$")
-	fixtureName = regexp.MustCompile("^[.]?[A-Za-z0-9][A-Za-z0-9._-]*$")
+	// fixtureName is one part of a path. One dot or underscore can come first. Spaces and parentheses can only be inside or, for a parenthesis, last.
+	fixtureName = regexp.MustCompile("^[._]?[A-Za-z0-9]([A-Za-z0-9._ ()-]*[A-Za-z0-9._()-])?$")
 )
 
 func validate(w *workspace.Workspace, b Binding, p Plan) error {
