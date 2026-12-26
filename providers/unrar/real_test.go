@@ -51,3 +51,24 @@ func TestRealSettings(t *testing.T) {
 		t.Errorf("%v", got)
 	}
 }
+
+// TestRealNames covers the file names that the live plan cannot hold.
+func TestRealNames(t *testing.T) {
+	fixtures := useReal(t)
+	for name, tc := range map[string]struct {
+		set  flags
+		want map[string]string
+	}{
+		"versions.rar": {flags{"versions": "true"}, map[string]string{"a.txt": "now..\n", "a.txt;1": "v1\n", "a.txt;2": "v2.\n"}},
+		"dup.rar":      {nil, map[string]string{"a.txt": "one\n", "a(1).txt": "two2\n"}},
+		"flat.rar":     {flags{"flat": "true"}, map[string]string{"a.txt": "one\n", "a(1).txt": "two2\n"}},
+	} {
+		dir := t.TempDir()
+		done(t, call(t, "extract", tc.set, put(t, filepath.Join(dir, name), string(fixtures[name])), filepath.Join(dir, "o")))
+		for file, want := range tc.want {
+			if got := read(t, filepath.Join(dir, "o", file)); got != want {
+				t.Errorf("%s: %s holds %q", name, file, got)
+			}
+		}
+	}
+}

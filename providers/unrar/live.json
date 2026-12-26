@@ -481,6 +481,7 @@
       "versions.rar",
       "out",
       "--versions",
+      "--dry-run",
       "--json"
      ],
      "Expected": {
@@ -490,17 +491,8 @@
        "total_bytes": 13
       },
       "Files": {
-       "out/a.txt": {
-        "Exists": true,
-        "Prefix": "6e6f772e2e0a"
-       },
-       "out/a.txt;1": {
-        "Exists": true,
-        "Prefix": "76310a"
-       },
-       "out/a.txt;2": {
-        "Exists": true,
-        "Prefix": "76322e0a"
+       "out": {
+        "Exists": false
        }
       }
      }
@@ -523,9 +515,6 @@
        "out/a.txt": {
         "Exists": true,
         "Prefix": "6e6f772e2e0a"
-       },
-       "out/a.txt;1": {
-        "Exists": false
        }
       }
      }
@@ -537,6 +526,7 @@
       "extract",
       "dup.rar",
       "out",
+      "--dry-run",
       "--json"
      ],
      "Expected": {
@@ -546,13 +536,8 @@
        "total_bytes": 9
       },
       "Files": {
-       "out/a.txt": {
-        "Exists": true,
-        "Prefix": "6f6e650a"
-       },
-       "out/a(1).txt": {
-        "Exists": true,
-        "Prefix": "74776f320a"
+       "out": {
+        "Exists": false
        }
       }
      }
@@ -1064,21 +1049,18 @@
       "flat.rar",
       "out",
       "--flat",
+      "--dry-run",
       "--json"
      ],
      "Expected": {
       "Exit": 0,
       "Fields": {
-       "files": 2
+       "files": 2,
+       "total_bytes": 9
       },
       "Files": {
-       "out/a.txt": {
-        "Exists": true,
-        "Prefix": "6f6e650a"
-       },
-       "out/a(1).txt": {
-        "Exists": true,
-        "Prefix": "74776f320a"
+       "out": {
+        "Exists": false
        }
       }
      }
