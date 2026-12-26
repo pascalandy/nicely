@@ -78,3 +78,9 @@ error: unknown extension block encountered, exit 1
 $ gifski -q --width 1 -o z.gif small.y4m
 error: invalid parameters
 exit 1
+$ gifski -q -o z.gif version.gif, a GIF80a
+error: malformed GIF header
+exit 1
+$ gifski -q -o z.gif screen.gif, with a frame wider than the screen
+assertion failed: left + width <= self.width()
+exit -6

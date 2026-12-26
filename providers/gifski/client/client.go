@@ -90,7 +90,7 @@ func (c Client) read(ctx context.Context, call provider.Call, r Request, p *plan
 	case isY4M(r.Inputs[0]):
 		p.source.width, p.source.height, err = r.checkY4M()
 	case isGIF(r.Inputs[0]):
-		p.source.width, p.source.height, err = r.gifSize()
+		p.source.width, p.source.height, err = r.checkGIF()
 	default:
 		p.source, err = c.inspect(ctx, call, r.Inputs[0])
 	}
@@ -108,8 +108,6 @@ func (c Client) read(ctx context.Context, call provider.Call, r Request, p *plan
 
 // Write makes one GIF. A dry run makes and checks the same GIF in a private temporary folder.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
-	// The state of the output before the work shows a later change by another program.
-	was, _ := os.Lstat(r.Output)
 	if _, problem := wrap.Check(ctx, call, c.program(nil)); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
@@ -127,14 +125,24 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if p.settings, err = r.settings(); err != nil {
 		return Result{}, err
 	}
-	if err := c.read(ctx, call, r, &p); err != nil {
-		return Result{}, err
-	}
 	if occupied != nil {
+		// A damaged input comes before the question about the output.
+		if err := c.read(ctx, call, r, &p); err != nil {
+			return Result{}, err
+		}
 		return Result{}, occupied
 	}
-	res := Result{Replaces: was != nil}
-	produce := func(stage string) error { return c.run(ctx, call, r, p, stage) }
+	var res Result
+	if _, err := os.Lstat(r.Output); err == nil {
+		res.Replaces = true
+	}
+	// The inspection can take long, so it runs inside the publication, which sees a late change of the output.
+	produce := func(stage string) error {
+		if err := c.read(ctx, call, r, &p); err != nil {
+			return err
+		}
+		return c.run(ctx, call, r, p, stage)
+	}
 	verify := func(file io.Reader) error {
 		var err error
 		if res.Facts, err = readGIF(file, p.color); err != nil {
@@ -146,22 +154,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		res.Bytes, err = rehearse(produce, verify)
 		return res, err
 	}
-	res.Bytes, err = r.output().Publish(produce, func(file io.Reader) error {
-		if err := verify(file); err != nil || !r.Force || unchanged(was, r.Output) {
-			return err
-		}
-		return platform.ErrOutputChanged
-	})
+	res.Bytes, err = r.output().Publish(produce, verify)
 	return res, mapOutput(r.Output, err)
-}
-
-// unchanged reports whether the output is still what stood there before the work. was is nil for no file.
-func unchanged(was os.FileInfo, path string) bool {
-	now, err := os.Lstat(path)
-	if was == nil || err != nil {
-		return was == nil && err != nil
-	}
-	return os.SameFile(was, now) && was.Mode() == now.Mode() && was.Size() == now.Size() && was.ModTime().Equal(now.ModTime())
 }
 
 func rehearse(produce func(string) error, verify func(io.Reader) error) (int64, error) {
