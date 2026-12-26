@@ -3,6 +3,8 @@ package client
 import (
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -141,9 +143,10 @@ func (s *session) judge(err error, verb string, inputs []string) error {
 			return &DatasetError{reason.Detail}
 		}
 	}
-	if e.Detail == "" || e.Exit == 0 {
+	if e.Detail == "" {
 		return err
 	}
+	// gdal can also refuse a condition with the exit 0.
 	return &RefusedError{e.Detail}
 }
 
@@ -153,7 +156,10 @@ func (s *session) probe(verb, path string) error {
 	case strings.HasPrefix(verb, "vsi "), verb == "driver rpftoc create":
 		// These commands take any file.
 	case strings.HasPrefix(verb, "mdim "):
-		_, err = s.gdal("mdim", "info", "--input="+local(path))
+		// mdim info reads no value, so a copy does.
+		private := filepath.Join(s.dir, "probe.zarr")
+		_ = os.RemoveAll(private)
+		_, err = s.gdal("mdim", "convert", "--input="+local(path), "--output="+private)
 	default:
 		_, err = s.gdal("dataset", "check", "--input="+local(path))
 	}

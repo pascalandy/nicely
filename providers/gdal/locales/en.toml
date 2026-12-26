@@ -1582,7 +1582,7 @@ other = "GDAL says: {{.Text}}"
 
 ["gdal.error.package"]
 description = "Message of an error (package)"
-other = "This GDAL lacks a part that comes with the package {{.Package}}"
+other = "This GDAL lacks a part that comes with {{.Package}}"
 
 ["gdal.hint.package"]
 description = "What to do about an error (package)"

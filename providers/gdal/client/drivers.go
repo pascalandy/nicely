@@ -74,8 +74,8 @@ func validateGPKG(s *session, r Request, _ []string) (Facts, error) {
 
 // optional checks that gdal has a command. Without the library of its driver, gdal shows the help of the group above it.
 func (s *session) optional(packages string, words ...string) error {
-	raw, err := s.gdal(append(append([]string{"driver"}, words...), "--help")...)
-	if err == nil && !strings.Contains(string(raw), "gdal driver "+strings.Join(words, " ")+" ") {
+	ended, err := s.exec(s.program(append(append([]string{"driver"}, words...), "--help")))
+	if err == nil && !strings.Contains(string(ended.Stdout), "gdal driver "+strings.Join(words, " ")+" ") {
 		return &PackageError{packages}
 	}
 	return err

@@ -118,6 +118,8 @@ func TestOptionalParts(t *testing.T) {
 	missing := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
 	const module = `[ "$3" = validate ] && echo "ERROR 1: Traceback" >&2 && echo "ModuleNotFoundError: No module named 'osgeo_utils'" >&2 && exit 1`
 	const help = `case "$*" in *list-layers*--help) echo 'Usage: gdal driver pdf list-layers [OPTIONS] <INPUT>'; exit 0;; *create-metadata*--help) echo 'Usage: gdal driver parquet create-metadata-file [OPTIONS] <INPUT>'; exit 0;; esac; `
+	// gdal knows neither the group nor the command without the plugin, and still ends with 0.
+	const absent = `case "$*" in *--help) echo "ERROR 1: driver: Unknown command" >&2; echo "Usage: gdal driver <SUBCOMMAND> [OPTIONS]"; exit 0;; esac`
 	for name, tc := range map[string]struct {
 		verb, args, extra string
 		want              contract.Verdict
@@ -126,8 +128,8 @@ func TestOptionalParts(t *testing.T) {
 	}{
 		"cog module":   {"driver cog validate", "map.tif", module, missing, "", nil},
 		"gpkg module":  {"driver gpkg validate", "map.gpkg", module, missing, "", nil},
-		"pdf plugin":   {"driver pdf list-layers", "map.tif", "", missing, "", nil},
-		"parquet":      {"driver parquet create-metadata-file", "_metadata map.tif", "", missing, "", nil},
+		"pdf plugin":   {"driver pdf list-layers", "map.tif", absent, missing, "", nil},
+		"parquet":      {"driver parquet create-metadata-file", "_metadata map.tif", absent, missing, "", nil},
 		"cog valid":    {"driver cog validate", "map.tif", `[ "$3" = validate ] && echo "x is a valid cloud optimized GeoTIFF" && exit 0`, contract.Verdict{}, "valid", true},
 		"cog problem":  {"driver cog validate", "map.tif", `[ "$3" = validate ] && printf 'The following warnings were found:\n - w\n\nx is NOT a valid cloud optimized GeoTIFF.\nThe following errors were found:\n - a\n - b\n' && exit 1`, contract.Verdict{}, "problem_count", 2},
 		"cog cut":      {"driver cog validate", "bad.tif", `[ "$3" = validate ] && echo "x is a valid cloud optimized GeoTIFF" && exit 0`, usage(client.CodeDatasetInvalid), "", nil},

@@ -76,7 +76,7 @@ var reads = map[string]func(*session, Request, []string) (Facts, error){
 		return s.raster(local(r.Args[0]), true, args...)
 	},
 	"vector info": func(s *session, r Request, args []string) (Facts, error) {
-		return s.vector(local(r.Args[0]), r.on("features") || r.Flags["limit"] != "", args...)
+		return s.vector(local(r.Args[0]), r.on("features") || r.Flags["limit"] != "" || r.Flags["fid"] != "", args...)
 	},
 	"raster compare":    compare,
 	"raster pixel-info": pixel,
@@ -137,6 +137,10 @@ var reads = map[string]func(*session, Request, []string) (Facts, error){
 		raw, err := s.gdal("vsi", "sozip", "validate", "--input="+local(r.Args[0]))
 		if err != nil {
 			return nil, err
+		}
+		// gdal checks the structure only, so the client reads each member against its CRC.
+		if _, err := contents(r.Args[0]); err != nil {
+			return nil, &DatasetError{"the archive has a damaged member: " + err.Error()}
 		}
 		text := string(raw)
 		switch {

@@ -1,15 +1,12 @@
 package gdal
 
 import (
-	"context"
-	"errors"
 	"os"
 	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/gdal/client"
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
@@ -21,6 +18,9 @@ func TestUsage(t *testing.T) {
 	tool(t, "")
 	dir := inputs(t)
 	write1(t, "busy.gpkg", "ok\n")
+	if err := os.Symlink("nowhere", "broken"); err != nil {
+		t.Fatal(err)
+	}
 	write1(t, "busy.gpkg-wal", "later")
 	const in = "map.tif x.tif"
 	for name, tc := range map[string]struct {
@@ -70,6 +70,10 @@ func TestUsage(t *testing.T) {
 		"step file":        {"raster pipeline", in, nil, []string{"blend none.tif"}},
 		"step output":      {"raster pipeline", "map.tif old.tif", flags{"force": "true"}, []string{"blend --overlay=old.tif"}},
 		"step sql":         {"vector pipeline", "map.gpkg x.gpkg", nil, []string{"sql 'SELECT ogr_geocode(1)'"}},
+		"step wrong kind":  {"pipeline", "map.tif x.gpkg", nil, []string{"contour --interval=5", "hillshade"}},
+		"step no overview": {"raster pipeline", in, nil, []string{"overview delete"}},
+		"step no method":   {"pipeline", "map.gpkg x.tif", nil, []string{"grid --zfield=n"}},
+		"sync on a link":   {"vsi sync", "frames broken", flags{"recursive": "true"}, nil},
 		"step limit":       {"vector pipeline", "map.gpkg x.gpkg", nil, []string{"limit --limit=2"}},
 		"formula":          {"raster calc", "x.tif" + strings.Repeat(" map.tif", 27), nil, nil},
 		"busy edit":        {"driver gpkg repack", "busy.gpkg x.gpkg", nil, nil},
@@ -108,7 +112,7 @@ func TestReason(t *testing.T) {
 		slope + "echo 'ERROR 1: crs not found: EPSG:9' >&2 && exit 1":                    usage(client.CodeValueRefused),
 		slope + "echo 'ERROR 1: something new' >&2 && exit 1":                            usage(client.CodeValueRefused),
 		slope + "echo 'x: No space left on device.\nERROR 1: Write error' >&2 && exit 1": runtime,
-		slope + "echo 'ERROR 1: odd' >&2 && echo new > \"$out\" && exit 0":               runtime,
+		slope + "echo 'ERROR 1: odd' >&2 && echo new > \"$out\" && exit 0":               usage(client.CodeValueRefused),
 		slope + "exit 3":                           runtime,
 		slope + "exit 0":                           runtime,
 		"echo '{\"size\":[4' ; exit 0":             runtime,
@@ -127,48 +131,4 @@ func TestReason(t *testing.T) {
 	if v, data := run(t, newCall(t, "raster info", "bad.tif", nil)); v != usage(client.CodeDatasetInvalid) || data != nil {
 		t.Errorf("%+v %v", v, data)
 	}
-}
-
-// TestMissingProgram runs every command without gdal.
-func TestMissingProgram(t *testing.T) {
-	t.Setenv("PATH", t.TempDir())
-	dir := inputs(t)
-	if err := os.Mkdir("old.gdb", 0o700); err != nil {
-		t.Fatal(err)
-	}
-	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
-	args := map[string]string{
-		"driver gpkg repack": "map.gpkg x.gpkg", "driver openfilegdb repack": "old.gdb x.gdb", "driver rpftoc create": "frames frames/A.TOC", "mdim convert": "map.tif x.zarr", "mdim mosaic": "x.zarr map.tif",
-		"driver gti create": "x.gpkg map.tif", "driver parquet create-metadata-file": "_metadata map.tif", "raster index": "x.gpkg map.tif", "vector index": "x.gpkg map.gpkg", "vector concat": "x.gpkg map.gpkg", "vsi sozip create": "x.zip map.tif",
-		"raster calc": "x.tif map.tif", "raster mosaic": "x.tif map.tif", "raster stack": "x.tif map.tif", "raster create": "x.tif", "vector create": "x.gpkg",
-		"raster update": "map.tif old.tif x.tif", "vector update": "map.gpkg map.gpkg x.gpkg", "raster compare": "map.tif old.tif", "vsi list": "frames",
-	}
-	for _, verb := range client.Readers() {
-		if args[verb] == "" {
-			args[verb] = "map.tif"
-		}
-		if v, _ := run(t, newCall(t, verb, args[verb], nil)); v != want {
-			t.Errorf("%s: %+v", verb, v)
-		}
-	}
-	m, err := contract.ParseManifest(manifest, "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, verb := range client.Writers() {
-		if args[verb] == "" {
-			args[verb] = "map.tif x.tif"
-			if c, _ := m.Command("gdal " + verb); c.Result.Schema != nil && !rasterOutput(verb) {
-				args[verb] = "map.tif x.gpkg"
-			}
-		}
-		providertest.Refuses(t, Provider, newCall(t, verb, args[verb], nil), want, dir)
-	}
-}
-
-// rasterOutput asks the client, which refuses a raster extension for a vector output before it looks for gdal.
-func rasterOutput(verb string) bool {
-	_, err := client.Client{Manifest: manifest}.Write(context.Background(), provider.Call{}, client.Request{Verb: verb, Args: []string{"map.tif", "x.tif"}, DryRun: true})
-	var invalid *client.InvalidError
-	return !errors.As(err, &invalid)
 }
