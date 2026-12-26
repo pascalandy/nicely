@@ -10,7 +10,7 @@ read = "the version line and the usage"
 [[facts]]
 kind = "sourced"
 statement = "Operations: the input selects the job. Two or more PNG images become the frames of a GIF, and one video becomes a GIF. Help and version are upkeep."
-source = "sources/gifski-help.txt and sources/gifski-readme.md"
+source = "sources/gifski-help.txt and sources/gifski-readme.txt"
 revision = "1.34.0"
 read = "the arguments, and the sections From ffmpeg video and From PNG frames"
 
@@ -150,7 +150,7 @@ read = "the call with p.m3u8"
 [[facts]]
 kind = "sourced"
 statement = "Video support is optional when gifski is built. The Arch package has it."
-source = "sources/gifski-readme.md and sources/gifski-video.txt"
+source = "sources/gifski-readme.txt and sources/gifski-video.txt"
 revision = "1.34.0"
 read = "the section With built-in video support, and the section Video"
 

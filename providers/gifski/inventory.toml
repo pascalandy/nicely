@@ -20,7 +20,7 @@ id = "gifski-readme"
 kind = "docs"
 revision = "1.34.0"
 sha256 = "770549527dfdbcbb6b5903db83c6a29bf36040e4fd1b1e67245247df1090cb7e"
-location = "sources/gifski-readme.md"
+location = "sources/gifski-readme.txt"
 items = ["example-frames", "example-video", "example-width", "example-quality", "example-lossy-quality", "example-motion-quality", "input-stream"]
 
 [[jobs]]
