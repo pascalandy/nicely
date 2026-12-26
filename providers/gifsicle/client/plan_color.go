@@ -246,8 +246,8 @@ func remap(s *session, r Request) (task, error) {
 		clear = clear || twice && to != opaque(table[i])
 		swap[opaque(c)] = opaque(table[i])
 	}
-	// gifsicle takes the new table from a shell command. This one only prints the checked copy, so no text of the caller reaches the shell.
-	t := s.edit("--transform-colormap=cat '" + strings.ReplaceAll(copied, "'", `'\''`) + "'")
+	// gifsicle takes the new table from a shell command. This one only prints the checked copy, by full path because PATH may hold only gifsicle.
+	t := s.edit("--transform-colormap=/bin/cat '" + strings.ReplaceAll(copied, "'", `'\''`) + "'")
 	t.read = []string{path}
 	t.view.color = func(p paint) paint {
 		if to, ok := swap[p]; ok {
