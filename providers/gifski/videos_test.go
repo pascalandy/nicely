@@ -16,7 +16,7 @@ func TestRefusesVideos(t *testing.T) {
 	dir := t.TempDir()
 	at := func(name string) string { return filepath.Join(dir, name) }
 	in, out, whole := put(t, at("in.mp4"), []byte("video")), at("out.gif"), y4m("", 17)
-	gif := put(t, at("in.gif"), []byte("GIF89a\x28\x00\x1e\x00"))
+	gif := put(t, at("in.gif"), moving(t, 40, 30, 0, 5, 5))
 	usage, video := own(contract.UsageInvalid), own("GIFSKI_VIDEO_INVALID")
 	fails := func(line string) string { return save + "echo '" + line + "' >&2; exit 1\n" }
 	warns := func(line string) string { return save + "echo '" + line + "' >&2\n" }
@@ -43,6 +43,9 @@ func TestRefusesVideos(t *testing.T) {
 		"rate of a GIF":     {save, gif, flags{"fps": "5"}, usage, ""},
 		"usual rate, GIF":   {save, gif, flags{"fps": "20"}, usage, ""},
 		"GIF header":        {save, put(t, at("head.gif"), []byte("GIF89a")), nil, video, ""},
+		"GIF version":       {save, put(t, at("version.gif"), bytes.Replace(moving(t, 4, 2, 0, 5), []byte("GIF89a"), []byte("GIF80a"), 1)), nil, video, ""},
+		"GIF screen width":  {save, put(t, at("width.gif"), bytes.Replace(moving(t, 4, 2, 0, 5, 5), []byte("GIF89a\x04"), []byte("GIF89a\x03"), 1)), nil, video, ""},
+		"GIF screen height": {save, put(t, at("height.gif"), bytes.Replace(moving(t, 4, 2, 0, 5, 5), []byte("GIF89a\x04\x00\x02"), []byte("GIF89a\x04\x00\x01"), 1)), nil, video, ""},
 		"GIF code":          {fails("error: invalid code in LZW stream"), gif, nil, video, ""},
 		"GIF code size":     {fails("error: invalid minimal code size"), gif, nil, video, ""},
 		"GIF block":         {fails("error: unknown block type encountered"), gif, nil, video, ""},

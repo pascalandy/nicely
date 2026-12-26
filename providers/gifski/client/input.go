@@ -104,19 +104,55 @@ func (r Request) checkY4M() (width, height int, err error) {
 	return width, height, nil
 }
 
-// gifSize reads the size of a GIF from its header. gifski checks the rest.
-func (r Request) gifSize() (width, height int, err error) {
+// checkGIF refuses a wrong version, and a frame outside the screen, which makes gifski crash.
+// gifski reports the other damage itself.
+func (r Request) checkGIF() (width, height int, err error) {
 	path := r.Inputs[0]
 	file, err := os.Open(path)
 	if err != nil {
 		return 0, 0, err
 	}
 	defer func() { _ = file.Close() }()
-	head := make([]byte, 10)
-	if _, err := io.ReadFull(file, head); err != nil {
+	in := bufio.NewReader(file)
+	head := make([]byte, 13)
+	_, err = io.ReadFull(in, head)
+	if version := string(head[:6]); err != nil || version != "GIF87a" && version != "GIF89a" {
 		return 0, 0, &InputError{Code: CodeVideoInvalid, Path: path}
 	}
-	return int(binary.LittleEndian.Uint16(head[6:])), int(binary.LittleEndian.Uint16(head[8:])), nil
+	at := func(i int) int { return int(binary.LittleEndian.Uint16(head[i:])) }
+	width, height = at(6), at(8)
+	for err = skipColors(in, head[10]); err == nil; {
+		var kind byte
+		switch kind, err = in.ReadByte(); {
+		case err != nil:
+		case kind == 0x21:
+			_, err = in.Discard(1)
+		case kind == 0x2c:
+			if _, err = io.ReadFull(in, head[:9]); err != nil {
+				break
+			}
+			if at(0)+at(4) > width || at(2)+at(6) > height {
+				return 0, 0, &InputError{Code: CodeVideoInvalid, Path: path}
+			}
+			if err = skipColors(in, head[8]); err == nil {
+				_, err = in.Discard(1)
+			}
+		default:
+			err = errDamaged
+		}
+		if err == nil {
+			_, err = io.Copy(io.Discard, &blocks{in: in})
+		}
+	}
+	return width, height, nil
+}
+
+// skipColors passes the color table that the flags of a GIF header announce.
+func skipColors(in *bufio.Reader, flags byte) error {
+	if flags&0x80 == 0 {
+		return nil
+	}
+	return skip(in, 3*(2<<(flags&7)))
 }
 
 func scanY4M(in *bufio.Reader) (width, height int, err error) {
