@@ -135,8 +135,8 @@ func (s *session) produce(r Request, t task, res *Result) error {
 		return err
 	}
 	if len(list) > 0 {
-		if name := tooLong(t.effects, list[0].Rate, float64(list[0].Samples)/list[0].Rate); name != "" {
-			return &EffectError{name + ": the result would last longer than a day"}
+		if name := tooLong(t.effects, list[0].Rate, t.layout.rate, float64(list[0].Samples)/list[0].Rate); name != "" {
+			return &EffectError{name + tooLongText}
 		}
 	}
 	want := -1.0

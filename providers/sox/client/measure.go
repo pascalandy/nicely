@@ -167,8 +167,8 @@ func (c Client) Play(ctx context.Context, call provider.Call, r Request) (Played
 	}
 	res := Played{Warnings: []string{}}
 	for _, in := range list {
-		if name := tooLong(effects, in.Rate, in.Seconds()); name != "" {
-			return res, &EffectError{name + ": the result would last longer than a day"}
+		if name := tooLong(effects, in.Rate, 0, float64(in.Samples)/in.Rate); name != "" {
+			return res, &EffectError{name + tooLongText}
 		}
 		rep, err := s.sox(slices.Concat([]string{"-q"}, in.args(in.name), []string{"-t", driver, device}, words)...)
 		if err != nil {

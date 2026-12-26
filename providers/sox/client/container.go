@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"strings"
 )
 
 // sox reads a cut or damaged Ogg, MPEG, CAF, or W64 file without a word, so the client checks its frame structure.
@@ -67,8 +68,8 @@ func checkW64(r *bufio.Reader, size int64) state {
 		}
 		length = (length + step - 1) / step * step
 		if string(head[:4]) == "data" {
-			// A longer file can hold sound that the header does not count.
-			if at+length+step < size && declared != size {
+			// sox reads the bytes after the sound as sound, so nothing confirms its length.
+			if at+length < size {
 				return unknown
 			}
 			return whole
@@ -81,7 +82,10 @@ func checkW64(r *bufio.Reader, size int64) state {
 	return damaged
 }
 
-// aiffSamples reads the number of samples that a plain AIFF file declares. sox takes it from the size of the sound instead.
+// plainAIFC holds the types of AIFC sound where each sample has its own bytes.
+const plainAIFC = "NONE twos sowt in24 in32 fl32 FL32 fl64 FL64 alaw ALAW ulaw ULAW"
+
+// aiffSamples reads the number of samples that an AIFF file without compression declares. sox takes it from the size of the sound instead.
 func aiffSamples(path string) (int64, bool) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -91,7 +95,7 @@ func aiffSamples(path string) (int64, bool) {
 	r := bufio.NewReader(f)
 	const form, header = 12, 8
 	head := make([]byte, form)
-	if _, err := io.ReadFull(r, head); err != nil || string(head[:4]) != "FORM" || string(head[8:]) != "AIFF" {
+	if _, err := io.ReadFull(r, head); err != nil || string(head[:4]) != "FORM" || string(head[8:11]) != "AIF" {
 		return 0, false
 	}
 	for {
@@ -100,8 +104,14 @@ func aiffSamples(path string) (int64, bool) {
 		}
 		length := int64(binary.BigEndian.Uint32(head[4:]))
 		if string(head[:4]) == "COMM" {
-			_, err := io.ReadFull(r, head[:header-2])
-			return int64(binary.BigEndian.Uint32(head[2:])), err == nil
+			const kind, end = 18, 22
+			comm := make([]byte, end)
+			n, _ := io.ReadFull(r, comm)
+			plain := head[form-1] == 'F' || n == end && strings.Contains(plainAIFC, string(comm[kind:]))
+			if n < header || !plain {
+				return 0, false
+			}
+			return int64(binary.BigEndian.Uint32(comm[2:])), true
 		}
 		if _, err := io.CopyN(io.Discard, r, length+length&1); err != nil {
 			return 0, false

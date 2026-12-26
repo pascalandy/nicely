@@ -2904,6 +2904,22 @@
               }
             }
           }
+        },
+        {
+          "Job": "effect-pad",
+          "ID": "effect-pad-long",
+          "Args": [
+            "effect",
+            "low.wav",
+            "out.wav",
+            "--effect",
+            "pad 100000t",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SOX_EFFECT_INVALID"
+          }
         }
       ]
     },
@@ -3002,6 +3018,24 @@
                 "Prefix": "52494646"
               }
             }
+          }
+        },
+        {
+          "Job": "effect-rate",
+          "ID": "effect-rate-long",
+          "Args": [
+            "effect",
+            "low.wav",
+            "out.wav",
+            "--effect",
+            "rate 100",
+            "--effect",
+            "pad 100000000s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SOX_EFFECT_INVALID"
           }
         }
       ]
@@ -4240,6 +4274,23 @@
               "input_seconds": 0.122
             }
           }
+        },
+        {
+          "Job": "play",
+          "ID": "play-long",
+          "Args": [
+            "play",
+            "low.wav",
+            "--device",
+            "null",
+            "--effect",
+            "repeat 1000000000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SOX_EFFECT_INVALID"
+          }
         }
       ]
     },
@@ -5323,6 +5374,21 @@
             "out.plt",
             "--effect",
             "reverb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SOX_EFFECT_INVALID"
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-long",
+          "Args": [
+            "plot",
+            "out.plt",
+            "--effect",
+            "repeat 1000000000",
             "--json"
           ],
           "Expected": {

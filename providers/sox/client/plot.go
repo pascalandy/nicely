@@ -2,6 +2,7 @@ package client
 
 import (
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -29,6 +30,10 @@ func plot(r Request) (task, error) {
 	if t.effects, err = parseEffects([]string{r.Flags["effect"]}); err != nil {
 		return t, err
 	}
+	const silent = 0.1
+	if name := tooLong(t.effects, l.rate, 0, silent); name != "" {
+		return t, &EffectError{name + tooLongText}
+	}
 	t.make = func(s *session, _ []loaded, f *File) (map[string]any, error) {
 		effects, err := s.chain(t.effects)
 		if err != nil {
@@ -36,7 +41,7 @@ func plot(r Request) (task, error) {
 		}
 		// An effect without a plot runs on, so the silent input has an end.
 		silence := s.path(".wav")
-		if err := s.quiet(append(l.args(), "-n", silence, "trim", "0", "0.1")...); err != nil {
+		if err := s.quiet(append(l.args(), "-n", silence, "trim", "0", strconv.FormatFloat(silent, 'f', -1, 64))...); err != nil {
 			return nil, err
 		}
 		const limit, plotted = 16_000_000, 2
