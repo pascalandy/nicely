@@ -1,0 +1,5739 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gdal"
+executable = "gdal"
+public_name = "gdal"
+version = "3.13.4"
+
+[[sources]]
+id = "gdal-help"
+kind = "help"
+revision = "3.13.4"
+location = "sources/gdal-help.txt"
+sha256 = "a9d5bd252547a047959ef8739b3e67c901f13a363dc2ea9d1d71506faeb61808"
+items = [
+  "drivers",
+  "convert",
+  "info",
+  "gdal-filename",
+  "gdal-read",
+  "help",
+  "json-usage",
+  "version",
+]
+
+[[sources]]
+id = "gdal-usage"
+kind = "help"
+revision = "3.13.4"
+location = "sources/gdal-usage.txt"
+sha256 = "3fa3ff10343d782ea7b587b813b2552492289f35312a4ab2131ff6e2bff20075"
+items = [
+  "dataset-check",
+  "dataset-identify",
+  "dataset-copy",
+  "dataset-rename",
+  "driver-gpkg-repack",
+  "driver-gti-create",
+  "driver-gti-create-output-crs",
+  "driver-gti-create-metadata",
+  "driver-openfilegdb-repack",
+  "driver-rpftoc-create",
+  "driver-rpftoc-create-scale",
+  "mdim-info",
+  "mdim-info-array",
+  "mdim-convert",
+  "mdim-convert-array",
+  "mdim-convert-subset",
+  "mdim-convert-scale-axes",
+  "mdim-mosaic",
+  "pipeline",
+  "pipeline-step",
+  "raster-as-features",
+  "raster-as-features-band",
+  "raster-as-features-geometry-type",
+  "raster-as-features-skip-nodata",
+  "raster-as-features-include-xy",
+  "raster-as-features-include-row-col",
+  "raster-aspect",
+  "raster-aspect-band",
+  "raster-aspect-convention",
+  "raster-aspect-gradient-alg",
+  "raster-aspect-zero-for-flat",
+  "raster-aspect-no-edges",
+  "raster-blend",
+  "raster-blend-overlay",
+  "raster-blend-operator",
+  "raster-blend-opacity",
+  "raster-calc",
+  "raster-calc-calc",
+  "raster-calc-nodata",
+  "raster-calc-propagate-nodata",
+  "raster-calc-output-data-type",
+  "raster-calc-flatten",
+  "raster-clean-collar",
+  "raster-clean-collar-color",
+  "raster-clean-collar-color-threshold",
+  "raster-clean-collar-pixel-distance",
+  "raster-clean-collar-add-alpha",
+  "raster-clean-collar-add-mask",
+  "raster-clip",
+  "raster-clip-window",
+  "raster-clip-bbox",
+  "raster-clip-bbox-crs",
+  "raster-clip-like",
+  "raster-clip-add-alpha",
+  "raster-clip-allow-bbox-outside-source",
+  "raster-color-map",
+  "raster-color-map-color-map",
+  "raster-color-map-band",
+  "raster-color-map-add-alpha",
+  "raster-color-map-color-selection",
+  "raster-compare",
+  "raster-compare-skip-binary",
+  "raster-compare-skip-crs",
+  "raster-compare-skip-geotransform",
+  "raster-compare-skip-metadata",
+  "raster-compare-skip-overview",
+  "raster-contour",
+  "raster-contour-interval",
+  "raster-contour-levels",
+  "raster-contour-band",
+  "raster-contour-elevation-name",
+  "raster-contour-min-name",
+  "raster-contour-max-name",
+  "raster-contour-with-height",
+  "raster-contour-offset",
+  "raster-contour-exp-base",
+  "raster-contour-input-nodata",
+  "raster-contour-polygonize",
+  "raster-convert",
+  "raster-convert-creation-option",
+  "raster-create",
+  "raster-create-size",
+  "raster-create-band-count",
+  "raster-create-output-data-type",
+  "raster-create-nodata",
+  "raster-create-burn",
+  "raster-create-crs",
+  "raster-create-bbox",
+  "raster-create-metadata",
+  "raster-create-like",
+  "raster-edit",
+  "raster-edit-crs",
+  "raster-edit-bbox",
+  "raster-edit-nodata",
+  "raster-edit-metadata",
+  "raster-edit-scale",
+  "raster-edit-offset",
+  "raster-edit-gcp",
+  "raster-edit-unset-metadata",
+  "raster-edit-color-interpretation",
+  "raster-fill-nodata",
+  "raster-fill-nodata-max-distance",
+  "raster-fill-nodata-smoothing-iterations",
+  "raster-fill-nodata-strategy",
+  "raster-fill-nodata-mask",
+  "raster-footprint",
+  "raster-footprint-coordinate-system",
+  "raster-footprint-output-crs",
+  "raster-footprint-convex-hull",
+  "raster-footprint-split-multipolygons",
+  "raster-footprint-densify-distance",
+  "raster-footprint-simplify-tolerance",
+  "raster-footprint-min-ring-area",
+  "raster-footprint-max-points",
+  "raster-footprint-no-location-field",
+  "raster-hillshade",
+  "raster-hillshade-band",
+  "raster-hillshade-azimuth",
+  "raster-hillshade-altitude",
+  "raster-hillshade-zfactor",
+  "raster-hillshade-xscale",
+  "raster-hillshade-yscale",
+  "raster-hillshade-gradient-alg",
+  "raster-hillshade-variant",
+  "raster-hillshade-no-edges",
+  "raster-index",
+  "raster-index-output-crs",
+  "raster-index-source-crs-field-name",
+  "raster-info",
+  "raster-mosaic",
+  "raster-mosaic-band",
+  "raster-mosaic-resolution",
+  "raster-mosaic-bbox",
+  "raster-mosaic-target-aligned-pixels",
+  "raster-mosaic-input-nodata",
+  "raster-mosaic-output-nodata",
+  "raster-mosaic-add-alpha",
+  "raster-mosaic-pixel-function",
+  "raster-neighbors",
+  "raster-neighbors-kernel",
+  "raster-neighbors-band",
+  "raster-neighbors-method",
+  "raster-neighbors-size",
+  "raster-neighbors-output-data-type",
+  "raster-neighbors-nodata",
+  "raster-nodata-to-alpha",
+  "raster-nodata-to-alpha-nodata",
+  "raster-overview-add",
+  "raster-overview-add-levels",
+  "raster-overview-add-resampling",
+  "raster-overview-add-min-size",
+  "raster-overview-delete",
+  "raster-overview-refresh",
+  "raster-overview-refresh-resampling",
+  "raster-pansharpen",
+  "raster-pansharpen-spectral",
+  "raster-pansharpen-resampling",
+  "raster-pansharpen-weights",
+  "raster-pansharpen-nodata",
+  "raster-pipeline",
+  "raster-pipeline-step",
+  "raster-pixel-info",
+  "raster-pixel-info-position",
+  "raster-pixel-info-position-crs",
+  "raster-pixel-info-band",
+  "raster-pixel-info-resampling",
+  "raster-pixel-info-overview",
+  "raster-polygonize",
+  "raster-polygonize-band",
+  "raster-polygonize-connect-diagonal-pixels",
+  "raster-proximity",
+  "raster-proximity-target-values",
+  "raster-proximity-band",
+  "raster-proximity-distance-units",
+  "raster-proximity-max-distance",
+  "raster-proximity-fixed-value",
+  "raster-proximity-nodata",
+  "raster-proximity-output-data-type",
+  "raster-reclassify",
+  "raster-reclassify-mapping",
+  "raster-reclassify-output-data-type",
+  "raster-reproject",
+  "raster-reproject-output-crs",
+  "raster-reproject-input-crs",
+  "raster-reproject-resampling",
+  "raster-reproject-resolution",
+  "raster-reproject-size",
+  "raster-reproject-bbox",
+  "raster-reproject-bbox-crs",
+  "raster-reproject-target-aligned-pixels",
+  "raster-reproject-input-nodata",
+  "raster-reproject-output-nodata",
+  "raster-reproject-add-alpha",
+  "raster-reproject-like",
+  "raster-resize",
+  "raster-resize-size",
+  "raster-resize-resolution",
+  "raster-resize-resampling",
+  "raster-rgb-to-palette",
+  "raster-rgb-to-palette-color-count",
+  "raster-rgb-to-palette-color-map",
+  "raster-rgb-to-palette-no-dither",
+  "raster-roughness",
+  "raster-roughness-band",
+  "raster-roughness-no-edges",
+  "raster-scale",
+  "raster-scale-output-data-type",
+  "raster-scale-band",
+  "raster-scale-input-min",
+  "raster-scale-input-max",
+  "raster-scale-output-min",
+  "raster-scale-output-max",
+  "raster-scale-exponent",
+  "raster-scale-no-clip",
+  "raster-select",
+  "raster-select-band",
+  "raster-select-exclude",
+  "raster-set-type",
+  "raster-set-type-output-data-type",
+  "raster-sieve",
+  "raster-sieve-size-threshold",
+  "raster-sieve-band",
+  "raster-sieve-connect-diagonal-pixels",
+  "raster-sieve-mask",
+  "raster-slope",
+  "raster-slope-band",
+  "raster-slope-unit",
+  "raster-slope-xscale",
+  "raster-slope-yscale",
+  "raster-slope-gradient-alg",
+  "raster-slope-no-edges",
+  "raster-stack",
+  "raster-stack-band",
+  "raster-stack-resolution",
+  "raster-stack-bbox",
+  "raster-stack-target-aligned-pixels",
+  "raster-stack-input-nodata",
+  "raster-stack-output-nodata",
+  "raster-tile",
+  "raster-tile-min-zoom",
+  "raster-tile-max-zoom",
+  "raster-tile-tiling-scheme",
+  "raster-tile-convention",
+  "raster-tpi",
+  "raster-tpi-band",
+  "raster-tpi-no-edges",
+  "raster-tri",
+  "raster-tri-band",
+  "raster-tri-algorithm",
+  "raster-tri-no-edges",
+  "raster-unscale",
+  "raster-unscale-output-data-type",
+  "raster-update",
+  "raster-update-resampling",
+  "raster-update-geometry",
+  "raster-viewshed",
+  "raster-viewshed-position",
+  "raster-viewshed-height",
+  "raster-viewshed-target-height",
+  "raster-viewshed-mode",
+  "raster-viewshed-max-distance",
+  "raster-viewshed-min-distance",
+  "raster-viewshed-start-angle",
+  "raster-viewshed-end-angle",
+  "raster-viewshed-visible-value",
+  "raster-viewshed-invisible-value",
+  "raster-viewshed-out-of-range-value",
+  "raster-zonal-stats",
+  "raster-zonal-stats-zones",
+  "raster-zonal-stats-stat",
+  "raster-zonal-stats-band",
+  "raster-zonal-stats-pixels",
+  "raster-zonal-stats-include-field",
+  "raster-zonal-stats-include-geom",
+  "vector-buffer",
+  "vector-buffer-distance",
+  "vector-buffer-endcap-style",
+  "vector-buffer-join-style",
+  "vector-buffer-mitre-limit",
+  "vector-buffer-quadrant-segments",
+  "vector-buffer-side",
+  "vector-check-coverage",
+  "vector-check-coverage-include-valid",
+  "vector-check-coverage-maximum-gap-width",
+  "vector-check-geometry",
+  "vector-check-geometry-include-valid",
+  "vector-check-geometry-include-field",
+  "vector-clean-coverage",
+  "vector-clean-coverage-maximum-gap-width",
+  "vector-clip",
+  "vector-clip-bbox",
+  "vector-clip-geometry",
+  "vector-clip-like",
+  "vector-combine",
+  "vector-combine-group-by",
+  "vector-concat",
+  "vector-concat-mode",
+  "vector-concat-source-layer-field-name",
+  "vector-concat-field-strategy",
+  "vector-concat-output-crs",
+  "vector-concave-hull",
+  "vector-concave-hull-ratio",
+  "vector-convert",
+  "vector-convex-hull",
+  "vector-create",
+  "vector-create-field",
+  "vector-create-geometry-type",
+  "vector-create-crs",
+  "vector-create-like",
+  "vector-dissolve",
+  "vector-edit",
+  "vector-edit-crs",
+  "vector-edit-metadata",
+  "vector-edit-layer-metadata",
+  "vector-explode-collections",
+  "vector-export-schema",
+  "vector-filter",
+  "vector-filter-where",
+  "vector-filter-bbox",
+  "vector-grid-invdist",
+  "vector-grid-invdistnn",
+  "vector-grid-average",
+  "vector-grid-nearest",
+  "vector-grid-linear",
+  "vector-grid-minimum",
+  "vector-grid-maximum",
+  "vector-grid-range",
+  "vector-grid-count",
+  "vector-grid-average-distance",
+  "vector-grid-average-distance-points",
+  "vector-grid-zfield",
+  "vector-grid-size",
+  "vector-grid-resolution",
+  "vector-grid-extent",
+  "vector-grid-output-data-type",
+  "vector-grid-crs",
+  "vector-grid-sql",
+  "vector-grid-bbox",
+  "vector-grid-zoffset",
+  "vector-grid-zmultiply",
+  "vector-grid-power",
+  "vector-grid-smoothing",
+  "vector-grid-radius",
+  "vector-grid-max-points",
+  "vector-grid-min-points",
+  "vector-grid-nodata",
+  "vector-index",
+  "vector-index-accept-different-schemas",
+  "vector-index-output-crs",
+  "vector-index-source-crs-field-name",
+  "vector-info",
+  "vector-info-where",
+  "vector-info-sql",
+  "vector-info-limit",
+  "vector-info-fid",
+  "vector-layer-algebra",
+  "vector-layer-algebra-operation",
+  "vector-layer-algebra-layer-file",
+  "vector-layer-algebra-no-input-field",
+  "vector-layer-algebra-no-method-field",
+  "vector-make-point",
+  "vector-make-point-x",
+  "vector-make-point-y",
+  "vector-make-point-z",
+  "vector-make-point-output-crs",
+  "vector-make-valid",
+  "vector-make-valid-method",
+  "vector-partition",
+  "vector-partition-field",
+  "vector-partition-feature-limit",
+  "vector-pipeline",
+  "vector-pipeline-step",
+  "vector-rasterize",
+  "vector-rasterize-size",
+  "vector-rasterize-burn",
+  "vector-rasterize-attribute-name",
+  "vector-rasterize-resolution",
+  "vector-rasterize-extent",
+  "vector-rasterize-where",
+  "vector-rasterize-sql",
+  "vector-rasterize-nodata",
+  "vector-rasterize-init",
+  "vector-rasterize-all-touched",
+  "vector-rasterize-invert",
+  "vector-rasterize-output-data-type",
+  "vector-rename-layer",
+  "vector-rename-layer-output-layer",
+  "vector-reproject",
+  "vector-reproject-output-crs",
+  "vector-segmentize",
+  "vector-segmentize-max-length",
+  "vector-select",
+  "vector-select-fields",
+  "vector-select-exclude",
+  "vector-set-field-type",
+  "vector-set-field-type-field-name",
+  "vector-set-field-type-field-type",
+  "vector-set-geom-type",
+  "vector-set-geom-type-multi",
+  "vector-set-geom-type-dim",
+  "vector-set-geom-type-single",
+  "vector-set-geom-type-geometry-type",
+  "vector-simplify",
+  "vector-simplify-tolerance",
+  "vector-simplify-coverage",
+  "vector-simplify-coverage-tolerance",
+  "vector-simplify-coverage-preserve-boundary",
+  "vector-sort",
+  "vector-sql",
+  "vector-sql-sql",
+  "vector-swap-xy",
+  "vector-update",
+  "vector-update-key",
+  "vector-update-mode",
+  "vsi-copy",
+  "vsi-copy-recursive",
+  "vsi-list",
+  "vsi-list-recursive",
+  "vsi-move",
+  "vsi-sync",
+  "vsi-sync-recursive",
+  "vsi-sozip-create",
+  "vsi-sozip-create-enable-sozip",
+  "vsi-sozip-create-sozip-chunk-size",
+  "vsi-sozip-list",
+  "vsi-sozip-optimize",
+  "vsi-sozip-optimize-enable-sozip",
+  "vsi-sozip-optimize-sozip-chunk-size",
+  "vsi-sozip-validate",
+  "driver-cog-validate",
+  "driver-gpkg-validate",
+  "dataset-delete",
+  "vsi-delete",
+]
+
+[[sources]]
+id = "gdal-runs"
+kind = "docs"
+revision = "3.13.4"
+location = "sources/gdal-runs.txt"
+sha256 = "5558286c7f9732200d62c9e07b742d08766aa468303cdc9d0ff817092028e068"
+items = [
+  "driver-pdf-list-layers",
+  "driver-parquet-create-metadata-file",
+]
+
+[[jobs]]
+id = "drivers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dataset-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dataset-identify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dataset-copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dataset-rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-gpkg-repack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-gti-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-openfilegdb-repack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-rpftoc-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mdim-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mdim-convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mdim-mosaic"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pipeline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-as-features"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-aspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-blend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-calc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-clean-collar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-clip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-color-map"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-contour"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-fill-nodata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-footprint"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-hillshade"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-mosaic"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-neighbors"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-nodata-to-alpha"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-overview-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-overview-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-overview-refresh"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-pansharpen"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-pipeline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-pixel-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-polygonize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-proximity"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-reclassify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-reproject"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-resize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-rgb-to-palette"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-roughness"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-scale"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-select"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-set-type"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-sieve"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-slope"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-stack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-tile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-tpi"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-tri"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-unscale"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-viewshed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raster-zonal-stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-buffer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-check-coverage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-check-geometry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-clean-coverage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-clip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-combine"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-concat"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-concave-hull"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-convex-hull"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-dissolve"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-explode-collections"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-export-schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-filter"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-invdist"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-invdistnn"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-average"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-nearest"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-linear"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-minimum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-maximum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-range"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-average-distance"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-grid-average-distance-points"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-layer-algebra"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-make-point"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-make-valid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-partition"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-pipeline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-rasterize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-rename-layer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-reproject"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-segmentize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-select"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-set-field-type"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-set-geom-type"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-simplify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-simplify-coverage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-sort"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-sql"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-swap-xy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector-update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-sozip-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-sozip-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-sozip-optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-sozip-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-cog-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-gpkg-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-pdf-list-layers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "driver-parquet-create-metadata-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dataset-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vsi-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "gdal-filename"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "gdal-read"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "json-usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "drivers"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["--drivers"]
+target = "result"
+job = "drivers"
+
+[[coverage]]
+id = "dataset-check"
+source_id = "gdal-usage"
+kind = "operation"
+source = "dataset check"
+flags = []
+target = "result"
+job = "dataset-check"
+
+[[coverage]]
+id = "dataset-identify"
+source_id = "gdal-usage"
+kind = "operation"
+source = "dataset identify"
+flags = []
+target = "result"
+job = "dataset-identify"
+
+[[coverage]]
+id = "dataset-copy"
+source_id = "gdal-usage"
+kind = "operation"
+source = "dataset copy"
+flags = []
+target = "result"
+job = "dataset-copy"
+
+[[coverage]]
+id = "dataset-rename"
+source_id = "gdal-usage"
+kind = "operation"
+source = "dataset rename"
+flags = []
+target = "result"
+job = "dataset-rename"
+
+[[coverage]]
+id = "driver-gpkg-repack"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver gpkg repack"
+flags = []
+target = "result"
+job = "driver-gpkg-repack"
+
+[[coverage]]
+id = "driver-gti-create"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver gti create"
+flags = []
+target = "result"
+job = "driver-gti-create"
+
+[[coverage]]
+id = "driver-gti-create-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "driver gti create"
+flags = ["--output-crs"]
+target = "parameter"
+job = "driver-gti-create"
+name = "output-crs"
+assertion = "driver-gti-create-output-crs"
+
+[[coverage]]
+id = "driver-gti-create-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "driver gti create"
+flags = ["--metadata"]
+target = "parameter"
+job = "driver-gti-create"
+name = "metadata"
+assertion = "driver-gti-create-metadata"
+
+[[coverage]]
+id = "driver-openfilegdb-repack"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver openfilegdb repack"
+flags = []
+target = "result"
+job = "driver-openfilegdb-repack"
+
+[[coverage]]
+id = "driver-rpftoc-create"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver rpftoc create"
+flags = []
+target = "result"
+job = "driver-rpftoc-create"
+
+[[coverage]]
+id = "driver-rpftoc-create-scale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "driver rpftoc create"
+flags = ["--scale"]
+target = "parameter"
+job = "driver-rpftoc-create"
+name = "scale"
+assertion = "driver-rpftoc-create-scale"
+
+[[coverage]]
+id = "mdim-info"
+source_id = "gdal-usage"
+kind = "operation"
+source = "mdim info"
+flags = []
+target = "result"
+job = "mdim-info"
+
+[[coverage]]
+id = "mdim-info-array"
+source_id = "gdal-usage"
+kind = "flag"
+source = "mdim info"
+flags = ["--array"]
+target = "parameter"
+job = "mdim-info"
+name = "array"
+assertion = "mdim-info-array"
+
+[[coverage]]
+id = "mdim-convert"
+source_id = "gdal-usage"
+kind = "operation"
+source = "mdim convert"
+flags = []
+target = "result"
+job = "mdim-convert"
+
+[[coverage]]
+id = "mdim-convert-array"
+source_id = "gdal-usage"
+kind = "flag"
+source = "mdim convert"
+flags = ["--array"]
+target = "parameter"
+job = "mdim-convert"
+name = "array"
+assertion = "mdim-convert-array"
+
+[[coverage]]
+id = "mdim-convert-subset"
+source_id = "gdal-usage"
+kind = "flag"
+source = "mdim convert"
+flags = ["--subset"]
+target = "parameter"
+job = "mdim-convert"
+name = "subset"
+assertion = "mdim-convert-subset"
+
+[[coverage]]
+id = "mdim-convert-scale-axes"
+source_id = "gdal-usage"
+kind = "flag"
+source = "mdim convert"
+flags = ["--scale-axes"]
+target = "parameter"
+job = "mdim-convert"
+name = "scale-axes"
+assertion = "mdim-convert-scale-axes"
+
+[[coverage]]
+id = "mdim-mosaic"
+source_id = "gdal-usage"
+kind = "operation"
+source = "mdim mosaic"
+flags = []
+target = "result"
+job = "mdim-mosaic"
+
+[[coverage]]
+id = "pipeline"
+source_id = "gdal-usage"
+kind = "operation"
+source = "pipeline"
+flags = []
+target = "result"
+job = "pipeline"
+
+[[coverage]]
+id = "pipeline-step"
+source_id = "gdal-usage"
+kind = "flag"
+source = "pipeline"
+flags = ["<pipeline>"]
+target = "parameter"
+job = "pipeline"
+name = "step"
+assertion = "pipeline-step"
+
+[[coverage]]
+id = "raster-as-features"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster as-features"
+flags = []
+target = "result"
+job = "raster-as-features"
+
+[[coverage]]
+id = "raster-as-features-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster as-features"
+flags = ["--band"]
+target = "parameter"
+job = "raster-as-features"
+name = "band"
+assertion = "raster-as-features-band"
+
+[[coverage]]
+id = "raster-as-features-geometry-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster as-features"
+flags = ["--geometry-type"]
+target = "parameter"
+job = "raster-as-features"
+name = "geometry-type"
+assertion = "raster-as-features-geometry-type"
+
+[[coverage]]
+id = "raster-as-features-skip-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster as-features"
+flags = ["--skip-nodata"]
+target = "parameter"
+job = "raster-as-features"
+name = "skip-nodata"
+assertion = "raster-as-features-skip-nodata"
+
+[[coverage]]
+id = "raster-as-features-include-xy"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster as-features"
+flags = ["--include-xy"]
+target = "parameter"
+job = "raster-as-features"
+name = "include-xy"
+assertion = "raster-as-features-include-xy"
+
+[[coverage]]
+id = "raster-as-features-include-row-col"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster as-features"
+flags = ["--include-row-col"]
+target = "parameter"
+job = "raster-as-features"
+name = "include-row-col"
+assertion = "raster-as-features-include-row-col"
+
+[[coverage]]
+id = "raster-aspect"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster aspect"
+flags = []
+target = "result"
+job = "raster-aspect"
+
+[[coverage]]
+id = "raster-aspect-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster aspect"
+flags = ["--band"]
+target = "parameter"
+job = "raster-aspect"
+name = "band"
+assertion = "raster-aspect-band"
+
+[[coverage]]
+id = "raster-aspect-convention"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster aspect"
+flags = ["--convention"]
+target = "parameter"
+job = "raster-aspect"
+name = "convention"
+assertion = "raster-aspect-convention"
+
+[[coverage]]
+id = "raster-aspect-gradient-alg"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster aspect"
+flags = ["--gradient-alg"]
+target = "parameter"
+job = "raster-aspect"
+name = "gradient-alg"
+assertion = "raster-aspect-gradient-alg"
+
+[[coverage]]
+id = "raster-aspect-zero-for-flat"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster aspect"
+flags = ["--zero-for-flat"]
+target = "parameter"
+job = "raster-aspect"
+name = "zero-for-flat"
+assertion = "raster-aspect-zero-for-flat"
+
+[[coverage]]
+id = "raster-aspect-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster aspect"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-aspect"
+name = "no-edges"
+assertion = "raster-aspect-no-edges"
+
+[[coverage]]
+id = "raster-blend"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster blend"
+flags = []
+target = "result"
+job = "raster-blend"
+
+[[coverage]]
+id = "raster-blend-overlay"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster blend"
+flags = ["--overlay"]
+target = "parameter"
+job = "raster-blend"
+name = "overlay"
+assertion = "raster-blend-overlay"
+
+[[coverage]]
+id = "raster-blend-operator"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster blend"
+flags = ["--operator"]
+target = "parameter"
+job = "raster-blend"
+name = "operator"
+assertion = "raster-blend-operator"
+
+[[coverage]]
+id = "raster-blend-opacity"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster blend"
+flags = ["--opacity"]
+target = "parameter"
+job = "raster-blend"
+name = "opacity"
+assertion = "raster-blend-opacity"
+
+[[coverage]]
+id = "raster-calc"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster calc"
+flags = []
+target = "result"
+job = "raster-calc"
+
+[[coverage]]
+id = "raster-calc-calc"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster calc"
+flags = ["--calc"]
+target = "parameter"
+job = "raster-calc"
+name = "calc"
+assertion = "raster-calc-calc"
+
+[[coverage]]
+id = "raster-calc-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster calc"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-calc"
+name = "nodata"
+assertion = "raster-calc-nodata"
+
+[[coverage]]
+id = "raster-calc-propagate-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster calc"
+flags = ["--propagate-nodata"]
+target = "parameter"
+job = "raster-calc"
+name = "propagate-nodata"
+assertion = "raster-calc-propagate-nodata"
+
+[[coverage]]
+id = "raster-calc-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster calc"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-calc"
+name = "output-data-type"
+assertion = "raster-calc-output-data-type"
+
+[[coverage]]
+id = "raster-calc-flatten"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster calc"
+flags = ["--flatten"]
+target = "parameter"
+job = "raster-calc"
+name = "flatten"
+assertion = "raster-calc-flatten"
+
+[[coverage]]
+id = "raster-clean-collar"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster clean-collar"
+flags = []
+target = "result"
+job = "raster-clean-collar"
+
+[[coverage]]
+id = "raster-clean-collar-color"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clean-collar"
+flags = ["--color"]
+target = "parameter"
+job = "raster-clean-collar"
+name = "color"
+assertion = "raster-clean-collar-color"
+
+[[coverage]]
+id = "raster-clean-collar-color-threshold"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clean-collar"
+flags = ["--color-threshold"]
+target = "parameter"
+job = "raster-clean-collar"
+name = "color-threshold"
+assertion = "raster-clean-collar-color-threshold"
+
+[[coverage]]
+id = "raster-clean-collar-pixel-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clean-collar"
+flags = ["--pixel-distance"]
+target = "parameter"
+job = "raster-clean-collar"
+name = "pixel-distance"
+assertion = "raster-clean-collar-pixel-distance"
+
+[[coverage]]
+id = "raster-clean-collar-add-alpha"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clean-collar"
+flags = ["--add-alpha"]
+target = "parameter"
+job = "raster-clean-collar"
+name = "add-alpha"
+assertion = "raster-clean-collar-add-alpha"
+
+[[coverage]]
+id = "raster-clean-collar-add-mask"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clean-collar"
+flags = ["--add-mask"]
+target = "parameter"
+job = "raster-clean-collar"
+name = "add-mask"
+assertion = "raster-clean-collar-add-mask"
+
+[[coverage]]
+id = "raster-clip"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster clip"
+flags = []
+target = "result"
+job = "raster-clip"
+
+[[coverage]]
+id = "raster-clip-window"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--window"]
+target = "parameter"
+job = "raster-clip"
+name = "window"
+assertion = "raster-clip-window"
+
+[[coverage]]
+id = "raster-clip-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-clip"
+name = "bbox"
+assertion = "raster-clip-bbox"
+
+[[coverage]]
+id = "raster-clip-bbox-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--bbox-crs"]
+target = "parameter"
+job = "raster-clip"
+name = "bbox-crs"
+assertion = "raster-clip-bbox-crs"
+
+[[coverage]]
+id = "raster-clip-like"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--like"]
+target = "parameter"
+job = "raster-clip"
+name = "like"
+assertion = "raster-clip-like"
+
+[[coverage]]
+id = "raster-clip-add-alpha"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--add-alpha"]
+target = "parameter"
+job = "raster-clip"
+name = "add-alpha"
+assertion = "raster-clip-add-alpha"
+
+[[coverage]]
+id = "raster-clip-allow-bbox-outside-source"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster clip"
+flags = ["--allow-bbox-outside-source"]
+target = "parameter"
+job = "raster-clip"
+name = "allow-bbox-outside-source"
+assertion = "raster-clip-allow-bbox-outside-source"
+
+[[coverage]]
+id = "raster-color-map"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster color-map"
+flags = []
+target = "result"
+job = "raster-color-map"
+
+[[coverage]]
+id = "raster-color-map-color-map"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster color-map"
+flags = ["--color-map"]
+target = "parameter"
+job = "raster-color-map"
+name = "color-map"
+assertion = "raster-color-map-color-map"
+
+[[coverage]]
+id = "raster-color-map-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster color-map"
+flags = ["--band"]
+target = "parameter"
+job = "raster-color-map"
+name = "band"
+assertion = "raster-color-map-band"
+
+[[coverage]]
+id = "raster-color-map-add-alpha"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster color-map"
+flags = ["--add-alpha"]
+target = "parameter"
+job = "raster-color-map"
+name = "add-alpha"
+assertion = "raster-color-map-add-alpha"
+
+[[coverage]]
+id = "raster-color-map-color-selection"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster color-map"
+flags = ["--color-selection"]
+target = "parameter"
+job = "raster-color-map"
+name = "color-selection"
+assertion = "raster-color-map-color-selection"
+
+[[coverage]]
+id = "raster-compare"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster compare"
+flags = []
+target = "result"
+job = "raster-compare"
+
+[[coverage]]
+id = "raster-compare-skip-binary"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster compare"
+flags = ["--skip-binary"]
+target = "parameter"
+job = "raster-compare"
+name = "skip-binary"
+assertion = "raster-compare-skip-binary"
+
+[[coverage]]
+id = "raster-compare-skip-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster compare"
+flags = ["--skip-crs"]
+target = "parameter"
+job = "raster-compare"
+name = "skip-crs"
+assertion = "raster-compare-skip-crs"
+
+[[coverage]]
+id = "raster-compare-skip-geotransform"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster compare"
+flags = ["--skip-geotransform"]
+target = "parameter"
+job = "raster-compare"
+name = "skip-geotransform"
+assertion = "raster-compare-skip-geotransform"
+
+[[coverage]]
+id = "raster-compare-skip-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster compare"
+flags = ["--skip-metadata"]
+target = "parameter"
+job = "raster-compare"
+name = "skip-metadata"
+assertion = "raster-compare-skip-metadata"
+
+[[coverage]]
+id = "raster-compare-skip-overview"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster compare"
+flags = ["--skip-overview"]
+target = "parameter"
+job = "raster-compare"
+name = "skip-overview"
+assertion = "raster-compare-skip-overview"
+
+[[coverage]]
+id = "raster-contour"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster contour"
+flags = []
+target = "result"
+job = "raster-contour"
+
+[[coverage]]
+id = "raster-contour-interval"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--interval"]
+target = "parameter"
+job = "raster-contour"
+name = "interval"
+assertion = "raster-contour-interval"
+
+[[coverage]]
+id = "raster-contour-levels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--levels"]
+target = "parameter"
+job = "raster-contour"
+name = "levels"
+assertion = "raster-contour-levels"
+
+[[coverage]]
+id = "raster-contour-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--band"]
+target = "parameter"
+job = "raster-contour"
+name = "band"
+assertion = "raster-contour-band"
+
+[[coverage]]
+id = "raster-contour-elevation-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--elevation-name"]
+target = "parameter"
+job = "raster-contour"
+name = "elevation-name"
+assertion = "raster-contour-elevation-name"
+
+[[coverage]]
+id = "raster-contour-min-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--min-name"]
+target = "parameter"
+job = "raster-contour"
+name = "min-name"
+assertion = "raster-contour-min-name"
+
+[[coverage]]
+id = "raster-contour-max-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--max-name"]
+target = "parameter"
+job = "raster-contour"
+name = "max-name"
+assertion = "raster-contour-max-name"
+
+[[coverage]]
+id = "raster-contour-with-height"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--3d"]
+target = "parameter"
+job = "raster-contour"
+name = "with-height"
+assertion = "raster-contour-with-height"
+
+[[coverage]]
+id = "raster-contour-offset"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--offset"]
+target = "parameter"
+job = "raster-contour"
+name = "offset"
+assertion = "raster-contour-offset"
+
+[[coverage]]
+id = "raster-contour-exp-base"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--exp-base"]
+target = "parameter"
+job = "raster-contour"
+name = "exp-base"
+assertion = "raster-contour-exp-base"
+
+[[coverage]]
+id = "raster-contour-input-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--input-nodata"]
+target = "parameter"
+job = "raster-contour"
+name = "input-nodata"
+assertion = "raster-contour-input-nodata"
+
+[[coverage]]
+id = "raster-contour-polygonize"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster contour"
+flags = ["--polygonize"]
+target = "parameter"
+job = "raster-contour"
+name = "polygonize"
+assertion = "raster-contour-polygonize"
+
+[[coverage]]
+id = "raster-convert"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster convert"
+flags = []
+target = "result"
+job = "raster-convert"
+
+[[coverage]]
+id = "raster-convert-creation-option"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster convert"
+flags = ["--creation-option"]
+target = "parameter"
+job = "raster-convert"
+name = "creation-option"
+assertion = "raster-convert-creation-option"
+
+[[coverage]]
+id = "raster-create"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster create"
+flags = []
+target = "result"
+job = "raster-create"
+
+[[coverage]]
+id = "raster-create-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--size"]
+target = "parameter"
+job = "raster-create"
+name = "size"
+assertion = "raster-create-size"
+
+[[coverage]]
+id = "raster-create-band-count"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--band-count"]
+target = "parameter"
+job = "raster-create"
+name = "band-count"
+assertion = "raster-create-band-count"
+
+[[coverage]]
+id = "raster-create-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-create"
+name = "output-data-type"
+assertion = "raster-create-output-data-type"
+
+[[coverage]]
+id = "raster-create-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-create"
+name = "nodata"
+assertion = "raster-create-nodata"
+
+[[coverage]]
+id = "raster-create-burn"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--burn"]
+target = "parameter"
+job = "raster-create"
+name = "burn"
+assertion = "raster-create-burn"
+
+[[coverage]]
+id = "raster-create-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--crs"]
+target = "parameter"
+job = "raster-create"
+name = "crs"
+assertion = "raster-create-crs"
+
+[[coverage]]
+id = "raster-create-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-create"
+name = "bbox"
+assertion = "raster-create-bbox"
+
+[[coverage]]
+id = "raster-create-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--metadata"]
+target = "parameter"
+job = "raster-create"
+name = "metadata"
+assertion = "raster-create-metadata"
+
+[[coverage]]
+id = "raster-create-like"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster create"
+flags = ["--like"]
+target = "parameter"
+job = "raster-create"
+name = "like"
+assertion = "raster-create-like"
+
+[[coverage]]
+id = "raster-edit"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster edit"
+flags = []
+target = "result"
+job = "raster-edit"
+
+[[coverage]]
+id = "raster-edit-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--crs"]
+target = "parameter"
+job = "raster-edit"
+name = "crs"
+assertion = "raster-edit-crs"
+
+[[coverage]]
+id = "raster-edit-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-edit"
+name = "bbox"
+assertion = "raster-edit-bbox"
+
+[[coverage]]
+id = "raster-edit-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-edit"
+name = "nodata"
+assertion = "raster-edit-nodata"
+
+[[coverage]]
+id = "raster-edit-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--metadata"]
+target = "parameter"
+job = "raster-edit"
+name = "metadata"
+assertion = "raster-edit-metadata"
+
+[[coverage]]
+id = "raster-edit-scale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--scale"]
+target = "parameter"
+job = "raster-edit"
+name = "scale"
+assertion = "raster-edit-scale"
+
+[[coverage]]
+id = "raster-edit-offset"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--offset"]
+target = "parameter"
+job = "raster-edit"
+name = "offset"
+assertion = "raster-edit-offset"
+
+[[coverage]]
+id = "raster-edit-gcp"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--gcp"]
+target = "parameter"
+job = "raster-edit"
+name = "gcp"
+assertion = "raster-edit-gcp"
+
+[[coverage]]
+id = "raster-edit-unset-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--unset-metadata"]
+target = "parameter"
+job = "raster-edit"
+name = "unset-metadata"
+assertion = "raster-edit-unset-metadata"
+
+[[coverage]]
+id = "raster-edit-color-interpretation"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster edit"
+flags = ["--color-interpretation"]
+target = "parameter"
+job = "raster-edit"
+name = "color-interpretation"
+assertion = "raster-edit-color-interpretation"
+
+[[coverage]]
+id = "raster-fill-nodata"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster fill-nodata"
+flags = []
+target = "result"
+job = "raster-fill-nodata"
+
+[[coverage]]
+id = "raster-fill-nodata-max-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster fill-nodata"
+flags = ["--max-distance"]
+target = "parameter"
+job = "raster-fill-nodata"
+name = "max-distance"
+assertion = "raster-fill-nodata-max-distance"
+
+[[coverage]]
+id = "raster-fill-nodata-smoothing-iterations"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster fill-nodata"
+flags = ["--smoothing-iterations"]
+target = "parameter"
+job = "raster-fill-nodata"
+name = "smoothing-iterations"
+assertion = "raster-fill-nodata-smoothing-iterations"
+
+[[coverage]]
+id = "raster-fill-nodata-strategy"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster fill-nodata"
+flags = ["--strategy"]
+target = "parameter"
+job = "raster-fill-nodata"
+name = "strategy"
+assertion = "raster-fill-nodata-strategy"
+
+[[coverage]]
+id = "raster-fill-nodata-mask"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster fill-nodata"
+flags = ["--mask"]
+target = "parameter"
+job = "raster-fill-nodata"
+name = "mask"
+assertion = "raster-fill-nodata-mask"
+
+[[coverage]]
+id = "raster-footprint"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster footprint"
+flags = []
+target = "result"
+job = "raster-footprint"
+
+[[coverage]]
+id = "raster-footprint-coordinate-system"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--coordinate-system"]
+target = "parameter"
+job = "raster-footprint"
+name = "coordinate-system"
+assertion = "raster-footprint-coordinate-system"
+
+[[coverage]]
+id = "raster-footprint-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--output-crs"]
+target = "parameter"
+job = "raster-footprint"
+name = "output-crs"
+assertion = "raster-footprint-output-crs"
+
+[[coverage]]
+id = "raster-footprint-convex-hull"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--convex-hull"]
+target = "parameter"
+job = "raster-footprint"
+name = "convex-hull"
+assertion = "raster-footprint-convex-hull"
+
+[[coverage]]
+id = "raster-footprint-split-multipolygons"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--split-multipolygons"]
+target = "parameter"
+job = "raster-footprint"
+name = "split-multipolygons"
+assertion = "raster-footprint-split-multipolygons"
+
+[[coverage]]
+id = "raster-footprint-densify-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--densify-distance"]
+target = "parameter"
+job = "raster-footprint"
+name = "densify-distance"
+assertion = "raster-footprint-densify-distance"
+
+[[coverage]]
+id = "raster-footprint-simplify-tolerance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--simplify-tolerance"]
+target = "parameter"
+job = "raster-footprint"
+name = "simplify-tolerance"
+assertion = "raster-footprint-simplify-tolerance"
+
+[[coverage]]
+id = "raster-footprint-min-ring-area"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--min-ring-area"]
+target = "parameter"
+job = "raster-footprint"
+name = "min-ring-area"
+assertion = "raster-footprint-min-ring-area"
+
+[[coverage]]
+id = "raster-footprint-max-points"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--max-points"]
+target = "parameter"
+job = "raster-footprint"
+name = "max-points"
+assertion = "raster-footprint-max-points"
+
+[[coverage]]
+id = "raster-footprint-no-location-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster footprint"
+flags = ["--no-location-field"]
+target = "parameter"
+job = "raster-footprint"
+name = "no-location-field"
+assertion = "raster-footprint-no-location-field"
+
+[[coverage]]
+id = "raster-hillshade"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster hillshade"
+flags = []
+target = "result"
+job = "raster-hillshade"
+
+[[coverage]]
+id = "raster-hillshade-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--band"]
+target = "parameter"
+job = "raster-hillshade"
+name = "band"
+assertion = "raster-hillshade-band"
+
+[[coverage]]
+id = "raster-hillshade-azimuth"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--azimuth"]
+target = "parameter"
+job = "raster-hillshade"
+name = "azimuth"
+assertion = "raster-hillshade-azimuth"
+
+[[coverage]]
+id = "raster-hillshade-altitude"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--altitude"]
+target = "parameter"
+job = "raster-hillshade"
+name = "altitude"
+assertion = "raster-hillshade-altitude"
+
+[[coverage]]
+id = "raster-hillshade-zfactor"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--zfactor"]
+target = "parameter"
+job = "raster-hillshade"
+name = "zfactor"
+assertion = "raster-hillshade-zfactor"
+
+[[coverage]]
+id = "raster-hillshade-xscale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--xscale"]
+target = "parameter"
+job = "raster-hillshade"
+name = "xscale"
+assertion = "raster-hillshade-xscale"
+
+[[coverage]]
+id = "raster-hillshade-yscale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--yscale"]
+target = "parameter"
+job = "raster-hillshade"
+name = "yscale"
+assertion = "raster-hillshade-yscale"
+
+[[coverage]]
+id = "raster-hillshade-gradient-alg"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--gradient-alg"]
+target = "parameter"
+job = "raster-hillshade"
+name = "gradient-alg"
+assertion = "raster-hillshade-gradient-alg"
+
+[[coverage]]
+id = "raster-hillshade-variant"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--variant"]
+target = "parameter"
+job = "raster-hillshade"
+name = "variant"
+assertion = "raster-hillshade-variant"
+
+[[coverage]]
+id = "raster-hillshade-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster hillshade"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-hillshade"
+name = "no-edges"
+assertion = "raster-hillshade-no-edges"
+
+[[coverage]]
+id = "raster-index"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster index"
+flags = []
+target = "result"
+job = "raster-index"
+
+[[coverage]]
+id = "raster-index-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster index"
+flags = ["--output-crs"]
+target = "parameter"
+job = "raster-index"
+name = "output-crs"
+assertion = "raster-index-output-crs"
+
+[[coverage]]
+id = "raster-index-source-crs-field-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster index"
+flags = ["--source-crs-field-name"]
+target = "parameter"
+job = "raster-index"
+name = "source-crs-field-name"
+assertion = "raster-index-source-crs-field-name"
+
+[[coverage]]
+id = "raster-info"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster info"
+flags = []
+target = "result"
+job = "raster-info"
+
+[[coverage]]
+id = "raster-mosaic"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster mosaic"
+flags = []
+target = "result"
+job = "raster-mosaic"
+
+[[coverage]]
+id = "raster-mosaic-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--band"]
+target = "parameter"
+job = "raster-mosaic"
+name = "band"
+assertion = "raster-mosaic-band"
+
+[[coverage]]
+id = "raster-mosaic-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--resolution"]
+target = "parameter"
+job = "raster-mosaic"
+name = "resolution"
+assertion = "raster-mosaic-resolution"
+
+[[coverage]]
+id = "raster-mosaic-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-mosaic"
+name = "bbox"
+assertion = "raster-mosaic-bbox"
+
+[[coverage]]
+id = "raster-mosaic-target-aligned-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--target-aligned-pixels"]
+target = "parameter"
+job = "raster-mosaic"
+name = "target-aligned-pixels"
+assertion = "raster-mosaic-target-aligned-pixels"
+
+[[coverage]]
+id = "raster-mosaic-input-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--input-nodata"]
+target = "parameter"
+job = "raster-mosaic"
+name = "input-nodata"
+assertion = "raster-mosaic-input-nodata"
+
+[[coverage]]
+id = "raster-mosaic-output-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--output-nodata"]
+target = "parameter"
+job = "raster-mosaic"
+name = "output-nodata"
+assertion = "raster-mosaic-output-nodata"
+
+[[coverage]]
+id = "raster-mosaic-add-alpha"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--add-alpha"]
+target = "parameter"
+job = "raster-mosaic"
+name = "add-alpha"
+assertion = "raster-mosaic-add-alpha"
+
+[[coverage]]
+id = "raster-mosaic-pixel-function"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster mosaic"
+flags = ["--pixel-function"]
+target = "parameter"
+job = "raster-mosaic"
+name = "pixel-function"
+assertion = "raster-mosaic-pixel-function"
+
+[[coverage]]
+id = "raster-neighbors"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster neighbors"
+flags = []
+target = "result"
+job = "raster-neighbors"
+
+[[coverage]]
+id = "raster-neighbors-kernel"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--kernel"]
+target = "parameter"
+job = "raster-neighbors"
+name = "kernel"
+assertion = "raster-neighbors-kernel"
+
+[[coverage]]
+id = "raster-neighbors-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--band"]
+target = "parameter"
+job = "raster-neighbors"
+name = "band"
+assertion = "raster-neighbors-band"
+
+[[coverage]]
+id = "raster-neighbors-method"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--method"]
+target = "parameter"
+job = "raster-neighbors"
+name = "method"
+assertion = "raster-neighbors-method"
+
+[[coverage]]
+id = "raster-neighbors-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--size"]
+target = "parameter"
+job = "raster-neighbors"
+name = "size"
+assertion = "raster-neighbors-size"
+
+[[coverage]]
+id = "raster-neighbors-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-neighbors"
+name = "output-data-type"
+assertion = "raster-neighbors-output-data-type"
+
+[[coverage]]
+id = "raster-neighbors-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster neighbors"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-neighbors"
+name = "nodata"
+assertion = "raster-neighbors-nodata"
+
+[[coverage]]
+id = "raster-nodata-to-alpha"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster nodata-to-alpha"
+flags = []
+target = "result"
+job = "raster-nodata-to-alpha"
+
+[[coverage]]
+id = "raster-nodata-to-alpha-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster nodata-to-alpha"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-nodata-to-alpha"
+name = "nodata"
+assertion = "raster-nodata-to-alpha-nodata"
+
+[[coverage]]
+id = "raster-overview-add"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster overview add"
+flags = []
+target = "result"
+job = "raster-overview-add"
+
+[[coverage]]
+id = "raster-overview-add-levels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster overview add"
+flags = ["--levels"]
+target = "parameter"
+job = "raster-overview-add"
+name = "levels"
+assertion = "raster-overview-add-levels"
+
+[[coverage]]
+id = "raster-overview-add-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster overview add"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-overview-add"
+name = "resampling"
+assertion = "raster-overview-add-resampling"
+
+[[coverage]]
+id = "raster-overview-add-min-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster overview add"
+flags = ["--min-size"]
+target = "parameter"
+job = "raster-overview-add"
+name = "min-size"
+assertion = "raster-overview-add-min-size"
+
+[[coverage]]
+id = "raster-overview-delete"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster overview delete"
+flags = []
+target = "result"
+job = "raster-overview-delete"
+
+[[coverage]]
+id = "raster-overview-refresh"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster overview refresh"
+flags = []
+target = "result"
+job = "raster-overview-refresh"
+
+[[coverage]]
+id = "raster-overview-refresh-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster overview refresh"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-overview-refresh"
+name = "resampling"
+assertion = "raster-overview-refresh-resampling"
+
+[[coverage]]
+id = "raster-pansharpen"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster pansharpen"
+flags = []
+target = "result"
+job = "raster-pansharpen"
+
+[[coverage]]
+id = "raster-pansharpen-spectral"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pansharpen"
+flags = ["--spectral"]
+target = "parameter"
+job = "raster-pansharpen"
+name = "spectral"
+assertion = "raster-pansharpen-spectral"
+
+[[coverage]]
+id = "raster-pansharpen-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pansharpen"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-pansharpen"
+name = "resampling"
+assertion = "raster-pansharpen-resampling"
+
+[[coverage]]
+id = "raster-pansharpen-weights"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pansharpen"
+flags = ["--weights"]
+target = "parameter"
+job = "raster-pansharpen"
+name = "weights"
+assertion = "raster-pansharpen-weights"
+
+[[coverage]]
+id = "raster-pansharpen-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pansharpen"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-pansharpen"
+name = "nodata"
+assertion = "raster-pansharpen-nodata"
+
+[[coverage]]
+id = "raster-pipeline"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster pipeline"
+flags = []
+target = "result"
+job = "raster-pipeline"
+
+[[coverage]]
+id = "raster-pipeline-step"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pipeline"
+flags = ["<pipeline>"]
+target = "parameter"
+job = "raster-pipeline"
+name = "step"
+assertion = "raster-pipeline-step"
+
+[[coverage]]
+id = "raster-pixel-info"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster pixel-info"
+flags = []
+target = "result"
+job = "raster-pixel-info"
+
+[[coverage]]
+id = "raster-pixel-info-position"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pixel-info"
+flags = ["--position"]
+target = "parameter"
+job = "raster-pixel-info"
+name = "position"
+assertion = "raster-pixel-info-position"
+
+[[coverage]]
+id = "raster-pixel-info-position-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pixel-info"
+flags = ["--position-crs"]
+target = "parameter"
+job = "raster-pixel-info"
+name = "position-crs"
+assertion = "raster-pixel-info-position-crs"
+
+[[coverage]]
+id = "raster-pixel-info-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pixel-info"
+flags = ["--band"]
+target = "parameter"
+job = "raster-pixel-info"
+name = "band"
+assertion = "raster-pixel-info-band"
+
+[[coverage]]
+id = "raster-pixel-info-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pixel-info"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-pixel-info"
+name = "resampling"
+assertion = "raster-pixel-info-resampling"
+
+[[coverage]]
+id = "raster-pixel-info-overview"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster pixel-info"
+flags = ["--overview"]
+target = "parameter"
+job = "raster-pixel-info"
+name = "overview"
+assertion = "raster-pixel-info-overview"
+
+[[coverage]]
+id = "raster-polygonize"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster polygonize"
+flags = []
+target = "result"
+job = "raster-polygonize"
+
+[[coverage]]
+id = "raster-polygonize-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster polygonize"
+flags = ["--band"]
+target = "parameter"
+job = "raster-polygonize"
+name = "band"
+assertion = "raster-polygonize-band"
+
+[[coverage]]
+id = "raster-polygonize-connect-diagonal-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster polygonize"
+flags = ["--connect-diagonal-pixels"]
+target = "parameter"
+job = "raster-polygonize"
+name = "connect-diagonal-pixels"
+assertion = "raster-polygonize-connect-diagonal-pixels"
+
+[[coverage]]
+id = "raster-proximity"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster proximity"
+flags = []
+target = "result"
+job = "raster-proximity"
+
+[[coverage]]
+id = "raster-proximity-target-values"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--target-values"]
+target = "parameter"
+job = "raster-proximity"
+name = "target-values"
+assertion = "raster-proximity-target-values"
+
+[[coverage]]
+id = "raster-proximity-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--band"]
+target = "parameter"
+job = "raster-proximity"
+name = "band"
+assertion = "raster-proximity-band"
+
+[[coverage]]
+id = "raster-proximity-distance-units"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--distance-units"]
+target = "parameter"
+job = "raster-proximity"
+name = "distance-units"
+assertion = "raster-proximity-distance-units"
+
+[[coverage]]
+id = "raster-proximity-max-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--max-distance"]
+target = "parameter"
+job = "raster-proximity"
+name = "max-distance"
+assertion = "raster-proximity-max-distance"
+
+[[coverage]]
+id = "raster-proximity-fixed-value"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--fixed-value"]
+target = "parameter"
+job = "raster-proximity"
+name = "fixed-value"
+assertion = "raster-proximity-fixed-value"
+
+[[coverage]]
+id = "raster-proximity-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--nodata"]
+target = "parameter"
+job = "raster-proximity"
+name = "nodata"
+assertion = "raster-proximity-nodata"
+
+[[coverage]]
+id = "raster-proximity-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster proximity"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-proximity"
+name = "output-data-type"
+assertion = "raster-proximity-output-data-type"
+
+[[coverage]]
+id = "raster-reclassify"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster reclassify"
+flags = []
+target = "result"
+job = "raster-reclassify"
+
+[[coverage]]
+id = "raster-reclassify-mapping"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reclassify"
+flags = ["--mapping"]
+target = "parameter"
+job = "raster-reclassify"
+name = "mapping"
+assertion = "raster-reclassify-mapping"
+
+[[coverage]]
+id = "raster-reclassify-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reclassify"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-reclassify"
+name = "output-data-type"
+assertion = "raster-reclassify-output-data-type"
+
+[[coverage]]
+id = "raster-reproject"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster reproject"
+flags = []
+target = "result"
+job = "raster-reproject"
+
+[[coverage]]
+id = "raster-reproject-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--output-crs"]
+target = "parameter"
+job = "raster-reproject"
+name = "output-crs"
+assertion = "raster-reproject-output-crs"
+
+[[coverage]]
+id = "raster-reproject-input-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--input-crs"]
+target = "parameter"
+job = "raster-reproject"
+name = "input-crs"
+assertion = "raster-reproject-input-crs"
+
+[[coverage]]
+id = "raster-reproject-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-reproject"
+name = "resampling"
+assertion = "raster-reproject-resampling"
+
+[[coverage]]
+id = "raster-reproject-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--resolution"]
+target = "parameter"
+job = "raster-reproject"
+name = "resolution"
+assertion = "raster-reproject-resolution"
+
+[[coverage]]
+id = "raster-reproject-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--size"]
+target = "parameter"
+job = "raster-reproject"
+name = "size"
+assertion = "raster-reproject-size"
+
+[[coverage]]
+id = "raster-reproject-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-reproject"
+name = "bbox"
+assertion = "raster-reproject-bbox"
+
+[[coverage]]
+id = "raster-reproject-bbox-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--bbox-crs"]
+target = "parameter"
+job = "raster-reproject"
+name = "bbox-crs"
+assertion = "raster-reproject-bbox-crs"
+
+[[coverage]]
+id = "raster-reproject-target-aligned-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--target-aligned-pixels"]
+target = "parameter"
+job = "raster-reproject"
+name = "target-aligned-pixels"
+assertion = "raster-reproject-target-aligned-pixels"
+
+[[coverage]]
+id = "raster-reproject-input-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--input-nodata"]
+target = "parameter"
+job = "raster-reproject"
+name = "input-nodata"
+assertion = "raster-reproject-input-nodata"
+
+[[coverage]]
+id = "raster-reproject-output-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--output-nodata"]
+target = "parameter"
+job = "raster-reproject"
+name = "output-nodata"
+assertion = "raster-reproject-output-nodata"
+
+[[coverage]]
+id = "raster-reproject-add-alpha"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--add-alpha"]
+target = "parameter"
+job = "raster-reproject"
+name = "add-alpha"
+assertion = "raster-reproject-add-alpha"
+
+[[coverage]]
+id = "raster-reproject-like"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster reproject"
+flags = ["--like"]
+target = "parameter"
+job = "raster-reproject"
+name = "like"
+assertion = "raster-reproject-like"
+
+[[coverage]]
+id = "raster-resize"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster resize"
+flags = []
+target = "result"
+job = "raster-resize"
+
+[[coverage]]
+id = "raster-resize-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster resize"
+flags = ["--size"]
+target = "parameter"
+job = "raster-resize"
+name = "size"
+assertion = "raster-resize-size"
+
+[[coverage]]
+id = "raster-resize-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster resize"
+flags = ["--resolution"]
+target = "parameter"
+job = "raster-resize"
+name = "resolution"
+assertion = "raster-resize-resolution"
+
+[[coverage]]
+id = "raster-resize-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster resize"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-resize"
+name = "resampling"
+assertion = "raster-resize-resampling"
+
+[[coverage]]
+id = "raster-rgb-to-palette"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster rgb-to-palette"
+flags = []
+target = "result"
+job = "raster-rgb-to-palette"
+
+[[coverage]]
+id = "raster-rgb-to-palette-color-count"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster rgb-to-palette"
+flags = ["--color-count"]
+target = "parameter"
+job = "raster-rgb-to-palette"
+name = "color-count"
+assertion = "raster-rgb-to-palette-color-count"
+
+[[coverage]]
+id = "raster-rgb-to-palette-color-map"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster rgb-to-palette"
+flags = ["--color-map"]
+target = "parameter"
+job = "raster-rgb-to-palette"
+name = "color-map"
+assertion = "raster-rgb-to-palette-color-map"
+
+[[coverage]]
+id = "raster-rgb-to-palette-no-dither"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster rgb-to-palette"
+flags = ["--no-dither"]
+target = "parameter"
+job = "raster-rgb-to-palette"
+name = "no-dither"
+assertion = "raster-rgb-to-palette-no-dither"
+
+[[coverage]]
+id = "raster-roughness"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster roughness"
+flags = []
+target = "result"
+job = "raster-roughness"
+
+[[coverage]]
+id = "raster-roughness-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster roughness"
+flags = ["--band"]
+target = "parameter"
+job = "raster-roughness"
+name = "band"
+assertion = "raster-roughness-band"
+
+[[coverage]]
+id = "raster-roughness-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster roughness"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-roughness"
+name = "no-edges"
+assertion = "raster-roughness-no-edges"
+
+[[coverage]]
+id = "raster-scale"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster scale"
+flags = []
+target = "result"
+job = "raster-scale"
+
+[[coverage]]
+id = "raster-scale-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-scale"
+name = "output-data-type"
+assertion = "raster-scale-output-data-type"
+
+[[coverage]]
+id = "raster-scale-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--band"]
+target = "parameter"
+job = "raster-scale"
+name = "band"
+assertion = "raster-scale-band"
+
+[[coverage]]
+id = "raster-scale-input-min"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--input-min"]
+target = "parameter"
+job = "raster-scale"
+name = "input-min"
+assertion = "raster-scale-input-min"
+
+[[coverage]]
+id = "raster-scale-input-max"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--input-max"]
+target = "parameter"
+job = "raster-scale"
+name = "input-max"
+assertion = "raster-scale-input-max"
+
+[[coverage]]
+id = "raster-scale-output-min"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--output-min"]
+target = "parameter"
+job = "raster-scale"
+name = "output-min"
+assertion = "raster-scale-output-min"
+
+[[coverage]]
+id = "raster-scale-output-max"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--output-max"]
+target = "parameter"
+job = "raster-scale"
+name = "output-max"
+assertion = "raster-scale-output-max"
+
+[[coverage]]
+id = "raster-scale-exponent"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--exponent"]
+target = "parameter"
+job = "raster-scale"
+name = "exponent"
+assertion = "raster-scale-exponent"
+
+[[coverage]]
+id = "raster-scale-no-clip"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster scale"
+flags = ["--no-clip"]
+target = "parameter"
+job = "raster-scale"
+name = "no-clip"
+assertion = "raster-scale-no-clip"
+
+[[coverage]]
+id = "raster-select"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster select"
+flags = []
+target = "result"
+job = "raster-select"
+
+[[coverage]]
+id = "raster-select-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster select"
+flags = ["--band"]
+target = "parameter"
+job = "raster-select"
+name = "band"
+assertion = "raster-select-band"
+
+[[coverage]]
+id = "raster-select-exclude"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster select"
+flags = ["--exclude"]
+target = "parameter"
+job = "raster-select"
+name = "exclude"
+assertion = "raster-select-exclude"
+
+[[coverage]]
+id = "raster-set-type"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster set-type"
+flags = []
+target = "result"
+job = "raster-set-type"
+
+[[coverage]]
+id = "raster-set-type-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster set-type"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-set-type"
+name = "output-data-type"
+assertion = "raster-set-type-output-data-type"
+
+[[coverage]]
+id = "raster-sieve"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster sieve"
+flags = []
+target = "result"
+job = "raster-sieve"
+
+[[coverage]]
+id = "raster-sieve-size-threshold"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster sieve"
+flags = ["--size-threshold"]
+target = "parameter"
+job = "raster-sieve"
+name = "size-threshold"
+assertion = "raster-sieve-size-threshold"
+
+[[coverage]]
+id = "raster-sieve-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster sieve"
+flags = ["--band"]
+target = "parameter"
+job = "raster-sieve"
+name = "band"
+assertion = "raster-sieve-band"
+
+[[coverage]]
+id = "raster-sieve-connect-diagonal-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster sieve"
+flags = ["--connect-diagonal-pixels"]
+target = "parameter"
+job = "raster-sieve"
+name = "connect-diagonal-pixels"
+assertion = "raster-sieve-connect-diagonal-pixels"
+
+[[coverage]]
+id = "raster-sieve-mask"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster sieve"
+flags = ["--mask"]
+target = "parameter"
+job = "raster-sieve"
+name = "mask"
+assertion = "raster-sieve-mask"
+
+[[coverage]]
+id = "raster-slope"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster slope"
+flags = []
+target = "result"
+job = "raster-slope"
+
+[[coverage]]
+id = "raster-slope-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--band"]
+target = "parameter"
+job = "raster-slope"
+name = "band"
+assertion = "raster-slope-band"
+
+[[coverage]]
+id = "raster-slope-unit"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--unit"]
+target = "parameter"
+job = "raster-slope"
+name = "unit"
+assertion = "raster-slope-unit"
+
+[[coverage]]
+id = "raster-slope-xscale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--xscale"]
+target = "parameter"
+job = "raster-slope"
+name = "xscale"
+assertion = "raster-slope-xscale"
+
+[[coverage]]
+id = "raster-slope-yscale"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--yscale"]
+target = "parameter"
+job = "raster-slope"
+name = "yscale"
+assertion = "raster-slope-yscale"
+
+[[coverage]]
+id = "raster-slope-gradient-alg"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--gradient-alg"]
+target = "parameter"
+job = "raster-slope"
+name = "gradient-alg"
+assertion = "raster-slope-gradient-alg"
+
+[[coverage]]
+id = "raster-slope-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster slope"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-slope"
+name = "no-edges"
+assertion = "raster-slope-no-edges"
+
+[[coverage]]
+id = "raster-stack"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster stack"
+flags = []
+target = "result"
+job = "raster-stack"
+
+[[coverage]]
+id = "raster-stack-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--band"]
+target = "parameter"
+job = "raster-stack"
+name = "band"
+assertion = "raster-stack-band"
+
+[[coverage]]
+id = "raster-stack-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--resolution"]
+target = "parameter"
+job = "raster-stack"
+name = "resolution"
+assertion = "raster-stack-resolution"
+
+[[coverage]]
+id = "raster-stack-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--bbox"]
+target = "parameter"
+job = "raster-stack"
+name = "bbox"
+assertion = "raster-stack-bbox"
+
+[[coverage]]
+id = "raster-stack-target-aligned-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--target-aligned-pixels"]
+target = "parameter"
+job = "raster-stack"
+name = "target-aligned-pixels"
+assertion = "raster-stack-target-aligned-pixels"
+
+[[coverage]]
+id = "raster-stack-input-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--input-nodata"]
+target = "parameter"
+job = "raster-stack"
+name = "input-nodata"
+assertion = "raster-stack-input-nodata"
+
+[[coverage]]
+id = "raster-stack-output-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster stack"
+flags = ["--output-nodata"]
+target = "parameter"
+job = "raster-stack"
+name = "output-nodata"
+assertion = "raster-stack-output-nodata"
+
+[[coverage]]
+id = "raster-tile"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster tile"
+flags = []
+target = "result"
+job = "raster-tile"
+
+[[coverage]]
+id = "raster-tile-min-zoom"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tile"
+flags = ["--min-zoom"]
+target = "parameter"
+job = "raster-tile"
+name = "min-zoom"
+assertion = "raster-tile-min-zoom"
+
+[[coverage]]
+id = "raster-tile-max-zoom"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tile"
+flags = ["--max-zoom"]
+target = "parameter"
+job = "raster-tile"
+name = "max-zoom"
+assertion = "raster-tile-max-zoom"
+
+[[coverage]]
+id = "raster-tile-tiling-scheme"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tile"
+flags = ["--tiling-scheme"]
+target = "parameter"
+job = "raster-tile"
+name = "tiling-scheme"
+assertion = "raster-tile-tiling-scheme"
+
+[[coverage]]
+id = "raster-tile-convention"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tile"
+flags = ["--convention"]
+target = "parameter"
+job = "raster-tile"
+name = "convention"
+assertion = "raster-tile-convention"
+
+[[coverage]]
+id = "raster-tpi"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster tpi"
+flags = []
+target = "result"
+job = "raster-tpi"
+
+[[coverage]]
+id = "raster-tpi-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tpi"
+flags = ["--band"]
+target = "parameter"
+job = "raster-tpi"
+name = "band"
+assertion = "raster-tpi-band"
+
+[[coverage]]
+id = "raster-tpi-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tpi"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-tpi"
+name = "no-edges"
+assertion = "raster-tpi-no-edges"
+
+[[coverage]]
+id = "raster-tri"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster tri"
+flags = []
+target = "result"
+job = "raster-tri"
+
+[[coverage]]
+id = "raster-tri-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tri"
+flags = ["--band"]
+target = "parameter"
+job = "raster-tri"
+name = "band"
+assertion = "raster-tri-band"
+
+[[coverage]]
+id = "raster-tri-algorithm"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tri"
+flags = ["--algorithm"]
+target = "parameter"
+job = "raster-tri"
+name = "algorithm"
+assertion = "raster-tri-algorithm"
+
+[[coverage]]
+id = "raster-tri-no-edges"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster tri"
+flags = ["--no-edges"]
+target = "parameter"
+job = "raster-tri"
+name = "no-edges"
+assertion = "raster-tri-no-edges"
+
+[[coverage]]
+id = "raster-unscale"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster unscale"
+flags = []
+target = "result"
+job = "raster-unscale"
+
+[[coverage]]
+id = "raster-unscale-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster unscale"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "raster-unscale"
+name = "output-data-type"
+assertion = "raster-unscale-output-data-type"
+
+[[coverage]]
+id = "raster-update"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster update"
+flags = []
+target = "result"
+job = "raster-update"
+
+[[coverage]]
+id = "raster-update-resampling"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster update"
+flags = ["--resampling"]
+target = "parameter"
+job = "raster-update"
+name = "resampling"
+assertion = "raster-update-resampling"
+
+[[coverage]]
+id = "raster-update-geometry"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster update"
+flags = ["--geometry"]
+target = "parameter"
+job = "raster-update"
+name = "geometry"
+assertion = "raster-update-geometry"
+
+[[coverage]]
+id = "raster-viewshed"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster viewshed"
+flags = []
+target = "result"
+job = "raster-viewshed"
+
+[[coverage]]
+id = "raster-viewshed-position"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--position"]
+target = "parameter"
+job = "raster-viewshed"
+name = "position"
+assertion = "raster-viewshed-position"
+
+[[coverage]]
+id = "raster-viewshed-height"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--height"]
+target = "parameter"
+job = "raster-viewshed"
+name = "height"
+assertion = "raster-viewshed-height"
+
+[[coverage]]
+id = "raster-viewshed-target-height"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--target-height"]
+target = "parameter"
+job = "raster-viewshed"
+name = "target-height"
+assertion = "raster-viewshed-target-height"
+
+[[coverage]]
+id = "raster-viewshed-mode"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--mode"]
+target = "parameter"
+job = "raster-viewshed"
+name = "mode"
+assertion = "raster-viewshed-mode"
+
+[[coverage]]
+id = "raster-viewshed-max-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--max-distance"]
+target = "parameter"
+job = "raster-viewshed"
+name = "max-distance"
+assertion = "raster-viewshed-max-distance"
+
+[[coverage]]
+id = "raster-viewshed-min-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--min-distance"]
+target = "parameter"
+job = "raster-viewshed"
+name = "min-distance"
+assertion = "raster-viewshed-min-distance"
+
+[[coverage]]
+id = "raster-viewshed-start-angle"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--start-angle"]
+target = "parameter"
+job = "raster-viewshed"
+name = "start-angle"
+assertion = "raster-viewshed-start-angle"
+
+[[coverage]]
+id = "raster-viewshed-end-angle"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--end-angle"]
+target = "parameter"
+job = "raster-viewshed"
+name = "end-angle"
+assertion = "raster-viewshed-end-angle"
+
+[[coverage]]
+id = "raster-viewshed-visible-value"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--visible-value"]
+target = "parameter"
+job = "raster-viewshed"
+name = "visible-value"
+assertion = "raster-viewshed-visible-value"
+
+[[coverage]]
+id = "raster-viewshed-invisible-value"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--invisible-value"]
+target = "parameter"
+job = "raster-viewshed"
+name = "invisible-value"
+assertion = "raster-viewshed-invisible-value"
+
+[[coverage]]
+id = "raster-viewshed-out-of-range-value"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster viewshed"
+flags = ["--out-of-range-value"]
+target = "parameter"
+job = "raster-viewshed"
+name = "out-of-range-value"
+assertion = "raster-viewshed-out-of-range-value"
+
+[[coverage]]
+id = "raster-zonal-stats"
+source_id = "gdal-usage"
+kind = "operation"
+source = "raster zonal-stats"
+flags = []
+target = "result"
+job = "raster-zonal-stats"
+
+[[coverage]]
+id = "raster-zonal-stats-zones"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--zones"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "zones"
+assertion = "raster-zonal-stats-zones"
+
+[[coverage]]
+id = "raster-zonal-stats-stat"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--stat"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "stat"
+assertion = "raster-zonal-stats-stat"
+
+[[coverage]]
+id = "raster-zonal-stats-band"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--band"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "band"
+assertion = "raster-zonal-stats-band"
+
+[[coverage]]
+id = "raster-zonal-stats-pixels"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--pixels"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "pixels"
+assertion = "raster-zonal-stats-pixels"
+
+[[coverage]]
+id = "raster-zonal-stats-include-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--include-field"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "include-field"
+assertion = "raster-zonal-stats-include-field"
+
+[[coverage]]
+id = "raster-zonal-stats-include-geom"
+source_id = "gdal-usage"
+kind = "flag"
+source = "raster zonal-stats"
+flags = ["--include-geom"]
+target = "parameter"
+job = "raster-zonal-stats"
+name = "include-geom"
+assertion = "raster-zonal-stats-include-geom"
+
+[[coverage]]
+id = "vector-buffer"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector buffer"
+flags = []
+target = "result"
+job = "vector-buffer"
+
+[[coverage]]
+id = "vector-buffer-distance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--distance"]
+target = "parameter"
+job = "vector-buffer"
+name = "distance"
+assertion = "vector-buffer-distance"
+
+[[coverage]]
+id = "vector-buffer-endcap-style"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--endcap-style"]
+target = "parameter"
+job = "vector-buffer"
+name = "endcap-style"
+assertion = "vector-buffer-endcap-style"
+
+[[coverage]]
+id = "vector-buffer-join-style"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--join-style"]
+target = "parameter"
+job = "vector-buffer"
+name = "join-style"
+assertion = "vector-buffer-join-style"
+
+[[coverage]]
+id = "vector-buffer-mitre-limit"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--mitre-limit"]
+target = "parameter"
+job = "vector-buffer"
+name = "mitre-limit"
+assertion = "vector-buffer-mitre-limit"
+
+[[coverage]]
+id = "vector-buffer-quadrant-segments"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--quadrant-segments"]
+target = "parameter"
+job = "vector-buffer"
+name = "quadrant-segments"
+assertion = "vector-buffer-quadrant-segments"
+
+[[coverage]]
+id = "vector-buffer-side"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector buffer"
+flags = ["--side"]
+target = "parameter"
+job = "vector-buffer"
+name = "side"
+assertion = "vector-buffer-side"
+
+[[coverage]]
+id = "vector-check-coverage"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector check-coverage"
+flags = []
+target = "result"
+job = "vector-check-coverage"
+
+[[coverage]]
+id = "vector-check-coverage-include-valid"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector check-coverage"
+flags = ["--include-valid"]
+target = "parameter"
+job = "vector-check-coverage"
+name = "include-valid"
+assertion = "vector-check-coverage-include-valid"
+
+[[coverage]]
+id = "vector-check-coverage-maximum-gap-width"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector check-coverage"
+flags = ["--maximum-gap-width"]
+target = "parameter"
+job = "vector-check-coverage"
+name = "maximum-gap-width"
+assertion = "vector-check-coverage-maximum-gap-width"
+
+[[coverage]]
+id = "vector-check-geometry"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector check-geometry"
+flags = []
+target = "result"
+job = "vector-check-geometry"
+
+[[coverage]]
+id = "vector-check-geometry-include-valid"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector check-geometry"
+flags = ["--include-valid"]
+target = "parameter"
+job = "vector-check-geometry"
+name = "include-valid"
+assertion = "vector-check-geometry-include-valid"
+
+[[coverage]]
+id = "vector-check-geometry-include-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector check-geometry"
+flags = ["--include-field"]
+target = "parameter"
+job = "vector-check-geometry"
+name = "include-field"
+assertion = "vector-check-geometry-include-field"
+
+[[coverage]]
+id = "vector-clean-coverage"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector clean-coverage"
+flags = []
+target = "result"
+job = "vector-clean-coverage"
+
+[[coverage]]
+id = "vector-clean-coverage-maximum-gap-width"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector clean-coverage"
+flags = ["--maximum-gap-width"]
+target = "parameter"
+job = "vector-clean-coverage"
+name = "maximum-gap-width"
+assertion = "vector-clean-coverage-maximum-gap-width"
+
+[[coverage]]
+id = "vector-clip"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector clip"
+flags = []
+target = "result"
+job = "vector-clip"
+
+[[coverage]]
+id = "vector-clip-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector clip"
+flags = ["--bbox"]
+target = "parameter"
+job = "vector-clip"
+name = "bbox"
+assertion = "vector-clip-bbox"
+
+[[coverage]]
+id = "vector-clip-geometry"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector clip"
+flags = ["--geometry"]
+target = "parameter"
+job = "vector-clip"
+name = "geometry"
+assertion = "vector-clip-geometry"
+
+[[coverage]]
+id = "vector-clip-like"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector clip"
+flags = ["--like"]
+target = "parameter"
+job = "vector-clip"
+name = "like"
+assertion = "vector-clip-like"
+
+[[coverage]]
+id = "vector-combine"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector combine"
+flags = []
+target = "result"
+job = "vector-combine"
+
+[[coverage]]
+id = "vector-combine-group-by"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector combine"
+flags = ["--group-by"]
+target = "parameter"
+job = "vector-combine"
+name = "group-by"
+assertion = "vector-combine-group-by"
+
+[[coverage]]
+id = "vector-concat"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector concat"
+flags = []
+target = "result"
+job = "vector-concat"
+
+[[coverage]]
+id = "vector-concat-mode"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector concat"
+flags = ["--mode"]
+target = "parameter"
+job = "vector-concat"
+name = "mode"
+assertion = "vector-concat-mode"
+
+[[coverage]]
+id = "vector-concat-source-layer-field-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector concat"
+flags = ["--source-layer-field-name"]
+target = "parameter"
+job = "vector-concat"
+name = "source-layer-field-name"
+assertion = "vector-concat-source-layer-field-name"
+
+[[coverage]]
+id = "vector-concat-field-strategy"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector concat"
+flags = ["--field-strategy"]
+target = "parameter"
+job = "vector-concat"
+name = "field-strategy"
+assertion = "vector-concat-field-strategy"
+
+[[coverage]]
+id = "vector-concat-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector concat"
+flags = ["--output-crs"]
+target = "parameter"
+job = "vector-concat"
+name = "output-crs"
+assertion = "vector-concat-output-crs"
+
+[[coverage]]
+id = "vector-concave-hull"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector concave-hull"
+flags = []
+target = "result"
+job = "vector-concave-hull"
+
+[[coverage]]
+id = "vector-concave-hull-ratio"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector concave-hull"
+flags = ["--ratio"]
+target = "parameter"
+job = "vector-concave-hull"
+name = "ratio"
+assertion = "vector-concave-hull-ratio"
+
+[[coverage]]
+id = "vector-convert"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector convert"
+flags = []
+target = "result"
+job = "vector-convert"
+
+[[coverage]]
+id = "vector-convex-hull"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector convex-hull"
+flags = []
+target = "result"
+job = "vector-convex-hull"
+
+[[coverage]]
+id = "vector-create"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector create"
+flags = []
+target = "result"
+job = "vector-create"
+
+[[coverage]]
+id = "vector-create-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector create"
+flags = ["--field"]
+target = "parameter"
+job = "vector-create"
+name = "field"
+assertion = "vector-create-field"
+
+[[coverage]]
+id = "vector-create-geometry-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector create"
+flags = ["--geometry-type"]
+target = "parameter"
+job = "vector-create"
+name = "geometry-type"
+assertion = "vector-create-geometry-type"
+
+[[coverage]]
+id = "vector-create-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector create"
+flags = ["--crs"]
+target = "parameter"
+job = "vector-create"
+name = "crs"
+assertion = "vector-create-crs"
+
+[[coverage]]
+id = "vector-create-like"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector create"
+flags = ["--like"]
+target = "parameter"
+job = "vector-create"
+name = "like"
+assertion = "vector-create-like"
+
+[[coverage]]
+id = "vector-dissolve"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector dissolve"
+flags = []
+target = "result"
+job = "vector-dissolve"
+
+[[coverage]]
+id = "vector-edit"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector edit"
+flags = []
+target = "result"
+job = "vector-edit"
+
+[[coverage]]
+id = "vector-edit-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector edit"
+flags = ["--crs"]
+target = "parameter"
+job = "vector-edit"
+name = "crs"
+assertion = "vector-edit-crs"
+
+[[coverage]]
+id = "vector-edit-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector edit"
+flags = ["--metadata"]
+target = "parameter"
+job = "vector-edit"
+name = "metadata"
+assertion = "vector-edit-metadata"
+
+[[coverage]]
+id = "vector-edit-layer-metadata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector edit"
+flags = ["--layer-metadata"]
+target = "parameter"
+job = "vector-edit"
+name = "layer-metadata"
+assertion = "vector-edit-layer-metadata"
+
+[[coverage]]
+id = "vector-explode-collections"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector explode-collections"
+flags = []
+target = "result"
+job = "vector-explode-collections"
+
+[[coverage]]
+id = "vector-export-schema"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector export-schema"
+flags = []
+target = "result"
+job = "vector-export-schema"
+
+[[coverage]]
+id = "vector-filter"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector filter"
+flags = []
+target = "result"
+job = "vector-filter"
+
+[[coverage]]
+id = "vector-filter-where"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector filter"
+flags = ["--where"]
+target = "parameter"
+job = "vector-filter"
+name = "where"
+assertion = "vector-filter-where"
+
+[[coverage]]
+id = "vector-filter-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector filter"
+flags = ["--bbox"]
+target = "parameter"
+job = "vector-filter"
+name = "bbox"
+assertion = "vector-filter-bbox"
+
+[[coverage]]
+id = "vector-grid-invdist"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid invdist"
+flags = []
+target = "result"
+job = "vector-grid-invdist"
+
+[[coverage]]
+id = "vector-grid-invdistnn"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid invdistnn"
+flags = []
+target = "result"
+job = "vector-grid-invdistnn"
+
+[[coverage]]
+id = "vector-grid-average"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid average"
+flags = []
+target = "result"
+job = "vector-grid-average"
+
+[[coverage]]
+id = "vector-grid-nearest"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid nearest"
+flags = []
+target = "result"
+job = "vector-grid-nearest"
+
+[[coverage]]
+id = "vector-grid-linear"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid linear"
+flags = []
+target = "result"
+job = "vector-grid-linear"
+
+[[coverage]]
+id = "vector-grid-minimum"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid minimum"
+flags = []
+target = "result"
+job = "vector-grid-minimum"
+
+[[coverage]]
+id = "vector-grid-maximum"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid maximum"
+flags = []
+target = "result"
+job = "vector-grid-maximum"
+
+[[coverage]]
+id = "vector-grid-range"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid range"
+flags = []
+target = "result"
+job = "vector-grid-range"
+
+[[coverage]]
+id = "vector-grid-count"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid count"
+flags = []
+target = "result"
+job = "vector-grid-count"
+
+[[coverage]]
+id = "vector-grid-average-distance"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid average-distance"
+flags = []
+target = "result"
+job = "vector-grid-average-distance"
+
+[[coverage]]
+id = "vector-grid-average-distance-points"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector grid average-distance-points"
+flags = []
+target = "result"
+job = "vector-grid-average-distance-points"
+
+[[coverage]]
+id = "vector-grid-zfield"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--zfield"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "zfield"
+assertion = "vector-grid-zfield"
+
+[[coverage]]
+id = "vector-grid-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--size"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "size"
+assertion = "vector-grid-size"
+
+[[coverage]]
+id = "vector-grid-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--resolution"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "resolution"
+assertion = "vector-grid-resolution"
+
+[[coverage]]
+id = "vector-grid-extent"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--extent"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "extent"
+assertion = "vector-grid-extent"
+
+[[coverage]]
+id = "vector-grid-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "output-data-type"
+assertion = "vector-grid-output-data-type"
+
+[[coverage]]
+id = "vector-grid-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--crs"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "crs"
+assertion = "vector-grid-crs"
+
+[[coverage]]
+id = "vector-grid-sql"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--sql"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "sql"
+assertion = "vector-grid-sql"
+
+[[coverage]]
+id = "vector-grid-bbox"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--bbox"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "bbox"
+assertion = "vector-grid-bbox"
+
+[[coverage]]
+id = "vector-grid-zoffset"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--zoffset"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "zoffset"
+assertion = "vector-grid-zoffset"
+
+[[coverage]]
+id = "vector-grid-zmultiply"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--zmultiply"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "zmultiply"
+assertion = "vector-grid-zmultiply"
+
+[[coverage]]
+id = "vector-grid-power"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--power"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "power"
+assertion = "vector-grid-power"
+
+[[coverage]]
+id = "vector-grid-smoothing"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--smoothing"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "smoothing"
+assertion = "vector-grid-smoothing"
+
+[[coverage]]
+id = "vector-grid-radius"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--radius"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "radius"
+assertion = "vector-grid-radius"
+
+[[coverage]]
+id = "vector-grid-max-points"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--max-points"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "max-points"
+assertion = "vector-grid-max-points"
+
+[[coverage]]
+id = "vector-grid-min-points"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--min-points"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "min-points"
+assertion = "vector-grid-min-points"
+
+[[coverage]]
+id = "vector-grid-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector grid invdist"
+flags = ["--nodata"]
+target = "parameter"
+job = "vector-grid-invdist"
+name = "nodata"
+assertion = "vector-grid-nodata"
+
+[[coverage]]
+id = "vector-index"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector index"
+flags = []
+target = "result"
+job = "vector-index"
+
+[[coverage]]
+id = "vector-index-accept-different-schemas"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector index"
+flags = ["--accept-different-schemas"]
+target = "parameter"
+job = "vector-index"
+name = "accept-different-schemas"
+assertion = "vector-index-accept-different-schemas"
+
+[[coverage]]
+id = "vector-index-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector index"
+flags = ["--output-crs"]
+target = "parameter"
+job = "vector-index"
+name = "output-crs"
+assertion = "vector-index-output-crs"
+
+[[coverage]]
+id = "vector-index-source-crs-field-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector index"
+flags = ["--source-crs-field-name"]
+target = "parameter"
+job = "vector-index"
+name = "source-crs-field-name"
+assertion = "vector-index-source-crs-field-name"
+
+[[coverage]]
+id = "vector-info"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector info"
+flags = []
+target = "result"
+job = "vector-info"
+
+[[coverage]]
+id = "vector-info-where"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector info"
+flags = ["--where"]
+target = "parameter"
+job = "vector-info"
+name = "where"
+assertion = "vector-info-where"
+
+[[coverage]]
+id = "vector-info-sql"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector info"
+flags = ["--sql"]
+target = "parameter"
+job = "vector-info"
+name = "sql"
+assertion = "vector-info-sql"
+
+[[coverage]]
+id = "vector-info-limit"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector info"
+flags = ["--limit"]
+target = "parameter"
+job = "vector-info"
+name = "limit"
+assertion = "vector-info-limit"
+
+[[coverage]]
+id = "vector-info-fid"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector info"
+flags = ["--fid"]
+target = "parameter"
+job = "vector-info"
+name = "fid"
+assertion = "vector-info-fid"
+
+[[coverage]]
+id = "vector-layer-algebra"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector layer-algebra"
+flags = []
+target = "result"
+job = "vector-layer-algebra"
+
+[[coverage]]
+id = "vector-layer-algebra-operation"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector layer-algebra"
+flags = ["--operation"]
+target = "parameter"
+job = "vector-layer-algebra"
+name = "operation"
+assertion = "vector-layer-algebra-operation"
+
+[[coverage]]
+id = "vector-layer-algebra-layer-file"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector layer-algebra"
+flags = ["--method"]
+target = "parameter"
+job = "vector-layer-algebra"
+name = "layer-file"
+assertion = "vector-layer-algebra-layer-file"
+
+[[coverage]]
+id = "vector-layer-algebra-no-input-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector layer-algebra"
+flags = ["--no-input-field"]
+target = "parameter"
+job = "vector-layer-algebra"
+name = "no-input-field"
+assertion = "vector-layer-algebra-no-input-field"
+
+[[coverage]]
+id = "vector-layer-algebra-no-method-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector layer-algebra"
+flags = ["--no-method-field"]
+target = "parameter"
+job = "vector-layer-algebra"
+name = "no-method-field"
+assertion = "vector-layer-algebra-no-method-field"
+
+[[coverage]]
+id = "vector-make-point"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector make-point"
+flags = []
+target = "result"
+job = "vector-make-point"
+
+[[coverage]]
+id = "vector-make-point-x"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector make-point"
+flags = ["--x"]
+target = "parameter"
+job = "vector-make-point"
+name = "x"
+assertion = "vector-make-point-x"
+
+[[coverage]]
+id = "vector-make-point-y"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector make-point"
+flags = ["--y"]
+target = "parameter"
+job = "vector-make-point"
+name = "y"
+assertion = "vector-make-point-y"
+
+[[coverage]]
+id = "vector-make-point-z"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector make-point"
+flags = ["--z"]
+target = "parameter"
+job = "vector-make-point"
+name = "z"
+assertion = "vector-make-point-z"
+
+[[coverage]]
+id = "vector-make-point-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector make-point"
+flags = ["--output-crs"]
+target = "parameter"
+job = "vector-make-point"
+name = "output-crs"
+assertion = "vector-make-point-output-crs"
+
+[[coverage]]
+id = "vector-make-valid"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector make-valid"
+flags = []
+target = "result"
+job = "vector-make-valid"
+
+[[coverage]]
+id = "vector-make-valid-method"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector make-valid"
+flags = ["--method"]
+target = "parameter"
+job = "vector-make-valid"
+name = "method"
+assertion = "vector-make-valid-method"
+
+[[coverage]]
+id = "vector-partition"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector partition"
+flags = []
+target = "result"
+job = "vector-partition"
+
+[[coverage]]
+id = "vector-partition-field"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector partition"
+flags = ["--field"]
+target = "parameter"
+job = "vector-partition"
+name = "field"
+assertion = "vector-partition-field"
+
+[[coverage]]
+id = "vector-partition-feature-limit"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector partition"
+flags = ["--feature-limit"]
+target = "parameter"
+job = "vector-partition"
+name = "feature-limit"
+assertion = "vector-partition-feature-limit"
+
+[[coverage]]
+id = "vector-pipeline"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector pipeline"
+flags = []
+target = "result"
+job = "vector-pipeline"
+
+[[coverage]]
+id = "vector-pipeline-step"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector pipeline"
+flags = ["<pipeline>"]
+target = "parameter"
+job = "vector-pipeline"
+name = "step"
+assertion = "vector-pipeline-step"
+
+[[coverage]]
+id = "vector-rasterize"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector rasterize"
+flags = []
+target = "result"
+job = "vector-rasterize"
+
+[[coverage]]
+id = "vector-rasterize-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--size"]
+target = "parameter"
+job = "vector-rasterize"
+name = "size"
+assertion = "vector-rasterize-size"
+
+[[coverage]]
+id = "vector-rasterize-burn"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--burn"]
+target = "parameter"
+job = "vector-rasterize"
+name = "burn"
+assertion = "vector-rasterize-burn"
+
+[[coverage]]
+id = "vector-rasterize-attribute-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--attribute-name"]
+target = "parameter"
+job = "vector-rasterize"
+name = "attribute-name"
+assertion = "vector-rasterize-attribute-name"
+
+[[coverage]]
+id = "vector-rasterize-resolution"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--resolution"]
+target = "parameter"
+job = "vector-rasterize"
+name = "resolution"
+assertion = "vector-rasterize-resolution"
+
+[[coverage]]
+id = "vector-rasterize-extent"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--extent"]
+target = "parameter"
+job = "vector-rasterize"
+name = "extent"
+assertion = "vector-rasterize-extent"
+
+[[coverage]]
+id = "vector-rasterize-where"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--where"]
+target = "parameter"
+job = "vector-rasterize"
+name = "where"
+assertion = "vector-rasterize-where"
+
+[[coverage]]
+id = "vector-rasterize-sql"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--sql"]
+target = "parameter"
+job = "vector-rasterize"
+name = "sql"
+assertion = "vector-rasterize-sql"
+
+[[coverage]]
+id = "vector-rasterize-nodata"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--nodata"]
+target = "parameter"
+job = "vector-rasterize"
+name = "nodata"
+assertion = "vector-rasterize-nodata"
+
+[[coverage]]
+id = "vector-rasterize-init"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--init"]
+target = "parameter"
+job = "vector-rasterize"
+name = "init"
+assertion = "vector-rasterize-init"
+
+[[coverage]]
+id = "vector-rasterize-all-touched"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--all-touched"]
+target = "parameter"
+job = "vector-rasterize"
+name = "all-touched"
+assertion = "vector-rasterize-all-touched"
+
+[[coverage]]
+id = "vector-rasterize-invert"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--invert"]
+target = "parameter"
+job = "vector-rasterize"
+name = "invert"
+assertion = "vector-rasterize-invert"
+
+[[coverage]]
+id = "vector-rasterize-output-data-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rasterize"
+flags = ["--output-data-type"]
+target = "parameter"
+job = "vector-rasterize"
+name = "output-data-type"
+assertion = "vector-rasterize-output-data-type"
+
+[[coverage]]
+id = "vector-rename-layer"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector rename-layer"
+flags = []
+target = "result"
+job = "vector-rename-layer"
+
+[[coverage]]
+id = "vector-rename-layer-output-layer"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector rename-layer"
+flags = ["--output-layer"]
+target = "parameter"
+job = "vector-rename-layer"
+name = "output-layer"
+assertion = "vector-rename-layer-output-layer"
+
+[[coverage]]
+id = "vector-reproject"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector reproject"
+flags = []
+target = "result"
+job = "vector-reproject"
+
+[[coverage]]
+id = "vector-reproject-output-crs"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector reproject"
+flags = ["--output-crs"]
+target = "parameter"
+job = "vector-reproject"
+name = "output-crs"
+assertion = "vector-reproject-output-crs"
+
+[[coverage]]
+id = "vector-segmentize"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector segmentize"
+flags = []
+target = "result"
+job = "vector-segmentize"
+
+[[coverage]]
+id = "vector-segmentize-max-length"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector segmentize"
+flags = ["--max-length"]
+target = "parameter"
+job = "vector-segmentize"
+name = "max-length"
+assertion = "vector-segmentize-max-length"
+
+[[coverage]]
+id = "vector-select"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector select"
+flags = []
+target = "result"
+job = "vector-select"
+
+[[coverage]]
+id = "vector-select-fields"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector select"
+flags = ["--fields"]
+target = "parameter"
+job = "vector-select"
+name = "fields"
+assertion = "vector-select-fields"
+
+[[coverage]]
+id = "vector-select-exclude"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector select"
+flags = ["--exclude"]
+target = "parameter"
+job = "vector-select"
+name = "exclude"
+assertion = "vector-select-exclude"
+
+[[coverage]]
+id = "vector-set-field-type"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector set-field-type"
+flags = []
+target = "result"
+job = "vector-set-field-type"
+
+[[coverage]]
+id = "vector-set-field-type-field-name"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-field-type"
+flags = ["--field-name"]
+target = "parameter"
+job = "vector-set-field-type"
+name = "field-name"
+assertion = "vector-set-field-type-field-name"
+
+[[coverage]]
+id = "vector-set-field-type-field-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-field-type"
+flags = ["--field-type"]
+target = "parameter"
+job = "vector-set-field-type"
+name = "field-type"
+assertion = "vector-set-field-type-field-type"
+
+[[coverage]]
+id = "vector-set-geom-type"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector set-geom-type"
+flags = []
+target = "result"
+job = "vector-set-geom-type"
+
+[[coverage]]
+id = "vector-set-geom-type-multi"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-geom-type"
+flags = ["--multi"]
+target = "parameter"
+job = "vector-set-geom-type"
+name = "multi"
+assertion = "vector-set-geom-type-multi"
+
+[[coverage]]
+id = "vector-set-geom-type-dim"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-geom-type"
+flags = ["--dim"]
+target = "parameter"
+job = "vector-set-geom-type"
+name = "dim"
+assertion = "vector-set-geom-type-dim"
+
+[[coverage]]
+id = "vector-set-geom-type-single"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-geom-type"
+flags = ["--single"]
+target = "parameter"
+job = "vector-set-geom-type"
+name = "single"
+assertion = "vector-set-geom-type-single"
+
+[[coverage]]
+id = "vector-set-geom-type-geometry-type"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector set-geom-type"
+flags = ["--geometry-type"]
+target = "parameter"
+job = "vector-set-geom-type"
+name = "geometry-type"
+assertion = "vector-set-geom-type-geometry-type"
+
+[[coverage]]
+id = "vector-simplify"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector simplify"
+flags = []
+target = "result"
+job = "vector-simplify"
+
+[[coverage]]
+id = "vector-simplify-tolerance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector simplify"
+flags = ["--tolerance"]
+target = "parameter"
+job = "vector-simplify"
+name = "tolerance"
+assertion = "vector-simplify-tolerance"
+
+[[coverage]]
+id = "vector-simplify-coverage"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector simplify-coverage"
+flags = []
+target = "result"
+job = "vector-simplify-coverage"
+
+[[coverage]]
+id = "vector-simplify-coverage-tolerance"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector simplify-coverage"
+flags = ["--tolerance"]
+target = "parameter"
+job = "vector-simplify-coverage"
+name = "tolerance"
+assertion = "vector-simplify-coverage-tolerance"
+
+[[coverage]]
+id = "vector-simplify-coverage-preserve-boundary"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector simplify-coverage"
+flags = ["--preserve-boundary"]
+target = "parameter"
+job = "vector-simplify-coverage"
+name = "preserve-boundary"
+assertion = "vector-simplify-coverage-preserve-boundary"
+
+[[coverage]]
+id = "vector-sort"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector sort"
+flags = []
+target = "result"
+job = "vector-sort"
+
+[[coverage]]
+id = "vector-sql"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector sql"
+flags = []
+target = "result"
+job = "vector-sql"
+
+[[coverage]]
+id = "vector-sql-sql"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector sql"
+flags = ["--sql"]
+target = "parameter"
+job = "vector-sql"
+name = "sql"
+assertion = "vector-sql-sql"
+
+[[coverage]]
+id = "vector-swap-xy"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector swap-xy"
+flags = []
+target = "result"
+job = "vector-swap-xy"
+
+[[coverage]]
+id = "vector-update"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vector update"
+flags = []
+target = "result"
+job = "vector-update"
+
+[[coverage]]
+id = "vector-update-key"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector update"
+flags = ["--key"]
+target = "parameter"
+job = "vector-update"
+name = "key"
+assertion = "vector-update-key"
+
+[[coverage]]
+id = "vector-update-mode"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vector update"
+flags = ["--mode"]
+target = "parameter"
+job = "vector-update"
+name = "mode"
+assertion = "vector-update-mode"
+
+[[coverage]]
+id = "vsi-copy"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi copy"
+flags = []
+target = "result"
+job = "vsi-copy"
+
+[[coverage]]
+id = "vsi-copy-recursive"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi copy"
+flags = ["--recursive"]
+target = "parameter"
+job = "vsi-copy"
+name = "recursive"
+assertion = "vsi-copy-recursive"
+
+[[coverage]]
+id = "vsi-list"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi list"
+flags = []
+target = "result"
+job = "vsi-list"
+
+[[coverage]]
+id = "vsi-list-recursive"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi list"
+flags = ["--recursive"]
+target = "parameter"
+job = "vsi-list"
+name = "recursive"
+assertion = "vsi-list-recursive"
+
+[[coverage]]
+id = "vsi-move"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi move"
+flags = []
+target = "result"
+job = "vsi-move"
+
+[[coverage]]
+id = "vsi-sync"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi sync"
+flags = []
+target = "result"
+job = "vsi-sync"
+
+[[coverage]]
+id = "vsi-sync-recursive"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi sync"
+flags = ["--recursive"]
+target = "parameter"
+job = "vsi-sync"
+name = "recursive"
+assertion = "vsi-sync-recursive"
+
+[[coverage]]
+id = "vsi-sozip-create"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi sozip create"
+flags = []
+target = "result"
+job = "vsi-sozip-create"
+
+[[coverage]]
+id = "vsi-sozip-create-enable-sozip"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi sozip create"
+flags = ["--enable-sozip"]
+target = "parameter"
+job = "vsi-sozip-create"
+name = "enable-sozip"
+assertion = "vsi-sozip-create-enable-sozip"
+
+[[coverage]]
+id = "vsi-sozip-create-sozip-chunk-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi sozip create"
+flags = ["--sozip-chunk-size"]
+target = "parameter"
+job = "vsi-sozip-create"
+name = "sozip-chunk-size"
+assertion = "vsi-sozip-create-sozip-chunk-size"
+
+[[coverage]]
+id = "vsi-sozip-list"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi sozip list"
+flags = []
+target = "result"
+job = "vsi-sozip-list"
+
+[[coverage]]
+id = "vsi-sozip-optimize"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi sozip optimize"
+flags = []
+target = "result"
+job = "vsi-sozip-optimize"
+
+[[coverage]]
+id = "vsi-sozip-optimize-enable-sozip"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi sozip optimize"
+flags = ["--enable-sozip"]
+target = "parameter"
+job = "vsi-sozip-optimize"
+name = "enable-sozip"
+assertion = "vsi-sozip-optimize-enable-sozip"
+
+[[coverage]]
+id = "vsi-sozip-optimize-sozip-chunk-size"
+source_id = "gdal-usage"
+kind = "flag"
+source = "vsi sozip optimize"
+flags = ["--sozip-chunk-size"]
+target = "parameter"
+job = "vsi-sozip-optimize"
+name = "sozip-chunk-size"
+assertion = "vsi-sozip-optimize-sozip-chunk-size"
+
+[[coverage]]
+id = "vsi-sozip-validate"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi sozip validate"
+flags = []
+target = "result"
+job = "vsi-sozip-validate"
+
+[[coverage]]
+id = "driver-cog-validate"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver cog validate"
+flags = []
+target = "result"
+job = "driver-cog-validate"
+
+[[coverage]]
+id = "driver-gpkg-validate"
+source_id = "gdal-usage"
+kind = "operation"
+source = "driver gpkg validate"
+flags = []
+target = "result"
+job = "driver-gpkg-validate"
+
+[[coverage]]
+id = "driver-pdf-list-layers"
+source_id = "gdal-runs"
+kind = "operation"
+source = "driver pdf list-layers"
+flags = []
+target = "result"
+job = "driver-pdf-list-layers"
+
+[[coverage]]
+id = "driver-parquet-create-metadata-file"
+source_id = "gdal-runs"
+kind = "operation"
+source = "driver parquet create-metadata-file"
+flags = []
+target = "result"
+job = "driver-parquet-create-metadata-file"
+
+[[coverage]]
+id = "dataset-delete"
+source_id = "gdal-usage"
+kind = "operation"
+source = "dataset delete"
+flags = []
+target = "result"
+job = "dataset-delete"
+
+[[coverage]]
+id = "vsi-delete"
+source_id = "gdal-usage"
+kind = "operation"
+source = "vsi delete"
+flags = []
+target = "result"
+job = "vsi-delete"
+
+[[coverage]]
+id = "convert"
+source_id = "gdal-help"
+kind = "operation"
+source = "convert"
+flags = []
+target = "exclusion"
+job = "convert"
+
+[[coverage]]
+id = "info"
+source_id = "gdal-help"
+kind = "operation"
+source = "info"
+flags = []
+target = "exclusion"
+job = "info"
+
+[[coverage]]
+id = "gdal-filename"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["<filename>"]
+target = "exclusion"
+job = "gdal-filename"
+
+[[coverage]]
+id = "gdal-read"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["read"]
+target = "exclusion"
+job = "gdal-read"
+
+[[coverage]]
+id = "help"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "json-usage"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["--json-usage"]
+target = "exclusion"
+job = "json-usage"
+
+[[coverage]]
+id = "version"
+source_id = "gdal-help"
+kind = "operation"
+source = "gdal"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
