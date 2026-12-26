@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "rsync copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:35"
 
 [[jobs]]
 id = "list"
@@ -20,8 +22,10 @@ flags = ["--list-only"]
 class = "command"
 wave = 1
 command = "rsync list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:414"
 
 [[jobs]]
 id = "compare"
@@ -30,8 +34,10 @@ flags = ["--dry-run", "--itemize-changes"]
 class = "command"
 wave = 1
 command = "rsync compare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:167"
 
 [[jobs]]
 id = "sync"
@@ -40,8 +46,10 @@ flags = ["--recursive"]
 class = "command"
 wave = 1
 command = "rsync sync"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:520"
 
 [[jobs]]
 id = "snapshot"
@@ -50,8 +58,10 @@ flags = ["--recursive", "--link-dest"]
 class = "command"
 wave = 1
 command = "rsync snapshot"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:786"
 
 [[jobs]]
 id = "batch-create"
@@ -60,8 +70,10 @@ flags = ["--only-write-batch"]
 class = "command"
 wave = 1
 command = "rsync batch create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:215"
 
 [[jobs]]
 id = "batch-apply"
@@ -70,8 +82,10 @@ flags = ["--read-batch"]
 class = "command"
 wave = 1
 command = "rsync batch apply"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "3.5.2-g41bbd895"
+evidence = "providers/rsync/live.json:284"
 
 [[jobs]]
 id = "mirror"
