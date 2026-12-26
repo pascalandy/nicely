@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "3acf24defe7f63e1c201df2af906596f73f8015ed77716df95f42cce34fa65cf"
+inventory_sha256 = "ef86050a1f72c3d395873e3e5598d1a93f3c4397b702d3a6479d55e147e976a7"
+previous_sha256 = "406fe8ab5363a84846985d4a1c6a63ade15d8ebc4182fb661c84ce135399f33f"
+approval = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["convert-waypoints", "convert-tracks", "convert-routes", "convert-custom-style", "convert-shapefile", "split-text", "merge-files", "show-points", "tag-photo", "last-position", "list-formats", "list-filters", "filter-arc", "filter-bend", "filter-discard", "filter-duplicate", "filter-height", "filter-interpolate", "filter-nuketypes", "filter-polygon", "filter-position", "filter-radius", "filter-resample", "filter-reverse", "filter-simplify", "filter-sort", "filter-stack", "filter-swap", "filter-track", "filter-transform", "filter-validate", "device-download", "device-upload", "device-erase", "device-setup", "device-position"]
+selected = ["convert-waypoints", "convert-tracks", "convert-routes", "convert-custom-style", "convert-shapefile", "split-text", "merge-files", "show-points", "tag-photo", "last-position", "list-formats", "list-filters", "filter-arc", "filter-bend", "filter-discard", "filter-duplicate", "filter-height", "filter-interpolate", "filter-nuketypes", "filter-polygon", "filter-position", "filter-radius", "filter-resample", "filter-reverse", "filter-simplify", "filter-sort", "filter-stack", "filter-swap", "filter-track", "filter-transform", "filter-validate"]

@@ -198,26 +198,36 @@ depends_on = []
 id = "device-download"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-upload"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-erase"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-setup"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-position"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "show-help"
@@ -522,7 +532,7 @@ source_id = "gpsbabel-help"
 kind = "operation"
 source = "gpsbabel"
 flags = ["-i", "garmin,dg-100,dg-200,globalsat,m241,mtk,miniHomer,skytraq"]
-target = "result"
+target = "exclusion"
 job = "device-download"
 
 [[coverage]]
@@ -531,7 +541,7 @@ source_id = "gpsbabel-help"
 kind = "operation"
 source = "gpsbabel"
 flags = ["-o", "garmin,miniHomer"]
-target = "result"
+target = "exclusion"
 job = "device-upload"
 
 [[coverage]]
@@ -540,7 +550,7 @@ source_id = "gpsbabel-help"
 kind = "operation"
 source = "gpsbabel"
 flags = ["-i", "erase,erase_only"]
-target = "result"
+target = "exclusion"
 job = "device-erase"
 
 [[coverage]]
@@ -549,7 +559,7 @@ source_id = "gpsbabel-manual"
 kind = "operation"
 source = "gpsbabel"
 flags = ["-i", "log_enable,configlog,targetlocation,resettime,power_off"]
-target = "result"
+target = "exclusion"
 job = "device-setup"
 
 [[coverage]]
@@ -558,7 +568,7 @@ source_id = "gpsbabel-help"
 kind = "operation"
 source = "gpsbabel"
 flags = ["-i", "get_posn"]
-target = "result"
+target = "exclusion"
 job = "device-position"
 
 [[coverage]]

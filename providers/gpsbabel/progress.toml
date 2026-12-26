@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "406fe8ab5363a84846985d4a1c6a63ade15d8ebc4182fb661c84ce135399f33f"
+selection_sha256 = "3795fce6ba7b99f4981b723621fa17c09c19a006e42d90c04d2ee6b12aea1292"
 
 [[jobs]]
 id = "convert-waypoints"
@@ -317,56 +317,41 @@ owner = "claude-opus-5.6"
 id = "device-download"
 source = "gpsbabel"
 flags = ["-i", "garmin,dg-100,dg-200,globalsat,m241,mtk,miniHomer,skytraq"]
-class = "command"
-wave = 1
-command = "gpsbabel download"
-status = "blocked"
-owner = "the human"
-last_failure = "garmin: Found no Garmin USB devices. mtk: Can't initialise port \"port\" (No such file or directory). No GPS receiver is attached to this machine, and the live runner gives the provider no device"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-upload"
 source = "gpsbabel"
 flags = ["-o", "garmin,miniHomer"]
-class = "command"
-wave = 1
-command = "gpsbabel upload"
-status = "blocked"
-owner = "the human"
-last_failure = "garmin: Found no Garmin USB devices. No GPS receiver is attached to this machine, and the live runner gives the provider no device"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-erase"
 source = "gpsbabel"
 flags = ["-i", "erase,erase_only"]
-class = "command"
-wave = 1
-command = "gpsbabel erase"
-status = "blocked"
-owner = "the human"
-last_failure = "mtk: Can't initialise port \"port\" (No such file or directory). No disposable GPS receiver is attached to this machine, and an erase cannot be undone"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-setup"
 source = "gpsbabel"
 flags = ["-i", "log_enable,configlog,targetlocation,resettime,power_off"]
-class = "command"
-wave = 1
-command = "gpsbabel setup"
-status = "blocked"
-owner = "the human"
-last_failure = "skytraq: Can't open port 'port'. No disposable GPS receiver is attached to this machine, and the live runner gives the provider no device"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "device-position"
 source = "gpsbabel"
 flags = ["-i", "get_posn"]
-class = "command"
-wave = 1
-command = "gpsbabel position"
-status = "blocked"
-owner = "the human"
-last_failure = "nmea: t.nmea is not a TTY. garmin: Found no Garmin USB devices. No GPS receiver is attached to this machine"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
 
 [[jobs]]
 id = "show-help"

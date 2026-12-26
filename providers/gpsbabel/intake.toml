@@ -87,11 +87,7 @@ read = "the serial formats, and the calls without hardware"
 
 [[facts]]
 kind = "inference"
-statement = "Pascal approved excluded-by-human only for a function that needs a download or a server. No function of gpsbabel does: its only network addresses are links in its texts and outputs, and it links no network library. So no job uses that exclusion. The five receiver jobs stay selected and blocked, because no receiver is attached and the live runner gives the provider no device"
-
-[[facts]]
-kind = "inference"
-statement = "The device rows name the command that would expose the job. That command does not exist yet, because nobody could check it against a receiver"
+statement = "The five receiver jobs need a GPS receiver on a serial or USB port. The calls without one fail: garmin says Found no Garmin USB devices, and mtk and skytraq cannot open their port. Pascal allowed their exclusion on 2026-12-25, so they left the selection. No function of gpsbabel needs a download or a server: its only network addresses are links in its texts and outputs, and it links no network library"
 
 [[facts]]
 kind = "inference"
