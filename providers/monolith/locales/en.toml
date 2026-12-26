@@ -86,7 +86,7 @@ other = "The file holds something other than HTML. Open it in an editor, or save
 
 ["monolith.hint.page.cut"]
 description = "Hint for an empty page, or one that ends too early"
-other = "The page is empty, or it ends inside a tag, a comment, a title, a script, or a style. Save or download the page again."
+other = "The page is empty, or it ends inside a tag, a comment, a title, a script, a style, or a text area. Save or download the page again."
 
 ["monolith.hint.page.charset"]
 description = "Hint for a page in an unreadable encoding"
@@ -106,7 +106,7 @@ other = "A frame or an asset has an address such as about:blank. Remove it, or p
 
 ["monolith.hint.page.script"]
 description = "Hint for a script that would break the page"
-other = "The script holds the text </script, which would end it too early. Write <\\/script instead, or pass --no-js."
+other = "The script holds the text </script, or an open <!-- <script>, which would break the page. Write <\\/script or <\\!-- instead, or pass --no-js."
 
 ["monolith.error.unreadable"]
 description = "Error for an asset without read permission"

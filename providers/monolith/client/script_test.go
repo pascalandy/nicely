@@ -10,7 +10,9 @@ func TestCut(t *testing.T) {
 	for text, want := range map[string]bool{
 		"": true, " \n": true, "<p>a": false, "a < b": false, "text": false, "<!doctype html><title>a</title><p>b</p>\n": false,
 		"<p>a</p": true, `<img src="a`: true, "<!-- a": true, "<!-- a -->": false, "<title>a": true, "<script>a()": true, "<style>p{}</style>": false,
-		"<script>a('<p>')</script>": false, "<textarea><p>": true, "<br/>": false,
+		"<script>a('<p>')</script>": false, "<body><!-- <p>": true, "<!-- a ->": true, "<!-- a --!>": false, "<!-->": false, "<?xml version='1.0'?><p>": false,
+		"<!DOCTYPE htm": true, "<!DOCTYPE html": true, "<!DOCTYPE html>": false,
+		"<textarea><p>": true, "<br/>": false,
 	} {
 		if got := cut([]byte(text)); got != want {
 			t.Errorf("%q: %v", text, got)
@@ -25,6 +27,12 @@ func TestBrokenScript(t *testing.T) {
 		want       bool
 	}{
 		"end":        {"var a=\"</script>\";\r\n", "<script>var a=\"</script>\";\n</script>", true},
+		"second":     {`a="</scriptable>";b="</script>"`, `<script>a="</scriptable>";b="</script>"</script>`, true},
+		"start":      {" \n</script><p>x</p>", "<script> \n</script><p>x</p></script>", true},
+		"empty":      {"data", "<script></script>", false},
+		"other name": {`a="</scripts>"`, `<script>a="</scripts>"</script>`, false},
+		"in comment": {"<!-- <script> </script> -->\nb='</script>'", "<script><!-- <script> </script> -->\nb='</script>'</script>", true},
+		"open":       {"a()<!-- <script>", "<script>a()<!-- <script></script></head><body></body></html>", true},
 		"no end":     {"var a=1", "<script>var a=1</script>", false},
 		"image":      {"data </script> data", `<img src="data:,x"><script>var a=1</script>`, false},
 		"frame":      {"<p>a</p><script>b()</script>", `<iframe src="data:text/html,<p>a</p><script>b()</script>"></iframe>`, false},

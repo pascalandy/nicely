@@ -22,7 +22,7 @@ type Contents struct {
 	firstLeft, policy string
 	closed, dropsRule bool
 	missing           map[string]bool
-	// inline holds the plain text of each script in the page.
+	// inline holds the plain text of each script in the page, also the empty text.
 	inline map[string]bool
 	other  int
 }
@@ -89,7 +89,7 @@ func (c *Contents) page(raw []byte, missing map[string]bool) {
 func (c *Contents) markup(raw []byte, top bool) bool {
 	z := html.NewTokenizer(bytes.NewReader(raw))
 	var inside, media string
-	closed := false
+	closed, empty := false, false
 	for {
 		kind := z.Next()
 		switch kind {
@@ -106,10 +106,8 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			switch inside {
 			case "script":
 				c.Scripts++
-				if c.inline == nil {
-					c.inline = map[string]bool{}
-				}
-				c.inline[plain(text)] = true
+				empty = false
+				c.script(plain(text))
 			case "style":
 				c.Styles++
 				c.css(string(text))
@@ -118,7 +116,10 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			}
 		case html.EndTagToken:
 			name, _ := z.TagName()
-			closed, inside = string(name) == "html", ""
+			if empty {
+				c.script("")
+			}
+			closed, inside, empty = string(name) == "html", "", false
 			if string(name) == media {
 				media = ""
 			}
@@ -137,9 +138,17 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 			if top && c.policy == "" && tag.Data == "meta" && strings.EqualFold(attributes["http-equiv"], "Content-Security-Policy") {
 				c.policy = attributes["content"]
 			}
+			empty = tag.Data == "script" && attributes["src"] == ""
 			c.element(tag.Data, media, attributes)
 		}
 	}
+}
+
+func (c *Contents) script(text string) {
+	if c.inline == nil {
+		c.inline = map[string]bool{}
+	}
+	c.inline[text] = true
 }
 
 func (c *Contents) element(name, media string, a map[string]string) {
