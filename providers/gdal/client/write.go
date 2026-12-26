@@ -244,6 +244,10 @@ func (s *session) produce(t *task) error {
 			args = append(args, "--input="+name+local(path))
 		}
 		args = append(args, "--output="+t.result)
+		if t.Verb == "vector partition" {
+			// The other scheme makes a folder such as kind=x for each value.
+			args = append(args, "--scheme=flat")
+		}
 		if t.Verb == "raster tile" {
 			// A viewer page would load its script from a server.
 			args = append(args, "--webviewer=none")
