@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"slices"
 	"strings"
@@ -14,6 +15,14 @@ import (
 type Program struct {
 	Kind    string `json:"kind"`
 	Command string `json:"command"`
+	// Shell and Param replace /bin/sh -c in front of the command.
+	Shell string `json:"shell,omitempty"`
+	Param string `json:"param,omitempty"`
+}
+
+// Line is the whole command, as fastfetch starts it.
+func (p Program) Line() string {
+	return strings.Join(slices.DeleteFunc([]string{p.Shell, p.Param, p.Command}, func(part string) bool { return part == "" }), " ")
 }
 
 const (
@@ -34,10 +43,9 @@ func networkError(name string) error {
 
 func configError(reason string) error { return &Error{Code: CodeConfigInvalid, Reason: reason} }
 
-// checkConfig returns the config without comments and trailing commas, and the
-// programs that it runs. It refuses what two JSON readers can read in two ways:
+// checkConfig returns the config as one object, and the programs that it runs. It refuses what two JSON readers can read in two ways:
 // equal keys, and a NUL, where fastfetch ends a string.
-func checkConfig(data []byte) ([]byte, []Program, error) {
+func checkConfig(data []byte) (map[string]any, []Program, error) {
 	if !utf8.Valid(data) {
 		return nil, nil, configError("config_syntax")
 	}
@@ -58,14 +66,15 @@ func checkConfig(data []byte) ([]byte, []Program, error) {
 	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 		return nil, nil, configError("config_syntax")
 	}
-	if _, isObject := root.(map[string]any); !isObject {
+	object, isObject := root.(map[string]any)
+	if !isObject {
 		return nil, nil, configError("config_syntax")
 	}
 	programs := []Program{}
 	if err := inspect(root, &programs); err != nil {
 		return nil, nil, err
 	}
-	return clean, programs, nil
+	return object, programs, nil
 }
 
 // readValue reads one JSON value, and refuses equal keys and NUL characters.
@@ -116,6 +125,11 @@ func readValue(dec *json.Decoder) (any, error) {
 // unusual config is refused rather than missed.
 func inspect(value any, programs *[]Program) error {
 	switch v := value.(type) {
+	case string:
+		// A Lua format can load another file with dofile, so it counts as a program.
+		if strings.HasPrefix(strings.ToLower(strings.TrimSpace(v)), "lua:") {
+			*programs = append(*programs, Program{Kind: "lua", Command: v})
+		}
 	case []any:
 		for _, item := range v {
 			if name, isText := item.(string); isText {
@@ -152,16 +166,27 @@ func mapKeys(m map[string]any) func(func(string) bool) {
 	}
 }
 
+// word shows a value of a config, also one that is no text.
+func word(value any) string {
+	switch v := value.(type) {
+	case nil:
+		return ""
+	case string:
+		return v
+	}
+	return fmt.Sprint(value)
+}
+
 func classify(name string, object map[string]any, programs *[]Program) error {
 	switch {
 	case isNetwork(name):
 		return networkError(name)
 	case strings.EqualFold(name, typeCommand):
-		text, _ := object["text"].(string)
-		*programs = append(*programs, Program{Kind: "module", Command: text})
+		*programs = append(*programs, Program{Kind: "module", Command: word(object["text"]), Shell: word(object["shell"]), Param: word(object["param"])})
 	case strings.EqualFold(name, typeCommandRaw):
-		text, _ := object["source"].(string)
-		*programs = append(*programs, Program{Kind: "logo", Command: text})
+		*programs = append(*programs, Program{Kind: "logo", Command: word(object["source"])})
+	case strings.EqualFold(name, "kitty-icat"):
+		return &Error{Code: CodeLogoInvalid, Reason: "config_image", Value: name}
 	}
 	return nil
 }

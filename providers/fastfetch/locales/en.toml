@@ -450,6 +450,38 @@ other = "Not a usable image: {{.Value}}."
 description = "Hint for a logo file that is no usable image"
 other = "Pass a valid PNG, JPEG, GIF, or WebP file."
 
+["fastfetch.error.logo_engine"]
+description = "Error for a valid image that fastfetch did not draw"
+other = "fastfetch did not draw the image: {{.Value}}."
+
+["fastfetch.hint.logo_engine"]
+description = "Hint for a valid image that fastfetch did not draw"
+other = "Install ImageMagick, which fastfetch needs to convert an image. The types raw, kitty-direct, and iterm work without it."
+
+["fastfetch.error.config_image"]
+description = "Error for an image logo in a config"
+other = "The logo type {{.Value}} is not for a config."
+
+["fastfetch.hint.config_image"]
+description = "Hint for an image logo in a config"
+other = "Remove the logo from the config, and pass the image with --logo and --logo-type."
+
+["fastfetch.error.config_logo"]
+description = "Error for a logo of the wrong shape in a config"
+other = "The logo of the config is no name and no object with a text for its type and its source."
+
+["fastfetch.hint.config_logo"]
+description = "Hint for a logo of the wrong shape in a config"
+other = "Write the logo as a name, or as an object with type and source."
+
+["fastfetch.error.config_modules"]
+description = "Error for modules of the wrong shape in a config"
+other = "The modules of the config are no list of names and objects with a type."
+
+["fastfetch.hint.config_modules"]
+description = "Hint for modules of the wrong shape in a config"
+other = "Write modules as a list, such as [\"os\", {\"type\": \"disk\"}]."
+
 ["fastfetch.error.logo_path"]
 description = "Error for a path that fastfetch would expand"
 other = "fastfetch would expand the path of the image: {{.Value}}."

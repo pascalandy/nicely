@@ -33,6 +33,7 @@ func (c Client) Run(ctx context.Context, from Source, text, dryRun bool) (Ran, e
 		return Ran{}, err
 	}
 	defer s.remove()
+	from.facts = !text
 	what, err := c.choose(ctx, s, from)
 	if err != nil {
 		return Ran{}, err

@@ -46,7 +46,7 @@ func (c Client) text(ctx context.Context, s scratch, what selected, style Style)
 	if style.Logo.IsImage() {
 		out, err := c.draw(ctx, what.config, append(args, "--pipe", "false")...)
 		if err == nil && !bytes.Contains(out, proof) {
-			return nil, &Error{Code: CodeLogoInvalid, Reason: "logo_image", Value: style.Logo.Source}
+			return nil, &Error{Code: CodeLogoInvalid, Reason: "logo_engine", Value: style.Logo.Source}
 		}
 		return out, err
 	}

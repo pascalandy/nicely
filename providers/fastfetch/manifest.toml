@@ -183,7 +183,7 @@ type = "object"
 required = ["programs", "program_count"]
 
 [commands.result.schema.properties]
-programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" } } } }
+programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" }, shell = { type = "string" }, param = { type = "string" } } } }
 program_count = { type = "integer", minimum = 0 }
 facts = { type = "array", items = { type = "object", required = ["module", "detected"], properties = { module = { type = "string" }, detected = { type = "boolean" }, value = {}, reason = { type = "string" }, milliseconds = { type = "number", minimum = 0 } } } }
 count = { type = "integer", minimum = 0 }
@@ -198,7 +198,7 @@ type = "object"
 required = ["programs", "program_count", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
-programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" } } } }
+programs = { type = "array", items = { type = "object", required = ["kind", "command"], properties = { kind = { type = "string" }, command = { type = "string" }, shell = { type = "string" }, param = { type = "string" } } } }
 program_count = { type = "integer", minimum = 0 }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

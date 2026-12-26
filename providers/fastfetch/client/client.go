@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"os"
 	"path/filepath"
@@ -33,6 +34,8 @@ type Client struct {
 type Source struct {
 	Modules        []string
 	Config, Preset string
+	// facts asks for the JSON form of each module.
+	facts bool
 }
 
 // scratch is a private folder of one call. It holds the checked copy of each input.
@@ -137,11 +140,22 @@ func (c Client) choose(ctx context.Context, s scratch, from Source) (selected, e
 	if err != nil {
 		return selected{}, err
 	}
-	clean, programs, err := checkConfig(data)
+	root, programs, err := checkConfig(data)
 	if err != nil {
 		return selected{}, err
 	}
 	out.programs = programs
+	if from.facts {
+		alias(root)
+	}
+	clean, err := json.Marshal(root)
+	if from.Config != "" {
+		// A preset comes with fastfetch, so its modules and its logo are known.
+		clean, err = c.shape(ctx, s, root)
+	}
+	if err != nil {
+		return selected{}, err
+	}
 	out.config, err = s.write("config.jsonc", clean)
 	return out, err
 }

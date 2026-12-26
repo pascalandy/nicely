@@ -31,6 +31,7 @@ func (c Client) Show(ctx context.Context, from Source, timings bool) ([]Fact, er
 		return nil, err
 	}
 	defer s.remove()
+	from.facts = true
 	what, err := c.quiet(ctx, s, from)
 	if err != nil {
 		return nil, err

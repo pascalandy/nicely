@@ -48,17 +48,6 @@ func (l Logo) IsImage() bool {
 	return image
 }
 
-// imageFormats are the starts of the image files that a logo can use. Others,
-// such as PostScript, could start a program.
-var imageFormats = []func([]byte) bool{
-	func(b []byte) bool { return bytes.HasPrefix(b, []byte("\x89PNG\r\n\x1a\n")) },
-	func(b []byte) bool { return bytes.HasPrefix(b, []byte("\xff\xd8\xff")) },
-	func(b []byte) bool { return bytes.HasPrefix(b, []byte("GIF8")) },
-	func(b []byte) bool {
-		return bytes.HasPrefix(b, []byte("RIFF")) && len(b) > 12 && string(b[8:12]) == "WEBP"
-	},
-}
-
 // logoArgs checks a logo, and returns the arguments and the text that proves an
 // image in the output. fastfetch falls back to another logo without an error, so
 // each source is checked first.
@@ -69,23 +58,10 @@ func (c Client) logoArgs(ctx context.Context, s scratch, l Logo) (args []string,
 	if l.Type == "" && l.Source != "" {
 		l.Type = logoBuiltin
 	}
-	source := l.Source
-	switch {
-	case l.Type == "":
+	if l.Type == "" {
 		return nil, nil, nil
-	case l.Type == logoNone && source != "":
-		return nil, nil, Usage("logo_none", source)
-	case slices.Contains(namedLogos, l.Type):
-		if source != "" {
-			err = c.checkLogoName(ctx, l)
-		}
-	case slices.Contains(textLogos, l.Type):
-		if source == "" || source[0] == '-' || strings.Contains(source, "\x00") {
-			err = Usage("logo_text", source)
-		}
-	case slices.Contains(fileLogos, l.Type), l.IsImage():
-		source, proof, err = logoFile(s, l)
 	}
+	source, proof, err := c.logoSource(ctx, s, l)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -103,6 +79,26 @@ func (c Client) logoArgs(ctx context.Context, s scratch, l Logo) (args []string,
 		args = append(args, "--logo-height", strconv.Itoa(l.Height))
 	}
 	return args, proof, nil
+}
+
+// logoSource checks the source of a logo, and returns the one that fastfetch gets.
+func (c Client) logoSource(ctx context.Context, s scratch, l Logo) (source string, proof []byte, err error) {
+	source = l.Source
+	switch {
+	case l.Type == logoNone && source != "":
+		err = Usage("logo_none", source)
+	case slices.Contains(namedLogos, l.Type):
+		if source != "" {
+			err = c.checkLogoName(ctx, l)
+		}
+	case slices.Contains(textLogos, l.Type):
+		if source == "" || source[0] == '-' || strings.Contains(source, "\x00") {
+			err = Usage("logo_text", source)
+		}
+	case slices.Contains(fileLogos, l.Type), l.IsImage():
+		return logoFile(s, l)
+	}
+	return source, proof, err
 }
 
 func (c Client) checkLogoName(ctx context.Context, l Logo) error {
@@ -141,7 +137,7 @@ func logoFile(s scratch, l Logo) (string, []byte, error) {
 		path, err := s.write("logo.txt", data)
 		return path, nil, err
 	}
-	if !slices.ContainsFunc(imageFormats, func(known func([]byte) bool) bool { return known(data) }) {
+	if !isWholeImage(data) {
 		return "", nil, &Error{Code: CodeLogoInvalid, Reason: "logo_image", Value: l.Source}
 	}
 	if slices.Contains(sizedLogos, l.Type) && (l.Width == 0 || l.Height == 0) {

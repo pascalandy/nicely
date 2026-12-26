@@ -2,6 +2,8 @@ package fastfetch
 
 import (
 	"encoding/base64"
+	"encoding/binary"
+	"hash/crc32"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -11,7 +13,13 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-const png = "\x89PNG\r\n\x1a\nrest"
+// png is a whole image of one pixel.
+var png = "\x89PNG\r\n\x1a\n" + chunk("IHDR", "\x00\x00\x00\x01\x00\x00\x00\x01\x08\x00\x00\x00\x00") + chunk("IDAT", "\x78\x9c\x63\x60\x00\x00\x00\x02\x00\x01") + chunk("IEND", "")
+
+func chunk(name, body string) string {
+	head := binary.BigEndian.AppendUint32(nil, uint32(len(body)))
+	return string(head) + name + body + string(binary.BigEndian.AppendUint32(nil, crc32.ChecksumIEEE([]byte(name+body))))
+}
 
 func TestLogoRefusals(t *testing.T) {
 	dir := t.TempDir()
@@ -35,6 +43,9 @@ func TestLogoRefusals(t *testing.T) {
 		{"no small form", unused, logo("small", "z/OS"), bad},
 		{"empty text file", unused, logo("file", in("empty")), bad},
 		{"image that could be a program", unused, logo("sixel", in("script.ps")), bad},
+		{"cut image", unused, logo("iterm", write(t, in("cut.png"), png[:len(png)-20]), "logo-width", "5", "logo-height", "5"), bad},
+		{"text file with a NUL", unused, logo("file", write(t, in("nul.txt"), "a\x00b")), bad},
+		{"text with a NUL", unused, logo("data", "a\x00b"), use},
 		{"text as an image", unused, logo("kitty", text), bad},
 		{"image that fastfetch does not draw", "echo another logo", logo("sixel", image), bad},
 		{"missing file", unused, logo("file-raw", in("nope")), usage(client.CodePathNotFound)},
