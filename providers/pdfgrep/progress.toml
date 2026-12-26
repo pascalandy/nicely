@@ -1,0 +1,88 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "6fdae3075e48bb9a816c11b9292546f2d8dff34e642808954322d89f453dc384"
+
+[[jobs]]
+id = "search"
+source = "pdfgrep"
+flags = []
+class = "command"
+wave = 1
+command = "pdfgrep search"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "matches"
+source = "pdfgrep"
+flags = ["-o"]
+class = "command"
+wave = 1
+command = "pdfgrep matches"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "count"
+source = "pdfgrep"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "pdfgrep count"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "pages"
+source = "pdfgrep"
+flags = ["-p"]
+class = "command"
+wave = 1
+command = "pdfgrep pages"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "files"
+source = "pdfgrep"
+flags = ["-l"]
+class = "command"
+wave = 1
+command = "pdfgrep files"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "without"
+source = "pdfgrep"
+flags = ["-L"]
+class = "command"
+wave = 1
+command = "pdfgrep without"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "check"
+source = "pdfgrep"
+flags = ["-q"]
+class = "command"
+wave = 1
+command = "pdfgrep check"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "show-help"
+source = "pdfgrep"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "pdfgrep"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

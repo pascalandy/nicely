@@ -1,0 +1,300 @@
+format_version = 1
+contract_version = 1
+domain = "pdfgrep"
+
+[programs.pdfgrep]
+version = "2.2.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "pdfgrep"], pacman = ["sudo", "pacman", "-S", "pdfgrep"] }
+
+[[errors]]
+code = "PDFGREP_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "PDFGREP_PATTERN_INVALID"
+exit = 2
+
+[[commands]]
+path = "pdfgrep"
+summary = "pdfgrep.summary"
+
+[[commands]]
+path = "pdfgrep search"
+summary = "pdfgrep.search"
+examples = [
+  'ncly pdfgrep search invoice report.pdf',
+  'ncly pdfgrep search "total due" contracts --recursive --ignore-case',
+  'ncly pdfgrep search warranty manual.pdf --before 2 --after 2',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+  { name = "max-count", shorthand = "m", value = "number", type = "integer", summary = "pdfgrep.flag.max-count" },
+  { name = "before", shorthand = "B", value = "lines", type = "integer", summary = "pdfgrep.flag.before" },
+  { name = "after", shorthand = "A", value = "lines", type = "integer", summary = "pdfgrep.flag.after" },
+  { name = "page-labels", summary = "pdfgrep.flag.page-labels" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "count", "context_lines", "files_matched", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "object", required = ["file", "text"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, label = { type = "string" }, text = { type = "string" }, context = { type = "boolean" } } } }
+count = { type = "integer", minimum = 0 }
+context_lines = { type = "integer", minimum = 0 }
+files_matched = { type = "integer", minimum = 0 }
+first_page = { type = "integer", minimum = 1 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep matches"
+summary = "pdfgrep.matches"
+examples = [
+  'ncly pdfgrep matches "[0-9]{4}-[0-9]{2}-[0-9]{2}" report.pdf',
+  'ncly pdfgrep matches "INV-[0-9]+" invoices --recursive --json',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+  { name = "max-count", shorthand = "m", value = "number", type = "integer", summary = "pdfgrep.flag.max-count" },
+  { name = "page-labels", summary = "pdfgrep.flag.page-labels" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["lines", "count", "files_matched", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+lines = { type = "array", items = { type = "object", required = ["file", "text"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, label = { type = "string" }, text = { type = "string" }, context = { type = "boolean" } } } }
+count = { type = "integer", minimum = 0 }
+files_matched = { type = "integer", minimum = 0 }
+first_page = { type = "integer", minimum = 1 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep count"
+summary = "pdfgrep.count"
+examples = [
+  'ncly pdfgrep count warranty manual.pdf',
+  'ncly pdfgrep count warranty manuals --recursive',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+  { name = "max-count", shorthand = "m", value = "number", type = "integer", summary = "pdfgrep.flag.max-count" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "count", "files_searched", "files_matched", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+files = { type = "array", items = { type = "object", required = ["file", "count"], properties = { file = { type = "string" }, count = { type = "integer", minimum = 0 } } } }
+count = { type = "integer", minimum = 0 }
+files_searched = { type = "integer", minimum = 0 }
+files_matched = { type = "integer", minimum = 0 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep pages"
+summary = "pdfgrep.pages"
+examples = [
+  'ncly pdfgrep pages warranty manual.pdf',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+  { name = "max-count", shorthand = "m", value = "number", type = "integer", summary = "pdfgrep.flag.max-count" },
+  { name = "page-labels", summary = "pdfgrep.flag.page-labels" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["pages", "count", "pages_matched", "files_matched", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+pages = { type = "array", items = { type = "object", required = ["file", "count"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, label = { type = "string" }, count = { type = "integer", minimum = 1 } } } }
+count = { type = "integer", minimum = 0 }
+pages_matched = { type = "integer", minimum = 0 }
+files_matched = { type = "integer", minimum = 0 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep files"
+summary = "pdfgrep.files"
+examples = [
+  'ncly pdfgrep files "jane doe" contracts --recursive --ignore-case',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "count", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep without"
+summary = "pdfgrep.without"
+examples = [
+  'ncly pdfgrep without signature contracts --recursive',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["files", "count", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+files = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pdfgrep check"
+summary = "pdfgrep.check"
+examples = [
+  'ncly pdfgrep check confidential report.pdf',
+]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pdfgrep"] }
+args = [
+  { name = "pattern", required = true, summary = "pdfgrep.arg.pattern" },
+  { name = "paths", required = true, variadic = true, summary = "pdfgrep.arg.paths" },
+]
+flags = [
+  { name = "ignore-case", shorthand = "i", summary = "pdfgrep.flag.ignore-case" },
+  { name = "fixed-strings", shorthand = "F", summary = "pdfgrep.flag.fixed-strings" },
+  { name = "perl-regexp", shorthand = "P", summary = "pdfgrep.flag.perl-regexp" },
+  { name = "also", value = "pattern", variadic = true, summary = "pdfgrep.flag.also" },
+  { name = "pattern-file", value = "file", summary = "pdfgrep.flag.pattern-file" },
+  { name = "pages", value = "list", summary = "pdfgrep.flag.pages" },
+  { name = "recursive", shorthand = "r", summary = "pdfgrep.flag.recursive" },
+  { name = "include", value = "glob", variadic = true, summary = "pdfgrep.flag.include" },
+  { name = "exclude", value = "glob", variadic = true, summary = "pdfgrep.flag.exclude" },
+]
+flag_groups = [{ flags = ["fixed-strings", "perl-regexp"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["found", "problems", "paths_unreadable", "pages_unreadable", "files_without_text"]
+
+[commands.result.schema.properties]
+found = { type = "boolean" }
+problems = { type = "array", items = { type = "object", required = ["file", "problem"], properties = { file = { type = "string" }, page = { type = "integer", minimum = 1 }, problem = { enum = ["unreadable", "unreadable_page", "no_text"] } } } }
+paths_unreadable = { type = "integer", minimum = 0 }
+pages_unreadable = { type = "integer", minimum = 0 }
+files_without_text = { type = "integer", minimum = 0 }

@@ -1,0 +1,205 @@
+# English catalog for ncly pdfgrep.
+
+["pdfgrep.summary"]
+description = "Summary of the pdfgrep provider"
+other = "Search the text of PDF files for a word or a pattern"
+
+["pdfgrep.search"]
+description = "Summary of pdfgrep search"
+other = "Show each line of PDF files that matches, with its page"
+
+["pdfgrep.matches"]
+description = "Summary of pdfgrep matches"
+other = "Show only the text that matches, one entry per match, with its page"
+
+["pdfgrep.count"]
+description = "Summary of pdfgrep count"
+other = "Count the matches in each PDF file"
+
+["pdfgrep.pages"]
+description = "Summary of pdfgrep pages"
+other = "Count the matches on each page that has one"
+
+["pdfgrep.files"]
+description = "Summary of pdfgrep files"
+other = "List the PDF files that hold a match"
+
+["pdfgrep.without"]
+description = "Summary of pdfgrep without"
+other = "List the PDF files that hold no match"
+
+["pdfgrep.check"]
+description = "Summary of pdfgrep check"
+other = "Tell whether any PDF file holds a match, and stop at the first one"
+
+["pdfgrep.arg.pattern"]
+description = "Summary of the pattern argument"
+other = "Extended regular expression to find. It is case-sensitive"
+
+["pdfgrep.arg.paths"]
+description = "Summary of the paths argument"
+other = "PDF files, or folders with --recursive"
+
+["pdfgrep.flag.ignore-case"]
+description = "Summary of --ignore-case"
+other = "Ignore the difference between capital and small letters"
+
+["pdfgrep.flag.fixed-strings"]
+description = "Summary of --fixed-strings"
+other = "Read each pattern as plain text"
+
+["pdfgrep.flag.perl-regexp"]
+description = "Summary of --perl-regexp"
+other = "Read each pattern as a Perl regular expression"
+
+["pdfgrep.flag.also"]
+description = "Summary of --also"
+other = "One more pattern. A match of any pattern counts"
+
+["pdfgrep.flag.pattern-file"]
+description = "Summary of --pattern-file"
+other = "File with more patterns, one per line"
+
+["pdfgrep.flag.pages"]
+description = "Summary of --pages"
+other = "Pages to search, counted from 1, such as 2-3,5"
+
+["pdfgrep.flag.recursive"]
+description = "Summary of --recursive"
+other = "Search every PDF file in each folder and its subfolders"
+
+["pdfgrep.flag.include"]
+description = "Summary of --include"
+other = "Search only the files of a folder whose name matches this glob, instead of *.pdf"
+
+["pdfgrep.flag.exclude"]
+description = "Summary of --exclude"
+other = "Skip the files of a folder whose name matches this glob"
+
+["pdfgrep.flag.max-count"]
+description = "Summary of --max-count"
+other = "Stop reading a file after this number of matches"
+
+["pdfgrep.flag.before"]
+description = "Summary of --before"
+other = "Lines to show before each match, up to 10000"
+
+["pdfgrep.flag.after"]
+description = "Summary of --after"
+other = "Lines to show after each match, up to 10000"
+
+["pdfgrep.flag.page-labels"]
+description = "Summary of --page-labels"
+other = "Give the printed label of each page, such as iv, instead of its position"
+
+["pdfgrep.text.line"]
+description = "One matching line"
+other = "{{.File}}:{{.Page}}: {{.Text}}"
+
+["pdfgrep.text.context"]
+description = "One line around a match"
+other = "{{.File}}-{{.Page}}- {{.Text}}"
+
+["pdfgrep.text.count"]
+description = "Matches of one file"
+other = "{{.File}}: {{.Matches}}"
+
+["pdfgrep.text.page"]
+description = "Matches of one page"
+other = "{{.File}}:{{.Page}}: {{.Matches}}"
+
+["pdfgrep.text.file"]
+description = "One file"
+other = "{{.File}}"
+
+["pdfgrep.text.found"]
+description = "Answer of check with a match"
+other = "Found."
+
+["pdfgrep.text.no_match"]
+description = "Result without a match"
+other = "No match."
+
+["pdfgrep.text.none_without"]
+description = "Result of without when every file that was read holds a match"
+other = "No file without a match."
+
+["pdfgrep.text.paths_unreadable"]
+description = "Line on files and folders that were not searched"
+other = "Files or folders not searched, because they do not open: {{.Total}}."
+
+["pdfgrep.text.pages_unreadable"]
+description = "Line on pages that were not searched"
+other = "Pages not searched, because they are damaged: {{.Total}}."
+
+["pdfgrep.text.files_without_text"]
+description = "Line on files without text"
+other = "Files without text in the searched pages, such as scans: {{.Total}}."
+
+["pdfgrep.error.document"]
+description = "Error for a named file that does not open"
+other = "{{.Path}} does not open as a PDF document."
+
+["pdfgrep.hint.document"]
+description = "Hint for a file that does not open"
+other = "Check that the file is a whole PDF. If it has a password, save an unlocked copy with ncly qpdf decrypt, then search that copy."
+
+["pdfgrep.error.pattern"]
+description = "Error for a pattern that does not compile"
+other = "Invalid pattern: {{.Detail}}."
+
+["pdfgrep.hint.regexp"]
+description = "Hint for a pattern that does not compile"
+other = "Correct the regular expression, or pass --fixed-strings to find the text as it is."
+
+["pdfgrep.error.invalid"]
+description = "Error for refused arguments"
+other = "Invalid call: {{.Detail}}."
+
+["pdfgrep.hint.pattern"]
+description = "Hint for an empty pattern"
+other = "Pass a pattern with at least one character."
+
+["pdfgrep.hint.pattern_file"]
+description = "Hint for a refused pattern file"
+other = "Pass a readable text file up to 1 MiB, with one pattern per line, no blank line, and LF line ends."
+
+["pdfgrep.hint.path"]
+description = "Hint for a refused path"
+other = "Pass existing files that you can read, whose names hold no line break."
+
+["pdfgrep.hint.folder"]
+description = "Hint for a folder without --recursive"
+other = "Add --recursive to search the PDF files of a folder."
+
+["pdfgrep.hint.recursive"]
+description = "Hint for --include or --exclude without --recursive"
+other = "Add --recursive, or name only the files to search."
+
+["pdfgrep.hint.glob"]
+description = "Hint for a refused glob"
+other = "Pass a glob for the file name alone, such as 'report*.pdf'."
+
+["pdfgrep.hint.labels"]
+description = "Hint for --page-labels with context"
+other = "Leave out --page-labels, or leave out --before and --after."
+
+["pdfgrep.hint.max_count"]
+description = "Hint for a refused --max-count"
+other = "Pass a whole number from 1 to 2147483647."
+
+["pdfgrep.hint.context"]
+description = "Hint for a refused --before or --after"
+other = "Pass a whole number from 0 to 10000."
+
+["pdfgrep.hint.pages"]
+description = "Hint for a refused page list"
+other = "Pass page numbers from 1 to 9999999, or ranges from low to high, such as 2-3,5."
+
+["pdfgrep.error.runtime"]
+description = "Error for an unexpected failure"
+other = "pdfgrep did not give the expected result."
+
+["pdfgrep.hint.runtime"]
+description = "Hint for an unexpected failure"
+other = "Search fewer files, then run ncly doctor pdfgrep."

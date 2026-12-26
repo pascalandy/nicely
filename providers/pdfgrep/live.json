@@ -1,0 +1,654 @@
+{
+  "Fixtures": {
+    "two.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKGJldGEgdHdvIGFscGhhKSBUaiBUKgooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "other.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDY2ID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCihOb3RoaW5nIGhlcmUpIFRqIFQqCihvbWVnYSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OSAwMDAwMCBuIAowMDAwMDAwMTE2IDAwMDAwIG4gCjAwMDAwMDAyMTMgMDAwMDAgbiAKMDAwMDAwMDMzOSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQ1NQolJUVPRgo=",
+    "label.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1AgKEE6MS1iKSA+PiAxIDw8IC9TIC9EID4+XSA+PiA+PgplbmRvYmoKMiAwIG9iago8PCAvVHlwZSAvUGFnZXMgL0tpZHMgWzQgMCBSIDYgMCBSXSAvQ291bnQgMiA+PgplbmRvYmoKMyAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL0xlbmd0aCA4MCA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooYWxwaGE6IHgteSkgVGogVCoKKG1pZCkgVGogVCoKKGVuZCBhbHBoYSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDcgMCBSID4+CmVuZG9iago3IDAgb2JqCjw8IC9MZW5ndGggMTIzID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCigtLSkgVGogVCoKKGFscGhhIHR3bykgVGogVCoKKGwzKSBUaiBUKgoobDQpIFRqIFQqCihsNSkgVGogVCoKKGw2KSBUaiBUKgooYWxwaGEgbGFzdCkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDExNyAwMDAwMCBuIAowMDAwMDAwMTgwIDAwMDAwIG4gCjAwMDAwMDAyNzcgMDAwMDAgbiAKMDAwMDAwMDQwMyAwMDAwMCBuIAowMDAwMDAwNTMzIDAwMDAwIG4gCjAwMDAwMDA2NTkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA4IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo4MzMKJSVFT0YK",
+    "empty.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDMxID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTkgMDAwMDAgbiAKMDAwMDAwMDExNiAwMDAwMCBuIAowMDAwMDAwMjEzIDAwMDAwIG4gCjAwMDAwMDAzMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo0MjAKJSVFT0YK",
+    "locked.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggNDMgPj4Kc3RyZWFtCga4lyIJhfj5p6zv5pHbQJg7eMK8MdTquX+q149uD7uQ03bKPlAvFDm3nzQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9GaWx0ZXIgL1N0YW5kYXJkIC9WIDEgL1IgMiAvUCAtNCAvTyA8OTJmZTBmNDQ1NGFkNGM5NjQ0NjkzZjMzYzA3Y2I1NGY1ODdkY2UxZTI2ODJmZTllY2VhNjEwN2ExZWY2MzBkZD4gL1UgPDkwMmQ2YzBkNmI3N2FkZWY5N2NhMWM3MWU0OTMwOGM2MTNiOTE3YjJhZDZlZjcxMWEwY2I0MTA3Mzc5OTQzNjA+ID4+CmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAxODUgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAowMDAwMDAwNDA0IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiAvRW5jcnlwdCA2IDAgUiAvSUQgWzwzMDMxMzIzMzM0MzUzNjM3MzgzOTYxNjI2MzY0NjU2Nj48MzAzMTMyMzMzNDM1MzYzNzM4Mzk2MTYyNjM2NDY1NjY+XSA+PgpzdGFydHhyZWYKNTk5CiUlRU9GCg==",
+    "bad.pdf": "bm90IGEgcGRmCg==",
+    "lost.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDMgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKGJldGEgdHdvIGFscGhhKSBUaiBUKgooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "docs/a.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKGJldGEgdHdvIGFscGhhKSBUaiBUKgooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "docs/sub/b.PDF": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDY2ID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCihOb3RoaW5nIGhlcmUpIFRqIFQqCihvbWVnYSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OSAwMDAwMCBuIAowMDAwMDAwMTE2IDAwMDAwIG4gCjAwMDAwMDAyMTMgMDAwMDAgbiAKMDAwMDAwMDMzOSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQ1NQolJUVPRgo=",
+    "docs/note.txt": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKGJldGEgdHdvIGFscGhhKSBUaiBUKgooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "mixed/a.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgL1BhZ2VMYWJlbHMgPDwgL051bXMgWzAgPDwgL1MgL3IgPj4gMSA8PCAvUyAvRCA+Pl0gPj4gPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUiA2IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMzAwIDIwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggOTMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBUZiAyMCAxNjAgVGQgMTYgVEwKKEFscGhhIG9uZSkgVGogVCoKKGJldGEgdHdvIGFscGhhKSBUaiBUKgooZ2FtbWE6IHRocmVlKSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCA5OSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDIwIDE2MCBUZCAxNiBUTAooRGVsdGEgZm91cikgVGogVCoKKGFscGhhIGZpdmUgYWxwaGEpIFRqIFQqCihjYWZcMzUxIGEuYyBhYmMpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDE3NSAwMDAwMCBuIAowMDAwMDAwMjcyIDAwMDAwIG4gCjAwMDAwMDAzOTggMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAwNjY3IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKODE2CiUlRU9GCg==",
+    "mixed/bad.pdf": "bm90IGEgcGRmCg==",
+    "mixed/scan.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgID4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlIC9QYWdlcyAvS2lkcyBbNCAwIFJdIC9Db3VudCAxID4+CmVuZG9iagozIDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDMwMCAyMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDMxID4+CnN0cmVhbQpCVCAvRjEgMTIgVGYgMjAgMTYwIFRkIDE2IFRMCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTkgMDAwMDAgbiAKMDAwMDAwMDExNiAwMDAwMCBuIAowMDAwMDAwMjEzIDAwMDAwIG4gCjAwMDAwMDAzMzkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo0MjAKJSVFT0YK",
+    "list.txt": "Zml2ZQpnYW1tYQo=",
+    "blank.txt": "Zml2ZQoK"
+  },
+  "Cases": [
+    {
+      "ID": "pdfgrep",
+      "Assertions": [
+        {
+          "Job": "search",
+          "ID": "search",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "other.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "files_matched": 1,
+              "paths_unreadable": 0,
+              "pages_unreadable": 0,
+              "files_without_text": 0
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-ignore-case",
+          "Args": [
+            "search",
+            "ALPHA",
+            "two.pdf",
+            "--ignore-case",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-fixed-strings",
+          "Args": [
+            "search",
+            "a.c",
+            "two.pdf",
+            "--fixed-strings",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-fixed-accent",
+          "Args": [
+            "search",
+            "CAFÉ",
+            "two.pdf",
+            "--fixed-strings",
+            "--ignore-case",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-regexp",
+          "Args": [
+            "search",
+            "a.c",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-perl-regexp",
+          "Args": [
+            "search",
+            "alpha(?= five)",
+            "two.pdf",
+            "--perl-regexp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-also",
+          "Args": [
+            "search",
+            "omega",
+            "two.pdf",
+            "other.pdf",
+            "--also",
+            "five",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "files_matched": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-pattern-file",
+          "Args": [
+            "search",
+            "beta",
+            "two.pdf",
+            "--pattern-file",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-max-count",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--max-count",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-page-range",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pages",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "first_page": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-page-position",
+          "Args": [
+            "search",
+            "alpha two",
+            "label.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "first_page": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-page-labels",
+          "Args": [
+            "search",
+            "alpha two",
+            "label.pdf",
+            "--page-labels",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "first_page": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-after",
+          "Args": [
+            "search",
+            "beta",
+            "two.pdf",
+            "--after",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "context_lines": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-before",
+          "Args": [
+            "search",
+            "gamma",
+            "two.pdf",
+            "--before",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "context_lines": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-recursive",
+          "Args": [
+            "search",
+            "alpha|omega",
+            "docs",
+            "--recursive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "files_matched": 2
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-include",
+          "Args": [
+            "search",
+            "alpha",
+            "docs",
+            "--recursive",
+            "--include",
+            "*.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-exclude",
+          "Args": [
+            "search",
+            "alpha|omega",
+            "docs",
+            "--recursive",
+            "--exclude",
+            "a*",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-warn-empty",
+          "Args": [
+            "search",
+            "alpha",
+            "empty.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0,
+              "files_without_text": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-problems",
+          "Args": [
+            "search",
+            "alpha",
+            "mixed",
+            "--recursive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "paths_unreadable": 1,
+              "files_without_text": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-lost-page",
+          "Args": [
+            "search",
+            "alpha",
+            "lost.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "pages_unreadable": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-damaged",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "bad.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-locked",
+          "Args": [
+            "search",
+            "alpha",
+            "locked.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-pattern",
+          "Args": [
+            "search",
+            "(",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_PATTERN_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-perl-pattern",
+          "Args": [
+            "search",
+            "(",
+            "two.pdf",
+            "--perl-regexp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_PATTERN_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-pages",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pages",
+            "99999999999",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-folder",
+          "Args": [
+            "search",
+            "alpha",
+            "docs",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-missing",
+          "Args": [
+            "search",
+            "alpha",
+            "none.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-refuses-blank-pattern",
+          "Args": [
+            "search",
+            "alpha",
+            "two.pdf",
+            "--pattern-file",
+            "blank.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "matches",
+          "ID": "matches",
+          "Args": [
+            "matches",
+            "alpha",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "count",
+          "ID": "count",
+          "Args": [
+            "count",
+            "alpha",
+            "two.pdf",
+            "other.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "files_searched": 2,
+              "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "pages",
+          "ID": "pages",
+          "Args": [
+            "pages",
+            "alpha",
+            "two.pdf",
+            "other.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "pages_matched": 2,
+              "files_matched": 1
+            }
+          }
+        },
+        {
+          "Job": "files",
+          "ID": "files",
+          "Args": [
+            "files",
+            "alpha",
+            "two.pdf",
+            "other.pdf",
+            "label.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "without",
+          "ID": "without",
+          "Args": [
+            "without",
+            "alpha",
+            "two.pdf",
+            "other.pdf",
+            "label.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "without",
+          "ID": "without-problems",
+          "Args": [
+            "without",
+            "alpha",
+            "mixed",
+            "--recursive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "paths_unreadable": 1,
+              "files_without_text": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "alpha",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-absent",
+          "Args": [
+            "check",
+            "zeta",
+            "two.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": false
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-lost-page",
+          "Args": [
+            "check",
+            "zeta",
+            "lost.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": false,
+              "pages_unreadable": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-refuses-damaged",
+          "Args": [
+            "check",
+            "zeta",
+            "two.pdf",
+            "bad.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PDFGREP_INPUT_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

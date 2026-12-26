@@ -1,0 +1,331 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pdfgrep"
+executable = "pdfgrep"
+public_name = "pdfgrep"
+version = "2.2.0"
+
+[[sources]]
+id = "pdfgrep-help"
+kind = "help"
+revision = "2.2.0"
+location = "sources/pdfgrep-help.txt"
+sha256 = "b8c70643222cefadfbc463562f2b8c8cddd6fb93749cf1161739ef8924fa5652"
+items = [
+  "search",
+  "count",
+  "pages",
+  "check",
+  "show-help",
+  "show-version",
+  "ignore-case",
+  "perl-regexp",
+  "max-count",
+  "recursive",
+]
+
+[[sources]]
+id = "pdfgrep-manual"
+kind = "manual"
+revision = "2.2.0"
+location = "sources/pdfgrep-manual.txt"
+sha256 = "a955cfe09afd2d2045a681baa3d31b1fd45c3bd1a465bab9296167a94d9f7cc1"
+items = [
+  "matches",
+  "files",
+  "without",
+  "fixed-strings",
+  "also",
+  "pattern-file",
+  "after",
+  "before",
+  "include",
+  "exclude",
+  "page-range",
+  "page-labels",
+  "warn-empty",
+]
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "matches"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "without"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "search"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "matches"
+source_id = "pdfgrep-manual"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-o"]
+target = "result"
+job = "matches"
+
+[[coverage]]
+id = "count"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-c"]
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "pages"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-p"]
+target = "result"
+job = "pages"
+
+[[coverage]]
+id = "files"
+source_id = "pdfgrep-manual"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-l"]
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "without"
+source_id = "pdfgrep-manual"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-L"]
+target = "result"
+job = "without"
+
+[[coverage]]
+id = "check"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-q"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "show-help"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "pdfgrep-help"
+kind = "operation"
+source = "pdfgrep"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "ignore-case"
+source_id = "pdfgrep-help"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-i"]
+target = "parameter"
+job = "search"
+name = "ignore-case"
+assertion = "search-ignore-case"
+
+[[coverage]]
+id = "perl-regexp"
+source_id = "pdfgrep-help"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-P"]
+target = "parameter"
+job = "search"
+name = "perl-regexp"
+assertion = "search-perl-regexp"
+
+[[coverage]]
+id = "max-count"
+source_id = "pdfgrep-help"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-m"]
+target = "parameter"
+job = "search"
+name = "max-count"
+assertion = "search-max-count"
+
+[[coverage]]
+id = "recursive"
+source_id = "pdfgrep-help"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-r"]
+target = "parameter"
+job = "search"
+name = "recursive"
+assertion = "search-recursive"
+
+[[coverage]]
+id = "fixed-strings"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-F"]
+target = "parameter"
+job = "search"
+name = "fixed-strings"
+assertion = "search-fixed-strings"
+
+[[coverage]]
+id = "also"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-e"]
+target = "parameter"
+job = "search"
+name = "also"
+assertion = "search-also"
+
+[[coverage]]
+id = "pattern-file"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-f"]
+target = "parameter"
+job = "search"
+name = "pattern-file"
+assertion = "search-pattern-file"
+
+[[coverage]]
+id = "after"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-A"]
+target = "parameter"
+job = "search"
+name = "after"
+assertion = "search-after"
+
+[[coverage]]
+id = "before"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["-B"]
+target = "parameter"
+job = "search"
+name = "before"
+assertion = "search-before"
+
+[[coverage]]
+id = "include"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["--include"]
+target = "parameter"
+job = "search"
+name = "include"
+assertion = "search-include"
+
+[[coverage]]
+id = "exclude"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["--exclude"]
+target = "parameter"
+job = "search"
+name = "exclude"
+assertion = "search-exclude"
+
+[[coverage]]
+id = "page-range"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["--page-range"]
+target = "parameter"
+job = "search"
+name = "page-range"
+assertion = "search-page-range"
+
+[[coverage]]
+id = "page-labels"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["--page-number=label"]
+target = "parameter"
+job = "search"
+name = "page-labels"
+assertion = "search-page-labels"
+
+[[coverage]]
+id = "warn-empty"
+source_id = "pdfgrep-manual"
+kind = "flag"
+source = "pdfgrep"
+flags = ["--warn-empty"]
+target = "parameter"
+job = "search"
+name = "warn-empty"
+assertion = "search-warn-empty"

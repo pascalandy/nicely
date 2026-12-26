@@ -927,7 +927,13 @@ command = "uv tool install pyhanko-cli"
 kind = "cli"
 collections = ["pdf"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "pdfgrep"
+access = "open"
+
+[tool.pdfgrep.install.macos]
+with = "brew"
+command = "brew install pdfgrep"
 
 [tool.pdfgrep.install.linux]
 with = "pacman"
