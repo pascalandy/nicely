@@ -102,7 +102,7 @@ Each correction lands at the highest of four verification levels that can preven
 | `transcript` | Transcribes one selected YouTube video | external |
 | `docs` | Would show selected project docs in one local site. See [XT-104](ideas.md#parked-providers) | external |
 
-[First-party providers](providers.md) lists all sixty-one providers in `providers/` (`skill`, `agent`, `transcript`, and the fifty-eight distilled CLI providers) and is checked against `providers/*/manifest.toml`.
+[First-party providers](providers.md) lists all sixty-two providers in `providers/` (`skill`, `agent`, `transcript`, and the fifty-nine distilled CLI providers) and is checked against `providers/*/manifest.toml`.
 The [tool graph](../tool-graph/README.md) records each tool that Nicely could distill, its status, and how it installs.
 [Command tree](core-spec.md#command-tree) lists the names that core reserves. `transcript` is not the first thing a visitor should try, because it needs a Deepgram key.
 [M18](../milestones/M18-extension-template.md) shipped the provider template before standalone repositories such as `ncly-video-convert` and `ncly-image-shrink`.

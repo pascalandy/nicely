@@ -10,6 +10,7 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `avifenc` | external | `avifenc`, `avifdec` | none | none | Encode local JPEG, PNG, and Y4M images to AVIF as a still, grid, progressive, or layered image | Distilled; verified with `just distill verify` |
 | `cjxl` | external | `cjxl`, `djxl` | none | none | Encode local images to JPEG XL, transcode a JPEG losslessly, and benchmark an encode | Distilled; verified with `just distill verify` |
+| `exiftool` | external | `exiftool`, `perl` | none | none | Read, change, copy, and remove the metadata of photos, videos, and documents with ExifTool | Distilled; verified with `just distill verify` |
 | `graphicsmagick` | external | `gm` | none | none | Convert, change, compare, and combine images with GraphicsMagick | Distilled; verified with `just distill verify` |
 | `imagemagick` | external | `magick` | none | none | Convert, change, compare, and combine images with ImageMagick | Distilled; verified with `just distill verify` |
 | `jpegoptim` | external | `jpegoptim` | none | none | Make local JPEG files smaller, remove their metadata, and change their layout | Distilled; verified with `just distill verify` |
