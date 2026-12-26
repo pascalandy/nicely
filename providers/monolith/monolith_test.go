@@ -29,16 +29,35 @@ type flags = map[string]string
 
 func tool(t *testing.T, extra string) {
 	t.Helper()
-	data, err := filepath.Abs("client/testdata")
-	if err != nil {
-		t.Fatal(err)
-	}
-	bin := t.TempDir()
+	bin, data := t.TempDir(), assets(t)
 	script := strings.Replace(fake, "EXTRA", "DATA='"+data+"'\n"+extra, 1)
 	if err := os.WriteFile(filepath.Join(bin, "monolith"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin)
+}
+
+// assets copies the recorded pages and logs, and makes the files that the logs name. The provider reads each one.
+func assets(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for _, name := range []string{"page", "bare", "isolated"} {
+		page, err := os.ReadFile("client/testdata/" + name + ".real")
+		if err != nil {
+			t.Fatal(err)
+		}
+		log, err := os.ReadFile("client/testdata/" + name + ".log")
+		if err != nil {
+			t.Fatal(err)
+		}
+		writeFile(t, filepath.Join(dir, name+".real"), string(page))
+		writeFile(t, filepath.Join(dir, name+".log"), strings.ReplaceAll(string(log), "/tmp/work/", dir+"/"))
+	}
+	for _, name := range []string{"style.css", "more.css", "f.woff2", "red.png", "a.mp3", "v.mp4", "frame.html"} {
+		writeFile(t, filepath.Join(dir, name), name)
+	}
+	writeFile(t, filepath.Join(dir, "app.js"), "var app=\"js-mark\";\n")
+	return dir
 }
 
 // answer is an extra script that writes a small page and the given lines of the log.
