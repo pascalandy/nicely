@@ -1,0 +1,139 @@
+format_version = 1
+contract_version = 1
+domain = "veracrypt"
+
+# No version here: doctor would run "veracrypt --version", which opens a window on a desktop. The client checks it with -t.
+[programs.veracrypt]
+install = { brew = ["brew", "install", "--cask", "veracrypt"], pacman = ["sudo", "pacman", "-S", "veracrypt"] }
+
+[[errors]]
+code = "VERACRYPT_FILE_NOT_FOUND"
+exit = 2
+commands = ["veracrypt volume create"]
+
+[[errors]]
+code = "VERACRYPT_PERMISSION_DENIED"
+exit = 2
+commands = ["veracrypt volume create", "veracrypt keyfile create"]
+
+[[errors]]
+code = "VERACRYPT_INVALID_PASSWORD"
+exit = 2
+commands = ["veracrypt volume create"]
+
+[[errors]]
+code = "VERACRYPT_OUTPUT_EXISTS"
+exit = 2
+commands = ["veracrypt volume create", "veracrypt keyfile create"]
+
+[[errors]]
+code = "VERACRYPT_NO_SPACE"
+exit = 2
+commands = ["veracrypt volume create", "veracrypt keyfile create"]
+
+[[errors]]
+code = "VERACRYPT_SELF_TEST_FAILED"
+exit = 1
+
+[[commands]]
+path = "veracrypt"
+summary = "veracrypt.summary"
+examples = [
+  "ncly veracrypt volume create private.hc --size 100M --password-file password.txt --dry-run",
+  "ncly veracrypt keyfile create private.key",
+  "ncly veracrypt test",
+]
+
+[[commands]]
+path = "veracrypt keyfile"
+summary = "veracrypt.command.keyfile"
+
+[[commands]]
+path = "veracrypt volume"
+summary = "veracrypt.command.volume"
+
+[[commands]]
+path = "veracrypt volume create"
+summary = "veracrypt.command.volume_create"
+examples = [
+  "ncly veracrypt volume create private.hc --size 100M --password-file password.txt --dry-run",
+  "ncly veracrypt volume create private.hc --size 2G --password-file password.txt --encryption aes-twofish-serpent --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["veracrypt"] }
+args = [
+  { name = "volume", required = true, summary = "veracrypt.arg.volume" },
+]
+flags = [
+  { name = "size", shorthand = "s", value = "size", required = true, summary = "veracrypt.flag.size" },
+  { name = "password-file", shorthand = "p", value = "file", required = true, summary = "veracrypt.flag.password_file" },
+  { name = "encryption", value = "name", values = ["aes", "serpent", "twofish", "camellia", "kuznyechik", "aes-twofish", "aes-twofish-serpent", "camellia-kuznyechik", "camellia-serpent", "kuznyechik-aes", "kuznyechik-serpent-camellia", "kuznyechik-twofish", "serpent-aes", "serpent-twofish-aes", "twofish-serpent"], default = "aes", summary = "veracrypt.flag.encryption" },
+  { name = "hash", value = "name", values = ["sha-512", "sha-256", "blake2s-256", "whirlpool", "streebog", "argon2id"], default = "sha-512", summary = "veracrypt.flag.hash" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "encryption", "hash"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 299008 }
+encryption = { type = "string" }
+hash = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "bytes", "encryption", "hash"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+bytes = { type = "integer", minimum = 299008 }
+encryption = { type = "string" }
+hash = { type = "string" }
+
+[[commands]]
+path = "veracrypt keyfile create"
+summary = "veracrypt.command.keyfile_create"
+examples = [
+  "ncly veracrypt keyfile create private.key --dry-run",
+  "ncly veracrypt keyfile create private.key --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["veracrypt"] }
+args = [
+  { name = "keyfile", required = true, summary = "veracrypt.arg.keyfile" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { const = 128 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks", "output", "bytes"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+output = { type = "string" }
+bytes = { const = 128 }
+
+[[commands]]
+path = "veracrypt test"
+summary = "veracrypt.command.test"
+examples = ["ncly veracrypt test", "ncly veracrypt test --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["veracrypt"] }
+
+[commands.result.schema]
+type = "object"
+required = ["passed"]
+properties = { passed = { const = true } }

@@ -1,0 +1,295 @@
+# Excerpts of the VeraCrypt source at the tag VeraCrypt_1.26.31.
+# https://github.com/veracrypt/VeraCrypt/tree/VeraCrypt_1.26.31/src
+# Apache License 2.0 and TrueCrypt License 3.0, as License.txt of that tree says.
+
+== src/Main/Unix/Main.cpp, lines 99-127
+#ifdef __WXGTK__
+		if (!getenv ("DISPLAY") && !getenv ("WAYLAND_DISPLAY"))
+			forceTextUI = true;
+#endif
+
+		// Initialize application
+		if (forceTextUI || (argc > 1 && (strcmp (argv[1], "-t") == 0 || strcmp (argv[1], "--text") == 0)))
+		{
+			Application::Initialize (UserInterfaceType::Text);
+		}
+		else
+		{
+#if defined (TC_MACOSX) && !defined (TC_NO_GUI)
+			if (argc > 1 && !(argc == 2 && strstr (argv[1], "-psn_") == argv[1]))
+			{
+				ProcessSerialNumber p;
+				if (GetCurrentProcess (&p) == noErr)
+				{
+					TransformProcessType (&p, kProcessTransformToForegroundApplication);
+					SetFrontProcess (&p);
+				}
+			}
+#endif
+			Application::Initialize (UserInterfaceType::Graphic);
+		}
+
+		Application::SetExitCode (1);
+
+		// Start application
+
+== src/Main/CommandLineInterface.cpp, lines 25-43
+	static shared_ptr <Pkcs5Kdf> FindKdfAlgorithm (const wxString &name)
+	{
+		foreach (shared_ptr <Pkcs5Kdf> kdf, Pkcs5Kdf::GetAvailableAlgorithms())
+		{
+			wxString kdfName (kdf->GetName());
+			shared_ptr <Hash> hash = kdf->GetHash();
+			wxString hashName (hash->GetName());
+			wxString hashAltName (hash->GetAltName());
+			if (kdfName.IsSameAs (name, false)
+				|| (kdf->IsArgon2() && name.IsSameAs (L"Argon2id", false)))
+				return kdf;
+
+			if (!kdf->IsArgon2()
+				&& (hashName.IsSameAs (name, false) || hashAltName.IsSameAs (name, false)))
+				return kdf;
+		}
+
+		return shared_ptr <Pkcs5Kdf> ();
+	}
+
+== src/Main/CommandLineInterface.cpp, lines 331-343
+		if (parser.Found (L"encryption", &str))
+		{
+			ArgEncryptionAlgorithm.reset();
+
+			foreach (shared_ptr <EncryptionAlgorithm> ea, EncryptionAlgorithm::GetAvailableAlgorithms())
+			{
+				if (!ea->IsDeprecated() && wxString (ea->GetName()).IsSameAs (str, false))
+					ArgEncryptionAlgorithm = ea;
+			}
+
+			if (!ArgEncryptionAlgorithm)
+				throw_err (LangString["UNKNOWN_OPTION"] + L": " + str);
+		}
+
+== src/Main/TextUserInterface.cpp, lines 693-708
+		// Normal file-hosted volumes replace their destination. Require explicit
+		// overwrite authorization, matching the graphical creation wizard.
+		if (options->Type == VolumeType::Normal
+			&& !options->Path.IsDevice()
+			&& FilesystemPath (wstring (options->Path)).IsFile()
+			&& !CmdLine->ArgForce)
+		{
+			wxString confirmMsg = wxString::Format (
+				LangString["OVERWRITEPROMPT"], wstring (options->Path).c_str());
+
+			if (Preferences.NonInteractive)
+				throw_err (confirmMsg);
+
+			if (!AskYesNo (confirmMsg, false, true))
+				throw UserAbort (SRC_POS);
+		}
+
+== src/Main/TextUserInterface.cpp, lines 2055-2080
+	void TextUserInterface::UserEnrichRandomPool () const
+	{
+		RandomNumberGenerator::Start();
+
+		if (RandomNumberGenerator::IsEnrichedByUser())
+			return;
+
+		if (CmdLine->ArgHash)
+			RandomNumberGenerator::SetHash (CmdLine->ArgHash->GetHash());
+
+		if (!CmdLine->ArgRandomSourcePath.IsEmpty())
+		{
+			SecureBuffer buffer (RandomNumberGenerator::PoolSize);
+			File randSourceFile;
+
+			randSourceFile.Open (CmdLine->ArgRandomSourcePath, File::OpenRead);
+
+			for (size_t i = 0; i < buffer.Size(); ++i)
+			{
+				if (randSourceFile.Read (buffer.GetRange (i, 1)) < 1)
+					break;
+			}
+
+			RandomNumberGenerator::AddToPool (buffer);
+			RandomNumberGenerator::SetEnrichedByUserStatus (true);
+		}
+
+== src/Main/UserInterface.cpp, lines 1244-1290
+			case CommandId::ChangePassword:
+				commandUsesPassword = true;
+				break;
+			default:
+				break;
+			}
+
+			// The password is the first line of standard input (a final line
+			// feed is optional). It is read as bytes into a fixed, wiped buffer
+			// and decoded as a whole in the character set of LC_CTYPE. Decoding
+			// while reading (wcin) silently stopped at an invalid or incomplete
+			// character. Only the first line is read.
+			SecureBuffer pwdBytes (VolumePassword::MaxSize * MB_LEN_MAX);
+			size_t pwdLength = 0;
+			bool pwdTooLong = false;
+			int c;
+
+			while ((c = getc (stdin)) != EOF && c != '\n')
+			{
+				if (pwdLength < pwdBytes.Size())
+					pwdBytes.Ptr()[pwdLength++] = (uint8) c;
+				else
+				{
+					// The writer may never close the pipe or send a line feed.
+					if (commandUsesPassword)
+						throw_err (L"The password from standard input is too long");
+					pwdTooLong = true;
+				}
+			}
+
+			bool pwdRead = !ferror (stdin) && (c == '\n' || pwdLength > 0);
+
+			wstring pwdInput;
+			finally_do_arg (wstring *, &pwdInput, { StringConverter::Erase (*finally_arg); });
+			bool pwdDecoded = pwdRead && !pwdTooLong
+				&& DecodeStandardInputPassword (pwdBytes.Ptr(), pwdLength, pwdInput);
+
+			if (commandUsesPassword)
+			{
+				// A failed read must not become a shorter or empty password
+				// (keyfiles may open the volume with one).
+				if (!pwdRead)
+					throw_err (L"Cannot read the password from standard input");
+				if (!pwdDecoded)
+					throw_err (StringFormatter (L"The password from standard input is not valid in the character encoding of the current locale ({0})", wstring (StringConverter::ToWide (nl_langinfo (CODESET)))));
+			}
+
+
+== src/Main/UserInterface.cpp, lines 1924-1930
+	void UserInterface::Test () const
+	{
+		if (!PlatformTest::TestAll())
+			throw TestFailed (SRC_POS);
+
+		CoreTest::TestAll();
+		EncryptionTest::TestAll();
+
+== src/Main/UserInterface.cpp, lines 488-504
+
+		// bad_alloc
+		const bad_alloc *outOfMemory = dynamic_cast <const bad_alloc *> (&ex);
+		if (outOfMemory)
+			return LangString["LINUX_OOM"];
+
+		// Unresolved exceptions
+		string typeName (StringConverter::GetTypeName (typeid (ex)));
+		size_t pos = typeName.find ("VeraCrypt::");
+		if (pos != string::npos)
+		{
+			return StringConverter::ToWide (typeName.substr (pos + string ("VeraCrypt::").size()))
+				+ L" at " + StringConverter::ToWide (ex.what());
+		}
+
+		return StringConverter::ToWide (typeName) + L" at " + StringConverter::ToWide (ex.what());
+	}
+
+== src/Core/CoreBase.cpp, lines 110-118
+	void CoreBase::CreateKeyfile (const FilePath &keyfilePath) const
+	{
+		SecureBuffer keyfileBuffer (VolumePassword::MaxSize);
+		RandomNumberGenerator::GetData (keyfileBuffer);
+
+		File keyfile;
+		keyfile.Open (keyfilePath, File::CreateWrite);
+		keyfile.Write (keyfileBuffer);
+	}
+
+== src/Core/RandomNumberGenerator.cpp, lines 218-246
+	void RandomNumberGenerator::Start ()
+	{
+		ScopeLock lock (AccessMutex);
+
+		if (IsRunning())
+			return;
+
+		BytesAddedSincePoolHashMix = 0;
+		ReadOffset = 0;
+		WriteOffset = 0;
+		Running = true;
+		EnrichedByUser = false;
+
+		Pool.Allocate (PoolSize, 16);
+		Test();
+
+		if (!PoolHash)
+		{
+			// First hash algorithm is the default one
+			PoolHash = Hash::GetAvailableAlgorithms().front();
+		}
+
+		AddSystemDataToPool (true);
+	}
+
+	void RandomNumberGenerator::Stop ()
+	{
+		ScopeLock lock (AccessMutex);
+
+
+== src/Volume/EncryptionAlgorithm.cpp, lines 63-87
+	EncryptionAlgorithmList EncryptionAlgorithm::GetAvailableAlgorithms ()
+	{
+		EncryptionAlgorithmList l;
+
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new AES ()));
+        #ifndef WOLFCRYPT_BACKEND
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new Serpent ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new Twofish ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new Camellia ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new Kuznyechik ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new AESTwofish ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new AESTwofishSerpent ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new CamelliaKuznyechik ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new CamelliaSerpent ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new KuznyechikAES ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new KuznyechikSerpentCamellia ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new KuznyechikTwofish ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new SerpentAES ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new SerpentTwofishAES ()));
+		l.push_back (shared_ptr <EncryptionAlgorithm> (new TwofishSerpent ()));
+        #endif
+		return l;
+	}
+
+	size_t EncryptionAlgorithm::GetLargestKeySize (const EncryptionAlgorithmList &algorithms)
+
+== src/Volume/VolumePassword.cpp, lines 19-22
+	const size_t VolumePassword::MaxLegacySize = 64;
+	const size_t VolumePassword::MaxSize = 128;
+	const size_t VolumePassword::SmallPimPasswordSizeThreshold = 20;
+	const size_t VolumePassword::WarningSizeThreshold = 12;
+
+== src/Volume/Pkcs5Kdf.cpp, lines 77-92
+	Pkcs5KdfList Pkcs5Kdf::GetAvailableAlgorithms ()
+	{
+		Pkcs5KdfList l;
+
+		l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5HmacSha512 ()));
+		l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5HmacSha256 ()));
+        #ifndef WOLFCRYPT_BACKEND
+		l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5HmacBlake2s ()));
+                l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5HmacWhirlpool ()));
+		l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5HmacStreebog ()));
+        #ifndef VC_DCS_DISABLE_ARGON2
+		l.push_back (shared_ptr <Pkcs5Kdf> (new Pkcs5Argon2 ()));
+        #endif
+        #endif
+		return l;
+	}
+
+== src/Platform/Unix/File.cpp, lines 334-334
+		FileHandle = open (string (path).c_str(), sysFlags, S_IRUSR | S_IWUSR);
+
+== src/Common/Language.xml, entry PASSWORD_LENGTH_WARNING
+WARNING: Short passwords are easy to crack using brute force techniques! We recommend choosing a password consisting of 20 or more characters.
+
+== https://formulae.brew.sh/api/cask/veracrypt.json, version 1.26.31, key artifacts
+[{"uninstall": [{"pkgutil": "com.idrix.pkg.veracrypt"}]}, {"pkg": ["VeraCrypt_Installer.pkg"]}, {"zap": ["..."]}]

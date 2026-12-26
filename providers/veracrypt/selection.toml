@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "895c9fc1ce55ddfa265e68321d3ea744c24f86c56a10b02428c3643c3549ed78"
+request = "create a file volume, create a keyfile, and the self test. Leave out the password change, mounting, header backup and tokens"
+
+[[waves]]
+id = 1
+chosen = "create a file volume, create a keyfile, and the self test. Leave out the password change, mounting, header backup and tokens"
+selected = ["volume-create", "keyfile-create", "self-test"]

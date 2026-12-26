@@ -3076,7 +3076,8 @@ command = "sudo pacman -S gnupg"
 kind = "cli"
 collections = ["security"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "veracrypt"
 access = "open"
 
 [tool.veracrypt.install.macos]

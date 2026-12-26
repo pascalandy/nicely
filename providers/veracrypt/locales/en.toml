@@ -1,0 +1,157 @@
+# English catalog for ncly veracrypt.
+
+["veracrypt.summary"]
+description = "Summary of the provider"
+other = "Create encrypted file volumes and keyfiles, and run the self-tests of VeraCrypt"
+
+["veracrypt.command.volume"]
+description = "Summary of the volume group"
+other = "Work with encrypted file volumes"
+
+["veracrypt.command.volume_create"]
+description = "Summary of volume create"
+other = "Create a new encrypted volume in a file, without a file system"
+
+["veracrypt.command.keyfile"]
+description = "Summary of the keyfile group"
+other = "Work with keyfiles"
+
+["veracrypt.command.keyfile_create"]
+description = "Summary of keyfile create"
+other = "Create a new keyfile of random bytes"
+
+["veracrypt.command.test"]
+description = "Summary of test"
+other = "Test the encryption, hash, and key derivation algorithms of VeraCrypt"
+
+["veracrypt.arg.volume"]
+description = "Summary of the volume argument"
+other = "File of the new volume, which must not exist yet"
+
+["veracrypt.arg.keyfile"]
+description = "Summary of the keyfile argument"
+other = "New keyfile, which must not exist yet"
+
+["veracrypt.flag.size"]
+description = "Summary of --size"
+other = "Size of the file in bytes, or with K, M, G, or T, such as 100M. The headers take 256 KiB of it"
+
+["veracrypt.flag.password_file"]
+description = "Summary of --password-file"
+other = "File that holds only the password, on one line"
+
+["veracrypt.flag.encryption"]
+description = "Summary of --encryption"
+other = "Encryption algorithm, or several in a row"
+
+["veracrypt.flag.hash"]
+description = "Summary of --hash"
+other = "Hash algorithm that turns the password into a key"
+
+["veracrypt.text.volume"]
+description = "Human output of volume create. Path is a quoted path, Size is a size with its unit"
+other = "Created the volume {{.Path}} ({{.Size}}). It has no file system yet."
+
+["veracrypt.text.volume_plan"]
+description = "Human output of the dry run of volume create"
+other = "Would create the volume {{.Path}} ({{.Size}})."
+
+["veracrypt.text.keyfile"]
+description = "Human output of keyfile create"
+other = "Created the keyfile {{.Path}} ({{.Size}}). Keep a copy: a lost keyfile cannot be made again."
+
+["veracrypt.text.keyfile_plan"]
+description = "Human output of the dry run of keyfile create"
+other = "Would create the keyfile {{.Path}} ({{.Size}})."
+
+["veracrypt.text.test"]
+description = "Human output of a passed self-test"
+other = "All the self-tests of VeraCrypt passed."
+
+["veracrypt.error.file_not_found"]
+description = "Error for a missing password file"
+other = "Password file not found: {{.Path}}."
+
+["veracrypt.hint.file_not_found"]
+description = "Hint for a missing password file"
+other = "Check the path in --password-file."
+
+["veracrypt.error.permission_denied"]
+description = "Error for a file or a folder that the user cannot use"
+other = "Permission denied: {{.Path}}."
+
+["veracrypt.hint.permission_denied"]
+description = "Hint for a file or a folder that the user cannot use"
+other = "Give your user the right to read the password file and to write in the folder of the new file."
+
+["veracrypt.error.invalid_password"]
+description = "Error for a password that VeraCrypt cannot use. Path is the password file or the volume"
+other = "No usable password for {{.Path}}."
+
+["veracrypt.hint.invalid_password"]
+description = "Hint for a password that VeraCrypt cannot use"
+other = "Put only the password in the file, on one line of UTF-8 text of 1 to 128 bytes, without control characters."
+
+["veracrypt.error.output_exists"]
+description = "Error for an occupied path"
+other = "A file already exists: {{.Path}}."
+
+["veracrypt.hint.output_exists"]
+description = "Hint for an occupied path"
+other = "Choose a new name. This command never replaces a file, because an old volume or keyfile would be lost for good."
+
+["veracrypt.error.no_space"]
+description = "Error for a volume larger than the free space"
+other = "Not enough free space to create {{.Path}}."
+
+["veracrypt.hint.no_space"]
+description = "Hint for a volume larger than the free space"
+other = "The disk needs twice the size of the volume while the command checks it. Lower --size, or choose another disk."
+
+["veracrypt.error.self_test_failed"]
+description = "Error for a failed self-test"
+other = "VeraCrypt failed its own self-tests."
+
+["veracrypt.hint.self_test_failed"]
+description = "Hint for a failed self-test"
+other = "Do not create or open a volume with this installation. Install VeraCrypt again, then run ncly veracrypt test."
+
+["veracrypt.error.version"]
+description = "Error for a VeraCrypt without a supported version. Found is a quoted version, empty when VeraCrypt gives none"
+other = "This provider needs VeraCrypt {{.Version}} or newer. Found: {{.Found}}."
+
+["veracrypt.hint.version"]
+description = "Hint for a VeraCrypt without a supported version"
+other = "Update VeraCrypt with your package manager."
+
+["veracrypt.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["veracrypt.hint.output"]
+description = "Hint for an invalid path of the new file"
+other = "Pass a new file name in a folder that exists."
+
+["veracrypt.hint.password_file"]
+description = "Hint for a password file that is no regular file"
+other = "Pass the path of a regular file in --password-file."
+
+["veracrypt.hint.size"]
+description = "Hint for an invalid size"
+other = "Pass at least 292K, as a multiple of 512 bytes, such as 100M or 2G."
+
+["veracrypt.hint.encryption"]
+description = "Hint for an unknown encryption algorithm"
+other = "Run ncly describe veracrypt volume create to see the names, or leave out --encryption for AES."
+
+["veracrypt.hint.hash"]
+description = "Hint for an unknown hash algorithm"
+other = "Pass sha-512, sha-256, blake2s-256, whirlpool, streebog, or argon2id."
+
+["veracrypt.error.runtime"]
+description = "Error for an unexpected failure of VeraCrypt"
+other = "VeraCrypt did not finish the work: {{.Detail}}."
+
+["veracrypt.hint.runtime"]
+description = "Hint for an unexpected failure of VeraCrypt"
+other = "Run ncly veracrypt test, then try again."

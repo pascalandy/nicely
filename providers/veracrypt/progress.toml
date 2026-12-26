@@ -1,0 +1,160 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "17f348d13757985f713435adb1a636e5b0fededa55b9a774bd3f2fae73d06bb2"
+
+[[jobs]]
+id = "volume-create"
+source = "veracrypt"
+flags = ["--create"]
+class = "command"
+wave = 1
+command = "veracrypt volume create"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "keyfile-create"
+source = "veracrypt"
+flags = ["--create-keyfile"]
+class = "command"
+wave = 1
+command = "veracrypt keyfile create"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "self-test"
+source = "veracrypt"
+flags = ["--test"]
+class = "command"
+wave = 1
+command = "veracrypt test"
+status = "implemented"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "mount"
+source = "veracrypt"
+flags = ["--mount"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "auto-mount"
+source = "veracrypt"
+flags = ["--auto-mount"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "unmount"
+source = "veracrypt"
+flags = ["--unmount"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "list-mounted"
+source = "veracrypt"
+flags = ["--list"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "volume-properties"
+source = "veracrypt"
+flags = ["--volume-properties"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "token-keyfile-import"
+source = "veracrypt"
+flags = ["--import-token-keyfiles"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "token-keyfile-export"
+source = "veracrypt"
+flags = ["--export-token-keyfile"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "token-keyfile-delete"
+source = "veracrypt"
+flags = ["--delete-token-keyfiles"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "token-keyfile-list"
+source = "veracrypt"
+flags = ["--list-token-keyfiles"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "background-task"
+source = "veracrypt"
+flags = ["--background-task"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "change-password"
+source = "veracrypt"
+flags = ["--change"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "header-backup"
+source = "veracrypt"
+flags = ["--backup-headers"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "header-restore"
+source = "veracrypt"
+flags = ["--restore-headers"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "dismount"
+source = "veracrypt"
+flags = ["--dismount"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "preferences-save"
+source = "veracrypt"
+flags = ["--save-preferences"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "preferences-load"
+source = "veracrypt"
+flags = ["--load-preferences"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "veracrypt"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "veracrypt"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

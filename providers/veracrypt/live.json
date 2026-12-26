@@ -1,0 +1,418 @@
+{
+  "Fixtures": {
+    "line.txt": "YSB0aHJvd2F3YXkgcGFzc3dvcmQgMQo=",
+    "accents.txt": "w6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6kNCg==",
+    "empty.txt": "",
+    "long.txt": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhCg==",
+    "old.hc": "YW4gb2xkIHZvbHVtZQo=",
+    "old.bin": "YW4gb2xkIGtleWZpbGUK"
+  },
+  "Limits": {
+    "AssertionSeconds": 120,
+    "RunSeconds": 900
+  },
+  "Cases": [
+    {
+      "ID": "veracrypt-volume",
+      "Assertions": [
+        {
+          "Job": "volume-create",
+          "ID": "volume-create",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "line.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 299008
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-size",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "1M",
+            "--password-file",
+            "line.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 1048576
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-encryption",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "line.txt",
+            "--encryption",
+            "aes-twofish-serpent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 299008
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-hash",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "line.txt",
+            "--hash",
+            "whirlpool",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 299008
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-password",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "accents.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 299008
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-dry-run",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "line.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "dry_run": true,
+              "bytes": 299008
+            },
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-occupied",
+          "Args": [
+            "volume",
+            "create",
+            "old.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "line.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_OUTPUT_EXISTS",
+            "Files": {
+              "old.hc": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-no-password-file",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "none.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_FILE_NOT_FOUND",
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-empty-password",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "empty.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_INVALID_PASSWORD",
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-long-password",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "299008",
+            "--password-file",
+            "long.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_INVALID_PASSWORD",
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-small",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "298496",
+            "--password-file",
+            "line.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "volume-create",
+          "ID": "volume-create-no-space",
+          "Args": [
+            "volume",
+            "create",
+            "new.hc",
+            "--size",
+            "8000000T",
+            "--password-file",
+            "line.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_NO_SPACE",
+            "Files": {
+              "new.hc": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "veracrypt-keyfile",
+      "Assertions": [
+        {
+          "Job": "keyfile-create",
+          "ID": "keyfile-create",
+          "Args": [
+            "keyfile",
+            "create",
+            "new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "bytes": 128
+            },
+            "Files": {
+              "new.key": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "keyfile-create",
+          "ID": "keyfile-create-dry-run",
+          "Args": [
+            "keyfile",
+            "create",
+            "new.key",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "dry_run": true,
+              "bytes": 128
+            },
+            "Files": {
+              "new.key": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "keyfile-create",
+          "ID": "keyfile-create-occupied",
+          "Args": [
+            "keyfile",
+            "create",
+            "old.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VERACRYPT_OUTPUT_EXISTS",
+            "Files": {
+              "old.bin": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "keyfile-create",
+          "ID": "keyfile-create-no-folder",
+          "Args": [
+            "keyfile",
+            "create",
+            "none/new.key",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "veracrypt-test",
+      "Assertions": [
+        {
+          "Job": "self-test",
+          "ID": "self-test",
+          "Args": [
+            "test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

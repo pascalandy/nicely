@@ -1,0 +1,418 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "veracrypt"
+executable = "veracrypt"
+public_name = "veracrypt"
+version = "1.26.31"
+
+[[sources]]
+id = "veracrypt-help"
+kind = "help"
+revision = "1.26.31"
+location = "sources/veracrypt-help.txt"
+sha256 = "d195233f4a5b9f32cdaa423a52c41922ff9436d3edef09a000c87a88f4c4ef19"
+items = [
+  "volume-create",
+  "keyfile-create",
+  "self-test",
+  "size",
+  "encryption",
+  "hash",
+  "stdin",
+  "mount",
+  "auto-mount",
+  "unmount",
+  "emergency-unmount",
+  "list-mounted",
+  "volume-properties",
+  "token-keyfile-import",
+  "token-keyfile-export",
+  "token-keyfile-delete",
+  "token-keyfile-list",
+  "security-token-keyfile-list",
+  "emv-token-keyfile-list",
+  "background-task",
+  "change-password",
+  "header-backup",
+  "header-restore",
+  "dismount",
+  "preferences-save",
+  "preferences-load",
+  "show-help",
+  "show-version",
+]
+
+[[jobs]]
+id = "volume-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "keyfile-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "self-test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mount"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "auto-mount"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unmount"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-mounted"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "volume-properties"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "token-keyfile-import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "token-keyfile-export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "token-keyfile-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "token-keyfile-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "background-task"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "change-password"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "header-backup"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "header-restore"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "dismount"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[jobs]]
+id = "preferences-save"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "preferences-load"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "volume-create"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--create"]
+target = "result"
+job = "volume-create"
+
+[[coverage]]
+id = "keyfile-create"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--create-keyfile"]
+target = "result"
+job = "keyfile-create"
+
+[[coverage]]
+id = "self-test"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--test"]
+target = "result"
+job = "self-test"
+
+[[coverage]]
+id = "size"
+source_id = "veracrypt-help"
+kind = "flag"
+source = "veracrypt"
+flags = ["--size"]
+target = "parameter"
+job = "volume-create"
+name = "size"
+assertion = "volume-create-size"
+
+[[coverage]]
+id = "encryption"
+source_id = "veracrypt-help"
+kind = "flag"
+source = "veracrypt"
+flags = ["--encryption"]
+target = "parameter"
+job = "volume-create"
+name = "encryption"
+assertion = "volume-create-encryption"
+
+[[coverage]]
+id = "hash"
+source_id = "veracrypt-help"
+kind = "flag"
+source = "veracrypt"
+flags = ["--hash"]
+target = "parameter"
+job = "volume-create"
+name = "hash"
+assertion = "volume-create-hash"
+
+[[coverage]]
+id = "stdin"
+source_id = "veracrypt-help"
+kind = "flag"
+source = "veracrypt"
+flags = ["--stdin"]
+target = "parameter"
+job = "volume-create"
+name = "password-file"
+assertion = "volume-create-password"
+
+[[coverage]]
+id = "mount"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--mount"]
+target = "result"
+job = "mount"
+
+[[coverage]]
+id = "auto-mount"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--auto-mount"]
+target = "result"
+job = "auto-mount"
+
+[[coverage]]
+id = "unmount"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--unmount"]
+target = "result"
+job = "unmount"
+
+[[coverage]]
+id = "emergency-unmount"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--unmount", "--emergency-unmount"]
+target = "result"
+job = "unmount"
+
+[[coverage]]
+id = "list-mounted"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--list"]
+target = "result"
+job = "list-mounted"
+
+[[coverage]]
+id = "volume-properties"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--volume-properties"]
+target = "result"
+job = "volume-properties"
+
+[[coverage]]
+id = "token-keyfile-import"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--import-token-keyfiles"]
+target = "result"
+job = "token-keyfile-import"
+
+[[coverage]]
+id = "token-keyfile-export"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--export-token-keyfile"]
+target = "result"
+job = "token-keyfile-export"
+
+[[coverage]]
+id = "token-keyfile-delete"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--delete-token-keyfiles"]
+target = "result"
+job = "token-keyfile-delete"
+
+[[coverage]]
+id = "token-keyfile-list"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--list-token-keyfiles"]
+target = "result"
+job = "token-keyfile-list"
+
+[[coverage]]
+id = "security-token-keyfile-list"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--list-securitytoken-keyfiles"]
+target = "result"
+job = "token-keyfile-list"
+
+[[coverage]]
+id = "emv-token-keyfile-list"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--list-emvtoken-keyfiles"]
+target = "result"
+job = "token-keyfile-list"
+
+[[coverage]]
+id = "background-task"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--background-task"]
+target = "result"
+job = "background-task"
+
+[[coverage]]
+id = "change-password"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--change"]
+target = "exclusion"
+job = "change-password"
+
+[[coverage]]
+id = "header-backup"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--backup-headers"]
+target = "exclusion"
+job = "header-backup"
+
+[[coverage]]
+id = "header-restore"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--restore-headers"]
+target = "exclusion"
+job = "header-restore"
+
+[[coverage]]
+id = "dismount"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--dismount"]
+target = "exclusion"
+job = "dismount"
+
+[[coverage]]
+id = "preferences-save"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--save-preferences"]
+target = "exclusion"
+job = "preferences-save"
+
+[[coverage]]
+id = "preferences-load"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--load-preferences"]
+target = "exclusion"
+job = "preferences-load"
+
+[[coverage]]
+id = "show-help"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "veracrypt-help"
+kind = "operation"
+source = "veracrypt"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

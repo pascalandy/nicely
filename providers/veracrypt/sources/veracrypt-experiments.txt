@@ -1,0 +1,94 @@
+# VeraCrypt 1.26.31 (Arch package veracrypt 1.26.31-2) in a throwaway container without a display, on 2026-12-26.
+# Setup: HOME=/nonexistent, LC_ALL=C.UTF-8. pw, long, and accent hold invented passwords. link points to real/nested. No volume was opened or mounted.
+# The progress lines that start with Done: are left out.
+
+$ veracrypt --version
+exit 0
+stdout: VeraCrypt 1.26.31
+
+$ veracrypt -t --non-interactive --test
+exit 0
+stdout: Self-tests of all algorithms passed
+
+$ veracrypt -t --non-interactive --create a.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 0
+stdout: The VeraCrypt volume has been successfully created.
+a.hc 299008 bytes mode 600
+
+$ veracrypt -t --non-interactive --create b.hc --size=1M --encryption=Serpent --hash=Whirlpool --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < accent
+exit 0
+stdout: The VeraCrypt volume has been successfully created.
+b.hc 1048576 bytes mode 600
+
+$ veracrypt -t --non-interactive --create-keyfile a.key --random-source=random.bin
+exit 0
+stdout: Keyfiles have been successfully created.
+a.key 128 bytes mode 600
+
+$ veracrypt -t --non-interactive --create a.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: WARNING: The file '/work/a.hc' already exists!
+stderr: IMPORTANT: VERACRYPT WILL NOT ENCRYPT THE FILE, BUT IT WILL DELETE IT. Are you sure you want to delete the file and replace it with a new VeraCrypt container?
+
+$ sha256sum a.key > before; veracrypt -t --non-interactive --create-keyfile a.key --random-source=random.bin; sha256sum --status -c before || echo 'the old keyfile is gone'
+exit 0
+stdout: Keyfiles have been successfully created.
+stdout: the old keyfile is gone
+
+$ veracrypt -t --non-interactive --create c.hc --size=298496 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: Incorrect volume size
+
+$ veracrypt -t --non-interactive --create c.hc --size=8000000T --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: Incorrect volume size
+
+$ veracrypt -t --non-interactive --create d.hc --size=299009 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 0
+stdout: The VeraCrypt volume has been successfully created.
+d.hc 299520 bytes
+
+$ veracrypt -t --non-interactive --create e.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < long
+exit 1
+stderr: Error: The entered password is too long: its UTF-8 representation exceeds 128 bytes.
+
+$ veracrypt -t --non-interactive --create e.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < /dev/null
+exit 1
+stderr: Error: Cannot read the password from standard input
+
+$ LC_ALL=C veracrypt -t --non-interactive --create e.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < accent
+exit 1
+stderr: Error: The password from standard input is not valid in the character encoding of the current locale (ANSI_X3.4-1968)
+
+$ veracrypt -t --non-interactive --create e.hc --size=299008 --encryption=des --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: Unknown option: des
+
+$ veracrypt -t --non-interactive --create e.hc --size=299008 --encryption=aes --hash=sha-1 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: Unknown option: sha-1
+
+$ veracrypt -t --non-interactive --create none/e.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 1
+stderr: Error: No such file or directory:
+stderr: /work/none/e.hc
+stderr: VeraCrypt::File::Open:351
+
+$ veracrypt -t --non-interactive --create link/../f.hc --size=299008 --encryption=aes --hash=sha-512 --volume-type=normal --filesystem=none --pim=0 --keyfiles= --random-source=random.bin --stdin < pw
+exit 0
+stdout: The VeraCrypt volume has been successfully created.
+ls: cannot access 'real/f.hc': No such file or directory
+f.hc
+
+$ LC_ALL=fr_FR.UTF-8 LANG=fr_FR.UTF-8 veracrypt -t --non-interactive --test
+exit 0
+stdout: Auto-tests de tous les algorithmes r?ussis
+
+$ DISPLAY=:99 timeout 8 veracrypt --version
+exit 1
+stderr: 02:27:38: Error: Unable to initialize GTK+, is DISPLAY set properly?
+
+$ DISPLAY=:99 timeout 8 veracrypt -t --non-interactive --version
+exit 0
+stdout: VeraCrypt 1.26.31
+

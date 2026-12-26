@@ -1,0 +1,124 @@
+# Intake record for VeraCrypt 1.26.31. Facts come from the installed help, the source at its tag, and free local experiments on throwaway files.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity and access: the Arch package veracrypt 1.26.31-2 installs the executable veracrypt. It needs no account and no network for these jobs."
+source = "sources/veracrypt-help.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "The usage line and the output of --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Interface: -t must be the first argument. Without it, VeraCrypt starts its graphical interface when a display exists, also for --version, and always on macOS. So the manifest gives no version, because doctor would run 'veracrypt --version'. The client checks the version with -t."
+source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "Main.cpp, and the two runs with DISPLAY"
+
+[[facts]]
+kind = "sourced"
+statement = "Volume creation: --create writes one file of --size bytes, with mode 600. It needs no root right with --filesystem=none. The smallest size is 299008 bytes. A size that is not a multiple of 512 is rounded up. A size below the limit or above the free space gives 'Incorrect volume size' and exit 1."
+source = "sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "The runs with --create"
+
+[[facts]]
+kind = "sourced"
+statement = "Password: --stdin reads the first line and decodes it with the locale. Bytes that do not fit the locale, no byte, and more than 128 bytes of UTF-8 are refused with exit 1. A carriage return would be a part of the password, so the provider removes it. VeraCrypt recommends 20 characters or more."
+source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "UserInterface.cpp, VolumePassword.cpp, PASSWORD_LENGTH_WARNING, and the runs with accent, long, and /dev/null"
+
+[[facts]]
+kind = "sourced"
+statement = "Algorithms: --encryption and --hash accept a fixed list of names in any case. An unknown name gives 'Unknown option' and exit 1, so an accepted name is the one that VeraCrypt uses."
+source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "EncryptionAlgorithm.cpp, Pkcs5Kdf.cpp, CommandLineInterface.cpp, and the runs with des and sha-1"
+
+[[facts]]
+kind = "sourced"
+statement = "Keyfile: --create-keyfile writes 128 random bytes with mode 600. It replaces an existing file without a question and exits 0. --create refuses an existing file without --force. The provider refuses an occupied path in both cases, and never replaces a file."
+source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "CoreBase.cpp, TextUserInterface.cpp, and the two runs on an existing file"
+
+[[facts]]
+kind = "sourced"
+statement = "Random data: VeraCrypt always reads /dev/urandom, and --random-source adds up to 320 bytes to its pool. The provider passes a private file of random bytes, which disappears with the private folder."
+source = "sources/veracrypt-source.txt"
+revision = "1.26.31"
+read = "RandomNumberGenerator.cpp and UserEnrichRandomPool"
+
+[[facts]]
+kind = "sourced"
+statement = "Paths: --create drops 'link/..' as text, so the file lands in another folder than the system would choose. The provider passes the real path of its private folder."
+source = "sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "The run with link/../f.hc"
+
+[[facts]]
+kind = "sourced"
+statement = "Language: the locale and the preferences of the user change every message. The provider sets a UTF-8 English locale and an empty home folder."
+source = "sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "The run with fr_FR.UTF-8"
+
+[[facts]]
+kind = "sourced"
+statement = "Self-test: --test prints 'Self-tests of all algorithms passed' and exits 0. A failure throws TestFailed, which VeraCrypt prints as 'Error: TestFailed at <place>'."
+source = "sources/veracrypt-source.txt and sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "UserInterface.cpp and the run with --test"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: VeraCrypt prints text for humans. The provider reads the version line, the line of the self-test, and the error lines, and checks the size and the content of each new file itself."
+source = "sources/veracrypt-experiments.txt"
+revision = "1.26.31"
+read = "Each run"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: --non-interactive turns each question off, and a missing value becomes an error."
+source = "sources/veracrypt-source.txt"
+revision = "1.26.31"
+read = "UserEnrichRandomPool and the overwrite question of TextUserInterface.cpp"
+
+[[facts]]
+kind = "sourced"
+statement = "macOS: the Homebrew cask installs a pkg and links no command, so the user links the program of the app under the name veracrypt."
+source = "sources/veracrypt-source.txt"
+revision = "1.26.31"
+read = "The artifacts of the cask"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: the provider fixes --volume-type=normal, --filesystem=none, --pim=0, and --keyfiles=. Another file system than FAT needs a mounted volume. --quick, --no-size-check, --legacy-password-maxlength, --force, --verbose, and the options for mounting, tokens, and hidden volumes stay out."
+
+[[facts]]
+kind = "inference"
+statement = "The request leaves out mounting and tokens. Their jobs stay in the inventory outside the wave, because that request is a scope and not an exclusion. The password change and the header commands need answers at a prompt."
+
+[[facts]]
+kind = "inference"
+statement = "No test opens a volume, because this work may never mount or open one. So no proof shows that the password opens the new volume, or that the headers name the chosen algorithms. The tests prove the size, the absence of empty sectors, the exact options, and the exact bytes on stdin."
+
+[[facts]]
+kind = "inference"
+statement = "A failed self-test and a full disk during the write come from the source. No experiment produced them with the real program."
+
+[[experiments]]
+command = "veracrypt -t --non-interactive --create a.hc --size=299008 ... --stdin < pw"
+result = "exit 0; a.hc has 299008 bytes and mode 600"
+
+[[experiments]]
+command = "veracrypt -t --non-interactive --create-keyfile a.key, with a.key present"
+result = "exit 0; the old keyfile is gone"
+
+[[experiments]]
+command = "LC_ALL=C veracrypt ... --stdin < accent"
+result = "exit 1; the password is not valid in the character encoding of the current locale"
+
+[[experiments]]
+command = "DISPLAY=:99 veracrypt --version"
+result = "exit 1; unable to initialize GTK+. With -t first, it prints the version"
