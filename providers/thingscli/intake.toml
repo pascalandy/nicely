@@ -1,0 +1,33 @@
+[[facts]]
+kind = "sourced"
+statement = "things-cli 0.2.1 reads Things snapshots. Each view returns JSON, with CSV, OPML and Gantt as alternate renderings. Project and area use IDs and tags use titles. Feedback opens a browser. Help and version maintain the tool."
+source = "sources/help.txt"
+revision = "things-cli 0.2.1 with things.py 1.1.0"
+read = "CLI help, dispatch excerpts, database URI and rejected tag"
+
+[[facts]]
+kind = "inference"
+statement = "Use uv tool install things-cli==0.2.1 --with things.py==1.1.0. Create and check a private SQLite backup, staging the database and any WAL without opening the original through SQLite. Bind THINGSDB too because createdtoday omits filepath. Limit filters to task views accepting them. No writes, billing, login or network are needed."
+
+[[experiments]]
+command = "things-cli -d main.sqlite --json search Inbox"
+result = "Two matches on the public v0.2.1 tests/main.sqlite after checkpointing its WAL and switching to DELETE journal mode."
+
+[[experiments]]
+command = "things-cli -d main.sqlite --json -p 3x1QqJqfvZyhtw8NSdnZqG todos"
+result = "Two tasks by project UUID, zero by project title."
+
+[[experiments]]
+command = "sqlite3 -batch -readonly -init /dev/null page 'pragma integrity_check;'"
+result = "On SQLite 3.55.0, zeroing the schema page after the header returned database disk image is malformed (11). The client refuses this snapshot before any view runs."
+
+[[experiments]]
+command = "things-cli -d tasks.sqlite --json -t Errand todos"
+result = "One match. The live fixture derives from https://github.com/thingsapi/things-cli/tree/v0.2.1/tests. After the checkpoint, link Errand to the Today task, set its creation time to 2100000000, move the Upcoming task to 2037-09-17 and vacuum with 1024-byte pages. Refresh the fixture before July 2036."
+
+[[facts]]
+kind = "sourced"
+statement = "Recursive views expand checklists and children. The projects-only option prunes nested tasks. Tags filter all, areas and projects. Projects accept area IDs. Legacy UUIDs work. Percent and underscore are LIKE wildcards. A private SQLite backup must include committed WAL changes."
+source = "sources/probes.txt"
+revision = "things-cli 0.2.1 with things.py 1.1.0 and sqlite3 3.55.0"
+read = "Probes on a modified copy of the public test database, filter errors and a WAL-only title"

@@ -1,0 +1,241 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "8ac95dd93f6b60194d2172e384ffe66319da486ab3e082a8c1c1ec1179f28113"
+
+[[jobs]]
+id = "inbox"
+source = "inbox"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli inbox"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:15"
+
+[[jobs]]
+id = "today"
+source = "today"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli today"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:30"
+
+[[jobs]]
+id = "upcoming"
+source = "upcoming"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli upcoming"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:45"
+
+[[jobs]]
+id = "anytime"
+source = "anytime"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli anytime"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:60"
+
+[[jobs]]
+id = "completed"
+source = "completed"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli completed"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:75"
+
+[[jobs]]
+id = "someday"
+source = "someday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli someday"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:90"
+
+[[jobs]]
+id = "canceled"
+source = "canceled"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli canceled"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:105"
+
+[[jobs]]
+id = "trash"
+source = "trash"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli trash"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:120"
+
+[[jobs]]
+id = "todos"
+source = "todos"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli todos"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:135"
+
+[[jobs]]
+id = "all"
+source = "all"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli all"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:150"
+
+[[jobs]]
+id = "areas"
+source = "areas"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli areas"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:165"
+
+[[jobs]]
+id = "projects"
+source = "projects"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli projects"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:180"
+
+[[jobs]]
+id = "logbook"
+source = "logbook"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli logbook"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:195"
+
+[[jobs]]
+id = "logtoday"
+source = "logtoday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli logtoday"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:210"
+
+[[jobs]]
+id = "createdtoday"
+source = "createdtoday"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli createdtoday"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:225"
+
+[[jobs]]
+id = "tags"
+source = "tags"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli tags"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:254"
+
+[[jobs]]
+id = "deadlines"
+source = "deadlines"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli deadlines"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:269"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+command = "thingscli search"
+status = "tested"
+owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:284"
+
+[[jobs]]
+id = "feedback"
+source = "feedback"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "things-cli"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "things-cli"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

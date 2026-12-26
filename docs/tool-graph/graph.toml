@@ -4610,17 +4610,18 @@ access = "open"
 [tool.things-cli]
 kind = "cli"
 collections = ["tasks"]
-evidence = "unverified; raycast 43,955 (Things)"
-status = "candidate"
+evidence = "things-cli 0.2.1 on a local Things snapshot"
+status = "distilled"
+provider = "thingscli"
 access = "paid"
 
 [tool.things-cli.install.macos]
 with = "uv"
-command = "uv tool install things-cli"
+command = "uv tool install things-cli==0.2.1 --with things.py==1.1.0"
 
 [tool.things-cli.install.linux]
 with = "uv"
-command = "uv tool install things-cli"
+command = "uv tool install things-cli==0.2.1 --with things.py==1.1.0"
 
 [tool.taskwarrior]
 kind = "cli"
