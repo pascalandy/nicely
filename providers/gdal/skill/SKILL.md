@@ -51,4 +51,5 @@ A raster is a grid of pixels, such as a photo or an elevation model. A vector fi
 
 - `checksum`, `min`, `max`, and `mean` describe the first band. `same_pixels` says that a conversion lost nothing
 - `features`, `vertices`, and the box from `min_x` to `max_y` describe the shapes. A result with 0 features often means that the two inputs have another CRS
+- `has_value` of `raster pixel-info` is false for a pixel without data, and also for a place outside the raster
 - `messages` holds the warnings of GDAL. Tell the user when one says that an input was skipped or that a result can be wrong

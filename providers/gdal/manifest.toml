@@ -791,7 +791,7 @@ flags = [
   { name = "resampling", value = "value", values = ["nearest", "bilinear", "cubic", "cubicspline"], summary = "gdal.flag.raster-pixel-info.resampling" },
   { name = "overview", value = "number", type = "integer", summary = "gdal.flag.overview" },
 ]
-result = { schema = { type = "object", required = ["input", "messages", "column", "line", "inside", "values"], properties = { input = { type = "string" }, messages = { type = "array", items = { type = "string" } }, column = { type = "number" }, line = { type = "number" }, inside = { type = "boolean" }, values = { type = "array", items = { type = "object" } }, value = { type = "number" } } } }
+result = { schema = { type = "object", required = ["input", "messages", "column", "line", "has_value", "values"], properties = { input = { type = "string" }, messages = { type = "array", items = { type = "string" } }, column = { type = "number" }, line = { type = "number" }, has_value = { type = "boolean" }, values = { type = "array", items = { type = "object" } }, value = { type = "number" } } } }
 
 [[commands]]
 path = "gdal raster polygonize"
