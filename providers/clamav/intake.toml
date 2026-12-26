@@ -62,7 +62,7 @@ kind = "sourced"
 statement = "Certificates: clamscan opens its certificate folder for each database, even an unsigned one, and stops without it. The client passes an empty private folder for a given database without a signed file (.cvd, .cld, .cud), and otherwise leaves the installed folder or CVD_CERTS_DIR in place. A missing folder then gives its own code."
 source = "sources/clamscan-database-experiments.txt"
 revision = "1.5.5"
-read = "the run with --cvdcertsdir=nocerts"
+read = "the run with --cvdcertsdir=nocerts and the run with CVD_CERTS_DIR"
 
 [[facts]]
 kind = "sourced"

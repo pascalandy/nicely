@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "clamav scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.5.5"
+evidence = "providers/clamav/live.json:29"
 
 [[jobs]]
 id = "scan-all-matches"
@@ -20,8 +22,10 @@ flags = ["--allmatch"]
 class = "command"
 wave = 1
 command = "clamav scan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.5.5"
+evidence = "providers/clamav/live.json:255"
 
 [[jobs]]
 id = "scan-list"
@@ -30,8 +34,10 @@ flags = ["--file-list"]
 class = "command"
 wave = 1
 command = "clamav scan-list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.5.5"
+evidence = "providers/clamav/live.json:277"
 
 [[jobs]]
 id = "inspect"
@@ -40,8 +46,10 @@ flags = ["--gen-json"]
 class = "command"
 wave = 1
 command = "clamav inspect"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.5.5"
+evidence = "providers/clamav/live.json:392"
 
 [[jobs]]
 id = "copy"
@@ -50,8 +58,10 @@ flags = ["--copy"]
 class = "command"
 wave = 1
 command = "clamav copy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "1.5.5"
+evidence = "providers/clamav/live.json:463"
 
 [[jobs]]
 id = "remove"

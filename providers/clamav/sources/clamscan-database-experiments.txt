@@ -123,3 +123,8 @@ exit 2
 
 $ strings of libclamav.so on an old database
 ***  The virus database is older than 7 days!  ***
+
+$ CVD_CERTS_DIR=/nope clamscan -d a.hsb --no-summary bad.txt
+LibClamAV Error: Failed to create a new code-signature verifier: Can't verify: Invalid certs directory '/nope': No such file or directory (os error 2)
+ERROR: Broken or not a CVD file
+exit 2

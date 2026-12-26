@@ -64,6 +64,8 @@ var stderrRules = []struct {
 	given, installed contract.Code
 }{
 	{"ca certificates directory is missing", CodeCertificatesMissing, CodeCertificatesMissing},
+	// Without its certificates, clamscan also calls the database broken, so this row comes first.
+	{"invalid certs directory", CodeCertificatesMissing, CodeCertificatesMissing},
 	{"malformed database", CodeInvalidDatabase, CodeInvalidDatabase},
 	{"broken or not a cvd file", CodeInvalidDatabase, CodeInvalidDatabase},
 	{"unknown extension - skipping", CodeInvalidDatabase, CodeInvalidDatabase},

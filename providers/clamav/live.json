@@ -239,7 +239,7 @@
         },
         {
           "Job": "scan",
-          "ID": "scan-no-certificates",
+          "ID": "scan-not-installed",
           "Args": [
             "scan",
             "bad.txt",
@@ -247,7 +247,7 @@
           ],
           "Expected": {
             "Exit": 78,
-            "Code": "CLAMAV_CERTIFICATES_MISSING"
+            "Code": "CLAMAV_DATABASE_MISSING"
           }
         },
         {

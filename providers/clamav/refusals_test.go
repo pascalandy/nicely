@@ -53,6 +53,7 @@ func TestRefusals(t *testing.T) {
 		{"no folder", "clamav scan", stops("ERROR: Can'\"'\"'t get file status"), nil, []string{bad}, client.CodeDatabaseMissing, human},
 		{"installed without signatures", "clamav scan", "say OK; total 0", nil, []string{bad}, client.CodeDatabaseMissing, human},
 		{"no certificates", "clamav scan", "echo 'ERROR: ClamAV CA certificates directory is missing: x' >&2; exit 2", nil, []string{bad}, client.CodeCertificatesMissing, human},
+		{"invalid certificates", "clamav scan", "echo 'Invalid certs directory x' >&2; " + stops("ERROR: Broken or not a CVD file"), db, []string{bad}, client.CodeCertificatesMissing, human},
 		{"malformed", "clamav scan", stops("ERROR: Malformed database"), db, []string{bad}, client.CodeInvalidDatabase, usage},
 		{"broken cvd", "clamav scan", stops("ERROR: Broken or not a CVD file"), db, []string{bad}, client.CodeInvalidDatabase, usage},
 		{"unsupported folder", "clamav scan", stops("No supported database files found in x"), db, []string{bad}, client.CodeInvalidDatabase, usage},
