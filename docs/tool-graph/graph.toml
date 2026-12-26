@@ -1560,9 +1560,12 @@ command = "uv tool install sqlite-utils"
 
 [tool.miller]
 kind = "cli"
+executable = "mlr"
 collections = ["spreadsheet"]
-evidence = "brew 9,493"
-status = "candidate"
+evidence = "provider"
+access = "open"
+status = "distilled"
+provider = "miller"
 
 [tool.miller.install.macos]
 with = "brew"
