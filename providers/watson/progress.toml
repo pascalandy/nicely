@@ -9,11 +9,9 @@ source = "start"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson start"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:26"
 
 [[jobs]]
 id = "stop-timer"
@@ -21,11 +19,9 @@ source = "stop"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson stop"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:398"
 
 [[jobs]]
 id = "restart-timer"
@@ -33,11 +29,9 @@ source = "restart"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson restart"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:529"
 
 [[jobs]]
 id = "cancel-timer"
@@ -45,11 +39,9 @@ source = "cancel"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson cancel"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:714"
 
 [[jobs]]
 id = "show-status"
@@ -57,11 +49,9 @@ source = "status"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson status"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:810"
 
 [[jobs]]
 id = "add-frame"
@@ -69,11 +59,9 @@ source = "add"
 flags = ["--from", "--to"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson add"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:865"
 
 [[jobs]]
 id = "list-log"
@@ -81,11 +69,9 @@ source = "log"
 flags = ["--json"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson log"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:1051"
 
 [[jobs]]
 id = "report-time"
@@ -93,11 +79,9 @@ source = "report"
 flags = ["--json"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson report"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:1405"
 
 [[jobs]]
 id = "aggregate-days"
@@ -105,11 +89,9 @@ source = "aggregate"
 flags = ["--json"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson aggregate"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:1756"
 
 [[jobs]]
 id = "list-projects"
@@ -117,11 +99,9 @@ source = "projects"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson projects"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:1939"
 
 [[jobs]]
 id = "list-tags"
@@ -129,11 +109,9 @@ source = "tags"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson tags"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:1978"
 
 [[jobs]]
 id = "list-frames"
@@ -141,11 +119,9 @@ source = "frames"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson frames"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:2000"
 
 [[jobs]]
 id = "rename-name"
@@ -153,11 +129,9 @@ source = "rename"
 flags = []
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson rename"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:2022"
 
 [[jobs]]
 id = "remove-frame"
@@ -165,11 +139,9 @@ source = "remove"
 flags = ["--force"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson remove"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:2175"
 
 [[jobs]]
 id = "merge-frames"
@@ -177,11 +149,9 @@ source = "merge"
 flags = ["--force"]
 class = "command"
 wave = 1
-status = "tested"
+status = "implemented"
 command = "watson merge"
 owner = "claude-opus-5-6"
-tool_version = "3.0.2"
-evidence = "providers/watson/live.json:2270"
 
 [[jobs]]
 id = "edit-frame"
