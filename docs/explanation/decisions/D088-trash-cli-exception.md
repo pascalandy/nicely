@@ -6,7 +6,7 @@ Principle 4 of [principles.md](../principles.md) sends the first deleted user fi
 
 - The exception covers the provider `trashcli` and its command `put` only
 - Every other rule of principle 4 still holds for it: `--dry-run`, and `--force` or a yes in the terminal
-- [COR-629](../../reference/ideas.md#core-ideas) stays open. `trashcli` does not meet its condition, so the next command that deletes a user file still needs the OS trash in the SDK
+- [COR-629](../../reference/ideas.md#core-ideas) stays open. `trashcli put` does not meet its condition, so the next command that deletes a user file still needs the OS trash in the SDK
 - No other provider may call `trash-put`, or `ncly trashcli`, to pass this rule
 
 **Why.** Moving a file to the trash is the job of trash-cli, not a side effect of another job.
