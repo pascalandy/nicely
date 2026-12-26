@@ -1,0 +1,288 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ripgrep-all"
+executable = "rga"
+public_name = "ripgrepall"
+version = "0.10.10"
+
+[[programs]]
+executable = "rg"
+version = "16.0.0"
+
+[[programs]]
+executable = "pandoc"
+version = "3.11"
+
+[[programs]]
+executable = "pdftotext"
+version = "26.12.0"
+
+[[programs]]
+executable = "ffmpeg"
+version = "9.1"
+
+[[programs]]
+executable = "ffprobe"
+version = "9.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.10.10"
+location = "sources/help.txt"
+sha256 = "94672e6311ce7b3a38d991d17a54672d2cd89cd384146c370f78b30ab142cc7e"
+items = ["search", "adapters", "schema", "help", "version", "rg-help", "rg-version"]
+
+[[sources]]
+id = "modes"
+kind = "help"
+revision = "16.0.0"
+location = "sources/modes.txt"
+sha256 = "c0b4c19a81a10d60a8cabf9efc9c8a20917a2c4eea775b2382b31142c8ca88bc"
+items = ["count", "occurrences", "matching", "unmatched", "files", "types", "exists", "stats", "generate", "pcre-version"]
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "adapters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "rg-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "rg-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "occurrences"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "matching"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unmatched"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "types"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exists"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "pcre-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "adapters"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--rga-list-adapters"]
+target = "result"
+job = "adapters"
+
+[[coverage]]
+id = "schema"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--rga-print-config-schema"]
+target = "result"
+job = "schema"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "rg-help"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--rg-help"]
+target = "exclusion"
+job = "rg-help"
+
+[[coverage]]
+id = "rg-version"
+source_id = "help"
+kind = "operation"
+source = "rga"
+flags = ["--rg-version"]
+target = "exclusion"
+job = "rg-version"
+
+[[coverage]]
+id = "count"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--count"]
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "occurrences"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--count-matches"]
+target = "result"
+job = "occurrences"
+
+[[coverage]]
+id = "matching"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--files-with-matches"]
+target = "result"
+job = "matching"
+
+[[coverage]]
+id = "unmatched"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--files-without-match"]
+target = "result"
+job = "unmatched"
+
+[[coverage]]
+id = "files"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--files"]
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "types"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--type-list"]
+target = "result"
+job = "types"
+
+[[coverage]]
+id = "exists"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--quiet"]
+target = "result"
+job = "exists"
+
+[[coverage]]
+id = "stats"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--stats"]
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "generate"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--generate"]
+target = "exclusion"
+job = "generate"
+
+[[coverage]]
+id = "pcre-version"
+source_id = "modes"
+kind = "operation"
+source = "rga"
+flags = ["--pcre2-version"]
+target = "exclusion"
+job = "pcre-version"

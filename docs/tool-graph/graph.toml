@@ -1961,7 +1961,9 @@ kind = "cli"
 executable = "rga"
 collections = ["file"]
 evidence = "brew 3,786"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "ripgrepall"
 
 [tool.ripgrep-all.install.macos]
 with = "brew"

@@ -1,0 +1,218 @@
+{
+  "Fixtures": {
+    "docs/a.gz": "H4sIAAAAAAAC/0vMKchIVEgEkVwAJRJAfgwAAAA=",
+    "docs/b.txt": "YmV0YQo="
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "search",
+          "ID": "search",
+          "Args": [
+            "search",
+            "alpha",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "matches": 2,
+              "files": 1
+            }
+          }
+        },
+        {
+          "Job": "adapters",
+          "ID": "adapters",
+          "Args": [
+            "adapters",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 9
+            }
+          }
+        },
+        {
+          "Job": "schema",
+          "ID": "schema",
+          "Args": [
+            "schema",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 6
+            }
+          }
+        },
+        {
+          "Job": "count",
+          "ID": "count",
+          "Args": [
+            "count",
+            "alpha",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "occurrences",
+          "ID": "occurrences",
+          "Args": [
+            "occurrences",
+            "alpha",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "matching",
+          "ID": "matching",
+          "Args": [
+            "matching",
+            "alpha",
+            "docs",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "unmatched",
+          "ID": "unmatched",
+          "Args": [
+            "unmatched",
+            "alpha",
+            "docs",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "files",
+          "ID": "files",
+          "Args": [
+            "files",
+            "docs",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "types",
+          "ID": "types",
+          "Args": [
+            "types",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 231
+            }
+          }
+        },
+        {
+          "Job": "exists",
+          "ID": "exists",
+          "Args": [
+            "exists",
+            "alpha",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "stats",
+          "ID": "stats",
+          "Args": [
+            "stats",
+            "alpha",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "matches": 2,
+              "files": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "empty",
+          "Args": [
+            "search",
+            "absent",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "bad-pattern",
+          "Args": [
+            "search",
+            "[",
+            "docs/a.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "bad-path",
+          "Args": [
+            "search",
+            "alpha",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+--count
+sample.gz^@1
+0
+--count-matches
+sample.gz^@2
+0
+--files-with-matches
+sample.gz^@0
+--files-without-match
+1
+--json --stats
+{"type":"begin","data":{"path":{"text":"sample.gz"}}}
+{"type":"match","data":{"path":{"text":"sample.gz"},"lines":{"text":"alpha alpha\n"},"line_number":null,"absolute_offset":0,"submatches":[{"match":{"text":"alpha"},"start":0,"end":5},{"match":{"text":"alpha"},"start":6,"end":11}]}}
+{"type":"end","data":{"path":{"text":"sample.gz"},"binary_offset":null,"stats":{"elapsed":{"secs":0,"nanos":3654529,"human":"0.003655s"},"searches":1,"searches_with_match":1,"bytes_searched":13,"bytes_printed":286,"matched_lines":1,"matches":2}}}
+{"data":{"elapsed_total":{"human":"0.003956s","nanos":3956347,"secs":0},"stats":{"bytes_printed":286,"bytes_searched":13,"elapsed":{"human":"0.003655s","nanos":3654529,"secs":0},"matched_lines":1,"matches":2,"searches":1,"searches_with_match":1}},"type":"summary"}
+0
+--quiet
+0
+--files
+sample.gz^@0
+rg: regex parse error:
+    (?:[)
+       ^
+error: unclosed character class
+2

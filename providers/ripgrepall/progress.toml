@@ -1,0 +1,156 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "4d4b6a2ff2ce74529e6714a137bf211e02da1d221892a80270ab00bce321ad30"
+
+[[jobs]]
+id = "search"
+source = "rga"
+flags = []
+class = "command"
+wave = 1
+command = "ripgrepall search"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "adapters"
+source = "rga"
+flags = ["--rga-list-adapters"]
+class = "command"
+wave = 1
+command = "ripgrepall adapters"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "schema"
+source = "rga"
+flags = ["--rga-print-config-schema"]
+class = "command"
+wave = 1
+command = "ripgrepall schema"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "help"
+source = "rga"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "rga"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "rg-help"
+source = "rga"
+flags = ["--rg-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "rg-version"
+source = "rga"
+flags = ["--rg-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "count"
+source = "rga"
+flags = ["--count"]
+class = "command"
+wave = 1
+command = "ripgrepall count"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "occurrences"
+source = "rga"
+flags = ["--count-matches"]
+class = "command"
+wave = 1
+command = "ripgrepall occurrences"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "matching"
+source = "rga"
+flags = ["--files-with-matches"]
+class = "command"
+wave = 1
+command = "ripgrepall matching"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "unmatched"
+source = "rga"
+flags = ["--files-without-match"]
+class = "command"
+wave = 1
+command = "ripgrepall unmatched"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "files"
+source = "rga"
+flags = ["--files"]
+class = "command"
+wave = 1
+command = "ripgrepall files"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "types"
+source = "rga"
+flags = ["--type-list"]
+class = "command"
+wave = 1
+command = "ripgrepall types"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "exists"
+source = "rga"
+flags = ["--quiet"]
+class = "command"
+wave = 1
+command = "ripgrepall exists"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "stats"
+source = "rga"
+flags = ["--stats"]
+class = "command"
+wave = 1
+command = "ripgrepall stats"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "generate"
+source = "rga"
+flags = ["--generate"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "pcre-version"
+source = "rga"
+flags = ["--pcre2-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

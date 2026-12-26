@@ -1,0 +1,88 @@
+["ripgrepall.search"]
+description = "Ripgrep-all search command summary"
+other = "Show matching lines with paths and line numbers"
+
+["ripgrepall.adapters"]
+description = "Ripgrep-all adapters command summary"
+other = "List known extraction adapters"
+
+["ripgrepall.schema"]
+description = "Ripgrep-all schema command summary"
+other = "Print the configuration schema"
+
+["ripgrepall.count"]
+description = "Ripgrep-all count command summary"
+other = "Count matching lines per file"
+
+["ripgrepall.occurrences"]
+description = "Ripgrep-all occurrences command summary"
+other = "Count individual matches per file"
+
+["ripgrepall.matching"]
+description = "Ripgrep-all matching command summary"
+other = "List files containing a match"
+
+["ripgrepall.unmatched"]
+description = "Ripgrep-all unmatched command summary"
+other = "List files without matches"
+
+["ripgrepall.files"]
+description = "Ripgrep-all files command summary"
+other = "List candidate files without searching"
+
+["ripgrepall.types"]
+description = "Ripgrep-all types command summary"
+other = "List file types and globs"
+
+["ripgrepall.exists"]
+description = "Ripgrep-all exists command summary"
+other = "Check for a match (1 for yes, 0 for no)"
+
+["ripgrepall.stats"]
+description = "Ripgrep-all stats command summary"
+other = "Show search totals"
+
+["ripgrepall.summary"]
+description = "Ripgrep-all summary message"
+other = "Search documents, archives and media with ripgrepall"
+
+["ripgrepall.input"]
+description = "Ripgrep-all input message"
+other = "Local file or folder"
+
+["ripgrepall.regex"]
+description = "Ripgrep-all regex message"
+other = "Ripgrep regular expression"
+
+["ripgrepall.path"]
+description = "Ripgrep-all path message"
+other = "Cannot search this path"
+
+["ripgrepall.path_hint"]
+description = "Ripgrep-all path hint message"
+other = "Choose a readable regular file or folder"
+
+["ripgrepall.pattern"]
+description = "Ripgrep-all pattern message"
+other = "Invalid regular expression"
+
+["ripgrepall.pattern_hint"]
+description = "Ripgrep-all pattern hint message"
+other = "Check brackets, escapes and group syntax"
+
+["ripgrepall.scratch"]
+description = "Ripgrep-all scratch message"
+other = "Cannot prepare temporary storage"
+
+["ripgrepall.scratch_hint"]
+description = "Ripgrep-all scratch hint message"
+other = "Check the temporary folder permissions and free space"
+
+["ripgrepall.total"]
+description = "Ripgrep-all total message"
+one = "Total: {{.Count}}"
+other = "Total: {{.Count}}"
+
+["ripgrepall.details"]
+description = "Ripgrep-all details message"
+other = "Matches: {{.Matches}}, files searched: {{.Files}}, bytes searched: {{.Bytes}}"

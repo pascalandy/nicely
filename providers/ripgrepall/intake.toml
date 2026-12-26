@@ -1,0 +1,39 @@
+[[facts]]
+kind = "sourced"
+statement = "rga searches local files and archives without an account. It lists extraction adapters and prints its configuration schema. It forwards other options to ripgrep."
+source = "sources/help.txt"
+revision = "0.10.10"
+read = "Usage, flags and options"
+
+[[facts]]
+kind = "sourced"
+statement = "Search modes distinguish line counts, occurrence counts, presence, paths with or without matches, candidate paths, file types and aggregate statistics."
+source = "sources/modes.txt"
+revision = "16.0.0"
+read = "rga --rg-help mode excerpts"
+
+[[facts]]
+kind = "sourced"
+statement = "Search returns JSON events with a final summary. Counts use NUL after each path. Exit 1 can mean no result. A malformed pattern gives exit 2 and rg: regex parse error."
+source = "sources/probes.txt"
+revision = "0.10.10 with rg 16.0.0"
+read = "Gzip and invalid regex probes, NUL displayed as ^@"
+
+[[facts]]
+kind = "sourced"
+statement = "Adapter names are Markdown headings. Pandoc, Poppler and FFmpeg support document and media extraction."
+source = "sources/adapters.txt"
+revision = "0.10.10"
+read = "rga --rga-list-adapters"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope uses one local file or folder and a regex. Keep default extraction, detection, archive prefix and recursion settings. Isolate configuration and cache. Leave adapter selection, cache tuning, rg filters, matching options, diagnostics and output formatting internal. Parse text listings strictly to compensate for no-machine-output."
+
+[[experiments]]
+command = "rga --rga-no-cache alpha sample.gz"
+result = "Preprocessing failed with No cache? on compressed input. A fresh private cache allowed the same search to succeed."
+
+[[experiments]]
+command = "rga --rga-print-config-schema"
+result = "An object titled rga configuration with six properties."

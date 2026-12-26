@@ -1,0 +1,237 @@
+format_version = 1
+contract_version = 1
+domain = "ripgrepall"
+
+[programs.rga]
+version = "0.10.10"
+install = { brew = ["brew", "install", "ripgrep-all"], pacman = ["sudo", "pacman", "-S", "ripgrep-all"] }
+
+[programs.rg]
+version = "16.0.0"
+install = { brew = ["brew", "install", "ripgrep"], pacman = ["sudo", "pacman", "-S", "ripgrep"] }
+
+[programs.pandoc]
+version = "3.11"
+install = { brew = ["brew", "install", "pandoc"], pacman = ["sudo", "pacman", "-S", "pandoc"] }
+
+[programs.pdftotext]
+version = "26.12.0"
+probe = ["-v"]
+install = { brew = ["brew", "install", "poppler"], pacman = ["sudo", "pacman", "-S", "poppler"] }
+
+[programs.ffmpeg]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[programs.ffprobe]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[[commands]]
+path = "ripgrepall"
+summary = "ripgrepall.summary"
+examples = ["ncly ripgrepall search invoice reports", "ncly ripgrepall adapters"]
+
+[[commands]]
+path = "ripgrepall search"
+summary = "ripgrepall.search"
+examples = ["ncly ripgrepall search alpha docs/a.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries", "matches", "files", "bytes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+matches = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "ripgrepall adapters"
+summary = "ripgrepall.adapters"
+examples = ["ncly ripgrepall adapters"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall schema"
+summary = "ripgrepall.schema"
+examples = ["ncly ripgrepall schema"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall count"
+summary = "ripgrepall.count"
+examples = ["ncly ripgrepall count alpha docs/a.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall occurrences"
+summary = "ripgrepall.occurrences"
+examples = ["ncly ripgrepall occurrences alpha docs/a.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall matching"
+summary = "ripgrepall.matching"
+examples = ["ncly ripgrepall matching alpha docs"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall unmatched"
+summary = "ripgrepall.unmatched"
+examples = ["ncly ripgrepall unmatched alpha docs"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall files"
+summary = "ripgrepall.files"
+examples = ["ncly ripgrepall files docs"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg"] }
+args = [
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall types"
+summary = "ripgrepall.types"
+examples = ["ncly ripgrepall types"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall exists"
+summary = "ripgrepall.exists"
+examples = ["ncly ripgrepall exists alpha docs/a.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall stats"
+summary = "ripgrepall.stats"
+examples = ["ncly ripgrepall stats alpha docs/a.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
+args = [
+  { name = "regex", required = true, summary = "ripgrepall.regex" },
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries", "matches", "files", "bytes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+matches = { type = "integer", minimum = 0 }
+files = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }

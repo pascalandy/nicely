@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "231e90e9b9c10ae8dc09c7d970eb614e375515a628a865cc3e20dbf4a763a342"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["search", "adapters", "schema", "count", "occurrences", "matching", "unmatched", "files", "types", "exists", "stats"]
