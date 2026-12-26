@@ -38,3 +38,10 @@ statement = "A single empty field needs quoting. Chart sheets retain their posit
 source = "sources/review.txt and sources/help.txt"
 revision = "0.8.8"
 read = "Final CSV exception, merged outputs, sheet headers and hidden-row option"
+
+[[facts]]
+kind = "sourced"
+statement = "Bracketed durations can produce decimal days or clock text. Compare decimal CSV values directly, and check clock output for discarded whole days or negative signs. Numeric date components are display choices."
+source = "sources/number-formats.tsv"
+revision = "0.8.8"
+read = "xlsx2csv.py lines 61-87, 173-176, 989-997 and 1043-1046, plus 61 observed format/value pairs across both Excel epochs"

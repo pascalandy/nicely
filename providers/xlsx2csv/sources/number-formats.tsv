@@ -1,0 +1,68 @@
+# xlsx2csv 0.8.8, default CSV settings, one numeric cell per row. Only the loss column is an annotation.
+# https://github.com/dilshod/xlsx2csv/blob/0.8.8/xlsx2csv.py#L989-L997
+# Lines 61-87 and 108-134 map [h]:mm:ss and built-in 46 to time first. Lines 173-176 remove quoted text and padding.
+# Lines 989-997 look for date letters outside literals and exclude bracketed time tokens from the date fallback.
+# Clock output uses the fractional day (1043-1046). Other bracket formats can print numbers instead.
+# Date components are intentional display choices. The epochs are Excel's 1900 and 1904 systems.
+epoch	format	stored	csv	loss
+1900	General	42	42	none
+1900	General	0	0	none
+1900	General	-234	-234	none
+1900	General	1e-07	0	rounded
+1900	General	0.123456789012	0.123457	rounded
+1900	General	1234567890123456789	1234567890123456800	rounded
+1900	General	3.5	3.5	none
+1900	0	42	42	none
+1900	0	1.25	1.25	none
+1900	0.00	1.23456789	1.23	rounded
+1900	0.00	1.50	1.50	none
+1900	0.00	-1.2345	-1.23	rounded
+1900	0%	0.125	13%	rounded
+1900	0%	0.2	20%	none
+1900	0.00%	0.123456	12.35%	rounded
+1900	0.00%	0.125	12.50%	none
+1900	$#,##0.00	1.23456789	1.234568	rounded
+1900	[$USD]0.00	1.23456789	1.234568	rounded
+1900	[Red]0.00	1.23456789	1.234568	rounded
+1900	[Magenta]0.00	1.23456789	1.234568	rounded
+1900	0.00 "days"	1.23456789	1.23	rounded
+1900	0.00 "hours"	1.23456789	1.23	rounded
+1900	0.00_)	1.23456789	1.23	rounded
+1900	0.00_-	1.23456789	1.23	rounded
+1900	0.00_d	1.23456789	1.23	rounded
+1900	0.00*d	1.23456789	1.23	rounded
+1900	0.00* 	1.23456789	1.23	rounded
+1900	0.00E+00	1.23456789	1.234568	rounded
+1900	# ?/?	1.23456789	1.234568	rounded
+1900	# ??/??	1.23456789	1.234568	rounded
+1900	0.00\d	1.23456789	0.0001	rounded
+1900	[h]:mm	0.3333333333333333	0.333333	rounded
+1900	[h]:mm	1.253472222222222	1.253472	rounded
+1900	[h]:mm	-0.5	-0.5	none
+1900	[h]:mm	-1.25	-1.25	none
+1900	[mm]:ss	0.3333333333333333	0.333333	rounded
+1900	[mm]:ss	1.253472222222222	1.253472	rounded
+1900	[mm]:ss	-0.5	-0.5	none
+1900	[mm]:ss	-1.25	-1.25	none
+1900	[h]:mm:ss	0.3333333333333333	08:00	none
+1900	[h]:mm:ss	1.253472222222222	06:05	wrapped
+1900	[h]:mm:ss	-0.5	12:00	wrapped
+1900	[h]:mm:ss	-1.25	18:00	wrapped
+1900	builtin:46	0.3333333333333333	08:00	none
+1900	builtin:46	1.253472222222222	06:05	wrapped
+1900	builtin:46	-0.5	12:00	wrapped
+1900	builtin:46	-1.25	18:00	wrapped
+1900	mmm	46023.75	Jan	none
+1900	mmmm	46023.75	January	none
+1900	yyyy	46023.75	2026	none
+1900	mm	46023.75	01	none
+1900	dd	46023.75	01	none
+1900	yyyy-mm-dd	46023.75	2026-01-01	none
+1900	dd/mm/yyyy	46023.75	01/01/2026	none
+1900	h:mm AM/PM	46023.75	06:00 PM	none
+1900	h:mm:ss AM/PM	46023.75	06:00:00 PM	none
+1904	yyyy	1	1904	none
+1904	mm	32	02	none
+1904	dd	32	02	none
+1904	mmmm	32	February	none
+1904	yyyy-mm-dd	46023	2030-01-02	none
