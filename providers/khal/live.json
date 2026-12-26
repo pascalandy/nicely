@@ -1,0 +1,254 @@
+{
+  "Fixtures": {
+    "work/meeting.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "event.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6aW5jb21pbmcNCkRUU1RBUlQ6MjAyNjEyMjVUMTAwMDAwWg0KRFRFTkQ6MjAyNjEyMjVUMTEwMDAwWg0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K",
+    "existing.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "bad.ics": "QkVHSU46VkNBTEVOREFS"
+  },
+  "Cases": [
+    {
+      "ID": "calendar",
+      "Assertions": [
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "work",
+            "2026-12-25",
+            "2026-12-26",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "at",
+          "ID": "at",
+          "Args": [
+            "at",
+            "work",
+            "2026-12-25 10:30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search",
+          "Args": [
+            "search",
+            "work",
+            "Workshop",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "calendar",
+          "ID": "calendar",
+          "Args": [
+            "calendar",
+            "work",
+            "2026-12-25",
+            "2026-12-26",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 14
+            }
+          }
+        },
+        {
+          "Job": "printcalendars",
+          "ID": "printcalendars",
+          "Args": [
+            "printcalendars",
+            "work",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "printics",
+          "Args": [
+            "printics",
+            "event.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new",
+          "Args": [
+            "new",
+            "work",
+            "run-42",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "overwrite": false
+            },
+            "Files": {
+              "work/run-42.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-dry",
+          "Args": [
+            "new",
+            "work",
+            "run-42",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "work/run-42.ics": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-occupied",
+          "Args": [
+            "new",
+            "work",
+            "meeting",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "work/meeting.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import",
+          "Args": [
+            "import",
+            "work",
+            "event.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "overwrite": false
+            },
+            "Files": {
+              "work/incoming.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-dry",
+          "Args": [
+            "import",
+            "work",
+            "event.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "work/incoming.ics": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-occupied",
+          "Args": [
+            "import",
+            "work",
+            "existing.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "work/meeting.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "bad-input",
+          "Args": [
+            "import",
+            "work",
+            "bad.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+["khal.summary"]
+description = "Khal summary"
+other = "Read and update local calendars with Khal"
+
+["khal.force"]
+description = "Khal force"
+other = "Replace an existing event file with the same UID"
+
+["khal.error.input"]
+description = "Khal error input"
+other = "Invalid calendar, event or output path."
+
+["khal.hint.input"]
+description = "Khal hint input"
+other = "Use an existing folder, YYYY-MM-DD dates or YYYY-MM-DD HH:MM UTC times in order, and one event with a safe UID."
+
+["khal.error.runtime"]
+description = "Khal error runtime"
+other = "Khal could not complete the operation."
+
+["khal.hint.runtime"]
+description = "Khal hint runtime"
+other = "Check calendar permissions and event contents before retrying."
+
+["khal.saved"]
+description = "Khal saved"
+other = "Saved {{.Path}}"
+
+["khal.plan"]
+description = "Khal plan"
+other = "Would save {{.Path}}"
+
+["khal.matches"]
+description = "Khal matches"
+one = "Matching events: {{.Count}}"
+other = "Matching events: {{.Count}}"
+
+["khal.event"]
+description = "Khal event"
+other = "{{.Start}} – {{.End}}  {{.Title}}"
+
+["khal.view"]
+description = "Khal view"
+other = "{{.Text}}"
+
+["khal.arg.folder"]
+description = "Khal arg folder"
+other = "Existing calendar directory containing .ics files"
+
+["khal.arg.start"]
+description = "Khal arg start"
+other = "First date in UTC (YYYY-MM-DD)"
+
+["khal.arg.end"]
+description = "Khal arg end"
+other = "Ending date in UTC (YYYY-MM-DD), after the start"
+
+["khal.arg.moment"]
+description = "Khal arg moment"
+other = "UTC instant (YYYY-MM-DD HH:MM)"
+
+["khal.arg.query"]
+description = "Khal arg query"
+other = "Text to find"
+
+["khal.arg.file"]
+description = "Khal arg file"
+other = "Input iCalendar file"
+
+["khal.arg.id"]
+description = "Khal arg id"
+other = "Stable run identifier for the event UID and file name"
+
+["khal.arg.begin"]
+description = "Khal arg begin"
+other = "UTC start (YYYY-MM-DD HH:MM)"
+
+["khal.arg.finish"]
+description = "Khal arg finish"
+other = "UTC end (YYYY-MM-DD HH:MM)"
+
+["khal.arg.title"]
+description = "Khal arg title"
+other = "Single-line event title"
+
+["khal.command.list"]
+description = "Khal command list"
+other = "List events over a date range"
+
+["khal.command.at"]
+description = "Khal command at"
+other = "Find events in progress at a UTC instant"
+
+["khal.command.search"]
+description = "Khal command search"
+other = "Find events by text"
+
+["khal.command.calendar"]
+description = "Khal command calendar"
+other = "Show a month grid with its agenda"
+
+["khal.command.printcalendars"]
+description = "Khal command printcalendars"
+other = "Show the calendar mapped to this directory"
+
+["khal.command.printics"]
+description = "Khal command printics"
+other = "Preview an iCalendar file without importing it"
+
+["khal.command.new"]
+description = "Khal command new"
+other = "Create an event with a stable file name"
+
+["khal.command.import"]
+description = "Khal command import"
+other = "Import a single event by UID"

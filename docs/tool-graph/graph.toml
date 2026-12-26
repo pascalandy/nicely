@@ -4316,7 +4316,8 @@ command = "brew install gcalcli"
 kind = "cli"
 collections = ["calendar"]
 evidence = "brew 1,832"
-status = "candidate"
+status = "distilled"
+provider = "khal"
 access = "open"
 
 [tool.khal.install.macos]

@@ -1,0 +1,140 @@
+format_version = 1
+contract_version = 1
+skill = "98cfaa936dfa6be3bf4cff121c5b4fdf488c823f"
+selection_sha256 = "6fe480782ed2a035022401d6325acc22c0dcf7fb09e87702d4adb4b57526d063"
+
+[[jobs]]
+id = "list"
+source = "khal list"
+flags = []
+class = "command"
+wave = 1
+command = "khal list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "at"
+source = "khal at"
+flags = []
+class = "command"
+wave = 1
+command = "khal at"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "search"
+source = "khal search"
+flags = []
+class = "command"
+wave = 1
+command = "khal search"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "new"
+source = "khal new"
+flags = []
+class = "command"
+wave = 1
+command = "khal new"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "import"
+source = "khal import"
+flags = []
+class = "command"
+wave = 1
+command = "khal import"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "printics"
+source = "khal printics"
+flags = []
+class = "command"
+wave = 1
+command = "khal printics"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "printcalendars"
+source = "khal printcalendars"
+flags = []
+class = "command"
+wave = 1
+command = "khal printcalendars"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "calendar"
+source = "khal calendar"
+flags = []
+class = "command"
+wave = 1
+command = "khal calendar"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "interactive"
+source = "khal interactive"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "ikhal"
+source = "ikhal"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "edit"
+source = "khal edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "configure"
+source = "khal configure"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "printformats"
+source = "khal printformats"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "mutt2khal"
+source = "mutt2khal"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "khal"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "khal"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

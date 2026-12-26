@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "9e1c896b0e6bc871ded9f8d8bbc601d1ab9a96671b67c4d96f123a1d2db1c377"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["list", "at", "search", "new", "import", "printics", "printcalendars", "calendar"]
