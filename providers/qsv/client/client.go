@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"path/filepath"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"time"
@@ -61,6 +62,7 @@ type job struct {
 
 // Run executes one operation. A dry run does all of the work in a private folder, and publishes nothing.
 func (c Client) Run(ctx context.Context, call provider.Call, req Request) (res Result, err error) {
+	debug.SetGCPercent(100)
 	op, ok := Ops[req.Op]
 	if !ok {
 		return Result{}, &RuntimeError{Detail: "no operation " + req.Op}

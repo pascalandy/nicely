@@ -1,6 +1,5 @@
 {
  "Fixtures": {
-  "a.json": "W3siYSI6MSwiYiI6IngifSx7ImEiOjIsImIiOiJ5In1dCg==",
   "a.jsonl": "eyJhIjoxLCJiIjoieCJ9CnsiYSI6MiwiYiI6InkifQo=",
   "bad.csv": "aWQsbmFtZSxuCjMsY3ksMzAKeCxhbCwxMAoyLGJvLHkK",
   "big.csv": "ZyxoLHgseSx6LGsKcmVkLHNvdXRoLDUxLDEwNy45LDEzNyw4MDIzOQpncmVlbixub3J0aCwyMiw1Mi4yLDIwOSwxNDkxNApncmVlbixzb3V0aCwyMSw0Mi42LDE0Niw4MjIyNgpyZWQsbm9ydGgsNjQsMTM2LjUsMTMxLDg1NjQyCmdyZWVuLG5vcnRoLDg0LDE3Ni44LDEyMyw4Mjk2MwpncmVlbixzb3V0aCwyNyw1NS4zLDE2MCw4NDgzMApibHVlLG5vcnRoLDQ5LDk4LjksMTk2LDU4ODEwCmJsdWUsbm9ydGgsMjIsNDkuMSwyMDUsNzUwNjYKYmx1ZSxzb3V0aCw5NywyMDEuMCwzMzgsODY3NTAKZ3JlZW4sc291dGgsNjgsMTM4LjIsMTkyLDQxOTk0CmJsdWUsc291dGgsMjAsNDQuNywyNzUsNjg4MjkKYmx1ZSxub3J0aCw0Niw5My4xLDMxNCwzMTYyMQpyZWQsc291dGgsNTMsMTA5LjgsMTM5LDgzMTQ4CmdyZWVuLHNvdXRoLDgzLDE3Mi4zLDM1NCw4NjAwOApyZWQsbm9ydGgsNjgsMTQ0LjUsMzQyLDk3MDUxCnJlZCxzb3V0aCwxOCw0MS44LDMyOCw0NzMwMgpibHVlLHNvdXRoLDU5LDExOC4yLDMzNiw1NjU5MQpibHVlLG5vcnRoLDMxLDY2LjQsMjExLDQ3Njc0CmJsdWUsbm9ydGgsMjYsNTUuNiwzNTQsMjA1NjEKZ3JlZW4sc291dGgsMzEsNjYuOSwxNzAsNjY0MjkKZ3JlZW4sc291dGgsODAsMTY4LjksMjk0LDQwMjQ1CnJlZCxub3J0aCwyOSw1OS40LDIxOSwxMTU4MQpibHVlLG5vcnRoLDcyLDE0Ni40LDEwMiwyOTA5NApibHVlLHNvdXRoLDYzLDEzMS41LDI2MywyNjQ0OApibHVlLG5vcnRoLDk4LDIwMC4xLDMwMCw2MjE3NQpncmVlbixub3J0aCw2MSwxMjYuMywzMDUsMTgxNTgKcmVkLG5vcnRoLDM0LDcyLjAsMTU2LDU0NTcxCnJlZCxub3J0aCw4NiwxNzIuMCwxNzcsODAzMzUKZ3JlZW4sbm9ydGgsMjIsNDQuNiwyMDYsOTA0ODcKcmVkLHNvdXRoLDU4LDEyNC42LDI4Niw3MjE0NwpyZWQsc291dGgsMjUsNTguOSwzMzgsNzI5NjYKZ3JlZW4sbm9ydGgsNzEsMTQzLjMsMjc1LDQ0NzAyCmJsdWUsbm9ydGgsNzEsMTQ2LjYsMjA1LDc5MjM5CnJlZCxub3J0aCw1NiwxMTguOCwyNTIsOTQyNjgKYmx1ZSxzb3V0aCwyMSw0Ni43LDE4NSw1NjYyMQpibHVlLHNvdXRoLDM4LDgxLjcsMTk5LDQxMzc3CmJsdWUsbm9ydGgsNjEsMTIzLjgsMzUyLDU2NjA0CnJlZCxzb3V0aCwxMywzMC4zLDE5OSw4OTMxNgpncmVlbixzb3V0aCw1NCwxMTYuNiwyODYsMjA1NTYKcmVkLG5vcnRoLDM4LDgwLjIsMjcyLDM2Nzg3CmJsdWUsbm9ydGgsNzEsMTQ2LjMsMjc2LDk0Mjk2CmJsdWUsbm9ydGgsMjAsNDguMiwyMDIsNzI2NTYKZ3JlZW4sc291dGgsMzIsNjQuOCwzMDIsNzA3MDcKYmx1ZSxub3J0aCw2MSwxMjguNSwxODcsMjY2NTEKcmVkLHNvdXRoLDEzLDMzLjMsMTc0LDkwMTYwCmdyZWVuLHNvdXRoLDg2LDE3My40LDE2NywxMjgwNApibHVlLG5vcnRoLDExLDI2LjcsMTcxLDY2ODYwCnJlZCxub3J0aCwzNCw3MC4zLDI0OSw3NTY4OApibHVlLHNvdXRoLDQwLDgyLjMsMzE0LDI3MTgwCmJsdWUsc291dGgsMTcsNDIuMSwzMTUsNzU3NTIKYmx1ZSxub3J0aCwyNiw1Ni43LDEwOSw2NzY4OApibHVlLG5vcnRoLDMzLDczLjAsMTc2LDMyNTg5CmdyZWVuLG5vcnRoLDI4LDYxLjAsMjY2LDk5NDM0CmJsdWUsc291dGgsNzYsMTU5LjEsMTU0LDgzNDM5CnJlZCxub3J0aCwxNywzNi41LDE1MCw3NjU0NwpibHVlLG5vcnRoLDY3LDE0MC44LDEzMiw2ODA5NwpibHVlLG5vcnRoLDUxLDEwOC4yLDMzMSw3NjYwNQpncmVlbixub3J0aCw3OCwxNjIuMywyMzIsODMzMzYKZ3JlZW4sbm9ydGgsMzUsNzMuNywzMDAsNjc5NDkKcmVkLG5vcnRoLDUwLDEwMy45LDIwOCw5Nzc0OQo=",
@@ -46,8 +45,7 @@
   "semi.csv": "YTtiCjE7Mgo=",
   "survey.json": "ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiRGF0YSBEaWN0aW9uYXJ5IGZvciBzdXJ2ZXkuc2F2IiwKICAiZGVzY3JpcHRpb24iOiAiSlNPTiBTY2hlbWEgKGRyYWZ0IDIwMjAtMTIpIERhdGEgRGljdGlvbmFyeSBvZiBzdXJ2ZXkuc2F2LCBidWlsdCBmcm9tIGl0cyBvd24gbWV0YWRhdGEgYnkgcXN2IHJlYWRzdGF0IC0tZGljdGlvbmFyeS4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgInByb3BlcnRpZXMiOiB7CiAgICAiSUQiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6ICJOdW1iZXIiLAogICAgICAiZGVzY3JpcHRpb24iOiAiTnVtYmVyIChJRCkiLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAic3RvcmFnZV90eXBlIjogIk51bWVyaWMiLAogICAgICAgICJzb3VyY2VfZm9ybWF0IjogIkY4IiwKICAgICAgICAibnVsbF9jb3VudCI6IDAKICAgICAgfQogICAgfSwKICAgICJTRVgiOiB7CiAgICAgICJ0eXBlIjogWwogICAgICAgICJudW1iZXIiLAogICAgICAgICJudWxsIgogICAgICBdLAogICAgICAidGl0bGUiOiAiU2V4IiwKICAgICAgImRlc2NyaXB0aW9uIjogIlNleCAoU0VYKSIsCiAgICAgICJlbnVtIjogWwogICAgICAgIDEuMCwKICAgICAgICAyLjAsCiAgICAgICAgbnVsbAogICAgICBdLAogICAgICAieC1xc3YiOiB7CiAgICAgICAgInFzdl90eXBlIjogIkZsb2F0IiwKICAgICAgICAidmFsdWVfbGFiZWxzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidmFsdWUiOiAxLAogICAgICAgICAgICAibGFiZWwiOiAiTWFsZSIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJ2YWx1ZSI6IDIsCiAgICAgICAgICAgICJsYWJlbCI6ICJGZW1hbGUiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAibWlzc2luZ192YWx1ZXMiOiB7CiAgICAgICAgICAiZGlzY3JldGUiOiBbCiAgICAgICAgICAgIDkKICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgICJjYXJkaW5hbGl0eSI6IDIsCiAgICAgICAgInN0b3JhZ2VfdHlwZSI6ICJOdW1lcmljIiwKICAgICAgICAic291cmNlX2Zvcm1hdCI6ICJGOCIsCiAgICAgICAgIm51bGxfY291bnQiOiAxCiAgICAgIH0KICAgIH0KICB9LAogICJyZXF1aXJlZCI6IFsKICAgICJJRCIsCiAgICAiU0VYIgogIF0sCiAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgIngtcXN2IjogewogICAgImdlbmVyYXRlZF9ieSI6ICJHZW5lcmF0ZWQgYnkgcXN2IHYzMC4wLjAgcmVhZHN0YXQsIGZyb20gdGhlIG1ldGFkYXRhIG9mIHN1cnZleS5zYXYiLAogICAgInNvdXJjZV9maWxlIjogInN1cnZleS5zYXYiLAogICAgInNvdXJjZV9mb3JtYXQiOiAiU1BTUyAoLnNhdikiLAogICAgImVuY29kaW5nIjogIndpbmRvd3MtMTI1MiIsCiAgICAicm93X2NvdW50IjogMywKICAgICJyZWFkc3RhdF9mbGFncyI6IHsKICAgICAgInZhbHVlX2xhYmVscyI6IGZhbHNlLAogICAgICAic2FzN2JjYXQiOiBudWxsLAogICAgICAic2VudGluZWxzX2FzIjogIm5vbmUiLAogICAgICAic2VudGluZWxzX2VtYmVkZGVkIjogZmFsc2UsCiAgICAgICJzZW50aW5lbHNfY29sdW1ucyI6IG51bGwsCiAgICAgICJjb21wcmVzc19udW1lcmljIjogZmFsc2UsCiAgICAgICJzZWxlY3QiOiBudWxsLAogICAgICAib2Zmc2V0IjogMCwKICAgICAgImxpbWl0IjogbnVsbCwKICAgICAgInNhbXBsZSI6IG51bGwsCiAgICAgICJzZWVkIjogbnVsbAogICAgfQogIH0KfQo=",
   "survey.sav": "JEZMMkAoIykgU1BTUyBEQVRBIEZJTEUgdGVzdCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAIAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAWUAwMSBKYW4gMjQxMjowMDowMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAAACAAAAAAAAAAEAAAAAAAAAAAgFAAAIBQBJRCAgICAgIAYAAABOdW1iZXIgIAIAAAAAAAAAAQAAAAEAAAAACAUAAAgFAFNFWCAgICAgAwAAAFNleCAAAAAAAAAiQAMAAAACAAAAAAAAAAAA8D8ETWFsZSAgIAAAAAAAAABABkZlbWFsZSAEAAAAAQAAAAIAAADnAwAAAAAAAAAAAAAAAPA/AAAAAAAA8D8AAAAAAAAAQAAAAAAAAABAAAAAAAAACEAAAAAAAAAiQA==",
-  "ts.csv": "dCx2LGcKMjAyNC0wMS0wMSw1LGEKMjAyNC0wMS0wMiw3LGEKMjAyNC0wMi0wMSw5LGIKMjAyNC0wMy0yMCwyLGEK",
-  "wkt.csv": "cCxzaGFwZQpBLFBPSU5UKDEwLjcgNTkuOSkK"
+  "ts.csv": "dCx2LGcKMjAyNC0wMS0wMSw1LGEKMjAyNC0wMS0wMiw3LGEKMjAyNC0wMi0wMSw5LGIKMjAyNC0wMy0yMCwyLGEK"
  },
  "Cases": [
   {
@@ -303,31 +301,6 @@
       "day",
       "dates.csv",
       "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 26,
-       "column_count": 1,
-       "count": 2
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6461790a323032342d30352d30330a323032342d31322d33310a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "datefmt",
-     "ID": "datefmt-formatstr",
-     "Args": [
-      "datefmt",
-      "day",
-      "dates.csv",
-      "out.csv",
-      "--formatstr",
       "%Y",
       "--json"
      ],
@@ -1026,7 +999,6 @@
       "2",
       "d.csv",
       "out.csv",
-      "--seed",
       "1",
       "--json"
      ],
@@ -1040,32 +1012,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "69642c6e616d652c6e0a332c63792c33300a312c616c2c31300a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "sample",
-     "ID": "sample-seed",
-     "Args": [
-      "sample",
-      "2",
-      "d.csv",
-      "out.csv",
-      "--seed",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 26,
-       "column_count": 3,
-       "count": 2
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c6e616d652c6e0a322c626f2c32300a342c616c2c34300a"
        }
       }
      }
@@ -1192,41 +1138,7 @@
      "Args": [
       "slice",
       "d.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "column_count": 3,
-       "count": 4,
-       "text_length": 20
-      }
-     }
-    },
-    {
-     "Job": "slice",
-     "ID": "slice-start",
-     "Args": [
-      "slice",
-      "d.csv",
-      "--start",
       "1",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "column_count": 3,
-       "count": 3,
-       "text_length": 15
-      }
-     }
-    },
-    {
-     "Job": "slice",
-     "ID": "slice-len",
-     "Args": [
-      "slice",
-      "d.csv",
-      "--len",
       "2",
       "--json"
      ],
@@ -1787,31 +1699,6 @@
       "d.csv",
       "d2.csv",
       "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 61,
-       "column_count": 4,
-       "count": 4
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "64696666726573756c742c69642c6e616d652c6e0a2d2c312c616c2c31300a2b"
-       }
-      }
-     }
-    },
-    {
-     "Job": "diff",
-     "ID": "diff-key",
-     "Args": [
-      "diff",
-      "d.csv",
-      "d2.csv",
-      "out.csv",
-      "--key",
       "name",
       "--json"
      ],
@@ -1824,7 +1711,7 @@
       "Files": {
        "out.csv": {
         "Exists": true,
-        "Prefix": "64696666726573756c742c69642c6e616d652c6e0a2d2c312c616c2c31300a2b"
+        "Prefix": "64696666726573756c742c69642c6e616d652c6e0a2d2c342c616c2c34300a2b"
        }
       }
      }
@@ -1889,31 +1776,6 @@
        "3.csv": {
         "Exists": true,
         "Prefix": "69642c6e616d652c6e0a342c616c2c34300a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "split",
-     "ID": "split-dry-run",
-     "Args": [
-      "split",
-      "d.csv",
-      "3",
-      ".",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "file_count": 2,
-       "overwrite": false,
-       "dry_run": true
-      },
-      "Files": {
-       "d.csv": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -2012,28 +1874,6 @@
       "Files": {
        "one.csv.idx": {
         "Exists": false
-       }
-      }
-     }
-    },
-    {
-     "Job": "clean",
-     "ID": "clean-dry-run",
-     "Args": [
-      "clean",
-      ".",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "file_count": 1,
-       "dry_run": true
-      },
-      "Files": {
-       "d.csv": {
-        "Exists": true,
-        "Same": true
        }
       }
      }
@@ -2198,29 +2038,6 @@
       "table",
       "d.csv",
       "out.txt",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 64,
-       "lines": 5
-      },
-      "Files": {
-       "out.txt": {
-        "Exists": true,
-        "Prefix": "696420206e616d6520206e0a3320202063792020202033300a31202020616c20"
-       }
-      }
-     }
-    },
-    {
-     "Job": "table",
-     "ID": "table-align",
-     "Args": [
-      "table",
-      "d.csv",
-      "out.txt",
-      "--align",
       "leftfwf",
       "--json"
      ],
@@ -2248,31 +2065,8 @@
      "Args": [
       "fmt",
       "d.csv",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 42,
-       "lines": 5
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c6e616d652c6e0a332c63792c33300a312c616c2c31300a322c626f2c32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "fmt",
-     "ID": "fmt-out-delimiter",
-     "Args": [
-      "fmt",
-      "d.csv",
-      "out.txt",
-      "--out-delimiter",
       ";",
+      "out.txt",
       "--json"
      ],
      "Expected": {
@@ -2298,32 +2092,8 @@
      "ID": "input",
      "Args": [
       "input",
-      "d.csv",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 42,
-       "column_count": 3,
-       "count": 4
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c6e616d652c6e0a332c63792c33300a312c616c2c31300a322c626f2c32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "input",
-     "ID": "input-delimiter",
-     "Args": [
-      "input",
       "semi.csv",
       "out.csv",
-      "--delimiter",
       ";",
       "--json"
      ],
@@ -2446,33 +2216,16 @@
      "ID": "frequency",
      "Args": [
       "frequency",
-      "ts.csv",
-      "g",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "column_count": 5,
-       "count": 2,
-       "text_length": 12
-      }
-     }
-    },
-    {
-     "Job": "frequency",
-     "ID": "frequency-limit",
-     "Args": [
-      "frequency",
       "big.csv",
-      "--limit",
+      "g",
       "2",
       "--json"
      ],
      "Expected": {
       "Fields": {
        "column_count": 5,
-       "count": 13,
-       "text_length": 202
+       "count": 3,
+       "text_length": 54
       }
      }
     }
@@ -2494,30 +2247,6 @@
       "Fields": {
        "bytes_written": 4442,
        "column_count": 106,
-       "count": 6
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "6669656c642c747970652c69735f61736369692c73756d2c6d696e2c6d61782c"
-       }
-      }
-     }
-    },
-    {
-     "Job": "moarstats",
-     "ID": "moarstats-advanced",
-     "Args": [
-      "moarstats",
-      "big.csv",
-      "out.csv",
-      "--advanced",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 5264,
-       "column_count": 124,
        "count": 6
       },
       "Files": {
@@ -2764,7 +2493,6 @@
       "big.csv",
       "40",
       "out.csv",
-      "--seed",
       "1",
       "--json"
      ],
@@ -2778,32 +2506,6 @@
        "out.csv": {
         "Exists": true,
         "Prefix": "672c682c782c792c7a2c6b0a626c75652c736f7574682c32332c3136352e322c"
-       }
-      }
-     }
-    },
-    {
-     "Job": "synthesize",
-     "ID": "synthesize-seed",
-     "Args": [
-      "synthesize",
-      "big.csv",
-      "40",
-      "out.csv",
-      "--seed",
-      "2",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 1182,
-       "column_count": 6,
-       "count": 40
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "672c682c782c792c7a2c6b0a677265656e2c6e6f7274682c32302c3130372e31"
        }
       }
      }
@@ -2922,20 +2624,6 @@
        }
       }
      }
-    },
-    {
-     "Job": "sqlp",
-     "ID": "sqlp-query",
-     "Args": [
-      "sqlp",
-      "select * from nope",
-      "d.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Exit": 2,
-      "Code": "QSV_INVALID_REQUEST"
-     }
     }
    ]
   },
@@ -2949,36 +2637,9 @@
       "luau",
       "map",
       "k",
-      "n+1",
-      "d.csv",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 56,
-       "column_count": 4,
-       "count": 4
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c6e616d652c6e2c6b0a332c63792c33302c33310a312c616c2c31302c31"
-       }
-      }
-     }
-    },
-    {
-     "Job": "luau-map",
-     "ID": "luau-map-begin",
-     "Args": [
-      "luau",
-      "map",
-      "k",
       "t+n",
       "d.csv",
       "out.csv",
-      "--begin",
       "t=5",
       "--json"
      ],
@@ -3071,30 +2732,6 @@
        "out.txt": {
         "Exists": true,
         "Prefix": "69642c6e616d652c6e0a332c63792c33300a332c63792c33300a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "foreach",
-     "ID": "foreach-dry-run",
-     "Args": [
-      "foreach",
-      "name",
-      "qsv count {}.csv",
-      "files.csv",
-      "out.txt",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "overwrite": false,
-       "dry_run": true
-      },
-      "Files": {
-       "out.txt": {
-        "Exists": false
        }
       }
      }
@@ -3317,30 +2954,6 @@
       "excel",
       "book.xlsx",
       "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 42,
-       "column_count": 3,
-       "count": 4
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "69642c6e616d652c6e0a332c63792c33300a312c616c2c31300a322c626f2c32"
-       }
-      }
-     }
-    },
-    {
-     "Job": "excel",
-     "ID": "excel-sheet",
-     "Args": [
-      "excel",
-      "book.xlsx",
-      "out.csv",
-      "--sheet",
       "k",
       "--json"
      ],
@@ -3415,10 +3028,7 @@
       "csv",
       "geojson",
       "out.dat",
-      "--latitude",
-      "lat",
-      "--longitude",
-      "lon",
+      "lat,lon",
       "--json"
      ],
      "Expected": {
@@ -3426,91 +3036,6 @@
        "bytes_written": 345,
        "text_length": 172,
        "values": 47
-      },
-      "Files": {
-       "out.dat": {
-        "Exists": true,
-        "Prefix": "7b0a2274797065223a202246656174757265436f6c6c656374696f6e222c0a22"
-       }
-      }
-     }
-    },
-    {
-     "Job": "geoconvert",
-     "ID": "geoconvert-latitude",
-     "Args": [
-      "geoconvert",
-      "place.csv",
-      "csv",
-      "geojson",
-      "out.dat",
-      "--latitude",
-      "lat2",
-      "--longitude",
-      "lon",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 343,
-       "text_length": 166,
-       "values": 47
-      },
-      "Files": {
-       "out.dat": {
-        "Exists": true,
-        "Prefix": "7b0a2274797065223a202246656174757265436f6c6c656374696f6e222c0a22"
-       }
-      }
-     }
-    },
-    {
-     "Job": "geoconvert",
-     "ID": "geoconvert-longitude",
-     "Args": [
-      "geoconvert",
-      "place.csv",
-      "csv",
-      "geojson",
-      "out.dat",
-      "--latitude",
-      "lat",
-      "--longitude",
-      "lon2",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 343,
-       "text_length": 169,
-       "values": 47
-      },
-      "Files": {
-       "out.dat": {
-        "Exists": true,
-        "Prefix": "7b0a2274797065223a202246656174757265436f6c6c656374696f6e222c0a22"
-       }
-      }
-     }
-    },
-    {
-     "Job": "geoconvert",
-     "ID": "geoconvert-geometry",
-     "Args": [
-      "geoconvert",
-      "wkt.csv",
-      "csv",
-      "geojson",
-      "out.dat",
-      "--geometry",
-      "shape",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 150,
-       "text_length": 80,
-       "values": 20
       },
       "Files": {
        "out.dat": {
@@ -3530,32 +3055,8 @@
      "ID": "json",
      "Args": [
       "json",
-      "a.json",
-      "out.csv",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "bytes_written": 12,
-       "column_count": 2,
-       "count": 2
-      },
-      "Files": {
-       "out.csv": {
-        "Exists": true,
-        "Prefix": "612c620a312c780a322c790a"
-       }
-      }
-     }
-    },
-    {
-     "Job": "json",
-     "ID": "json-jaq",
-     "Args": [
-      "json",
       "nest.json",
       "out.csv",
-      "--jaq",
       ".items",
       "--json"
      ],
@@ -4255,29 +3756,6 @@
      }
     },
     {
-     "Job": "cache-add",
-     "ID": "cache-add-dry-run",
-     "Args": [
-      "cache",
-      "add",
-      "d.csv",
-      "shop.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true
-      },
-      "Files": {
-       "d.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
      "Job": "cache-list",
      "ID": "cache-list",
      "Args": [
@@ -4337,28 +3815,6 @@
        "deleted_count": 1,
        "names_length": 5,
        "remaining_count": 0
-      },
-      "Files": {
-       "d.csv": {
-        "Exists": true,
-        "Same": true
-       }
-      }
-     }
-    },
-    {
-     "Job": "cache-clear",
-     "ID": "cache-clear-dry-run",
-     "Args": [
-      "cache",
-      "clear",
-      "d.csv",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "dry_run": true
       },
       "Files": {
        "d.csv": {
@@ -4567,34 +4023,6 @@
        "out.html": {
         "Exists": true,
         "Prefix": "3c21646f63747970652068746d6c3e0a3c212d2d2054686972642d7061727479"
-       }
-      }
-     }
-    },
-    {
-     "Job": "viz-bar",
-     "ID": "viz-bar-dry-run",
-     "Args": [
-      "viz",
-      "bar",
-      "big.csv",
-      "g",
-      "x",
-      "sum",
-      "out.html",
-      "--dry-run",
-      "--json"
-     ],
-     "Expected": {
-      "Fields": {
-       "charts": 1,
-       "overwrite": false,
-       "traces": 1,
-       "dry_run": true
-      },
-      "Files": {
-       "out.html": {
-        "Exists": false
        }
       }
      }

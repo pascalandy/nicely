@@ -2,19 +2,17 @@ package client
 
 var conversions = map[string]Op{
 	"excel": {
-		Call: "excel --quiet $in", Args: "in out", Kind: Excel,
-		Flags: "sheet= range=",
+		Call: "excel --quiet --sheet=$?sheet $in", Args: "in out sheet", Kind: Excel,
+		Flags: "range=",
 	},
 	"excel sheets": {
 		Call: "excel --metadata=j $in", Args: "in", Kind: Document,
 	},
 	"geoconvert": {
-		Call: "geoconvert $in $from $to", Args: "in from to out", Kind: Geo,
-		Flags: "latitude= longitude= geometry=",
+		Call: "geoconvert $in $from $to", Args: "in from to out place", Kind: Geo,
 	},
 	"json": {
-		Call: "json $in", Args: "in out", Kind: CSV,
-		Flags: "jaq=",
+		Call: "json --jaq=$?jaq $in", Args: "in out jaq", Kind: CSV,
 	},
 	"jsonl": {
 		Call: "jsonl $in", Args: "in out", Kind: CSV,

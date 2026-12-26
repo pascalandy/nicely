@@ -212,8 +212,8 @@ other = "Expression with column names in braces, such as {km} km to miles"
 description = "Summary of qsv datefmt"
 other = "Rewrite the dates of columns in one format, ISO 8601 by default"
 
-["qsv.flag.formatstr_2"]
-description = "Summary of --formatstr"
+["qsv.arg.v_formatstr_3"]
+description = "Summary of the argument formatstr"
 other = "Date format in strftime form, such as %Y-%m-%d"
 
 ["qsv.command.edit"]
@@ -348,8 +348,8 @@ other = "Reverse the order of the rows"
 description = "Summary of qsv sample"
 other = "Take a random sample of rows"
 
-["qsv.flag.seed"]
-description = "Summary of --seed"
+["qsv.arg.v_seed"]
+description = "Summary of the argument seed"
 other = "Seed that repeats the same sample"
 
 ["qsv.command.search"]
@@ -368,12 +368,12 @@ other = "Keep the rows that match any regular expression of a file"
 description = "Summary of qsv slice"
 other = "Return a range of rows of a CSV file in the answer"
 
-["qsv.flag.start"]
-description = "Summary of --start"
+["qsv.arg.v_start"]
+description = "Summary of the argument start"
 other = "First row, from 0. A negative row counts from the end"
 
-["qsv.flag.len"]
-description = "Summary of --len"
+["qsv.arg.v_len"]
+description = "Summary of the argument len"
 other = "Number of rows"
 
 ["qsv.command.sort"]
@@ -452,8 +452,8 @@ other = "Join each row to the nearest row of a second file, such as the last pri
 description = "Summary of qsv diff"
 other = "Write the added, deleted, and changed rows between two CSV files"
 
-["qsv.flag.key"]
-description = "Summary of --key"
+["qsv.arg.v_key"]
+description = "Summary of the argument key"
 other = "Columns that identify a row, by name or from 0"
 
 ["qsv.command.partition"]
@@ -524,24 +524,24 @@ other = "Return each row as a list of names and values"
 description = "Summary of qsv table"
 other = "Write a CSV file as an aligned text table"
 
-["qsv.flag.align"]
-description = "Summary of --align"
+["qsv.arg.v_align"]
+description = "Summary of the argument align"
 other = "Alignment, where leftfwf writes fixed-width text with its column positions"
 
 ["qsv.command.fmt"]
 description = "Summary of qsv fmt"
 other = "Write a CSV file with another delimiter, quote style, or line ending"
 
-["qsv.flag.out_delimiter"]
-description = "Summary of --out-delimiter"
+["qsv.arg.v_out_delimiter"]
+description = "Summary of the argument out-delimiter"
 other = "Delimiter to write, or T for a tab"
 
 ["qsv.command.input"]
 description = "Summary of qsv input"
 other = "Turn an irregular CSV file into standard UTF-8 CSV"
 
-["qsv.flag.delimiter"]
-description = "Summary of --delimiter"
+["qsv.arg.v_delimiter"]
+description = "Summary of the argument delimiter"
 other = "Delimiter of the input"
 
 ["qsv.command.index"]
@@ -572,17 +572,13 @@ other = "Compute every statistic"
 description = "Summary of qsv frequency"
 other = "Return how often each value of each column occurs"
 
-["qsv.flag.limit"]
-description = "Summary of --limit"
+["qsv.arg.v_limit"]
+description = "Summary of the argument limit"
 other = "Largest number of values per column, or 0 for all"
 
 ["qsv.command.moarstats"]
 description = "Summary of qsv moarstats"
 other = "Write a wide table of statistics with outliers, skewness, and robust spreads"
-
-["qsv.flag.advanced"]
-description = "Summary of --advanced"
-other = "Add kurtosis, entropy, Gini, and other slow statistics"
 
 ["qsv.command.moarstats_bivariate"]
 description = "Summary of qsv moarstats bivariate"
@@ -640,8 +636,8 @@ other = "Generate random rows that follow the statistics of a CSV file"
 description = "Summary of the argument rows"
 other = "Number of rows"
 
-["qsv.flag.seed_2"]
-description = "Summary of --seed"
+["qsv.arg.v_seed_2"]
+description = "Summary of the argument seed"
 other = "Seed that repeats the same rows"
 
 ["qsv.command.synthesize_fit"]
@@ -676,8 +672,8 @@ other = "Add columns or filter rows with a Luau script"
 description = "Summary of qsv luau map"
 other = "Add columns computed by a Luau script for each row"
 
-["qsv.flag.begin"]
-description = "Summary of --begin"
+["qsv.arg.v_begin"]
+description = "Summary of the argument begin"
 other = "Script to run before the first row"
 
 ["qsv.command.luau_filter"]
@@ -768,8 +764,8 @@ other = "Length of the window"
 description = "Summary of qsv excel"
 other = "Export a sheet, table, or range of an Excel or ODS workbook to CSV"
 
-["qsv.flag.sheet"]
-description = "Summary of --sheet"
+["qsv.arg.v_sheet"]
+description = "Summary of the argument sheet"
 other = "Name of the sheet, or its number from 0"
 
 ["qsv.flag.range"]
@@ -784,24 +780,16 @@ other = "List the sheets, headers, and sizes of a workbook"
 description = "Summary of qsv geoconvert"
 other = "Convert places between GeoJSON, shapefile, CSV, and SVG"
 
-["qsv.flag.latitude"]
-description = "Summary of --latitude"
-other = "CSV column with the latitude"
-
-["qsv.flag.longitude"]
-description = "Summary of --longitude"
-other = "CSV column with the longitude"
-
-["qsv.flag.geometry"]
-description = "Summary of --geometry"
-other = "CSV column with the shape as WKT"
+["qsv.arg.v_place"]
+description = "Summary of the argument place"
+other = "CSV columns that hold the place: latitude,longitude or one column with a WKT shape"
 
 ["qsv.command.json"]
 description = "Summary of qsv json"
 other = "Convert a JSON array of objects to CSV"
 
-["qsv.flag.jaq"]
-description = "Summary of --jaq"
+["qsv.arg.v_jaq"]
+description = "Summary of the argument jaq"
 other = "jq filter to run first, such as .items"
 
 ["qsv.command.jsonl"]

@@ -29,16 +29,13 @@ var reading = map[string]Op{
 		Call: "flatten $in", Args: "in", Kind: Plain,
 	},
 	"table": {
-		Call: "table $in", Args: "in out", Kind: Text,
-		Flags: "align=",
+		Call: "table --align=$?align $in", Args: "in out align", Kind: Text,
 	},
 	"fmt": {
-		Call: "fmt $in", Args: "in out", Kind: Text,
-		Flags: "out-delimiter=",
+		Call: "fmt --out-delimiter=$out-delimiter $in", Args: "in out-delimiter out", Kind: Text,
 	},
 	"input": {
-		Call: "input $in", Args: "in out", Kind: CSV,
-		Flags: "delimiter=",
+		Call: "input --delimiter=$?delimiter $in", Args: "in out delimiter", Kind: CSV,
 	},
 	"index": {
 		Call: "index $in", Args: "in out", Kind: Index,

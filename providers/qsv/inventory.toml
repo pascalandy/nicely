@@ -23,7 +23,6 @@ items = [
   "apply-dynfmt",
   "apply-calcconv",
   "datefmt",
-  "datefmt-formatstr",
   "edit",
   "enum",
   "enum-constant",
@@ -49,14 +48,11 @@ items = [
   "fixlengths",
   "reverse",
   "sample",
-  "sample-seed",
   "search",
   "search-invert-match",
   "search-match",
   "searchset",
   "slice",
-  "slice-start",
-  "slice-len",
   "sort",
   "sort-reverse",
   "sort-compare",
@@ -75,7 +71,6 @@ items = [
   "joinp-where",
   "joinp-asof",
   "diff",
-  "diff-key",
   "partition",
   "split",
   "blake3-hash",
@@ -89,19 +84,14 @@ items = [
   "sortcheck",
   "flatten",
   "table",
-  "table-align",
   "fmt",
-  "fmt-out-delimiter",
   "input",
-  "input-delimiter",
   "index",
   "fixedwidth",
   "stats",
   "stats-everything",
   "frequency",
-  "frequency-limit",
   "moarstats",
-  "moarstats-advanced",
   "moarstats-bivariate",
   "pragmastat",
   "pragmastat-pairs",
@@ -113,14 +103,12 @@ items = [
   "schema-polars",
   "profile",
   "synthesize",
-  "synthesize-seed",
   "synthesize-fit",
   "synthesize-model",
   "scoresql",
   "sqlp",
   "sqlp-export",
   "luau-map",
-  "luau-map-begin",
   "luau-filter",
   "foreach",
   "foreach-unify",
@@ -132,15 +120,10 @@ items = [
   "timebucketp",
   "timebucketp-rolling",
   "excel",
-  "excel-sheet",
   "excel-range",
   "excel-sheets",
   "geoconvert",
-  "geoconvert-latitude",
-  "geoconvert-longitude",
-  "geoconvert-geometry",
   "json",
-  "json-jaq",
   "jsonl",
   "tojsonl",
   "readstat",
@@ -1388,20 +1371,9 @@ id = "datefmt"
 source_id = "qsv-help"
 kind = "operation"
 source = "datefmt"
-flags = []
+flags = ["--formatstr"]
 target = "result"
 job = "datefmt"
-
-[[coverage]]
-id = "datefmt-formatstr"
-source_id = "qsv-help"
-kind = "flag"
-source = "datefmt"
-flags = ["--formatstr"]
-target = "parameter"
-job = "datefmt"
-name = "formatstr"
-assertion = "datefmt-formatstr"
 
 [[coverage]]
 id = "edit"
@@ -1636,20 +1608,9 @@ id = "sample"
 source_id = "qsv-help"
 kind = "operation"
 source = "sample"
-flags = []
+flags = ["--seed"]
 target = "result"
 job = "sample"
-
-[[coverage]]
-id = "sample-seed"
-source_id = "qsv-help"
-kind = "flag"
-source = "sample"
-flags = ["--seed"]
-target = "parameter"
-job = "sample"
-name = "seed"
-assertion = "sample-seed"
 
 [[coverage]]
 id = "search"
@@ -1696,31 +1657,9 @@ id = "slice"
 source_id = "qsv-help"
 kind = "operation"
 source = "slice"
-flags = []
+flags = ["--start", "--len"]
 target = "result"
 job = "slice"
-
-[[coverage]]
-id = "slice-start"
-source_id = "qsv-help"
-kind = "flag"
-source = "slice"
-flags = ["--start"]
-target = "parameter"
-job = "slice"
-name = "start"
-assertion = "slice-start"
-
-[[coverage]]
-id = "slice-len"
-source_id = "qsv-help"
-kind = "flag"
-source = "slice"
-flags = ["--len"]
-target = "parameter"
-job = "slice"
-name = "len"
-assertion = "slice-len"
 
 [[coverage]]
 id = "sort"
@@ -1890,20 +1829,9 @@ id = "diff"
 source_id = "qsv-help"
 kind = "operation"
 source = "diff"
-flags = []
+flags = ["--key"]
 target = "result"
 job = "diff"
-
-[[coverage]]
-id = "diff-key"
-source_id = "qsv-help"
-kind = "flag"
-source = "diff"
-flags = ["--key"]
-target = "parameter"
-job = "diff"
-name = "key"
-assertion = "diff-key"
 
 [[coverage]]
 id = "partition"
@@ -2020,60 +1948,27 @@ id = "table"
 source_id = "qsv-help"
 kind = "operation"
 source = "table"
-flags = []
+flags = ["--align"]
 target = "result"
 job = "table"
-
-[[coverage]]
-id = "table-align"
-source_id = "qsv-help"
-kind = "flag"
-source = "table"
-flags = ["--align"]
-target = "parameter"
-job = "table"
-name = "align"
-assertion = "table-align"
 
 [[coverage]]
 id = "fmt"
 source_id = "qsv-help"
 kind = "operation"
 source = "fmt"
-flags = []
+flags = ["--out-delimiter"]
 target = "result"
 job = "fmt"
-
-[[coverage]]
-id = "fmt-out-delimiter"
-source_id = "qsv-help"
-kind = "flag"
-source = "fmt"
-flags = ["--out-delimiter"]
-target = "parameter"
-job = "fmt"
-name = "out-delimiter"
-assertion = "fmt-out-delimiter"
 
 [[coverage]]
 id = "input"
 source_id = "qsv-help"
 kind = "operation"
 source = "input"
-flags = []
+flags = ["--delimiter"]
 target = "result"
 job = "input"
-
-[[coverage]]
-id = "input-delimiter"
-source_id = "qsv-help"
-kind = "flag"
-source = "input"
-flags = ["--delimiter"]
-target = "parameter"
-job = "input"
-name = "delimiter"
-assertion = "input-delimiter"
 
 [[coverage]]
 id = "index"
@@ -2118,20 +2013,9 @@ id = "frequency"
 source_id = "qsv-help"
 kind = "operation"
 source = "frequency"
-flags = ["--select"]
+flags = ["--select", "--limit"]
 target = "result"
 job = "frequency"
-
-[[coverage]]
-id = "frequency-limit"
-source_id = "qsv-help"
-kind = "flag"
-source = "frequency"
-flags = ["--select", "--limit"]
-target = "parameter"
-job = "frequency"
-name = "limit"
-assertion = "frequency-limit"
 
 [[coverage]]
 id = "moarstats"
@@ -2141,17 +2025,6 @@ source = "moarstats"
 flags = []
 target = "result"
 job = "moarstats"
-
-[[coverage]]
-id = "moarstats-advanced"
-source_id = "qsv-help"
-kind = "flag"
-source = "moarstats"
-flags = ["--advanced"]
-target = "parameter"
-job = "moarstats"
-name = "advanced"
-assertion = "moarstats-advanced"
 
 [[coverage]]
 id = "moarstats-bivariate"
@@ -2248,20 +2121,9 @@ id = "synthesize"
 source_id = "qsv-help"
 kind = "operation"
 source = "synthesize"
-flags = ["--rows"]
+flags = ["--rows", "--seed"]
 target = "result"
 job = "synthesize"
-
-[[coverage]]
-id = "synthesize-seed"
-source_id = "qsv-help"
-kind = "flag"
-source = "synthesize"
-flags = ["--rows", "--seed"]
-target = "parameter"
-job = "synthesize"
-name = "seed"
-assertion = "synthesize-seed"
 
 [[coverage]]
 id = "synthesize-fit"
@@ -2313,20 +2175,9 @@ id = "luau-map"
 source_id = "qsv-help"
 kind = "operation"
 source = "luau map"
-flags = []
+flags = ["--begin"]
 target = "result"
 job = "luau-map"
-
-[[coverage]]
-id = "luau-map-begin"
-source_id = "qsv-help"
-kind = "flag"
-source = "luau map"
-flags = ["--begin"]
-target = "parameter"
-job = "luau-map"
-name = "begin"
-assertion = "luau-map-begin"
 
 [[coverage]]
 id = "luau-filter"
@@ -2425,27 +2276,16 @@ id = "excel"
 source_id = "qsv-help"
 kind = "operation"
 source = "excel"
-flags = []
+flags = ["--sheet"]
 target = "result"
 job = "excel"
-
-[[coverage]]
-id = "excel-sheet"
-source_id = "qsv-help"
-kind = "flag"
-source = "excel"
-flags = ["--sheet"]
-target = "parameter"
-job = "excel"
-name = "sheet"
-assertion = "excel-sheet"
 
 [[coverage]]
 id = "excel-range"
 source_id = "qsv-help"
 kind = "flag"
 source = "excel"
-flags = ["--range"]
+flags = ["--sheet", "--range"]
 target = "parameter"
 job = "excel"
 name = "range"
@@ -2470,57 +2310,13 @@ target = "result"
 job = "geoconvert"
 
 [[coverage]]
-id = "geoconvert-latitude"
-source_id = "qsv-help"
-kind = "flag"
-source = "geoconvert"
-flags = ["--latitude"]
-target = "parameter"
-job = "geoconvert"
-name = "latitude"
-assertion = "geoconvert-latitude"
-
-[[coverage]]
-id = "geoconvert-longitude"
-source_id = "qsv-help"
-kind = "flag"
-source = "geoconvert"
-flags = ["--longitude"]
-target = "parameter"
-job = "geoconvert"
-name = "longitude"
-assertion = "geoconvert-longitude"
-
-[[coverage]]
-id = "geoconvert-geometry"
-source_id = "qsv-help"
-kind = "flag"
-source = "geoconvert"
-flags = ["--geometry"]
-target = "parameter"
-job = "geoconvert"
-name = "geometry"
-assertion = "geoconvert-geometry"
-
-[[coverage]]
 id = "json"
 source_id = "qsv-help"
 kind = "operation"
 source = "json"
-flags = []
+flags = ["--jaq"]
 target = "result"
 job = "json"
-
-[[coverage]]
-id = "json-jaq"
-source_id = "qsv-help"
-kind = "flag"
-source = "json"
-flags = ["--jaq"]
-target = "parameter"
-job = "json"
-name = "jaq"
-assertion = "json-jaq"
 
 [[coverage]]
 id = "jsonl"

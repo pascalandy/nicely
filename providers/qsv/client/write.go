@@ -94,7 +94,7 @@ func (j *job) produce() (string, error) {
 	switch {
 	case j.op.Side != "":
 		return j.only(filepath.Dir(j.req.Args["in"]), j.op.Side)
-	case strings.Contains(j.op.Call, "$dir"):
+	case j.op.names("dir"):
 		return j.only(j.ws.path("out"), "")
 	}
 	return j.result(), nil

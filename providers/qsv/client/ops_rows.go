@@ -32,8 +32,7 @@ var rows = map[string]Op{
 		Keep: true,
 	},
 	"sample": {
-		Call: "sample $size $in", Args: "size in out", Kind: CSV,
-		Flags: "seed=",
+		Call: "sample --seed=$?seed $size $in", Args: "size in out seed", Kind: CSV,
 	},
 	"search": {
 		Call: "search --not-one --select=$?select $pattern $in", Args: "pattern in out select", Kind: CSV,
@@ -43,8 +42,7 @@ var rows = map[string]Op{
 		Call: "searchset --not-one --select=$?select $@patterns $in", Args: "patterns in out select", Kind: CSV,
 	},
 	"slice": {
-		Call: "slice $in", Args: "in", Kind: Rows,
-		Flags: "start= len=",
+		Call: "slice --start=$?start --len=$?len $in", Args: "in start len", Kind: Rows,
 	},
 	"sort": {
 		Call: "sort --select=$?select $in", Args: "in out select", Kind: CSV,

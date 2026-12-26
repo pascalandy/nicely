@@ -19,9 +19,8 @@ var change = map[string]Op{
 		Keep: true,
 	},
 	"datefmt": {
-		Call: "datefmt $columns $in", Args: "columns in out", Kind: CSV,
-		Flags: "formatstr=",
-		Keep:  true,
+		Call: "datefmt --formatstr=$?formatstr $columns $in", Args: "columns in out formatstr", Kind: CSV,
+		Keep: true,
 	},
 	"edit": {
 		Call: "edit $in $column $row $value", Args: "in column row value out", Kind: CSV,

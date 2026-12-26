@@ -141,7 +141,7 @@ func (j *job) bookFile(path string) (facts, error) {
 
 // checkSheet refuses an unknown sheet, because qsv reads the first sheet instead and exits 0.
 func (j *job) checkSheet() error {
-	want := j.req.Flags["sheet"]
+	want := j.req.Args["sheet"]
 	if j.op.Kind != Excel || want == "" {
 		return nil
 	}

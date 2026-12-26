@@ -32,8 +32,7 @@ var combine = map[string]Op{
 		Call: "joinp --quiet --asof $columns1 $in1 $columns2 $in2", Args: "columns1 in1 columns2 in2 out", Kind: CSV,
 	},
 	"diff": {
-		Call: "diff $in1 $in2", Args: "in1 in2 out", Kind: CSV,
-		Flags: "key=",
+		Call: "diff --key=$?key $in1 $in2", Args: "in1 in2 out key", Kind: CSV,
 	},
 	"partition": {
 		Call: "partition $column $dir $in", Args: "column in folder", Kind: Folder,
