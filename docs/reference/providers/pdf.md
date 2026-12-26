@@ -11,3 +11,4 @@ This page is part of [First-party providers](../providers.md).
 | `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `poppler` | external | `pdftotext` | none | none | Extract the text of PDF files, with its layout or the position of each word | Distilled; verified with `just distill verify` |
 | `qpdf` | external | `qpdf` | none | none | Inspect and transform PDF files | Distilled; live proof in [W27B](../../../plan/waves/W27B-provider-distillation.md) |
+| `weasyprint` | external | `weasyprint` | none | none | Print a local HTML page to a PDF file, with attachments, form fields, tags, or a PDF/A, PDF/UA, or PDF/X variant | Distilled; verified with `just distill verify` |
