@@ -24,19 +24,19 @@ other = "Wrote {{.Bytes}} bytes from {{.Sheets}} sheets to {{.Output}}"
 
 ["xlsx2csv.warn"]
 description = "Workbook conversion warn"
-other = "Check {{.Total}} cells with numeric formatting, formulas, errors or rich text. CSV can lose precision, formatting or cached values."
+other = "Rounded numbers {{.Rounded}}, wrapped durations {{.Durations}}, formulas without saved values {{.Uncached}}, changed cells {{.Changed}}, hidden rows omitted {{.Hidden}}. {{.Examples}}"
 
 ["xlsx2csv.error.input"]
 description = "Workbook conversion error input"
-other = "Cannot read the workbook or represent its cells"
+other = "Workbook data or a ZIP member is damaged"
 
 ["xlsx2csv.hint.input"]
 description = "Workbook conversion hint input"
-other = "Use an intact, unencrypted XLSX up to 64 MiB compressed and 128 MiB expanded with nonempty output. Enable quoting for special characters"
+other = "Export a fresh XLSX with intact worksheet parts"
 
 ["xlsx2csv.error.sheet"]
 description = "Workbook conversion error sheet"
-other = "No worksheet matches"
+other = "No sheet matches. Available sheets include {{.Names}}"
 
 ["xlsx2csv.hint.sheet"]
 description = "Workbook conversion hint sheet"
@@ -112,7 +112,7 @@ other = "Decimal format such as %.2f"
 
 ["xlsx2csv.flag.merge"]
 description = "Workbook conversion flag merge"
-other = "Fill merged cells"
+other = "Copy the first value into existing cells in a merged range"
 
 ["xlsx2csv.flag.hyperlinks"]
 description = "Workbook conversion flag hyperlinks"
@@ -121,3 +121,55 @@ other = "Include links as HTML anchors"
 ["xlsx2csv.flag.force"]
 description = "Workbook conversion flag force"
 other = "Replace an existing regular file"
+
+["xlsx2csv.error.quote"]
+description = "Workbook conversion error for quote"
+other = "A field needs CSV quoting"
+
+["xlsx2csv.hint.quote"]
+description = "Workbook conversion hint for quote"
+other = "Use --quoting=minimal or --quoting=all"
+
+["xlsx2csv.error.large"]
+description = "Workbook conversion error for large"
+other = "Workbook or CSV exceeds the size limit"
+
+["xlsx2csv.hint.large"]
+description = "Workbook conversion hint for large"
+other = "Use up to 64 MiB of input and CSV and 128 MiB of expanded data"
+
+["xlsx2csv.error.cut"]
+description = "Workbook conversion error for cut"
+other = "The ZIP directory is incomplete or damaged"
+
+["xlsx2csv.hint.cut"]
+description = "Workbook conversion hint for cut"
+other = "Copy the complete workbook again"
+
+["xlsx2csv.error.password"]
+description = "Workbook conversion error for password"
+other = "The file is encrypted or uses the older Excel binary format"
+
+["xlsx2csv.hint.password"]
+description = "Workbook conversion hint for password"
+other = "Save an unencrypted XLSX copy in Excel"
+
+["xlsx2csv.error.book"]
+description = "Workbook conversion error for book"
+other = "The file is not an XLSX workbook"
+
+["xlsx2csv.hint.book"]
+description = "Workbook conversion hint for book"
+other = "Choose an Excel XLSX file"
+
+["xlsx2csv.error.empty"]
+description = "Workbook conversion error for empty"
+other = "The selected sheet has no CSV rows"
+
+["xlsx2csv.hint.empty"]
+description = "Workbook conversion hint for empty"
+other = "Select a sheet with data or use --all for sheet separators"
+
+["xlsx2csv.flag.include-hidden-rows"]
+description = "Summary of the hidden row switch"
+other = "Include rows hidden in the worksheet"

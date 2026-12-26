@@ -33,6 +33,10 @@ func tool(t *testing.T, extra string) {
 }
 
 func book(t *testing.T) string {
+	return fixture(t, "book.xlsx")
+}
+
+func fixture(t *testing.T, name string) string {
 	t.Helper()
 	b, err := os.ReadFile("live.json")
 	if err != nil {
@@ -42,7 +46,7 @@ func book(t *testing.T) string {
 	if err := json.Unmarshal(b, &plan); err != nil {
 		t.Fatal(err)
 	}
-	return string(plan.Fixtures["book.xlsx"])
+	return string(plan.Fixtures[name])
 }
 
 func writeFile(t *testing.T, path, data string) string {
@@ -184,7 +188,7 @@ func TestConvert(t *testing.T) {
 		c.JSON = false
 		c.Stdout = &b
 		v, data := run(t, c)
-		if v.Exit != 0 || data["bytes"] != 25 || data["review_cells"] != 3 || !strings.Contains(b.String(), "25 bytes") {
+		if v.Exit != 0 || data["bytes"] != 25 || data["rounded_numbers"] != 0 || !strings.Contains(b.String(), "25 bytes") {
 			t.Fatal(v, data, b.String())
 		}
 		if dry == "true" && names(t, "other") != "child" {

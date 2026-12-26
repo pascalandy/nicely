@@ -4,6 +4,7 @@ package xlsx2csv
 import (
 	"context"
 	"embed"
+	"strings"
 
 	"github.com/pascalandy/nicely/providers/xlsx2csv/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -42,10 +43,10 @@ func convert(ctx context.Context, c provider.Call) contract.Outcome {
 		if fail.Code == contract.ConfirmationRequired {
 			return provider.Fail(c, fail.Code, "confirm.required", "confirm.hint", fields{"Path": provider.Display(c.Args[1])})
 		}
-		return provider.Fail(c, fail.Code, "xlsx2csv.error."+fail.Key, "xlsx2csv.hint."+fail.Key, nil)
+		return provider.Fail(c, fail.Code, "xlsx2csv.error."+fail.Key, "xlsx2csv.hint."+fail.Key, fields{"Names": provider.Display(res.Names)})
 	}
 	output := c.Args[1]
-	data := fields{"output": output, "sheets": res.Sheets, "bytes": res.Bytes, "review_cells": res.Review}
+	data := fields{"output": output, "sheets": res.Sheets, "bytes": res.Bytes, "rows": res.Rows, "rounded_numbers": res.Rounded, "wrapped_durations": res.Durations, "uncached_formulas": res.Uncached, "changed_cells": res.Changed, "omitted_hidden_rows": res.Hidden, "examples": append([]string{}, res.Examples...)}
 	key := "xlsx2csv.done"
 	if c.Flags["dry-run"] == "true" {
 		key = "xlsx2csv.plan"
@@ -54,8 +55,8 @@ func convert(ctx context.Context, c provider.Call) contract.Outcome {
 		data["bytes_written"] = res.Bytes
 	}
 	provider.PrintLine(c, c.Printer.T(key, fields{"Output": provider.Display(output), "Sheets": res.Sheets, "Bytes": res.Bytes}))
-	if res.Review > 0 {
-		provider.PrintLine(c, c.Printer.T("xlsx2csv.warn", fields{"Total": res.Review}))
+	if len(res.Examples) > 0 || res.Hidden > 0 {
+		provider.PrintLine(c, c.Printer.T("xlsx2csv.warn", fields{"Rounded": res.Rounded, "Durations": res.Durations, "Uncached": res.Uncached, "Changed": res.Changed, "Hidden": res.Hidden, "Examples": provider.Display(strings.Join(res.Examples, ", "))}))
 	}
 	return contract.Outcome{Data: data}
 }

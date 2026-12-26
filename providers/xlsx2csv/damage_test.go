@@ -18,6 +18,7 @@ func TestArchiveRefusals(t *testing.T) {
 		t.Fatal("missing ZIP directory")
 	}
 	for name, mutate := range map[string]func([]byte){
+		"compressed":    func(b []byte) { b[20] += 10 },
 		"checksum":      func(b []byte) { b[16] ^= 1 },
 		"zero checksum": func(b []byte) { binary.LittleEndian.PutUint32(b[16:], 0) },
 		"encrypted":     func(b []byte) { b[8] |= 1 },
