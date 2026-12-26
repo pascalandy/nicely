@@ -38,6 +38,7 @@ func TestEnvironment(t *testing.T) {
 		t.Setenv(name, "caller")
 	}
 	t.Setenv("AGE_PQC_REQUIRED", "YES")
+	t.Setenv("AGENT_TOOLSDIRECTORY", "/x") // GitHub sets it, and it is no variable of age.
 	marker := filepath.Join(t.TempDir(), "environment")
 	useFake(t, "environment:"+marker)
 	write(t, map[string]string{"sealed": "age-encryption.org/v1\n-> scrypt s 3\nb\n--- m\n" + fakeNonce + "text0123456789ABCDEF"})
@@ -54,7 +55,7 @@ func TestEnvironment(t *testing.T) {
 				t.Errorf("%s: no %q", line, entry)
 			}
 		}
-		if strings.Contains(text, "=caller\n") || strings.Count(text, "\nAGE") != len(want)+1 {
+		if strings.Contains(text, "=caller\n") || strings.Count(text, "\nAGE_")+strings.Count(text, "\nAGEDEBUG") != len(want)+1 {
 			t.Errorf("%s: a variable of the caller reaches age", line)
 		}
 	}
