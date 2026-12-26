@@ -10,8 +10,10 @@ flags = ["-a", "--offline"]
 class = "command"
 command = "buku add"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:29"
 
 [[jobs]]
 id = "list-bookmarks"
@@ -20,8 +22,10 @@ flags = ["-p", "-j"]
 class = "command"
 command = "buku list"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:271"
 
 [[jobs]]
 id = "search-any"
@@ -30,8 +34,10 @@ flags = ["-s"]
 class = "command"
 command = "buku search"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:426"
 
 [[jobs]]
 id = "search-all"
@@ -40,8 +46,10 @@ flags = ["-S"]
 class = "command"
 command = "buku search"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:505"
 
 [[jobs]]
 id = "search-regex"
@@ -50,8 +58,10 @@ flags = ["-r"]
 class = "command"
 command = "buku search"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:547"
 
 [[jobs]]
 id = "search-tags"
@@ -60,8 +70,10 @@ flags = ["-t"]
 class = "command"
 command = "buku tagged"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:592"
 
 [[jobs]]
 id = "update-fields"
@@ -70,8 +82,10 @@ flags = ["-u", "--title", "--tag", "-c"]
 class = "command"
 command = "buku update"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:672"
 
 [[jobs]]
 id = "delete-bookmarks"
@@ -80,8 +94,10 @@ flags = ["-d"]
 class = "command"
 command = "buku remove"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:956"
 
 [[jobs]]
 id = "import-bookmarks"
@@ -90,8 +106,10 @@ flags = ["-i"]
 class = "command"
 command = "buku import"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:1083"
 
 [[jobs]]
 id = "export-bookmarks"
@@ -100,8 +118,10 @@ flags = ["-e"]
 class = "command"
 command = "buku export"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:1699"
 
 [[jobs]]
 id = "rename-tag"
@@ -110,8 +130,10 @@ flags = ["--replace"]
 class = "command"
 command = "buku tag rename"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "distill/buku-opus-low"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:1893"
 
 [[jobs]]
 id = "import-from-browsers"
