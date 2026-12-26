@@ -1,0 +1,163 @@
+gifski 1.34.0 (Arch 1.34.0-3), experiments of 2026-12-26. Each result line reads the GIF back.
+
+== Video ==
+$ gifski -q -o v.gif v.mp4
+exit 0
+v.gif: 4833 bytes, 48x36, loop 0, frames 7, delay sum 60, delays [20, 5, 5, 10, 5, 5, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif -r5 v.mp4
+exit 0
+v.gif: 4173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif -r100 v.mp4
+exit 0
+v.gif: 3952 bytes, 48x36, loop 0, frames 5, delay sum 60, delays [20, 2, 18, 2, 18], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --fast-forward=2 v.mp4
+exit 0
+v.gif: 5891 bytes, 48x36, loop 0, frames 5, delay sum 30, delays [10, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --fast-forward=0 v.mp4
+error: Fast-forward must be 0..1000
+exit 1
+v.gif: 5891 bytes, 48x36, loop 0, frames 5, delay sum 30, delays [10, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --fast-forward=1001 v.mp4
+error: Fast-forward must be 0..1000
+exit 1
+v.gif: 5891 bytes, 48x36, loop 0, frames 5, delay sum 30, delays [10, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif v.mkv
+exit 0
+v.gif: 4833 bytes, 48x36, loop 0, frames 7, delay sum 60, delays [20, 5, 5, 10, 5, 5, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif V2.Y4M
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif big.mp4
+exit 0
+v.gif: 141740 bytes, 1000x750, loop 0, frames 3, delay sum 20, delays [10, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -o v.gif --bounce v.y4m
+warning: the bounce flag is supported only for individual files, not pipe or video
+Frame 1 / 6  ##########_...................................................  0s 
+Frame 6 / 6  ################################################################   
+Frame 6 / 6  ################################################################   
+gifski created v.gif                                        
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --bounce v.y4m
+warning: the bounce flag is supported only for individual files, not pipe or video
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=bt709 v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=fcc v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=bt470bg v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=bt601 v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=smpte240 v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=ycgco v.y4m
+exit 0
+v.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 60, delays [20, 20, 20], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o v.gif --y4m-color-override=bt709 v.mp4
+exit 0
+v.gif: 4833 bytes, 48x36, loop 0, frames 7, delay sum 60, delays [20, 5, 5, 10, 5, 5, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+
+== Full disk ==
+$ gifski -q -o /dev/full f1.png f2.png
+exit 0
+
+== Streams ==
+-o - gives the bytes of -o s.gif
+a Y4M stream on stdin gives the bytes of the file
+
+== Color space of a Y4M video ==
+$ gifski -q -o z.gif color.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=bt709 color.y4m
+exit 0
+z.gif: 4190 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=fcc color.y4m
+exit 0
+z.gif: 4239 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=bt470bg color.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=bt601 color.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=smpte240 color.y4m
+exit 0
+z.gif: 4200 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif --y4m-color-override=ycgco color.y4m
+exit 0
+z.gif: 4285 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+
+== File names and a missing PNG end ==
+$ gifski -q -o z.gif concat:v.mp4
+exit 0
+z.gif: 4833 bytes, 48x36, loop 0, frames 7, delay sum 60, delays [20, 5, 5, 10, 5, 5, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif ./concat:v.mp4
+exit 0
+z.gif: 4833 bytes, 48x36, loop 0, frames 7, delay sum 60, delays [20, 5, 5, 10, 5, 5, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif f1.png noend.png
+error: Can't load noend.png: jumped past memory while inflating
+exit 1
+z.gif: 1891 bytes, 48x36, loop 0, frames 1, delay sum 2, delays [2], max colors 256, complete True, 12fe34 [False, False]
+
+== Y4M color formats ==
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C420
+$ gifski -q -o z.gif c420.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C420mpeg2
+$ gifski -q -o z.gif c420mpeg2.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C420paldv
+$ gifski -q -o z.gif c420paldv.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C422 XYSCSS=422
+$ gifski -q -o z.gif c422.y4m
+exit 0
+z.gif: 4257 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C444 XYSCSS=444
+$ gifski -q -o z.gif c444.y4m
+exit 0
+z.gif: 4236 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1 C410
+$ gifski -q -o z.gif c410.y4m
+error: y4m uses an unusual color format that is not supported
+exit 1
+YUV4MPEG2 W32 H24 F10:1 Ip A1:1
+$ gifski -q -o z.gif cnone.y4m
+exit 0
+z.gif: 4247 bytes, 32x24, loop 0, frames 3, delay sum 30, delays [10, 10, 10], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif noframe.y4m
+error: Found no usable frames to encode
+exit 1
+
+== A video over the default size ==
+$ gifski -q -o z.gif large.mp4
+exit 0
+z.gif: 1185 bytes, 800x600, loop 0, frames 1, delay sum 20, delays [20], max colors 2, complete True, 12fe34 [False, False]
+$ gifski -q -o z.gif --width=1280 large.mp4
+exit 0
+z.gif: 1992 bytes, 1280x960, loop 0, frames 1, delay sum 20, delays [20], max colors 2, complete True, 12fe34 [False, False]
+
+== Images as a video ==
+$ gifski -q -o z.gif f1.png
+error: Only a single image file was given as an input. This is not enough to make an animation.
+exit 1
+$ gifski -q -o z.gif i.mp4
+error: Only a single image file was given as an input. This is not enough to make an animation.
+exit 1
+$ gifski -q -o z.gif v.png
+error: Only a single image file was given as an input. This is not enough to make an animation.
+exit 1

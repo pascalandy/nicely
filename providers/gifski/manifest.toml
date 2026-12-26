@@ -1,0 +1,171 @@
+format_version = 1
+contract_version = 1
+domain = "gifski"
+
+[programs.gifski]
+version = "1.34.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "gifski"], pacman = ["sudo", "pacman", "-S", "gifski"] }
+
+[[errors]]
+code = "GIFSKI_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[errors]]
+code = "GIFSKI_IMAGE_INVALID"
+exit = 2
+commands = ["gifski animate"]
+
+[[errors]]
+code = "GIFSKI_IMAGE_ANIMATED"
+exit = 2
+commands = ["gifski animate"]
+
+[[errors]]
+code = "GIFSKI_SIZE_MISMATCH"
+exit = 2
+commands = ["gifski animate"]
+
+[[errors]]
+code = "GIFSKI_VIDEO_INVALID"
+exit = 2
+commands = ["gifski convert"]
+
+[[commands]]
+path = "gifski"
+summary = "gifski.summary"
+
+[[commands]]
+path = "gifski animate"
+summary = "gifski.animate"
+examples = [
+  "ncly gifski animate anim.gif frame1.png frame2.png frame3.png --dry-run",
+  "ncly gifski animate anim.gif frame1.png frame2.png --fps 5 --bounce --width 480",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gifski"] }
+args = [{ name = "output", required = true, summary = "gifski.arg.output" }, { name = "image", required = true, variadic = true, summary = "gifski.arg.image" }]
+flags = [
+  { name = "fps", value = "number", type = "number", default = 20, summary = "gifski.flag.fps" },
+  { name = "quality", value = "number", type = "integer", default = 90, summary = "gifski.flag.quality" },
+  { name = "motion-quality", value = "number", type = "integer", summary = "gifski.flag.motion-quality" },
+  { name = "lossy-quality", value = "number", type = "integer", summary = "gifski.flag.lossy-quality" },
+  { name = "width", value = "pixels", type = "integer", summary = "gifski.flag.width" },
+  { name = "height", value = "pixels", type = "integer", summary = "gifski.flag.height" },
+  { name = "repeat", value = "count", type = "integer", default = 0, summary = "gifski.flag.repeat" },
+  { name = "fixed-color", value = "color", summary = "gifski.flag.fixed-color" },
+  { name = "matte", value = "color", summary = "gifski.flag.matte" },
+  { name = "fast", summary = "gifski.flag.fast" },
+  { name = "extra", summary = "gifski.flag.extra" },
+  { name = "no-sort", summary = "gifski.flag.no-sort" },
+  { name = "bounce", summary = "gifski.flag.bounce" },
+  { name = "force", shorthand = "f", summary = "gifski.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "images", "output", "width", "height", "frames", "duration_ms", "repeat", "colors"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+images = { type = "integer", minimum = 2 }
+output = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+duration_ms = { type = "integer", minimum = 0 }
+repeat = { type = "integer", minimum = -1 }
+colors = { type = "integer", minimum = 2, maximum = 256 }
+fixed_color_used = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "expected_bytes", "pending_checks", "images", "output", "width", "height", "frames", "duration_ms", "repeat", "colors"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+expected_bytes = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+images = { type = "integer", minimum = 2 }
+output = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+duration_ms = { type = "integer", minimum = 0 }
+repeat = { type = "integer", minimum = -1 }
+colors = { type = "integer", minimum = 2, maximum = 256 }
+fixed_color_used = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gifski convert"
+summary = "gifski.convert"
+examples = [
+  "ncly gifski convert clip.mp4 clip.gif --dry-run",
+  "ncly gifski convert clip.mp4 clip.gif --fps 15 --width 480 --quality 80",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gifski"] }
+args = [{ name = "input", required = true, summary = "gifski.arg.input" }, { name = "output", required = true, summary = "gifski.arg.output" }]
+flags = [
+  { name = "fps", value = "number", type = "number", default = 20, summary = "gifski.flag.fps" },
+  { name = "quality", value = "number", type = "integer", default = 90, summary = "gifski.flag.quality" },
+  { name = "motion-quality", value = "number", type = "integer", summary = "gifski.flag.motion-quality" },
+  { name = "lossy-quality", value = "number", type = "integer", summary = "gifski.flag.lossy-quality" },
+  { name = "width", value = "pixels", type = "integer", summary = "gifski.flag.width" },
+  { name = "height", value = "pixels", type = "integer", summary = "gifski.flag.height" },
+  { name = "repeat", value = "count", type = "integer", default = 0, summary = "gifski.flag.repeat" },
+  { name = "fixed-color", value = "color", summary = "gifski.flag.fixed-color" },
+  { name = "matte", value = "color", summary = "gifski.flag.matte" },
+  { name = "fast", summary = "gifski.flag.fast" },
+  { name = "extra", summary = "gifski.flag.extra" },
+  { name = "fast-forward", value = "factor", type = "number", default = 1, summary = "gifski.flag.fast-forward" },
+  { name = "y4m-color-override", value = "space", values = ["bt709", "fcc", "bt470bg", "bt601", "smpte240", "ycgco"], summary = "gifski.flag.y4m-color-override" },
+  { name = "force", shorthand = "f", summary = "gifski.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes_written", "input", "output", "width", "height", "frames", "duration_ms", "repeat", "colors"]
+
+[commands.result.schema.properties]
+bytes_written = { type = "integer", minimum = 1 }
+input = { type = "string" }
+output = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+duration_ms = { type = "integer", minimum = 0 }
+repeat = { type = "integer", minimum = -1 }
+colors = { type = "integer", minimum = 2, maximum = 256 }
+fixed_color_used = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "expected_bytes", "pending_checks", "input", "output", "width", "height", "frames", "duration_ms", "repeat", "colors"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+expected_bytes = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+input = { type = "string" }
+output = { type = "string" }
+width = { type = "integer", minimum = 1 }
+height = { type = "integer", minimum = 1 }
+frames = { type = "integer", minimum = 1 }
+duration_ms = { type = "integer", minimum = 0 }
+repeat = { type = "integer", minimum = -1 }
+colors = { type = "integer", minimum = 2, maximum = 256 }
+fixed_color_used = { type = "boolean" }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

@@ -1,0 +1,115 @@
+gifski 1.34.0 (Arch 1.34.0-3), experiments of 2026-12-26. Each result line reads the GIF back.
+
+== Frames ==
+$ gifski -q -o a.gif f1.png f2.png f3.png
+exit 0
+a.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o a.gif f3.png f2.png f1.png
+exit 0
+a.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o a.gif --no-sort f3.png f2.png f1.png
+exit 0
+a.gif: 6102 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o a.gif --bounce f1.png f2.png f3.png
+exit 0
+a.gif: 9606 bytes, 48x36, loop 0, frames 5, delay sum 25, delays [5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o a.gif f1.png same.png f2.png
+exit 0
+a.gif: 5666 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+
+== Settings ==
+$ gifski -q -o b.gif -Q1 f1.png f2.png f3.png
+exit 0
+b.gif: 1346 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 8, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif -Q50 f1.png f2.png f3.png
+exit 0
+b.gif: 4991 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --motion-quality=1 f1.png f2.png f3.png
+exit 0
+b.gif: 5695 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --lossy-quality=1 f1.png f2.png f3.png
+exit 0
+b.gif: 5666 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --fast f1.png f2.png f3.png
+exit 0
+b.gif: 6083 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --extra f1.png f2.png f3.png
+exit 0
+b.gif: 6021 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --fixed-color=12fe34 f1.png f2.png f3.png
+exit 0
+b.gif: 6085 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, True, True, True]
+$ gifski -q -o b.gif -W24 f1.png f2.png f3.png
+exit 0
+b.gif: 3573 bytes, 24x18, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif -H18 f1.png f2.png f3.png
+exit 0
+b.gif: 3573 bytes, 24x18, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif -W24 -H30 f1.png f2.png f3.png
+exit 0
+b.gif: 4227 bytes, 24x30, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif -W200 -H200 f1.png f2.png f3.png
+exit 0
+b.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif -W65535 f1.png f2.png f3.png
+exit 0
+b.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --repeat=-1 f1.png f2.png f3.png
+exit 0
+b.gif: 6034 bytes, 48x36, loop None, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --repeat=3 f1.png f2.png f3.png
+exit 0
+b.gif: 6053 bytes, 48x36, loop 3, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --repeat=32767 f1.png f2.png f3.png
+exit 0
+b.gif: 6053 bytes, 48x36, loop 32767, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o b.gif --repeat=-2 f1.png f2.png f3.png
+exit 0
+b.gif: 6053 bytes, 48x36, loop 65534, frames 3, delay sum 15, delays [5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+
+== Transparency ==
+$ gifski -q -o t.gif t1.png t2.png
+exit 0
+t.gif: 144 bytes, 16x12, loop 0, frames 2, delay sum 10, delays [5, 5], max colors 2, complete True, 12fe34 [False, False, False]
+$ gifski -q -o t.gif --matte=00ff00 t1.png t2.png
+exit 0
+t.gif: 128 bytes, 16x12, loop 0, frames 2, delay sum 10, delays [5, 5], max colors 2, complete True, 12fe34 [False, False, False]
+
+== Rates ==
+$ gifski -q -o c.gif -r 0.01 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 30000, delays [10000, 10000, 10000], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r 3 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 100, delays [33, 34, 33], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r 24 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 13, delays [4, 4, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r 50 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 6, delays [2, 2, 2], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r 75 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 6, delays [2, 2, 2], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r 100 f1.png f2.png f3.png
+exit 0
+c.gif: 6053 bytes, 48x36, loop 0, frames 3, delay sum 6, delays [2, 2, 2], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o c.gif -r nan f1.png f2.png
+exit 0
+c.gif: 3831 bytes, 48x36, loop 0, frames 2, delay sum 4, delays [2, 2], max colors 256, complete True, 12fe34 [False, False, False]
+$ gifski -q -o c.gif -r 101 f1.png f2.png
+error: 100 fps is maximum
+exit 1
+c.gif: 3831 bytes, 48x36, loop 0, frames 2, delay sum 4, delays [2, 2], max colors 256, complete True, 12fe34 [False, False, False]
+$ gifski -q -o c.gif -r 0 f1.png f2.png
+error: 100 fps is maximum
+exit 1
+c.gif: 3831 bytes, 48x36, loop 0, frames 2, delay sum 4, delays [2, 2], max colors 256, complete True, 12fe34 [False, False, False]
+$ gifski -q -o c.gif -r 0.01 f1.png f1.png f1.png f1.png f2.png
+exit 0
+c.gif: 3803 bytes, 48x36, loop 0, frames 2, delay sum 50000, delays [30000, 20000], max colors 256, complete True, 12fe34 [False, False, False]
+
+== A wrong checksum in a PNG ==
+$ gifski -q -o z.gif f1.png crc.png
+error: Can't load crc.png: invalid CRC encountered (checking CRC can be disabled)
+exit 1

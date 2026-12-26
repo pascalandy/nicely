@@ -1,0 +1,139 @@
+gifski 1.34.0 (Arch 1.34.0-3), experiments of 2026-12-26. Each result line reads the GIF back.
+
+== Damaged and unsuitable input ==
+$ gifski -q -o d.gif f1.png
+error: Only a single image file was given as an input. This is not enough to make an animation.
+exit 1
+$ gifski -q -o d.gif f1.png wide.png
+error: Frame 2 has wrong size (20×10)
+exit 1
+$ gifski -q -o d.gif f1.png cut.png
+error: Can't load cut.png: the length of the END symbol 256 in the Huffman tree is 0
+exit 1
+d.gif: 1891 bytes, 48x36, loop 0, frames 1, delay sum 5, delays [5], max colors 256, complete True, 12fe34 [False, False]
+$ gifski -q -o d.gif f1.png photo.jpg
+error: Can't load photo.jpg: incorrect PNG signature, it's no PNG or corrupted
+exit 1
+d.gif: 1891 bytes, 48x36, loop 0, frames 1, delay sum 2, delays [2], max colors 256, complete True, 12fe34 [False, False]
+$ gifski -q -o d.gif photo.jpg f1.png
+error: Can't load photo.jpg: incorrect PNG signature, it's no PNG or corrupted
+exit 1
+d.gif: 1891 bytes, 48x36, loop 0, frames 1, delay sum 2, delays [2], max colors 256, complete True, 12fe34 [False, False]
+$ gifski -q -o d.gif moving.png moving.png
+exit 0
+d.gif: 776 bytes, 48x36, loop 0, frames 1, delay sum 10, delays [10], max colors 64, complete True, 12fe34 [False, False]
+$ gifski -q -o d.gif f1.png none.png
+error: Unable to find the input file: "none.png" (searched in "/tmp/tmp.3RM4fj5WiL")
+exit 1
+d.gif: 776 bytes, 48x36, loop 0, frames 1, delay sum 10, delays [10], max colors 64, complete True, 12fe34 [False, False]
+$ gifski -q -o d.gif cut.y4m
+exit 0
+d.gif: 1173 bytes, 48x36, loop 0, frames 3, delay sum 50, delays [20, 20, 10], max colors 64, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o d.gif cut.mkv
+[matroska,webm] File ended prematurely
+[matroska,webm] Could not find codec parameters for stream 0 (Video: h264, none(tv, progressive), 48x36): unspecified pixel format
+Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+error: ffmpeg format error
+exit 1
+$ gifski -q -o d.gif cut.avi
+error: Unable to open video file cut.avi: Invalid data found when processing input
+exit 1
+$ gifski -q -o e.gif cut.mp4
+[mov,mp4,m4a,3gp,3g2,mj2] stream 0, timescale not set
+error: The file has no video tracks
+exit 1
+$ gifski -q -o e.gif a.wav
+error: The file has no video tracks
+exit 1
+$ gifski -q -o e.gif mono.y4m
+thread 'decode' (N) panicked at src/bin/y4m_source.rs:158:39:
+not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+exit 134
+$ gifski -q -o e.gif deep.y4m
+error: Y4M with C420p10 is not supported yet
+exit 1
+$ gifski -q -o e.gif w.gif
+exit 0
+e.gif: 6019 bytes, 48x36, loop 0, frames 7, delay sum 55, delays [20, 5, 5, 10, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o e.gif p.m3u8
+[hls] Opening 'http://127.0.0.1:9/a.ts' for reading
+[http] Protocol 'http' not on whitelist 'file,crypto,data'!
+[hls] Failed to open segment 0 of playlist 0
+[hls] Segment 0 of playlist 0 failed too many times, skipping
+[hls] Error when loading first segment 'http://127.0.0.1:9/a.ts'
+error: Unable to open video file p.m3u8: Invalid data found when processing input
+exit 1
+
+== Damaged video that a decoder of FFmpeg reads in part ==
+short.* holds the first 70% of whole.*. In hurt.*, 300 bytes in the middle are 0xAA.
+$ gifski -q -o z.gif whole.mkv
+exit 0
+z.gif: 12248 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif short.mkv
+[matroska,webm] File ended prematurely
+exit 0
+z.gif: 2256 bytes, 64x48, loop 0, frames 1, delay sum 10, delays [10], max colors 256, complete True, 12fe34 [False, False]
+$ gifski -q -o z.gif hurt.mkv
+[mpeg4] ac-tex damaged at 0 1
+[mpeg4] Error at MB: 5
+[mpeg4] concealing 8 DC, 8 AC, 8 MV errors in I frame
+exit 0
+z.gif: 12747 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif whole.avi
+exit 0
+z.gif: 12248 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif short.avi
+[avi] Packet corrupt (stream = 0, dts = 0).
+[mpeg4] ac-tex damaged at 2 0
+[mpeg4] Error at MB: 2
+[mpeg4] concealing 12 DC, 12 AC, 12 MV errors in I frame
+exit 0
+z.gif: 134 bytes, 64x48, loop 0, frames 1, delay sum 10, delays [10], max colors 2, complete True, 12fe34 [False, False]
+$ gifski -q -o z.gif hurt.avi
+[avi] Something went wrong during header parsing, tag [170][170][170][170] has size 2863311530, I will ignore it and try to continue anyway.
+exit 0
+z.gif: 12248 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif whole.mp4
+exit 0
+z.gif: 12636 bytes, 64x48, loop 0, frames 19, delay sum 100, delays [10, 5, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif short.mp4
+[mov,mp4,m4a,3gp,3g2,mj2] Packet corrupt (stream = 0, dts = -2048).
+[h264] Invalid NAL unit size (1023 > 472).
+[h264] missing picture in access unit with size 1166
+[h264] Invalid NAL unit size (1023 > 472).
+[h264] Error splitting the input into NAL units.
+[mov,mp4,m4a,3gp,3g2,mj2] stream 0, offset 0xa72: partial file
+[mov,mp4,m4a,3gp,3g2,mj2] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 64x48, 16 kb/s): unspecified pixel format
+Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+error: ffmpeg format error
+exit 1
+$ gifski -q -o z.gif hurt.mp4
+[h264] Invalid NAL unit size (-1431655766 > 1023).
+[h264] missing picture in access unit with size 1717
+[h264] Invalid NAL unit size (-1431655766 > 1023).
+[h264] Error splitting the input into NAL units.
+[h264] Invalid NAL unit size (-1431655766 > 1023).
+[h264] Error splitting the input into NAL units.
+error: Invalid data found when processing input
+exit 1
+$ gifski -q -o z.gif whole.webm
+exit 0
+z.gif: 13165 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif short.webm
+[matroska,webm] File ended prematurely
+error: Found no usable frames to encode
+exit 1
+$ gifski -q -o z.gif hurt.webm
+exit 0
+z.gif: 16552 bytes, 64x48, loop 0, frames 18, delay sum 100, delays [10, 10, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif whole.ts
+exit 0
+z.gif: 17378 bytes, 64x48, loop 0, frames 19, delay sum 100, delays [10, 5, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif short.ts
+exit 0
+z.gif: 11058 bytes, 64x48, loop 0, frames 9, delay sum 50, delays [10, 5, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
+$ gifski -q -o z.gif hurt.ts
+exit 0
+z.gif: 17378 bytes, 64x48, loop 0, frames 19, delay sum 100, delays [10, 5, 5, 5, 5, 5, 5, 5], max colors 256, complete True, 12fe34 [False, False, False, False]
