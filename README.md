@@ -62,7 +62,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 - Distilled data and calculation providers in `providers/`: `duckdb`, `jq`, `qalculate`, `sqlite`, and `yq`
 - Distilled archive providers in `providers/`: `atool`, `gzip`, `ouch`, `sevenzip`, `tar`, `unrar`, `xorriso`, `xz`, and `zstd`
 - Distilled file and disk providers in `providers/`: `ddrescue`, `duf`, `dust`, `fd`, `ncdu`, `rename`, `testdisk`, and `trashcli`
-- Distilled password, encryption, and privacy provider in `providers/`: `oathtool`
+- Distilled password, encryption, and privacy providers in `providers/`: `age` and `oathtool`
 - Distilled task and calendar provider in `providers/`: `taskwarrior`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
