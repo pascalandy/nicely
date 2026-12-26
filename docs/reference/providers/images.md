@@ -12,6 +12,7 @@ This page is part of [First-party providers](../providers.md).
 | `cjxl` | external | `cjxl`, `djxl` | none | none | Encode local images to JPEG XL, transcode a JPEG losslessly, and benchmark an encode | Distilled; verified with `just distill verify` |
 | `graphicsmagick` | external | `gm` | none | none | Convert, change, compare, and combine images with GraphicsMagick | Distilled; verified with `just distill verify` |
 | `imagemagick` | external | `magick` | none | none | Convert, change, compare, and combine images with ImageMagick | Distilled; verified with `just distill verify` |
+| `jpegoptim` | external | `jpegoptim` | none | none | Make local JPEG files smaller, remove their metadata, and change their layout | Distilled; verified with `just distill verify` |
 | `libheif` | external | `heif-dec` | none | none | Convert HEIC, HEIF, and AVIF images, and take out their frames, tiles, depth maps, and metadata | Distilled; verified with `just distill verify` |
 | `oxipng` | external | `oxipng` | none | none | Make PNG images smaller without a change to their pixels, one by one or a whole folder | Distilled; verified with `just distill verify` |
 | `pngquant` | external | `pngquant` | none | none | Make local PNG images smaller with a palette and a limit on the loss of quality | Distilled; verified with `just distill verify` |
