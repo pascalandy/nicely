@@ -237,15 +237,12 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 id = "logo-chafa"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[jobs]]
 id = "logo-kitty-icat"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+reason = "duplicate"
 
 [[jobs]]
 id = "watch-seconds"
@@ -418,7 +415,7 @@ source_id = "fastfetch-help"
 kind = "operation"
 source = "fastfetch"
 flags = ["--chafa"]
-target = "exclusion"
+target = "result"
 job = "logo-chafa"
 
 [[coverage]]

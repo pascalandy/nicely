@@ -24,17 +24,24 @@ read = "publicip:weather with --structure and in a config, and every other modul
 
 [[facts]]
 kind = "sourced"
-statement = "Functions that need a download: the chafa logo needs libchafa, and the kitty-icat logo needs kitten. This system has neither, and the attempt may install nothing. fastfetch cannot convert the image for chafa, and says 'command not found' for kitten. The human excluded functions that need a download, so both logo types are out of scope."
-source = "sources/fastfetch-runs.txt"
+statement = "Logos drawn by another program: chafa draws an image with colored characters, through the library libchafa, and ImageMagick converts the image. Without one of them, fastfetch draws the logo of the distribution, prints a message, and exits 0, so the client reads that message first. kitty-icat starts kitten, which asks a live kitty terminal and passes the image through shared memory. The text of that logo holds no image. The type kitty draws the same image with the same protocol and keeps it in the text, so kitty-icat is a duplicate."
+source = "sources/fastfetch-review-runs.txt"
 revision = "fastfetch 2.72.0"
-read = "both logo types on a pseudo-terminal where sixel and kitty work"
+read = "the parts Image logos drawn by another program, and Without chafa, then without ImageMagick"
 
 [[facts]]
 kind = "sourced"
-statement = "Programs in a config: the module command and the logo type command-raw run a shell command, and fastfetch accepts command only in a config. The client reads a config before fastfetch does, refuses one that runs a program in show, render, and watch, and runs it only with fastfetch run. The Lua formats of a config see neither os nor io."
+statement = "Programs in a config: the module command and the logo type command-raw run a shell command, and fastfetch accepts command only in a config. The client reads a config before fastfetch does, refuses one that runs a program in show, render, and watch, and runs it only with fastfetch run. The Lua formats of a config see neither os nor io, but dofile loads another file, so the client counts a Lua format as a program. A command can name its own shell and parameter, so the client shows both. fastfetch hides the exit of a program."
 source = "sources/fastfetch-runs.txt and isolated fastfetch 2.72.0 experiments"
 revision = "fastfetch 2.72.0"
 read = "a config with command, one with command-raw, and a Lua format that prints type(os) and type(io)"
+
+[[facts]]
+kind = "sourced"
+statement = "Config that fastfetch skips: modules that are no list, an unknown module, and an unknown logo give exit 0. The path of a logo in a config expands variables. The client checks the modules and the logo of a config as it checks the flags, gives fastfetch a copy of the logo file, and refuses an image logo in a config."
+source = "sources/fastfetch-review-runs.txt"
+revision = "fastfetch 2.72.0"
+read = "the part What fastfetch skips with exit 0"
 
 [[facts]]
 kind = "sourced"

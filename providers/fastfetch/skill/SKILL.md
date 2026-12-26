@@ -22,4 +22,4 @@ A fact with `detected` false carries the reason, such as a missing battery. It i
 A config can start programs. `show`, `render`, and `watch` refuse such a config. Run `ncly fastfetch run` with `--dry-run` first, read its programs, and run it only when the user trusts them. They can change any file. A `lua:` format counts as a program, because it can load another file. fastfetch hides the exit of a program, so read its text to see whether it worked.
 No command loads the config of the user on its own. Name it with `--config`.
 
-An image logo prints codes that only a terminal with the same image protocol can draw. The provider does not offer the public address, the weather, or logos drawn by chafa or kitten.
+An image logo prints codes that only a terminal with the same image protocol can draw. `--logo-type chafa` draws it with colored characters, for any terminal, and needs the packages `chafa` and `imagemagick`. A config takes no image logo. The provider does not offer the public address or the weather.
