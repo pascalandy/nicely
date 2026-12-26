@@ -72,3 +72,49 @@ func TestRealNames(t *testing.T) {
 		}
 	}
 }
+
+// TestRealFilters covers filters that work together, a self-extracting file, and a run with nothing to write.
+func TestRealFilters(t *testing.T) {
+	fixtures := useReal(t)
+	dir := t.TempDir()
+	notes := put(t, filepath.Join(dir, "n.rar"), string(fixtures["notes.rar"]))
+	program := put(t, filepath.Join(dir, "sfx"), "#!/bin/sh\nexit 0\n"+string(fixtures["notes.rar"]))
+	for i, tc := range []struct {
+		archive string
+		set     flags
+		lists   map[string][]string
+		want    []string
+	}{
+		{program, nil, nil, []string{"a.txt", "big.log", "docs/c.txt"}},
+		{notes, nil, map[string][]string{"entry": {"a.txt", "*.log"}}, []string{"a.txt", "big.log"}},
+		{notes, nil, map[string][]string{"exclude": {"?.txt", "docs"}}, []string{"big.log"}},
+		{notes, flags{"uppercase": "true"}, map[string][]string{"exclude": {"*.LOG"}}, []string{"A.TXT", "DOCS/C.TXT"}},
+		{notes, flags{"uppercase": "true", "strip": "DOCS"}, map[string][]string{"entry": {"DOCS/C.TXT"}}, []string{"C.TXT"}},
+	} {
+		out := filepath.Join(dir, "o", string(rune('a'+i)))
+		if err := os.MkdirAll(filepath.Dir(out), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		c := call(t, "extract", tc.set, tc.archive, out)
+		c.Lists = tc.lists
+		if got := done(t, c); got["files"] != float64(len(tc.want)) {
+			t.Errorf("%d: %v", i, got)
+		}
+		for _, name := range tc.want {
+			read(t, filepath.Join(out, name))
+		}
+	}
+	damaged := put(t, filepath.Join(dir, "d.rar"), string(fixtures["badcrc.rar"]))
+	fails(t, call(t, "extract", flags{"dry-run": "true"}, damaged, filepath.Join(dir, "p")), client.CodeInvalidArchive, contract.ExitUsage)
+	put(t, filepath.Join(dir, "new/docs/c.txt"), "newer")
+	for _, existing := range []string{"freshen", "skip", "skip"} {
+		got := done(t, call(t, "extract", flags{"existing": existing}, notes, filepath.Join(dir, "new")))
+		if got["folders"] != 0.0 || read(t, filepath.Join(dir, "new/docs/c.txt")) != "newer" {
+			t.Errorf("%s: %v", existing, got)
+		}
+	}
+	// Only the folder is new enough, so unrar has no file to write.
+	if got := done(t, call(t, "extract", flags{"larger-than": "100000"}, notes, filepath.Join(dir, "none"))); got["files"] != 0.0 {
+		t.Errorf("%v", got)
+	}
+}

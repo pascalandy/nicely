@@ -70,11 +70,11 @@ other = "Take this folder path of the archive off the start of the names"
 
 ["unrar.flag.lowercase"]
 description = "Summary of --lowercase"
-other = "Write all names in lower case"
+other = "Write all names in lower case, and compare --entry, --exclude, and --strip with the new names"
 
 ["unrar.flag.uppercase"]
 description = "Summary of --uppercase"
-other = "Write all names in upper case"
+other = "Write all names in upper case, and compare --entry, --exclude, and --strip with the new names"
 
 ["unrar.flag.skip_links"]
 description = "Summary of --skip-links"
@@ -239,6 +239,10 @@ other = "Give a folder whose parent folder exists."
 ["unrar.hint.case"]
 description = "Fix for a usage error"
 other = "Give one of --lowercase and --uppercase."
+
+["unrar.hint.new_case"]
+description = "Fix for a usage error"
+other = "Write it in the new case, since --lowercase and --uppercase change the names first."
 
 ["unrar.hint.existing"]
 description = "Fix for a usage error"

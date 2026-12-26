@@ -48,6 +48,10 @@ func (c *Client) Entry(req EntryRequest) (Saved, error) {
 	case found[0].Encrypted && c.password == "":
 		return Saved{}, fail(CodePasswordRequired, req.Archive)
 	}
+	l.Entries = found
+	if err := l.checkSizes(req.Archive); err != nil {
+		return Saved{}, err
+	}
 	for _, path := range append([]string{c.secret, req.Archive}, l.Volumes...) {
 		if err := platform.CheckDistinctPaths(path, req.Path); err != nil {
 			return Saved{}, outputError(req.Path, err)

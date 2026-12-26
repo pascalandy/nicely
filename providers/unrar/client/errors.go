@@ -58,9 +58,11 @@ var failures = []struct {
 }{
 	{regexp.MustCompile(`(?m)^(Incorrect password for |Checksum error in the encrypted file |Enter password \(will not be echoed\) for )`), CodePasswordWrong},
 	{regexp.MustCompile(`(?m)^(Cannot find volume |WARNING: You need to start extraction from a previous volume )`), CodeVolumeMissing},
-	{regexp.MustCompile(`(?m)^Skipping the potentially unsafe `), CodeUnsafeEntry},
-	{regexp.MustCompile(`(?m)^(Unexpected end of archive|Corrupt header is found|ERROR: Bad archive .*)$| is not RAR archive$| - checksum error$`), CodeInvalidArchive},
+	{unsafeEntry, CodeUnsafeEntry},
+	{regexp.MustCompile(`(?m)^(Unexpected end of archive|Corrupt header is found|ERROR: Bad archive .*|ERROR: Corrupt .* data block|Main archive header is corrupt|Unknown method in .*)$| is not RAR archive$| - (checksum error|the file header is corrupt)$`), CodeInvalidArchive},
 }
+
+var unsafeEntry = regexp.MustCompile(`(?m)^Skipping the potentially unsafe (.*?) -> `)
 
 var checksumError = regexp.MustCompile(`(?m) - checksum error$`)
 
@@ -75,6 +77,9 @@ func (c *Client) mapFailure(path string, r result) error {
 		}
 		if f.code == CodePasswordWrong && c.password == "" {
 			return fail(CodePasswordRequired, path)
+		}
+		if f.code == CodeUnsafeEntry {
+			path = f.pattern.FindStringSubmatch(text)[1]
 		}
 		return fail(f.code, path)
 	}

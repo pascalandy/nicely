@@ -85,6 +85,27 @@ revision = "7.30"
 read = "Extraction, the run on mode.rar"
 
 [[facts]]
+kind = "sourced"
+statement = "Case: -cl and -cu change the names first, so each mask, -x, and -ap must be in the new case. A mask in the old case matches nothing, and -x then leaves nothing out. The provider lists with the same switch, and refuses a name that is not in the new case."
+source = "sources/unrar-review-runs.txt"
+revision = "7.30"
+read = "the runs with -cu"
+
+[[facts]]
+kind = "sourced"
+statement = "Damage: a header, a method, or a comment that is damaged gives a message of its own and exit 3. lt exits 0 or 3 on a damaged comment and still lists the files, so the provider refuses such a list."
+source = "sources/unrar-review-runs.txt"
+revision = "7.30"
+read = "header.rar, main.rar, comment.rar, and method.rar"
+
+[[facts]]
+kind = "sourced"
+statement = "Declared size: t exits 0 on a stored file that is shorter than its declared size. lt shows -m0 for a stored file, whose two sizes must agree, so the provider compares them before each test, extraction, and dry run. list only shows them. A compressed file has no such check."
+source = "sources/unrar-review-runs.txt"
+revision = "7.30"
+read = "longer.rar"
+
+[[facts]]
 kind = "inference"
 statement = "-sm<size> works like -sl for files that are larger, though the help of this version does not name it."
 

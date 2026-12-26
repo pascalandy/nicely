@@ -116,7 +116,7 @@ func (c *Client) unpack(req ExtractRequest, l Listing, switches []string, stage 
 	switches = append(switches, map[string][]string{
 		"": {"-or"}, ExistingSkip: {"-o-"}, ExistingUpdate: {"-o+", "-u"}, ExistingFreshen: {"-o+", "-f"},
 	}[req.Existing]...)
-	for name, on := range map[string]bool{"-cl": req.Lowercase, "-cu": req.Uppercase, "-ol-": req.SkipLinks, "-ver": req.Versions, "-kb": req.KeepBroken, "-ap" + req.Strip: req.Strip != ""} {
+	for name, on := range map[string]bool{"-ol-": req.SkipLinks, "-ver": req.Versions, "-kb": req.KeepBroken, "-ap" + req.Strip: req.Strip != ""} {
 		if on {
 			switches = append(switches, name)
 		}
@@ -165,7 +165,8 @@ func (got *content) occupied(req ExtractRequest, protected []string) error {
 		case err != nil:
 			return outputError(target, err)
 		case folder:
-			if !isFolder(target) {
+			// A link could lead out of the output folder.
+			if !info.IsDir() {
 				return fail(CodeOutputExists, target)
 			}
 			continue

@@ -20,7 +20,7 @@ const fake = `#!/bin/sh
 if [ "$1" = -version ]; then echo 'UNRAR 7.30 freeware'; exit 0; fi
 [ "$LC_ALL" = C.UTF-8 ] && [ "$2" = -cfg- ] || exit 99
 for last; do :; done
-listing() { printf '\nUNRAR 7.30 freeware\n\nArchive: x\nDetails: %s\n\n        Name: docs\n        Type: Directory\n\n        Name: docs/c.txt\n        Type: File\n        Size: 7\n Packed size: 7\n       CRC32: EBAB958D\n\n        Name: a.txt\n        Type: File\n        Size: 6\n Packed size: 6\n\n' "RAR 5"; }
+listing() { printf '\nUNRAR 7.30 freeware\n\nArchive: x\nDetails: %s\n\n        Name: docs\n        Type: Directory\n\n        Name: docs/c.txt\n        Type: File\n        Size: 7\n Packed size: 7\n       CRC32: EBAB958D\n Compression: RAR 5.0(v50) -m0 -md=128k\n\n        Name: a.txt\n        Type: File\n        Size: 6\n Packed size: 6\n\n' "RAR 5"; }
 EXTRA
 case "$1" in
 lt) listing;;

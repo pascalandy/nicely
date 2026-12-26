@@ -34,8 +34,8 @@ type Entry struct {
 	CRC32      string `json:"crc32,omitempty"`
 	Version    int64  `json:"version,omitempty"`
 	Encrypted  bool   `json:"encrypted"`
-	// split is set while the content goes on in the next volume.
-	split bool
+	// split is set while the content goes on in the next volume. stored marks a file without compression.
+	split, stored bool
 }
 
 // Listing is the content of an archive.
@@ -47,6 +47,17 @@ type Listing struct {
 	Volumes []string
 	Entries []Entry
 	details []string
+}
+
+// checkSizes finds a declared size that differs from the content of a stored file, where unrar 7.30 still exits 0.
+// Encryption fills up the last block, so there the content can only be too short.
+func (l Listing) checkSizes(archive string) error {
+	for _, e := range l.Entries {
+		if e.Kind == KindFile && e.stored && (e.Packed < e.Size || !e.Encrypted && e.Packed > e.Size) {
+			return fail(CodeInvalidArchive, archive)
+		}
+	}
+	return nil
 }
 
 // Counts adds up the entries.
@@ -89,6 +100,9 @@ func (c *Client) List(archive string) (Listing, error) {
 	r, err := c.run(nil, "lt", switches, archive)
 	if err != nil {
 		return l, err
+	}
+	if r.exit != 0 {
+		return l, c.mapFailure(archive, r) // The first listing left the comment out, so the comment is damaged.
 	}
 	full := body(string(r.stdout))
 	if full == bare {
@@ -249,6 +263,8 @@ func entryOf(name string, lines []string) (Entry, error) {
 			e.CRC32 = m[2]
 		case "Flags":
 			e.Encrypted = strings.Contains(m[2], "encrypted")
+		case "Compression":
+			e.stored = slices.Contains(strings.Fields(m[2]), "-m0")
 		case "File version":
 			e.Version = number(m[2])
 		}

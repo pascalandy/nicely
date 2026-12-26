@@ -1,0 +1,89 @@
+Runs of 2026-12-26, unrar 7.30. Hand-made stored files, as in unrar-runs.txt. The banner and empty lines are left out.
+
+header.rar: old.rar with one bit changed at byte 30
+main.rar: old.rar with one bit changed at byte 17
+comment.rar: comment.rar with one bit changed at byte 68
+method.rar: old.rar with one bit changed at byte 68
+
+$ unrar t -idq header.rar
+a.txt - the file header is corrupt
+a.txt - the file header is corrupt
+Unexpected end of archive
+exit 3
+
+$ unrar t -idq main.rar
+Main archive header is corrupt
+exit 3
+
+$ unrar t -idq comment.rar
+ERROR: Corrupt CMT data block
+The archive comment is corrupt
+exit 3
+
+$ unrar t -idq method.rar
+ - the file header is corrupt
+Unknown method in
+Unexpected end of archive
+exit 3
+
+$ unrar lb comment.rar
+docs
+docs/c.txt
+a.txt
+big.log
+exit 0
+
+$ unrar lt comment.rar | tail -3
+ Original OS: Unix
+ Compression: RAR 5.0(v50) -m0 -md=128k
+ERROR: Corrupt CMT data block
+The archive comment is corrupt
+exit 0
+
+$ unrar lt -c- comment.rar | tail -1
+exit 0
+
+$ unrar t -idq longer.rar
+exit 0
+
+$ unrar lt longer.rar | grep -E "Size|Packed|Compression"
+        Size: 7
+ Packed size: 6
+ Compression: RAR 5.0(v50) -m0 -md=128k
+exit 0
+
+$ unrar e -idq flat-link.rar o1/
+Skipping the potentially unsafe docs/l -> ../a.txt link. For archives from a trustworthy source use -ola to extract it anyway.
+exit 1
+
+$ unrar x -idq folder.rar o2/; ls o2
+d
+exit 0
+
+$ unrar x -idq -sm9 -or folder.rar o3/
+exit 0
+
+$ mkdir o4; echo new > o4/a.txt; unrar x -idq -o+ -f case.rar o4/
+exit 10
+
+$ unrar lb -cu case.rar a.txt
+exit 0
+
+$ unrar x -idq -cu case.rar a.txt o5/
+exit 10
+
+$ unrar lb -cu case.rar A.TXT
+A.TXT
+exit 0
+
+$ unrar x -idq -cu case.rar A.TXT o5/
+exit 0
+
+$ unrar lb -cu '-x*.txt' case.rar
+A.TXT
+B.TXT
+exit 0
+
+$ unrar lb -cu '-x*.TXT' case.rar
+exit 0
+

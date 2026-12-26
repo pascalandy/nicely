@@ -26,6 +26,19 @@ func moment(raw string) (string, error) {
 // filters gives the switches that lt and x read in the same way.
 func (r *ExtractRequest) filters() ([]string, error) {
 	var out []string
+	// unrar changes the case first. It compares each mask, and the path of -ap, with the new names.
+	if r.Lowercase || r.Uppercase {
+		change, set := strings.ToLower, "-cl"
+		if r.Uppercase {
+			change, set = strings.ToUpper, "-cu"
+		}
+		for _, name := range slices.Concat(r.Entries, r.Exclude, []string{r.Strip}) {
+			if change(name) != name {
+				return nil, usage("new_case", name)
+			}
+		}
+		out = append(out, set)
+	}
 	for i, name := range r.Entries {
 		// An operand that ends with a slash is the output folder for unrar.
 		if r.Entries[i] = strings.TrimRight(name, "/"); r.Entries[i] == "" {
@@ -89,19 +102,13 @@ func (r *ExtractRequest) check() error {
 	return nil
 }
 
-// rename gives the name of a file on the disk, as -ap, e, -cl, and -cu change it.
+// rename gives the name of a file on the disk, as -ap and e change it. The listing already has the new case.
 func (r *ExtractRequest) rename(name string) string {
 	if r.Strip != "" {
 		name = strings.TrimPrefix(name, r.Strip+"/")
 	}
 	if r.Flat {
 		name = path.Base(name)
-	}
-	if r.Lowercase {
-		return strings.ToLower(name)
-	}
-	if r.Uppercase {
-		return strings.ToUpper(name)
 	}
 	return name
 }
@@ -116,10 +123,11 @@ func (c *Client) plan(req *ExtractRequest) (Listing, []string, error) {
 	if err != nil {
 		return l, nil, err
 	}
-	l.Entries = slices.DeleteFunc(l.Entries, func(e Entry) bool {
+	left := func(e Entry) bool {
 		old := e.Version > 0 && !req.Versions && !slices.Contains(req.Entries, e.Path)
 		return old || req.SkipLinks && e.Kind == KindLink
-	})
+	}
+	l.Entries = slices.DeleteFunc(l.Entries, left)
 	folder := func(e Entry) bool { return e.Kind == KindFolder }
 	if len(l.Entries) == 0 || req.Flat && !slices.ContainsFunc(l.Entries, func(e Entry) bool { return !folder(e) }) {
 		return l, nil, fail(CodeEntryNotFound, cmp.Or(strings.Join(req.Entries, " "), "*"))
@@ -132,8 +140,13 @@ func (c *Client) plan(req *ExtractRequest) (Listing, []string, error) {
 		if len(req.Entries) == 1 {
 			break
 		}
-		if one, _, err := c.list(req.Archive, switches, []string{name}, req.KeepBroken); err != nil || len(one.Entries) == 0 {
+		if one, _, err := c.list(req.Archive, switches, []string{name}, req.KeepBroken); err != nil || len(slices.DeleteFunc(one.Entries, left)) == 0 {
 			return l, nil, errors.Join(err, fail(CodeEntryNotFound, name))
+		}
+	}
+	if !req.KeepBroken {
+		if err := l.checkSizes(req.Archive); err != nil {
+			return l, nil, err
 		}
 	}
 	seen := map[string]bool{}

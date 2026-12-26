@@ -23,22 +23,29 @@ func TestFailuresOfTheRun(t *testing.T) {
 		want        contract.Code
 		exit        contract.ExitCode
 	}{
-		"checksum":         {say("3", "a.txt                - checksum error"), "test", []string{archive}, client.CodeInvalidArchive, 2},
-		"corrupt header":   {say("3", "Corrupt header is found"), "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
-		"lost volume":      {say("6", "Cannot find volume x.part2.rar"), "test", []string{archive}, client.CodeVolumeMissing, 2},
-		"skipped link":     {say("1", "Skipping the potentially unsafe up -> /etc link. For"), "extract", []string{archive, out}, client.CodeUnsafeEntry, 2},
-		"needs a password": {say("3", "Checksum error in the encrypted file a.txt. Corrupt file or wrong password."), "test", []string{archive}, client.CodePasswordRequired, 2},
-		"unknown":          {say("9", "Cannot create x"), "extract", []string{archive, out}, contract.Runtime, 1},
-		"drifted list":     {"echo; echo U; echo; echo unexpected; exit 0", "list", []string{archive}, contract.Runtime, 1},
-		"forged entry":     {strings.Replace(single, " 6 1", " 6 2", 1), "list", []string{archive}, contract.Runtime, 1},
-		"lost file":        {`[ "$1" != x ] || { echo hello > "$last/a.txt"; exit 0; }`, "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
-		"short file":       {`[ "$1" != x ] || { /bin/mkdir "$last/docs"; echo n > "$last/docs/c.txt"; echo hello > "$last/a.txt"; exit 0; }`, "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
-		"short entry":      {`[ "$1" != p ] || { echo hi; exit 0; }; ` + single, "entry", []string{archive, "a.txt", out}, client.CodeInvalidArchive, 2},
-		"damaged entry":    {`[ "$1" != p ] || { echo hello; echo 'a.txt - checksum error' >&2; exit 3; }; ` + single, "entry", []string{archive, "a.txt", out}, client.CodeInvalidArchive, 2},
+		"checksum":            {say("3", "a.txt                - checksum error"), "test", []string{archive}, client.CodeInvalidArchive, 2},
+		"corrupt header":      {say("3", "Corrupt header is found"), "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
+		"corrupt file header": {say("3", "a.txt - the file header is corrupt"), "test", []string{archive}, client.CodeInvalidArchive, 2},
+		"corrupt main header": {say("3", "Main archive header is corrupt"), "test", []string{archive}, client.CodeInvalidArchive, 2},
+		"unknown method":      {say("3", "Unknown method in a.txt"), "test", []string{archive}, client.CodeInvalidArchive, 2},
+		"corrupt comment":     {`case "$1 $*" in *-c-*) ;; "lt "*) echo 'ERROR: Corrupt CMT data block' >&2; exit 3;; esac`, "list", []string{archive}, client.CodeInvalidArchive, 2},
+		"lost volume":         {say("6", "Cannot find volume x.part2.rar"), "test", []string{archive}, client.CodeVolumeMissing, 2},
+		"skipped link":        {say("1", "Skipping the potentially unsafe up -> /etc link. For"), "extract", []string{archive, out}, client.CodeUnsafeEntry, 2},
+		"needs a password":    {say("3", "Checksum error in the encrypted file a.txt. Corrupt file or wrong password."), "test", []string{archive}, client.CodePasswordRequired, 2},
+		"unknown":             {say("9", "Cannot create x"), "extract", []string{archive, out}, contract.Runtime, 1},
+		"drifted list":        {"echo; echo U; echo; echo unexpected; exit 0", "list", []string{archive}, contract.Runtime, 1},
+		"forged entry":        {strings.Replace(single, " 6 1", " 6 2", 1), "list", []string{archive}, contract.Runtime, 1},
+		"lost file":           {`[ "$1" != x ] || { echo hello > "$last/a.txt"; exit 0; }`, "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
+		"short file":          {`[ "$1" != x ] || { /bin/mkdir "$last/docs"; echo n > "$last/docs/c.txt"; echo hello > "$last/a.txt"; exit 0; }`, "extract", []string{archive, out}, client.CodeInvalidArchive, 2},
+		"short entry":         {`[ "$1" != p ] || { echo hi; exit 0; }; ` + single, "entry", []string{archive, "a.txt", out}, client.CodeInvalidArchive, 2},
+		"damaged entry":       {`[ "$1" != p ] || { echo hello; echo 'a.txt - checksum error' >&2; exit 3; }; ` + single, "entry", []string{archive, "a.txt", out}, client.CodeInvalidArchive, 2},
 	} {
 		t.Run(name, func(t *testing.T) {
 			tool(t, tc.extra)
 			fails(t, call(t, tc.path, nil, tc.args...), tc.want, tc.exit)
+			if tc.path == "extract" && tc.exit == contract.ExitUsage {
+				fails(t, call(t, tc.path, flags{"dry-run": "true"}, tc.args...), tc.want, tc.exit)
+			}
 			if entries, err := os.ReadDir(dir); err != nil || len(entries) != 1 || read(t, archive) != whole {
 				t.Errorf("the failure left files: %v %v", entries, err)
 			}
@@ -67,6 +74,16 @@ func TestLateWriterIsKept(t *testing.T) {
 	fails(t, call(t, "entry", flags{"force": "true"}, archive, "a.txt", filepath.Join(dir, "e")), client.CodeOutputConflict, contract.ExitRuntime)
 	if got := read(t, filepath.Join(dir, "e")); got != "LATE" {
 		t.Errorf("the entry holds %q", got)
+	}
+}
+
+// The message names the entry, and not the archive.
+func TestUnsafeEntryIsNamed(t *testing.T) {
+	dir := t.TempDir()
+	tool(t, say("1", "Skipping the potentially unsafe docs/l -> ../a.txt link. For"))
+	c := call(t, "extract", flags{"flat": "true"}, put(t, filepath.Join(dir, "x.rar"), whole), filepath.Join(dir, "o"))
+	if out := Provider.Handlers[c.Path](t.Context(), c); len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Message, "docs/l") {
+		t.Errorf("%+v", out.Errors)
 	}
 }
 

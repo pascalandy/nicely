@@ -10,10 +10,8 @@ flags = []
 class = "command"
 wave = 1
 command = "unrar extract"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "7.30"
-evidence = "providers/unrar/live.json:38"
 
 [[jobs]]
 id = "extract-flat"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "unrar extract"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "7.30"
-evidence = "providers/unrar/live.json:1009"
 
 [[jobs]]
 id = "entry"
@@ -34,10 +30,8 @@ flags = []
 class = "command"
 wave = 1
 command = "unrar entry"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "7.30"
-evidence = "providers/unrar/live.json:1120"
 
 [[jobs]]
 id = "list"
@@ -46,10 +40,8 @@ flags = []
 class = "command"
 wave = 1
 command = "unrar list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "7.30"
-evidence = "providers/unrar/live.json:1351"
 
 [[jobs]]
 id = "test"
@@ -58,10 +50,8 @@ flags = []
 class = "command"
 wave = 1
 command = "unrar test"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5.6"
-tool_version = "7.30"
-evidence = "providers/unrar/live.json:1576"
 
 [[jobs]]
 id = "show-help"

@@ -25,6 +25,7 @@ It only reads RAR. To make an archive, or to open another format, use `ncly seve
 - For a damaged archive, `extract --keep-broken` saves what unrar can read. Read `broken_files` in the answer, and do not trust those files
 - Two files with one name both stay: the second one gets a name such as `a(1).txt`
 - `extract` refuses an entry or a link that leaves the folder. Pass `--skip-links` or `--exclude` to leave it out
+- `--lowercase` and `--uppercase` change the names first. Write `--entry`, `--exclude`, and `--strip` in the new case
 - Times are in the local time of this machine
 - In RAR 4 files, and in archives with encrypted names, a cut exactly between two files stays unseen
 

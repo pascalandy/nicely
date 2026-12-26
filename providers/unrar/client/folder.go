@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -62,11 +63,35 @@ func scan(stage string, seeds map[string]time.Time) (content, error) {
 		got.names = append(got.names, name)
 		return nil
 	})
+	got.dropSeeded(seeds)
 	var own *Error
 	if err != nil && !errors.As(err, &own) {
 		err = broken(err.Error())
 	}
 	return got, err
+}
+
+// dropSeeded leaves out each folder that only held seeds. It exists already, and nothing new goes in it.
+func (got *content) dropSeeded(seeds map[string]time.Time) {
+	keep := map[string]bool{}
+	made := map[string]bool{}
+	for name := range seeds {
+		for up := path.Dir(name); up != "."; up = path.Dir(up) {
+			made[up] = true
+		}
+	}
+	for _, name := range slices.Backward(got.names) {
+		if _, folder := got.folders[name]; !folder || !made[name] || keep[name] {
+			keep[name], keep[path.Dir(name)] = true, true
+		}
+	}
+	got.names = slices.DeleteFunc(got.names, func(name string) bool { return !keep[name] })
+	for name := range got.folders {
+		if !keep[name] {
+			delete(got.folders, name)
+			got.dirs--
+		}
+	}
 }
 
 // discard removes a private folder, also when the archive made one of its folders read-only.

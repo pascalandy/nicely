@@ -32,6 +32,14 @@ func TestRefusalsInBothModes(t *testing.T) {
 	named := func(name string) string {
 		return one(`        Name: `+name+`\n        Type: File\n        Size: 1`, "1")
 	}
+	longer := one(`        Name: a.txt\n        Type: File\n        Size: 7\n Packed size: 6\n Compression: RAR 5.0(v50) -m0 -md=128k`, "7")
+	put(t, at("linked/x"), "")
+	if err := os.Symlink(at("full"), at("linked/docs")); err != nil {
+		t.Fatal(err)
+	}
+	twice := `case "$1" in lt) printf '\nU\n\nArchive: x\nDetails: RAR 5\n\n        Name: b/a\n        Type: File\n        Size: 1\n\n        Name: c/a\n        Type: File\n        Size: 1\n\n'; exit 0;; l) printf 'x\n 2 2\n'; exit 0;; esac`
+	// The second of two names matches nothing.
+	half := `case "$*" in *a.txt*nope) ;; lt*nope) printf '\nU\n\nArchive: x\nDetails: RAR 5\n\n'; exit 0;; l*nope) printf 'Details: RAR 5\n  0 files\n'; exit 0;; esac`
 	for name, tc := range map[string]struct {
 		extra, path string
 		args        []string
@@ -60,6 +68,15 @@ func TestRefusalsInBothModes(t *testing.T) {
 		"absolute entry":     {named("/x"), "extract", []string{archive, at("o")}, nil, nil, client.CodeUnsafeEntry},
 		"nothing matches":    {`case "$1" in lt) printf '\nU\n\nArchive: x\nDetails: RAR 5\n\n'; exit 0;; l) printf 'Details: RAR 5\n  0 files\n'; exit 0;; esac`, "extract", []string{archive, at("o")}, nil, map[string][]string{"entry": {"nope"}}, client.CodeEntryNotFound},
 		"unclear mask":       {`case "$1" in lt) printf '\nU\n\nArchive: x\nDetails: RAR 5\n\n        Name: *\n        Type: File\n        Size: 1\n\n        Name: b\n        Type: File\n        Size: 1\n\n'; exit 0;; l) printf 'x\n 2 2\n'; exit 0;; esac`, "extract", []string{archive, at("o")}, nil, map[string][]string{"entry": {"*"}}, contract.UsageInvalid},
+		"longer size":        {longer, "extract", []string{archive, at("o")}, nil, nil, client.CodeInvalidArchive},
+		"longer size, skip":  {longer, "extract", []string{archive, at("o")}, flags{"existing": "skip"}, nil, client.CodeInvalidArchive},
+		"longer size, entry": {longer, "entry", []string{archive, "a.txt", at("o")}, nil, nil, client.CodeInvalidArchive},
+		"link in the way":    {"", "extract", []string{archive, at("linked")}, flags{"force": "true"}, nil, client.CodeOutputExists},
+		"one new name":       {twice, "extract", []string{archive, at("o")}, flags{"flat": "true", "existing": "skip"}, nil, contract.UsageInvalid},
+		"half of the names":  {half, "extract", []string{archive, at("o")}, nil, map[string][]string{"entry": {"a.txt", "nope"}}, client.CodeEntryNotFound},
+		"entry in old case":  {"", "extract", []string{archive, at("o")}, flags{"uppercase": "true"}, map[string][]string{"entry": {"a.txt"}}, contract.UsageInvalid},
+		"mask in old case":   {"", "extract", []string{archive, at("o")}, flags{"lowercase": "true"}, map[string][]string{"exclude": {"*.TXT"}}, contract.UsageInvalid},
+		"strip in old case":  {"", "extract", []string{archive, at("o")}, flags{"uppercase": "true", "strip": "docs"}, nil, contract.UsageInvalid},
 		"slash as entry":     {"", "extract", []string{archive, at("o")}, nil, map[string][]string{"entry": {"/"}}, contract.UsageInvalid},
 		"list as exclude":    {"", "extract", []string{archive, at("o")}, nil, map[string][]string{"exclude": {"@list"}}, contract.UsageInvalid},
 		"negative size":      {"", "extract", []string{archive, at("o")}, flags{"smaller-than": "-1"}, nil, contract.UsageInvalid},
@@ -89,6 +106,8 @@ func TestRefusalsInBothModes(t *testing.T) {
 			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: tc.want, Exit: contract.ExitUsage}, dir)
 		})
 	}
+	tool(t, longer)
+	fails(t, call(t, "test", nil, archive), client.CodeInvalidArchive, contract.ExitUsage)
 	if os.Geteuid() != 0 {
 		tool(t, "")
 		c := call(t, "extract", nil, locked, at("o"))

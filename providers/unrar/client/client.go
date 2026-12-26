@@ -107,6 +107,9 @@ func (c *Client) Test(archive string) (Listing, error) {
 	if len(l.Entries) == 0 {
 		return l, fail(CodeEntryNotFound, "*")
 	}
+	if err := l.checkSizes(archive); err != nil {
+		return l, err
+	}
 	r, err := c.run(nil, "t", []string{"-idq", "-ver"}, archive)
 	if err == nil && r.exit != 0 {
 		err = c.mapFailure(archive, r)
