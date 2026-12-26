@@ -32,6 +32,12 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 
 type fields = map[string]any
 
+// jobs gives the client method of each command.
+var jobs = map[string]func(client.Client, context.Context, provider.Call, client.Request) (client.Result, error){
+	"search": client.Client.Search, "matches": client.Client.Matches, "count": client.Client.Count, "pages": client.Client.Pages,
+	"files": client.Client.Files, "without": client.Client.Without, "check": client.Client.Check,
+}
+
 func failure(call provider.Call, err error) contract.Outcome {
 	var decided *client.WrapError
 	var bad *client.DocumentError
@@ -45,7 +51,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 	case errors.As(err, &pattern):
 		return provider.Fail(call, client.CodePatternInvalid, "pdfgrep.error.pattern", "pdfgrep.hint.regexp", fields{"Detail": i18n.Clip(pattern.Detail)})
 	case errors.As(err, &invalid):
-		return provider.Fail(call, contract.UsageInvalid, "pdfgrep.error.invalid", "pdfgrep.hint."+invalid.Hint, fields{"Detail": i18n.Clip(invalid.Detail)})
+		return provider.Fail(call, contract.UsageInvalid, "pdfgrep.error.invalid", "pdfgrep.hint."+invalid.Hint, fields{"Detail": i18n.Clip(call.Printer.T("pdfgrep.detail."+invalid.Detail, invalid.Values))})
 	}
 	return provider.Fail(call, contract.Runtime, "pdfgrep.error.runtime", "pdfgrep.hint.runtime", nil)
 }
@@ -54,7 +60,7 @@ func request(call provider.Call) client.Request {
 	f, l := call.Flags, call.Lists
 	on := func(name string) bool { return f[name] == "true" }
 	return client.Request{
-		Verb: strings.TrimPrefix(call.Path, "pdfgrep "), Pattern: call.Args[0], Paths: call.Args[1:],
+		Pattern: call.Args[0], Paths: call.Args[1:],
 		Also: l["also"], PatternFile: f["pattern-file"], Include: l["include"], Exclude: l["exclude"],
 		MaxCount: f["max-count"], Pages: f["pages"], Before: f["before"], After: f["after"],
 		Fixed: on("fixed-strings"), Perl: on("perl-regexp"), IgnoreCase: on("ignore-case"),
@@ -101,21 +107,26 @@ func distinct[T any](items []T, file func(T) string) int {
 }
 
 func search(ctx context.Context, call provider.Call) contract.Outcome {
-	r := request(call)
-	res, err := client.Client{Manifest: manifest}.Search(ctx, call, r)
+	for _, name := range []string{"pattern-file", "max-count", "pages", "before", "after"} {
+		if value, given := call.Flags[name]; given && value == "" {
+			return failure(call, &client.InvalidError{Hint: "empty", Detail: "empty", Values: fields{"Flag": "--" + name}})
+		}
+	}
+	verb := strings.TrimPrefix(call.Path, "pdfgrep ")
+	res, err := jobs[verb](client.Client{Manifest: manifest}, ctx, call, request(call))
 	if err != nil {
 		return failure(call, err)
 	}
 	say := func(id string, data fields) { provider.PrintLine(call, call.Printer.T("pdfgrep.text."+id, data)) }
 	data := fields{}
-	if r.Verb != "check" {
+	if verb != "check" {
 		data["count"] = res.Total()
 	}
-	switch r.Verb {
+	switch verb {
 	case "search", "matches":
 		data["lines"] = list(res.Lines)
 		data["files_matched"] = distinct(res.Lines, func(l client.Line) string { return l.File })
-		if r.Verb == "search" {
+		if verb == "search" {
 			data["context_lines"] = len(res.Lines) - res.Total()
 		}
 		if page := res.FirstPage(); page > 0 {
@@ -156,9 +167,9 @@ func search(ctx context.Context, call provider.Call) contract.Outcome {
 			say("found", nil)
 		}
 	}
-	if r.Verb == "without" && len(res.Files) == 0 {
+	if verb == "without" && len(res.Files) == 0 {
 		say("none_without", nil)
-	} else if r.Verb != "without" && !res.Found && res.Total() == 0 {
+	} else if verb != "without" && !res.Found && res.Total() == 0 {
 		say("no_match", nil)
 	}
 	problems(data, res.Problems, say)

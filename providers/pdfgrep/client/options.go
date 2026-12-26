@@ -10,14 +10,16 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-// Request describes one search. Verb is the last word of the command.
+// Request describes one search.
 type Request struct {
-	Verb, Pattern string
-	Paths         []string
-	Also          []string
-	PatternFile   string
-	Include       []string
-	Exclude       []string
+	// verb is the last word of the command. Each method of Client sets its own.
+	verb        string
+	Pattern     string
+	Paths       []string
+	Also        []string
+	PatternFile string
+	Include     []string
+	Exclude     []string
 	// An empty number keeps the default of pdfgrep.
 	MaxCount, Pages, Before, After             string
 	Fixed, Perl, IgnoreCase, Recursive, Labels bool
@@ -28,7 +30,7 @@ const (
 	contextLimit     = 10_000
 	pageLimit        = 9_999_999
 	patternFileLimit = 1 << 20
-	// separator stands after a page. Text and page labels do not hold it in practice.
+	// separator stands after a page. A label or a text that holds it too makes the line ambiguous, and the client refuses it.
 	separator = "\x1f"
 )
 
@@ -48,18 +50,21 @@ func whole(value string, low, high int) bool {
 	return err == nil && n >= low && n <= high && strconv.Itoa(n) == value
 }
 
-func (r Request) context() bool { return r.Before != "" || r.After != "" }
+// context reports a call that asks for surrounding lines. Zero lines are none.
+func (r Request) context() bool {
+	return r.Before != "" && r.Before != "0" || r.After != "" && r.After != "0"
+}
 
 // args gives the arguments before the paths.
 func (r Request) args() ([]string, error) {
-	args := append([]string{"--color", "never", "--warn-empty", "--match-prefix-separator", separator, "-H", "-Z"}, verbArgs[r.Verb]...)
+	args := append([]string{"--color", "never", "--warn-empty", "--match-prefix-separator", separator, "-H", "-Z"}, verbArgs[r.verb]...)
 	switch {
 	case r.Labels:
-		if r.context() {
-			return nil, invalid("labels", "--page-labels does not go with --before or --after")
+		if r.Before != "" || r.After != "" {
+			return nil, invalid("labels", "labels")
 		}
 		args = append(args, "--page-number=label")
-	case r.Verb == "search" || r.Verb == "matches":
+	case r.verb == "search" || r.verb == "matches":
 		args = append(args, "-n")
 	}
 	for _, number := range []struct {
@@ -74,20 +79,22 @@ func (r Request) args() ([]string, error) {
 			continue
 		}
 		if !whole(number.value, number.low, number.high) {
-			return nil, invalid(number.hint, "a number must be from %d to %d", number.low, number.high)
+			return nil, invalid(number.hint, "number", "Low", number.low, "High", number.high)
 		}
-		args = append(args, number.flag, number.value)
+		if number.hint != "context" || r.context() {
+			args = append(args, number.flag, number.value)
+		}
 	}
 	if r.Pages != "" {
 		if !validPages(r.Pages) {
-			return nil, invalid("pages", "--pages is no list of pages")
+			return nil, invalid("pages", "pages")
 		}
 		args = append(args, "--page-range", r.Pages)
 	}
 	if r.Recursive {
 		args = append(args, "-r")
 	} else if len(r.Include)+len(r.Exclude) > 0 {
-		return nil, invalid("recursive", "--include and --exclude need --recursive")
+		return nil, invalid("recursive", "recursive")
 	}
 	for _, group := range []struct {
 		flag  string
@@ -95,7 +102,7 @@ func (r Request) args() ([]string, error) {
 	}{{"--include=", r.Include}, {"--exclude=", r.Exclude}} {
 		for _, glob := range group.globs {
 			if glob == "" || strings.Contains(glob, "/") {
-				return nil, invalid("glob", "a glob is empty or holds a slash")
+				return nil, invalid("glob", "glob")
 			}
 			args = append(args, group.flag+glob)
 		}
@@ -141,7 +148,7 @@ func (r Request) patterns() ([]string, error) {
 	}
 	for _, pattern := range list {
 		if pattern == "" {
-			return nil, invalid("pattern", "a pattern is empty")
+			return nil, invalid("pattern", "pattern")
 		}
 	}
 	mode := []string{}
@@ -186,22 +193,22 @@ func ascii(list []string) bool {
 
 func readPatterns(path string) ([]string, error) {
 	if err := platform.CheckRegularInput(path); err != nil {
-		return nil, invalid("pattern_file", "%s", err)
+		return nil, invalid("pattern_file", "given", "Text", err.Error())
 	}
 	if info, err := os.Stat(path); err != nil || info.Size() > patternFileLimit {
-		return nil, invalid("pattern_file", "the pattern file is over 1 MiB")
+		return nil, invalid("pattern_file", "file_large")
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
 	if len(data) == 0 {
-		return nil, invalid("pattern_file", "the pattern file is empty")
+		return nil, invalid("pattern_file", "file_empty")
 	}
 	lines := strings.Split(strings.TrimSuffix(string(data), "\n"), "\n")
 	for _, line := range lines {
 		if line == "" || strings.ContainsAny(line, "\r\x00") {
-			return nil, invalid("pattern_file", "the pattern file holds a blank line, a carriage return, or a NUL byte")
+			return nil, invalid("pattern_file", "file_line")
 		}
 	}
 	return lines, nil

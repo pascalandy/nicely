@@ -156,6 +156,70 @@ other = "Correct the regular expression, or pass --fixed-strings to find the tex
 description = "Error for refused arguments"
 other = "Invalid call: {{.Detail}}."
 
+["pdfgrep.detail.given"]
+description = "A detail that the system gives"
+other = "{{.Text}}"
+
+["pdfgrep.detail.line_break"]
+description = "Detail for a path with a line break"
+other = "a path holds a line break"
+
+["pdfgrep.detail.folder"]
+description = "Detail for a folder without --recursive"
+other = "{{.Path}} is a folder"
+
+["pdfgrep.detail.special"]
+description = "Detail for a pipe, a socket, or a device in a folder"
+other = "{{.Path}} is no regular file"
+
+["pdfgrep.detail.empty"]
+description = "Detail for a flag with an empty value"
+other = "{{.Flag}} is empty"
+
+["pdfgrep.detail.labels"]
+description = "Detail for --page-labels with context"
+other = "--page-labels does not go with --before or --after"
+
+["pdfgrep.detail.number"]
+description = "Detail for a number outside its limits"
+other = "a number must be from {{.Low}} to {{.High}}"
+
+["pdfgrep.detail.pages"]
+description = "Detail for a refused page list"
+other = "--pages is no list of pages"
+
+["pdfgrep.detail.recursive"]
+description = "Detail for a glob without --recursive"
+other = "--include and --exclude need --recursive"
+
+["pdfgrep.detail.glob"]
+description = "Detail for a refused glob"
+other = "a glob is empty or holds a slash"
+
+["pdfgrep.detail.pattern"]
+description = "Detail for an empty pattern"
+other = "a pattern is empty"
+
+["pdfgrep.detail.file_large"]
+description = "Detail for a large pattern file"
+other = "the pattern file is over 1 MiB"
+
+["pdfgrep.detail.file_empty"]
+description = "Detail for an empty pattern file"
+other = "the pattern file is empty"
+
+["pdfgrep.detail.file_line"]
+description = "Detail for a refused line of a pattern file"
+other = "the pattern file holds a blank line, a carriage return, or a NUL byte"
+
+["pdfgrep.hint.empty"]
+description = "Hint for a flag with an empty value"
+other = "Give the flag a value, or leave it out."
+
+["pdfgrep.hint.special"]
+description = "Hint for a pipe, a socket, or a device in a folder"
+other = "Leave it out with --exclude, or search another folder. pdfgrep could wait on it without an end."
+
 ["pdfgrep.hint.pattern"]
 description = "Hint for an empty pattern"
 other = "Pass a pattern with at least one character."
