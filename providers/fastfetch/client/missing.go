@@ -17,7 +17,7 @@ var (
 // Drawn is false when no other module printed something. It draws no logo, and fails when it finds errors alone.
 func (c Client) missing(ctx context.Context, what selected) (missing []Fact, drawn bool, err error) {
 	// These options win over the display settings of a config, so each error has the same form. A name that the config hides shows too.
-	form := []string{"--logo-type", logoNone, "--pipe", "false", "--stat", "false", "--bright-color", "true", "--separator", ": ", "--key-type", "string", "--show-errors"}
+	form := []string{"--logo-type", logoNone, "--pipe", "false", "--stat", "false", "--bright-color", "true", "--separator", ": ", "--key-type", "string", "--disable-linewrap", "false", "--hide-cursor", "false", "--show-errors"}
 	report := func(errors string) (failed []Fact, drawn bool, err error) {
 		out, err := c.run(ctx, what.config, slices.Concat(what.args, form, []string{errors})...)
 		for _, m := range failedLine.FindAllStringSubmatch(string(out), -1) {
@@ -62,9 +62,10 @@ func nameIn(text string) string {
 }
 
 // blank is the error of a report that holds no character, such as one of an empty config without a logo.
-// A drawing can leave spaces alone, because plain drops its colors.
+// A drawing can leave spaces alone. Color codes and line ends are no drawing.
 func blank(drawn bool, text string) error {
-	if drawn && text != "" || strings.TrimSpace(text) != "" {
+	clean := string(plain([]byte(text)))
+	if drawn && strings.Trim(clean, "\r\n") != "" || strings.TrimSpace(clean) != "" {
 		return nil
 	}
 	return &Error{Code: CodeNothingDetected, Reason: "nothing_drawn"}
