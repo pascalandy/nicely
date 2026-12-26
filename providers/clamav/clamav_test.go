@@ -16,13 +16,14 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-// fakeHead reads the options of a call. say gives a verdict to the first file, and total ends the scan.
+// fakeHead reads the options of a call. As in clamscan, --stdout moves the errors off stderr. say gives a verdict to the first file, and total ends the scan.
 const fakeHead = `#!/bin/sh
 [ "$1" = --version ] && { echo "ClamAV 1.5.5/27800/Fri Dec 25 09:00:00 2026"; exit 0; }
 for a; do case "$a" in
 --file-list=*) list=${a#*=} ;;
 --tempdir=*) temp=${a#*=} ;;
 --copy=*) copy=${a#*=} ;;
+--stdout) exec 2>&1 ;;
 esac; done
 IFS= read -r first < "$list"
 say() { echo "$first: $1"; }
