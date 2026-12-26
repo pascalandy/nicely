@@ -50,7 +50,7 @@ code = "QSV_NOTE"
 [[commands]]
 path = "qsv"
 summary = "qsv.summary"
-examples = ["ncly qsv stats people.csv", "ncly qsv sqlp 'select city, count(*) from people group by city' people.csv --json", "ncly qsv sort people.csv sorted.csv --select name --dry-run"]
+examples = ["ncly qsv stats people.csv", "ncly qsv sqlp 'select city, count(*) from people group by city' people.csv --json", "ncly qsv sort people.csv sorted.csv name --dry-run"]
 
 [[commands]]
 path = "qsv apply"
@@ -1883,6 +1883,23 @@ flags = [
 result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
 
 [[commands]]
+path = "qsv describegpt forget"
+summary = "qsv.command.describegpt_forget"
+examples = ["ncly qsv describegpt forget people.csv tags --dry-run"]
+effects = { user_writes = true }
+modes = { dry_run = true }
+requires = { bins = ["qsv"] }
+args = [
+  { name = "input", required = true, summary = "qsv.arg.in" },
+  { name = "phase", required = true, values = ["dictionary", "description", "tags", "all"], summary = "qsv.arg.phase" },
+  { name = "model", summary = "qsv.arg.v_model_name" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
+]
+result = { schema = { type = "object", required = ["deleted_count"], properties = { deleted_count = { type = "integer" } } } }
+
+[[commands]]
 path = "qsv describegpt flush"
 summary = "qsv.command.describegpt_flush"
 examples = ["ncly qsv describegpt flush --force --dry-run"]
@@ -1908,6 +1925,9 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "name", required = true, summary = "qsv.arg.name" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "qsv.flag.force_cache" },
 ]
 result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
 

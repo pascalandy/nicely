@@ -76,6 +76,9 @@ func (c Client) Run(ctx context.Context, call provider.Call, req Request) (res R
 	if err := j.check(); err != nil {
 		return Result{}, err
 	}
+	if err := j.checkEffects(); err != nil {
+		return Result{}, err
+	}
 	if j.ws, err = newWorkspace(); err != nil {
 		return Result{}, &RuntimeError{Detail: err.Error()}
 	}
@@ -124,8 +127,8 @@ func (j *job) judge(end wrap.Ended, accept []int) (wrap.Ended, error) {
 		return end, mapFailure(end.Exit, j.clean(string(end.Stderr)))
 	}
 	for line := range strings.Lines(j.clean(string(end.Stderr))) {
-		if strings.Contains(line, "input passed through unchanged") || strings.Contains(line, "failed to render") {
-			return end, &InvalidRequestError{Detail: strings.TrimSpace(line)}
+		if err := mapWarning(line); err != nil {
+			return end, err
 		}
 		low := strings.ToLower(line)
 		if (strings.Contains(low, "warn") || strings.Contains(low, "skipp")) && len(j.notes) < 10 {

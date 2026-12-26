@@ -59,13 +59,14 @@ const (
 	GeoInfo     Kind = "geoinfo"
 	GeoDelete   Kind = "geodelete"
 	ModelDelete Kind = "modeldelete"
+	ModelForget Kind = "modelforget"
 )
 
 func (k Kind) folder() bool { return k == Folder || k == ValidSplit }
 
 func (k Kind) cache() bool {
 	switch k {
-	case Clean, CacheList, CacheWrite, CacheDelete, GeoInfo, GeoDelete, ModelDelete:
+	case Clean, CacheList, CacheWrite, CacheDelete, GeoInfo, GeoDelete, ModelDelete, ModelForget:
 		return true
 	}
 	return false

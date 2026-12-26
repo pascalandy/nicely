@@ -563,3 +563,216 @@ stdout:
 stderr:
 network error: error sending request for url (http://localhost:14462/api/v1/workflow)
 
+
+Runs after the first review, with qsv 30.0.0. A name such as cut.xlsx is the first half of a good file.
+
+$ qsv excel cut.xlsx
+exit 1
+stdout:
+
+stderr:
+Xlsx error: Zip error: invalid Zip archive: Could not find EOCD
+
+
+$ qsv excel cut.ods
+exit 1
+stdout:
+
+stderr:
+Ods error: Zip error: InvalidArchive("Could not find EOCD")
+
+
+$ qsv snappy decompress cut.csv.sz
+exit 1
+stdout:
+
+stderr:
+io error: failed to fill whole buffer
+
+
+$ qsv count cut4.csv.sz
+exit 0
+stdout:
+0
+
+stderr:
+
+
+$ qsv snappy validate cut4.csv.sz
+exit 1
+stdout:
+
+stderr:
+Error validating snappy file: failed to fill whole buffer
+
+
+$ qsv readstat cut.sav
+exit 1
+stdout:
+
+stderr:
+Polars error: ComputeError(ErrString("IO error: failed to fill whole buffer"))
+
+
+$ qsv readstat cut.dta
+exit 0
+stdout:
+id,name
+1,Ada
+2,Bob
+
+stderr:
+2 rows exported.
+
+
+$ qsv sqlp SKIP_INPUT 'select * from read_parquet('\''cut.parquet'\'')'
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from read_parquet('cut.parquet')
+
+ERROR: Polars error: Attached { error: ComputeError(ErrString("parquet: File out of specification: The file must end with PAR1 or PARE")), attachment: SqlLocation(SqlLocation { kind: Statement, start: SqlPosition { line: 1, column: 1 }, end: SqlPosition { line: 1, column: 1 }, line: "select * from read_parquet('cut.parquet')" }) }
+
+
+$ qsv sqlp SKIP_INPUT 'select * from read_ipc('\''cut.arrow'\'')'
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from read_ipc('cut.arrow')
+
+ERROR: Polars error: Attached { error: ComputeError(ErrString("out-of-spec: InvalidFooter")), attachment: SqlLocation(SqlLocation { kind: Statement, start: SqlPosition { line: 1, column: 1 }, end: SqlPosition { line: 1, column: 1 }, line: "select * from read_ipc('cut.arrow')" }) }
+
+
+$ qsv sqlp SKIP_INPUT 'select * from read_ipc('\''cut4.arrow'\'')'
+exit 1
+stdout:
+
+stderr:
+Failed to execute query:
+select * from read_ipc('cut4.arrow')
+
+ERROR: Polars error: Attached { error: IO { error: Os { code: 22, kind: InvalidInput, message: "Invalid argument" }, msg: None }, attachment: SqlLocation(SqlLocation { kind: Statement, start: SqlPosition { line: 1, column: 1 }, end: SqlPosition { line: 1, column: 1 }, line: "select * from read_ipc('cut4.arrow')" }) }
+
+
+$ qsv count cut.avro
+exit 1
+stdout:
+
+stderr:
+io error: Failed to convert special format: out-of-spec: Avro header ends early
+
+
+$ qsv count open.csv
+exit 0
+stdout:
+2
+
+stderr:
+
+
+$ qsv validate --json open.csv
+exit 0
+stdout:
+{"delimiter_char":",","header_row":true,"quote_char":"\"","num_records":2,"num_fields":2,"fields":["id","name"]}
+
+stderr:
+
+
+$ qsv validate --json short.csv
+exit 1
+stdout:
+
+stderr:
+{"errors":[{"title":"Validation error","detail":"CSV error: record 1 (line: 2, byte: 8): found record with 1 fields, but the previous record has 2 fields","meta":{"last_valid_record":"0"}}]}
+
+
+$ qsv luau map z 'qsv_writefile("w1","x")' d.csv
+exit 0
+stdout:
+id,name,z
+1,Ada,w1
+2,Bob,w1
+
+stderr:
+
+
+The folder then holds: d.csv d.stats.csv d.stats.csv.data.jsonl d.stats.csv.json h open.csv short.csv w1 
+
+$ qsv luau map z 'getfenv()["qsv_".."writefile"]("w2","x")' d.csv
+exit 0
+stdout:
+id,name,z
+1,Ada,w2
+2,Bob,w2
+
+stderr:
+
+
+The folder then holds: d.csv d.stats.csv d.stats.csv.data.jsonl d.stats.csv.json h open.csv short.csv w1 w2 
+
+$ qsv luau map z 'qsv_shellcmd("touch","w3") or 1' d.csv
+exit 0
+stdout:
+id,name,z
+1,Ada,
+2,Bob,
+
+stderr:
+
+
+The folder then holds: d.csv d.stats.csv d.stats.csv.data.jsonl d.stats.csv.json h open.csv short.csv w1 w2 w3 
+
+$ qsv sqlp d.csv 'copy (select 9 as z) to '\''w4.csv'\'''
+exit 0
+stdout:
+
+
+stderr:
+(0, 0)
+
+
+The folder then holds: d.csv d.stats.csv d.stats.csv.data.jsonl d.stats.csv.json h open.csv short.csv w1 w2 w3 w4.csv 
+
+$ qsv describegpt d.csv --tags --forget
+exit 0
+stdout:
+
+stderr:
+Calculating BLAKE3 hash of d.csv...
+(elapsed)
+Analyzing data...
+  Checking analysis cache...
+  Compiling Summary Statistics (options: '--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl')...
+  (elapsed)
+  Compiling Frequency Distribution (options: '--limit 10 --rank-strategy dense')...
+  (elapsed)
+  Headers retrieved (elapsed)
+Analyzed data. (elapsed)
+--forget: could not look up the model `google/gemma-4-26b-a4b` at the LLM API (error sending request for url (http://localhost:1234/v1/models)); using the name as given. If the cached run used a short model name, pass the full one.
+No cached Tags answer found. One cached with a dictionary can only be located while that dictionary's answer is still cached.
+
+
+$ qsv clean .
+exit 0
+stdout:
+would remove: ./d.stats.csv (635 bytes)
+would remove: ./d.stats.csv.data.jsonl (700 bytes)
+would remove: ./d.stats.csv.json (1456 bytes)
+Dry-run: would remove 3 file(s), 2791 bytes. Pass --force to delete.
+
+stderr:
+
+
+The next run follows a run of describegpt with a stub of a model server on localhost, so an answer was stored. The stub had ended.
+
+$ qsv describegpt d.csv --tags --model m1 --forget
+exit 0
+stdout:
+
+stderr:
+--forget: could not look up the model `m1` at the LLM API (error sending request for url (http://localhost:1234/v1/models)); using the name as given. If the cached run used a short model name, pass the full one.
+Removed the cached Tags answer

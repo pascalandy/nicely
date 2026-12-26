@@ -152,6 +152,14 @@ other = "When qsv reads the source again"
 description = "Summary of --force"
 other = "Replace existing files without prompting"
 
+["qsv.flag.force_cache"]
+description = "Summary of --force for a copy in the cache"
+other = "Replace the copy that has this name"
+
+["qsv.arg.v_model_name"]
+description = "Summary of the argument model"
+other = "Full name of the language model that wrote the answers"
+
 ["qsv.flag.force_delete"]
 description = "Summary of --force for a deletion"
 other = "Confirm the deletion"
@@ -908,6 +916,10 @@ other = "Write the prompts and statistics that a language model needs to describ
 description = "Summary of qsv describegpt process"
 other = "Turn the answers of a language model into a data dictionary, a description, or tags"
 
+["qsv.command.describegpt_forget"]
+description = "Summary of qsv describegpt forget"
+other = "Delete the stored answers of a language model about one file"
+
 ["qsv.command.describegpt_flush"]
 description = "Summary of qsv describegpt flush"
 other = "Delete every stored answer of a language model"
@@ -1202,7 +1214,7 @@ other = "qsv cannot read the input: {{.Detail}}."
 
 ["qsv.hint.invalid_input"]
 description = "Hint for an input that qsv cannot read"
-other = "Check the format of the file. Use ncly qsv input or ncly qsv fixlengths to repair an irregular CSV file."
+other = "Check the format of the file, and that it is whole. Use ncly qsv input or ncly qsv fixlengths to repair an irregular CSV file."
 
 ["qsv.error.invalid_request"]
 description = "Error when qsv refuses a column, a query, or an option. Detail comes from qsv"
@@ -1261,8 +1273,8 @@ description = "Hint for a changed destination"
 other = "Inspect the destination and retry when no other writer is active."
 
 ["qsv.error.usage"]
-description = "Error for an invalid path"
-other = "Invalid path: {{.Detail}}."
+description = "Error for a path, a script, or a query that the call cannot use"
+other = "The call cannot use {{.Detail}}."
 
 ["qsv.hint.input"]
 description = "Hint for an input that is not a regular file"
@@ -1275,6 +1287,22 @@ other = "Pass a file path in an existing folder that differs from every input."
 ["qsv.hint.folder"]
 description = "Hint for an invalid folder"
 other = "Pass a folder whose parent exists, and where no result has the name of an input."
+
+["qsv.hint.cached"]
+description = "Hint for a source whose name the cache holds"
+other = "The cache already has this name. Leave out the source to use that copy, or replace it with ncly qsv cache add --force."
+
+["qsv.hint.luau_effects"]
+description = "Hint for a script that can change files or start a program"
+other = "Return the value for each row instead. This function can write a file or start a program outside the output of the call."
+
+["qsv.hint.sql_copy"]
+description = "Hint for a query with COPY TO"
+other = "Write the result with ncly qsv sqlp export. COPY TO writes a file without a confirmation. A text with both words is refused too."
+
+["qsv.hint.avro"]
+description = "Hint for an Avro input of a query"
+other = "Convert the file first with ncly qsv input, because sqlp reads Avro as CSV."
 
 ["qsv.hint.sz"]
 description = "Hint for a compressed output"

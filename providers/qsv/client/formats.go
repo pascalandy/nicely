@@ -4,6 +4,9 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
+	"encoding/xml"
+	"errors"
+	"io"
 	"os"
 	"regexp"
 	"strconv"
@@ -31,8 +34,35 @@ func (j *job) geoFile(path string) (facts, error) {
 	case "geojsonl":
 		return jsonLines(path)
 	}
-	_, err := framed(path, "<svg", "</svg>", "SVG")
-	return facts{}, err
+	return svgFile(path)
+}
+
+// svgFile reads the whole XML document. Its root is one svg element.
+func svgFile(path string) (facts, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, &RuntimeError{Detail: err.Error()}
+	}
+	dec, root, shapes := xml.NewDecoder(bytes.NewReader(data)), "", 0
+	for {
+		token, err := dec.Token()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return nil, malformed("SVG")
+		}
+		if start, ok := token.(xml.StartElement); ok {
+			if root == "" {
+				root = start.Name.Local
+			}
+			shapes++
+		}
+	}
+	if root != "svg" {
+		return nil, malformed("SVG")
+	}
+	return facts{"elements": shapes}, nil
 }
 
 func (j *job) sqlFile(path string) (facts, error) {
@@ -44,24 +74,28 @@ func (j *job) sqlFile(path string) (facts, error) {
 	case "jsonl":
 		return jsonLines(path)
 	case "parquet":
-		return j.parquetFile(path)
+		return j.tableFile(path, "read_parquet", "Parquet")
 	case "arrow":
-		_, err := framed(path, "ARROW1", "ARROW1", "Arrow")
-		return facts{}, err
+		return j.tableFile(path, "read_ipc", "Arrow")
 	}
-	_, err := framed(path, "Obj\x01", "", "Avro")
-	return facts{}, err
+	// qsv has no SQL function for Avro, but its count reads each block.
+	end, err := j.exec(j.program([]string{"count", "--", path}))
+	if err != nil {
+		return nil, malformed("Avro")
+	}
+	rows, err := strconv.Atoi(strings.TrimSpace(string(end.Stdout)))
+	if err != nil {
+		return nil, malformed("Avro")
+	}
+	return facts{"count": rows}, nil
 }
 
-// parquetFile reads each row back through qsv.
-func (j *job) parquetFile(path string) (facts, error) {
-	if _, err := framed(path, "PAR1", "PAR1", "Parquet"); err != nil {
-		return nil, err
-	}
+// tableFile reads each row back through a function of qsv sqlp.
+func (j *job) tableFile(path, function, what string) (facts, error) {
 	back := j.ws.path("tmp", "back.csv")
-	query := "select * from read_parquet('" + strings.ReplaceAll(path, "'", "''") + "')"
+	query := "select * from " + function + "('" + strings.ReplaceAll(path, "'", "''") + "')"
 	if _, err := j.exec(j.program([]string{"sqlp", "--quiet", "--output=" + back, "--", "SKIP_INPUT", query})); err != nil {
-		return nil, malformed("Parquet")
+		return nil, malformed(what)
 	}
 	return j.csvFile(back, true)
 }

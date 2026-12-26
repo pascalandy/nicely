@@ -1,7 +1,9 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "8da4d574ead252ac67c903f0a7a09d7afe2329345a0dff1d12c28cc402dcb970"
+inventory_sha256 = "e92ec2f3cbe2b6fb2782ca7e04c3e71dbbe9381ba2aea981296df4dfd23ce10e"
 request = "all"
+previous_sha256 = "5374b0a111ed0e67f5994eb307188f74d5156541ff3f6aaeb78abda80696048d"
+approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[waves]]
 id = 1
@@ -118,6 +120,7 @@ selected = [
   "validate-schema",
   "describegpt-prepare",
   "describegpt-process",
+  "describegpt-forget",
   "describegpt-flush",
   "cache-add",
   "cache-list",

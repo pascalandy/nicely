@@ -113,6 +113,12 @@ var stderrRules = []struct {
 	{1, "error sending request", noNetwork},
 	{1, "Retrieval is disabled", noNetwork},
 	{1, "ConnectionRefused", noNetwork},
+	{1, "Zip error", badInput},
+	{1, "failed to fill whole buffer", badInput},
+	{1, "InvalidFooter", badInput},
+	{1, "File out of specification", badInput},
+	{1, "kind: InvalidInput", badInput},
+	{1, "Failed to convert special format", badInput},
 	{1, "Cannot compile JSONschema", badInput},
 	{2, "not supported. The excel command", badInput},
 	{2, "", badRequest},
@@ -145,8 +151,28 @@ var stderrRules = []struct {
 	{1, "Invalid checksum line", badInput},
 	{1, "csv error:", badInput},
 	{1, "CSV error:", badInput},
-	{1, "JSON error", badInput},
 }
+
+// warningRules maps the lines of a failure that qsv 30.0.0 reports with exit 0.
+var warningRules = []struct {
+	text string
+	make maker
+}{
+	{"input passed through unchanged", badRequest},
+	{"failed to render", badRequest},
+}
+
+func mapWarning(line string) error {
+	for _, rule := range warningRules {
+		if strings.Contains(line, rule.text) {
+			return rule.make(strings.TrimSpace(line))
+		}
+	}
+	return nil
+}
+
+// notSnappy reports the verdict of qsv snappy check on a file of another format, or on a cut one.
+func notSnappy(stderr string) bool { return strings.Contains(stderr, "snappy file") }
 
 func mapFailure(exit int, stderr string) error {
 	for _, rule := range stderrRules {

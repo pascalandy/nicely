@@ -19,6 +19,9 @@ var checks = map[string]Op{
 	"describegpt process": {
 		Call: "describegpt --process-response --$phase $in", Args: "in responses phase out", Kind: Text,
 	},
+	"describegpt forget": {
+		Call: "describegpt --forget --$phase --model=$?model $in", Args: "in phase model", Kind: ModelForget,
+	},
 	"describegpt flush": {
 		Call: "describegpt --flush-cache", Args: "", Kind: ModelDelete,
 	},

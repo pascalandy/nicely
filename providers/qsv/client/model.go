@@ -43,6 +43,64 @@ func (j *job) modelDelete() (Result, error) {
 	return Result{Data: facts{"deleted_count": before - after, "remaining_count": after}}, nil
 }
 
+// forgotten is a line of describegpt --forget for one phase (sources/qsv-failures.txt).
+var forgotten = regexp.MustCompile(`(?m)^(?:(Removed the cached)|No cached) [A-Z][a-z]+ answer`)
+
+// modelForget tries the deletion on a private copy of the stored answers first, because qsv has no list of them.
+func (j *job) modelForget() (Result, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return Result{}, &RuntimeError{Detail: err.Error()}
+	}
+	kept, trial := filepath.Join(home, ".qsv-cache", "describegpt"), j.ws.path("tmp", "home", ".qsv-cache", "describegpt")
+	entries, err := os.ReadDir(kept)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return Result{}, &RuntimeError{Detail: err.Error()}
+	}
+	if err := os.MkdirAll(trial, 0o700); err != nil {
+		return Result{}, &RuntimeError{Detail: err.Error()}
+	}
+	for _, e := range entries {
+		if e.Type().IsRegular() {
+			if err := copyFile(filepath.Join(kept, e.Name()), filepath.Join(trial, e.Name())); err != nil {
+				return Result{}, &RuntimeError{Detail: err.Error()}
+			}
+		}
+	}
+	forget := func(home string) (int, error) {
+		p := j.program(j.argv())
+		p.Env["HOME"] = home
+		end, err := j.exec(p)
+		if err != nil {
+			return 0, err
+		}
+		found := forgotten.FindAllSubmatch(end.Stderr, -1)
+		removed := 0
+		for _, m := range found {
+			if len(m[1]) > 0 {
+				removed++
+			}
+		}
+		if len(found) == 0 {
+			return 0, malformed("report")
+		}
+		return removed, nil
+	}
+	count, err := forget(j.ws.path("tmp", "home"))
+	switch {
+	case err != nil:
+		return Result{}, err
+	case j.req.DryRun:
+		return Result{Data: facts{"answer_count": count}}, nil
+	case count == 0:
+		return Result{Data: facts{"deleted_count": 0}}, nil
+	case !j.req.Force:
+		return Result{}, &DeleteRequiredError{Count: count}
+	}
+	removed, err := forget(home)
+	return Result{Data: facts{"deleted_count": removed}}, err
+}
+
 // keyLine is a line of viz choropleth --check-geojson-key (sources/qsv-runs.txt).
 var keyLine = regexp.MustCompile(`^\s*([0-9]+)/([0-9]+)\s+[0-9.]+%\s+(\S+)`)
 
