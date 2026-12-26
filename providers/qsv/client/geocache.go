@@ -54,7 +54,20 @@ func (j *job) geoInfo() (Result, error) {
 	return Result{Data: facts{"stores": stores, "count": len(stores), "entry_count": entryCount(stores)}, Text: string(text) + "\n"}, nil
 }
 
+// checkAge tries the call on an empty private cache, so a plan refuses an age that the run refuses.
+func (j *job) checkAge() error {
+	p := j.program(j.argv())
+	p.Env["QSV_CACHE_DIR"], p.Env["HOME"] = j.ws.path("tmp"), j.ws.path("tmp")
+	_, err := j.exec(p)
+	return err
+}
+
 func (j *job) geoDelete() (Result, error) {
+	if j.req.DryRun || !j.req.Force {
+		if err := j.checkAge(); err != nil {
+			return Result{}, err
+		}
+	}
 	before, err := j.geoStores()
 	if err != nil {
 		return Result{}, err

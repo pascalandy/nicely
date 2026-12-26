@@ -129,6 +129,7 @@ var stderrRules = []struct {
 	{1, "Regex error", badRequest},
 	{1, "io error: No such file", badRequest},
 	{1, "no cached entry", notCached},
+	{1, "invalid --older-than value", badRequest},
 	{1, "is out of bounds", badRequest},
 	{1, "syntax error:", badRequest},
 	{1, "Cannot retrieve range", badRequest},

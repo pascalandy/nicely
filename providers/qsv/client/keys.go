@@ -39,7 +39,7 @@ func (j *job) checkKey() error {
 }
 
 // repeatedKey returns the first key that a file holds twice. The header of the first file gives the places of the
-// columns for both files, as in qsv. A column that it does not know is left to qsv.
+// columns for both files, as in qsv. A column that a file does not have is refused, because qsv then finds no difference.
 func repeatedKey(file io.Reader, key string, columns *[]int) (string, error) {
 	r := csv.NewReader(bufio.NewReader(file))
 	r.FieldsPerRecord = -1
@@ -51,18 +51,13 @@ func repeatedKey(file io.Reader, key string, columns *[]int) (string, error) {
 		return "", malformed("CSV")
 	}
 	if *columns == nil {
-		if key == "" {
-			key = "0"
+		if *columns, err = places(header, key); err != nil {
+			return "", err
 		}
-		for _, part := range strings.Split(key, ",") {
-			at := slices.Index(header, part)
-			if n, err := strconv.Atoi(part); err == nil {
-				at = n
-			}
-			if at < 0 {
-				return "", nil
-			}
-			*columns = append(*columns, at)
+	}
+	for _, at := range *columns {
+		if at >= len(header) {
+			return "", &InvalidRequestError{Detail: "a file has no column " + strconv.Itoa(at) + ", counted from 0"}
 		}
 	}
 	seen := map[string]bool{}
@@ -76,9 +71,11 @@ func repeatedKey(file io.Reader, key string, columns *[]int) (string, error) {
 		}
 		cells := []string{}
 		for _, at := range *columns {
+			cell := ""
 			if at < len(record) {
-				cells = append(cells, strconv.Quote(record[at]))
+				cell = record[at]
 			}
+			cells = append(cells, strconv.Quote(cell))
 		}
 		id := strings.Join(cells, ",")
 		if seen[id] {
@@ -86,4 +83,23 @@ func repeatedKey(file io.Reader, key string, columns *[]int) (string, error) {
 		}
 		seen[id] = true
 	}
+}
+
+// places finds each column of a key, which is a name or a number from 0. The first column is the default.
+func places(header []string, key string) ([]int, error) {
+	if key == "" {
+		key = "0"
+	}
+	var found []int
+	for _, part := range strings.Split(key, ",") {
+		at := slices.Index(header, part)
+		if n, err := strconv.Atoi(part); err == nil {
+			at = n
+		}
+		if at < 0 {
+			return nil, &InvalidRequestError{Detail: "the first file has no column " + strconv.Quote(part)}
+		}
+		found = append(found, at)
+	}
+	return found, nil
 }

@@ -23,7 +23,7 @@ Every command keeps its input files unchanged. A command that writes refuses an 
 - Use `ncly qsv sort` and `ncly qsv dedup` for normal files, and `ncly qsv extsort` and `ncly qsv extdedup` for files larger than memory
 - Use `ncly qsv join` or `ncly qsv joinp` to combine files by key, and `ncly qsv cat rowskey` to append files with different columns
 - Use `ncly qsv pivotp` and `ncly qsv timebucketp` for totals per group or per period
-- Use `ncly qsv diff` to compare two versions of a file. Its key must name one row, and is the first column by default
+- Use `ncly qsv diff` to compare two versions of a file. Its key must name one row. Give column names, or numbers that count from 0. The first column is the default
 
 ## Convert and draw
 
