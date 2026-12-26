@@ -49,11 +49,11 @@ func (c Client) Watch(ctx context.Context, from Source, style Style, interval, c
 	if err != nil {
 		return nil, nil, err
 	}
-	missing, err := c.missing(ctx, from)
+	args, _, err := c.logoArgs(ctx, s, style.Logo)
 	if err != nil {
 		return nil, nil, err
 	}
-	args, _, err := c.logoArgs(ctx, s, style.Logo)
+	missing, drawn, err := c.missing(ctx, what)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -72,7 +72,13 @@ func (c Client) Watch(ctx context.Context, from Source, style Style, interval, c
 		return nil, nil, &WrapOutcomeError{Outcome: *problem}
 	case frames.done:
 		kept, err := frames.split(style.Color)
-		return kept, missing, err
+		if err == nil {
+			err = blank(drawn, strings.Join(kept, ""))
+		}
+		if err != nil {
+			return nil, nil, err
+		}
+		return kept, missing, nil
 	case problem != nil && work.Err() == nil:
 		return nil, nil, &WrapOutcomeError{Outcome: *problem}
 	case problem == nil && ended.Exit != 0:

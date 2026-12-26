@@ -32,21 +32,27 @@ func (c Client) Render(ctx context.Context, from Source, style Style) ([]byte, [
 	if err != nil {
 		return nil, nil, err
 	}
-	text, err := c.text(ctx, s, what, style)
+	logo, proof, err := c.logoArgs(ctx, s, style.Logo)
 	if err != nil {
 		return nil, nil, err
 	}
-	missing, err := c.missing(ctx, from)
-	return text, missing, err
+	missing, drawn, err := c.missing(ctx, what)
+	if err != nil {
+		return nil, nil, err
+	}
+	text, err := c.text(ctx, what, style, logo, proof)
+	if err == nil {
+		err = blank(drawn, string(text))
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	return text, missing, nil
 }
 
-func (c Client) text(ctx context.Context, s scratch, what selected, style Style) ([]byte, error) {
-	args, proof, err := c.logoArgs(ctx, s, style.Logo)
-	if err != nil {
-		return nil, err
-	}
-	logo := args
-	args = append(slices.Clone(args), what.args...)
+// text draws the report. Logo and proof come from logoArgs.
+func (c Client) text(ctx context.Context, what selected, style Style, logo []string, proof []byte) ([]byte, error) {
+	args := append(slices.Clone(logo), what.args...)
 	if style.ShowErrors {
 		args = append(args, "--show-errors")
 	}

@@ -46,7 +46,7 @@ func (c Client) Run(ctx context.Context, from Source, text, dryRun bool) (Ran, e
 		return out, nil
 	case text:
 		// A second run would start the programs again, so the text itself names each module that found nothing.
-		out.Text, err = c.text(ctx, s, what, Style{ShowErrors: true})
+		out.Text, err = c.text(ctx, what, Style{ShowErrors: true}, nil, nil)
 	default:
 		out.Facts, err = c.facts(ctx, what, false)
 	}

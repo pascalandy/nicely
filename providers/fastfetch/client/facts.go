@@ -39,7 +39,14 @@ func (c Client) Show(ctx context.Context, from Source, timings bool) ([]Fact, er
 	if i := slices.IndexFunc(what.modules, isDrawing); i >= 0 {
 		return nil, &Error{Code: CodeModuleInvalid, Reason: "drawing_module", Value: what.modules[i]}
 	}
-	return c.facts(ctx, what.asFacts(), timings)
+	facts, err := c.facts(ctx, what.asFacts(), timings)
+	if err == nil && len(facts) == 0 {
+		err = configError("config_no_fact")
+	}
+	if err != nil {
+		return nil, err
+	}
+	return facts, nil
 }
 
 // asFacts gives each named module its form as a fact.
@@ -57,37 +64,25 @@ func (what selected) asFacts() selected {
 	return what
 }
 
-// missing returns the modules of a source that found nothing. A text report leaves them out without a word.
-// It fails when the report would hold no fact and no drawing at all.
-func (c Client) missing(ctx context.Context, from Source) ([]Fact, error) {
-	s, err := newScratch()
-	if err != nil {
-		return nil, err
-	}
-	defer s.remove()
-	from.facts = true
-	what, err := c.quiet(ctx, s, from)
-	if err != nil {
-		return nil, err
-	}
-	facts, drawings, err := c.look(ctx, what.asFacts(), false)
-	if err != nil {
-		return nil, err
-	}
-	if drawings == 0 {
-		if err := nothing(facts); err != nil {
-			return nil, err
-		}
-	}
-	return slices.DeleteFunc(facts, func(f Fact) bool { return f.Detected }), nil
-}
-
 func (c Client) facts(ctx context.Context, what selected, timings bool) ([]Fact, error) {
-	facts, _, err := c.look(ctx, what, timings)
-	if err == nil {
-		err = nothing(facts)
+	args := append([]string{"--json"}, what.args...)
+	if timings {
+		args = append(args, "--stat")
 	}
+	out, err := c.run(ctx, what.config, args...)
 	if err != nil {
+		return nil, err
+	}
+	facts, err := decodeFacts(out, timings)
+	if err != nil {
+		return nil, err
+	}
+	if len(what.modules) > 0 && !slices.EqualFunc(facts, what.modules, func(f Fact, name string) bool { return strings.EqualFold(f.Module, name) }) {
+		return nil, runtimeError()
+	}
+	// A drawing has no form as data.
+	facts = slices.DeleteFunc(facts, func(f Fact) bool { return !f.Detected && isDrawing(f.Module) })
+	if err := nothing(facts); err != nil {
 		return nil, err
 	}
 	return facts, nil
@@ -98,29 +93,10 @@ func nothing(facts []Fact) error {
 	if len(facts) == 0 || Undetected(facts) < len(facts) {
 		return nil
 	}
-	return &Error{Code: CodeNothingDetected, Reason: "nothing_detected", Value: strings.TrimSuffix(facts[0].Module+": "+facts[0].Reason, ": ")}
-}
-
-// look returns the facts, and counts the modules that only draw.
-func (c Client) look(ctx context.Context, what selected, timings bool) (facts []Fact, drawings int, err error) {
-	args := append([]string{"--json"}, what.args...)
-	if timings {
-		args = append(args, "--stat")
+	if facts[0].Reason == "" {
+		return &Error{Code: CodeNothingDetected, Reason: "nothing_value", Value: facts[0].Module}
 	}
-	out, err := c.run(ctx, what.config, args...)
-	if err != nil {
-		return nil, 0, err
-	}
-	facts, err = decodeFacts(out, timings)
-	if err != nil {
-		return nil, 0, err
-	}
-	if len(what.modules) > 0 && !slices.EqualFunc(facts, what.modules, func(f Fact, name string) bool { return strings.EqualFold(f.Module, name) }) {
-		return nil, 0, runtimeError()
-	}
-	all := len(facts)
-	facts = slices.DeleteFunc(facts, func(f Fact) bool { return !f.Detected && isDrawing(f.Module) })
-	return facts, all - len(facts), nil
+	return &Error{Code: CodeNothingDetected, Reason: "nothing_detected", Value: facts[0].Module + ": " + facts[0].Reason}
 }
 
 // Undetected counts the modules that found nothing.
@@ -178,8 +154,8 @@ func decodeFacts(out []byte, timings bool) ([]Fact, error) {
 // fastfetch 2.72.0 then prints an error in its text report only.
 func hollow(module string, value []byte) bool {
 	switch {
-	case strings.EqualFold(module, "custom"):
-		return false // its text comes from the caller
+	case strings.EqualFold(module, "swap"):
+		return false // an empty list says that the swap is off
 	case string(value) == `{"all":0}`:
 		return true // no package of a known manager
 	}

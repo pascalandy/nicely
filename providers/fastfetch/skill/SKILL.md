@@ -16,7 +16,8 @@ description: Show the facts of this computer, such as its processor, graphics ca
 - Use `ncly fastfetch paths config`, `ncly fastfetch paths data`, and `ncly fastfetch features list` when fastfetch misses a file or a device
 
 The facts name this computer: its users, host, addresses, networks, serial numbers, and the song that plays. Ask before you share them.
-A fact with `detected` false carries the reason, such as a missing battery. `render` and `watch` name these modules in `missing`, because the text leaves them out. A report where no module finds anything fails.
+A fact with `detected` false carries the reason, such as a missing battery. `render` and `watch` name these modules in `missing`, as the report names them, because the text leaves them out. A report with no fact and no drawing fails.
+`run --text` writes the reason of a missing module in its text, and does not fail for it.
 `shell` and `terminal` describe the program that started the command, so an agent gets its own.
 
 A config can start programs. `show`, `render`, and `watch` refuse such a config. Run `ncly fastfetch run` with `--dry-run` first, read its programs, and run it only when the user trusts them. They can change any file. A `lua:` format counts as a program, because it can load another file. fastfetch hides the exit of a program, so read its text to see whether it worked.

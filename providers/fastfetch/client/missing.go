@@ -1,0 +1,64 @@
+package client
+
+import (
+	"context"
+	"regexp"
+	"slices"
+	"strings"
+)
+
+var (
+	// failedLine is a line of --show-errors: the name, the separator, and the reason in bold red.
+	failedLine = regexp.MustCompile(`(?m)^(.*)\x1b\[1;31m([^\x1b\n]*)\x1b\[m$`)
+	boldName   = regexp.MustCompile(`\x1b\[1m(?:\x1b\[[0-9;]*m)*([^\x1b]+)\x1b\[m`)
+)
+
+// missing returns the modules that the text report of a source leaves out, as fastfetch itself names them.
+// Drawn is false when no other module printed something. It draws no logo, and fails when it finds errors alone.
+func (c Client) missing(ctx context.Context, what selected) (missing []Fact, drawn bool, err error) {
+	report := func(errors string) (failed []Fact, drawn bool, err error) {
+		out, err := c.run(ctx, what.config, append(slices.Clone(what.args), "--logo-type", logoNone, "--pipe", "false", "--show-errors", errors)...)
+		for _, m := range failedLine.FindAllStringSubmatch(string(out), -1) {
+			failed = append(failed, Fact{Module: nameIn(m[1]), Reason: string(plain([]byte(m[2])))})
+		}
+		rest := strings.ReplaceAll(failedLine.ReplaceAllString(string(out), ""), "\x1b[m", "")
+		return failed, strings.TrimSpace(rest) != "", err
+	}
+	missing, drawn, err = report("true")
+	if err != nil || len(missing) == 0 {
+		return []Fact{}, drawn, err
+	}
+	// A config can print its own text in the same red. That text also stands in a report without errors.
+	own, _, err := report("false")
+	if err != nil {
+		return nil, false, err
+	}
+	all := len(missing)
+	missing = slices.DeleteFunc(missing, func(f Fact) bool {
+		return slices.ContainsFunc(own, func(o Fact) bool { return o.Module == f.Module })
+	})
+	drawn = drawn || len(missing) < all
+	if !drawn {
+		return nil, false, nothing(missing)
+	}
+	return missing, true, nil
+}
+
+// nameIn returns the name in front of a reason. A config can hide it.
+func nameIn(text string) string {
+	if m := boldName.FindStringSubmatch(text); m != nil {
+		text = m[1]
+	}
+	if name := strings.TrimRight(string(plain([]byte(text))), ": "); name != "" {
+		return name
+	}
+	return "?"
+}
+
+// blank is the error of a report that holds no character, such as one of an empty config without a logo.
+func blank(drawn bool, text string) error {
+	if drawn || strings.TrimSpace(text) != "" {
+		return nil
+	}
+	return &Error{Code: CodeNothingDetected, Reason: "nothing_drawn"}
+}
