@@ -4656,8 +4656,13 @@ notes = []
 kind = "cli"
 collections = ["chat"]
 evidence = "brew 82,210 (#228); raycast 56,478 (Messages)"
-status = "candidate"
+status = "distilled"
+provider = "imsg"
 access = "open"
+
+[tool.imsg.install.macos]
+with = "brew"
+command = "brew install steipete/tap/imsg"
 
 [tool.wacli]
 kind = "cli"
