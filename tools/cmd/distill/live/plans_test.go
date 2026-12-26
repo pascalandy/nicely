@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
@@ -26,6 +27,11 @@ func TestCommittedPlans(t *testing.T) {
 		}
 		if err := errors.Join(checkFixtures(fixtures), checkModels(plan.Models, fixtures, cases)); err != nil {
 			t.Errorf("%s: %v", file, err)
+		}
+		for _, dir := range plan.Settings {
+			if !slices.Contains(settingsDirs, dir) {
+				t.Errorf("%s: unknown settings %q", file, dir)
+			}
 		}
 		if _, _, err := plan.Limits.effective(); err != nil {
 			t.Errorf("%s: %v", file, err)

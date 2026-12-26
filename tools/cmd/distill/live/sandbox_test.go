@@ -118,7 +118,7 @@ func TestPinnedPlan(t *testing.T) {
 		}
 	}
 	git("init", "-q")
-	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Fixtures":{"in.wav":"UklGRg=="},"Cases":[{"ID":"convert","Assertions":[{"Job":"convert","ID":"convert","Args":["convert","in.wav","--json"],"Expected":{"Exit":0}}]}]}`)
+	put(t, filepath.Join(repo, "providers/flac/live.json"), `{"Settings":["/etc/java-openjdk"],"Fixtures":{"in.wav":"UklGRg=="},"Cases":[{"ID":"convert","Assertions":[{"Job":"convert","ID":"convert","Args":["convert","in.wav","--json"],"Expected":{"Exit":0}}]}]}`)
 	put(t, filepath.Join(repo, "providers/lame/live.json"), `{"Cases":[],"Build":{"Revision":"x"}}`)
 	git("add", ".")
 	git("commit", "-qm", "fixture")
@@ -127,7 +127,7 @@ func TestPinnedPlan(t *testing.T) {
 	p := Plan{Program: "/usr/bin/flac"}
 	p.Build.Revision = rev
 	must(t, PinnedPlan(t.Context(), repo, "flac", &p))
-	if len(p.Cases) != 1 || string(p.Fixtures["in.wav"]) != "RIFF" || p.Program != "/usr/bin/flac" {
+	if len(p.Cases) != 1 || string(p.Fixtures["in.wav"]) != "RIFF" || p.Program != "/usr/bin/flac" || len(p.Settings) != 1 {
 		t.Fatalf("lost the pinned plan: %+v", p)
 	}
 	// The plan of the working tree gives no case: only the tested revision does.
@@ -149,7 +149,7 @@ func TestPinnedPlan(t *testing.T) {
 			t.Errorf("%s: confined = %v", path, !inside)
 		}
 	}
-	for name, tool := range map[string]string{"own-cases": "flac", "own-models": "flac", "own-limits": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
+	for name, tool := range map[string]string{"own-cases": "flac", "own-models": "flac", "own-settings": "flac", "own-limits": "flac", "unknown-field": "lame", "absent": "speex", "unsafe": "../flac", "revision": "flac"} {
 		bad := Plan{}
 		bad.Build.Revision = rev
 		switch name {
@@ -157,6 +157,8 @@ func TestPinnedPlan(t *testing.T) {
 			bad.Cases = p.Cases
 		case "own-models":
 			bad.Models = map[string]string{"m.bin": strings.Repeat("a", 64)}
+		case "own-settings":
+			bad.Settings = []string{"/etc/java-openjdk"}
 		case "own-limits":
 			bad.Limits.RunSeconds = 60
 		case "revision":

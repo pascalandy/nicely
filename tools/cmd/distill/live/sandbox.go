@@ -43,12 +43,14 @@ func confinement(w *workspace.Workspace, visible ...string) ([]string, error) {
 	}
 	args := []string{
 		bubblewrap, "--unshare-all", "--new-session", "--die-with-parent", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--setenv", "TMPDIR", "/tmp",
-		"--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
+		"--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin", "--symlink", "usr/sbin", "/sbin", "--tmpfs", "/etc", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
 		"--uid", "1000", "--gid", "1000", "--ro-bind", accountsFile(w), "/etc/passwd",
 	}
 	for _, path := range visible {
 		args = append(args, "--ro-bind", path, path)
 	}
+	// /etc is a mount of its own, closed once it is complete. So no program can add a file there, or move it away and fake it.
+	args = append(args, "--remount-ro", "/etc")
 	for _, name := range []string{"home", "config", "data", "state", "cache"} {
 		args = append(args, "--tmpfs", filepath.Join(w.Dir(), name))
 	}

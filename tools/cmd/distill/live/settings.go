@@ -93,13 +93,15 @@ func modelsUnchanged(p Plan, seen map[string]string) error {
 }
 
 // inputsOf fingerprints everything that the plan gives to a command.
-func inputsOf(p Plan) map[string]string {
-	inputs := maps.Clone(p.Models)
-	if inputs == nil {
-		inputs = map[string]string{}
+// No name can be used twice: a fixture and a model have a relative name, and a setting an absolute one.
+func inputsOf(p Plan) (map[string]string, error) {
+	inputs, err := settingsOf(p)
+	if err != nil {
+		return nil, err
 	}
+	maps.Copy(inputs, p.Models)
 	for name, data := range p.Fixtures {
 		inputs[name] = hash(data)
 	}
-	return inputs
+	return inputs, nil
 }

@@ -152,7 +152,7 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if readErr != nil || closeErr != nil || string(data) != string(auditData(r)) {
 		return refuse("audit")
 	}
-	if !maps.Equal(inputsOf(p), r.Inputs) {
+	if current, err := inputsOf(p); err != nil || !maps.Equal(current, r.Inputs) {
 		return refuse("inputs")
 	}
 	if !r.Passed || !r.Clean || !digest.MatchString(r.AuditSHA256) || !matches(r.Expected, a.Expected) || !matches(r.Observed, a.Expected) {

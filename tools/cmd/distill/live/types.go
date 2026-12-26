@@ -27,7 +27,7 @@ type Binding struct {
 // Plan describes work to execute. It cannot declare an observed result or successful test.
 // Public runs derive source and sidecars from the local checkout HEAD. Caller-prepared source is rejected.
 // The workspace gives Build, Go, Program, Programs, ModelFiles and Filter. Programs maps a second program to its path.
-// ModelFiles maps a model to its path. PinnedPlan reads Fixtures, Models, Limits and Cases from the tested revision.
+// ModelFiles maps a model to its path. PinnedPlan reads Fixtures, Models, Limits, Settings and Cases from the tested revision.
 type Plan struct {
 	Build               workspace.Build
 	Go, Program, Filter string
@@ -36,7 +36,9 @@ type Plan struct {
 	// Models maps a large read-only input to its SHA-256.
 	Models, ModelFiles map[string]string
 	Limits             Limits
-	Cases              []Case
+	// Settings names folders of /etc that the program reads. settingsDirs lists the ones that a plan can name.
+	Settings []string
+	Cases    []Case
 }
 
 type Case struct {

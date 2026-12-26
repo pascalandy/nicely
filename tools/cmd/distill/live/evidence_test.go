@@ -75,9 +75,13 @@ func TestSavedEvidence(t *testing.T) {
 	put(t, helper, "second program")
 	must(t, os.Chmod(helper, 0o700))
 	b.Programs, p.Programs = map[string]string{"helper": "2"}, map[string]string{"helper": helper}
+	java := fakeSettings(t)
+	p.Settings = []string{java}
+	given, err := inputsOf(p)
+	must(t, err)
 	o := observation{a.Job, a.ID, a.Expected, hash([]byte("private stderr"))}
 	makeReport := func() Report {
-		return compare(b, p, verified, map[string]string{"bad.pdf": hash(p.Fixtures["bad.pdf"])}, tool, map[string][]observation{"TestDistill/original": {o}})
+		return compare(b, p, verified, given, tool, map[string][]observation{"TestDistill/original": {o}})
 	}
 	o.Observed.Exit = 1
 	if len(makeReport().Missing) != 1 {
@@ -126,6 +130,18 @@ func TestSavedEvidence(t *testing.T) {
 		t.Error("accepted a second program without execution permission")
 	}
 	must(t, os.Chmod(helper, 0o700))
+	must(t, Resolve(w, b, p, a, r))
+	// The receipt covers the bytes of the settings that the plan names.
+	fewer := p
+	fewer.Settings = nil
+	if Resolve(w, b, fewer, a, r) == nil {
+		t.Error("accepted a plan without the settings of the receipt")
+	}
+	put(t, filepath.Join(java, "security/java.security"), "other")
+	if Resolve(w, b, p, a, r) == nil {
+		t.Error("accepted changed settings")
+	}
+	put(t, filepath.Join(java, "security/java.security"), "rule")
 	must(t, Resolve(w, b, p, a, r))
 	changed := a
 	changed.ID = "different"

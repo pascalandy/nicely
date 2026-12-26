@@ -10,7 +10,7 @@ The plan has two files, and both follow the [plan types](../../../tools/cmd/dist
 | File | Fields | Content |
 |---|---|---|
 | `live.json` in the workspace | `Build`, `Program`, `Programs`, `ModelFiles` | The run settings |
-| `providers/<tool>/live.json` in the candidate | `Fixtures`, `Models`, `Limits`, `Cases` | What each assertion proves |
+| `providers/<tool>/live.json` in the candidate | `Fixtures`, `Models`, `Limits`, `Settings`, `Cases` | What each assertion proves |
 
 `Build` gives the `Revision` of the clean checkout, the `Package` `./providers/<tool>/cmd/ncly-<tool>` and the `Name` `ncly-<tool>`.
 `Program` is the absolute path of the upstream program.
@@ -22,9 +22,11 @@ A name that ends with a slash, such as `inbox/`, is an empty folder with no byte
 `Models` maps the name of a large input, such as `models/tiny.bin`, to its SHA-256. `ModelFiles` maps that name to the absolute path of the file.
 A model is a regular file that is not executable. Each command reads it in its folder, and cannot change it.
 `Limits` can hold `AssertionSeconds`, 30 by default and 300 at most, and `RunSeconds`, 120 by default and 1,800 at most.
+`Settings` can name `/etc/java-openjdk`, which Java reads. The command sees that folder read-only, and nothing else of `/etc` but its account.
+The folder holds only plain files that root owns. The receipt keeps the SHA-256 of its whole tree, so other settings need a fresh run.
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.
 
-The runner reads the cases, fixtures, models and limits from the tested revision, never from the workspace or the working tree.
+The runner reads the cases, fixtures, models, settings and limits from the tested revision, never from the workspace or the working tree.
 Any changed assertion requires a new commit and a fresh `just distill verify` run.
 The [qpdf plan](../../../providers/qpdf/live.json) is a full example.
 
@@ -47,7 +49,7 @@ Each second program passes the same checks as the first one. The receipt names i
 The report lists in `Undeclared` each program that the manifest declares and the inventory does not name.
 The provider does not find it on its `PATH`, but could find it beside another program.
 
-A provider that needs a key, the network or a system file other than `/etc/passwd` has no live proof yet.
+A provider that needs a key, the network or a system file other than `/etc/passwd` and those settings has no live proof yet.
 Report that as a blocker.
 
 ## Folder of an assertion

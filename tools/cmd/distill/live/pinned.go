@@ -18,8 +18,8 @@ var revisionForm = regexp.MustCompile("^([0-9a-f]{40}|[0-9a-f]{64})$")
 // An author cannot change an assertion after the review without a new revision.
 func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 	file := "providers/" + tool + "/live.json"
-	if len(p.Cases) != 0 || len(p.Fixtures) != 0 || len(p.Models) != 0 || p.Limits != (Limits{}) {
-		return fmt.Errorf("live.json: keep the cases, fixtures, models and limits in %s of the tested revision", file)
+	if len(p.Cases) != 0 || len(p.Fixtures) != 0 || len(p.Models) != 0 || len(p.Settings) != 0 || p.Limits != (Limits{}) {
+		return fmt.Errorf("live.json: keep the cases, fixtures, models, settings and limits in %s of the tested revision", file)
 	}
 	if !records.IsID(tool) || !revisionForm.MatchString(p.Build.Revision) {
 		return fmt.Errorf("live.json: name the tested revision in Build")
@@ -32,7 +32,7 @@ func PinnedPlan(ctx context.Context, repo, tool string, p *Plan) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", file, err)
 	}
-	p.Fixtures, p.Models, p.Limits, p.Cases = pinned.Fixtures, pinned.Models, pinned.Limits, pinned.Cases
+	p.Fixtures, p.Models, p.Limits, p.Settings, p.Cases = pinned.Fixtures, pinned.Models, pinned.Limits, pinned.Settings, pinned.Cases
 	return nil
 }
 
@@ -40,6 +40,7 @@ type pinnedPlan struct {
 	Fixtures map[string][]byte
 	Models   map[string]string
 	Limits   Limits
+	Settings []string
 	Cases    []Case
 }
 

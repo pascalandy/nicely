@@ -76,7 +76,7 @@ func versionIn(text, executable string) string {
 
 // checkVersion requires that the trusted program prints the version of the approved inventory.
 // The probe runs in the sandbox of the provider. A program can be a script, so its PATH holds the system programs.
-func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage, program string) error {
+func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage, program string, settings ...string) error {
 	manifest, err := os.ReadFile(filepath.Join(stage, "providers", b.Tool, "manifest.toml"))
 	if err != nil {
 		return err
@@ -86,7 +86,7 @@ func checkVersion(ctx context.Context, w *workspace.Workspace, b Binding, stage,
 		return err
 	}
 	var stdout, stderr bytes.Buffer
-	args, err := confinement(w, program)
+	args, err := confinement(w, slices.Concat(settings, []string{program})...)
 	if err != nil {
 		return err
 	}

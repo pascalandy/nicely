@@ -56,7 +56,9 @@ func TestModels(t *testing.T) {
 	p := Plan{Models: map[string]string{"m.bin": sum}, ModelFiles: map[string]string{"m.bin": file}}
 	found, err := modelFiles(p)
 	must(t, err)
-	if found["m.bin"] != file || inputsOf(p)["m.bin"] != sum {
+	inputs, err := inputsOf(p)
+	must(t, err)
+	if found["m.bin"] != file || inputs["m.bin"] != sum {
 		t.Fatalf("lost the model: %v", found)
 	}
 	refuse := func(name string, p Plan) {

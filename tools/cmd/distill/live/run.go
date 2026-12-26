@@ -45,6 +45,10 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err != nil {
 		return report, err
 	}
+	given, err := inputsOf(p)
+	if err != nil {
+		return report, err
+	}
 	timeout, runTimeout, err := p.Limits.effective()
 	if err != nil {
 		return report, err
@@ -89,7 +93,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 		return report, err
 	}
 	for _, one := range list {
-		if err := checkVersion(ctx, w, Binding{Tool: b.Tool, Executable: one.name, Version: one.version}, stage, one.path); err != nil {
+		if err := checkVersion(ctx, w, Binding{Tool: b.Tool, Executable: one.name, Version: one.version}, stage, one.path, p.Settings...); err != nil {
 			return report, fmt.Errorf("%s: %w", one.name, err)
 		}
 	}
@@ -150,7 +154,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 			hashes[filepath.Join(store, name)] = digest
 		}
 	}
-	visible := []string{filepath.Dir(build.Executable), programs}
+	visible := append([]string{filepath.Dir(build.Executable), programs}, p.Settings...)
 	if build.Core != "" {
 		visible = append(visible, filepath.Dir(build.Core))
 	}
@@ -185,7 +189,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if err := unchanged(list); err != nil {
 		return report, err
 	}
-	if err := modelsUnchanged(p, models); err != nil {
+	if err := errors.Join(modelsUnchanged(p, models), inputsUnchanged(p, given)); err != nil {
 		return report, err
 	}
 	if revision, err := sourceRevision(ctx, b.Repository); err != nil || revision != build.Revision {
@@ -194,7 +198,7 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	if runErr != nil || eventErr != nil {
 		return report, fmt.Errorf("uncached live tests failed or required tests did not execute: %w", errors.Join(runErr, eventErr))
 	}
-	report = compare(b, p, build, inputsOf(p), list[0].hash, observed)
+	report = compare(b, p, build, given, list[0].hash, observed)
 	report.identify(list, unnamed)
 	if len(report.Missing) != 0 {
 		resultErr = errors.Join(resultErr, fmt.Errorf("missing or failed assertions: %s", strings.Join(report.Missing, ", ")))
