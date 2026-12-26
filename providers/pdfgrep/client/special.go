@@ -2,115 +2,67 @@ package client
 
 import (
 	"io/fs"
+	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
+	"unicode/utf8"
 )
 
-// special finds a pipe, a socket, or a device that pdfgrep would open in a folder. A pipe would block the search, and
+// special finds a pipe, a socket, or a device that pdfgrep could open in a folder. A pipe would block the search, and
 // opening it can stop the program that writes to it. pdfgrep follows no link inside the folder.
-func (r Request) special(root string) (string, error) {
-	globs := r.Include
-	if len(globs) == 0 {
-		globs = []string{"*.[pP][dD][fF]"}
+func (r Request) special(folder string) string {
+	// pdfgrep cannot read a folder that does not open here either.
+	entries, _ := os.ReadDir(folder)
+	for _, entry := range entries {
+		// filepath.Join would drop a link before "..", and look in another folder than pdfgrep.
+		path := strings.TrimSuffix(folder, "/") + "/" + entry.Name()
+		// The type of a directory entry is wrong for a file that is mounted on another one.
+		info, err := entry.Info()
+		if err != nil {
+			continue
+		}
+		switch kind := info.Mode().Type(); {
+		case kind.IsDir():
+			if found := r.special(path); found != "" {
+				return found
+			}
+		case kind.IsRegular(), kind == fs.ModeSymlink:
+		case !r.skips(entry.Name()):
+			return path
+		}
 	}
-	found := ""
-	// The slash makes WalkDir follow a root that is a link, as pdfgrep does.
-	err := filepath.WalkDir(root+"/", func(path string, entry fs.DirEntry, err error) error {
-		if err != nil || entry.IsDir() || entry.Type().IsRegular() || entry.Type() == fs.ModeSymlink {
-			return nil
-		}
-		opened := false
-		for _, glob := range globs {
-			fits, sure := match(glob, entry.Name())
-			opened = opened || fits || !sure
-		}
-		for _, glob := range r.Exclude {
-			fits, sure := match(glob, entry.Name())
-			opened = opened && (!fits || !sure)
-		}
-		if !opened {
-			return nil
-		}
-		found = path
-		return filepath.SkipAll
-	})
-	return found, err
+	return ""
 }
 
-// match reads a glob as fnmatch does with FNM_PERIOD in a UTF-8 locale. It is not sure about the rare forms.
-func match(glob, name string) (fits, sure bool) {
-	if strings.HasPrefix(name, ".") && !strings.HasPrefix(strings.TrimPrefix(glob, `\`), ".") {
-		return false, true
+// skips reports a name that pdfgrep surely leaves out. A glob with a bracket or a backslash is never sure.
+func (r Request) skips(name string) bool {
+	if !utf8.ValidString(name) {
+		return false
 	}
-	var expr strings.Builder
-	for i := 0; i < len(glob); i++ {
-		switch glob[i] {
-		case '*':
-			expr.WriteString(".*")
-		case '?':
-			expr.WriteString(".")
-		case '[':
-			set, length := bracket(glob[i:])
-			if length == 0 {
-				return false, false
-			}
-			expr.WriteString(set)
-			i += length - 1
-		case '\\':
-			i++
-			if i == len(glob) {
-				return false, false
-			}
-			fallthrough
-		default:
-			expr.WriteString(literal(glob[i]))
+	for _, glob := range r.Exclude {
+		if fits, sure := match(glob, name); fits && sure {
+			return true
 		}
 	}
-	compiled, err := regexp.Compile("(?s)^(?:" + expr.String() + ")$")
-	if err != nil {
+	if len(r.Include) == 0 {
+		return strings.HasPrefix(name, ".") || !strings.EqualFold(filepath.Ext(name), ".pdf")
+	}
+	for _, glob := range r.Include {
+		if fits, sure := match(glob, name); fits || !sure {
+			return false
+		}
+	}
+	return true
+}
+
+// match reads "*" and "?" as pdfgrep does. Only a dot in the glob takes a dot at the start of a name.
+func match(glob, name string) (fits, sure bool) {
+	if strings.ContainsAny(glob, `[\`) || !utf8.ValidString(glob) {
 		return false, false
 	}
-	return compiled.MatchString(name), true
-}
-
-func literal(char byte) string { return regexp.QuoteMeta(string([]byte{char})) }
-
-// classes gives the letters of each class beyond ASCII too.
-var classes = map[string]string{
-	"[:alpha:]": `\pL`, "[:digit:]": `0-9`, "[:alnum:]": `\pL0-9`, "[:upper:]": `\p{Lu}`, "[:lower:]": `\p{Ll}`,
-	"[:xdigit:]": `0-9A-Fa-f`,
-}
-
-// bracket gives the set at the start of a glob, and its length. The length is 0 for a form that it does not read.
-func bracket(glob string) (string, int) {
-	set, i := "[", 1
-	if i < len(glob) && (glob[i] == '!' || glob[i] == '^') {
-		set, i = "[^", 2
+	if strings.HasPrefix(name, ".") && !strings.HasPrefix(glob, ".") {
+		return false, true
 	}
-	for first := i; i < len(glob); i++ {
-		switch {
-		case glob[i] == ']' && i > first:
-			return set + "]", i + 1
-		case glob[i] == '[' && i+1 < len(glob) && strings.IndexByte(":.=", glob[i+1]) >= 0:
-			name, _, closed := strings.Cut(glob[i:], ":]")
-			class, known := classes[name+":]"]
-			if !closed || !known {
-				return "", 0
-			}
-			set += class
-			i += len(name) + 1
-		case glob[i] == '\\':
-			i++
-			if i == len(glob) {
-				return "", 0
-			}
-			set += literal(glob[i])
-		case glob[i] == '-':
-			set += "-"
-		default:
-			set += literal(glob[i])
-		}
-	}
-	return "", 0
+	fits, err := filepath.Match(glob, name)
+	return fits, err == nil
 }
