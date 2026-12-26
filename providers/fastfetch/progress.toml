@@ -89,7 +89,7 @@ source = "fastfetch"
 flags = ["--list-features"]
 class = "command"
 wave = 1
-command = "fastfetch features"
+command = "fastfetch features list"
 status = "implemented"
 owner = "claude-opus-5-6"
 
