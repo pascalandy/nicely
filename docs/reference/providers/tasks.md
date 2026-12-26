@@ -8,5 +8,5 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
-| `taskwarrior` | external | `task` | `git` | none | Add, change, list, count, import, and synchronize the tasks of a local Taskwarrior list | Distilled; verified with `just distill verify` |
 | `khal` | external | `khal` | none | none | Find, preview, create, and import local calendar events | Distilled; verified with `just distill verify` |
+| `taskwarrior` | external | `task` | `git` | none | Add, change, list, count, import, and synchronize the tasks of a local Taskwarrior list | Distilled; verified with `just distill verify` |
