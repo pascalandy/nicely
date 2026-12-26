@@ -175,8 +175,16 @@ func environment(dir string) map[string]string {
 // Accept only the history listing and a completed export, with no warnings.
 func cleanExport(stdout, stderr []byte, edited bool) bool {
 	notice := "notice: no XMP sidecar file nor library path provided, using default settings for export"
-	if msg := strings.TrimSpace(string(stderr)); msg != "" && (edited || msg != notice) {
-		return false
+	for _, line := range strings.Split(strings.TrimSpace(string(stderr)), "\n") {
+		switch line {
+		case "", "Fontconfig error: Cannot load default config file: File not found", "hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.":
+		case notice:
+			if edited {
+				return false
+			}
+		default:
+			return false
+		}
 	}
 	lines := strings.Split(strings.TrimSpace(string(stdout)), "\n")
 	if len(lines) < 2 || !strings.Contains(lines[len(lines)-1], "[export_job] exported to ") {
