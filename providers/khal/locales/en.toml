@@ -109,7 +109,7 @@ other = "Import all events, one file per UID"
 
 ["khal.arg.root"]
 description = "Parent directory for calendar discovery"
-other = "Folder whose visible subdirectories are calendars with UID-safe names"
+other = "Folder whose visible subdirectories are calendars"
 
 ["khal.error.folder"]
 description = "Khal folder error"
@@ -213,4 +213,4 @@ other = "Time zone: UTC"
 
 ["khal.skipped"]
 description = "Calendar file omitted from the index"
-other = "Incomplete calendar. Khal skipped {{.Path}}."
+other = "Incomplete result. Skipped {{.Path}}."

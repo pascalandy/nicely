@@ -174,8 +174,7 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp string, 
 		return r, problem
 	}
 	if end.Exit != 0 {
-		// See sources/calendar-runs.txt for Khal's failed import diagnostic.
-		if bytes.Contains(end.Stderr, []byte("error occurred when trying to import")) || bytes.Contains(end.Stderr, []byte("Error when trying to import")) {
+		if inputFailure(end.Stderr) {
 			return r, invalid(call, "damaged")
 		}
 		o := end.Failed()

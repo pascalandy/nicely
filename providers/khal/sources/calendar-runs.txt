@@ -140,3 +140,17 @@ invalid-end-dry USAGE_INVALID
 invalid-reverse-dry USAGE_INVALID
 duplicate-dry KHAL_DUPLICATE_UID
 preflight CONFIRMATION_REQUIRED
+
+Khal 0.14.1, isolated inputs, final diagnostics
+khal -c cfg printics duration.ics
+exit 1, icalendar.error.BrokenCalendarProperty on DURATION:NOTADURATION
+khal -c cfg import --batch -a local duration.ics
+exit 1, icalendar.error.BrokenCalendarProperty on DURATION:NOTADURATION
+khal -c cfg printics rule.ics
+exit 0, one event despite RRULE:FREQ=NEVER;COUNT=abc
+khal -c cfg import --batch -a local rule.ics
+exit 1, dateutil/rrule.py raised ValueError: invalid 'FREQ': NEVER
+ncly khal import batch duration.ics --json and ncly khal import batch rule.ics --json
+USAGE_INVALID (exit 2) with and without --dry-run
+khal -c names printcalendars
+exit 0 with quoted section names including My Calendar and Congés

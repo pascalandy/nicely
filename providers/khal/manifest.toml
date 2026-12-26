@@ -138,9 +138,11 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "text"]
+required = ["count", "text", "complete", "skipped"]
 
 [commands.result.schema.properties]
+complete = { type = "boolean" }
+skipped = { type = "array", items = { type = "string" } }
 count = { type = "integer" }
 text = { type = "string" }
 

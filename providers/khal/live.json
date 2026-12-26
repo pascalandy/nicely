@@ -18,7 +18,10 @@
     "empty.ics": "",
     "junk.ics": "anVuawo=",
     "batch/": "",
-    "occupied/weekly.ics": "a2VlcA=="
+    "occupied/weekly.ics": "a2VlcA==",
+    "calendars/My Calendar/": "",
+    "duration.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVVJBVElPTjpOT1RBRFVSQVRJT04NClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "rule.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpSUlVMRTpGUkVRPU5FVkVSO0NPVU5UPWFiYw0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K"
   },
   "Cases": [
     {
@@ -100,7 +103,8 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 2
+              "count": 3,
+              "complete": true
             }
           }
         },
@@ -567,6 +571,64 @@
                 "Same": true
               }
             }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-duration",
+          "Args": [
+            "import",
+            "batch",
+            "duration.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-duration-dry",
+          "Args": [
+            "import",
+            "batch",
+            "duration.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-rule",
+          "Args": [
+            "import",
+            "batch",
+            "rule.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-rule-dry",
+          "Args": [
+            "import",
+            "batch",
+            "rule.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         }
       ]

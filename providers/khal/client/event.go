@@ -104,3 +104,26 @@ func readCalendar(path string) ([]byte, error) {
 	data, err := os.ReadFile(path)
 	return bytes.TrimPrefix(data, []byte("\ufeff")), err
 }
+
+// Khal 0.14.1 can report a normal input diagnostic or propagate the
+// calendar decoder's exception. printics alone does not expand RRULE.
+// See sources/calendar-runs.txt. An unrelated program failure stays RUNTIME.
+func inputFailure(stderr []byte) bool {
+	text := strings.TrimSpace(string(stderr))
+	if strings.Contains(text, "error occurred when trying to import") || strings.Contains(text, "Error when trying to import") {
+		return true
+	}
+	last := text[strings.LastIndexByte(text, '\n')+1:]
+	if strings.HasPrefix(last, "icalendar.error.") {
+		return true
+	}
+	if !strings.Contains(text, "/icalendar/") && !strings.Contains(text, "/dateutil/rrule.py") && !strings.Contains(text, "/khal/icalendar.py") && !strings.Contains(text, "/khal/khalendar/event.py") {
+		return false
+	}
+	kind, _, _ := strings.Cut(last, ":")
+	switch kind {
+	case "ValueError", "KeyError", "TypeError", "OverflowError", "IndexError", "AttributeError", "UnicodeDecodeError":
+		return true
+	}
+	return false
+}

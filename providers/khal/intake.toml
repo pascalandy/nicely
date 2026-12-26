@@ -50,3 +50,11 @@ result = "Exit 0, one JSON array per day, including an empty array."
 [[experiments]]
 command = "khal -c cfg search --json all xyz"
 result = "Exit 0, no output for no matches. Long results wrap at terminal width."
+
+[[experiments]]
+command = "khal -c cfg printics rule.ics and khal -c cfg import --batch -a local rule.ics"
+result = "Preview succeeded but import expanded the invalid recurrence and raised ValueError in dateutil. A broken duration raised an icalendar exception in both commands. See sources/calendar-runs.txt."
+
+[[experiments]]
+command = "khal -c names printcalendars"
+result = "Quoted calendar sections preserve names containing accents and spaces. The provider reports names containing line breaks separately."
