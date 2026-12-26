@@ -7,8 +7,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
-
-	"github.com/pascalandy/nicely/sdk/platform"
+	"syscall"
 )
 
 // key names one entry of one folder, whatever the spelling of its path.
@@ -37,7 +36,7 @@ func parse(listing []byte, inputs []Change, mode Mode) ([]Change, error) {
 		}
 		found := -1
 		for i := next; i < len(inputs); i++ {
-			if strings.HasPrefix(line, platform.FileArg(inputs[i].From)+arrow) {
+			if strings.HasPrefix(line, toolPath(inputs[i].From)+arrow) {
 				if found >= 0 {
 					return nil, usage("arrow", "the arrow in a file name makes the plan ambiguous: "+inputs[i].From)
 				}
@@ -52,21 +51,14 @@ func parse(listing []byte, inputs []Change, mode Mode) ([]Change, error) {
 			return nil, &RuntimeError{Detail: "unexpected line of perl-rename: " + line}
 		}
 		change := inputs[found]
-		shown := platform.FileArg(change.From)
-		target := strings.TrimPrefix(line, shown+arrow)
-		change.To = target
-		if shown != change.From {
-			change.To = strings.TrimPrefix(target, "./")
-		}
+		target := strings.TrimPrefix(line, toolPath(change.From)+arrow)
+		change.To = callerPath(target, change.From)
 		if backup != "" {
 			name, ok := strings.CutPrefix(backup, target+" -> ")
 			if !ok {
 				return nil, &RuntimeError{Detail: "unexpected backup of perl-rename: " + backup}
 			}
-			change.Backup, backup = name, ""
-			if shown != change.From {
-				change.Backup = strings.TrimPrefix(name, "./")
-			}
+			change.Backup, backup = callerPath(name, change.From), ""
 		}
 		changes, next = append(changes, change), found+1
 	}
@@ -77,13 +69,14 @@ func parse(listing []byte, inputs []Change, mode Mode) ([]Change, error) {
 }
 
 // checkTargets refuses each new name that the tool would accept in silence.
-func (p *Plan) checkTargets() error {
+func (p *Plan) checkTargets(inputs []Change) error {
 	sources, taken := map[key]bool{}, map[key]bool{}
-	for _, c := range p.Changes {
+	for _, c := range inputs {
 		sources[c.key(c.From)] = true
 	}
 	for i := range p.Changes {
 		c := &p.Changes[i]
+		c.index = i
 		prefix, _ := filepath.Split(c.From)
 		name, inside := strings.CutPrefix(c.To, prefix)
 		if !inside || !plain(name) || strings.Contains(name, "/") || name == "" || name == "." || name == ".." || len(name) > 255 {
@@ -132,9 +125,9 @@ func (p *Plan) checkBackup(c Change, taken map[key]bool) error {
 		return usage("input", "both names are links to one file: "+c.To)
 	}
 	end, ok := strings.CutPrefix(c.Backup, c.To)
-	if suffix := p.request.Suffix; !ok || suffix != "" && end != suffix || suffix == "" && !numbered.MatchString(end) {
+	if r := p.request; !ok || r.HasSuffix && end != r.Suffix || !r.HasSuffix && !numbered.MatchString(end) {
 		// The tool takes a file such as a.~x~ for a numbered backup, and would replace it.
-		return &CodeError{Code: CodeTargetExists, Text: "backup_exists", Path: c.Backup}
+		return &CodeError{Code: CodeBackupExists, Text: "backup_exists", Path: c.Backup}
 	}
 	if len(filepath.Base(c.Backup)) > 255 {
 		return &CodeError{Code: CodeInvalidName, Text: "invalid_name", Path: c.To, Detail: c.Backup}
@@ -145,9 +138,21 @@ func (p *Plan) checkBackup(c Change, taken map[key]bool) error {
 	}
 	taken[k] = true
 	if _, err := os.Lstat(c.Backup); err == nil {
-		return &CodeError{Code: CodeTargetExists, Text: "backup_exists", Path: c.Backup}
+		return &CodeError{Code: CodeBackupExists, Text: "backup_exists", Path: c.Backup}
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return fileError(c.Backup, err)
+	}
+	return nil
+}
+
+// Writable refuses a folder that takes no new name. A dry run finds it too.
+func (p Plan) Writable() error {
+	const write, search = 2, 1
+	for _, c := range p.Changes {
+		folder := p.folders[c.folder].prefix + "."
+		if err := syscall.Access(folder, write|search); err != nil {
+			return fileError(folder, err)
+		}
 	}
 	return nil
 }

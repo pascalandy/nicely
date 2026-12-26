@@ -40,7 +40,7 @@ if [ -z "$plan" ]; then
   esac
 fi
 for f; do
-  new=$(printf '%s' "$f" | sed "$FAKE_SED")
+  new=${f%/*}/$(printf '%s' "${f##*/}" | sed "$FAKE_SED")
   [ "$new" != "$f" ] || continue
   if [ -n "$backup" ] && [ -e "$new" ]; then
     n=1

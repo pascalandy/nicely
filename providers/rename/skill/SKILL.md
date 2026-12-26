@@ -29,7 +29,7 @@ Run `preview` or `--dry-run` before you write.
 ## Limits
 
 - Only regular files. Folders and symbolic links are refused
-- The call refuses two files that get one name, and a new name that another file of the call still has. Use two calls to swap names
+- The call refuses two files that get one name, and a new name that another file of the call has, changed or not. Use two calls to swap names
 - The folder must be writable, and its file system must support hard links. FAT and exFAT do not
-- A copy keeps the permission bits of its original, and not its dates or extended attributes
+- A copy keeps the permission bits of its original that the umask allows, and not its dates or extended attributes
 - After `RENAME_OUTPUT_CONFLICT`, some files can have both names. No content is lost

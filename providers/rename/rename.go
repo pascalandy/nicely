@@ -59,12 +59,13 @@ func request(call provider.Call, mode client.Mode) client.Request {
 	on := func(flag string) bool { return call.Flags[flag] == "true" }
 	find, hasFind := call.Flags["find"]
 	replace, hasReplace := call.Flags["replace"]
+	suffix, hasSuffix := call.Flags["backup-suffix"]
 	return client.Request{
 		Rule: client.Rule{
 			Find: find, HasFind: hasFind, Replace: replace, HasReplace: hasReplace,
 			Regex: on("regex"), All: on("all"), IgnoreCase: on("ignore-case"), Case: call.Flags["case"],
 		},
-		Files: call.Args, Mode: mode, Suffix: call.Flags["backup-suffix"], Force: on("force"),
+		Files: call.Args, Mode: mode, Suffix: suffix, HasSuffix: hasSuffix, Force: on("force"),
 	}
 }
 
@@ -105,11 +106,11 @@ func writer(mode client.Mode, text string) provider.Handler {
 		c, r := client.Client{Manifest: manifest}, request(call, mode)
 		dryRun := call.Flags["dry-run"] == "true"
 		last := text
-		if suffix, set := call.Flags["backup-suffix"]; set && suffix == "" {
-			return mapError(call, &client.UsageError{Hint: "suffix", Detail: "--backup-suffix is empty"})
-		}
 		p, err := c.Plan(ctx, call, r)
 		if err != nil {
+			return mapError(call, err)
+		}
+		if err := p.Writable(); err != nil {
 			return mapError(call, err)
 		}
 		err = p.Consent()
@@ -130,7 +131,7 @@ func writer(mode client.Mode, text string) provider.Handler {
 		}
 		data := answer(call, p)
 		if mode == client.Replace {
-			data["backups"], data["numbered"] = p.Occupied, r.Suffix == ""
+			data["backups"], data["numbered"] = p.Occupied, !r.HasSuffix
 		}
 		if dryRun {
 			data["dry_run"], data["overwrite"] = true, p.Occupied > 0

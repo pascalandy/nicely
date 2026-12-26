@@ -31,6 +31,11 @@ code = "RENAME_TARGET_EXISTS"
 exit = 2
 
 [[errors]]
+code = "RENAME_BACKUP_EXISTS"
+exit = 2
+commands = ["rename replace"]
+
+[[errors]]
 code = "RENAME_OUTPUT_CONFLICT"
 exit = 1
 commands = ["rename apply", "rename copy", "rename link", "rename replace"]

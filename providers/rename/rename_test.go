@@ -3,6 +3,7 @@ package rename
 import (
 	"bytes"
 	"os"
+	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -74,6 +75,48 @@ func commands(t *testing.T) {
 		f["backup-suffix"] = ".bak"
 		wants(t, done(t, "replace", f, "a.jpeg"), map[string]any{"backups": 1, "numbered": false})
 		holds(t, map[string]string{"a.jpg": "A", "a.jpg.bak": "old"})
+	})
+	// A numbered backup can be a file of the same call.
+	t.Run("backups in one call", func(t *testing.T) {
+		start := map[string]string{"aa": "NEW-AA", "ca.~1~": "NEW-CA1", "ba": "OLD-BA", "ba.~1~": "PRECIOUS"}
+		want := map[string]string{"ba": "NEW-AA", "ba.~1~": "NEW-CA1", "ba.~1~.~1~": "PRECIOUS", "ba.~2~": "OLD-BA"}
+		names(t, "s/^[ac]/b/")
+		for _, files := range [][]string{{"ca.~1~", "aa"}, {"aa", "ca.~1~"}} {
+			inFolder(t, start)
+			wants(t, done(t, "replace", flags{"regex": "true", "find": "^[ac]", "replace": "b", "force": "true"}, files...), map[string]any{"backups": 2})
+			holds(t, want)
+		}
+		names(t, "s/x/y/")
+		for _, files := range [][]string{{"yx.~1~", "xx"}, {"xx", "yx.~1~"}} {
+			inFolder(t, map[string]string{"xx": "new", "yx": "old", "yx.~1~": "PRECIOUS"})
+			done(t, "replace", flags{"find": "x", "replace": "y", "force": "true"}, files...)
+			holds(t, map[string]string{"yx": "new", "yx.~2~": "old", "yy.~1~": "PRECIOUS"})
+		}
+		names(t, `s/\.~1~$//`)
+		inFolder(t, map[string]string{"y": "old", "y.~1~": "older"})
+		done(t, "replace", flags{"find": ".~1~", "replace": "", "force": "true"}, "y.~1~")
+		holds(t, map[string]string{"y": "older", "y.~2~": "old"})
+	})
+	t.Run("backup in a name", func(t *testing.T) {
+		names(t, `s/\.jpeg$/.jpg/`)
+		inFolder(t, map[string]string{"backup: a.jpeg": "A", "backup: a.jpg": "old", "mkdir: b.jpeg": "B"})
+		wants(t, done(t, "replace", jpg("force"), "backup: a.jpeg", "mkdir: b.jpeg"), map[string]any{"changed": 2, "backups": 1})
+		holds(t, map[string]string{"backup: a.jpg": "A", "backup: a.jpg.~1~": "old", "mkdir: b.jpg": "B"})
+	})
+	t.Run("umask", func(t *testing.T) {
+		inFolder(t, two)
+		if err := os.Chmod("a.jpeg", 0o755); err != nil {
+			t.Fatal(err)
+		}
+		for mask, mode := range map[int]os.FileMode{0o077: 0o700, 0o022: 0o755} {
+			before := syscall.Umask(mask)
+			done(t, "copy", jpg(), "a.jpeg")
+			syscall.Umask(before)
+			if info, err := os.Stat("a.jpg"); err != nil || info.Mode().Perm() != mode {
+				t.Errorf("umask %o gives %v %v", mask, info, err)
+			}
+			_ = os.Remove("a.jpg")
+		}
 	})
 	t.Run("folders", func(t *testing.T) {
 		dir := inFolder(t, map[string]string{"x y/a.jpeg": "1", "z/a.jpeg": "2"})

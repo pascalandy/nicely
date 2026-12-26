@@ -54,18 +54,21 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"taken by a broken link", "copy", "", jpg(), []string{"d.jpeg"}, client.CodeTargetExists},
 		{"taken for a link", "link", "", jpg(), []string{"c.jpeg"}, client.CodeTargetExists},
 		{"taken by an input", "apply", "s/^a/b/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
+		{"taken by an unchanged input", "replace", "s/^a/b/", jpg("force"), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
 		{"chain", "apply", "s/^b/c/;t;s/^a/b/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
 		{"collision", "apply", "s/^[ab]/z/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeNameCollision},
 		{"another folder", "apply", "s/^/new\\//", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
 		{"dots", "apply", "s/.*/../", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
+		{"one dot", "apply", "s/.*/./", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
 		{"empty name", "apply", "s/.*//", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
 		{"long name", "apply", "s/a/" + strings.Repeat("n", 256) + "/", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
 		{"replace without consent", "replace", "", jpg(), []string{"a.jpeg", "c.jpeg"}, contract.ConfirmationRequired},
 		{"replace a folder", "replace", "", jpg("force"), []string{"e.jpeg"}, client.CodeTargetExists},
 		{"replace its own link", "replace", "s/^a.jpeg/twin.jpg/", jpg("force"), []string{"a.jpeg"}, contract.UsageInvalid},
-		{"backup taken", "replace", "", with(jpg("force"), "backup-suffix", ".bak"), []string{"c.jpeg"}, client.CodeTargetExists},
+		{"backup taken", "replace", "", with(jpg("force"), "backup-suffix", ".bak"), []string{"c.jpeg"}, client.CodeBackupExists},
 		{"backup collides", "replace", "s/^b.jpeg/c.jpg.o/;s/^c.jpeg/c.jpg/", with(jpg("force"), "backup-suffix", ".o"), []string{"b.jpeg", "c.jpeg"}, client.CodeNameCollision},
 		{"empty suffix", "replace", "", with(jpg("force"), "backup-suffix", ""), []string{"c.jpeg"}, contract.UsageInvalid},
+		{"suffix with a control character", "replace", "", with(jpg("force"), "backup-suffix", ".b\n"), []string{"c.jpeg"}, contract.UsageInvalid},
 		{"suffix with a folder", "replace", "", with(jpg("force"), "backup-suffix", "/x"), []string{"c.jpeg"}, contract.UsageInvalid},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -92,7 +95,9 @@ func TestPermissionDenied(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.Chmod("d", 0o700) })
-	refuses(t, newCall(t, "apply", jpg(), "d/a.jpeg"), client.CodePermissionDenied, contract.ExitUsage)
+	want := contract.Verdict{Lead: client.CodePermissionDenied, Exit: contract.ExitUsage}
+	providertest.Refuses(t, Provider, newCall(t, "apply", jpg(), "d/a.jpeg"), want, "d")
+	wants(t, done(t, "preview", jpg(), "d/a.jpeg"), map[string]any{"changed": 1})
 }
 
 func TestMissingProgram(t *testing.T) {
@@ -102,6 +107,9 @@ func TestMissingProgram(t *testing.T) {
 		providertest.Refuses(t, Provider, newCall(t, verb, jpg(), "a.jpeg"), contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
 	}
 	refuses(t, newCall(t, "preview", jpg(), "a.jpeg"), contract.PrereqMissing, contract.ExitHuman)
+	f := jpg("force")
+	f["backup-suffix"] = ""
+	refuses(t, newCall(t, "replace", f, "a.jpeg"), contract.PrereqMissing, contract.ExitHuman)
 }
 
 func TestPatternMessages(t *testing.T) {

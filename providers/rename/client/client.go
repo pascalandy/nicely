@@ -32,13 +32,14 @@ const (
 // Client runs perl-rename.
 type Client struct{ Manifest []byte }
 
-// Request is one call. Suffix chooses the backup name of Replace, and an empty one gives numbered backups.
+// Request is one call. Suffix ends the backup names of Replace, and backups are numbered without HasSuffix.
 type Request struct {
 	Rule   Rule
 	Files  []string
 	Mode   Mode
 	Suffix string
-	Force  bool
+	// HasSuffix tells an empty Suffix from an absent one.
+	HasSuffix, Force bool
 }
 
 // Change is one file whose name changes. Backup is the name that keeps the replaced file.
@@ -46,7 +47,7 @@ type Change struct {
 	From, To, Backup string
 	Occupied         bool
 	source, old      fs.FileInfo
-	folder           int
+	folder, index    int
 }
 
 // Plan is what a run does.
@@ -99,7 +100,7 @@ func (r Request) arguments(expression string, files []string, plan bool) []strin
 		args = append(args, "-l")
 	case Replace:
 		args = append(args, "-b", "-f")
-		if r.Suffix == "" {
+		if !r.HasSuffix {
 			args = append(args, "-V", "numbered")
 		} else {
 			args = append(args, "--suffix="+r.Suffix)
@@ -107,9 +108,25 @@ func (r Request) arguments(expression string, files []string, plan bool) []strin
 	}
 	args = append(args, "--", expression)
 	for _, file := range files {
-		args = append(args, platform.FileArg(file))
+		args = append(args, toolPath(file))
 	}
 	return args
+}
+
+// toolPath starts each path with a slash or a dot, so no name looks like an option or like another line of the tool.
+func toolPath(path string) string {
+	if strings.HasPrefix(path, "/") {
+		return path
+	}
+	return "./" + path
+}
+
+// callerPath gives a path that the tool prints the form that the caller chose for from.
+func callerPath(path, from string) string {
+	if strings.HasPrefix(from, "/") {
+		return path
+	}
+	return strings.TrimPrefix(path, "./")
 }
 
 // Plan checks the call and asks the tool for the new names. It changes nothing.
@@ -122,7 +139,7 @@ func (c Client) Plan(ctx context.Context, call provider.Call, r Request) (Plan, 
 	if p.expression, err = r.Rule.expression(); err != nil {
 		return p, err
 	}
-	if r.Suffix != "" && (!plain(r.Suffix) || strings.Contains(r.Suffix, "/")) {
+	if r.HasSuffix && (r.Suffix == "" || !plain(r.Suffix) || strings.Contains(r.Suffix, "/")) {
 		return p, usage("suffix", "invalid --backup-suffix value")
 	}
 	inputs, err := p.inputs()
@@ -142,7 +159,7 @@ func (c Client) Plan(ctx context.Context, call provider.Call, r Request) (Plan, 
 		return p, err
 	}
 	p.Unchanged = len(inputs) - len(p.Changes)
-	return p, p.checkTargets()
+	return p, p.checkTargets(inputs)
 }
 
 // inputs checks each file before the tool sees it.

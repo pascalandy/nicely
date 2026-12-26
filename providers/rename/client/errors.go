@@ -18,6 +18,7 @@ const (
 	CodeInvalidName      contract.Code = "RENAME_INVALID_NAME"
 	CodeNameCollision    contract.Code = "RENAME_NAME_COLLISION"
 	CodeTargetExists     contract.Code = "RENAME_TARGET_EXISTS"
+	CodeBackupExists     contract.Code = "RENAME_BACKUP_EXISTS"
 	CodeOutputConflict   contract.Code = "RENAME_OUTPUT_CONFLICT"
 )
 

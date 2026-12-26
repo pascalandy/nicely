@@ -47,14 +47,17 @@ func (c Client) Apply(ctx context.Context, call provider.Call, p Plan) error {
 }
 
 // stage holds one private folder in each folder of the inputs, so that a link stays on one file system.
+// Each change has its own folder in it, so that no change can touch the file of another one.
 type stage struct {
 	plan Plan
 	dirs []string
+	// allowed holds the permission bits that the umask leaves to a new file.
+	allowed fs.FileMode
 }
 
-func (s *stage) path(c Change, name string) string {
-	return s.dirs[c.folder] + "/" + filepath.Base(name)
-}
+func (s *stage) folder(c Change) string { return s.dirs[c.folder] + "/" + strconv.Itoa(c.index) }
+
+func (s *stage) path(c Change, name string) string { return s.folder(c) + "/" + filepath.Base(name) }
 
 func (s *stage) remove() {
 	for _, dir := range s.dirs {
@@ -71,24 +74,44 @@ func (s *stage) fill() error {
 		s.dirs = append(s.dirs, dir)
 	}
 	for _, c := range s.plan.Changes {
-		if err := s.link(c, c.From, c.source); err != nil {
+		if err := s.prepare(c); err != nil {
 			return err
-		}
-		if !c.Occupied {
-			continue
-		}
-		if err := s.link(c, c.To, c.old); err != nil {
-			return err
-		}
-		// The tool counts from the highest backup that it sees. An empty file stands for that one.
-		number, err := strconv.Atoi(strings.Trim(strings.TrimPrefix(c.Backup, c.To), ".~"))
-		if s.plan.request.Suffix == "" && err == nil && number > 1 {
-			if err := os.WriteFile(s.path(c, c.To+".~"+strconv.Itoa(number-1)+"~"), nil, 0o600); err != nil {
-				return fileError(c.To, err)
-			}
 		}
 	}
 	return nil
+}
+
+func (s *stage) prepare(c Change) error {
+	dir := s.folder(c)
+	if err := os.Mkdir(dir, 0o777); err != nil {
+		return fileError(c.From, err)
+	}
+	info, err := os.Lstat(dir)
+	if err != nil {
+		return fileError(c.From, err)
+	}
+	s.allowed = info.Mode().Perm()
+	if err := s.link(c, c.From, c.source); err != nil || !c.Occupied {
+		return err
+	}
+	if err := s.link(c, c.To, c.old); err != nil {
+		return err
+	}
+	// The tool counts from the highest backup that it sees. An empty file stands for that one.
+	number, err := strconv.Atoi(strings.Trim(strings.TrimPrefix(c.Backup, c.To), ".~"))
+	if s.plan.request.HasSuffix || err != nil || number < 2 {
+		return nil
+	}
+	highest := s.path(c, c.To+".~"+strconv.Itoa(number-1)+"~")
+	if highest == s.path(c, c.From) {
+		return nil
+	}
+	// O_EXCL never opens a link of a file of the user.
+	f, err := os.OpenFile(highest, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if err != nil {
+		return fileError(c.To, err)
+	}
+	return f.Close()
 }
 
 func (s *stage) link(c Change, path string, want fs.FileInfo) error {
@@ -124,7 +147,7 @@ func (s *stage) verify(c Change) error {
 		ok = err == nil && info.Mode().IsRegular() && same(from, c.source) && !os.SameFile(info, c.source) && equal(from, to)
 		if ok {
 			// The tool gives a copy the permissions of a new file. A private file must stay private.
-			ok = os.Chmod(to, c.source.Mode().Perm()) == nil
+			ok = os.Chmod(to, c.source.Mode().Perm()&s.allowed) == nil
 		}
 	default:
 		ok = missing(from) && same(to, c.source) && (!c.Occupied || same(s.path(c, c.Backup), c.old))
