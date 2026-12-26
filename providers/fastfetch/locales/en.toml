@@ -152,6 +152,14 @@ other = "Give the report as text instead of facts"
 description = "Summary of --force"
 other = "Replace an existing file"
 
+["fastfetch.text.no_value"]
+description = "Reason of a module that gave an empty result"
+other = "fastfetch found no value"
+
+["fastfetch.text.missing"]
+description = "Names of the modules that a text report leaves out"
+other = "Not detected: {{.Modules}}"
+
 ["fastfetch.text.undetected"]
 description = "Human output for a module that found nothing"
 other = "{{.Module}}: not detected ({{.Reason}})"

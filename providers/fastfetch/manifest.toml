@@ -45,7 +45,7 @@ commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch 
 code = "FASTFETCH_NOTHING_DETECTED"
 exit = 1
 modes = ["run"]
-commands = ["fastfetch show", "fastfetch run"]
+commands = ["fastfetch show", "fastfetch render", "fastfetch watch", "fastfetch run"]
 
 [[errors]]
 code = "FASTFETCH_OUTPUT_CONFLICT"
@@ -119,9 +119,11 @@ flag_groups = [{ flags = ["config", "preset"], max = 1 }]
 
 [commands.result.schema]
 type = "object"
-required = ["lines", "bytes", "image"]
+required = ["lines", "bytes", "image", "undetected", "missing"]
 
 [commands.result.schema.properties]
+undetected = { type = "integer", minimum = 0 }
+missing = { type = "array", items = { type = "object", required = ["module", "detected", "reason"], properties = { module = { type = "string" }, detected = { const = false }, reason = { type = "string" } } } }
 lines = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 image = { type = "boolean" }
@@ -153,9 +155,11 @@ flag_groups = [{ flags = ["config", "preset"], max = 1 }]
 
 [commands.result.schema]
 type = "object"
-required = ["frames", "count", "changed", "interval_ms"]
+required = ["frames", "count", "changed", "interval_ms", "undetected", "missing"]
 
 [commands.result.schema.properties]
+undetected = { type = "integer", minimum = 0 }
+missing = { type = "array", items = { type = "object", required = ["module", "detected", "reason"], properties = { module = { type = "string" }, detected = { const = false }, reason = { type = "string" } } } }
 frames = { type = "array", items = { type = "string" } }
 count = { type = "integer", minimum = 0 }
 changed = { type = "boolean" }

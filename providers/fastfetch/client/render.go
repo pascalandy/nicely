@@ -18,21 +18,26 @@ type Style struct {
 	ShowErrors bool
 }
 
-// Render returns the report of a source as fastfetch prints it.
-func (c Client) Render(ctx context.Context, from Source, style Style) ([]byte, error) {
+// Render returns the report of a source as fastfetch prints it, and the modules that found nothing.
+func (c Client) Render(ctx context.Context, from Source, style Style) ([]byte, []Fact, error) {
 	if err := c.check(ctx); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	s, err := newScratch()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	defer s.remove()
 	what, err := c.quiet(ctx, s, from)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return c.text(ctx, s, what, style)
+	text, err := c.text(ctx, s, what, style)
+	if err != nil {
+		return nil, nil, err
+	}
+	missing, err := c.missing(ctx, from)
+	return text, missing, err
 }
 
 func (c Client) text(ctx context.Context, s scratch, what selected, style Style) ([]byte, error) {

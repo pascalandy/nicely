@@ -130,12 +130,13 @@ func handleRender(ctx context.Context, call provider.Call) contract.Outcome {
 	if err != nil {
 		return mapError(call, err)
 	}
-	text, err := newClient(call).Render(ctx, from, look)
+	text, missing, err := newClient(call).Render(ctx, from, look)
 	if err != nil {
 		return mapError(call, err)
 	}
 	data := drawn(call, text)
 	data["image"] = look.Logo.IsImage()
+	data["missing"], data["undetected"] = absent(call, missing, look.ShowErrors), len(missing)
 	return contract.Outcome{Data: data}
 }
 
@@ -159,14 +160,17 @@ func handleWatch(ctx context.Context, call provider.Call) contract.Outcome {
 	if int64(interval)*int64(count) > client.MaxWatch.Milliseconds() {
 		return mapError(call, client.Usage("too_long", strconv.Itoa(interval*count/1000)))
 	}
-	frames, err := newClient(call).Watch(ctx, from, look, interval, count)
+	frames, missing, err := newClient(call).Watch(ctx, from, look, interval, count)
 	if err != nil {
 		return mapError(call, err)
 	}
 	for _, frame := range frames {
 		provider.PrintLine(call, frame)
 	}
-	return contract.Outcome{Data: fields{"frames": frames, "count": len(frames), "changed": changed(frames), "interval_ms": interval}}
+	return contract.Outcome{Data: fields{
+		"frames": frames, "count": len(frames), "changed": changed(frames), "interval_ms": interval,
+		"missing": absent(call, missing, false), "undetected": len(missing),
+	}}
 }
 
 // changed reports whether two frames differ.

@@ -44,7 +44,7 @@ func TestConfigText(t *testing.T) {
 	}
 	const text = "\uFEFF{ // \"note\"\n \"modules\": [ \"os\", /* , ] */ ], \"a\": \"//,]\\\"/*\", }"
 	config := write(t, filepath.Join(folder, "presets", "examples", "2.jsonc"), text)
-	fake(t, `/bin/cat "$2"`)
+	fake(t, found+`/bin/cat "$2"`)
 	want := map[string]any{"modules": []any{"os"}, "a": "//,]\"/*"}
 	for _, flags := range [][]string{{"config", config}, {"preset", "examples/2"}, {"preset", "examples/2.jsonc"}} {
 		var got map[string]any
@@ -67,7 +67,7 @@ func mustJSON(t *testing.T, value any) string {
 }
 
 func TestRenderCleansText(t *testing.T) {
-	fake(t, `printf '\033[1mOS\033[0m: a\033]0;title\007b\001\tc\n'; [ "$6 $7" = "--pipe true" ] || echo "$*"`)
+	fake(t, found+`printf '\033[1mOS\033[0m: a\033]0;title\007b\001\tc\n'; [ "$6 $7" = "--pipe true" ] || echo "$*"`)
 	got := data(t, call("render", []string{"os"}))
 	if text := got["text"].(string); !strings.HasPrefix(text, "OS: ab\tc\n") || got["image"] != false {
 		t.Fatalf("got %q", text)
@@ -78,7 +78,7 @@ func TestRenderCleansText(t *testing.T) {
 }
 
 func TestWatch(t *testing.T) {
-	fake(t, `case "$*" in *"--logo-type none --structure cpu --dynamic-interval 50 --pipe true") ;; *) exit 3 ;; esac
+	fake(t, found+`case "$*" in *"--logo-type none --structure cpu --dynamic-interval 50 --pipe true") ;; *) exit 3 ;; esac
 printf '\033[?1049h'; n=0
 while :; do n=$((n+1)); printf '\033[H\033[Kn: %s\n\033[J' "$n"; [ $n -gt 50 ] && exec /bin/sleep 20; done
 `)
@@ -115,7 +115,7 @@ func TestLists(t *testing.T) {
 	t.Setenv("DATA", "/data")
 	fake(t, unused)
 	for path, want := range map[string]string{
-		"modules list":  "Battery  fact  Print battery\nBreak  drawing  Print an empty line\nColors  drawing  Colors\nCommand  program  Run scripts\nCPU  fact  Print CPU\nDisplay  fact  Print screens\nMonitor  fact  Same as Display\nOS  fact  Print OS\nWeather  network  Print weather\n",
+		"modules list":  "Battery  fact  Print battery\nBIOS  fact  Print BIOS\nBreak  drawing  Print an empty line\nColors  drawing  Colors\nCommand  program  Run scripts\nCPU  fact  Print CPU\nCustom  fact  Print a text\nDisplay  fact  Print screens\nMonitor  fact  Same as Display\nOS  fact  Print OS\nWeather  network  Print weather\n",
 		"logos list":    "arch, archmerge\narch_small\nz/OS\n",
 		"presets list":  "ci\nexamples/2\nlost\n",
 		"features list": "drm\nLua 5.5\n",
