@@ -99,7 +99,9 @@ func (r Request) prepare() (options, error) {
 	} else if err != nil {
 		return o, invalid("output", "%s", err)
 	}
-	if err := unix.Access(filepath.Dir(r.Output), unix.W_OK|unix.X_OK); err != nil {
+	// Split keeps a symlink followed by "..", as the publication does.
+	folder, _ := filepath.Split(r.Output)
+	if err := unix.Access(folder+".", unix.W_OK|unix.X_OK); err != nil {
 		return o, invalid("output", "the output folder: %s", err)
 	}
 	return o, nil
