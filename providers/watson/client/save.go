@@ -7,12 +7,16 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"syscall"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // save replaces files of the user, unless another program changed one of them since the call read it.
 func save(before, after *snapshot, changed []string) error {
+	// A new file is only for its owner, as Watson makes it. A replaced file keeps its mode.
+	old := syscall.Umask(0o077)
+	defer syscall.Umask(old)
 	if !before.exists {
 		if err := platform.MkdirAll(before.folder, 0o700); err != nil {
 			return fileError(before.folder, CodeFolderNotFound, err)

@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/config"
@@ -67,9 +68,10 @@ func (c Client) apply(ctx context.Context, call provider.Call, w Write, creates 
 	if err != nil {
 		return Changed{}, err
 	}
-	if !before.exists && w.Data != "" {
-		if info, err := os.Stat(filepath.Dir(folder)); err != nil || !info.IsDir() {
-			return Changed{}, &SubjectError{Code: CodeFolderNotFound, Subject: filepath.Dir(folder)}
+	if !before.exists && (w.Data != "" || os.Getenv("WATSON_DIR") != "") {
+		parent := filepath.Dir(strings.TrimRight(folder, "/"))
+		if info, err := os.Stat(parent); err != nil || !info.IsDir() {
+			return Changed{}, &SubjectError{Code: CodeFolderNotFound, Subject: parent}
 		}
 	}
 	s, err := c.session(before, w.Force)

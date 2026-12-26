@@ -138,10 +138,6 @@ func (c Client) Merge(ctx context.Context, call provider.Call, w Write, input st
 			return &UsageError{Field: "input", Detail: err.Error()}
 		}
 		other, good := parseFrames(raw)
-		seen := map[string]bool{}
-		for _, f := range other {
-			good, seen[f.ID] = good && !seen[f.ID], true
-		}
 		if !good {
 			return &SubjectError{Code: CodeInvalidInput, Subject: input}
 		}
