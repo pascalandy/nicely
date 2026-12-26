@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/pdfgrep/client"
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 func TestResults(t *testing.T) {
@@ -132,4 +133,6 @@ func TestSameFile(t *testing.T) {
 	if _, data := run(t, newCall(t, "count", nil, nil, "x", "-a.pdf", "./-a.pdf")); data["count"] != 6 {
 		t.Errorf("got %v", data)
 	}
+	tool(t, `printf './-a.pdf\0003\n'`)
+	refuses(t, newCall(t, "count", nil, nil, "x", "-a.pdf", "./-a.pdf"), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}, ".")
 }

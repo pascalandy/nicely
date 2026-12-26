@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	// runLimit ends a search that waits, such as on a named pipe in a folder.
+	// runLimit ends a search that waits, such as on a slow disk.
 	runLimit = 10 * time.Minute
 	// outputLimit bounds the text of one search.
 	outputLimit = 16 << 20
@@ -46,6 +46,13 @@ func (r Request) checkPaths() error {
 		if info, err := os.Stat(path); err == nil && info.IsDir() {
 			if !r.Recursive {
 				return invalid("folder", "folder", "Path", path)
+			}
+			special, err := r.special(path)
+			if err != nil {
+				return err
+			}
+			if special != "" {
+				return invalid("special", "special", "Path", special)
 			}
 			continue
 		}
@@ -198,16 +205,21 @@ func (c Client) run(ctx context.Context, call provider.Call, r Request) (Result,
 	return res, nil
 }
 
-// complete reports a count for each file that the caller named. "-a.pdf" and "./-a.pdf" are the same file.
+// complete reports a count for each time that the caller named a file. "-a.pdf" and "./-a.pdf" are the same file.
 func (r Request) complete(counts []FileCount) bool {
-	seen := map[string]bool{}
+	seen := map[string]int{}
 	for _, count := range counts {
-		seen[platform.FileArg(count.File)] = true
+		seen[platform.FileArg(count.File)]++
 	}
 	for _, path := range r.Paths {
-		if info, err := os.Stat(path); err == nil && !info.IsDir() && !seen[platform.FileArg(path)] {
+		if info, err := os.Stat(path); err != nil || info.IsDir() {
+			continue
+		}
+		file := platform.FileArg(path)
+		if seen[file] == 0 {
 			return false
 		}
+		seen[file]--
 	}
 	return true
 }
