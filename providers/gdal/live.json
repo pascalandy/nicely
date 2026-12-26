@@ -22851,11 +22851,11 @@
               "files": 2
             },
             "Files": {
-              "parts/pts/kind=x/part_0000000001.json": {
+              "parts/pts_x_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               },
-              "parts/pts/kind=y/part_0000000001.json": {
+              "parts/pts_y_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               }
@@ -22933,11 +22933,11 @@
               "files": 2
             },
             "Files": {
-              "parts/pts/kind=x/part_0000000001.json": {
+              "parts/pts_x_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               },
-              "parts/pts/kind=y/part_0000000001.json": {
+              "parts/pts_y_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               }
@@ -22966,19 +22966,19 @@
               "files": 4
             },
             "Files": {
-              "parts/pts/kind=x/part_0000000001.json": {
+              "parts/pts_x_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               },
-              "parts/pts/kind=x/part_0000000002.json": {
+              "parts/pts_x_0000000002.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               },
-              "parts/pts/kind=y/part_0000000001.json": {
+              "parts/pts_y_0000000001.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               },
-              "parts/pts/kind=y/part_0000000002.json": {
+              "parts/pts_y_0000000002.json": {
                 "Exists": true,
                 "Prefix": "7b0a2274"
               }
