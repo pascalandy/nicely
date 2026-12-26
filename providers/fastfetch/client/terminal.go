@@ -20,20 +20,21 @@ var screen = pty.Winsize{Rows: 1000, Cols: 1000, X: 10_000, Y: 20_000}
 
 // draw runs fastfetch on a pseudo-terminal of its own, because it draws no image
 // into a pipe. sdk/wrap gives a program no terminal, so this one call uses
-// sdk/runner. The terminal of the user never reaches fastfetch.
-func (c Client) draw(ctx context.Context, config string, args ...string) ([]byte, error) {
+// sdk/runner. The terminal of the user never reaches fastfetch. It returns what
+// fastfetch prints on the terminal, and its messages.
+func (c Client) draw(ctx context.Context, config string, args ...string) (report, messages []byte, err error) {
 	checked, problem := wrap.Check(ctx, c.Call, c.program())
 	if problem != nil {
-		return nil, &WrapOutcomeError{Outcome: *problem}
+		return nil, nil, &WrapOutcomeError{Outcome: *problem}
 	}
 	master, slave, err := pty.Open()
 	if err != nil {
-		return nil, runtimeError()
+		return nil, nil, runtimeError()
 	}
 	defer func() { _ = master.Close() }()
 	if _, err := term.MakeRaw(int(slave.Fd())); err != nil || pty.Setsize(slave, &screen) != nil {
 		_ = slave.Close()
-		return nil, runtimeError()
+		return nil, nil, runtimeError()
 	}
 	out := runner.Capture{Limit: outputLimit}
 	read := make(chan struct{})
@@ -51,11 +52,11 @@ func (c Client) draw(ctx context.Context, config string, args ...string) ([]byte
 	<-read
 	switch {
 	case ctx.Err() != nil:
-		return nil, &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}}
+		return nil, nil, &WrapOutcomeError{Outcome: contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}}
 	case err != nil, result.TimedOut, result.Signal != nil, out.Over():
-		return nil, runtimeError()
+		return nil, nil, runtimeError()
 	case result.Exit != 0:
-		return nil, mapStderr(stderr.Bytes())
+		return nil, nil, mapStderr(stderr.Bytes())
 	}
-	return out.Bytes(), nil
+	return out.Bytes(), stderr.Bytes(), nil
 }

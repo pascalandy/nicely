@@ -458,6 +458,14 @@ other = "fastfetch did not draw the image: {{.Value}}."
 description = "Hint for a valid image that fastfetch did not draw"
 other = "Install ImageMagick, which fastfetch needs to convert an image. The types raw, kitty-direct, and iterm work without it."
 
+["fastfetch.error.chafa_missing"]
+description = "Error for a chafa logo that fastfetch did not draw"
+other = "fastfetch did not draw the image with chafa: {{.Value}}."
+
+["fastfetch.hint.chafa_missing"]
+description = "Hint for a chafa logo that fastfetch did not draw"
+other = "Install the packages chafa and imagemagick, or use another --logo-type."
+
 ["fastfetch.error.config_image"]
 description = "Error for an image logo in a config"
 other = "The logo type {{.Value}} is not for a config."

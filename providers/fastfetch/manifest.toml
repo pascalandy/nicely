@@ -109,7 +109,7 @@ flags = [
   { name = "config", value = "file", summary = "fastfetch.flag.config" },
   { name = "preset", value = "name", summary = "fastfetch.flag.preset" },
   { name = "logo", value = "source", summary = "fastfetch.flag.logo" },
-  { name = "logo-type", value = "type", values = ["builtin", "small", "spin", "file", "file-raw", "data", "data-raw", "raw", "sixel", "kitty", "kitty-direct", "iterm", "none"], summary = "fastfetch.flag.logo_type" },
+  { name = "logo-type", value = "type", values = ["builtin", "small", "spin", "file", "file-raw", "data", "data-raw", "raw", "sixel", "kitty", "kitty-direct", "iterm", "chafa", "none"], summary = "fastfetch.flag.logo_type" },
   { name = "logo-width", value = "cells", type = "integer", summary = "fastfetch.flag.logo_width" },
   { name = "logo-height", value = "cells", type = "integer", summary = "fastfetch.flag.logo_height" },
   { name = "color", summary = "fastfetch.flag.color" },

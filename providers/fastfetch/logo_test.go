@@ -48,6 +48,7 @@ func TestLogoRefusals(t *testing.T) {
 		{"text with a NUL", unused, logo("data", "a\x00b"), use},
 		{"text as an image", unused, logo("kitty", text), bad},
 		{"image that fastfetch does not draw", "echo another logo", logo("sixel", image), bad},
+		{"image without chafa", "echo another logo; echo 'Logo: Image Magick library not found' >&2", logo("chafa", image), bad},
 		{"missing file", unused, logo("file-raw", in("nope")), usage(client.CodePathNotFound)},
 		{"type without a file", unused, logo("file", ""), use},
 		{"text that is an option", unused, logo("data", "--help"), use},
@@ -73,13 +74,14 @@ last=; for word do case "$last" in --logo) logo=$word ;; --logo-type) kind=$word
 case "$kind" in
 sixel) printf '\033Pq' ;;
 kitty) printf '\033_Ga' ;;
+chafa) printf 'cells' ;;
 kitty-direct) printf '\033_G;%s' "$DIRECT" ;;
 iterm) printf '\033]1337;File=x' ;;
 raw) /bin/cat "$logo" ;;
 esac
 printf '\nOS: x\n'
 `)
-	for _, kind := range []string{"sixel", "kitty", "kitty-direct", "iterm", "raw"} {
+	for _, kind := range []string{"sixel", "kitty", "kitty-direct", "iterm", "raw", "chafa"} {
 		got := data(t, call("render", []string{"os"}, "logo", image, "logo-type", kind, "logo-width", "4", "logo-height", "2"))
 		if got["image"] != true {
 			t.Errorf("%s: got %+v", kind, got)
