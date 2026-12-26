@@ -162,7 +162,10 @@ func TestCall(t *testing.T) {
 		{"raster slope", "map.tif s.tif", flags{"no-edges": "false"}, nil, "raster slope --input=./map.tif --output=@/out/s.tif --output-format=GTiff"},
 		{"vector convert", "map.gpkg c.csv", nil, nil, "vector convert --input=./map.gpkg --output=@/out/c.csv --output-format=CSV --layer-creation-option=GEOMETRY=AS_WKT --layer-creation-option=GEOMETRY_NAME=WKT"},
 		{"raster pipeline", "map.tif q.tif", nil, []string{"overview add --levels 2", "select 1", "blend old.tif --opacity=50"}, "raster pipeline read --input=./map.tif ! overview add --levels=2 ! select --band=1 ! blend --opacity=50 --overlay=./old.tif ! write --output=@/out/q.tif --output-format=GTiff"},
-		{"pipeline", "map.gpkg g.tif", nil, []string{"limit 2", "select n", "grid nearest --zfield=n"}, "pipeline read --input=./map.gpkg ! limit 2 ! select --band=n ! grid nearest --zfield=n ! write --output=@/out/g.tif --output-format=GTiff"},
+		{"pipeline", "map.gpkg g.tif", nil, []string{"limit 2", "select n", "grid nearest --zfield=n"}, "pipeline read --input=./map.gpkg ! limit 2 ! select --fields=n ! grid nearest --zfield=n ! write --output=@/out/g.tif --output-format=GTiff"},
+		{"pipeline", "map.tif h.gpkg", nil, []string{"select 1", "contour --interval=5", "select a", `filter --where="k = 'a'"`}, "pipeline read --input=./map.tif ! select --band=1 ! contour --interval=5 ! select --fields=a ! filter --where=k = 'a' ! write --output=@/out/h.gpkg --output-format=GPKG"},
+		{"pipeline", "map.gpkg j.gpkg", nil, []string{"select a"}, "pipeline read --input=./map.gpkg ! select --fields=a ! write --output=@/out/j.gpkg --output-format=GPKG"},
+		{"raster pipeline", "map.tif n.tif", nil, []string{"neighbors --kernel equal --method max"}, "raster pipeline read --input=./map.tif ! neighbors --kernel=equal --method=max ! write --output=@/out/n.tif --output-format=GTiff"},
 		{"raster edit", "map.tif e.tif", flags{"crs": "EPSG:4326"}, nil, "raster edit --crs=EPSG:4326 --dataset=@/out/e.tif"},
 	} {
 		if v, _ := run(t, newCall(t, tc.verb, tc.args, tc.flags, tc.steps...)); v.Exit != 0 {

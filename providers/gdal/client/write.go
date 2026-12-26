@@ -82,8 +82,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if info.IsDir() != r.on("recursive") {
 			return Result{}, invalid("recursive", "--recursive is for a folder, and only for a folder")
 		}
-		there, missing := os.Stat(t.output)
-		if r.on("recursive") && missing == nil && !there.IsDir() {
+		_, missing := os.Lstat(t.output)
+		if there, err := os.Stat(t.output); t.Verb == "vsi sync" && r.on("recursive") && missing == nil && (err != nil || !there.IsDir()) {
 			return Result{}, invalid("output", "%q is not a folder", t.output)
 		}
 		// A sync into a new folder is a copy, and one into a folder that exists changes single files.

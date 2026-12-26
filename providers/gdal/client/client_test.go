@@ -10,10 +10,12 @@ import (
 
 func TestSplit(t *testing.T) {
 	for step, want := range map[string][]string{
-		"buffer 0.1":                 {"buffer", "0.1"},
-		"filter --where='kind = 1'":  {"filter", "--where=kind = 1"},
-		`sql "SELECT 'a' FROM b" x`:  {"sql", "SELECT 'a' FROM b", "x"},
-		"  slope   --unit=percent  ": {"slope", "--unit=percent"},
+		"buffer 0.1":                  {"buffer", "0.1"},
+		"filter --where='kind = 1'":   {"filter", "--where=kind = 1"},
+		`filter --where="kind = 'a'"`: {"filter", "--where=kind = 'a'"},
+		`sql 'say "x"' ''`:            {"sql", `say "x"`, ""},
+		`sql "SELECT 'a' FROM b" x`:   {"sql", "SELECT 'a' FROM b", "x"},
+		"  slope   --unit=percent  ":  {"slope", "--unit=percent"},
 	} {
 		if got := split(step); !slices.Equal(got, want) {
 			t.Errorf("%q: %q", step, got)

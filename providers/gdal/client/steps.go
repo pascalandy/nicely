@@ -35,7 +35,13 @@ func split(step string) []string {
 	var list []string
 	end := -1
 	for _, m := range word.FindAllStringSubmatchIndex(step, -1) {
-		text := strings.Trim(step[m[0]:m[1]], `'"`)
+		// One group matched: the text inside the outer quotes, or a text without quotes.
+		text := ""
+		for i := 2; i < len(m); i += 2 {
+			if m[i] >= 0 {
+				text = step[m[i]:m[i+1]]
+			}
+		}
 		if m[0] == end {
 			list[len(list)-1] += text
 		} else {
@@ -48,35 +54,47 @@ func split(step string) []string {
 
 // readSteps turns each step into the words for gdal. A step takes the flags of the command with its name, and each value passes the same checks.
 func readSteps(r Request, t *task) error {
-	groups := []string{"raster", "vector"}
-	if r.Verb != "pipeline" {
-		groups = []string{strings.TrimSuffix(r.Verb, " pipeline")}
-	}
-	for _, step := range r.Lists["step"] {
-		var args []string
-		var files []flagFile
-		err := invalid("step", "%q is no step that this command runs", step)
-		words := split(step)
-		for _, group := range groups {
-			known := steps[group]
-			if r.Verb == "pipeline" {
-				known = slices.Concat(known, crossing[group])
-			}
-			if len(words) == 0 || !slices.Contains(known, words[0]) {
-				continue
-			}
-			// select and a few others exist in both groups, so the first group that takes the flags wins.
-			if args, files, err = r.step(group, words); err == nil {
-				break
-			}
+	list := make([][]string, len(r.Lists["step"]))
+	for i, step := range r.Lists["step"] {
+		if list[i] = split(step); len(list[i]) == 0 {
+			return invalid("step", "%q is no step that this command runs", step)
 		}
+	}
+	group := strings.TrimSuffix(r.Verb, " pipeline")
+	if r.Verb == "pipeline" {
+		group = firstGroup(list, t.out)
+	}
+	for i, words := range list {
+		crosses := r.Verb == "pipeline" && slices.Contains(crossing[group], words[0])
+		if !crosses && !slices.Contains(steps[group], words[0]) {
+			return invalid("step", "%q is no step that this command runs on %s data", r.Lists["step"][i], group)
+		}
+		args, files, err := r.step(group, words)
 		if err != nil {
 			return err
 		}
 		t.steps = append(append(t.steps, "!"), args...)
 		t.extra = append(t.extra, files...)
+		if crosses {
+			group = map[string]string{"raster": "vector", "vector": "raster"}[group]
+		}
 	}
 	return nil
+}
+
+// firstGroup says what the input holds. The first step that crosses tells it, and without one the output has the same kind.
+func firstGroup(list [][]string, out kind) string {
+	for _, words := range list {
+		for group, names := range crossing {
+			if slices.Contains(names, words[0]) {
+				return group
+			}
+		}
+	}
+	if out == raster {
+		return "raster"
+	}
+	return "vector"
 }
 
 func (r Request) step(group string, words []string) ([]string, []flagFile, error) {
@@ -87,7 +105,11 @@ func (r Request) step(group string, words []string) ([]string, []flagFile, error
 		}
 		return words, nil, nil
 	}
-	if name[0] == "overview" && len(rest) > 0 {
+	if name[0] == "overview" {
+		if len(rest) == 0 || rest[0] != "add" {
+			return nil, nil, invalid("step", "overview needs the word add")
+		}
+
 		name, rest = words[:2], words[2:]
 	}
 	sub := Request{Verb: group + " " + strings.Join(name, " "), Flags: map[string]string{}, Lists: map[string][]string{}, declared: r.declared}
@@ -130,11 +152,19 @@ func (r Request) step(group string, words []string) ([]string, []flagFile, error
 			sub.Flags[flag] = value
 		}
 	}
-	args, files, err := sub.options("method")
+	var own []string
+	if sub.Verb == "vector grid" {
+		// The method of a grid is a command of its own.
+		own = []string{"method"}
+	}
+	args, files, err := sub.options(own...)
 	if err != nil {
 		return nil, nil, err
 	}
 	if sub.Verb == "vector grid" {
+		if sub.Flags["method"] == "" {
+			return nil, nil, invalid("step", "grid needs a method, such as grid nearest")
+		}
 		name = append(slices.Clone(name), sub.Flags["method"])
 	}
 	return slices.Concat(name, args), files, nil
