@@ -10,8 +10,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "fastfetch show"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:25"
 
 [[jobs]]
 id = "render"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "fastfetch render"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:1370"
 
 [[jobs]]
 id = "watch"
@@ -30,8 +34,10 @@ flags = ["--dynamic-interval"]
 class = "command"
 wave = 1
 command = "fastfetch watch"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:1960"
 
 [[jobs]]
 id = "run"
@@ -40,8 +46,10 @@ flags = ["--config"]
 class = "command"
 wave = 1
 command = "fastfetch run"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2154"
 
 [[jobs]]
 id = "modules"
@@ -50,8 +58,10 @@ flags = ["--list-modules"]
 class = "command"
 wave = 1
 command = "fastfetch modules list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2319"
 
 [[jobs]]
 id = "logos-list"
@@ -60,8 +70,10 @@ flags = ["--list-logos"]
 class = "command"
 wave = 1
 command = "fastfetch logos list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2333"
 
 [[jobs]]
 id = "logos-show"
@@ -70,8 +82,10 @@ flags = ["--print-logos"]
 class = "command"
 wave = 1
 command = "fastfetch logos show"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2347"
 
 [[jobs]]
 id = "presets"
@@ -80,8 +94,10 @@ flags = ["--list-presets"]
 class = "command"
 wave = 1
 command = "fastfetch presets list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2392"
 
 [[jobs]]
 id = "features"
@@ -90,8 +106,10 @@ flags = ["--list-features"]
 class = "command"
 wave = 1
 command = "fastfetch features list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2406"
 
 [[jobs]]
 id = "config-paths"
@@ -100,8 +118,10 @@ flags = ["--list-config-paths"]
 class = "command"
 wave = 1
 command = "fastfetch paths config"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2420"
 
 [[jobs]]
 id = "data-paths"
@@ -110,8 +130,10 @@ flags = ["--list-data-paths"]
 class = "command"
 wave = 1
 command = "fastfetch paths data"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2434"
 
 [[jobs]]
 id = "structure"
@@ -120,8 +142,10 @@ flags = ["--print-structure"]
 class = "command"
 wave = 1
 command = "fastfetch structure"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2448"
 
 [[jobs]]
 id = "config-create"
@@ -130,8 +154,10 @@ flags = ["--gen-config"]
 class = "command"
 wave = 1
 command = "fastfetch config create"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2461"
 
 [[jobs]]
 id = "public-ip"
@@ -156,8 +182,10 @@ flags = ["--chafa"]
 class = "command"
 wave = 1
 command = "fastfetch render"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "2.72.0"
+evidence = "providers/fastfetch/live.json:2673"
 
 [[jobs]]
 id = "logo-kitty-icat"
