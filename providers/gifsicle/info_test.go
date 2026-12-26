@@ -62,10 +62,12 @@ func TestInfoExtensions(t *testing.T) {
 	}
 	// A name before a frame belongs to that frame.
 	at := bytes.Index(raw, []byte("\x2c\x00\x00\x00\x00"))
-	put(t, in, append(append(raw[:at:at], "\x21\xce\x02ab\x00"...), raw[at:]...))
+	named := append(append(raw[:at:at], "\x21\xce\x02ab\x00\x21\xce\x00"...), raw[at:len(raw)-1]...)
+	// gifsicle lists none of these blocks, which have no data or no application name.
+	put(t, in, append(named, "\x21\xce\x00\x21\xc8\x00\x21\xff\x0bXMP DataXMP\x00\x21\xff\x00\x01x\x00\x3b"...))
 	tool(t, strings.Replace(report, "cat ", "/bin/cat ", 1), nil)
-	if v, data := run(t, call(t, "info", nil, in)); v.Exit != 0 || data["names"] != 1 {
-		t.Fatalf("a named frame: got %+v, %v", v, data["names"])
+	if v, data := run(t, call(t, "info", nil, in)); v.Exit != 0 || data["names"] != 1 || data["extensions"] != 0 {
+		t.Fatalf("a named frame: got %+v, %v", v, data)
 	}
 	tool(t, save, append(raw[:len(raw)-1:len(raw)-1], "\x21\xc8\x01x\x00\x3b"...))
 	if v, _ := run(t, call(t, "extension", map[string]string{"number": "200", "data": "x"}, in, in+".out.gif")); v.Exit != 0 {

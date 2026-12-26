@@ -155,8 +155,11 @@ func (p *picture) extension(c *cursor, next *frame) {
 			p.texts = append(p.texts, strings.ToValidUTF8(string(text), "\uFFFD"))
 		}
 	case labelName:
-		next.name = string(c.blocks())
-		p.loose++
+		// gifsicle drops a block without data, so an earlier name stays.
+		if name := c.blocks(); len(name) > 0 {
+			next.name = string(name)
+			p.loose++
+		}
 	case labelApp:
 		id := string(c.take(c.byte()))
 		data := c.blocks()
@@ -167,10 +170,14 @@ func (p *picture) extension(c *cursor, next *frame) {
 			}
 			return
 		}
-		p.extensions++
+		// gifsicle drops a block without an application name, and one without data.
+		if id != "" && len(data) > 0 {
+			p.extensions++
+		}
 	default:
-		c.blocks()
-		p.extensions++
+		if len(c.blocks()) > 0 {
+			p.extensions++
+		}
 	}
 }
 
