@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
@@ -46,16 +48,14 @@ func (r Request) reserve(f *File) error {
 }
 
 // look keeps the state of an output before the work, so a later change by another program is seen.
-func (f *File) look() { f.was, _ = os.Lstat(f.Path) }
+func (f *File) look() { f.stood = unix.Lstat(f.Path, &f.was) == nil }
 
-// unchanged reports whether a file to replace is still the one of look.
+// unchanged reports whether a file to replace is still the one of look. A program cannot set the change time, as it can
+// set the time of the content.
 func (f *File) unchanged() bool {
-	if !f.Replaces {
-		return true
-	}
-	now, err := os.Lstat(f.Path)
-	return err == nil && f.was != nil && os.SameFile(f.was, now) && f.was.Mode() == now.Mode() && f.was.Size() == now.Size() &&
-		f.was.ModTime().Equal(now.ModTime())
+	var now unix.Stat_t
+	return !f.Replaces || f.stood && unix.Lstat(f.Path, &now) == nil &&
+		now.Dev == f.was.Dev && now.Ino == f.was.Ino && now.Size == f.was.Size && now.Ctim == f.was.Ctim
 }
 
 // publish writes the checked bytes to the paths of the caller. A file that another program changed is kept.

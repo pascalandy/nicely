@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -19,7 +21,8 @@ type File struct {
 	Frame    int // The number of an exploded frame in its input.
 	Replaces bool
 	raw      []byte
-	was      os.FileInfo // The file that stood at Path before the work.
+	stood    bool
+	was      unix.Stat_t // The file that stood at Path before the work.
 }
 
 // Result describes what a call wrote, or what a dry run made and dropped.

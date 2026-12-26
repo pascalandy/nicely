@@ -152,8 +152,8 @@ func TestChangeDuringTheWork(t *testing.T) {
 		}
 		late, want := "echo late >> '", "keeplate\n"
 		if verb == "optimize" {
-			// The same size, so only the time tells the change.
-			late, want = "printf late > '", "late"
+			// The same size and time of the content, as after cp -p.
+			late, want = "/bin/touch -r '"+target+"' '"+in+"'; printf late > '"+target+"'; /bin/touch -r '"+in+"' '", "late"
 		}
 		tool(t, late+target+"'\n"+saves, animation(t, 5, map[string][]int{"optimize": {1, 1}, "explode": {1}}[verb]...))
 		if v, _ := run(t, call(t, verb, map[string]string{"force": "true"}, in, filepath.Join(dir, "o.gif"))); v.Lead != "GIFSICLE_OUTPUT_CONFLICT" {
