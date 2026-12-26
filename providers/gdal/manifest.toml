@@ -144,7 +144,7 @@ summary = "gdal.driver.openfilegdb.group"
 [[commands]]
 path = "gdal driver openfilegdb repack"
 summary = "gdal.driver.openfilegdb.repack"
-examples = ["ncly gdal driver openfilegdb repack pts.gdb out.gdb --dry-run", "ncly gdal driver openfilegdb repack pts.gdb out.gdb --json"]
+examples = ["ncly gdal driver openfilegdb repack pts.gdb o.gdb --dry-run", "ncly gdal driver openfilegdb repack pts.gdb o.gdb --json"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["gdal"] }
