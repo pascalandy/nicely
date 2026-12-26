@@ -168,10 +168,6 @@ other = "a path holds a line break"
 description = "Detail for a folder without --recursive"
 other = "{{.Path}} is a folder"
 
-["pdfgrep.detail.special"]
-description = "Detail for a pipe, a socket, or a device in a folder"
-other = "{{.Path}} is no regular file"
-
 ["pdfgrep.detail.empty"]
 description = "Detail for a flag with an empty value"
 other = "{{.Flag}} is empty"
@@ -215,10 +211,6 @@ other = "the pattern file holds a blank line, a carriage return, or a NUL byte"
 ["pdfgrep.hint.empty"]
 description = "Hint for a flag with an empty value"
 other = "Give the flag a value, or leave it out."
-
-["pdfgrep.hint.special"]
-description = "Hint for a pipe, a socket, or a device in a folder"
-other = "Leave it out with --exclude, or search another folder. pdfgrep could wait on it without an end."
 
 ["pdfgrep.hint.pattern"]
 description = "Hint for an empty pattern"

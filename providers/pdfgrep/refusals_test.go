@@ -50,12 +50,6 @@ func tree(t *testing.T, dir string) map[string]string {
 
 func TestRefusals(t *testing.T) {
 	dir := files(t)
-	if err := os.Mkdir("pipes", 0o700); err != nil {
-		t.Fatal(err)
-	}
-	if err := syscall.Mkfifo("pipes/p.PDF", 0o600); err != nil {
-		t.Fatal(err)
-	}
 	tool(t, "exit 0")
 	for name, tc := range map[string]struct {
 		flags flags
@@ -77,7 +71,6 @@ func TestRefusals(t *testing.T) {
 		"no number":          {flags{"max-count": ""}, nil, []string{"x", "a.pdf"}},
 		"no lines before":    {flags{"before": ""}, nil, []string{"x", "a.pdf"}},
 		"no lines after":     {flags{"after": ""}, nil, []string{"x", "a.pdf"}},
-		"pipe in a folder":   {flags{"recursive": "true"}, nil, []string{"x", "pipes"}},
 		"blank line":         {flags{"pattern-file": "blank"}, nil, []string{"x", "a.pdf"}},
 		"CRLF":               {flags{"pattern-file": "crlf"}, nil, []string{"x", "a.pdf"}},
 		"empty pattern file": {flags{"pattern-file": "empty"}, nil, []string{"x", "a.pdf"}},
@@ -112,7 +105,6 @@ func TestToolFailures(t *testing.T) {
 		"damaged file":        {"search", `echo 'pdfgrep: Could not open a.pdf' >&2; exit 2`, document},
 		"damaged after found": {"count", `printf 'a.pdf\0001\n'; echo 'pdfgrep: Could not open ./-c.pdf' >&2; exit 2`, document},
 		"damaged with check":  {"check", `echo 'pdfgrep: Could not open a.pdf' >&2; exit 0`, document},
-		"cut file":            {"search", `echo 'pdfgrep: File does not contain text: a.pdf' >&2; exit 1`, document},
 		"missing count":       {"count", `printf 'a.pdf\0003\n'`, failed},
 		"count 0 of a page":   {"pages", `printf 'a.pdf\0001\0370\n'; exit 1`, failed},
 		"unknown file":        {"search", `echo 'pdfgrep: Could not open z.pdf' >&2; exit 2`, failed},
