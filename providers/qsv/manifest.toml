@@ -60,7 +60,7 @@ summary = "qsv.group.apply"
 path = "qsv apply operations"
 summary = "qsv.command.apply_operations"
 examples = ["ncly qsv apply operations upper name people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -82,7 +82,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv apply emptyreplace"
 summary = "qsv.command.apply_emptyreplace"
 examples = ["ncly qsv apply emptyreplace name gap.csv none out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -100,7 +100,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv apply dynfmt"
 summary = "qsv.command.apply_dynfmt"
 examples = ["ncly qsv apply dynfmt people.csv '{name}-{id}' k out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -118,7 +118,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv apply calcconv"
 summary = "qsv.command.apply_calcconv"
 examples = ["ncly qsv apply calcconv people.csv '{n} * 2' k out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -136,7 +136,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv datefmt"
 summary = "qsv.command.datefmt"
 examples = ["ncly qsv datefmt day dates.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -154,7 +154,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv edit"
 summary = "qsv.command.edit"
 examples = ["ncly qsv edit people.csv name 0 zed out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -173,7 +173,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv enum"
 summary = "qsv.command.enum"
 examples = ["ncly qsv enum people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -192,7 +192,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv fill"
 summary = "qsv.command.fill"
 examples = ["ncly qsv fill name gap.csv out.csv id --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -211,7 +211,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv pseudo"
 summary = "qsv.command.pseudo"
 examples = ["ncly qsv pseudo name people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -228,7 +228,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv replace"
 summary = "qsv.command.replace"
 examples = ["ncly qsv replace '[0-9]' Q people.csv out.csv n --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -252,7 +252,7 @@ summary = "qsv.group.safenames"
 path = "qsv safenames rename"
 summary = "qsv.command.safenames_rename"
 examples = ["ncly qsv safenames rename hdr.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -268,7 +268,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv safenames check"
 summary = "qsv.command.safenames_check"
 examples = ["ncly qsv safenames check hdr.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -279,7 +279,7 @@ result = { schema = { type = "object", required = ["header_count", "duplicate_co
 path = "qsv rename"
 summary = "qsv.command.rename"
 examples = ["ncly qsv rename a,b,c people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -296,7 +296,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv select"
 summary = "qsv.command.select"
 examples = ["ncly qsv select n,id people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -313,7 +313,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv behead"
 summary = "qsv.command.behead"
 examples = ["ncly qsv behead people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -329,7 +329,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv dedup"
 summary = "qsv.command.dedup"
 examples = ["ncly qsv dedup dup.csv out.csv b --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -346,7 +346,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv exclude"
 summary = "qsv.command.exclude"
 examples = ["ncly qsv exclude name people.csv name cities.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -366,7 +366,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv explode"
 summary = "qsv.command.explode"
 examples = ["ncly qsv explode tags '|' list.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -384,7 +384,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv implode"
 summary = "qsv.command.implode"
 examples = ["ncly qsv implode ';' imp.csv id tag out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -403,7 +403,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv extdedup"
 summary = "qsv.command.extdedup"
 examples = ["ncly qsv extdedup dup.csv out.csv b --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -420,7 +420,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv extsort"
 summary = "qsv.command.extsort"
 examples = ["ncly qsv extsort people.csv out.csv name --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -437,7 +437,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv fixlengths"
 summary = "qsv.command.fixlengths"
 examples = ["ncly qsv fixlengths rag.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -453,7 +453,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv reverse"
 summary = "qsv.command.reverse"
 examples = ["ncly qsv reverse people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -469,7 +469,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv sample"
 summary = "qsv.command.sample"
 examples = ["ncly qsv sample 2 people.csv out.csv --seed 1 --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -487,7 +487,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv search"
 summary = "qsv.command.search"
 examples = ["ncly qsv search 0 people.csv out.csv id --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -507,7 +507,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv searchset"
 summary = "qsv.command.searchset"
 examples = ["ncly qsv searchset re3.txt people.csv out.csv id --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -525,7 +525,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv slice"
 summary = "qsv.command.slice"
 examples = ["ncly qsv slice people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -540,7 +540,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv sort"
 summary = "qsv.command.sort"
 examples = ["ncly qsv sort people.csv out.csv name --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -559,7 +559,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv transpose"
 summary = "qsv.command.transpose"
 examples = ["ncly qsv transpose people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -575,7 +575,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv transpose long"
 summary = "qsv.command.transpose_long"
 examples = ["ncly qsv transpose long id people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -596,7 +596,7 @@ summary = "qsv.group.cat"
 path = "qsv cat rows"
 summary = "qsv.command.cat_rows"
 examples = ["ncly qsv cat rows out.csv people.csv people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -612,7 +612,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv cat rowskey"
 summary = "qsv.command.cat_rowskey"
 examples = ["ncly qsv cat rowskey out.csv people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -629,7 +629,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv cat columns"
 summary = "qsv.command.cat_columns"
 examples = ["ncly qsv cat columns out.csv people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -645,7 +645,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv join"
 summary = "qsv.command.join"
 examples = ["ncly qsv join name people.csv name cities.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -665,7 +665,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv join cross"
 summary = "qsv.command.join_cross"
 examples = ["ncly qsv join cross people.csv cities.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -682,7 +682,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv joinp"
 summary = "qsv.command.joinp"
 examples = ["ncly qsv joinp name people.csv name cities.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -702,7 +702,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv joinp cross"
 summary = "qsv.command.joinp_cross"
 examples = ["ncly qsv joinp cross people.csv cities.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -719,7 +719,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv joinp where"
 summary = "qsv.command.joinp_where"
 examples = ["ncly qsv joinp where 'id_left < x_right' people.csv nx.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -737,7 +737,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv joinp asof"
 summary = "qsv.command.joinp_asof"
 examples = ["ncly qsv joinp asof x q.csv x p.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -756,7 +756,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv diff"
 summary = "qsv.command.diff"
 examples = ["ncly qsv diff people.csv d2.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -774,7 +774,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv partition"
 summary = "qsv.command.partition"
 examples = ["ncly qsv partition g sales.csv . --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -791,7 +791,7 @@ result = { schema = { type = "object", required = ["folder", "files", "file_coun
 path = "qsv split"
 summary = "qsv.command.split"
 examples = ["ncly qsv split people.csv 3 . --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -812,7 +812,7 @@ summary = "qsv.group.blake3"
 path = "qsv blake3 hash"
 summary = "qsv.command.blake3_hash"
 examples = ["ncly qsv blake3 hash out.b3 people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -829,7 +829,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv blake3 check"
 summary = "qsv.command.blake3_check"
 examples = ["ncly qsv blake3 check good.b3 --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "sums", required = true, summary = "qsv.arg.sums" },
@@ -840,7 +840,7 @@ result = { schema = { type = "object", required = ["passed", "matched", "failed"
 path = "qsv clean"
 summary = "qsv.command.clean"
 examples = ["ncly qsv clean . --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -855,7 +855,7 @@ result = { schema = { type = "object", required = ["files", "file_count"], prope
 path = "qsv count"
 summary = "qsv.command.count"
 examples = ["ncly qsv count people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -866,7 +866,7 @@ result = { schema = { type = "object", required = ["count", "max", "avg", "media
 path = "qsv headers"
 summary = "qsv.command.headers"
 examples = ["ncly qsv headers people.csv cities.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, variadic = true, summary = "qsv.arg.inputs" },
@@ -877,7 +877,7 @@ result = { schema = { type = "object", required = ["names", "count", "names_leng
 path = "qsv sniff"
 summary = "qsv.command.sniff"
 examples = ["ncly qsv sniff people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -888,7 +888,7 @@ result = { schema = { type = "object", required = ["num_records", "num_fields"],
 path = "qsv sniff mime"
 summary = "qsv.command.sniff_mime"
 examples = ["ncly qsv sniff mime book.xlsx --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -899,7 +899,7 @@ result = { schema = { type = "object", required = ["mime", "label", "size"], pro
 path = "qsv sortcheck"
 summary = "qsv.command.sortcheck"
 examples = ["ncly qsv sortcheck piv.csv g --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -911,7 +911,7 @@ result = { schema = { type = "object", required = ["sorted", "record_count", "un
 path = "qsv flatten"
 summary = "qsv.command.flatten"
 examples = ["ncly qsv flatten people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -922,7 +922,7 @@ result = { schema = { type = "object", required = ["text", "length"], properties
 path = "qsv table"
 summary = "qsv.command.table"
 examples = ["ncly qsv table people.csv out.txt --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -939,7 +939,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv fmt"
 summary = "qsv.command.fmt"
 examples = ["ncly qsv fmt people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -956,7 +956,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv input"
 summary = "qsv.command.input"
 examples = ["ncly qsv input people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -973,7 +973,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv index"
 summary = "qsv.command.index"
 examples = ["ncly qsv index people.csv out.csv.idx --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -989,7 +989,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "e
 path = "qsv fixedwidth"
 summary = "qsv.command.fixedwidth"
 examples = ["ncly qsv fixedwidth fwraw.txt 5,4 out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1006,7 +1006,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv stats"
 summary = "qsv.command.stats"
 examples = ["ncly qsv stats people.csv id,name --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1021,7 +1021,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv frequency"
 summary = "qsv.command.frequency"
 examples = ["ncly qsv frequency sales.csv g --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1036,7 +1036,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv moarstats"
 summary = "qsv.command.moarstats"
 examples = ["ncly qsv moarstats data.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1053,7 +1053,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv moarstats bivariate"
 summary = "qsv.command.moarstats_bivariate"
 examples = ["ncly qsv moarstats bivariate data.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1069,7 +1069,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv pragmastat"
 summary = "qsv.command.pragmastat"
 examples = ["ncly qsv pragmastat data.csv x --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1081,7 +1081,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv pragmastat pairs"
 summary = "qsv.command.pragmastat_pairs"
 examples = ["ncly qsv pragmastat pairs data.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1092,7 +1092,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv pragmastat test"
 summary = "qsv.command.pragmastat_test"
 examples = ["ncly qsv pragmastat test center:5 data.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "thresholds", required = true, summary = "qsv.arg.thresholds" },
@@ -1104,7 +1104,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv pragmastat testpairs"
 summary = "qsv.command.pragmastat_testpairs"
 examples = ["ncly qsv pragmastat testpairs shift:5 data.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "thresholds", required = true, summary = "qsv.arg.thresholds" },
@@ -1120,7 +1120,7 @@ summary = "qsv.group.denull"
 path = "qsv denull report"
 summary = "qsv.command.denull_report"
 examples = ["ncly qsv denull report null.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1131,7 +1131,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv denull apply"
 summary = "qsv.command.denull_apply"
 examples = ["ncly qsv denull apply null.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1151,7 +1151,7 @@ summary = "qsv.group.schema"
 path = "qsv schema json"
 summary = "qsv.command.schema_json"
 examples = ["ncly qsv schema json people.csv out.json --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1167,7 +1167,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 path = "qsv schema polars"
 summary = "qsv.command.schema_polars"
 examples = ["ncly qsv schema polars people.csv out.json --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1183,7 +1183,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 path = "qsv profile"
 summary = "qsv.command.profile"
 examples = ["ncly qsv profile sales.csv out.json --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1199,7 +1199,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 path = "qsv synthesize"
 summary = "qsv.command.synthesize"
 examples = ["ncly qsv synthesize data.csv 40 out.csv --seed 1 --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1217,7 +1217,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv synthesize fit"
 summary = "qsv.command.synthesize_fit"
 examples = ["ncly qsv synthesize fit data.csv out.json --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1233,7 +1233,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 path = "qsv synthesize model"
 summary = "qsv.command.synthesize_model"
 examples = ["ncly qsv synthesize model model.json out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1249,7 +1249,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv scoresql"
 summary = "qsv.command.scoresql"
 examples = ["ncly qsv scoresql 'select * from d' people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "sql", required = true, summary = "qsv.arg.sql" },
@@ -1261,7 +1261,7 @@ result = { schema = { type = "object", required = ["score", "max_score"], proper
 path = "qsv sqlp"
 summary = "qsv.command.sqlp"
 examples = ["ncly qsv sqlp 'select * from d where id > 1' people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "sql", required = true, summary = "qsv.arg.sql" },
@@ -1273,7 +1273,7 @@ result = { schema = { type = "object", required = ["columns", "rows", "count", "
 path = "qsv sqlp export"
 summary = "qsv.command.sqlp_export"
 examples = ["ncly qsv sqlp export 'select * from d' json out.dat people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1295,7 +1295,7 @@ summary = "qsv.group.luau"
 path = "qsv luau map"
 summary = "qsv.command.luau_map"
 examples = ["ncly qsv luau map k n+1 people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1314,7 +1314,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv luau filter"
 summary = "qsv.command.luau_filter"
 examples = ["ncly qsv luau filter 'tonumber(n) > 10' people.csv out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1331,7 +1331,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv foreach"
 summary = "qsv.command.foreach"
 examples = ["ncly qsv foreach name 'qsv count {}.csv' files.csv out.txt --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1350,7 +1350,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv foreach plan"
 summary = "qsv.command.foreach_plan"
 examples = ["ncly qsv foreach plan name 'rm {}' people.csv out.txt --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1368,7 +1368,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv template"
 summary = "qsv.command.template"
 examples = ["ncly qsv template people.csv '{{name}}={{n}} ' out.txt --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1385,7 +1385,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv template files"
 summary = "qsv.command.template_files"
 examples = ["ncly qsv template files people.csv '{{name}}={{n}}' . --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1402,7 +1402,7 @@ result = { schema = { type = "object", required = ["folder", "files", "file_coun
 path = "qsv pivotp"
 summary = "qsv.command.pivotp"
 examples = ["ncly qsv pivotp g piv.csv r v sum out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1422,7 +1422,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv pivotp group"
 summary = "qsv.command.pivotp_group"
 examples = ["ncly qsv pivotp group piv.csv g v sum out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1441,7 +1441,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv timebucketp"
 summary = "qsv.command.timebucketp"
 examples = ["ncly qsv timebucketp sales.csv t 1mo sum:v out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1460,7 +1460,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv timebucketp rolling"
 summary = "qsv.command.timebucketp_rolling"
 examples = ["ncly qsv timebucketp rolling sales.csv t 7d sum:v out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1479,7 +1479,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv excel"
 summary = "qsv.command.excel"
 examples = ["ncly qsv excel book.xlsx out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1497,7 +1497,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv excel sheets"
 summary = "qsv.command.excel_sheets"
 examples = ["ncly qsv excel sheets book.xlsx --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1508,7 +1508,7 @@ result = { schema = { type = "object", required = ["sheet_count"], properties = 
 path = "qsv geoconvert"
 summary = "qsv.command.geoconvert"
 examples = ["ncly qsv geoconvert place.csv csv geojson out.dat --latitude lat --longitude lon --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1529,7 +1529,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written"] } 
 path = "qsv json"
 summary = "qsv.command.json"
 examples = ["ncly qsv json a.json out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1546,7 +1546,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv jsonl"
 summary = "qsv.command.jsonl"
 examples = ["ncly qsv jsonl a.jsonl out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1562,7 +1562,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv tojsonl"
 summary = "qsv.command.tojsonl"
 examples = ["ncly qsv tojsonl people.csv out.jsonl --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1578,7 +1578,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv readstat"
 summary = "qsv.command.readstat"
 examples = ["ncly qsv readstat survey.sav out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1595,7 +1595,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv readstat variables"
 summary = "qsv.command.readstat_variables"
 examples = ["ncly qsv readstat variables survey.sav --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1606,7 +1606,7 @@ result = { schema = { type = "object", required = ["items", "count"], properties
 path = "qsv writestat"
 summary = "qsv.command.writestat"
 examples = ["ncly qsv writestat people.csv out.sav --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1627,7 +1627,7 @@ summary = "qsv.group.snappy"
 path = "qsv snappy compress"
 summary = "qsv.command.snappy_compress"
 examples = ["ncly qsv snappy compress people.csv out.csv.sz --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1643,7 +1643,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written"] } 
 path = "qsv snappy decompress"
 summary = "qsv.command.snappy_decompress"
 examples = ["ncly qsv snappy decompress d.csv.sz out.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1659,7 +1659,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written"] } 
 path = "qsv snappy check"
 summary = "qsv.command.snappy_check"
 examples = ["ncly qsv snappy check d.csv.sz --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1670,7 +1670,7 @@ result = { schema = { type = "object", required = ["valid"], properties = { vali
 path = "qsv snappy validate"
 summary = "qsv.command.snappy_validate"
 examples = ["ncly qsv snappy validate d.csv.sz --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1685,7 +1685,7 @@ summary = "qsv.group.to"
 path = "qsv to parquet"
 summary = "qsv.command.to_parquet"
 examples = ["ncly qsv to parquet people.csv out.parquet --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1701,7 +1701,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv to xlsx"
 summary = "qsv.command.to_xlsx"
 examples = ["ncly qsv to xlsx out.xlsx people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1718,7 +1718,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "s
 path = "qsv to ods"
 summary = "qsv.command.to_ods"
 examples = ["ncly qsv to ods out.ods people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1734,7 +1734,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "s
 path = "qsv to sqlite"
 summary = "qsv.command.to_sqlite"
 examples = ["ncly qsv to sqlite out.db people.csv cities.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1751,7 +1751,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "t
 path = "qsv to sqlitedump"
 summary = "qsv.command.to_sqlitedump"
 examples = ["ncly qsv to sqlitedump out.sql people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1767,7 +1767,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv to postgresdump"
 summary = "qsv.command.to_postgresdump"
 examples = ["ncly qsv to postgresdump out.sql people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1783,7 +1783,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv to datapackage"
 summary = "qsv.command.to_datapackage"
 examples = ["ncly qsv to datapackage out.json people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1803,7 +1803,7 @@ summary = "qsv.group.validate"
 path = "qsv validate csv"
 summary = "qsv.command.validate_csv"
 examples = ["ncly qsv validate csv people.csv --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1814,7 +1814,7 @@ result = { schema = { type = "object", required = ["passed"], properties = { pas
 path = "qsv validate data"
 summary = "qsv.command.validate_data"
 examples = ["ncly qsv validate data bad.csv schema.json --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
@@ -1826,7 +1826,7 @@ result = { schema = { type = "object", required = ["passed", "invalid_count", "p
 path = "qsv validate split"
 summary = "qsv.command.validate_split"
 examples = ["ncly qsv validate split bad.csv schema.json . --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1843,7 +1843,7 @@ result = { schema = { type = "object", required = ["folder", "files", "file_coun
 path = "qsv validate schema"
 summary = "qsv.command.validate_schema"
 examples = ["ncly qsv validate schema schema.json --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "schema", required = true, summary = "qsv.arg.schema" },
@@ -1858,7 +1858,7 @@ summary = "qsv.group.describegpt"
 path = "qsv describegpt prepare"
 summary = "qsv.command.describegpt_prepare"
 examples = ["ncly qsv describegpt prepare people.csv dictionary out.json --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1875,7 +1875,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "v
 path = "qsv describegpt process"
 summary = "qsv.command.describegpt_process"
 examples = ["ncly qsv describegpt process people.csv resp.json dictionary out.md --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1893,7 +1893,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "l
 path = "qsv describegpt flush"
 summary = "qsv.command.describegpt_flush"
 examples = ["ncly qsv describegpt flush --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 flags = [
@@ -1909,7 +1909,7 @@ summary = "qsv.group.cache"
 path = "qsv cache add"
 summary = "qsv.command.cache_add"
 examples = ["ncly qsv cache add people.csv shop.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1922,7 +1922,7 @@ result = { schema = { type = "object", required = ["name", "source", "record_cou
 path = "qsv cache list"
 summary = "qsv.command.cache_list"
 examples = ["ncly qsv cache list people.csv --json"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1934,7 +1934,7 @@ result = { schema = { type = "object", required = ["items", "count"], properties
 path = "qsv cache fetch"
 summary = "qsv.command.cache_fetch"
 examples = ["ncly qsv cache fetch people.csv out.csv people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1951,7 +1951,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written"] } 
 path = "qsv cache clear"
 summary = "qsv.command.cache_clear"
 examples = ["ncly qsv cache clear people.csv --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1966,7 +1966,7 @@ result = { schema = { type = "object", required = ["cached", "names_length", "de
 path = "qsv cache prune"
 summary = "qsv.command.cache_prune"
 examples = ["ncly qsv cache prune 0 people.csv --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1982,7 +1982,7 @@ result = { schema = { type = "object", required = ["cached", "names_length", "de
 path = "qsv cache ttl"
 summary = "qsv.command.cache_ttl"
 examples = ["ncly qsv cache ttl people.csv 100 people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -1996,7 +1996,7 @@ result = { schema = { type = "object", required = ["name", "source", "record_cou
 path = "qsv cache policy"
 summary = "qsv.command.cache_policy"
 examples = ["ncly qsv cache policy people.csv never people.csv --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2014,7 +2014,7 @@ summary = "qsv.group.geocache"
 path = "qsv geocache info"
 summary = "qsv.command.geocache_info"
 examples = ["ncly qsv geocache info --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 result = { schema = { type = "object", required = ["stores", "count", "entry_count"], properties = { stores = { type = "array", items = { type = "object" } }, count = { type = "integer" }, entry_count = { type = "integer" } } } }
 
@@ -2022,7 +2022,7 @@ result = { schema = { type = "object", required = ["stores", "count", "entry_cou
 path = "qsv geocache clear"
 summary = "qsv.command.geocache_clear"
 examples = ["ncly qsv geocache clear --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 flags = [
@@ -2034,7 +2034,7 @@ result = { schema = { type = "object", required = ["deleted_count", "remaining_c
 path = "qsv geocache prune"
 summary = "qsv.command.geocache_prune"
 examples = ["ncly qsv geocache prune 30d --force --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2053,7 +2053,7 @@ summary = "qsv.group.viz"
 path = "qsv viz smart"
 summary = "qsv.command.viz_smart"
 examples = ["ncly qsv viz smart data.csv out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2069,7 +2069,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz bar"
 summary = "qsv.command.viz_bar"
 examples = ["ncly qsv viz bar data.csv g x sum out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2088,7 +2088,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz line"
 summary = "qsv.command.viz_line"
 examples = ["ncly qsv viz line data.csv x y out.html g --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2107,7 +2107,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz scatter"
 summary = "qsv.command.viz_scatter"
 examples = ["ncly qsv viz scatter data.csv x y out.html g --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2126,7 +2126,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz scatter3d"
 summary = "qsv.command.viz_scatter3d"
 examples = ["ncly qsv viz scatter3d data.csv x y z out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2145,7 +2145,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz histogram"
 summary = "qsv.command.viz_histogram"
 examples = ["ncly qsv viz histogram data.csv x out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2162,7 +2162,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz box"
 summary = "qsv.command.viz_box"
 examples = ["ncly qsv viz box data.csv x out.html g --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2180,7 +2180,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz violin"
 summary = "qsv.command.viz_violin"
 examples = ["ncly qsv viz violin data.csv x out.html g --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2198,7 +2198,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz pie"
 summary = "qsv.command.viz_pie"
 examples = ["ncly qsv viz pie data.csv g out.html x --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2216,7 +2216,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz funnel"
 summary = "qsv.command.viz_funnel"
 examples = ["ncly qsv viz funnel data.csv g out.html x --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2234,7 +2234,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz heatmap"
 summary = "qsv.command.viz_heatmap"
 examples = ["ncly qsv viz heatmap data.csv out.html x,y --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2251,7 +2251,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz contour"
 summary = "qsv.command.viz_contour"
 examples = ["ncly qsv viz contour data.csv x y out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2269,7 +2269,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz candlestick"
 summary = "qsv.command.viz_candlestick"
 examples = ["ncly qsv viz candlestick ohlc.csv d o h l c out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2290,7 +2290,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz ohlc"
 summary = "qsv.command.viz_ohlc"
 examples = ["ncly qsv viz ohlc ohlc.csv d o h l c out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2311,7 +2311,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz sankey"
 summary = "qsv.command.viz_sankey"
 examples = ["ncly qsv viz sankey flow.csv s t out.html v --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2330,7 +2330,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz radar"
 summary = "qsv.command.viz_radar"
 examples = ["ncly qsv viz radar data.csv x,y,z out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2347,7 +2347,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz barpolar"
 summary = "qsv.command.viz_barpolar"
 examples = ["ncly qsv viz barpolar data.csv g out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2364,7 +2364,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz ternary"
 summary = "qsv.command.viz_ternary"
 examples = ["ncly qsv viz ternary data.csv x,y,z out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2381,7 +2381,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz treemap"
 summary = "qsv.command.viz_treemap"
 examples = ["ncly qsv viz treemap data.csv g,h out.html x --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2399,7 +2399,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz sunburst"
 summary = "qsv.command.viz_sunburst"
 examples = ["ncly qsv viz sunburst data.csv g,h out.html x --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2417,7 +2417,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz icicle"
 summary = "qsv.command.viz_icicle"
 examples = ["ncly qsv viz icicle data.csv g,h out.html x --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2435,7 +2435,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz splom"
 summary = "qsv.command.viz_splom"
 examples = ["ncly qsv viz splom data.csv out.html x,y --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2452,7 +2452,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz parcats"
 summary = "qsv.command.viz_parcats"
 examples = ["ncly qsv viz parcats data.csv g,h out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2469,7 +2469,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz parcoords"
 summary = "qsv.command.viz_parcoords"
 examples = ["ncly qsv viz parcoords data.csv out.html x,y --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2486,7 +2486,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz map"
 summary = "qsv.command.viz_map"
 examples = ["ncly qsv viz map place.csv lat lon out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2504,7 +2504,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz geo"
 summary = "qsv.command.viz_geo"
 examples = ["ncly qsv viz geo place.csv lat lon out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2522,7 +2522,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz choropleth"
 summary = "qsv.command.viz_choropleth"
 examples = ["ncly qsv viz choropleth iso.csv iso v out.html --dry-run"]
-effects = { user_writes = true, network = false, paid = false }
+effects = { user_writes = true }
 modes = { dry_run = true }
 requires = { bins = ["qsv"] }
 args = [
@@ -2542,7 +2542,7 @@ result = { schema = { type = "object", required = ["output", "bytes_written", "c
 path = "qsv viz geokeys"
 summary = "qsv.command.viz_geokeys"
 examples = ["ncly qsv viz geokeys iso.csv iso reg.json --json"]
-effects = { user_writes = false, network = false, paid = false }
+effects = { user_writes = false }
 requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },

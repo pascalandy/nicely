@@ -20,6 +20,9 @@ func (j *job) restoreNames(path string) error {
 	if err != nil {
 		return &RuntimeError{Detail: err.Error()}
 	}
+	if !bytes.Contains(data, []byte(filepath.Base(j.ws.dir))) {
+		return nil
+	}
 	fixed := data
 	for private, name := range j.staged {
 		if script {
@@ -36,9 +39,6 @@ func (j *job) restoreNames(path string) error {
 		fixed = spelled.ReplaceAllLiteral(fixed, []byte(name))
 	}
 	fixed = bytes.ReplaceAll(fixed, []byte(j.ws.dir+string(filepath.Separator)), nil)
-	if bytes.Equal(fixed, data) {
-		return nil
-	}
 	if err := os.WriteFile(path, fixed, 0o600); err != nil {
 		return &RuntimeError{Detail: err.Error()}
 	}

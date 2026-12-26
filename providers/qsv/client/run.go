@@ -2,33 +2,36 @@ package client
 
 import (
 	"context"
+	"io"
 	"os"
+	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
-// feed runs qsv with a file on its standard input. sdk/wrap gives an empty one, so this call uses the runner itself.
+// feed runs qsv, with a file on its standard input or with an empty one. One call can run qsv several times.
+// So it uses the program that Run checked, through the runner, instead of a new version probe for each run.
 func (j *job) feed(p wrap.Program, stdin string, accept ...int) (wrap.Ended, error) {
-	if stdin == "" {
-		return j.exec(p, accept...)
+	var in io.Reader = strings.NewReader("")
+	if stdin != "" {
+		f, err := os.Open(stdin)
+		if err != nil {
+			return wrap.Ended{}, &RuntimeError{Detail: err.Error()}
+		}
+		defer func() { _ = f.Close() }()
+		in = f
 	}
-	found, problem := wrap.Check(j.ctx, j.call, p)
-	if problem != nil {
-		return wrap.Ended{}, &WrapOutcomeError{Outcome: *problem}
-	}
-	in, err := os.Open(stdin)
-	if err != nil {
-		return wrap.Ended{}, &RuntimeError{Detail: err.Error()}
-	}
-	defer func() { _ = in.Close() }()
 	work, cancel := context.WithTimeout(j.ctx, p.Timeout)
 	defer cancel()
 	stdout, stderr := runner.Capture{Limit: p.OutputLimit}, runner.Capture{Limit: p.OutputLimit}
-	program := runner.Program{Path: found.Path, Args: p.Args, Env: runner.Environ(os.Environ(), p.Env), Stdin: in, Stdout: &stdout, Stderr: &stderr}
-	if p.Stdout != nil {
+	program := runner.Program{Path: j.qsv, Args: p.Args, Env: runner.Environ(os.Environ(), p.Env), Stdin: in, Stdout: &stdout, Stderr: &stderr}
+	switch {
+	case p.Stdout != nil:
 		program.Stdout = p.Stdout
+	case p.DiscardStdout:
+		program.Stdout = io.Discard
 	}
 	result, err := runner.Run(work, program)
 	switch {
