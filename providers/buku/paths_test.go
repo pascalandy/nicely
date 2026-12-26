@@ -41,14 +41,17 @@ func TestPaths(t *testing.T) {
 	}
 	holds(t, "real/b.db", schema+both+"\n")
 	refuses(t, request(t, dir, "import", []string{"none/../-in.html"}, nil), client.CodeFileNotFound, dir)
-	for _, output := range []string{"-out.md", "link/../a.md"} {
-		put(t, dir, "b.db", schema+"["+two+"]\n")
-		if v, _ := run(t, request(t, dir, "export", []string{output}, flags{"dry-run": "true"})); v.Exit != 0 {
-			t.Errorf("%s: %+v", output, v)
+	refuses(t, request(t, dir, "export", []string{"none/../a.md"}, nil), usage, ".")
+	for output, file := range map[string]string{"-out.md": "-out.md", "link/../a.md": "real/a.md"} {
+		for _, dry := range []string{"true", "false"} {
+			put(t, dir, "b.db", schema+"["+two+"]\n")
+			if v, _ := run(t, request(t, dir, "export", []string{output}, flags{"dry-run": dry})); v.Exit != 0 {
+				t.Errorf("%s, dry %s: %+v", output, dry, v)
+			}
+			if _, err := os.Lstat(file); (err != nil) != (dry == "true") {
+				t.Errorf("%s, dry %s: %v", file, dry, err)
+			}
 		}
-	}
-	if _, err := os.Lstat("-out.md"); err == nil {
-		t.Error("the dry run wrote a file")
 	}
 }
 

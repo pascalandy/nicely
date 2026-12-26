@@ -418,6 +418,20 @@
        }
       }
      }
+    },
+    {
+     "Job": "list-bookmarks",
+     "ID": "list-cut-database",
+     "Args": [
+      "list",
+      "--database",
+      "cut.db",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "BUKU_DATABASE_INVALID"
+     }
     }
    ]
   },

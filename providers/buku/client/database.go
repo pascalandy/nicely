@@ -61,11 +61,15 @@ func open(given string, create, write bool) (database, error) {
 		return database{}, err
 	}
 	// Without its folder, a path such as none/../b.db leads nowhere. The names below would drop none/.. from it.
-	if _, err := os.Stat(trimmed(path)); given != "" && errors.Is(err, fs.ErrNotExist) {
-		if create {
+	if info, err := os.Stat(trimmed(path)); given != "" {
+		switch {
+		case errors.Is(err, fs.ErrNotExist) && !create:
+			return database{}, &CodeError{Code: CodeDatabaseNotFound, Detail: path}
+		case errors.Is(err, fs.ErrPermission):
+			return database{}, &CodeError{Code: CodePermissionDenied, Detail: path}
+		case err != nil || !info.IsDir():
 			return database{}, &InvalidError{Hint: "database", Detail: path}
 		}
-		return database{}, &CodeError{Code: CodeDatabaseNotFound, Detail: path}
 	}
 	// buku removes ".." from a path before it follows a link, so it gets the real path.
 	d := database{path: path}
@@ -160,6 +164,12 @@ func (d database) copyTo(to string) error {
 	}
 	if stamp(d.path) != d.stamp {
 		return &CodeError{Code: CodeDatabaseLocked, Detail: d.path}
+	}
+	// SQLite reads the lost end of a cut file as zeros, and a write would keep them.
+	if cut, err := cutFile("db", to); err != nil {
+		return err
+	} else if cut {
+		return &CodeError{Code: CodeDatabaseInvalid, Detail: d.path}
 	}
 	for _, part := range parts {
 		if content, err := os.ReadFile(to + part); err == nil && table.Match(content) {

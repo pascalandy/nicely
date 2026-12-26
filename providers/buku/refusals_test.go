@@ -85,6 +85,10 @@ func TestRefusals(t *testing.T) {
 		"closed parent":       {"add", b, nil, says("[Errno 13] Permission denied: '/x/buku'", "1"), both, client.CodePermissionDenied},
 		"no parent":           {"list", nil, flags{"database": "$D/none/../locked.db"}, "", nil, client.CodeDatabaseNotFound},
 		"no parent to add":    {"add", b, flags{"database": "$D/none/../locked.db"}, "", both, usage},
+		"file as parent":      {"list", nil, flags{"database": "$D/kept.md/../locked.db"}, "", nil, usage},
+		"file as parent, add": {"add", b, flags{"database": "$D/kept.md/../locked.db"}, "", both, usage},
+		"cut database":        {"list", nil, flags{"database": "$D/cut.db"}, "", nil, client.CodeDatabaseInvalid},
+		"cut database, add":   {"add", b, flags{"database": "$D/cut.db"}, "", both, client.CodeDatabaseInvalid},
 		"lost link":           {"add", b, flags{"database": "$D/lost.db"}, "", both, usage},
 		"drifted search":      {"search", words, nil, "", flags{"MATCHES": "drift"}, contract.Runtime},
 		"drifted record":      {"search", words, nil, "", flags{"MATCHES": `[{"index":1}]`}, contract.Runtime},
@@ -113,6 +117,8 @@ func TestRefusals(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			fakeTool(t, tc.extra, tc.env)
 			dir := folder(t)
+			// The header names three pages of 512 bytes, and the file holds two.
+			put(t, dir, "cut.db", "SQLite format 3\x00\x02\x00"+strings.Repeat("\x00", 10)+"\x00\x00\x00\x03"+strings.Repeat("\x00", 992)+schema)
 			put(t, dir, "cut.html", `<DL><p><DT><A HREF="https://example.com/b">B</A>`)
 			if err := errors.Join(os.Symlink("nothing.db", dir+"/lost.db"), os.Mkdir(dir+"/folder.md", 0o700)); err != nil {
 				t.Fatal(err)

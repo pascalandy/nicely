@@ -14,8 +14,13 @@ var (
 	listEnd   = regexp.MustCompile(`(?i)</dl>`)
 	pageStart = regexp.MustCompile(`(?i)<html[\s>]`)
 	pageEnd   = regexp.MustCompile(`(?i)</html>`)
+	linkStart = regexp.MustCompile(`(?i)<a\s`)
+	linkEnd   = regexp.MustCompile(`(?i)</a>`)
+	// The marks start a line with a bookmark. buku reads Markdown without a dash, and Org headings of each level.
+	markdownMark = regexp.MustCompile(`^(?:- |\[|<)`)
+	orgMark      = regexp.MustCompile(`^\*+ `)
 	// markdownLine and orgLine match one whole bookmark, as buku reads and writes it.
-	markdownLine = regexp.MustCompile(`^- (?:\[.*\]\(.*\)|<.*>)(?:\s+<!-- TAGS: .* -->)?\s*$`)
+	markdownLine = regexp.MustCompile(`^(?:- )?(?:\[.*\]\(.*\)|<.*>)(?:\s+<!-- TAGS: .* -->)?\s*$`)
 	orgLine      = regexp.MustCompile(`^\*+ (?:\[\[.*\]\](?:\s+:.*:)?\s*$|[^\[]*$)`)
 )
 
@@ -30,13 +35,13 @@ func cutFile(kind, path string) (bool, error) {
 	count := func(e *regexp.Regexp) int { return len(e.FindAllIndex(content, -1)) }
 	switch kind {
 	case "html":
-		return count(listStart) > count(listEnd) || count(pageStart) > count(pageEnd), nil
+		return count(listStart) > count(listEnd) || count(pageStart) > count(pageEnd) || count(linkStart) > count(linkEnd), nil
 	case "xbel":
 		return !bytes.HasSuffix(bytes.TrimSpace(content), []byte("</xbel>")), nil
 	case "md":
-		return cutLine(content, "- ", markdownLine), nil
+		return cutLine(content, markdownMark, markdownLine), nil
 	case "org":
-		return cutLine(content, "* ", orgLine), nil
+		return cutLine(content, orgMark, orgLine), nil
 	case "db":
 		// With a write-ahead log, the pages of the file itself can lag behind.
 		if _, err := os.Stat(path + "-wal"); errors.Is(err, fs.ErrNotExist) {
@@ -46,9 +51,9 @@ func cutFile(kind, path string) (bool, error) {
 	return false, nil
 }
 
-func cutLine(content []byte, mark string, whole *regexp.Regexp) bool {
+func cutLine(content []byte, mark, whole *regexp.Regexp) bool {
 	last := content[bytes.LastIndexByte(content, '\n')+1:]
-	return bytes.HasPrefix(last, []byte(mark)) && !whole.Match(last)
+	return mark.Match(last) && !whole.Match(last)
 }
 
 // cutDatabase compares the size of an SQLite file with the number of pages in its header.

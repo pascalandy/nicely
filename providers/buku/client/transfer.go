@@ -153,13 +153,12 @@ func (c Client) Export(ctx context.Context, call provider.Call, w Write, output,
 			return err
 		}
 		var content []byte
-		var err error
+		var err, failed error
 		// buku runs inside Publish, which then sees every change of the output since its start.
 		result.Bytes, err = out.Publish(
 			func(stage string) error {
-				var err error
-				if content, err = c.staged(ctx, d, dir, &result); err != nil {
-					return err
+				if content, failed = c.staged(ctx, d, dir, &result); failed != nil {
+					return failed
 				}
 				return os.WriteFile(stage, content, 0o600)
 			},
@@ -171,6 +170,9 @@ func (c Client) Export(ctx context.Context, call provider.Call, w Write, output,
 				return err
 			},
 		)
+		if failed != nil {
+			return failed // It names the database, not the output.
+		}
 		if err != nil {
 			return outputError(output, err)
 		}

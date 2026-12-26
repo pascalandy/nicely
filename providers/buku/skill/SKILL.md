@@ -30,7 +30,7 @@ It works on the bookmarks of the user. To work on another database, pass `--data
 ## Move
 
 - `import` keeps the title and the note of a known address, and adds the new tags. From a `db` file, it adds only new addresses. A repeat is safe
-- `import` refuses a file that was cut. A Markdown or Org file has no end mark, so a cut between two lines stays unseen
+- `import` refuses a file that was cut. A Markdown or Org file has no end mark, so a cut between two lines stays unseen. A cut database is refused by every command
 - `import` of HTML or JSON also turns the name of the folder of a bookmark into a tag
 - buku skips addresses such as `file://`, `about:`, and `chrome://` in an import, except from a `db` file. Compare `found` with the file
 - `export` to `db` keeps everything. Markdown and Org leave out the notes, and Org changes tags with spaces
