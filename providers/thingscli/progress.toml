@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli inbox"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:15"
 
 [[jobs]]
 id = "today"
@@ -20,8 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli today"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:30"
 
 [[jobs]]
 id = "upcoming"
@@ -30,8 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli upcoming"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:45"
 
 [[jobs]]
 id = "anytime"
@@ -40,8 +46,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli anytime"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:60"
 
 [[jobs]]
 id = "completed"
@@ -50,8 +58,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli completed"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:75"
 
 [[jobs]]
 id = "someday"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli someday"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:90"
 
 [[jobs]]
 id = "canceled"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli canceled"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:105"
 
 [[jobs]]
 id = "trash"
@@ -80,8 +94,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli trash"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:120"
 
 [[jobs]]
 id = "todos"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli todos"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:135"
 
 [[jobs]]
 id = "all"
@@ -100,8 +118,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli all"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:150"
 
 [[jobs]]
 id = "areas"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli areas"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:165"
 
 [[jobs]]
 id = "projects"
@@ -120,8 +142,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli projects"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:180"
 
 [[jobs]]
 id = "logbook"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli logbook"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:195"
 
 [[jobs]]
 id = "logtoday"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli logtoday"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:210"
 
 [[jobs]]
 id = "createdtoday"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli createdtoday"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:225"
 
 [[jobs]]
 id = "tags"
@@ -160,8 +190,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli tags"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:240"
 
 [[jobs]]
 id = "deadlines"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli deadlines"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:255"
 
 [[jobs]]
 id = "search"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "thingscli search"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "0.2.1"
+evidence = "providers/thingscli/live.json:270"
 
 [[jobs]]
 id = "feedback"
