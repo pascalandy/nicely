@@ -847,7 +847,7 @@
       "Files": {
        "b.db": {
         "Exists": true,
-        "Prefix": "53514c69746520666f726d6174203300"
+        "Same": true
        }
       }
      }
