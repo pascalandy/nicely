@@ -1,0 +1,171 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "2a38ba69ddf0ce3d42998d06e78f9e67fe329a448c41f54c17e4ed89d119e4d3"
+
+[[jobs]]
+id = "copy"
+source = "rsync"
+flags = []
+class = "command"
+wave = 1
+command = "rsync copy"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "list"
+source = "rsync"
+flags = ["--list-only"]
+class = "command"
+wave = 1
+command = "rsync list"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "compare"
+source = "rsync"
+flags = ["--dry-run", "--itemize-changes"]
+class = "command"
+wave = 1
+command = "rsync compare"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "sync"
+source = "rsync"
+flags = ["--recursive"]
+class = "command"
+wave = 1
+command = "rsync sync"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "snapshot"
+source = "rsync"
+flags = ["--recursive", "--link-dest"]
+class = "command"
+wave = 1
+command = "rsync snapshot"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "batch-create"
+source = "rsync"
+flags = ["--only-write-batch"]
+class = "command"
+wave = 1
+command = "rsync batch create"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "batch-apply"
+source = "rsync"
+flags = ["--read-batch"]
+class = "command"
+wave = 1
+command = "rsync batch apply"
+status = "implemented"
+owner = "claude-opus-5-6"
+
+[[jobs]]
+id = "mirror"
+source = "rsync"
+flags = ["--recursive", "--delete"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the maintainer of the SDK"
+last_failure = "The first command that deletes a user file needs the OS trash of the SDK, which does not exist yet (COR-629)"
+
+[[jobs]]
+id = "move"
+source = "rsync"
+flags = ["--remove-source-files"]
+class = "command"
+wave = 1
+status = "blocked"
+owner = "the maintainer of the SDK"
+last_failure = "The first command that deletes a user file needs the OS trash of the SDK, which does not exist yet (COR-629)"
+
+[[jobs]]
+id = "remote-push"
+source = "rsync SRC HOST:DEST"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote-pull"
+source = "rsync HOST:SRC DEST"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote-list"
+source = "rsync HOST:SRC"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-push"
+source = "rsync SRC HOST::DEST"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-pull"
+source = "rsync HOST::SRC DEST"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-list"
+source = "rsync HOST::"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-serve"
+source = "rsync"
+flags = ["--daemon"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "batch-write"
+source = "rsync"
+flags = ["--write-batch"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+source = "rsync"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "rsync"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

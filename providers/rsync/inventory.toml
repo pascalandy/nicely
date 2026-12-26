@@ -1,0 +1,384 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "rsync"
+executable = "rsync"
+public_name = "rsync"
+version = "3.5.2-g41bbd895"
+
+[[sources]]
+id = "rsync-help"
+kind = "help"
+revision = "3.5.2-g41bbd895"
+location = "sources/rsync-help.txt"
+sha256 = "1925972e39b9b1edd4bf210d878556ef16575cc032abeeb50cc76efb8c51f986"
+items = ["copy", "list", "compare", "sync", "snapshot", "batch-create", "batch-apply", "mirror", "move", "remote-push", "remote-pull", "remote-list", "daemon-push", "daemon-pull", "daemon-list", "daemon-serve", "batch-write", "show-help", "show-version", "list-exclude", "compare-exclude", "sync-exclude", "snapshot-exclude", "sync-checksum"]
+
+[[sources]]
+id = "rsync-manual"
+kind = "manual"
+revision = "3.5.2-g41bbd895"
+location = "sources/rsync-manual.txt"
+sha256 = "acc420e0dc55db3fc375a03fc3dde553a9ed1a39feb47ac361d4cec1f662dac7"
+items = ["batch-create-folder", "batch-apply-folder"]
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compare"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "snapshot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch-apply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mirror"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remote-push"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote-pull"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote-list"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-push"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-pull"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-list"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "daemon-serve"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "batch-write"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "copy"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "list"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--list-only"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "compare"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--dry-run", "--itemize-changes"]
+target = "result"
+job = "compare"
+
+[[coverage]]
+id = "sync"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--recursive"]
+target = "result"
+job = "sync"
+
+[[coverage]]
+id = "snapshot"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--recursive", "--link-dest"]
+target = "result"
+job = "snapshot"
+
+[[coverage]]
+id = "batch-create"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--only-write-batch"]
+target = "result"
+job = "batch-create"
+
+[[coverage]]
+id = "batch-apply"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--read-batch"]
+target = "result"
+job = "batch-apply"
+
+[[coverage]]
+id = "mirror"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--recursive", "--delete"]
+target = "result"
+job = "mirror"
+
+[[coverage]]
+id = "move"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--remove-source-files"]
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "batch-create-folder"
+source_id = "rsync-manual"
+kind = "operation"
+source = "rsync"
+flags = ["--recursive", "--only-write-batch"]
+target = "variant"
+job = "batch-create"
+name = "folder"
+assertion = "batch-create-folder"
+
+[[coverage]]
+id = "batch-apply-folder"
+source_id = "rsync-manual"
+kind = "operation"
+source = "rsync"
+flags = ["--recursive", "--read-batch"]
+target = "variant"
+job = "batch-apply"
+name = "folder"
+assertion = "batch-apply-folder"
+
+[[coverage]]
+id = "list-exclude"
+source_id = "rsync-help"
+kind = "flag"
+source = "rsync"
+flags = ["--list-only", "--exclude"]
+target = "parameter"
+job = "list"
+name = "exclude"
+assertion = "list-exclude"
+
+[[coverage]]
+id = "compare-exclude"
+source_id = "rsync-help"
+kind = "flag"
+source = "rsync"
+flags = ["--dry-run", "--itemize-changes", "--exclude"]
+target = "parameter"
+job = "compare"
+name = "exclude"
+assertion = "compare-exclude"
+
+[[coverage]]
+id = "sync-exclude"
+source_id = "rsync-help"
+kind = "flag"
+source = "rsync"
+flags = ["--recursive", "--exclude"]
+target = "parameter"
+job = "sync"
+name = "exclude"
+assertion = "sync-exclude"
+
+[[coverage]]
+id = "snapshot-exclude"
+source_id = "rsync-help"
+kind = "flag"
+source = "rsync"
+flags = ["--recursive", "--link-dest", "--exclude"]
+target = "parameter"
+job = "snapshot"
+name = "exclude"
+assertion = "snapshot-exclude"
+
+[[coverage]]
+id = "sync-checksum"
+source_id = "rsync-help"
+kind = "flag"
+source = "rsync"
+flags = ["--recursive", "--checksum"]
+target = "parameter"
+job = "sync"
+name = "checksum"
+assertion = "sync-checksum"
+
+[[coverage]]
+id = "remote-push"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync SRC HOST:DEST"
+flags = []
+target = "exclusion"
+job = "remote-push"
+
+[[coverage]]
+id = "remote-pull"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync HOST:SRC DEST"
+flags = []
+target = "exclusion"
+job = "remote-pull"
+
+[[coverage]]
+id = "remote-list"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync HOST:SRC"
+flags = []
+target = "exclusion"
+job = "remote-list"
+
+[[coverage]]
+id = "daemon-push"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync SRC HOST::DEST"
+flags = []
+target = "exclusion"
+job = "daemon-push"
+
+[[coverage]]
+id = "daemon-pull"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync HOST::SRC DEST"
+flags = []
+target = "exclusion"
+job = "daemon-pull"
+
+[[coverage]]
+id = "daemon-list"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync HOST::"
+flags = []
+target = "exclusion"
+job = "daemon-list"
+
+[[coverage]]
+id = "daemon-serve"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--daemon"]
+target = "exclusion"
+job = "daemon-serve"
+
+[[coverage]]
+id = "batch-write"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--write-batch"]
+target = "exclusion"
+job = "batch-write"
+
+[[coverage]]
+id = "show-help"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "rsync-help"
+kind = "operation"
+source = "rsync"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

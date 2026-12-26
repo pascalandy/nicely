@@ -2448,7 +2448,9 @@ command = "sudo pacman -S rclone"
 kind = "cli"
 collections = ["backup"]
 evidence = "brew 143,070 (#143)"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "rsync"
 
 [tool.rsync.install.macos]
 with = "brew"

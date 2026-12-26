@@ -1,0 +1,208 @@
+# Intake record for rsync 3.5.2.
+# Every experiment ran on generated files inside the private attempt workspace.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the executable rsync prints 'rsync  version 3.5.2-g41bbd895  protocol version 33'. Arch Linux installs it with sudo pacman -S rsync and macOS with brew install rsync. A local job needs no account, key, payment, or network."
+source = "sources/rsync-help.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "the header of --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Operations: rsync has no subcommand. Its flags and the form of its arguments select the result: a local copy, a listing, a trial report, a batch, or a transfer with a remote shell or a daemon."
+source = "sources/rsync-help.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "the usage lines and the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Remote names: a colon before the first slash of an argument names a host. The client therefore starts each relative path with './', so no local command contacts another machine."
+source = "sources/rsync-help.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "the usage lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Batches: --only-write-batch records an update without changing the destination, and also writes a script beside the batch. --read-batch applies it. The destination must equal the one that made the batch."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "BATCH MODE"
+
+[[facts]]
+kind = "sourced"
+statement = "Caller defaults: RSYNC_ variables and CVSIGNORE change options. The client empties each documented one. It also sets HOME to a path without ~/.popt, whose aliases can redefine an option."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "ENVIRONMENT VARIABLES"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit codes: 1 syntax, 2 protocol, 3 file selection, 12 data stream, 20 signal, 23 partial transfer, 24 vanished source, 30 timeout."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "EXIT VALUES"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: listings and changes are text. The client sets LC_ALL=C, TZ=UTC0, and a fixed --out-format, decodes the escapes, and answers RUNTIME on an unknown line."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "--list-only and --itemize-changes on names with a line feed and an accent"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: rsync exits 0 after it discards a batch update for a wrong or damaged input. Only --verbose prints 'failed verification -- update discarded'. The client reads that line and answers RSYNC_BATCH_MISMATCH."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "--read-batch on another basis and on a damaged batch"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a plain copy skips a folder or a link and exits 0. The client checks the input, passes --copy-links, and compares the bytes of the result."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "rsync on a folder without --recursive"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps that do not apply to the local jobs: create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, partial-batch, and prompt."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "every local run"
+
+[[facts]]
+kind = "sourced"
+statement = "Folder batches: --read-batch updates a tree in place, and --delete also removes entries. The client applies the batch to a private copy of the old folder, then publishes it as a new folder. So no file of the user changes."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "BATCH MODE"
+
+[[facts]]
+kind = "sourced"
+statement = "Snapshots: --link-dest hard-links a file that did not change since the named folder, in its preserved attributes too. The destination should be a new folder."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "--link-dest=DIR"
+
+[[facts]]
+kind = "sourced"
+statement = "Remote jobs: rsync contacts another machine through a remote shell for one colon, and through an rsync daemon for two colons or rsync://. A push, a pull, a remote listing and the daemon need that machine or a server, so the exclusion of the human covers them."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "GENERAL"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: --exclude and --checksum are exposed. Flags that tune a transfer stay unexposed, such as --update, --backup, --copy-dest, --include, --files-from, --sparse, --partial, --bwlimit, --compress, --chmod, --hard-links, --acls and --xattrs. No live assertion can set the time of a fixture, so none can prove --update."
+source = "sources/rsync-help.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "the options"
+
+[[facts]]
+kind = "sourced"
+statement = "Duplicate: --write-batch is a sync that also records its batch. rsync batch create, then rsync sync, give both results."
+source = "sources/rsync-manual.txt"
+revision = "rsync 3.5.2-g41bbd895"
+read = "--write-batch=FILE"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: with --checksum --dry-run, rsync exits 0 on a file that it cannot read and reports a changed content. The client checks the access to each changed file, and answers RSYNC_PERMISSION_DENIED."
+source = "isolated rsync 3.5.2 experiments"
+revision = "rsync 3.5.2-g41bbd895"
+read = "compare of a file with mode 000"
+
+[[facts]]
+kind = "unknown"
+statement = "The SDK has no OS trash (COR-629), and the first command that deletes a user file needs it. --delete removes files for good."
+id = "mirror"
+
+[[facts]]
+kind = "unknown"
+statement = "The SDK has no OS trash (COR-629), and --remove-source-files removes the source for good."
+id = "move"
+
+[[experiments]]
+command = "rsync --list-only src/"
+result = "exit 0; one line per entry: mode, size, date, time, name with \\#ooo escapes"
+
+[[experiments]]
+command = "rsync -rlnic --delete src/ dst/"
+result = "exit 0; '*deleting', '>fcsT......', '>f+++++++++', 'cL+++++++++', 'cd+++++++++', and 'skipping non-regular file' lines"
+
+[[experiments]]
+command = "rsync -rlptO -n c/ e/ where a file replaces a folder with content"
+result = "exit 23; stdout: cannot delete non-empty directory: x; stderr: could not make way for new regular file: x"
+
+[[experiments]]
+command = "rsync -rlptO -n g/ h/ where a folder replaces a file"
+result = "exit 0; prints a new folder, and a real run would delete the file without a word"
+
+[[experiments]]
+command = "rsync nope.txt out.txt"
+result = "exit 23; stderr: link_stat ... failed: No such file or directory (2)"
+
+[[experiments]]
+command = "rsync unreadable.txt out.txt"
+result = "exit 23; stderr: failed to open ...: Permission denied (13)"
+
+[[experiments]]
+command = "rsync a.txt nodir/x/out.txt"
+result = "exit 3; stderr: change_dir ... failed: No such file or directory (2)"
+
+[[experiments]]
+command = "rsync src out.txt"
+result = "exit 0; prints 'skipping directory src' and writes nothing"
+
+[[experiments]]
+command = "rsync -I --only-write-batch=st/b ./new ./old, then --read-batch=st/b on a copy of old"
+result = "exit 0; the copy equals new"
+
+[[experiments]]
+command = "rsync -I -v --read-batch=st/b on another file"
+result = "exit 0; stdout: WARNING: new failed verification -- update discarded"
+
+[[experiments]]
+command = "rsync -I --read-batch=<truncated batch>"
+result = "never ends. With --timeout=3, exit 30"
+
+[[experiments]]
+command = "rsync -I --read-batch=<text file>"
+result = "exit 2; the protocol version in the batch file is too new"
+
+[[experiments]]
+command = "rsync -I --read-batch=<empty file>"
+result = "exit 12; connection unexpectedly closed"
+
+[[experiments]]
+command = "rsync --read-batch=<batch of a folder> without --recursive"
+result = "exit 1; Incompatible options specified for inc-recursive batch file"
+
+[[experiments]]
+command = "rsync -I -v --timeout=1 --read-batch=st/b on a valid batch of a file of 1.5 GB"
+result = "exit 30 after 1 s, so a fixed limit refuses valid work. The client adds one second per 20 MB to a base of 10 s"
+
+[[experiments]]
+command = "ncly rsync batch apply on the same batch"
+result = "exit 0 in 28 s; the output equals the new file"
+
+[[experiments]]
+command = "rsync -rlptI --delete --only-write-batch=b new/ old/, then --read-batch=b on a copy of old"
+result = "exit 0; the copy equals new, also after a deletion"
+
+[[experiments]]
+command = "rsync -rlptI --delete -v --timeout=3 --read-batch=b on a folder with another big file"
+result = "exit 30; stderr: WARNING: big failed verification -- update discarded (may try again)."
+
+[[experiments]]
+command = "rsync -rlptI --read-batch=<batch of one file> on a folder"
+result = "exit 0 and one changed file in the folder; stdout: Clearing the --recurse (-r) option to match the batchfile."
+
+[[experiments]]
+command = "rsync -rlpt --link-dest=<old> -n -i -i new/ snap/"
+result = "exit 0; \"hf         \" for each file to link, and \">f\" for each file to copy"
+
+[[experiments]]
+command = "rsync -rlpt big/ <full tmpfs>/"
+result = "exit 11; stderr: write failed on ...: No space left on device (28)"

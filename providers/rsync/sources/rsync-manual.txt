@@ -1,0 +1,499 @@
+Excerpt of rsync(1) 3.5.2: SYNOPSIS, GENERAL, some OPTIONS, BATCH MODE, EXIT VALUES, and ENVIRONMENT VARIABLES.
+
+BATCH MODE
+     Batch  mode can be used to apply the same set of updates to many identical
+     systems.  Suppose one has a tree which is replicated on a number of hosts.
+     Now suppose some changes have been made to  this  source  tree  and  those
+     changes need to be propagated to the other hosts.  In order to do this us‐
+     ing  batch  mode,  rsync  is  run with the write-batch option to apply the
+     changes made to the source tree to one  of  the  destination  trees.   The
+     write-batch  option causes the rsync client to store in a "batch file" all
+     the information needed to repeat this operation against  other,  identical
+     destination trees.
+
+     Generating  the  batch  file once saves having to perform the file status,
+     checksum, and data block generation more than once when updating  multiple
+     destination  trees.  Multicast transport protocols can be used to transfer
+     the batch update files in parallel to many hosts at once, instead of send‐
+     ing the same data to every host individually.
+
+     To apply the recorded changes to another destination tree, run rsync  with
+     the read-batch option, specifying the name of the same batch file, and the
+     destination  tree.   Rsync updates the destination tree using the informa‐
+     tion stored in the batch file.
+
+     For your convenience, a script file is also created when  the  write-batch
+     option is used: it will be named the same as the batch file with ".sh" ap‐
+     pended.   This script file contains a command line suitable for updating a
+     destination tree using the associated batch file.  It can be executed  us‐
+     ing  a  Bourne  (or Bourne-like) shell, optionally passing in an alternate
+     destination tree pathname which is then used instead of the original  des‐
+     tination  path.  This is useful when the destination tree path on the cur‐
+     rent host differs from the one used to create the batch file.
+
+     Examples:
+
+         $ rsync --write-batch=foo -a host:/source/dir/ /adest/dir/
+         $ scp foo* remote:
+         $ ssh remote ./foo.sh /bdest/dir/
+
+         $ rsync --write-batch=foo -a /source/dir/ /adest/dir/
+         $ ssh remote rsync --read-batch=- -a /bdest/dir/ <foo
+
+     In these examples, rsync is used to update /adest/dir/  from  /source/dir/
+     and  the  information  to  repeat  this  operation  is stored in "foo" and
+     "foo.sh".  The host "remote" is then updated with the batched  data  going
+     into  the  directory /bdest/dir.  The differences between the two examples
+     reveals some of the flexibility you have in how you deal with batches:
+
+     o      The first example shows that the initial copy doesn't  have  to  be
+            local --  you can push or pull data to/from a remote host using ei‐
+            ther the remote-shell syntax or rsync daemon syntax, as desired.
+
+     o      The first example uses the created "foo.sh" file to get  the  right
+            rsync  options  when  running  the read-batch command on the remote
+            host.
+
+     o      The second example reads the batch data via standard input so  that
+            the  batch  file  doesn't  need  to be copied to the remote machine
+            first.  This example avoids the foo.sh script because it needed  to
+            use  a  modified --read-batch option, but you could edit the script
+            file if you wished to make use of it (just be sure  that  no  other
+            option  is  trying  to  use  standard  input,  such  as  the  --ex‐
+            clude-from=- option).
+
+     Caveats:
+
+     The read-batch option expects the destination tree that it is updating  to
+     be identical to the destination tree that was used to create the batch up‐
+     date  fileset.  When a difference between the destination trees is encoun‐
+     tered the update might be discarded with a warning (if the file appears to
+     be up-to-date already) or the file-update may be attempted  and  then,  if
+     the  file fails to verify, the update discarded with an error.  This means
+     that it should be safe to re-run a read-batch operation if the command got
+     interrupted.  If you wish to force the batched-update  to  always  be  at‐
+     tempted  regardless  of  the file's size and date, use the -I option (when
+     reading the batch).  If an error occurs, the destination tree will  proba‐
+     bly  be  in a partially updated state.  In that case, rsync can be used in
+     its regular (non-batch) mode of operation to fix up the destination tree.
+
+     The rsync version used on all destinations must be at least as new as  the
+     one  used to generate the batch file.  Rsync will die with an error if the
+     protocol version in the batch file is too new for the batch-reading  rsync
+     to  handle.  See also the --protocol option for a way to have the creating
+     rsync generate a batch file that an older  rsync  can  understand.   (Note
+     that batch files changed format in version 2.6.3 (September 2004), so mix‐
+     ing versions older than that with newer versions will not work.)
+
+     When  reading  a batch file, rsync will force the value of certain options
+     to match the data in the batch file if you didn't set them to the same  as
+     the  batch-writing  command.   Other  options can (and should) be changed.
+     For  instance  --write-batch  changes  to  --read-batch,  --files-from  is
+     dropped,  and  the --filter / --include / --exclude options are not needed
+     unless one of the --delete options is specified.
+
+     The code that creates the BATCH.sh file transforms any  filter/include/ex‐
+     clude  options into a single list that is appended as a "here" document to
+     the shell script file.  An advanced user can use this to  modify  the  ex‐
+     clude  list  if  a  change in what gets deleted by --delete is desired.  A
+     normal user can ignore this detail and just use the  shell  script  as  an
+     easy way to run the appropriate --read-batch command for the batched data.
+
+EXIT VALUES
+     o      0 - Success
+
+     o      1 - Syntax or usage error
+
+     o      2 - Protocol incompatibility
+
+     o      3 - Errors selecting input/output files, directories
+
+     o
+
+            o      4 - Requested action not supported. Either:
+
+                   an attempt was made to manipulate 64-bit files on a platform
+                   that cannot support them
+
+            o      an option was specified that is supported by the client  and
+                   not by the server
+
+     o      5 - Error starting client-server protocol
+
+     o      10 - Error in socket I/O
+
+     o      11 - Error in file I/O
+
+     o      12 - Error in rsync protocol data stream
+
+     o      13 - Errors with program diagnostics
+
+     o      14 - Error in IPC code
+
+     o      15 - Sibling process crashed (e.g. core dumped).
+
+     o      16 - Sibling process was killed by a signal.
+
+     o      19 - Received SIGUSR1.
+
+     o      20 - Received SIGINT, SIGTERM, or SIGHUP.
+
+     o      21 - Some error returned by waitpid()
+
+     o      22 - Error allocating core memory buffers
+
+     o      23 - Partial transfer due to error
+
+     o      24 - Partial transfer due to vanished source files
+
+     o      25 - The --max-delete limit stopped deletions
+
+     o      30 - Timeout in data send/receive
+
+     o      35 - Timeout waiting for daemon connection
+
+ENVIRONMENT VARIABLES
+     CVSIGNORE
+            The  CVSIGNORE environment variable supplements any ignore patterns
+            in .cvsignore files.  See the --cvs-exclude  option  for  more  de‐
+            tails.
+
+     RSYNC_ICONV
+            Specify a default --iconv setting using this environment variable.
+
+     RSYNC_OLD_ARGS
+            Specify  a  "1"  if you want the --old-args option to be enabled by
+            default, a "2" (or more) if you want it to be enabled  in  the  re‐
+            peated-option  state,  or a "0" to make sure that it is disabled by
+            default. When this environment variable is set to a non-zero value,
+            it supersedes the RSYNC_PROTECT_ARGS variable.
+
+            This variable is ignored if  --old-args,  --no-old-args,  or  --se‐
+            cluded-args is specified on the command line.
+
+            First supported in 3.2.4 (April 2022).
+
+     RSYNC_PROTECT_ARGS
+            Specify  a  non-zero  numeric value if you want the --secluded-args
+            option to be enabled by default, or a zero value to make sure  that
+            it is disabled by default.
+
+            This variable is ignored if --secluded-args, --no-secluded-args, or
+            --old-args is specified on the command line.
+
+            Starting  in  3.2.4  (April  2022),  this  variable  is  ignored if
+            RSYNC_OLD_ARGS is set to a non-zero value.
+
+     RSYNC_RSH
+            This environment variable allows you to override the default  shell
+            used  as the transport for rsync.  Command line options are permit‐
+            ted after the command name, just as in the --rsh (-e) option.
+
+     RSYNC_PROXY
+            This environment variable allows you to redirect your rsync  client
+            to  use a web proxy when connecting to an rsync daemon.  You should
+            set RSYNC_PROXY to a hostname:port pair.
+
+     RSYNC_PASSWORD
+            This environment variable allows you to set  the  password  for  an
+            rsync  daemon  connection,  which avoids the password prompt.  Note
+            that this does not supply a password to a  remote  shell  transport
+            such as ssh (consult its documentation for how to do that).
+
+     USER or LOGNAME
+            The USER or LOGNAME environment variables are used to determine the
+            default  username  sent to an rsync daemon.  If neither is set, the
+            username defaults to "nobody".  If both are set, USER takes  prece‐
+            dence.
+
+     RSYNC_PARTIAL_DIR
+            This  environment  variable  specifies  the  directory to use for a
+            --partial transfer without implying that partial transfers  be  en‐
+            abled.  See the --partial-dir option for full details.
+
+     RSYNC_COMPRESS_LIST
+            This  environment  variable allows you to customize the negotiation
+            of the compression algorithm by specifying an alternate order or  a
+            reduced  list of names.  Use the command rsync --version to see the
+            available compression names.  See the --compress  option  for  full
+            details.
+
+     RSYNC_CHECKSUM_LIST
+            This  environment  variable allows you to customize the negotiation
+            of the checksum algorithm by specifying an alternate order or a re‐
+            duced list of names.  Use the command rsync --version  to  see  the
+            available  checksum  names.   See  the --checksum-choice option for
+            full details.
+
+     RSYNC_MAX_ALLOC
+            This environment variable sets an allocation maximum as if you  had
+            used the --max-alloc option.
+
+     RSYNC_PORT
+            This  environment variable is not read by rsync, but is instead set
+            in its sub-environment when rsync is running the  remote  shell  in
+            combination with a daemon connection.  This allows a script such as
+            rsync-ssl  to  be able to know the port number that the user speci‐
+            fied on the command line.
+
+     HOME   This environment variable  is  used  to  find  the  user's  default
+            .cvsignore file.
+
+     RSYNC_CONNECT_PROG
+            This environment variable is mainly used in debug setups to set the
+            program  to use when making a daemon connection.  See CONNECTING TO
+            AN RSYNC DAEMON for full details.
+
+     RSYNC_SHELL
+            This environment variable is mainly used in debug setups to set the
+            program to use to run the program specified by  RSYNC_CONNECT_PROG.
+            See CONNECTING TO AN RSYNC DAEMON for full details.
+
+SYNOPSIS
+     Local:
+         rsync [OPTION...] SRC... [DEST]
+
+     Access via remote shell:
+         Pull:
+             rsync [OPTION...] [USER@]HOST:SRC... [DEST]
+         Push:
+             rsync [OPTION...] SRC... [USER@]HOST:DEST
+
+     Access via rsync daemon:
+         Pull:
+             rsync [OPTION...] [USER@]HOST::SRC... [DEST]
+             rsync [OPTION...] rsync://[USER@]HOST[:PORT]/SRC... [DEST]
+         Push:
+             rsync [OPTION...] SRC... [USER@]HOST::DEST
+             rsync [OPTION...] SRC... rsync://[USER@]HOST[:PORT]/DEST
+
+     Usages  with  just  one  SRC  argument  and no DEST argument will list the
+     source files instead of copying.
+
+     The online version of this manpage (which includes cross-linking  of  top‐
+     ics) is available at https://download.samba.org/pub/rsync/rsync.1.
+
+GENERAL
+     Rsync copies files either to or from a remote host, or locally on the cur‐
+     rent host.  It does not support copying files between two different remote
+     hosts.
+
+     There are two different ways for rsync to contact a remote system: using a
+     remote-shell program as the transport (such as ssh or rsh), or by contact‐
+     ing an rsync daemon directly via TCP.  The remote-shell transport is  used
+     whenever  the source or destination path contains a single colon (:) sepa‐
+     rator after a host specification.  In this case, the local  rsync  process
+     uses the remote shell program to start an rsync process on the remote sys‐
+     tem.   The  two rsync processes then communicate via the remote shell pro‐
+     gram to accomplish the desired transfers.  In this case,  the  files  that
+     are  accessible  on  the remote system are those accessible to the user ID
+     under which the remote shell starts the remote rsync process.
+
+     Contacting an rsync daemon directly happens when the source or destination
+     path contains a double colon (::) separator after a host specification, OR
+     when an rsync:// URL is specified.  In this case, the remote rsync  daemon
+     process  will  provide  access only to specific sets of files, called mod‐
+     ules, according to its configuration.  It is also possible to  contact  an
+     rsync daemon via a remote-shell transport; see the USING RSYNC-DAEMON FEA‐
+     TURES VIA A REMOTE-SHELL CONNECTION section for details.
+
+     As a special case, if a single source argument is specified without a des‐
+     tination, the files are listed in an output format similar to "ls -l".
+
+     If  neither the source or destination path specify a remote host, the copy
+     occurs locally (see also the --list-only option).
+
+     Rsync refers to the local side as the client and the remote  side  as  the
+     server.   The server is not to be confused with an rsync daemon.  A daemon
+     is always a server, but a server can be either a daemon or a  remote-shell
+     spawned  process.   If  the  transfer  is local, then the rsync subprocess
+     which receives the contents of the files being transferred is the server.
+
+OPTIONS
+     --checksum, -c
+            This  changes  the  way rsync checks if the files have been changed
+            and are in need of a transfer.  Without this option, rsync  uses  a
+            "quick check" that (by default) checks if each file's size and time
+            of  last  modification match between the sender and receiver.  This
+            option changes this to compare a checksum for each file that has  a
+            matching size.  Generating the checksums means that both sides will
+            expend  a  lot of disk I/O reading all the data in the files in the
+            transfer, so this can slow things down significantly (and  this  is
+            prior to any reading that will be done to transfer changed files)
+
+            The  sending  side  generates  its  checksums while it is doing the
+            file-system scan that builds the list of the available files.   The
+            receiver  generates  its  checksums when it is scanning for changed
+            files, and will checksum any file that has the  same  size  as  the
+            corresponding  sender's file: files with either a changed size or a
+            changed checksum are selected for transfer.
+
+            Note that rsync normally verifies that each  transferred  file  was
+            correctly  reconstructed on the receiving side by checking a whole-
+            file checksum that is generated as the  file  is  transferred,  but
+            that  automatic  after-the-transfer  verification has nothing to do
+            with this option's before-the-transfer "Does this file need  to  be
+            updated?" check.
+
+            The  checksum  used  is  auto-negotiated between the client and the
+            server, but can be overridden using  either  the  --checksum-choice
+            (--cc)  option or an environment variable that is discussed in that
+            option's section.
+
+     --update, -u
+            This forces rsync to skip any files which exist on the  destination
+            and have a modified time that is newer than the source file. (If an
+            existing  destination  file  has  a  modification time equal to the
+            source file's, it will be updated if the sizes are different.)
+
+            Note that this does not affect the  copying  of  directories,  sym‐
+            links,  or  other special files.  Also, a difference of object type
+            between the sender and receiver is always considered to  be  impor‐
+            tant  enough  for an update, no matter what date is on the objects.
+            For example, if the source has a directory  where  the  destination
+            has a file, the transfer would occur regardless of the timestamps.
+
+            This  option  is  a TRANSFER RULE, so don't expect any exclude side
+            effects.
+
+            A caution for those that choose to combine --inplace with --update:
+            an interrupted transfer will leave behind a partial file on the re‐
+            ceiving side that has a very recent modified  time,  so  re-running
+            the  transfer  will probably not continue the interrupted file.  As
+            such, it is usually best to avoid combining this with --inplace un‐
+            less you have implemented manual steps to  handle  any  interrupted
+            in-progress files.
+
+     --remove-source-files
+            This tells rsync to remove from the sending side the files (meaning
+            non-directories) that are a part of the transfer and have been suc‐
+            cessfully duplicated on the receiving side.
+
+            Note  that you should only use this option on source files that are
+            quiescent.  If you are using this to move files that show up  in  a
+            particular  directory over to another host, make sure that the fin‐
+            ished files get renamed into the  source  directory,  not  directly
+            written  into it, so that rsync can't possibly transfer a file that
+            is not yet fully written.  If you can't first write the files  into
+            a  different  directory,  you  should  use a naming idiom that lets
+            rsync avoid transferring files that are not yet finished (e.g. name
+            the file "foo.new" when it is written, rename it to "foo"  when  it
+            is  done,  and  then use the option --exclude='*.new' for the rsync
+            transfer).
+
+            Rsync will skip the sender-side removal, and output  an  error,  if
+            the file's size or modify time has not stayed unchanged.
+
+            If  the  copy  is local, rsync will ensure that the sender does not
+            remove a file the receiver just verified, such as when the user ac‐
+            cidentally makes the source  and  destination  directory  the  same
+            path.
+
+     --delete
+            This tells rsync to delete extraneous files from the receiving side
+            (those  that don't exist on the sending side), but only for the di‐
+            rectories that are being synchronized.  You must have  asked  rsync
+            to  send  the  whole  directory (e.g. "dir" or "dir/"), rather than
+            asking for all the files  in  a  directory  via  a  wildcard  (e.g.
+            "dir/*"),  since  the  wildcard  is expanded by the shell and rsync
+            thus gets a request to transfer individual files,  not  the  files'
+            parent  directory.   Files  that are excluded from the transfer are
+            also excluded from being deleted unless you  use  the  --delete-ex‐
+            cluded  option  or  mark  the rules as only matching on the sending
+            side (see the include/exclude modifiers in the  FILTER  RULES  sec‐
+            tion).
+
+            This  option has no effect unless either --recursive or --dirs (-d)
+            is enabled.  In the latter case, deletions only occur  in  directo‐
+            ries whose contents are being copied.
+
+            This option can be dangerous if used incorrectly! It is a very good
+            idea to first try a run using the --dry-run (-n) option to see what
+            files are going to be deleted.
+
+            If  the  sending  side detects any I/O errors, then the deletion of
+            any files at the destination will be automatically disabled.   This
+            is to prevent temporary filesystem failures (such as NFS errors) on
+            the  sending  side  from causing a massive deletion of files on the
+            destination.  You can override this with  the  --ignore-errors  op‐
+            tion.
+
+            The  --delete  option may be combined with one of the --delete-WHEN
+            options without conflict, as well as  --delete-excluded.   However,
+            if  none  of  the  --delete-WHEN  options are specified, rsync will
+            choose the --delete-during algorithm when talking  to  rsync  3.0.0
+            (March  2008) or newer, or the --delete-before algorithm when talk‐
+            ing to an older rsync.  See also --delete-delay and --delete-after.
+
+     --link-dest=DIR
+            This  option behaves like --copy-dest, but unchanged files are hard
+            linked from DIR to the destination directory.  The  files  must  be
+            identical  in  all preserved attributes (e.g. permissions, possibly
+            ownership) in order for the files to be linked together.  An  exam‐
+            ple:
+
+                rsync -av --link-dest=$PWD/prior_dir host:src_dir/ new_dir/
+
+            If files aren't linking, double-check their attributes.  Also check
+            if  some  attributes are getting forced outside of rsync's control,
+            such a mount option that squishes root to a single user, or  mounts
+            a  removable  drive  with generic ownership (such as OS X's "Ignore
+            ownership on this volume" option).
+
+            Multiple --link-dest directories may be provided, which will  cause
+            rsync  to search the list in the order specified for an exact match
+            (there is a limit of 20 such directories).  If  a  match  is  found
+            that  differs  only in attributes, a local copy is made and the at‐
+            tributes updated.  If a match is not found, a basis file  from  one
+            of the DIRs will be selected to try to speed up the transfer.
+
+            Not every filesystem can hard-link a symlink, a device node, a FIFO
+            or  a socket, and the destination need not agree with the one rsync
+            was built on -- macOS builds on APFS, which can, and may  write  to
+            HFS+,  which cannot.  Where the destination refuses to link such an
+            entry, it is copied instead and the transfer carries  on,  so  only
+            that  entry  loses  the space saving.  This applies to any refusal,
+            because the error alone does  not  identify  one:  link(2)  reports
+            EPERM  both for a filesystem without hard links and for an ordinary
+            permission refusal.  Regular files have always behaved this way.
+
+            One case is not covered.  With --hard-links (-H), a group  of  such
+            entries  hard-linked  to  each  other  in the source needs a second
+            link, from the first member to the rest, inside the destination it‐
+            self.  Where that link is refused too -- a destination that  cannot
+            hard-link  the  type  at all -- the members after the first are not
+            created and the transfer fails.  A --link-dest on another  filesys‐
+            tem is fine: only the link to DIR is impossible there, and the ones
+            within the destination still succeed.
+
+            This option works best when copying into an empty destination hier‐
+            archy, as existing files may get their attributes tweaked, and that
+            can affect alternate destination files via hard-links.  Also, item‐
+            izing of changes can get a bit muddled.  Note that prior to version
+            3.1.0  (September  2013),  an alternate-directory exact match would
+            never be found (nor linked into the destination) when a destination
+            file already exists.
+
+            Note that if you combine this  option  with  --ignore-times,  rsync
+            will  not  link  any files together because it only links identical
+            files together as a substitute for transferring the file, never  as
+            an additional check after the file is updated.
+
+            If DIR is a relative path, it is relative to the destination direc‐
+            tory.  See also --compare-dest and --copy-dest.
+
+            Note that rsync versions prior to 2.6.1 (April 2004) had a bug that
+            could  prevent  --link-dest  from working properly for a non-super-
+            user when --owner (-o) was specified (or implied).  You  can  work-
+            around  this  bug  by avoiding the -o option (or using --no-o) when
+            sending to a really old remote rsync.
+
+     --write-batch=FILE
+            Record a file that can later be applied to another identical desti‐
+            nation  with  --read-batch.   See  the "BATCH MODE" section for de‐
+            tails, and also the --only-write-batch option.
+
+            This option overrides the negotiated checksum & compress lists  and
+            always   negotiates  a  choice  based  on  old-school  md5/md4/zlib
+            choices.  This means batch mode is not compatible with  newer  com‐
+            pression choices such as zstd or lz4.

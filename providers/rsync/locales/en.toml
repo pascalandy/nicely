@@ -1,0 +1,277 @@
+# English catalog for ncly rsync.
+
+["rsync.summary"]
+description = "One-line summary of the rsync provider"
+other = "Copy, sync, compare, snapshot, and list local files and folders, and make batch updates"
+
+["rsync.command.batch"]
+description = "Summary of the rsync batch group"
+other = "Record the update of a file or a folder as a batch, or apply it"
+
+["rsync.command.copy"]
+description = "Summary of rsync copy"
+other = "Copy the content of one local file to a new path"
+
+["rsync.command.list"]
+description = "Summary of rsync list"
+other = "List a local file, or all the content of a local folder"
+
+["rsync.command.compare"]
+description = "Summary of rsync compare"
+other = "Compare the content of two local files or folders without changing them"
+
+["rsync.command.sync"]
+description = "Summary of rsync sync"
+other = "Copy new and changed files of a local folder into another, and delete nothing"
+
+["rsync.command.batch_create"]
+description = "Summary of rsync batch create"
+other = "Record the update from an old file or folder to a new one in a batch"
+
+["rsync.command.batch_apply"]
+description = "Summary of rsync batch apply"
+other = "Rebuild the new file or folder from a batch and the old one"
+
+["rsync.arg.file"]
+description = "Summary of the source of rsync copy"
+other = "Path to the local file to copy"
+
+["rsync.arg.output"]
+description = "Summary of an output file"
+other = "Path for the new or replaced local file"
+
+["rsync.arg.path"]
+description = "Summary of the path of rsync list"
+other = "Path to a local file or folder"
+
+["rsync.arg.compare_source"]
+description = "Summary of the source of rsync compare"
+other = "Local file or folder that holds the expected content"
+
+["rsync.arg.compare_destination"]
+description = "Summary of the destination of rsync compare"
+other = "Local file or folder to check against the source"
+
+["rsync.arg.source_folder"]
+description = "Summary of the source of rsync sync"
+other = "Local folder whose content rsync copies"
+
+["rsync.arg.destination_folder"]
+description = "Summary of the destination of rsync sync"
+other = "Local folder that receives the content, created when it is missing"
+
+["rsync.arg.new"]
+description = "Summary of the new file of a batch"
+other = "Path to the local file or folder after the update"
+
+["rsync.arg.old"]
+description = "Summary of the old file of a batch"
+other = "Path to the local file or folder before the update, which stays unchanged"
+
+["rsync.arg.batch"]
+description = "Summary of the batch to apply"
+other = "Path to a batch of rsync"
+
+["rsync.arg.batch_output"]
+description = "Summary of the batch to create"
+other = "Path for the new or replaced batch"
+
+["rsync.flag.force"]
+description = "Summary of --force for one file"
+other = "Replace an existing output file without prompting"
+
+["rsync.flag.force_sync"]
+description = "Summary of --force for rsync sync"
+other = "Update existing files of the destination without prompting"
+
+["rsync.flag.exclude"]
+description = "Summary of --exclude"
+other = "Leave out entries that match an rsync pattern"
+
+["rsync.text.write_done"]
+description = "Human output after a command wrote one file"
+other = "Wrote {{.Output}} ({{.Size}})."
+
+["rsync.text.write_dry_run"]
+description = "Human output of the dry run of a command that writes one file"
+other = "Planned to write {{.Output}}."
+
+["rsync.text.sync_done"]
+description = "Human output after rsync sync"
+other = "Synced {{.Source}} into {{.Destination}}: {{.Created}} created, {{.Updated}} updated, {{.Skipped}} skipped."
+
+["rsync.text.sync_dry_run"]
+description = "Human output of the dry run of rsync sync"
+other = "Planned to sync {{.Source}} into {{.Destination}}: {{.Created}} to create, {{.Updated}} to update, {{.Skipped}} to skip."
+
+["rsync.text.list_entry"]
+description = "Human output for one entry of rsync list. Type is file, folder, link, or other"
+other = "{{.Path}}: {{.Type}}, {{.Size}}"
+
+["rsync.text.list_total"]
+description = "Human output that ends rsync list"
+other = "Entries: {{.Entries}}, shown: {{.Shown}}, size of the files: {{.Size}}."
+
+["rsync.text.change"]
+description = "Human output for one difference. Change is missing, changed, extraneous, created, or updated"
+other = "{{.Path}}: {{.Change}}"
+
+["rsync.text.compare_total"]
+description = "Human output that ends rsync compare"
+other = "Missing: {{.Missing}}, changed: {{.Changed}}, extraneous: {{.Extraneous}}, skipped: {{.Skipped}}."
+
+["rsync.pending.sync"]
+description = "Pending check of the dry run of rsync sync"
+other = "Only the run checks permissions, free space, and changes made after this plan."
+
+["rsync.pending.batch"]
+description = "Pending check of the dry run of rsync batch apply"
+other = "Only the run checks that the batch is complete and fits the old file or folder."
+
+["rsync.error.file_not_found"]
+description = "Error when a path does not exist"
+other = "Not found: {{.Path}}."
+
+["rsync.hint.file_not_found"]
+description = "Hint when a path does not exist"
+other = "Check the path, and create the parent folder of a destination first."
+
+["rsync.error.permission_denied"]
+description = "Error when a path cannot be read or written"
+other = "Permission denied for {{.Path}}."
+
+["rsync.hint.permission_denied"]
+description = "Hint for a denied permission"
+other = "Check the permissions of the file and of its folder."
+
+["rsync.error.empty_input"]
+description = "Error when an input file is empty"
+other = "The file {{.Path}} is empty, and this command publishes no empty file."
+
+["rsync.hint.empty_input"]
+description = "Hint for an empty input file"
+other = "Pass a file with content."
+
+["rsync.error.invalid_batch"]
+description = "Error when a file is no complete batch of one file"
+other = "Not a complete batch for this kind of input: {{.Path}}."
+
+["rsync.hint.invalid_batch"]
+description = "Hint for an invalid batch"
+other = "Pass a batch from ncly rsync batch create, with the old file or folder that it was made from. Copy the batch again if it is cut short."
+
+["rsync.error.batch_mismatch"]
+description = "Error when a batch does not rebuild the new file"
+other = "The batch does not fit {{.Path}}, or the batch is damaged."
+
+["rsync.hint.batch_mismatch"]
+description = "Hint for a batch that does not fit"
+other = "Pass the exact old file or folder that the batch was created from, or create the batch again."
+
+["rsync.error.destination_conflict"]
+description = "Error when the destination holds another type of entry"
+other = "The destination holds another type of entry at {{.Path}}."
+
+["rsync.hint.destination_conflict"]
+description = "Hint for a type conflict"
+other = "Move that entry away, then repeat the command."
+
+["rsync.error.output_conflict"]
+description = "Error when the output changed during the work"
+other = "The output {{.Path}} changed during the work."
+
+["rsync.hint.output_conflict"]
+description = "Hint for an output that changed"
+other = "Check that no other program writes this file, then repeat the command."
+
+["rsync.error.sync_incomplete"]
+description = "Error when the destination still differs after a sync"
+other = "The folder {{.Path}} still differs from the source after the transfer."
+
+["rsync.hint.sync_incomplete"]
+description = "Hint for an incomplete sync"
+other = "Check the free space, the permissions, and that no other program writes in these folders. Then repeat the command."
+
+["rsync.error.usage"]
+description = "Error for an invalid argument"
+other = "Invalid argument: {{.Detail}}."
+
+["rsync.hint.input"]
+description = "Hint for an invalid input file"
+other = "Pass an existing regular local file."
+
+["rsync.hint.path"]
+description = "Hint for an invalid path"
+other = "Pass an existing regular file or a folder."
+
+["rsync.hint.output"]
+description = "Hint for an invalid output"
+other = "Pass the full path of a file, not of a folder. It must differ from each input, in an existing folder."
+
+["rsync.hint.exclude"]
+description = "Hint for an empty exclude pattern"
+other = "Pass a pattern such as '*.tmp'."
+
+["rsync.hint.compare"]
+description = "Hint for a comparison of two types"
+other = "Pass two files or two folders."
+
+["rsync.hint.folder"]
+description = "Hint for an invalid folder"
+other = "Pass an existing source folder and a destination folder."
+
+["rsync.hint.overlap"]
+description = "Hint for folders that overlap"
+other = "Pass separate folders, where none holds another or the output."
+
+["rsync.error.runtime"]
+description = "Error for an unknown failure"
+other = "rsync did not complete the operation."
+
+["rsync.hint.runtime"]
+description = "Hint for an unknown failure"
+other = "Check the free space, the folders, and that no other program changes the files. Then repeat the command."
+
+["rsync.error.sync_confirm"]
+description = "Error when rsync sync would change existing entries without permission"
+other = "The sync would change existing entries in {{.Path}}."
+
+["rsync.hint.sync_confirm"]
+description = "Hint for a sync that needs a confirmation"
+other = "Repeat with --dry-run --force to list the changes, then with --force to apply them."
+
+["rsync.command.snapshot"]
+description = "Summary of rsync snapshot"
+other = "Copy a local folder to a new one, and hard-link each file that did not change since the previous snapshot"
+
+["rsync.arg.previous"]
+description = "Summary of the previous folder of rsync snapshot"
+other = "Folder of the previous snapshot, which stays unchanged"
+
+["rsync.arg.snapshot"]
+description = "Summary of the output of rsync snapshot"
+other = "Path for the new folder, in an existing folder"
+
+["rsync.flag.checksum"]
+description = "Summary of --checksum"
+other = "Compare the content of files with the same size and time"
+
+["rsync.text.snapshot_done"]
+description = "Human output after rsync snapshot"
+other = "Saved {{.Output}}: {{.Linked}} files linked, {{.Copied}} copied ({{.Size}}), {{.Skipped}} skipped."
+
+["rsync.text.snapshot_dry_run"]
+description = "Human output of the dry run of rsync snapshot"
+other = "Planned to save {{.Output}}: {{.Linked}} files to link, {{.Copied}} to copy ({{.Size}}), {{.Skipped}} to skip."
+
+["rsync.error.output_exists"]
+description = "Error when the path of a new folder is taken"
+other = "The folder {{.Path}} exists already, and this command only makes a new folder."
+
+["rsync.hint.output_exists"]
+description = "Hint when the path of a new folder is taken"
+other = "Pass a path that does not exist, in an existing folder."
+
+["rsync.error.sync_stopped"]
+description = "Error when rsync failed during a transfer. Detail is a line of rsync"
+other = "rsync stopped before {{.Path}} was complete: {{.Detail}}."

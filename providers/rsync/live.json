@@ -1,0 +1,1064 @@
+{
+  "Fixtures": {
+    "old.csv": "aWQsdG90YWwKMSwxMAoyLDIwCg==",
+    "new.csv": "aWQsdG90YWwKMSwxMAoyLDI1CjMsMzAK",
+    "same.csv": "aWQsdG90YWwKMSwxMAoyLDI1CjMsMzAK",
+    "other.csv": "b3RoZXIgY29udGVudAo=",
+    "kept.txt": "a2VwdAo=",
+    "empty.txt": "",
+    "update.batch": "AAAAACEAAACB/uDsUmCgGAduZXcuY3N2ABgAa2DBLvA6wQMopIEAAAAAAQyAAQAAALwCAAACAAAAEwAAABgAAABpZCx0b3RhbAoxLDEwCjIsMjUKMywzMAoAAAAA4VQq9Pwom6LMZIzNja3zBQAAAAApAAAuAAAYAAABAAAAAAA=",
+    "cut.batch": "AAAAACEAAACB/uDsUmCgGAduZXcuY3N2ABgAa2DBLvA6wQMopIEAAAAAAQyAAQAAALwCAAACAAAAEwAA",
+    "site/index.html": "PGgxPnYyPC9oMT4K",
+    "site/css/main.css": "Ym9keXt9Cg==",
+    "site/empty.txt": "",
+    "site/build/out.tmp": "dG1wCg==",
+    "site/void/": "",
+    "live/index.html": "PGgxPmZpcnN0PC9oMT4K",
+    "live/extra.txt": "ZXh0cmEK",
+    "clash/index.html/kept.txt": "a2VwdAo=",
+    "twin-a/f.txt": "c2FtZQo=",
+    "twin-b/f.txt": "c2FtZQo=",
+    "hollow/": "",
+    "site.batch": "iQAAACEAAACB/9ZylGagGQEuAD4Aa5YaL/AKk9QewEEAAKCYCmluZGV4Lmh0bWwADADw417SHoCBAACgmANjc3MAEADw417SHsBBAACgmAllbXB0eS50eHQAAADwTmnTHoCBAACgmAVidWlsZAAOAPDUUtQewEEAAKCaBHZvaWQAAADwCpPUHgAA/2WgmA1idWlsZC9vdXQudG1wAAQA8AqT1B6AgQAAAAD/AaCaDGNzcy9tYWluLmNzcwAHAPBOadMeAAD/AQAA//6AAgAAAwCgAAAAAAAAAAAAAAAAAAAAAAAAAADUHYzZjwCyBOmACZjs+EJ+AQSAAQAAALwCAAACAAAADwAAAAwAAAA8aDE+djI8L2gxPgoAAAAAWSnoGdDIi4f+vqYWBe+RLwQAYAEAoAAAAAAAAAAAAAAAAAAAAAAEAAAAdG1wCgAAAAAb78ubKOL3ePU9R/GLdZf6AQBgAQCgAAAAAAAAAAAAAAAAAAAAAAcAAABib2R5e30KAAAAAA680uHUl6r4aRhNQujdFwcBAGAAAAAAAAAAigAA+AAAFwAAAQAAAAAA",
+    "cut-site.batch": "iQAAACEAAACB/9ZylGagGQEuAD4Aa5YaL/AKk9QewEEAAKCYCmluZGV4Lmh0bWwADADw417SHoCBAACgmANjc3MAEADw417SHsBBAACgmAllbXB0eS50eHQAAADwTmnTHoCBAACgmAVidWlsZAAOAPDUUtQewEEAAKCaBHZvaWQAAADwCpPUHgAA/2WgmA1idWlsZC9vdXQudG1wAAQA8AqT1B6AgQAAAAD/AaCaDGNzcy9tYWluLmNzcwAHAPBOadMeAAD/AQAA//6AAgAAAwCgAAAAAA=="
+  },
+  "Limits": {
+    "AssertionSeconds": 60,
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "rsync",
+      "Assertions": [
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "new.csv",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 24
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "69642c746f74616c0a312c31300a322c32350a332c33300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-force",
+          "Args": [
+            "copy",
+            "new.csv",
+            "kept.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 24
+            },
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Prefix": "69642c746f74616c0a312c31300a322c32350a332c33300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-dry-run",
+          "Args": [
+            "copy",
+            "new.csv",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-occupied",
+          "Args": [
+            "copy",
+            "new.csv",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-empty",
+          "Args": [
+            "copy",
+            "empty.txt",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_EMPTY_INPUT",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-file",
+          "Args": [
+            "list",
+            "new.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "total": 1,
+              "total_bytes": 24
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-missing",
+          "Args": [
+            "list",
+            "absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare",
+          "Args": [
+            "compare",
+            "new.csv",
+            "old.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "in_sync": false,
+              "changed": 1,
+              "missing": 0,
+              "extraneous": 0
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-same",
+          "Args": [
+            "compare",
+            "new.csv",
+            "same.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "in_sync": true,
+              "changed": 0
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-mixed",
+          "Args": [
+            "compare",
+            ".",
+            "new.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "batch-create",
+          "ID": "batch-create",
+          "Args": [
+            "batch",
+            "create",
+            "new.csv",
+            "old.csv",
+            "out.batch",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 128
+            },
+            "Files": {
+              "out.batch": {
+                "Exists": true,
+                "Prefix": "0000000021000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-create",
+          "ID": "batch-create-dry-run",
+          "Args": [
+            "batch",
+            "create",
+            "new.csv",
+            "old.csv",
+            "out.batch",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.batch": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-create",
+          "ID": "batch-create-occupied",
+          "Args": [
+            "batch",
+            "create",
+            "new.csv",
+            "old.csv",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply",
+          "Args": [
+            "batch",
+            "apply",
+            "update.batch",
+            "old.csv",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 24
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": true,
+                "Prefix": "69642c746f74616c0a312c31300a322c32350a332c33300a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-dry-run",
+          "Args": [
+            "batch",
+            "apply",
+            "update.batch",
+            "old.csv",
+            "out.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-occupied",
+          "Args": [
+            "batch",
+            "apply",
+            "update.batch",
+            "old.csv",
+            "kept.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-cut",
+          "Args": [
+            "batch",
+            "apply",
+            "cut.batch",
+            "old.csv",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-text",
+          "Args": [
+            "batch",
+            "apply",
+            "other.csv",
+            "old.csv",
+            "out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "out.csv": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-parent",
+          "Args": [
+            "copy",
+            "new.csv",
+            "absent/out.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_FILE_NOT_FOUND",
+            "Files": {
+              "absent/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "total": 7,
+              "files": 4,
+              "folders": 3,
+              "links": 0,
+              "total_bytes": 23,
+              "truncated": false
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-exclude",
+          "Args": [
+            "list",
+            "site",
+            "--exclude",
+            "build",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "total": 5,
+              "files": 3,
+              "total_bytes": 19
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-hollow",
+          "Args": [
+            "list",
+            "hollow",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "total": 0
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-folder",
+          "Args": [
+            "compare",
+            "site",
+            "live",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "in_sync": false,
+              "missing": 6,
+              "changed": 1,
+              "extraneous": 1,
+              "skipped": 0
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-exclude",
+          "Args": [
+            "compare",
+            "site",
+            "live",
+            "--exclude",
+            "build",
+            "--exclude",
+            "extra.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "missing": 4,
+              "changed": 1,
+              "extraneous": 0
+            }
+          }
+        },
+        {
+          "Job": "compare",
+          "ID": "compare-twins",
+          "Args": [
+            "compare",
+            "twin-a",
+            "twin-b",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "in_sync": true
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync",
+          "Args": [
+            "sync",
+            "site",
+            "backup",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "created": 8,
+              "updated": 0,
+              "bytes": 23
+            },
+            "Files": {
+              "backup/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "backup/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "backup/empty.txt": {
+                "Exists": true
+              },
+              "backup/build/out.tmp": {
+                "Exists": true,
+                "Prefix": "746d700a"
+              },
+              "backup/void/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-force",
+          "Args": [
+            "sync",
+            "site",
+            "live",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "updated": 1,
+              "created": 6,
+              "bytes": 23
+            },
+            "Files": {
+              "live/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "live/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "live/empty.txt": {
+                "Exists": true
+              },
+              "live/build/out.tmp": {
+                "Exists": true,
+                "Prefix": "746d700a"
+              },
+              "live/void/": {
+                "Exists": true
+              },
+              "live/extra.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-occupied",
+          "Args": [
+            "sync",
+            "site",
+            "live",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "live/index.html": {
+                "Exists": true,
+                "Same": true
+              },
+              "live/css/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-dry-run",
+          "Args": [
+            "sync",
+            "site",
+            "backup",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "created": 8,
+              "overwrite": false
+            },
+            "Files": {
+              "backup/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-exclude",
+          "Args": [
+            "sync",
+            "site",
+            "backup",
+            "--exclude",
+            "build",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "created": 6,
+              "bytes": 19
+            },
+            "Files": {
+              "backup/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "backup/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "backup/empty.txt": {
+                "Exists": true
+              },
+              "backup/void/": {
+                "Exists": true
+              },
+              "backup/build/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-checksum",
+          "Args": [
+            "sync",
+            "twin-a",
+            "twin-b",
+            "--checksum",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "created": 0,
+              "bytes": 0
+            },
+            "Files": {
+              "twin-b/f.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-clash",
+          "Args": [
+            "sync",
+            "site",
+            "clash",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_DESTINATION_CONFLICT",
+            "Files": {
+              "clash/index.html/kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-inside",
+          "Args": [
+            "sync",
+            "site",
+            "site/in",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "site/in/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-parent",
+          "Args": [
+            "sync",
+            "site",
+            "absent/backup",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_FILE_NOT_FOUND",
+            "Files": {
+              "absent/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-hollow",
+          "Args": [
+            "sync",
+            "hollow",
+            "backup",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "created": 1,
+              "bytes": 0
+            },
+            "Files": {
+              "backup/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "snapshot",
+          "ID": "snapshot",
+          "Args": [
+            "snapshot",
+            "site",
+            "live",
+            "next",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "next/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "next/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "next/empty.txt": {
+                "Exists": true
+              },
+              "next/build/out.tmp": {
+                "Exists": true,
+                "Prefix": "746d700a"
+              },
+              "next/void/": {
+                "Exists": true
+              },
+              "next/extra.txt": {
+                "Exists": false
+              },
+              "live/index.html": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "snapshot",
+          "ID": "snapshot-exclude",
+          "Args": [
+            "snapshot",
+            "site",
+            "live",
+            "next",
+            "--exclude",
+            "build",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "next/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "next/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "next/empty.txt": {
+                "Exists": true
+              },
+              "next/void/": {
+                "Exists": true
+              },
+              "next/build/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "snapshot",
+          "ID": "snapshot-dry-run",
+          "Args": [
+            "snapshot",
+            "site",
+            "live",
+            "next",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "snapshot",
+          "ID": "snapshot-occupied",
+          "Args": [
+            "snapshot",
+            "site",
+            "live",
+            "clash",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_OUTPUT_EXISTS",
+            "Files": {
+              "clash/index.html/kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-create",
+          "ID": "batch-create-folder",
+          "Args": [
+            "batch",
+            "create",
+            "site",
+            "live",
+            "out.batch",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "out.batch": {
+                "Exists": true,
+                "Prefix": "8900000021000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-folder",
+          "Args": [
+            "batch",
+            "apply",
+            "site.batch",
+            "live",
+            "next",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 23
+            },
+            "Files": {
+              "next/index.html": {
+                "Exists": true,
+                "Prefix": "3c68313e76323c2f68313e0a"
+              },
+              "next/css/main.css": {
+                "Exists": true,
+                "Prefix": "626f64797b7d0a"
+              },
+              "next/empty.txt": {
+                "Exists": true
+              },
+              "next/build/out.tmp": {
+                "Exists": true,
+                "Prefix": "746d700a"
+              },
+              "next/void/": {
+                "Exists": true
+              },
+              "next/extra.txt": {
+                "Exists": false
+              },
+              "live/extra.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-folder-dry-run",
+          "Args": [
+            "batch",
+            "apply",
+            "site.batch",
+            "live",
+            "next",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-folder-occupied",
+          "Args": [
+            "batch",
+            "apply",
+            "site.batch",
+            "live",
+            "clash",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_OUTPUT_EXISTS",
+            "Files": {
+              "clash/index.html/kept.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-folder-cut",
+          "Args": [
+            "batch",
+            "apply",
+            "cut-site.batch",
+            "live",
+            "next",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "next/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch-apply",
+          "ID": "batch-apply-file-on-folder",
+          "Args": [
+            "batch",
+            "apply",
+            "update.batch",
+            "live",
+            "next",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RSYNC_INVALID_BATCH",
+            "Files": {
+              "next/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

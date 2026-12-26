@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "ec329bcfde7068754c23590e7e7d7c8be1e11ccba4973d7fd53faf8cd82ff8bd"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["copy", "list", "compare", "sync", "snapshot", "batch-create", "batch-apply", "mirror", "move"]
