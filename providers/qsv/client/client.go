@@ -52,6 +52,7 @@ type job struct {
 	call   provider.Call
 	req    Request
 	op     Op
+	qsv    string
 	ws     *workspace
 	notes  []string
 	staged map[string]string
@@ -65,9 +66,11 @@ func (c Client) Run(ctx context.Context, call provider.Call, req Request) (res R
 		return Result{}, &RuntimeError{Detail: "no operation " + req.Op}
 	}
 	j := &job{Client: c, ctx: ctx, call: call, req: req, op: op, staged: map[string]string{}}
-	if _, problem := wrap.Check(ctx, call, j.program(nil)); problem != nil {
+	found, problem := wrap.Check(ctx, call, j.program(nil))
+	if problem != nil {
 		return Result{}, &WrapOutcomeError{Outcome: *problem}
 	}
+	j.qsv = found.Path
 	if err := j.check(); err != nil {
 		return Result{}, err
 	}
@@ -110,11 +113,7 @@ func (j *job) keepsCache() bool {
 
 // exec runs qsv, and maps each exit that accept does not name.
 func (j *job) exec(p wrap.Program, accept ...int) (wrap.Ended, error) {
-	end, problem := wrap.Exec(j.ctx, j.call, p)
-	if problem != nil {
-		return wrap.Ended{}, &WrapOutcomeError{Outcome: *problem}
-	}
-	return j.judge(end, accept)
+	return j.feed(p, "", accept...)
 }
 
 // judge maps the end of qsv to a typed error, and keeps its warnings.
