@@ -12,8 +12,8 @@ import (
 	"github.com/pascalandy/nicely/providers/pdftk/client"
 )
 
-// TestLiveJava runs the real pdftk for the jobs that the sandbox of just distill verify cannot run, because
-// Java reads java.security from /etc for them. It gives no receipt, so these jobs stay blocked in progress.toml.
+// TestLiveJava runs the real pdftk, and reads the text of each page in the order of the result.
+// just distill verify proves the same jobs, but it compares only numbers and the start of a file.
 func TestLiveJava(t *testing.T) {
 	if os.Getenv("NCLY_DISTILL_LIVE") != "1" {
 		t.Skip("set NCLY_DISTILL_LIVE=1 to run the real pdftk")

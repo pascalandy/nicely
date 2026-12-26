@@ -65,7 +65,7 @@ read = "The run on dup.pdf"
 
 [[facts]]
 kind = "sourced"
-statement = "Java reads java.security from /etc for cat, shuffle, burst, encryption, and decryption. The live sandbox mounts only /usr, so these five jobs have no live proof there."
+statement = "Java reads java.security from /etc for cat, shuffle, burst, encryption, and decryption. A live plan names that folder in Settings, and the sandbox then shows it read-only."
 source = "sources/pdftk-sandbox-runs.txt"
 revision = "pdftk 3.3.3 with OpenJDK 27"
 read = "The runs named sandbox without /etc"

@@ -1,4 +1,10 @@
 {
+ "Settings": [
+  "/etc/java-openjdk"
+ ],
+ "Limits": {
+  "RunSeconds": 900
+ },
  "Fixtures": {
   "a.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAzIC9LaWRzIFs0IDAgUiA2IDAgUiA4IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMjAwIDMwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMzMgPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEExKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMzAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCAzMyA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQTIpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKOCAwIG9iago8PCAvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDIwMCAzMDBdIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDMgMCBSID4+ID4+IC9Db250ZW50cyA5IDAgUiA+PgplbmRvYmoKOSAwIG9iago8PCAvTGVuZ3RoIDMzID4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMykgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMTk3IDAwMDAwIG4gCjAwMDAwMDAzMjMgMDAwMDAgbiAKMDAwMDAwMDQwNiAwMDAwMCBuIAowMDAwMDAwNTMyIDAwMDAwIG4gCjAwMDAwMDA2MTUgMDAwMDAgbiAKMDAwMDAwMDc0MSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDEwIC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo4MjQKJSVFT0YK",
   "b.pdf": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAyIC9LaWRzIFs0IDAgUiA2IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgMjAwIDMwMF0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMzMgPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAyMCAxMDAgVGQgKEIxKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMzAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiA+PiA+PiAvQ29udGVudHMgNyAwIFIgPj4KZW5kb2JqCjcgMCBvYmoKPDwgL0xlbmd0aCAzMyA+PgpzdHJlYW0KQlQgL0YxIDI0IFRmIDIwIDEwMCBUZCAoQjIpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCjAwMDAwMDAzMTcgMDAwMDAgbiAKMDAwMDAwMDQwMCAwMDAwMCBuIAowMDAwMDAwNTI2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNjA5CiUlRU9GCg==",
@@ -18,7 +24,12 @@
   "lost.txt": "SW5mb0JlZ2luCkluZm9LZXk6IFRpdGxlCkluZm9WYWx1ZTogb2sKQm9va21hcmtCZWdpbgpCb29rbWFya1RpdGxlOiB4CkJvb2ttYXJrTGV2ZWw6IDEKQm9va21hcmtQYWdlTnVtYmVyOiA5OQo=",
   "kept.pdf": "a2VwdAo=",
   "att.pdf": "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ZHN0cmVhbSAKZW5kb2JqCgoxNSAwIG9iagoKPDwKL0NvbnRlbnRzIDE5IDAgUgovVHlwZSAvUGFnZQovUmVzb3VyY2VzIAo8PAovRm9udCAKPDwKL0YxIDE2IDAgUgo+Pgo+PgovUGFyZW50IDEyIDAgUgovTWVkaWFCb3ggWzAgMCAyMDAgMzAwXQo+PgplbmRvYmoKCjE5IDAgb2JqCgo8PAovTGVuZ3RoIDMzCj4+CnN0cmVhbQpCVCAvRjEgMjQgVGYgMjAgMTAwIFRkIChBMykgVGogRVQKZW5kc3RyZWFtIAplbmRvYmoKeHJlZgowIDIwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDE5NCAwMDAwMCBuIAowMDAwMDAwMTc1IDAwMDAwIG4gCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDI1NCAwMDAwMCBuIAowMDAwMDAwNTU4IDAwMDAwIG4gCjAwMDAwMDA1MzkgMDAwMDAgbiAKMDAwMDAwMDM3OCAwMDAwMCBuIAowMDAwMDAwNjE4IDAwMDAwIG4gCjAwMDAwMDA3NDUgMDAwMDAgbiAKMDAwMDAwMTA5NyAwMDAwMCBuIAowMDAwMDAxMTQyIDAwMDAwIG4gCjAwMDAwMDEyMjcgMDAwMDAgbiAKMDAwMDAwMTM3NSAwMDAwMCBuIAowMDAwMDAxNTk2IDAwMDAwIG4gCjAwMDAwMDE4MTcgMDAwMDAgbiAKMDAwMDAwMTMwMiAwMDAwMCBuIAowMDAwMDAxNTA5IDAwMDAwIG4gCjAwMDAwMDE3MzAgMDAwMDAgbiAKMDAwMDAwMTk1MSAwMDAwMCBuIAp0cmFpbGVyCgo8PAovUm9vdCAxMSAwIFIKL1NpemUgMjAKPj4Kc3RhcnR4cmVmCjIwMzcKJSVFT0YK",
-  "aes.pdf": "JVBERi0xLjcKJb/3ov4KMSAwIG9iago8PCAvRXh0ZW5zaW9ucyA8PCAvQURCRSA8PCAvQmFzZVZlcnNpb24gLzEuNyAvRXh0ZW5zaW9uTGV2ZWwgOCA+PiA+PiAvUGFnZXMgMiAwIFIgL1R5cGUgL0NhdGFsb2cgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL0NvdW50IDMgL0tpZHMgWyAzIDAgUiA0IDAgUiA1IDAgUiBdIC9UeXBlIC9QYWdlcyA+PgplbmRvYmoKMyAwIG9iago8PCAvQ29udGVudHMgNiAwIFIgL01lZGlhQm94IFsgMCAwIDIwMCAzMDAgXSAvUGFyZW50IDIgMCBSIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDcgMCBSID4+ID4+IC9UeXBlIC9QYWdlID4+CmVuZG9iago0IDAgb2JqCjw8IC9Db250ZW50cyA4IDAgUiAvTWVkaWFCb3ggWyAwIDAgMjAwIDMwMCBdIC9QYXJlbnQgMiAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNyAwIFIgPj4gPj4gL1R5cGUgL1BhZ2UgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL0NvbnRlbnRzIDkgMCBSIC9NZWRpYUJveCBbIDAgMCAyMDAgMzAwIF0gL1BhcmVudCAyIDAgUiAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvVHlwZSAvUGFnZSA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDY0IC9GaWx0ZXIgL0ZsYXRlRGVjb2RlID4+CnN0cmVhbQoOHCo4RlRicH6Mmqi2xNLgc8yFwiMzifzT3b5+XtCj2R4NfYNyV6KWexCVDl0f8iOns+tF8W8GXoyUjYQ9YCSdZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8IC9CYXNlRm9udCAvSGVsdmV0aWNhIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udCA+PgplbmRvYmoKOCAwIG9iago8PCAvTGVuZ3RoIDY0IC9GaWx0ZXIgL0ZsYXRlRGVjb2RlID4+CnN0cmVhbQoOHCo4RlRicH6Mmqi2xNLgc8yFwiMzifzT3b5+XtCj2Rf7VGzsvgINv114qkeKkVkB2N32gItzGc0Rdf9Bu8nzZW5kc3RyZWFtCmVuZG9iago5IDAgb2JqCjw8IC9MZW5ndGggNjQgL0ZpbHRlciAvRmxhdGVEZWNvZGUgPj4Kc3RyZWFtCg4cKjhGVGJwfoyaqLbE0uBzzIXCIzOJ/NPdvn5e0KPZoYjQVNhQ/gdBPj6TSVxApUGNZlSrCbkAKt3BE+O6ZktlbmRzdHJlYW0KZW5kb2JqCjEwIDAgb2JqCjw8IC9DRiA8PCAvU3RkQ0YgPDwgL0F1dGhFdmVudCAvRG9jT3BlbiAvQ0ZNIC9BRVNWMyAvTGVuZ3RoIDMyID4+ID4+IC9GaWx0ZXIgL1N0YW5kYXJkIC9MZW5ndGggMjU2IC9PIDxkYzdjNWFlNjJjNDNlNjc4ZDI4MzhmNTkyYjg1NjUyZWYxNzc2OWI0N2Y1ODM1MGMzNGRmMGM2NTMwZmY1ZDZjMzVjYmM0YTViMjZkMWMwMmU0NmVkODlhYzZmYzcxNjg+IC9PRSA8Y2M4NWQ4NzUwNTI4YTI3NmQ3NzMwODAzYmJlZThmN2JmNzlmMzg3MWQ0MjIwZTY3MjYzZDEwYjkzODY2ZmViMz4gL1AgLTQgL1Blcm1zIDxhMzJjMmNkZGE1YWZkNzY5OGYxMzY3N2UxNDY3NTExMj4gL1IgNiAvU3RtRiAvU3RkQ0YgL1N0ckYgL1N0ZENGIC9VIDwwYWZkMTE4ODBiYzI3NDk3ZDMyMDA2MzRjMTRkZjdhNjdmZjcyYzRiYzY0ZTQ1ZDEzOTdhN2Y0ODA2MzNiM2I1ODJiZjk0MjM2OGVkOTBlZWNjZjRlMmQ3NWRjMDhmMjM+IC9VRSA8OThiZjRjZjU5ZmYxYjU3MDBlMTAyMWE5YmVkOTdlNDYzZWVhZTNkNzBmYmY1MDFmMzA3NjQxMDgyZTY3MGM3Zj4gL1YgNSA+PgplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTMwIDAwMDAwIG4gCjAwMDAwMDAyMDEgMDAwMDAgbiAKMDAwMDAwMDMyOSAwMDAwMCBuIAowMDAwMDAwNDU3IDAwMDAwIG4gCjAwMDAwMDA1ODUgMDAwMDAgbiAKMDAwMDAwMDcxOSAwMDAwMCBuIAowMDAwMDAwNzg5IDAwMDAwIG4gCjAwMDAwMDA5MjMgMDAwMDAgbiAKMDAwMDAwMTA1NyAwMDAwMCBuIAp0cmFpbGVyIDw8IC9Sb290IDEgMCBSIC9TaXplIDExIC9JRCBbPDMxNDE1OTI2NTM1ODk3OTMyMzg0NjI2NDMzODMyNzk1PjwzMTQxNTkyNjUzNTg5NzkzMjM4NDYyNjQzMzgzMjc5NT5dIC9FbmNyeXB0IDEwIDAgUiA+PgpzdGFydHhyZWYKMTYwNQolJUVPRgo="
+  "aes.pdf": "JVBERi0xLjcKJb/3ov4KMSAwIG9iago8PCAvRXh0ZW5zaW9ucyA8PCAvQURCRSA8PCAvQmFzZVZlcnNpb24gLzEuNyAvRXh0ZW5zaW9uTGV2ZWwgOCA+PiA+PiAvUGFnZXMgMiAwIFIgL1R5cGUgL0NhdGFsb2cgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL0NvdW50IDMgL0tpZHMgWyAzIDAgUiA0IDAgUiA1IDAgUiBdIC9UeXBlIC9QYWdlcyA+PgplbmRvYmoKMyAwIG9iago8PCAvQ29udGVudHMgNiAwIFIgL01lZGlhQm94IFsgMCAwIDIwMCAzMDAgXSAvUGFyZW50IDIgMCBSIC9SZXNvdXJjZXMgPDwgL0ZvbnQgPDwgL0YxIDcgMCBSID4+ID4+IC9UeXBlIC9QYWdlID4+CmVuZG9iago0IDAgb2JqCjw8IC9Db250ZW50cyA4IDAgUiAvTWVkaWFCb3ggWyAwIDAgMjAwIDMwMCBdIC9QYXJlbnQgMiAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNyAwIFIgPj4gPj4gL1R5cGUgL1BhZ2UgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL0NvbnRlbnRzIDkgMCBSIC9NZWRpYUJveCBbIDAgMCAyMDAgMzAwIF0gL1BhcmVudCAyIDAgUiAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA3IDAgUiA+PiA+PiAvVHlwZSAvUGFnZSA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDY0IC9GaWx0ZXIgL0ZsYXRlRGVjb2RlID4+CnN0cmVhbQoOHCo4RlRicH6Mmqi2xNLgc8yFwiMzifzT3b5+XtCj2R4NfYNyV6KWexCVDl0f8iOns+tF8W8GXoyUjYQ9YCSdZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8IC9CYXNlRm9udCAvSGVsdmV0aWNhIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udCA+PgplbmRvYmoKOCAwIG9iago8PCAvTGVuZ3RoIDY0IC9GaWx0ZXIgL0ZsYXRlRGVjb2RlID4+CnN0cmVhbQoOHCo4RlRicH6Mmqi2xNLgc8yFwiMzifzT3b5+XtCj2Rf7VGzsvgINv114qkeKkVkB2N32gItzGc0Rdf9Bu8nzZW5kc3RyZWFtCmVuZG9iago5IDAgb2JqCjw8IC9MZW5ndGggNjQgL0ZpbHRlciAvRmxhdGVEZWNvZGUgPj4Kc3RyZWFtCg4cKjhGVGJwfoyaqLbE0uBzzIXCIzOJ/NPdvn5e0KPZoYjQVNhQ/gdBPj6TSVxApUGNZlSrCbkAKt3BE+O6ZktlbmRzdHJlYW0KZW5kb2JqCjEwIDAgb2JqCjw8IC9DRiA8PCAvU3RkQ0YgPDwgL0F1dGhFdmVudCAvRG9jT3BlbiAvQ0ZNIC9BRVNWMyAvTGVuZ3RoIDMyID4+ID4+IC9GaWx0ZXIgL1N0YW5kYXJkIC9MZW5ndGggMjU2IC9PIDxkYzdjNWFlNjJjNDNlNjc4ZDI4MzhmNTkyYjg1NjUyZWYxNzc2OWI0N2Y1ODM1MGMzNGRmMGM2NTMwZmY1ZDZjMzVjYmM0YTViMjZkMWMwMmU0NmVkODlhYzZmYzcxNjg+IC9PRSA8Y2M4NWQ4NzUwNTI4YTI3NmQ3NzMwODAzYmJlZThmN2JmNzlmMzg3MWQ0MjIwZTY3MjYzZDEwYjkzODY2ZmViMz4gL1AgLTQgL1Blcm1zIDxhMzJjMmNkZGE1YWZkNzY5OGYxMzY3N2UxNDY3NTExMj4gL1IgNiAvU3RtRiAvU3RkQ0YgL1N0ckYgL1N0ZENGIC9VIDwwYWZkMTE4ODBiYzI3NDk3ZDMyMDA2MzRjMTRkZjdhNjdmZjcyYzRiYzY0ZTQ1ZDEzOTdhN2Y0ODA2MzNiM2I1ODJiZjk0MjM2OGVkOTBlZWNjZjRlMmQ3NWRjMDhmMjM+IC9VRSA8OThiZjRjZjU5ZmYxYjU3MDBlMTAyMWE5YmVkOTdlNDYzZWVhZTNkNzBmYmY1MDFmMzA3NjQxMDgyZTY3MGM3Zj4gL1YgNSA+PgplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTMwIDAwMDAwIG4gCjAwMDAwMDAyMDEgMDAwMDAgbiAKMDAwMDAwMDMyOSAwMDAwMCBuIAowMDAwMDAwNDU3IDAwMDAwIG4gCjAwMDAwMDA1ODUgMDAwMDAgbiAKMDAwMDAwMDcxOSAwMDAwMCBuIAowMDAwMDAwNzg5IDAwMDAwIG4gCjAwMDAwMDA5MjMgMDAwMDAgbiAKMDAwMDAwMTA1NyAwMDAwMCBuIAp0cmFpbGVyIDw8IC9Sb290IDEgMCBSIC9TaXplIDExIC9JRCBbPDMxNDE1OTI2NTM1ODk3OTMyMzg0NjI2NDMzODMyNzk1PjwzMTQxNTkyNjUzNTg5NzkzMjM4NDYyNjQzMzgzMjc5NT5dIC9FbmNyeXB0IDEwIDAgUiA+PgpzdGFydHhyZWYKMTYwNQolJUVPRgo=",
+  "own.txt": "b3duCg==",
+  "usr.txt": "dXNyCg==",
+  "bad.txt": "YmFkCg==",
+  "locked.pdf": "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",
+  "pages/": ""
  },
  "Cases": [
   {
@@ -1019,6 +1030,342 @@
        "one.txt": {
         "Exists": true,
         "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "cat",
+     "ID": "cat",
+     "Args": [
+      "cat",
+      "x.pdf",
+      "a.pdf",
+      "b.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 5,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "cat",
+     "ID": "cat-range",
+     "Args": [
+      "cat",
+      "x.pdf",
+      "a.pdf",
+      "b.pdf",
+      "--range",
+      "Bend-1",
+      "--range",
+      "A1",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "shuffle",
+     "ID": "shuffle",
+     "Args": [
+      "shuffle",
+      "x.pdf",
+      "a.pdf",
+      "b.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 5,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "shuffle",
+     "ID": "shuffle-range",
+     "Args": [
+      "shuffle",
+      "x.pdf",
+      "a.pdf",
+      "b.pdf",
+      "--range",
+      "A1-2",
+      "--range",
+      "Bend-1",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 4,
+       "inputs": 2
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "burst",
+     "ID": "burst",
+     "Args": [
+      "burst",
+      "a.pdf",
+      "pages",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 3,
+       "pages": 3
+      },
+      "Files": {
+       "pages/pg_0001.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       },
+       "pages/pg_0002.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       },
+       "pages/pg_0003.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "burst",
+     "ID": "burst-pattern",
+     "Args": [
+      "burst",
+      "a.pdf",
+      "pages",
+      "--pattern",
+      "p%02d.pdf",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 3,
+       "pages": 3
+      },
+      "Files": {
+       "pages/p01.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       },
+       "pages/p02.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       },
+       "pages/p03.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "encrypt",
+     "ID": "encrypt",
+     "Args": [
+      "encrypt",
+      "a.pdf",
+      "x.pdf",
+      "--owner-password-file",
+      "own.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "revision": 4,
+       "permissions": -3904
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "encrypt",
+     "ID": "encrypt-strength",
+     "Args": [
+      "encrypt",
+      "a.pdf",
+      "x.pdf",
+      "--owner-password-file",
+      "own.txt",
+      "--strength",
+      "40bit",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "revision": 2,
+       "permissions": -64
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "encrypt",
+     "ID": "encrypt-allow",
+     "Args": [
+      "encrypt",
+      "a.pdf",
+      "x.pdf",
+      "--owner-password-file",
+      "own.txt",
+      "--allow",
+      "Printing",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "revision": 4,
+       "permissions": -1852
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "encrypt",
+     "ID": "encrypt-user-password-file",
+     "Args": [
+      "encrypt",
+      "a.pdf",
+      "x.pdf",
+      "--owner-password-file",
+      "own.txt",
+      "--user-password-file",
+      "usr.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "revision": 4
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "decrypt",
+     "ID": "decrypt",
+     "Args": [
+      "decrypt",
+      "locked.pdf",
+      "x.pdf",
+      "--password-file",
+      "own.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "restricted_input": false
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "decrypt",
+     "ID": "decrypt-user-password",
+     "Args": [
+      "decrypt",
+      "locked.pdf",
+      "x.pdf",
+      "--password-file",
+      "usr.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "pages": 3,
+       "restricted_input": true
+      },
+      "Files": {
+       "x.pdf": {
+        "Exists": true,
+        "Prefix": "255044462d"
+       }
+      }
+     }
+    },
+    {
+     "Job": "decrypt",
+     "ID": "decrypt-wrong-password",
+     "Args": [
+      "decrypt",
+      "locked.pdf",
+      "x.pdf",
+      "--password-file",
+      "bad.txt",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "PDFTK_PASSWORD_WRONG",
+      "Files": {
+       "x.pdf": {
+        "Exists": false
        }
       }
      }

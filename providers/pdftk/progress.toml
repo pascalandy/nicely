@@ -20,9 +20,8 @@ flags = ["owner_pw"]
 class = "command"
 wave = 1
 command = "pdftk encrypt"
-status = "blocked"
-owner = "the maintainer of the live runner"
-last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "decrypt"
@@ -31,9 +30,8 @@ flags = ["input_pw"]
 class = "command"
 wave = 1
 command = "pdftk decrypt"
-status = "blocked"
-owner = "the maintainer of the live runner"
-last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "cat"
@@ -42,9 +40,8 @@ flags = ["cat"]
 class = "command"
 wave = 1
 command = "pdftk cat"
-status = "blocked"
-owner = "the maintainer of the live runner"
-last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "shuffle"
@@ -53,9 +50,8 @@ flags = ["shuffle"]
 class = "command"
 wave = 1
 command = "pdftk shuffle"
-status = "blocked"
-owner = "the maintainer of the live runner"
-last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "burst"
@@ -64,9 +60,8 @@ flags = ["burst"]
 class = "command"
 wave = 1
 command = "pdftk burst"
-status = "blocked"
-owner = "the maintainer of the live runner"
-last_failure = "java.lang.InternalError: Error loading java.security file. The live sandbox mounts only /usr, and Java links this file to /etc/java-openjdk."
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "rotate"
