@@ -1,0 +1,860 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "imsg"
+executable = "imsg"
+public_name = "imsg"
+version = "0.22.3"
+
+[[programs]]
+executable = "sqlite3"
+version = "3.55.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.22.3"
+location = "sources/help.txt"
+sha256 = "a33976b9c88662b86e02d05271716ea7002e6d0f5929f1f46b56eaa7fd03219a"
+items = [
+  "chats",
+  "stats",
+  "group",
+  "history",
+  "watch",
+  "send",
+  "react",
+  "read",
+  "typing",
+  "launch",
+  "status",
+  "database-check",
+  "rpc",
+  "completions",
+  "scheduled-list",
+  "chat-background-status",
+  "send-rich",
+  "send-multipart",
+  "send-attachment",
+  "send-sticker",
+  "poll-send",
+  "poll-vote",
+  "poll-unvote",
+  "send-balloon",
+  "tapback",
+  "edit",
+  "unsend",
+  "delete-message",
+  "notify-anyways",
+  "chat-create",
+  "chat-name",
+  "chat-photo",
+  "chat-add-member",
+  "chat-remove-member",
+  "chat-leave",
+  "chat-delete",
+  "chat-mark",
+  "search",
+  "account",
+  "whois",
+  "nickname",
+  "name-photo-status",
+  "name-photo-share",
+  "name-photo-set",
+  "icloud-status",
+  "icloud-sync",
+  "help",
+  "version",
+  "chats-db",
+  "group-db",
+  "group-chat-id",
+  "history-db",
+  "history-chat-id",
+  "search-db",
+  "search-query",
+  "stats-db",
+  "database-check-db"
+]
+
+[[jobs]]
+id = "chats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "group"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "history"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watch"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "send"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "react"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "read"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "typing"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "launch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "database-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rpc"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "completions"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "scheduled-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-background-status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "send-rich"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "send-multipart"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "send-attachment"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "send-sticker"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "poll-send"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "poll-vote"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "poll-unvote"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "send-balloon"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tapback"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unsend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete-message"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "notify-anyways"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-name"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-photo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-add-member"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-remove-member"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-leave"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chat-mark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "account"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "whois"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "nickname"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "name-photo-status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "name-photo-share"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "name-photo-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "icloud-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+# Pascal, 2026-12-25. Messages in iCloud requires a server.
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "icloud-sync"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+# Pascal, 2026-12-25. Messages in iCloud requires a server.
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "chats"
+source_id = "help"
+kind = "operation"
+source = "chats"
+flags = []
+target = "result"
+job = "chats"
+
+[[coverage]]
+id = "chats-db"
+source_id = "help"
+kind = "flag"
+source = "chats"
+flags = ["--db"]
+target = "parameter"
+job = "chats"
+name = "db"
+assertion = "chats-db"
+
+[[coverage]]
+id = "stats"
+source_id = "help"
+kind = "operation"
+source = "stats"
+flags = []
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "stats-db"
+source_id = "help"
+kind = "flag"
+source = "stats"
+flags = ["--db"]
+target = "parameter"
+job = "stats"
+name = "db"
+assertion = "stats-db"
+
+[[coverage]]
+id = "group"
+source_id = "help"
+kind = "operation"
+source = "group"
+flags = []
+target = "result"
+job = "group"
+
+[[coverage]]
+id = "group-db"
+source_id = "help"
+kind = "flag"
+source = "group"
+flags = ["--db"]
+target = "parameter"
+job = "group"
+name = "db"
+assertion = "group-db"
+
+[[coverage]]
+id = "group-chat-id"
+source_id = "help"
+kind = "flag"
+source = "group"
+flags = ["--chat-id"]
+target = "parameter"
+job = "group"
+name = "chat-id"
+assertion = "group-chat-id"
+
+[[coverage]]
+id = "history"
+source_id = "help"
+kind = "operation"
+source = "history"
+flags = []
+target = "result"
+job = "history"
+
+[[coverage]]
+id = "history-db"
+source_id = "help"
+kind = "flag"
+source = "history"
+flags = ["--db"]
+target = "parameter"
+job = "history"
+name = "db"
+assertion = "history-db"
+
+[[coverage]]
+id = "history-chat-id"
+source_id = "help"
+kind = "flag"
+source = "history"
+flags = ["--chat-id"]
+target = "parameter"
+job = "history"
+name = "chat-id"
+assertion = "history-chat-id"
+
+[[coverage]]
+id = "watch"
+source_id = "help"
+kind = "operation"
+source = "watch"
+flags = []
+target = "exclusion"
+job = "watch"
+
+[[coverage]]
+id = "send"
+source_id = "help"
+kind = "operation"
+source = "send"
+flags = []
+target = "result"
+job = "send"
+
+[[coverage]]
+id = "react"
+source_id = "help"
+kind = "operation"
+source = "react"
+flags = []
+target = "result"
+job = "react"
+
+[[coverage]]
+id = "read"
+source_id = "help"
+kind = "operation"
+source = "read"
+flags = []
+target = "result"
+job = "read"
+
+[[coverage]]
+id = "typing"
+source_id = "help"
+kind = "operation"
+source = "typing"
+flags = []
+target = "result"
+job = "typing"
+
+[[coverage]]
+id = "launch"
+source_id = "help"
+kind = "operation"
+source = "launch"
+flags = []
+target = "result"
+job = "launch"
+
+[[coverage]]
+id = "status"
+source_id = "help"
+kind = "operation"
+source = "status"
+flags = []
+target = "result"
+job = "status"
+
+[[coverage]]
+id = "database-check"
+source_id = "help"
+kind = "operation"
+source = "database-check"
+flags = []
+target = "result"
+job = "database-check"
+
+[[coverage]]
+id = "database-check-db"
+source_id = "help"
+kind = "flag"
+source = "database-check"
+flags = ["--db"]
+target = "parameter"
+job = "database-check"
+name = "db"
+assertion = "database-check-db"
+
+[[coverage]]
+id = "rpc"
+source_id = "help"
+kind = "operation"
+source = "rpc"
+flags = []
+target = "exclusion"
+job = "rpc"
+
+[[coverage]]
+id = "completions"
+source_id = "help"
+kind = "operation"
+source = "completions"
+flags = []
+target = "exclusion"
+job = "completions"
+
+[[coverage]]
+id = "scheduled-list"
+source_id = "help"
+kind = "operation"
+source = "scheduled list"
+flags = []
+target = "result"
+job = "scheduled-list"
+
+[[coverage]]
+id = "chat-background-status"
+source_id = "help"
+kind = "operation"
+source = "chat-background status"
+flags = []
+target = "result"
+job = "chat-background-status"
+
+[[coverage]]
+id = "send-rich"
+source_id = "help"
+kind = "operation"
+source = "send-rich"
+flags = []
+target = "result"
+job = "send-rich"
+
+[[coverage]]
+id = "send-multipart"
+source_id = "help"
+kind = "operation"
+source = "send-multipart"
+flags = []
+target = "result"
+job = "send-multipart"
+
+[[coverage]]
+id = "send-attachment"
+source_id = "help"
+kind = "operation"
+source = "send-attachment"
+flags = []
+target = "result"
+job = "send-attachment"
+
+[[coverage]]
+id = "send-sticker"
+source_id = "help"
+kind = "operation"
+source = "send-sticker"
+flags = []
+target = "result"
+job = "send-sticker"
+
+[[coverage]]
+id = "poll-send"
+source_id = "help"
+kind = "operation"
+source = "poll send"
+flags = []
+target = "result"
+job = "poll-send"
+
+[[coverage]]
+id = "poll-vote"
+source_id = "help"
+kind = "operation"
+source = "poll vote"
+flags = []
+target = "result"
+job = "poll-vote"
+
+[[coverage]]
+id = "poll-unvote"
+source_id = "help"
+kind = "operation"
+source = "poll unvote"
+flags = []
+target = "result"
+job = "poll-unvote"
+
+[[coverage]]
+id = "send-balloon"
+source_id = "help"
+kind = "operation"
+source = "send-balloon"
+flags = []
+target = "result"
+job = "send-balloon"
+
+[[coverage]]
+id = "tapback"
+source_id = "help"
+kind = "operation"
+source = "tapback"
+flags = []
+target = "result"
+job = "tapback"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "edit"
+flags = []
+target = "result"
+job = "edit"
+
+[[coverage]]
+id = "unsend"
+source_id = "help"
+kind = "operation"
+source = "unsend"
+flags = []
+target = "result"
+job = "unsend"
+
+[[coverage]]
+id = "delete-message"
+source_id = "help"
+kind = "operation"
+source = "delete-message"
+flags = []
+target = "result"
+job = "delete-message"
+
+[[coverage]]
+id = "notify-anyways"
+source_id = "help"
+kind = "operation"
+source = "notify-anyways"
+flags = []
+target = "result"
+job = "notify-anyways"
+
+[[coverage]]
+id = "chat-create"
+source_id = "help"
+kind = "operation"
+source = "chat-create"
+flags = []
+target = "result"
+job = "chat-create"
+
+[[coverage]]
+id = "chat-name"
+source_id = "help"
+kind = "operation"
+source = "chat-name"
+flags = []
+target = "result"
+job = "chat-name"
+
+[[coverage]]
+id = "chat-photo"
+source_id = "help"
+kind = "operation"
+source = "chat-photo"
+flags = []
+target = "result"
+job = "chat-photo"
+
+[[coverage]]
+id = "chat-add-member"
+source_id = "help"
+kind = "operation"
+source = "chat-add-member"
+flags = []
+target = "result"
+job = "chat-add-member"
+
+[[coverage]]
+id = "chat-remove-member"
+source_id = "help"
+kind = "operation"
+source = "chat-remove-member"
+flags = []
+target = "result"
+job = "chat-remove-member"
+
+[[coverage]]
+id = "chat-leave"
+source_id = "help"
+kind = "operation"
+source = "chat-leave"
+flags = []
+target = "result"
+job = "chat-leave"
+
+[[coverage]]
+id = "chat-delete"
+source_id = "help"
+kind = "operation"
+source = "chat-delete"
+flags = []
+target = "result"
+job = "chat-delete"
+
+[[coverage]]
+id = "chat-mark"
+source_id = "help"
+kind = "operation"
+source = "chat-mark"
+flags = []
+target = "result"
+job = "chat-mark"
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "search"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "search-db"
+source_id = "help"
+kind = "flag"
+source = "search"
+flags = ["--db"]
+target = "parameter"
+job = "search"
+name = "db"
+assertion = "search-db"
+
+[[coverage]]
+id = "search-query"
+source_id = "help"
+kind = "flag"
+source = "search"
+flags = ["--query"]
+target = "parameter"
+job = "search"
+name = "query"
+assertion = "search-query"
+
+[[coverage]]
+id = "account"
+source_id = "help"
+kind = "operation"
+source = "account"
+flags = []
+target = "result"
+job = "account"
+
+[[coverage]]
+id = "whois"
+source_id = "help"
+kind = "operation"
+source = "whois"
+flags = []
+target = "result"
+job = "whois"
+
+[[coverage]]
+id = "nickname"
+source_id = "help"
+kind = "operation"
+source = "nickname"
+flags = []
+target = "result"
+job = "nickname"
+
+[[coverage]]
+id = "name-photo-status"
+source_id = "help"
+kind = "operation"
+source = "name-photo status"
+flags = []
+target = "result"
+job = "name-photo-status"
+
+[[coverage]]
+id = "name-photo-share"
+source_id = "help"
+kind = "operation"
+source = "name-photo share"
+flags = []
+target = "result"
+job = "name-photo-share"
+
+[[coverage]]
+id = "name-photo-set"
+source_id = "help"
+kind = "operation"
+source = "name-photo set"
+flags = []
+target = "result"
+job = "name-photo-set"
+
+[[coverage]]
+id = "icloud-status"
+source_id = "help"
+kind = "operation"
+source = "icloud status"
+flags = []
+target = "exclusion"
+job = "icloud-status"
+
+[[coverage]]
+id = "icloud-sync"
+source_id = "help"
+kind = "operation"
+source = "icloud sync"
+flags = []
+target = "exclusion"
+job = "icloud-sync"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "imsg"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "imsg"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

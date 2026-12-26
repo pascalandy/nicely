@@ -1,0 +1,149 @@
+format_version = 1
+contract_version = 1
+domain = "imsg"
+
+[programs.imsg]
+version = "0.22.3"
+install = { brew = ["brew", "install", "steipete/tap/imsg"] }
+
+[programs.sqlite3]
+version = "3.55.0"
+install = { brew = ["brew", "install", "sqlite"], pacman = ["sudo", "pacman", "-S", "sqlite"] }
+
+[[errors]]
+code = "IMSG_MISSING"
+exit = 2
+
+[[errors]]
+code = "IMSG_ACCESS"
+exit = 2
+
+[[errors]]
+code = "IMSG_FILE"
+exit = 2
+
+[[errors]]
+code = "IMSG_EMPTY"
+exit = 2
+
+[[errors]]
+code = "IMSG_CORRUPT"
+exit = 2
+
+[[errors]]
+code = "IMSG_SCHEMA"
+exit = 2
+
+[[errors]]
+code = "IMSG_CHAT_ID"
+exit = 2
+
+[[errors]]
+code = "IMSG_UNKNOWN_CHAT"
+exit = 2
+
+[[errors]]
+code = "IMSG_QUERY"
+exit = 2
+
+[[errors]]
+code = "IMSG_SIDECAR"
+exit = 2
+
+[[commands]]
+path = "imsg"
+summary = "imsg.summary"
+examples = ["ncly imsg chats --db chat.db"]
+
+[[commands]]
+path = "imsg chats"
+summary = "imsg.command.chats"
+examples = ["ncly imsg chats --db chat.db"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["count", "chats"], properties = { count = { type = "integer" }, chats = { type = "array", items = { type = "object", required = ["id", "name", "identifier", "participants", "is_group"], properties = { id = { type = "integer" }, name = { type = "string" }, identifier = { type = "string" }, participants = { type = "array", items = { type = "string" } }, is_group = { type = "boolean" } } } } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }
+
+[[commands]]
+path = "imsg group"
+summary = "imsg.command.group"
+examples = ["ncly imsg group --db chat.db --chat-id 1"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+  { name = "chat-id", value = "chat-id", required = true, summary = "imsg.flag.chat_id" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["chat", "chat_id", "participant_count", "is_group"], properties = { chat = { type = "object", required = ["id", "name", "identifier", "participants", "is_group"], properties = { id = { type = "integer" }, name = { type = "string" }, identifier = { type = "string" }, participants = { type = "array", items = { type = "string" } }, is_group = { type = "boolean" } } }, chat_id = { type = "integer" }, participant_count = { type = "integer" }, is_group = { type = "boolean" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }
+
+[[commands]]
+path = "imsg history"
+summary = "imsg.command.history"
+examples = ["ncly imsg history --db chat.db --chat-id 1"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+  { name = "chat-id", value = "chat-id", required = true, summary = "imsg.flag.chat_id" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["count", "messages"], properties = { count = { type = "integer" }, messages = { type = "array", items = { type = "object", required = ["id", "chat_id", "created_at", "sender", "text", "is_from_me"], properties = { id = { type = "integer" }, chat_id = { type = "integer" }, created_at = { type = "string" }, sender = { type = "string" }, text = { type = "string" }, is_from_me = { type = "boolean" } } } } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }
+
+[[commands]]
+path = "imsg search"
+summary = "imsg.command.search"
+examples = ["ncly imsg search --db chat.db --query noon"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+  { name = "query", value = "query", required = true, summary = "imsg.flag.query" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["count", "messages"], properties = { count = { type = "integer" }, messages = { type = "array", items = { type = "object", required = ["id", "chat_id", "created_at", "sender", "text", "is_from_me"], properties = { id = { type = "integer" }, chat_id = { type = "integer" }, created_at = { type = "string" }, sender = { type = "string" }, text = { type = "string" }, is_from_me = { type = "boolean" } } } } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }
+
+[[commands]]
+path = "imsg stats"
+summary = "imsg.command.stats"
+examples = ["ncly imsg stats --db chat.db"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["total_messages", "sent_messages", "received_messages"], properties = { total_messages = { type = "integer" }, sent_messages = { type = "integer" }, received_messages = { type = "integer" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }
+
+[[commands]]
+path = "imsg database-check"
+summary = "imsg.command.database_check"
+examples = ["ncly imsg database-check --db chat.db"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["imsg", "sqlite3"] }
+flags = [
+  { name = "db", value = "db", required = true, summary = "imsg.flag.db" },
+]
+
+[commands.result]
+schema = { type = "object", required = ["readable"], properties = { readable = { type = "boolean" } } }
+dry_run_schema = { type = "object", required = ["dry_run", "pending_checks"], properties = { dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } }

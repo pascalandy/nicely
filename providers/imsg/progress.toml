@@ -1,0 +1,362 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "22b6a6d78fa846fd457fa754ae4f0d6ee4a04c6d3e465e17534e922a66504408"
+
+[[jobs]]
+id = "chats"
+source = "chats"
+flags = []
+class = "command"
+wave = 1
+command = "imsg chats"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "stats"
+source = "stats"
+flags = []
+class = "command"
+wave = 1
+command = "imsg stats"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "group"
+source = "group"
+flags = []
+class = "command"
+wave = 1
+command = "imsg group"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "history"
+source = "history"
+flags = []
+class = "command"
+wave = 1
+command = "imsg history"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "watch"
+source = "watch"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "send"
+source = "send"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "react"
+source = "react"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "read"
+source = "read"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "typing"
+source = "typing"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "launch"
+source = "launch"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "status"
+source = "status"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "database-check"
+source = "database-check"
+flags = []
+class = "command"
+wave = 1
+command = "imsg database-check"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "rpc"
+source = "rpc"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "completions"
+source = "completions"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "scheduled-list"
+source = "scheduled list"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-background-status"
+source = "chat-background status"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "send-rich"
+source = "send-rich"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "send-multipart"
+source = "send-multipart"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "send-attachment"
+source = "send-attachment"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "send-sticker"
+source = "send-sticker"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "poll-send"
+source = "poll send"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "poll-vote"
+source = "poll vote"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "poll-unvote"
+source = "poll unvote"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "send-balloon"
+source = "send-balloon"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "tapback"
+source = "tapback"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "unsend"
+source = "unsend"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "delete-message"
+source = "delete-message"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "notify-anyways"
+source = "notify-anyways"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-create"
+source = "chat-create"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-name"
+source = "chat-name"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-photo"
+source = "chat-photo"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-add-member"
+source = "chat-add-member"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-remove-member"
+source = "chat-remove-member"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-leave"
+source = "chat-leave"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-delete"
+source = "chat-delete"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "chat-mark"
+source = "chat-mark"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+command = "imsg search"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "account"
+source = "account"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "whois"
+source = "whois"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "nickname"
+source = "nickname"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "name-photo-status"
+source = "name-photo status"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "name-photo-share"
+source = "name-photo share"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "name-photo-set"
+source = "name-photo set"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "icloud-status"
+source = "icloud status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+# Pascal, 2026-12-25. Messages in iCloud requires a server.
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "icloud-sync"
+source = "icloud sync"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+# Pascal, 2026-12-25. Messages in iCloud requires a server.
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+source = "imsg"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "imsg"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

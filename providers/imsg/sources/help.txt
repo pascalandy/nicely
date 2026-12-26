@@ -1,0 +1,349 @@
+imsg 0.22.3
+Send and read iMessage / SMS from the terminal
+
+Usage:
+  imsg <command> [options]
+
+Commands:
+  chats	List recent conversations
+  stats	Show aggregate message and media statistics
+  group	Show chat identity and participants for a chat id
+  history	Show recent messages for a chat
+  watch	Stream messages, edits, and unsends
+  send	Send a message (text and/or attachment)
+  react	Send a standard tapback through Messages UI automation
+  read	Mark messages as read for a chat
+  typing	Send typing indicator to a chat
+  launch	Launch Messages.app with dylib injection
+  status	Check availability of imsg advanced features
+  database-check	Check an explicit database's Messages schema without reading conversations
+  rpc	Run JSON-RPC over stdin/stdout
+  completions	Generate shell completions or LLM context
+  scheduled	List scheduled messages
+  chat-background	Inspect a Messages chat background
+  send-rich	Send a message via the IMCore bridge (effects, replies, subjects)
+  send-multipart	Send a multi-part message
+  send-attachment	Send a file attachment via the IMCore bridge
+  send-sticker	Send an image as an iMessage sticker via the IMCore bridge
+  poll	Send a native Apple Messages poll
+  send-balloon	Send a balloon for a third-party iMessage app extension
+  tapback	Send a tapback reaction via the IMCore bridge
+  edit	Edit a sent message
+  unsend	Retract a sent message
+  delete-message	Delete a single message from a chat
+  notify-anyways	Force a notification for a message that was filtered/suppressed
+  chat-create	Create a new chat (1:1 or group)
+  chat-name	Set a chat's display name
+  chat-photo	Set or clear a group chat photo
+  chat-add-member	Add a participant to a group chat
+  chat-remove-member	Remove a participant from a group chat
+  chat-leave	Leave a group chat
+  chat-delete	Delete a chat from Messages.app
+  chat-mark	Mark a chat as read or unread
+  search	Search local Messages history
+  account	Show the active iMessage account, login, and aliases
+  whois	Check whether a handle is reachable on iMessage
+  nickname	Show contact-card / nickname info for a handle
+  name-photo	Inspect, share, or set your Messages Name & Photo
+  icloud	Inspect or start a Messages in iCloud sync
+
+Run 'imsg <command> --help' for details.
+imsg chats
+List recent conversations
+
+Usage:
+  imsg chats [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --limit <value>	Number of chats to list
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  --no-contacts	Skip Contacts lookups and return raw handles
+  --unread-only	Return only chats with unread inbound messages
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg chats --limit 5
+  imsg chats --limit 5 --json
+  imsg chats --unread-only --json
+imsg group
+Show chat identity and participants for a chat id
+
+Prints chat identifier, guid, display name, service, group flag, and participants for a given chat rowid. Works for direct chats too.
+
+Usage:
+  imsg group [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat-id <value>	chat rowid from 'imsg chats'
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg group --chat-id 1
+  imsg group --chat-id 1 --json
+imsg history
+Show recent messages for a chat
+
+Usage:
+  imsg history [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat-id <value>	chat rowid from 'imsg chats'
+  --limit <value>	Number of messages to show
+  --participants <value>	filter by participant handles
+  --start <value>	ISO8601 start (inclusive)
+  --end <value>	ISO8601 end (exclusive)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  --edit-history	Include stored edit versions and withdrawn part indices
+  --no-contacts	Skip Contacts lookups and return raw handles
+  --attachments	include attachment metadata
+  --convert-attachments	convert CAF/GIF attachments to model-compatible cached files
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg history --chat-id 1 --limit 10 --attachments
+  imsg history --chat-id 1 --start 2025-01-01T00:00:00Z --json
+imsg search
+Search local Messages history
+
+Searches the local chat.db, not the injected bridge. Use --match exact
+for case-insensitive exact text matches; the default is contains.
+
+Usage:
+  imsg search [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --query <value>	search query (required)
+  --match <value>	exact|contains (default contains)
+  --limit <value>	maximum results (default 50)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg search --query 'pizza tonight' --match contains
+imsg stats
+Show aggregate message and media statistics
+
+Usage:
+  imsg stats [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat-id <value>	Limit stats to a chat rowid
+  --time-zone <value>	IANA time zone for date buckets (defaults to local)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  --media	include attachment statistics
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg stats
+  imsg stats --chat-id 42 --time-zone Europe/Vienna --media --json
+imsg database-check
+Check an explicit database's Messages schema without reading conversations
+
+Checks only schema metadata. Success does not establish account ownership or sync completion.
+
+Usage:
+  imsg database-check [options]
+
+Options:
+  --db <value>	Explicit absolute path to the database
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg database-check --db /absolute/path/to/chat.db --json
+imsg icloud
+Inspect or start a Messages in iCloud sync
+
+Requires `imsg launch` (SIP disabled, dylib injected). `status` reports
+whether Messages in iCloud is syncing and when it last finished. `sync`
+starts a user-initiated sync and returns immediately; run `status` to
+see when it finishes.
+
+Usage:
+  imsg icloud <action> [options]
+
+Arguments:
+  action	status|sync
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg icloud status
+  imsg icloud sync
+imsg icloud status
+Inspect or start a Messages in iCloud sync
+
+Requires `imsg launch` (SIP disabled, dylib injected). `status` reports
+whether Messages in iCloud is syncing and when it last finished. `sync`
+starts a user-initiated sync and returns immediately; run `status` to
+see when it finishes.
+
+Usage:
+  imsg icloud status [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg icloud status
+imsg icloud sync
+Inspect or start a Messages in iCloud sync
+
+Requires `imsg launch` (SIP disabled, dylib injected). `status` reports
+whether Messages in iCloud is syncing and when it last finished. `sync`
+starts a user-initiated sync and returns immediately; run `status` to
+see when it finishes.
+
+Usage:
+  imsg icloud sync [options]
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg icloud sync
+imsg name-photo
+Inspect, share, or set your Messages Name & Photo
+
+Requires `imsg launch` (SIP disabled, dylib injected). `status` reads
+whether Messages would offer Name & Photo sharing for the chat. `share`
+explicitly sends your personal Name & Photo to every chat participant.
+`set` replaces the personal Name & Photo itself, and `--sharing on|off`
+also turns Name & Photo Sharing on or off.
+
+Usage:
+  imsg name-photo <action> [options]
+
+Arguments:
+  action	status|share|set
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat <value>	chat guid (status, share)
+  --first-name <value>	first name (set)
+  --last-name <value>	last name (set, empty to clear)
+  --photo <value>	image file to use as photo (set)
+  --sharing <value>	turn Name & Photo Sharing on|off (set)
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg name-photo status --chat 'iMessage;-;+15551234567'
+  imsg name-photo share --chat 'iMessage;-;+15551234567'
+  imsg name-photo set --first-name Ada --photo ~/Pictures/ada.jpg --sharing on
+imsg scheduled
+List scheduled messages
+
+Lists future scheduled rows read-only from chat.db.
+
+Usage:
+  imsg scheduled <action> [options]
+
+Arguments:
+  action	list
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --limit <value>	max rows for list
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg scheduled list --json
+imsg poll
+Send a native Apple Messages poll
+
+Requires `imsg launch` (SIP-disabled, dylib injected). Use the `send`
+action to create a native Messages Polls extension balloon, `vote`/`unvote`
+to select or remove a selection.
+
+Messages renders only the options on a poll balloon — the poll title is
+never shown to recipients. So `send` automatically sends `--question` as a
+plain caption message right after the poll (matching how the native
+"comment or Send" field renders — a message with no thread metadata, not a
+threaded reply). Callers pass only `--question` and the visible caption
+appears for free; `--comment` overrides the caption text when it should
+differ from the title. Use `--no-comment` when the caller renders its own
+visible context before the poll.
+
+The caption is best-effort but not silent: the result reports it under
+`comment` (`requested`, `sent`, `verified`, plus
+`error`/`disposition`/`retry_safe` when it fails or remains unresolved). A bridge
+acknowledgement is not proof of delivery, so the caption's row is looked
+up in the target chat before `sent` is reported true. `sent: null` means
+delivery is unknown and must not be retried automatically. Re-send the
+caption text alone only when `retry_safe` is true; never re-send the poll,
+which would duplicate the balloon.
+
+Usage:
+  imsg poll <action> [options]
+
+Arguments:
+  action	send|vote|unvote
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat <value>	chat guid or rowid
+  --chat-id <value>	chat rowid
+  --question <value>	poll question. Messages does not render the poll title on the balloon, so imsg sends this as a plain caption message right after the poll (the visible text) and also stores it as the payload title for agent readback
+  --comment <value>	optional override for the caption text; defaults to --question. Sent as a plain message right after the poll, matching Messages' native 'comment or Send' field
+  --reply-to <value>	guid of message to reply to
+  --option <value>	poll option text; pass at least twice
+  --poll <value>	vote/unvote: guid of the poll message to update
+  --option-id <value>	vote/unvote: UUID of the option to select
+  --option-index <value>	vote/unvote: 1-based option number to select
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  --no-comment	do not echo the question as a caption after the poll
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg poll send --chat 'iMessage;-;+15551234567' --question 'Dinner?' --option 'Pizza' --option 'Sushi'
+  imsg poll send --chat 'iMessage;-;+15551234567' --question 'Dinner?' --comment 'Vote by 5pm 🍽️' --option 'Pizza' --option 'Sushi'
+  imsg poll send --chat 'iMessage;-;+15551234567' --reply-to ABCD --question 'Approve?' --option 'Yes' --option 'No'
+  imsg poll vote --chat 'iMessage;-;+15551234567' --poll ABCD --option-id 1B2C-...
+  imsg poll unvote --chat 'iMessage;-;+15551234567' --poll ABCD --option-index 1
+imsg chat-background
+Inspect a Messages chat background
+
+Reads background metadata and cache state from the local Messages database. No bridge or SIP change is required.
+
+Usage:
+  imsg chat-background <action> [options]
+
+Arguments:
+  action	status
+
+Options:
+  --db <value>	Path to chat.db (defaults to ~/Library/Messages/chat.db)
+  --chat-id <value>	local chat ROWID
+  --log-level, --logLevel <value>	Set log level (trace|verbose|debug|info|warning|error|critical)
+  -v, --verbose	Enable verbose logging
+  --json, -j, --json-output, --jsonOutput	Emit machine-readable JSON output
+
+Examples:
+  imsg chat-background status --chat-id 42 --json

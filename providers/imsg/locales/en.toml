@@ -1,0 +1,155 @@
+["imsg.summary"]
+description = "Messages provider summary"
+other = "Inspect and search local Apple Messages databases"
+
+["imsg.flag.db"]
+description = "Messages provider flag db"
+other = "Path to a standalone chat.db snapshot"
+
+["imsg.flag.chat_id"]
+description = "Messages provider flag chat id"
+other = "Positive chat ID from chats"
+
+["imsg.flag.query"]
+description = "Messages provider flag query"
+other = "Text to find across conversations"
+
+["imsg.text.ready"]
+description = "Messages provider text ready"
+other = "The local read succeeded."
+
+["imsg.text.valid"]
+description = "Messages provider text valid"
+other = "SQLite integrity and Messages schema checks passed."
+
+["imsg.text.stats"]
+description = "Messages provider text stats"
+other = "{{.Total}} messages ({{.Sent}} sent, {{.Received}} received)"
+
+["imsg.text.chat"]
+description = "Messages provider text chat"
+other = "{{.ID}}  {{.Name}} ({{.Identifier}})  {{.Participants}}"
+
+["imsg.text.message"]
+description = "Messages provider text message"
+other = "{{.Date}}  [{{.ID}}] {{.Sender}}  {{.Text}}"
+
+["imsg.text.me"]
+description = "Messages provider text me"
+other = "Me"
+
+["imsg.text.empty"]
+description = "Messages provider text empty"
+other = "No results."
+
+["imsg.error.imsg_missing"]
+description = "Messages provider error imsg missing"
+other = "The database path does not exist."
+
+["imsg.hint.imsg_missing"]
+description = "Messages provider hint imsg missing"
+other = "Set --db to an existing snapshot."
+
+["imsg.error.imsg_access"]
+description = "Messages provider error imsg access"
+other = "Access to the database was denied."
+
+["imsg.hint.imsg_access"]
+description = "Messages provider hint imsg access"
+other = "Choose a readable copy. On macOS, check Full Disk Access for the terminal."
+
+["imsg.error.imsg_file"]
+description = "Messages provider error imsg file"
+other = "The database path is not a readable regular file."
+
+["imsg.hint.imsg_file"]
+description = "Messages provider hint imsg file"
+other = "Pass a regular file to --db instead of a folder or device."
+
+["imsg.error.imsg_empty"]
+description = "Messages provider error imsg empty"
+other = "The database file is empty."
+
+["imsg.hint.imsg_empty"]
+description = "Messages provider hint imsg empty"
+other = "Export another snapshot with the Messages tables."
+
+["imsg.error.imsg_corrupt"]
+description = "Messages provider error imsg corrupt"
+other = "The file failed SQLite integrity checks."
+
+["imsg.hint.imsg_corrupt"]
+description = "Messages provider hint imsg corrupt"
+other = "Replace it with an intact, complete SQLite snapshot."
+
+["imsg.error.imsg_schema"]
+description = "Messages provider error imsg schema"
+other = "The database lacks a readable Messages schema."
+
+["imsg.hint.imsg_schema"]
+description = "Messages provider hint imsg schema"
+other = "Supply an Apple Messages chat.db snapshot with its original tables."
+
+["imsg.error.imsg_chat_id"]
+description = "Messages provider error imsg chat id"
+other = "The chat ID is invalid."
+
+["imsg.hint.imsg_chat_id"]
+description = "Messages provider hint imsg chat id"
+other = "Use a positive integer from imsg chats for --chat-id."
+
+["imsg.error.imsg_unknown_chat"]
+description = "Messages provider error imsg unknown chat"
+other = "That chat is absent from this database."
+
+["imsg.hint.imsg_unknown_chat"]
+description = "Messages provider hint imsg unknown chat"
+other = "List chats in the same snapshot and choose an existing ID."
+
+["imsg.error.imsg_query"]
+description = "Messages provider error imsg query"
+other = "The search text is blank."
+
+["imsg.hint.imsg_query"]
+description = "Messages provider hint imsg query"
+other = "Give --query at least one visible character."
+
+["imsg.error.imsg_sidecar"]
+description = "Messages provider error imsg sidecar"
+other = "A SQLite journal or shared memory file accompanies the database."
+
+["imsg.hint.imsg_sidecar"]
+description = "Messages provider hint imsg sidecar"
+other = "Use a standalone SQLite backup with all changes included."
+
+["imsg.error.runtime"]
+description = "Messages provider error runtime"
+other = "The local read failed or returned inconsistent data."
+
+["imsg.hint.runtime"]
+description = "Messages provider hint runtime"
+other = "Check the installed program versions and the snapshot schema."
+
+["imsg.command.chats"]
+description = "Messages provider command chats"
+other = "List recent conversations"
+
+["imsg.command.group"]
+description = "Messages provider command group"
+other = "Show one chat and its participants"
+
+["imsg.command.history"]
+description = "Messages provider command history"
+other = "Read recent messages in one chat"
+
+["imsg.command.search"]
+description = "Messages provider command search"
+other = "Find up to 50 messages containing text"
+
+["imsg.command.stats"]
+description = "Messages provider command stats"
+other = "Count messages by direction"
+
+["imsg.command.database_check"]
+description = "Messages provider command database check"
+other = "Check SQLite integrity and the Messages schema"

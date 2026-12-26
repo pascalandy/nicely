@@ -9,6 +9,7 @@ This page is part of [First-party providers](../providers.md).
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
 | `hunspell` | external | `hunspell` | none | none | Check, correct, and analyze the spelling of local text files, and list dictionaries | Distilled; verified with `just distill verify` |
+| `imsg` | external | `imsg`, `sqlite3` | none | none | Inspect and search local Apple Messages databases | Distilled; verified with `just distill verify` |
 | `jrnl` | external | `jrnl` | none | none | Write, search, count, export, and import the entries of plain-text jrnl journals | Distilled; verified with `just distill verify` |
 | `kepubify` | external | `kepubify` | none | none | Convert an EPUB book to a Kobo EPUB book, with typographic punctuation, extra CSS, hyphenation, or replaced text | Distilled; verified with `just distill verify` |
 | `markitdown` | external | `markitdown` | none | none | Convert local office files, PDFs, web pages, e-books, and data files to Markdown | Distilled; verified with `just distill verify` |

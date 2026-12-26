@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "a80eb0bb8538b4086e27da82d7ec63e57fa57d9a9664a12bbf9c01899012e32e"
+request = "chats, group, history, search, stats and database-check, with --db. Leave out: imsg send, react, send-multipart; imsg chat-create, poll, read, typing, launch; imsg icloud status|sync"
+
+[[waves]]
+id = 1
+chosen = "chats, group, history, search, stats and database-check, with --db. Leave out: imsg send, react, send-multipart; imsg chat-create, poll, read, typing, launch; imsg icloud status|sync"
+selected = ["chats", "group", "history", "search", "stats", "database-check"]

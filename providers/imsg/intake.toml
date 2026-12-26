@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "imsg reads an explicit local Messages database. Limit the interface to --db, --chat-id for group and history, and --query for contains search. Keep default limits and omit filters, media and edit options, logging and conversion. Use --no-contacts where available. The iCloud actions concern server sync."
+source = "sources/help.txt"
+revision = "0.22.3"
+read = "Command tree, actions, options and examples"
+
+[[facts]]
+kind = "sourced"
+statement = "JSON lines carry chats and messages. Stats, group and schema check return single objects. An absent chat gives Chat not found: with exit 1 for group but empty success for history. Check group first to compensate for this exit-lies gap. Schema failure reports Database schema is unreadable or does not match Messages."
+source = "sources/probe.txt"
+revision = "0.22.3"
+read = "Synthetic database results and exits"
+
+[[experiments]]
+command = "sqlite3 -batch -readonly -safe -init /dev/null chat.db 'pragma integrity_check'"
+result = "SQLite 3.55.0 returned ok for the invented fixture. Check integrity separately because imsg database-check only checks schema."
