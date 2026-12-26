@@ -56,7 +56,10 @@ func decodePlan(data []byte) (pinnedPlan, error) {
 		err = fmt.Errorf("unexpected content after the plan")
 	}
 	if err == nil {
-		err = pinned.SysFS.check(pinned.Fixtures)
+		err = exactSysFS(data)
+	}
+	if err == nil {
+		err = pinned.SysFS.check(pinned)
 	}
 	return pinned, err
 }

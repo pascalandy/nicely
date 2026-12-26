@@ -26,6 +26,7 @@ A model is a regular file that is not executable. Each command reads it in its f
 The folder holds only plain files that root owns. The receipt keeps the SHA-256 of its whole tree, so other settings need a fresh run.
 Optional `"SysFS": "hardware"` names one top-level folder of `Fixtures`, such as the one containing `hardware/class/dmi/id/board_name`.
 Name it once, without a slash. It must contain at least one file and no links.
+No model and no expected file of an assertion can be in it.
 Each command sees that folder only at `/sys`, read-only. The runner never mounts the real `/sys`.
 Without `SysFS`, the sandbox has no `/sys`. The receipt covers the folder name and all fixture bytes.
 `Cases` holds named groups of assertions. Each assertion gives its job, its ID, its arguments and its expected outcome.

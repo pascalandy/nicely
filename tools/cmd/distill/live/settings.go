@@ -103,7 +103,7 @@ func inputsOf(p Plan) (map[string]string, error) {
 	for name, data := range p.Fixtures {
 		inputs[name] = hash(data)
 	}
-	if err := p.SysFS.check(p.Fixtures); err != nil {
+	if err := p.SysFS.check(pinnedPlan{Fixtures: p.Fixtures, Models: p.Models, Cases: p.Cases}); err != nil {
 		return nil, err
 	}
 	if p.SysFS != "" {
