@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "imsg chats"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:17"
 
 [[jobs]]
 id = "stats"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "imsg stats"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:283"
 
 [[jobs]]
 id = "group"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "imsg group"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:77"
 
 [[jobs]]
 id = "history"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 command = "imsg history"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:147"
 
 [[jobs]]
 id = "watch"
@@ -100,7 +108,9 @@ class = "command"
 wave = 1
 command = "imsg database-check"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:345"
 
 [[jobs]]
 id = "rpc"
@@ -285,7 +295,9 @@ class = "command"
 wave = 1
 command = "imsg search"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.3"
+evidence = "providers/imsg/live.json:215"
 
 [[jobs]]
 id = "account"
