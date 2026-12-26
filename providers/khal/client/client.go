@@ -80,13 +80,20 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 	if err = os.Mkdir(dir, 0o700); err != nil {
 		return r, fail(call, contract.Runtime)
 	}
-	if op != "new" && op != "import" && op != "printics" {
+	if op != "printcalendars" && op != "new" && op != "import" && op != "printics" {
 		if !snapshot(args[0], dir) {
 			return r, fail(call, contract.UsageInvalid)
 		}
 	}
 	cfg := temp + "/config"
-	if strings.ContainsAny(dir, "\r\n\"") || os.WriteFile(cfg, []byte("[calendars]\n[[local]]\npath = \""+dir+"\"\n"+settings), 0o600) != nil {
+	config := "[[local]]\npath = \"" + dir + "\"\n"
+	if op == "printcalendars" {
+		config, err = calendars(args[0], dir)
+		if err != nil {
+			return r, fail(call, contract.UsageInvalid)
+		}
+	}
+	if strings.ContainsAny(dir, "\r\n\"") || os.WriteFile(cfg, []byte("[calendars]\n"+config+settings), 0o600) != nil {
 		return r, fail(call, contract.Runtime)
 	}
 	p.Args = []string{"--no-color", "-c", cfg}
@@ -166,8 +173,13 @@ func (r *Result) decode(op string, data []byte) bool {
 		r.Count = strings.Count(r.Text, "\n") + 1
 		return strings.HasPrefix(r.Text, "Mo Tu We Th Fr Sa Su") && r.Count >= 5
 	case "printcalendars":
-		r.Count = 1
-		return r.Text == "local"
+		for name := range strings.SplitSeq(r.Text, "\n") {
+			if !safeID.MatchString(name) {
+				return false
+			}
+			r.Count++
+		}
+		return r.Count > 0
 	case "printics":
 		parts := heading.FindStringSubmatch(r.Text)
 		if parts == nil {
@@ -195,4 +207,31 @@ func (r *Result) decode(op string, data []byte) bool {
 		r.Events = append(r.Events, batch...)
 		r.Count = len(r.Events)
 	}
+}
+
+// Register one private, empty calendar for each named directory. Listing
+// calendars needs only their names, never the contents of their events.
+func calendars(root, dir string) (string, error) {
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		return "", err
+	}
+	var config strings.Builder
+	for _, entry := range entries {
+		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") {
+			continue
+		}
+		if !safeID.MatchString(entry.Name()) {
+			return "", os.ErrInvalid
+		}
+		path := dir + "/" + entry.Name()
+		if err := os.Mkdir(path, 0o700); err != nil {
+			return "", err
+		}
+		config.WriteString("[[" + entry.Name() + "]]\npath = \"" + path + "\"\n")
+	}
+	if config.Len() == 0 {
+		return "", os.ErrInvalid
+	}
+	return config.String(), nil
 }

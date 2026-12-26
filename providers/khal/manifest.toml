@@ -107,11 +107,11 @@ text = { type = "string" }
 [[commands]]
 path = "khal printcalendars"
 summary = "khal.command.printcalendars"
-examples = ["ncly khal printcalendars work"]
+examples = ["ncly khal printcalendars calendars"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["khal"] }
 args = [
-  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "root", required = true, summary = "khal.arg.root" },
 ]
 
 [commands.result.schema]
