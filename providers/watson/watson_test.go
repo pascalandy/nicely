@@ -77,13 +77,15 @@ func holds(t *testing.T, path, want string) {
 	}
 }
 
-// folder makes a data folder. An empty state leaves the file out.
+// folder makes a data folder. An empty text leaves its file out.
 func folder(t *testing.T, frames, state string) string {
 	t.Helper()
 	t.Setenv("TZ", "UTC")
 	t.Setenv("XDG_STATE_HOME", t.TempDir())
 	dir := t.TempDir()
-	write(t, filepath.Join(dir, "frames"), frames)
+	if frames != "" {
+		write(t, filepath.Join(dir, "frames"), frames)
+	}
 	if state != "" {
 		write(t, filepath.Join(dir, "state"), state)
 	}

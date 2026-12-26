@@ -1,7 +1,6 @@
 package client
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"io/fs"
@@ -89,8 +88,11 @@ func load(folder string, mustExist bool) (*snapshot, error) {
 	switch {
 	case errors.Is(err, fs.ErrNotExist) && !mustExist:
 		return s, nil
-	case err != nil:
+	case errors.Is(err, fs.ErrNotExist), errors.Is(err, fs.ErrPermission):
 		return nil, fileError(folder, CodeFolderNotFound, err)
+	case err != nil:
+		// A link loop, a name that is too long, or a file in place of a parent.
+		return nil, &UsageError{Field: "data", Detail: "not a folder: " + folder}
 	case !info.IsDir():
 		return nil, &UsageError{Field: "data", Detail: "not a folder: " + folder}
 	}
@@ -114,10 +116,15 @@ func load(folder string, mustExist bool) (*snapshot, error) {
 	return s, nil
 }
 
+// readFile reads a file of the data folder, or the input of a merge. A data file is there, so only a broken link is missing.
 func readFile(path, field string) ([]byte, error) {
+	missing := CodeInvalidData
+	if field == "input" {
+		missing = CodeFileNotFound
+	}
 	if err := platform.CheckRegularInput(path); err != nil {
 		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, fs.ErrPermission) {
-			return nil, fileError(path, CodeFileNotFound, err)
+			return nil, fileError(path, missing, err)
 		}
 		return nil, &UsageError{Field: field, Detail: err.Error()}
 	}
@@ -127,7 +134,7 @@ func readFile(path, field string) ([]byte, error) {
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fileError(path, CodeFileNotFound, err)
+		return nil, fileError(path, missing, err)
 	}
 	return raw, nil
 }
@@ -135,9 +142,10 @@ func readFile(path, field string) ([]byte, error) {
 var wholeID = regexp.MustCompile(`^[0-9A-Za-z]+$`)
 
 // parseFrames reads rows of start, stop, project, ID, tags, and change time, as Frame.dump of Watson writes them.
+// Only a missing file has nil bytes. Watson never writes an empty one, so its content is lost.
 func parseFrames(raw []byte) ([]Frame, bool) {
-	frames := []Frame{}
-	if len(raw) == 0 {
+	frames, seen := []Frame{}, map[string]bool{}
+	if raw == nil {
 		return frames, true
 	}
 	var rows [][]json.RawMessage
@@ -148,28 +156,45 @@ func parseFrames(raw []byte) ([]Frame, bool) {
 		if len(row) < 4 || len(row) > 6 {
 			return nil, false
 		}
-		var from, to *int64
+		var from, to, changed *int64
 		var project, id *string
-		var tags []string
-		for i, into := range []any{&from, &to, &project, &id, &tags} {
+		var tags []*string
+		for i, into := range []any{&from, &to, &project, &id, &tags, &changed} {
 			if i < len(row) && json.Unmarshal(row[i], into) != nil {
 				return nil, false
 			}
 		}
-		if from == nil || to == nil || project == nil || id == nil || !wholeID.MatchString(*id) {
+		if from == nil || to == nil || project == nil || id == nil || !wholeID.MatchString(*id) || *to < *from || seen[*id] {
 			return nil, false
 		}
+		names, good := texts(tags)
+		if !good {
+			return nil, false
+		}
+		seen[*id] = true
 		frames = append(frames, Frame{
-			ID: *id, Project: *project, Tags: append([]string{}, tags...), From: *from, To: *to,
+			ID: *id, Project: *project, Tags: names, From: *from, To: *to,
 			Start: stamp(*from), Stop: stamp(*to), Seconds: *to - *from,
 		})
 	}
 	return frames, true
 }
 
+// texts refuses a null, which Go would read as an empty text and which stops Watson later.
+func texts(list []*string) ([]string, bool) {
+	found := make([]string, len(list))
+	for i, text := range list {
+		if text == nil {
+			return nil, false
+		}
+		found[i] = *text
+	}
+	return found, true
+}
+
 func parseState(raw []byte) (*Timer, bool) {
-	if len(bytes.TrimSpace(raw)) == 0 {
-		return nil, len(raw) == 0
+	if raw == nil {
+		return nil, true
 	}
 	var state map[string]json.RawMessage
 	if !utf8.Valid(raw) || json.Unmarshal(raw, &state) != nil {
@@ -180,15 +205,19 @@ func parseState(raw []byte) (*Timer, bool) {
 	}
 	var project *string
 	var start *int64
-	var tags []string
+	var tags []*string
 	if json.Unmarshal(state["project"], &project) != nil || json.Unmarshal(state["start"], &start) != nil || project == nil || start == nil {
 		return nil, false
 	}
 	if list, given := state["tags"]; given && json.Unmarshal(list, &tags) != nil {
 		return nil, false
 	}
+	names, good := texts(tags)
+	if !good {
+		return nil, false
+	}
 	return &Timer{
-		Project: *project, Tags: append([]string{}, tags...), From: *start, Start: stamp(*start), Seconds: max(0, time.Now().Unix()-*start),
+		Project: *project, Tags: names, From: *start, Start: stamp(*start), Seconds: max(0, time.Now().Unix()-*start),
 	}, true
 }
 

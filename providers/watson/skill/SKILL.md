@@ -11,7 +11,7 @@ The provider needs `watson` 3.0.2 or later, and no account. It works on the time
 
 - `status` shows the running timer. `log` lists each recorded frame with its ID
 - `report` sums a range by project and tag, and `aggregate` does it for each day. Use them for "how long did I work on this"
-- Without a range, each covers the last seven days. Pass `--period all` for everything, or `--from` and `--to`
+- Without a range, each covers the last seven days. `log` and `report` take `--period all` for everything up to today. Each takes `--from` and `--to`, also for a frame in the future
 - `log` leaves out a frame that crosses the edge of the range, such as one over midnight. `report` and `aggregate` count its part inside
 - The running timer counts only with `--current`
 - A frame with two tags counts fully for each tag, so the tags can sum to more than the project
