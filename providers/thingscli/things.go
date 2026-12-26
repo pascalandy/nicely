@@ -37,5 +37,11 @@ func read(ctx context.Context, c provider.Call) contract.Outcome {
 	}
 	provider.PrintLine(c, c.Printer.N("thingscli.text", result.Count, map[string]any{"Format": result.Format}))
 	provider.PrintLine(c, provider.Display(result.Content))
-	return contract.Outcome{Data: map[string]any{"format": result.Format, "count": result.Count, "bytes": len(result.Content), "content": result.Content}}
+	data := map[string]any{"format": result.Format, "count": result.Count, "bytes": len(result.Content)}
+	if result.Format == "json" {
+		data["items"] = result.Items
+	} else {
+		data["content"] = result.Content
+	}
+	return contract.Outcome{Data: data}
 }

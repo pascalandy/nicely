@@ -24,11 +24,11 @@ other = "Export a fresh, complete SQLite backup"
 
 ["thingscli.error.wal"]
 description = "Things error wal"
-other = "The snapshot requires a journal"
+other = "The database or its journal changed or could not be copied"
 
 ["thingscli.hint.wal"]
 description = "Things hint wal"
-other = "Use a standalone backup in DELETE journal mode without sidecars"
+other = "Wait for the writer to finish and retry with a readable database and its complete journal"
 
 ["thingscli.error.schema"]
 description = "Things error schema"
@@ -64,19 +64,19 @@ other = "Supply a word or phrase to search for"
 
 ["thingscli.error.project"]
 description = "Things error project"
-other = "Invalid project ID"
+other = "Unknown or empty project ID"
 
 ["thingscli.hint.project"]
 description = "Things hint project"
-other = "Copy a 22-character UUID from thingscli projects"
+other = "Copy a project ID from thingscli projects"
 
 ["thingscli.error.area"]
 description = "Things error area"
-other = "Invalid area ID"
+other = "Unknown or empty area ID"
 
 ["thingscli.hint.area"]
 description = "Things hint area"
-other = "Copy a 22-character UUID from thingscli areas"
+other = "Copy an area ID from thingscli areas"
 
 ["thingscli.error.blank"]
 description = "Things error blank"
@@ -101,15 +101,15 @@ other = "{{.Count}} entries in {{.Format}}"
 
 ["thingscli.summary"]
 description = "Things summary"
-other = "Read, search and export views from a local Things database snapshot"
+other = "Read, search and export views from a local Things database"
 
 ["thingscli.database"]
 description = "Things database"
-other = "Standalone Things SQLite snapshot"
+other = "Things SQLite database, including an open WAL database"
 
 ["thingscli.query"]
 description = "Things query"
-other = "Text to find"
+other = "Text to find. % matches any sequence and _ matches one character"
 
 ["thingscli.format"]
 description = "Things format"
@@ -198,3 +198,19 @@ other = "Find tasks with deadlines"
 ["thingscli.command.search"]
 description = "Things command search"
 other = "Search tasks by text"
+
+["thingscli.recursive"]
+description = "Expand nested Things records"
+other = "Include nested items and checklist entries"
+
+["thingscli.only-projects"]
+description = "Keep project and area children in a recursive view"
+other = "Expand children and keep only projects and areas in the first two nested levels"
+
+["thingscli.error.wal_invalid"]
+description = "A damaged WAL would cause SQLite to skip records"
+other = "The write-ahead log is incomplete or damaged"
+
+["thingscli.hint.wal_invalid"]
+description = "How to recover from an unreadable WAL"
+other = "Retry after the current write finishes or restore the database and its matching WAL from the same backup"

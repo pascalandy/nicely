@@ -19,6 +19,14 @@ location = "sources/help.txt"
 sha256 = "b238103aa529b6892e133ed8ca93859d89b1815306b2d7cabcd43eb1dc8b454a"
 items = ["inbox", "today", "upcoming", "anytime", "completed", "someday", "canceled", "trash", "todos", "all", "areas", "projects", "logbook", "logtoday", "createdtoday", "tags", "deadlines", "search", "feedback", "help", "version", "project", "area", "tag", "csv", "opml", "gantt", "database", "json"]
 
+[[sources]]
+id = "probes"
+kind = "docs"
+revision = "things-cli 0.2.1, things.py 1.1.0, sqlite3 3.55.0"
+location = "sources/probes.txt"
+sha256 = "90f0171d81825985a9ffb039cd119b58db24d85575c64f252aa8dad5546f3662"
+items = ["recursive", "nested", "only-projects", "all-tag", "areas-tag", "projects-tag", "projects-area", "legacy-project", "legacy-area", "active-wal"]
+
 [[jobs]]
 id = "inbox"
 class = "command"
@@ -403,3 +411,113 @@ target = "parameter"
 job = "todos"
 name = "json"
 assertion = "json"
+
+[[coverage]]
+id = "recursive"
+source_id = "probes"
+kind = "flag"
+source = "inbox"
+flags = ["-r"]
+target = "parameter"
+job = "inbox"
+name = "recursive"
+assertion = "recursive"
+
+[[coverage]]
+id = "nested"
+source_id = "probes"
+kind = "flag"
+source = "areas"
+flags = ["-r"]
+target = "parameter"
+job = "areas"
+name = "recursive"
+assertion = "nested"
+
+[[coverage]]
+id = "only-projects"
+source_id = "probes"
+kind = "flag"
+source = "areas"
+flags = ["-e"]
+target = "parameter"
+job = "areas"
+name = "only-projects"
+assertion = "only-projects"
+
+[[coverage]]
+id = "all-tag"
+source_id = "probes"
+kind = "flag"
+source = "all"
+flags = ["-t"]
+target = "parameter"
+job = "all"
+name = "tag"
+assertion = "all-tag"
+
+[[coverage]]
+id = "areas-tag"
+source_id = "probes"
+kind = "flag"
+source = "areas"
+flags = ["-t"]
+target = "parameter"
+job = "areas"
+name = "tag"
+assertion = "areas-tag"
+
+[[coverage]]
+id = "projects-tag"
+source_id = "probes"
+kind = "flag"
+source = "projects"
+flags = ["-t"]
+target = "parameter"
+job = "projects"
+name = "tag"
+assertion = "projects-tag"
+
+[[coverage]]
+id = "projects-area"
+source_id = "probes"
+kind = "flag"
+source = "projects"
+flags = ["-a"]
+target = "parameter"
+job = "projects"
+name = "area"
+assertion = "projects-area"
+
+[[coverage]]
+id = "legacy-project"
+source_id = "probes"
+kind = "flag"
+source = "todos"
+flags = ["-p"]
+target = "parameter"
+job = "todos"
+name = "legacy-project"
+assertion = "legacy-project"
+
+[[coverage]]
+id = "legacy-area"
+source_id = "probes"
+kind = "flag"
+source = "todos"
+flags = ["-a"]
+target = "parameter"
+job = "todos"
+name = "legacy-area"
+assertion = "legacy-area"
+
+[[coverage]]
+id = "active-wal"
+source_id = "probes"
+kind = "flag"
+source = "search"
+flags = ["-d"]
+target = "parameter"
+job = "search"
+name = "active-wal"
+assertion = "active-wal"

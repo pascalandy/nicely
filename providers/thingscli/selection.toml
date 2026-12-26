@@ -1,6 +1,10 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "13dc57b98876f7409ce5e3961ed6ddf90255d67524d60e06d6c184bbe79ee4f5"
+inventory_sha256 = "bbe3cf8282ed7c8b140544899a4f43d90bf9ced55dae9c02c3a438fd9cad3dab"
+previous_sha256 = "a1fd27dbeb283759d59d470eb5d4b247c64384caa48112308a1207bc61c1c89b"
+approval = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » and « Nicely, 90% et plus, full-send »"
+# General rule 1, proposed by Alfred on 25 December 2026, permits a reviewer-approved
+# correction for completeness or accuracy that preserves every existing function.
 request = "all"
 
 [[waves]]

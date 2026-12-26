@@ -1,0 +1,18 @@
+things-cli 0.2.1 with things.py 1.1.0 and sqlite3 3.55.0
+legacy.sqlite derives from tasks.sqlite by replacing the Area 1 and Project in Area 1 IDs and their references with legacy UUIDs and tagging both Errand.
+things-cli -d legacy.sqlite --json -r inbox => 2 records, 1214 bytes, nested items 0 checklist entries 3
+things-cli -d legacy.sqlite --json -r areas => 3 records, 2953 bytes, nested items 3 checklist entries 0
+things-cli -d legacy.sqlite --json -r -e areas => 3 records, 705 bytes, nested items 1 checklist entries 0
+things-cli -d legacy.sqlite --json -t Errand all => 8 records, 1863 bytes, nested items 5 checklist entries 0
+things-cli -d legacy.sqlite --json -t Errand areas => 1 records, 106 bytes, nested items 0 checklist entries 0
+things-cli -d legacy.sqlite --json -t Errand projects => 1 records, 408 bytes, nested items 0 checklist entries 0
+things-cli -d legacy.sqlite --json -a 09876543-4321-4abc-89ab-123456789012 projects => 1 records, 408 bytes, nested items 0 checklist entries 0
+things-cli -d legacy.sqlite --json -p 12345678-1234-4abc-89ab-123456789012 todos => 2 records, 760 bytes, nested items 0 checklist entries 0
+things-cli -d legacy.sqlite --json -a 09876543-4321-4abc-89ab-123456789012 todos => 1 records, 381 bytes, nested items 0 checklist entries 0
+things-cli -d legacy.sqlite --json search % => 15 records
+things-cli -d legacy.sqlite --json search _ => 15 records
+things-cli -d legacy.sqlite -t Absent --json todos
+ValueError: Unrecognized tag type: 'Absent'
+sqlite3 -readonly page 'PRAGMA integrity_check;' (schema page zeroed)
+Parse error in 3rd command line argument: database disk image is malformed (11)
+sqlite3 active.sqlite with PRAGMA journal_mode=WAL and committed title change, followed by things-cli --json search "Committed in WAL only" => 1 record, 313 bytes

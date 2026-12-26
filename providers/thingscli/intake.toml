@@ -7,7 +7,7 @@ read = "CLI help, dispatch excerpts, database URI and rejected tag"
 
 [[facts]]
 kind = "inference"
-statement = "Use uv tool install things-cli==0.2.1 --with things.py==1.1.0. Require a standalone snapshot and check its integrity with sqlite3. Bind THINGSDB too because createdtoday omits filepath. Limit filters to task views accepting them. Leave recursive expansion and nested project pruning out of the flat view controls. No writes, billing, login or network are needed."
+statement = "Use uv tool install things-cli==0.2.1 --with things.py==1.1.0. Create and check a private SQLite backup, staging the database and any WAL without opening the original through SQLite. Bind THINGSDB too because createdtoday omits filepath. Limit filters to task views accepting them. No writes, billing, login or network are needed."
 
 [[experiments]]
 command = "things-cli -d main.sqlite --json search Inbox"
@@ -24,3 +24,10 @@ result = "On SQLite 3.55.0, zeroing the schema page after the header returned da
 [[experiments]]
 command = "things-cli -d tasks.sqlite --json -t Errand todos"
 result = "One match. The live fixture derives from https://github.com/thingsapi/things-cli/tree/v0.2.1/tests. After the checkpoint, link Errand to the Today task, set its creation time to 2100000000, move the Upcoming task to 2037-09-17 and vacuum with 1024-byte pages. Refresh the fixture before July 2036."
+
+[[facts]]
+kind = "sourced"
+statement = "Recursive views expand checklists and children. The projects-only option prunes nested tasks. Tags filter all, areas and projects. Projects accept area IDs. Legacy UUIDs work. Percent and underscore are LIKE wildcards. A private SQLite backup must include committed WAL changes."
+source = "sources/probes.txt"
+revision = "things-cli 0.2.1 with things.py 1.1.0 and sqlite3 3.55.0"
+read = "Probes on a modified copy of the public test database, filter errors and a WAL-only title"

@@ -46,6 +46,9 @@ func (r *Result) decode(mode string, b []byte, view string) bool {
 		if json.Unmarshal(b, &rows) != nil || !valid(rows, view == "all") {
 			return false
 		}
+		if json.Unmarshal(b, &r.Items) != nil {
+			return false
+		}
 		r.Count = len(rows)
 	case "csv":
 		reader := csv.NewReader(bytes.NewReader(b))

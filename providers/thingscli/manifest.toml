@@ -23,6 +23,10 @@ code = "THINGSCLI_INVALID"
 exit = 2
 
 [[errors]]
+code = "THINGSCLI_WAL_INVALID"
+exit = 2
+
+[[errors]]
 code = "THINGSCLI_WAL"
 exit = 2
 
@@ -32,6 +36,14 @@ exit = 2
 
 [[errors]]
 code = "THINGSCLI_TAG"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_PROJECT"
+exit = 2
+
+[[errors]]
+code = "THINGSCLI_AREA"
 exit = 2
 
 [[commands]]
@@ -49,6 +61,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -57,13 +70,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli today"
@@ -75,6 +89,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -83,13 +98,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli upcoming"
@@ -101,6 +117,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -109,13 +126,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli anytime"
@@ -127,6 +145,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -135,13 +154,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli completed"
@@ -153,6 +173,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -161,13 +182,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli someday"
@@ -179,6 +201,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -187,13 +210,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli canceled"
@@ -205,6 +229,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -213,13 +238,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli trash"
@@ -231,6 +257,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -239,13 +266,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli todos"
@@ -257,6 +285,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -265,13 +294,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli all"
@@ -283,18 +313,22 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
+  { name = "only-projects", summary = "thingscli.only-projects" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli areas"
@@ -306,18 +340,22 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
+  { name = "only-projects", summary = "thingscli.only-projects" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli projects"
@@ -329,18 +367,23 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
+  { name = "only-projects", summary = "thingscli.only-projects" },
+  { name = "tag", value = "text", summary = "thingscli.tag" },
+  { name = "area", value = "text", summary = "thingscli.area" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli logbook"
@@ -352,6 +395,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -360,13 +404,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli logtoday"
@@ -378,6 +423,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -386,13 +432,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli createdtoday"
@@ -404,18 +451,20 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli tags"
@@ -427,18 +476,21 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
+  { name = "only-projects", summary = "thingscli.only-projects" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli deadlines"
@@ -450,6 +502,7 @@ args = [
   { name = "database", required = true, summary = "thingscli.database" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
   { name = "project", value = "text", summary = "thingscli.project" },
   { name = "area", value = "text", summary = "thingscli.area" },
@@ -458,13 +511,14 @@ flags = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
 
 [[commands]]
 path = "thingscli search"
@@ -477,15 +531,17 @@ args = [
   { name = "query", required = true, summary = "thingscli.query" },
 ]
 flags = [
+  { name = "recursive", summary = "thingscli.recursive" },
   { name = "format", value = "text", summary = "thingscli.format" },
 ]
 
 [commands.result.schema]
 type = "object"
-required = ["count", "bytes", "format", "content"]
+required = ["count", "bytes", "format"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 format = { enum = ["json", "csv", "opml", "gantt"] }
 content = { type = "string" }
+items = { type = "array", items = { type = "object", required = ["title"], properties = { title = { type = "string" } } } }
