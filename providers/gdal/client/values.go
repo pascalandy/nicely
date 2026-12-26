@@ -72,6 +72,22 @@ func checkValue(name, value string) error {
 	return nil
 }
 
+// flagFile is a file that a flag names. text is a plain text file, which gdal does not open as a dataset.
+type flagFile struct {
+	path string
+	text bool
+}
+
+// settled refuses a private copy of a database whose last changes are still in a file beside it.
+func settled(path string) error {
+	for _, end := range []string{"-wal", "-journal"} {
+		if info, err := os.Stat(path + end); err == nil && info.Size() > 0 {
+			return invalid("busy", "%q holds changes that are not in %q yet", path+end, path)
+		}
+	}
+	return nil
+}
+
 // checkInput accepts a local file. A folder is a dataset only for some commands.
 func checkInput(path string, folder bool) error {
 	if strings.HasPrefix(path, "/vsi") {
@@ -95,7 +111,7 @@ func local(path string) string {
 }
 
 // options turns the flags of the call into arguments of gdal, and gives the files that they name.
-func (r Request) options(skip ...string) (args, read []string, err error) {
+func (r Request) options(skip ...string) (args []string, read []flagFile, err error) {
 	var names []string
 	for name := range r.Flags {
 		names = append(names, name)
@@ -118,16 +134,16 @@ func (r Request) options(skip ...string) (args, read []string, err error) {
 		}
 		for _, value := range values {
 			switch {
-			case !list && value == "false":
-				continue
-			case !list && value == "true":
-				args = append(args, "--"+flag)
+			case (value == "true" || value == "false") && r.declared(r.Verb)[name].Value == "":
+				if value == "true" {
+					args = append(args, "--"+flag)
+				}
 				continue
 			case slices.Contains(fileFlags, name):
 				if err := checkInput(value, false); err != nil {
 					return nil, nil, err
 				}
-				read = append(read, value)
+				read = append(read, flagFile{value, name == "color-map"})
 				value = local(value)
 			default:
 				if err := checkValue(name, value); err != nil {

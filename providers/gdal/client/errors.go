@@ -47,6 +47,11 @@ type RefusedError struct{ Detail string }
 
 func (e *RefusedError) Error() string { return e.Detail }
 
+// PackageError reports an optional part of gdal that the system does not have.
+type PackageError struct{ Package string }
+
+func (e *PackageError) Error() string { return "gdal lacks a part of the package " + e.Package }
+
 // InvalidError reports a value that the client refused before the call. Hint names the entry of the catalog.
 type InvalidError struct{ Hint, Detail string }
 
@@ -57,7 +62,7 @@ func invalid(hint, format string, args ...any) error {
 }
 
 // report sorts the lines of stderr.
-type report struct{ errors, warnings []string }
+type report struct{ errors, warnings, rest []string }
 
 var line = regexp.MustCompile(`^(ERROR|Warning) \d+: (.*)$`)
 
@@ -65,13 +70,20 @@ var line = regexp.MustCompile(`^(ERROR|Warning) \d+: (.*)$`)
 // The causes are a plugin without its library, a band without a valid pixel, and a schema that gdal first tries as a path.
 var harmless = regexp.MustCompile(`cannot open shared object file|no valid pixels found|Cannot open file '\{`)
 
-// read keeps the errors and the warnings.
+// help matches the lines that gdal adds to an error about its arguments.
+var help = regexp.MustCompile(`^(Usage: |Try ')`)
+
+// read keeps the errors, the warnings, and the texts that have no such word.
 func read(stderr []byte) report {
 	var rep report
 	for text := range strings.Lines(string(stderr)) {
 		m := line.FindStringSubmatch(strings.TrimSpace(text))
 		switch {
-		case m == nil, harmless.MatchString(m[2]):
+		case m == nil:
+			if text = strings.TrimSpace(text); text != "" && !help.MatchString(text) {
+				rep.rest = append(rep.rest, text)
+			}
+		case harmless.MatchString(m[2]):
 		case m[1] == "ERROR":
 			rep.errors = append(rep.errors, m[2])
 		default:
@@ -81,30 +93,69 @@ func read(stderr []byte) report {
 	return rep
 }
 
-// patterns sort the errors of gdal. Each line was seen in sources/gdal-runs.txt. The first match decides.
-var patterns = []struct {
-	text  *regexp.Regexp
-	input bool
-}{
-	{regexp.MustCompile(`must be specified|require(s|\(s\)) that|should be defined|already exists`), false},
-	{regexp.MustCompile(`not recognized as being in a supported file format|No such file or directory|not a valid \.zip file|No identifiable driver`), true},
-	{regexp.MustCompile(`CURL error|TIFFReadDirectory|TIFFFetch|TIFFReadEncoded|TIFFFillStrip|IReadBlock failed|JSON parsing error|Failed to read|Read error|[Cc]orrupt|[Tt]runcated`), true},
-	{regexp.MustCompile(`[Ii]nvalid value|Expected .* value for argument|crs not found|[Uu]nknown (field|step)|does not exist|[Cc]annot find|not found|must be|should be|[Mm]utually exclusive|[Rr]equired|[Ss]pecify`), false},
-	{regexp.MustCompile(`not supported|[Uu]nsupported|does not support|[Oo]nly .* supported|has no CRS|out of (range|bounds)|outside|too (large|small|big)|Unexpected token|syntax error|no such (column|table)|SQL Expression|not allowed|lacks|[Cc]annot (compute|create|reproject|guess|invert)`), false},
+// noSpace matches a full disk (sources/gdal-errors.txt). gdal writes it without the word ERROR.
+var noSpace = regexp.MustCompile(`No space left on device|database or disk is full`)
+
+// GdalError is a call that gdal did not finish. Detail is empty when gdal gave no reason.
+type GdalError struct {
+	Detail string
+	Exit   int
+	full   bool
 }
 
-func (s *session) refusal(rep report, exit int) error {
-	if len(rep.errors) == 0 {
-		return fmt.Errorf("gdal ended with the exit %d and gave no reason", exit)
+func (e *GdalError) Error() string {
+	if e.Detail == "" {
+		return fmt.Sprintf("gdal ended with the exit %d and gave no reason", e.Exit)
 	}
-	detail := s.show(strings.Join(rep.errors, ". "))
-	for _, p := range patterns {
-		if p.text.MatchString(detail) {
-			if p.input {
-				return &DatasetError{detail}
+	return e.Detail
+}
+
+func (s *session) failed(exit int, stderr []byte) error {
+	rep := read(stderr)
+	if len(rep.errors) == 0 && exit != 0 {
+		rep.errors = rep.rest
+	}
+	return &GdalError{Detail: s.show(strings.Join(rep.errors, ". ")), Exit: exit, full: noSpace.Match(stderr)}
+}
+
+// judge says who must act on an error of gdal. Its texts are too many to sort, so the client reads each input again to the end.
+// An input that fails there is the cause. When every input is good, gdal refused the request.
+func (s *session) judge(err error, verb string, inputs []string) error {
+	var e *GdalError
+	if !errors.As(err, &e) || e.full {
+		return err
+	}
+	if strings.HasPrefix(verb, "vsi sozip ") && verb != "vsi sozip create" {
+		// The archive is all that these commands take.
+		return &DatasetError{e.Error()}
+	}
+	for _, path := range inputs {
+		if bad := s.probe(verb, path); bad != nil {
+			var reason *GdalError
+			if !errors.As(bad, &reason) {
+				return bad
 			}
-			return &RefusedError{detail}
+			if reason.Detail == "" {
+				return &DatasetError{fmt.Sprintf("%q cannot be read to its end", path)}
+			}
+			return &DatasetError{reason.Detail}
 		}
 	}
-	return errors.New(detail)
+	if e.Detail == "" || e.Exit == 0 {
+		return err
+	}
+	return &RefusedError{e.Detail}
+}
+
+func (s *session) probe(verb, path string) error {
+	var err error
+	switch {
+	case strings.HasPrefix(verb, "vsi "), verb == "driver rpftoc create":
+		// These commands take any file.
+	case strings.HasPrefix(verb, "mdim "):
+		_, err = s.gdal("mdim", "info", "--input="+local(path))
+	default:
+		_, err = s.gdal("dataset", "check", "--input="+local(path))
+	}
+	return err
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/gdal/client"
@@ -19,6 +20,8 @@ func usage(code contract.Code) contract.Verdict {
 func TestUsage(t *testing.T) {
 	tool(t, "")
 	dir := inputs(t)
+	write1(t, "busy.gpkg", "ok\n")
+	write1(t, "busy.gpkg-wal", "later")
 	const in = "map.tif x.tif"
 	for name, tc := range map[string]struct {
 		verb, args string
@@ -54,6 +57,28 @@ func TestUsage(t *testing.T) {
 		"step chain":       {"raster pipeline", in, nil, []string{"slope ! tee x"}},
 		"step config":      {"raster pipeline", in, nil, []string{"slope --config A=B"}},
 		"step virtual":     {"raster pipeline", in, nil, []string{"blend --overlay=/vsicurl/x"}},
+		"step flag":        {"raster pipeline", in, nil, []string{"slope --invalid-flag=1"}},
+		"step help":        {"raster pipeline", in, nil, []string{"slope --help"}},
+		"step force":       {"raster pipeline", in, nil, []string{"slope --force"}},
+		"step twice":       {"raster pipeline", in, nil, []string{"slope --unit=percent --unit=degree"}},
+		"step switch":      {"raster pipeline", in, nil, []string{"slope --no-edges=yes"}},
+		"step no value":    {"raster pipeline", in, nil, []string{"slope --unit"}},
+		"step choice":      {"raster pipeline", in, nil, []string{"slope --unit=miles"}},
+		"step number":      {"raster pipeline", in, nil, []string{"hillshade --azimuth=x"}},
+		"step bare value":  {"raster pipeline", in, nil, []string{"slope percent"}},
+		"step part":        {"raster pipeline", in, nil, []string{"overview"}},
+		"step file":        {"raster pipeline", in, nil, []string{"blend none.tif"}},
+		"step output":      {"raster pipeline", "map.tif old.tif", flags{"force": "true"}, []string{"blend --overlay=old.tif"}},
+		"step sql":         {"vector pipeline", "map.gpkg x.gpkg", nil, []string{"sql 'SELECT ogr_geocode(1)'"}},
+		"step limit":       {"vector pipeline", "map.gpkg x.gpkg", nil, []string{"limit --limit=2"}},
+		"formula":          {"raster calc", "x.tif" + strings.Repeat(" map.tif", 27), nil, nil},
+		"busy edit":        {"driver gpkg repack", "busy.gpkg x.gpkg", nil, nil},
+		"busy move":        {"vsi move", "busy.gpkg x.gpkg", nil, nil},
+		"busy rename":      {"dataset rename", "busy.gpkg x.gpkg", nil, nil},
+		"sync on a file":   {"vsi sync", "frames map.tif", flags{"recursive": "true"}, nil},
+		"index name":       {"driver parquet create-metadata-file", "x.parquet map.tif", nil, nil},
+		"index far part":   {"driver parquet create-metadata-file", "frames/_metadata map.tif", nil, nil},
+		"index twice":      {"driver parquet create-metadata-file", "_metadata map.tif ./map.tif", nil, nil},
 		"step empty":       {"raster pipeline", in, nil, []string{""}},
 		"index place":      {"driver rpftoc create", "frames A.TOC", nil, nil},
 		"folder flag":      {"vsi copy", "frames x", nil, nil},
@@ -73,20 +98,21 @@ func TestOccupied(t *testing.T) {
 	providertest.Refuses(t, Provider, newCall(t, "raster tile", "map.tif old.tif", nil), usage(client.CodeFolderExists), dir)
 }
 
-// TestReason gives each message of sources/gdal-runs.txt to the client.
+// TestReason fails one call of gdal. The client reads the input again, so only a bad input is GDAL_DATASET_INVALID.
 func TestReason(t *testing.T) {
 	runtime := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	const slope = `[ "$2" = slope ] && `
 	for text, want := range map[string]contract.Verdict{
-		"echo 'ERROR 1: Read error at scanline 4' >&2; exit 1":                                             usage(client.CodeDatasetInvalid),
-		"echo 'ERROR 1: CURL error: Failed to connect' >&2; exit 1":                                        usage(client.CodeDatasetInvalid),
-		"echo 'ERROR 1: PROJ: proj_create_from_database: crs not found: EPSG:9' >&2; exit 1":               usage(client.CodeValueRefused),
-		"echo 'ERROR 1: When one of -xscale or -yscale is specified, both must be specified.' >&2; exit 1": usage(client.CodeValueRefused),
-		"echo 'ERROR 1: IReadBlock failed at X offset 0' >&2; echo new > \"$out\"; exit 0":                 usage(client.CodeDatasetInvalid),
-		"echo 'ERROR 1: something new' >&2; exit 1":                                                        runtime,
-		"exit 3":                       runtime,
-		"exit 0":                       runtime,
-		"echo '{\"size\":[4' ; exit 0": runtime,
-		"[ \"$2\" = info ] && exit 0":  runtime,
+		"echo 'ERROR 1: Read error at scanline 4' >&2; exit 1": usage(client.CodeDatasetInvalid),
+		"exit 3": usage(client.CodeDatasetInvalid),
+		slope + "echo 'ERROR 1: crs not found: EPSG:9' >&2 && exit 1":                    usage(client.CodeValueRefused),
+		slope + "echo 'ERROR 1: something new' >&2 && exit 1":                            usage(client.CodeValueRefused),
+		slope + "echo 'x: No space left on device.\nERROR 1: Write error' >&2 && exit 1": runtime,
+		slope + "echo 'ERROR 1: odd' >&2 && echo new > \"$out\" && exit 0":               runtime,
+		slope + "exit 3":                           runtime,
+		slope + "exit 0":                           runtime,
+		"echo '{\"size\":[4' ; exit 0":             runtime,
+		"[ \"$2\" = info ] && exit 0":              runtime,
 		"[ \"$2\" = info ] && echo '[]' && exit 0": runtime,
 	} {
 		t.Run(text, func(t *testing.T) {
@@ -113,7 +139,7 @@ func TestMissingProgram(t *testing.T) {
 	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
 	args := map[string]string{
 		"driver gpkg repack": "map.gpkg x.gpkg", "driver openfilegdb repack": "old.gdb x.gdb", "driver rpftoc create": "frames frames/A.TOC", "mdim convert": "map.tif x.zarr", "mdim mosaic": "x.zarr map.tif",
-		"driver gti create": "x.gpkg map.tif", "raster index": "x.gpkg map.tif", "vector index": "x.gpkg map.gpkg", "vector concat": "x.gpkg map.gpkg", "vsi sozip create": "x.zip map.tif",
+		"driver gti create": "x.gpkg map.tif", "driver parquet create-metadata-file": "_metadata map.tif", "raster index": "x.gpkg map.tif", "vector index": "x.gpkg map.gpkg", "vector concat": "x.gpkg map.gpkg", "vsi sozip create": "x.zip map.tif",
 		"raster calc": "x.tif map.tif", "raster mosaic": "x.tif map.tif", "raster stack": "x.tif map.tif", "raster create": "x.tif", "vector create": "x.gpkg",
 		"raster update": "map.tif old.tif x.tif", "vector update": "map.gpkg map.gpkg x.gpkg", "raster compare": "map.tif old.tif", "vsi list": "frames",
 	}

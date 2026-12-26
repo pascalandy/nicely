@@ -23,7 +23,7 @@ func (s *session) inspect(t *task) error {
 		if t.facts, err = s.vector(t.result, false); err == nil && t.Verb == "vector convert" {
 			var before Facts
 			if before, err = s.vector(local(t.inputs[0]), false); err == nil {
-				t.facts["same_features"] = before["features"] == t.facts["features"]
+				t.facts["same_features"] = before["features"] == t.facts["features"] && before["vertices"] == t.facts["vertices"]
 			}
 		}
 		if err == nil && t.Verb == "vector rename-layer" {
@@ -85,7 +85,12 @@ func count(v any) int { n, _ := v.(int); return n }
 // tree lists the regular files under a folder. Any other kind of entry is an error.
 func tree(root string) ([]string, error) {
 	var list []string
-	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+	// The real path keeps its meaning when Join cleans it.
+	root, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return nil, err
+	}
+	err = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
@@ -101,9 +106,11 @@ func tree(root string) ([]string, error) {
 
 // collect lists what the job left in the private folder. One file is the rule, and a set of files belongs to a few commands.
 func (t *task) collect(whole bool) ([]File, error) {
-	root, target := t.stage, filepath.Dir(t.output)
+	// The folder stays as the caller wrote it, because a cleaned path can name another one.
+	root := t.stage
+	target, _ := filepath.Split(t.output)
 	if whole {
-		root, target = t.result, t.output
+		root, target = t.result, strings.TrimRight(t.output, "/")+"/"
 	}
 	if t.Verb == "vsi sync" && t.on("recursive") && !whole {
 		return t.changed()
@@ -118,19 +125,13 @@ func (t *task) collect(whole bool) ([]File, error) {
 	if set := strings.HasPrefix(t.Verb, "dataset "); !whole && !set && (len(names) != 1 || names[0] != filepath.Base(t.output)) {
 		return nil, &RefusedError{"the options made more files than the output: " + strings.Join(names, ", ")}
 	}
-	dir, _ := filepath.Split(t.output)
 	list := make([]File, len(names))
 	for i, name := range names {
 		info, err := os.Stat(filepath.Join(root, name))
 		if err != nil {
 			return nil, err
 		}
-		path := filepath.Join(target, name)
-		if !whole {
-			// The folder stays as the caller wrote it, because a cleaned path can name another one.
-			path = dir + name
-		}
-		list[i] = File{Path: path, Bytes: info.Size(), private: filepath.Join(root, name)}
+		list[i] = File{Path: target + name, Bytes: info.Size(), private: filepath.Join(root, name)}
 	}
 	return list, nil
 }

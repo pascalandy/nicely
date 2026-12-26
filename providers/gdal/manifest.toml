@@ -9,7 +9,7 @@ install = { brew = ["brew", "install", "gdal"], pacman = ["sudo", "pacman", "-S"
 [[errors]]
 code = "GDAL_OUTPUT_CONFLICT"
 exit = 1
-commands = ["gdal dataset copy", "gdal dataset rename", "gdal driver gpkg repack", "gdal driver gti create", "gdal driver openfilegdb repack", "gdal driver rpftoc create", "gdal mdim convert", "gdal mdim mosaic", "gdal pipeline", "gdal raster as-features", "gdal raster aspect", "gdal raster blend", "gdal raster calc", "gdal raster clean-collar", "gdal raster clip", "gdal raster color-map", "gdal raster contour", "gdal raster convert", "gdal raster create", "gdal raster edit", "gdal raster fill-nodata", "gdal raster footprint", "gdal raster hillshade", "gdal raster index", "gdal raster mosaic", "gdal raster neighbors", "gdal raster nodata-to-alpha", "gdal raster overview add", "gdal raster overview delete", "gdal raster overview refresh", "gdal raster pansharpen", "gdal raster pipeline", "gdal raster polygonize", "gdal raster proximity", "gdal raster reclassify", "gdal raster reproject", "gdal raster resize", "gdal raster rgb-to-palette", "gdal raster roughness", "gdal raster scale", "gdal raster select", "gdal raster set-type", "gdal raster sieve", "gdal raster slope", "gdal raster stack", "gdal raster tile", "gdal raster tpi", "gdal raster tri", "gdal raster unscale", "gdal raster update", "gdal raster viewshed", "gdal raster zonal-stats", "gdal vector buffer", "gdal vector check-coverage", "gdal vector check-geometry", "gdal vector clean-coverage", "gdal vector clip", "gdal vector combine", "gdal vector concat", "gdal vector concave-hull", "gdal vector convert", "gdal vector convex-hull", "gdal vector create", "gdal vector dissolve", "gdal vector edit", "gdal vector explode-collections", "gdal vector filter", "gdal vector grid", "gdal vector index", "gdal vector layer-algebra", "gdal vector make-point", "gdal vector make-valid", "gdal vector partition", "gdal vector pipeline", "gdal vector rasterize", "gdal vector rename-layer", "gdal vector reproject", "gdal vector segmentize", "gdal vector select", "gdal vector set-field-type", "gdal vector set-geom-type", "gdal vector simplify", "gdal vector simplify-coverage", "gdal vector sort", "gdal vector sql", "gdal vector swap-xy", "gdal vector update", "gdal vsi copy", "gdal vsi move", "gdal vsi sozip create", "gdal vsi sozip optimize", "gdal vsi sync"]
+commands = ["gdal dataset copy", "gdal dataset rename", "gdal driver gpkg repack", "gdal driver gti create", "gdal driver openfilegdb repack", "gdal driver parquet create-metadata-file", "gdal driver rpftoc create", "gdal mdim convert", "gdal mdim mosaic", "gdal pipeline", "gdal raster as-features", "gdal raster aspect", "gdal raster blend", "gdal raster calc", "gdal raster clean-collar", "gdal raster clip", "gdal raster color-map", "gdal raster contour", "gdal raster convert", "gdal raster create", "gdal raster edit", "gdal raster fill-nodata", "gdal raster footprint", "gdal raster hillshade", "gdal raster index", "gdal raster mosaic", "gdal raster neighbors", "gdal raster nodata-to-alpha", "gdal raster overview add", "gdal raster overview delete", "gdal raster overview refresh", "gdal raster pansharpen", "gdal raster pipeline", "gdal raster polygonize", "gdal raster proximity", "gdal raster reclassify", "gdal raster reproject", "gdal raster resize", "gdal raster rgb-to-palette", "gdal raster roughness", "gdal raster scale", "gdal raster select", "gdal raster set-type", "gdal raster sieve", "gdal raster slope", "gdal raster stack", "gdal raster tile", "gdal raster tpi", "gdal raster tri", "gdal raster unscale", "gdal raster update", "gdal raster viewshed", "gdal raster zonal-stats", "gdal vector buffer", "gdal vector check-coverage", "gdal vector check-geometry", "gdal vector clean-coverage", "gdal vector clip", "gdal vector combine", "gdal vector concat", "gdal vector concave-hull", "gdal vector convert", "gdal vector convex-hull", "gdal vector create", "gdal vector dissolve", "gdal vector edit", "gdal vector explode-collections", "gdal vector filter", "gdal vector grid", "gdal vector index", "gdal vector layer-algebra", "gdal vector make-point", "gdal vector make-valid", "gdal vector partition", "gdal vector pipeline", "gdal vector rasterize", "gdal vector rename-layer", "gdal vector reproject", "gdal vector segmentize", "gdal vector select", "gdal vector set-field-type", "gdal vector set-geom-type", "gdal vector simplify", "gdal vector simplify-coverage", "gdal vector sort", "gdal vector sql", "gdal vector swap-xy", "gdal vector update", "gdal vsi copy", "gdal vsi move", "gdal vsi sozip create", "gdal vsi sozip optimize", "gdal vsi sync"]
 modes = ["run"]
 
 [[errors]]
@@ -96,6 +96,23 @@ path = "gdal driver"
 summary = "gdal.driver.group"
 
 [[commands]]
+path = "gdal driver cog"
+summary = "gdal.driver.cog.group"
+
+[[commands]]
+path = "gdal driver cog validate"
+summary = "gdal.driver.cog.validate"
+examples = ["ncly gdal driver cog validate cog.tif --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gdal"] }
+args = [
+  { name = "input", required = true, summary = "gdal.arg.input" },
+]
+flags = [
+]
+result = { schema = { type = "object", required = ["input", "messages", "valid", "problem_count", "problems", "note_count", "notes"], properties = { input = { type = "string" }, messages = { type = "array", items = { type = "string" } }, valid = { type = "boolean" }, problem_count = { type = "integer", minimum = 0 }, problems = { type = "array", items = { type = "string" } }, note_count = { type = "integer", minimum = 0 }, notes = { type = "array", items = { type = "string" } } } } }
+
+[[commands]]
 path = "gdal driver gpkg"
 summary = "gdal.driver.gpkg.group"
 
@@ -114,6 +131,19 @@ flags = [
   { name = "force", shorthand = "f", summary = "gdal.flag.force" },
 ]
 result = { schema = { type = "object", required = ["output", "files", "outputs", "messages", "bytes_written", "format", "layers", "layer_names", "fields", "geometry_types", "features", "vertices", "empty_geometries", "multi_geometries", "vertices_with_z", "layers_with_one_type", "metadata_items", "number_sum"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, bytes_written = { type = "integer", minimum = 0 }, format = { type = "string" }, layers = { type = "integer", minimum = 0 }, layer_names = { type = "array", items = { type = "string" } }, fields = { type = "integer", minimum = 0 }, geometry_types = { type = "array", items = { type = "string" } }, features = { type = "integer", minimum = 0 }, vertices = { type = "integer", minimum = 0 }, empty_geometries = { type = "integer", minimum = 0 }, multi_geometries = { type = "integer", minimum = 0 }, vertices_with_z = { type = "integer", minimum = 0 }, layers_with_one_type = { type = "integer", minimum = 0 }, metadata_items = { type = "integer", minimum = 0 }, number_sum = { type = "number" }, min_x = { type = "number" }, min_y = { type = "number" }, max_x = { type = "number" }, max_y = { type = "number" }, first_x = { type = "number" }, first_y = { type = "number" }, epsg = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "files", "outputs", "messages", "dry_run", "overwrite", "pending_checks", "format", "layers", "layer_names", "fields", "geometry_types", "features", "vertices", "empty_geometries", "multi_geometries", "vertices_with_z", "layers_with_one_type", "metadata_items", "number_sum"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, format = { type = "string" }, layers = { type = "integer", minimum = 0 }, layer_names = { type = "array", items = { type = "string" } }, fields = { type = "integer", minimum = 0 }, geometry_types = { type = "array", items = { type = "string" } }, features = { type = "integer", minimum = 0 }, vertices = { type = "integer", minimum = 0 }, empty_geometries = { type = "integer", minimum = 0 }, multi_geometries = { type = "integer", minimum = 0 }, vertices_with_z = { type = "integer", minimum = 0 }, layers_with_one_type = { type = "integer", minimum = 0 }, metadata_items = { type = "integer", minimum = 0 }, number_sum = { type = "number" }, min_x = { type = "number" }, min_y = { type = "number" }, max_x = { type = "number" }, max_y = { type = "number" }, first_x = { type = "number" }, first_y = { type = "number" }, epsg = { type = "integer" } } } }
+
+[[commands]]
+path = "gdal driver gpkg validate"
+summary = "gdal.driver.gpkg.validate"
+examples = ["ncly gdal driver gpkg validate pts.gpkg --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gdal"] }
+args = [
+  { name = "input", required = true, summary = "gdal.arg.input" },
+]
+flags = [
+]
+result = { schema = { type = "object", required = ["input", "messages", "valid", "problem_count", "problems", "note_count", "notes"], properties = { input = { type = "string" }, messages = { type = "array", items = { type = "string" } }, valid = { type = "boolean" }, problem_count = { type = "integer", minimum = 0 }, problems = { type = "array", items = { type = "string" } }, note_count = { type = "integer", minimum = 0 }, notes = { type = "array", items = { type = "string" } } } } }
 
 [[commands]]
 path = "gdal driver gti"
@@ -155,6 +185,43 @@ args = [
 flags = [
 ]
 result = { schema = { type = "object", required = ["output", "files", "outputs", "messages", "bytes_written", "format", "layers", "layer_names", "fields", "geometry_types", "features", "vertices", "empty_geometries", "multi_geometries", "vertices_with_z", "layers_with_one_type", "metadata_items", "number_sum"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, bytes_written = { type = "integer", minimum = 0 }, format = { type = "string" }, layers = { type = "integer", minimum = 0 }, layer_names = { type = "array", items = { type = "string" } }, fields = { type = "integer", minimum = 0 }, geometry_types = { type = "array", items = { type = "string" } }, features = { type = "integer", minimum = 0 }, vertices = { type = "integer", minimum = 0 }, empty_geometries = { type = "integer", minimum = 0 }, multi_geometries = { type = "integer", minimum = 0 }, vertices_with_z = { type = "integer", minimum = 0 }, layers_with_one_type = { type = "integer", minimum = 0 }, metadata_items = { type = "integer", minimum = 0 }, number_sum = { type = "number" }, min_x = { type = "number" }, min_y = { type = "number" }, max_x = { type = "number" }, max_y = { type = "number" }, first_x = { type = "number" }, first_y = { type = "number" }, epsg = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "files", "outputs", "messages", "dry_run", "overwrite", "pending_checks", "format", "layers", "layer_names", "fields", "geometry_types", "features", "vertices", "empty_geometries", "multi_geometries", "vertices_with_z", "layers_with_one_type", "metadata_items", "number_sum"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, format = { type = "string" }, layers = { type = "integer", minimum = 0 }, layer_names = { type = "array", items = { type = "string" } }, fields = { type = "integer", minimum = 0 }, geometry_types = { type = "array", items = { type = "string" } }, features = { type = "integer", minimum = 0 }, vertices = { type = "integer", minimum = 0 }, empty_geometries = { type = "integer", minimum = 0 }, multi_geometries = { type = "integer", minimum = 0 }, vertices_with_z = { type = "integer", minimum = 0 }, layers_with_one_type = { type = "integer", minimum = 0 }, metadata_items = { type = "integer", minimum = 0 }, number_sum = { type = "number" }, min_x = { type = "number" }, min_y = { type = "number" }, max_x = { type = "number" }, max_y = { type = "number" }, first_x = { type = "number" }, first_y = { type = "number" }, epsg = { type = "integer" } } } }
+
+[[commands]]
+path = "gdal driver parquet"
+summary = "gdal.driver.parquet.group"
+
+[[commands]]
+path = "gdal driver parquet create-metadata-file"
+summary = "gdal.driver.parquet.create-metadata-file"
+examples = ["ncly gdal driver parquet create-metadata-file set/_metadata set/a.parquet set/b.parquet --dry-run", "ncly gdal driver parquet create-metadata-file set/_metadata set/a.parquet set/b.parquet --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gdal"] }
+args = [
+  { name = "output", required = true, summary = "gdal.arg.output" },
+  { name = "input", required = true, variadic = true, summary = "gdal.arg.inputs" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "gdal.flag.force" },
+]
+result = { schema = { type = "object", required = ["output", "files", "outputs", "messages", "bytes_written"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, bytes_written = { type = "integer", minimum = 0 }, files_in_dataset = { type = "integer", minimum = 0 }, same_content = { type = "boolean" }, indexed_files = { type = "integer", minimum = 0 }, features = { type = "integer", minimum = 0 } } }, dry_run_schema = { type = "object", required = ["output", "files", "outputs", "messages", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, files = { type = "integer", minimum = 0 }, outputs = { type = "array", items = { type = "object", required = ["path", "bytes"], properties = { path = { type = "string" }, bytes = { type = "integer", minimum = 0 } } } }, messages = { type = "array", items = { type = "string" } }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }, files_in_dataset = { type = "integer", minimum = 0 }, same_content = { type = "boolean" }, indexed_files = { type = "integer", minimum = 0 }, features = { type = "integer", minimum = 0 } } } }
+
+[[commands]]
+path = "gdal driver pdf"
+summary = "gdal.driver.pdf.group"
+
+[[commands]]
+path = "gdal driver pdf list-layers"
+summary = "gdal.driver.pdf.list-layers"
+examples = ["ncly gdal driver pdf list-layers map.pdf --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gdal"] }
+args = [
+  { name = "input", required = true, summary = "gdal.arg.input" },
+]
+flags = [
+]
+result = { schema = { type = "object", required = ["input", "messages", "layer_count", "layer_names"], properties = { input = { type = "string" }, messages = { type = "array", items = { type = "string" } }, layer_count = { type = "integer", minimum = 0 }, layer_names = { type = "array", items = { type = "string" } } } } }
 
 [[commands]]
 path = "gdal driver rpftoc"

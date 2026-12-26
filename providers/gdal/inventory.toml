@@ -1071,11 +1071,15 @@ depends_on = []
 id = "dataset-delete"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Nicely, 90% et plus, full-send » Pascal, 2026-12-25, a standing approval for decisions of the agent Alfred at 90 % or more. The decision of Alfred, at 90 %: leave out the two deletions while the SDK has no OS trash (principle P09, COR-629), and deliver the rest. They can come back with COR-629"
 
 [[jobs]]
 id = "vsi-delete"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "« Nicely, 90% et plus, full-send » Pascal, 2026-12-25, a standing approval for decisions of the agent Alfred at 90 % or more. The decision of Alfred, at 90 %: leave out the two deletions while the SDK has no OS trash (principle P09, COR-629), and deliver the rest. They can come back with COR-629"
 
 [[jobs]]
 id = "convert"
@@ -5663,7 +5667,7 @@ source_id = "gdal-usage"
 kind = "operation"
 source = "dataset delete"
 flags = []
-target = "result"
+target = "exclusion"
 job = "dataset-delete"
 
 [[coverage]]
@@ -5672,7 +5676,7 @@ source_id = "gdal-usage"
 kind = "operation"
 source = "vsi delete"
 flags = []
-target = "result"
+target = "exclusion"
 job = "vsi-delete"
 
 [[coverage]]

@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -26,7 +27,13 @@ type task struct {
 	// moved lists the files that leave their old path after the publication.
 	moved []File
 	// extra lists the files that the flags name.
-	extra []string
+	extra []flagFile
+	// steps holds the words of a pipeline between its read and its write.
+	steps []string
+	// parts holds the name of each part below the index, and its real path.
+	parts [][2]string
+	// before holds what stood at the paths of a set of outputs when the work began.
+	before map[string]fs.FileInfo
 }
 
 // Result holds the published files, or the only folder, and the facts that a second read of the result gave.
@@ -61,6 +68,7 @@ func (r Result) Overwrites() int {
 
 // Write makes the whole result privately, reads it back, then publishes it. A dry run stops before the publication.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	r.declared = c.declare()
 	t, err := prepare(r)
 	if err != nil {
 		return Result{}, err
@@ -74,7 +82,10 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if info.IsDir() != r.on("recursive") {
 			return Result{}, invalid("recursive", "--recursive is for a folder, and only for a folder")
 		}
-		_, missing := os.Lstat(t.output)
+		there, missing := os.Stat(t.output)
+		if r.on("recursive") && missing == nil && !there.IsDir() {
+			return Result{}, invalid("output", "%q is not a folder", t.output)
+		}
 		// A sync into a new folder is a copy, and one into a folder that exists changes single files.
 		res.Folder = info.IsDir() && (t.Verb == "vsi copy" || missing != nil)
 	}
@@ -88,15 +99,22 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if err != nil {
 		return Result{}, err
 	}
+	if err := t.watch(update); err != nil {
+		return Result{}, err
+	}
 	first := res.Files[0]
 	s, done, err := c.open(ctx, call)
 	if err != nil {
 		return Result{}, err
 	}
 	defer done()
-	if err := s.produce(t); err != nil {
-		return Result{}, err
+	for _, path := range t.reads() {
+		s.sidecar(path)
 	}
+	if err := s.produce(t); err != nil {
+		return Result{}, s.judge(err, t.Verb, t.datasets())
+	}
+	s.losses(t)
 	if res.Files, err = t.collect(res.Folder); err != nil {
 		return Result{}, err
 	}
@@ -108,6 +126,9 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 			// The caller allowed the file that stood there before the work, not one that came since.
 			res.Files[i].Replaces, res.Files[i].was, res.Files[i].forced = first.Replaces, first.was, first.forced
 		default:
+			if t.disturbed(res.Files[i].Path) {
+				return Result{}, &ConflictError{res.Files[i].Path}
+			}
 			if err := r.reserve(t.reads(), res.Files[i:i+1]); err != nil {
 				return Result{}, err
 			}
@@ -164,6 +185,13 @@ func prepare(r Request) (*task, error) {
 			return nil, err
 		}
 	}
+	if private := []string{"dataset copy", "dataset rename", "vsi copy", "vsi move", "vsi sync"}; t.copied() != "" || slices.Contains(private, r.Verb) {
+		for _, path := range paths {
+			if err := settled(path); err != nil {
+				return nil, err
+			}
+		}
+	}
 	// The copy that gdal changes keeps its format, so its name must say the same one.
 	if source := t.copied(); source != "" && extension(source) != extension(t.output) {
 		return nil, invalid("same-format", "the output needs the extension %q of the file that it comes from", extension(source))
@@ -173,7 +201,7 @@ func prepare(r Request) (*task, error) {
 	if r.Verb == "vector grid" {
 		own = append(own, "method")
 	}
-	var files []string
+	var files []flagFile
 	if t.args, files, err = r.options(own...); err != nil {
 		return nil, err
 	}
@@ -184,7 +212,7 @@ func prepare(r Request) (*task, error) {
 			return nil, err
 		}
 	}
-	t.extra = files
+	t.extra = append(t.extra, files...)
 	return t, nil
 }
 
@@ -200,9 +228,25 @@ func (t *task) copied() string {
 
 // reads lists each path that the call only reads.
 func (t *task) reads() []string {
-	list := slices.Concat(t.inputs, t.extra)
+	list := t.datasets()
+	for _, f := range t.extra {
+		if f.text {
+			list = append(list, f.path)
+		}
+	}
+	return list
+}
+
+// datasets lists the paths that gdal opens as datasets.
+func (t *task) datasets() []string {
+	list := slices.Clone(t.inputs)
 	if t.base != "" {
 		list = append(list, t.base)
+	}
+	for _, f := range t.extra {
+		if !f.text {
+			list = append(list, f.path)
+		}
 	}
 	return list
 }
@@ -255,11 +299,22 @@ func (s *session) produce(t *task) error {
 		if t.driver != "" && t.shape != based {
 			args = append(args, "--output-format="+t.driver)
 		}
+		if t.shape != based {
+			args = append(args, shapeColumn(t.driver)...)
+		}
 	}
 	if _, err := s.gdal(args...); err != nil {
 		return err
 	}
 	return s.inspect(t)
+}
+
+// shapeColumn makes a CSV file keep the shapes, in the column that gdal reads back.
+func shapeColumn(driver string) []string {
+	if driver != "CSV" {
+		return nil
+	}
+	return []string{"--layer-creation-option=GEOMETRY=AS_WKT", "--layer-creation-option=GEOMETRY_NAME=WKT"}
 }
 
 // letter names the inputs of a formula: A, B, and so on.
