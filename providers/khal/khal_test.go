@@ -84,3 +84,15 @@ func TestCancel(t *testing.T) {
 		providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: tc.sig, Want: contract.Verdict{Lead: tc.code, Exit: tc.exit}, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return handle(ctx, c) })
 	}
 }
+
+func TestExistingUID(t *testing.T) {
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	fake(t, "exit 1")
+	data := []byte("BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:meeting\nDTSTART:20261225T100000Z\nEND:VEVENT\nEND:VCALENDAR\n")
+	if err := os.WriteFile(dir+"/legacy.ics", data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Flags = map[string]string{"force": "true"}
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+}

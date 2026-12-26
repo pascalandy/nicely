@@ -12,7 +12,7 @@ other = "Invalid calendar, event or output path."
 
 ["khal.hint.input"]
 description = "Khal hint input"
-other = "Use an existing folder, YYYY-MM-DD dates or YYYY-MM-DD HH:MM UTC times in order, and one event with a safe UID."
+other = "Use an existing folder, YYYY-MM-DD dates or YYYY-MM-DD HH:MM UTC times in order, and one event with a safe UID. Check for the same UID under a different file name."
 
 ["khal.error.runtime"]
 description = "Khal error runtime"

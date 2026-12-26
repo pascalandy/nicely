@@ -93,7 +93,7 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp, op stri
 		}
 	}
 	uid := identity(data)
-	if uid == "" {
+	if uid == "" || !uniquePath(args[0], uid) {
 		return r, fail(call, contract.UsageInvalid)
 	}
 	r.Output = args[0] + "/" + uid + ".ics"
@@ -158,4 +158,34 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp, op stri
 	}
 	r.Count = 1
 	return r, nil
+}
+
+// A vdir may store an event under a filename unrelated to its UID. Never
+// create a second copy or silently redirect --force to another filename.
+func uniquePath(folder, uid string) bool {
+	entries, err := os.ReadDir(folder)
+	if err != nil {
+		return false
+	}
+	for _, entry := range entries {
+		if entry.Name() == uid+".ics" || !strings.HasSuffix(entry.Name(), ".ics") {
+			continue
+		}
+		path := folder + "/" + entry.Name()
+		if entry.Type()&os.ModeSymlink != 0 || platform.CheckRegularInput(path) != nil {
+			return false
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return false
+		}
+		text := strings.NewReplacer("\r\n ", "", "\r\n\t", "", "\n ", "", "\n\t", "").Replace(string(data))
+		for line := range strings.SplitSeq(text, "\n") {
+			key, value, _ := strings.Cut(line, ":")
+			if strings.EqualFold(key, "UID") && strings.TrimSuffix(value, "\r") == uid {
+				return false
+			}
+		}
+	}
+	return true
 }
