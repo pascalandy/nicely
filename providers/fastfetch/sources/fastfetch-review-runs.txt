@@ -1,0 +1,74 @@
+# fastfetch 2.72.0 in a container with an empty home, chafa 1.18.3, kitten 0.51.1, and ImageMagick, except where a part says so.
+
+## Image logos drawn by another program
+$ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type chafa   (on a terminal of 1200 by 800 pixels)
+bytes 1929, colored cells 50, images in the text 0, shared memory 0, start b'\x1b[m\x1b[1m\x1b[0m\x1b[38;2;9;34;127;48;2;9;9;127m\xe2\x96\x84\x1b[38;2;34;34;127;48;2;34;9;127m\xe2\x96\x84\x1b[38;2;60;34;127;48;2;60;9;127m\xe2\x96'
+
+$ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type kitty   (on a terminal of 1200 by 800 pixels)
+bytes 16211, colored cells 0, images in the text 1, shared memory 0, start b'\x1b[m\x1b_Ga=T,f=32,s=100,v=100,o=z,m=1;eJzs0dFGAwoAANAZY8aMGTPGRCJjIhKJRCQyEonISEwkIpGYMRKJRCIyMjImYiKRGIlEIhGJRCI'
+
+$ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type kitty-icat   (on a terminal of 1200 by 800 pixels)
+bytes 1206, colored cells 0, images in the text 0, shared memory 1, start b'\x1b[m\x1b[?s\x1b[*x\x1b[4l\x1b[?1l\x1b[?5l\x1b[?2004l\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1005l\x1b[?1006l\x1b[?8h\x1b[?7h\x1b[?25h\x1b_Ga=q,f=24,s=1,v=1,S'
+
+## The parts of a program in a config
+shell.jsonc holds: {"modules":[{"type":"command","shell":"/usr/bin/touch","param":"made.txt","text":"ignored"}]}
+$ fastfetch --config shell.jsonc --pipe
+out:                   -`
+out:                  .o+`
+out:                 `ooo/
+out:                `+oooo:
+exit 0
+
+$ ls
+out: ignored
+out: image.png
+out: made.txt
+out: shell.jsonc
+exit 0
+
+exit.jsonc holds: {"modules":[{"type":"command","text":"echo half; exit 7"}]}
+$ fastfetch --config exit.jsonc --json
+out: [
+out:   {
+out:     "type": "Command",
+out:     "result": "half"
+exit 0
+
+payload.lua holds: return "from another file"
+lua.jsonc holds: {"modules":[{"type":"custom","format":"lua:return dofile(\"payload.lua\")"}]}
+$ fastfetch --config lua.jsonc --logo-type none --pipe
+out: from another file
+exit 0
+
+## What fastfetch skips with exit 0
+five.jsonc holds: {"modules":5}
+$ fastfetch --config five.jsonc --logo-type none --pipe
+out:
+exit 0
+
+unknown.jsonc holds: {"modules":["nope"]}
+$ fastfetch --config unknown.jsonc --logo-type none --pipe
+out:
+exit 0
+
+logo.jsonc holds: {"logo":{"type":"builtin","source":"nope"},"modules":["break"]}
+$ fastfetch --config logo.jsonc --pipe
+out:                   -`
+out:                  .o+`
+out:                 `ooo/
+out:                `+oooo:
+exit 0
+
+ART is payload.lua
+expand.jsonc holds: {"logo":{"type":"file-raw","source":"$ART"},"modules":["break"]}
+$ fastfetch --config expand.jsonc --pipe
+out: return "from another file"
+exit 0
+
+## Without chafa, then without ImageMagick
+$ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type chafa   (without chafa, on the same terminal)
+err: Logo: Failed to load / convert the image source
+
+$ fastfetch --config none -s break --logo image.png --logo-width 10 --logo-height 5 --show-errors --pipe false --logo-type chafa   (without imagemagick, on the same terminal)
+err: Logo: Image Magick library not found
+

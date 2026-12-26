@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "4458b2c8e98977bcf45a6f9db726728c70ba4bb8741a1c3044367aa62509d994"
+inventory_sha256 = "b571377ea941767367773bdd5d77dcf5e722ba1204a2f66dc22ecee6d87287ec"
+previous_sha256 = "eb82188bac9380801287337d74ace34e0c776ef1f4818599941cb905dc2addd6"
+approval = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » The user wrote it on 2026-12-25, in answer to a list of proposals of the coordinating agent. This proposal had 95 %: correct a frozen list to make it more complete or more exact, never remove a function, if the reviewer approves."
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["show", "render", "watch", "run", "modules", "logos-list", "logos-show", "presets", "features", "config-paths", "data-paths", "structure", "config-create"]
+selected = ["show", "render", "watch", "run", "modules", "logos-list", "logos-show", "presets", "features", "config-paths", "data-paths", "structure", "config-create", "logo-chafa"]

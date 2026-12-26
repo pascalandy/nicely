@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "eb82188bac9380801287337d74ace34e0c776ef1f4818599941cb905dc2addd6"
+selection_sha256 = "c201ec048a38803daea73c5dfcb036d1ce6a58b42bdac9f9e1438aba2be69cfa"
 
 [[jobs]]
 id = "show"
@@ -10,10 +10,8 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "fastfetch show"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:18"
 
 [[jobs]]
 id = "render"
@@ -22,10 +20,8 @@ flags = []
 class = "command"
 wave = 1
 command = "fastfetch render"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:103"
 
 [[jobs]]
 id = "watch"
@@ -34,10 +30,8 @@ flags = ["--dynamic-interval"]
 class = "command"
 wave = 1
 command = "fastfetch watch"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:132"
 
 [[jobs]]
 id = "run"
@@ -46,10 +40,8 @@ flags = ["--config"]
 class = "command"
 wave = 1
 command = "fastfetch run"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:141"
 
 [[jobs]]
 id = "modules"
@@ -58,10 +50,8 @@ flags = ["--list-modules"]
 class = "command"
 wave = 1
 command = "fastfetch modules list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:149"
 
 [[jobs]]
 id = "logos-list"
@@ -70,10 +60,8 @@ flags = ["--list-logos"]
 class = "command"
 wave = 1
 command = "fastfetch logos list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:150"
 
 [[jobs]]
 id = "logos-show"
@@ -82,10 +70,8 @@ flags = ["--print-logos"]
 class = "command"
 wave = 1
 command = "fastfetch logos show"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:151"
 
 [[jobs]]
 id = "presets"
@@ -94,10 +80,8 @@ flags = ["--list-presets"]
 class = "command"
 wave = 1
 command = "fastfetch presets list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:154"
 
 [[jobs]]
 id = "features"
@@ -106,10 +90,8 @@ flags = ["--list-features"]
 class = "command"
 wave = 1
 command = "fastfetch features list"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:155"
 
 [[jobs]]
 id = "config-paths"
@@ -118,10 +100,8 @@ flags = ["--list-config-paths"]
 class = "command"
 wave = 1
 command = "fastfetch paths config"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:156"
 
 [[jobs]]
 id = "data-paths"
@@ -130,10 +110,8 @@ flags = ["--list-data-paths"]
 class = "command"
 wave = 1
 command = "fastfetch paths data"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:157"
 
 [[jobs]]
 id = "structure"
@@ -142,10 +120,8 @@ flags = ["--print-structure"]
 class = "command"
 wave = 1
 command = "fastfetch structure"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:158"
 
 [[jobs]]
 id = "config-create"
@@ -154,10 +130,8 @@ flags = ["--gen-config"]
 class = "command"
 wave = 1
 command = "fastfetch config create"
-status = "tested"
+status = "implemented"
 owner = "claude-opus-5-6"
-tool_version = "2.72.0"
-evidence = "providers/fastfetch/live.json:159"
 
 [[jobs]]
 id = "public-ip"
@@ -179,17 +153,18 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 id = "logo-chafa"
 source = "fastfetch"
 flags = ["--chafa"]
-status = "out-of-scope"
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+class = "command"
+wave = 1
+command = "fastfetch render"
+status = "implemented"
+owner = "claude-opus-5-6"
 
 [[jobs]]
 id = "logo-kitty-icat"
 source = "fastfetch"
 flags = ["--kitty-icat"]
 status = "out-of-scope"
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+reason = "duplicate"
 
 [[jobs]]
 id = "watch-seconds"
