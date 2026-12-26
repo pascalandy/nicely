@@ -734,7 +734,7 @@
           ],
           "Expected": {
             "Fields": {
-              "entries": 7
+              "entries": 8
             },
             "Files": {
               "out.iso": {
@@ -3442,7 +3442,7 @@
           "Args": [
             "extract-file",
             "bad.iso",
-            "/a.txt",
+            "one.txt",
             "out.txt",
             "--json"
           ],
@@ -3765,7 +3765,8 @@
           ],
           "Expected": {
             "Fields": {
-              "entries": 2
+              "entries": 2,
+              "bytes_written": 6144
             },
             "Files": {
               "eltorito_img1_bios.img": {

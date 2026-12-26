@@ -144,7 +144,11 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 	}
 	var report string
 	result.Names, err = extractInto(ctx, into, creates, func(stage string) error {
-		ended, err := c.start(ctx, call, image, "FAILURE", []string{"-osirrox", "on", "-report_about", "NOTE"}, input(image), []string{"-extract_boot_images", stage})
+		from, err := padded(ctx, image, stage+".iso")
+		if err != nil {
+			return err
+		}
+		ended, err := c.start(ctx, call, image, "FAILURE", []string{"-osirrox", "on", "-report_about", "NOTE"}, input(from), []string{"-extract_boot_images", stage})
 		if err == nil && ended.Exit != 0 {
 			err = failure(image, ended.Stderr)
 		}
@@ -183,8 +187,30 @@ func (c Client) ExtractBoot(ctx context.Context, call provider.Call, image, fold
 	return result, err
 }
 
+// padded gives an image with an empty block at its end: the image itself, or else a private copy.
+// Without it, xorriso leaves out the last block of a boot file at the end of the image, and exits 0.
+func padded(ctx context.Context, image, private string) (string, error) {
+	blocks, err := claimedBlocks(image)
+	if err != nil {
+		return "", err
+	}
+	info, err := os.Stat(image)
+	if err != nil {
+		return "", fileError(err, image, "")
+	}
+	if info.Size() >= (blocks+1)*blockSize {
+		return image, nil
+	}
+	if err := copyFile(ctx, image, private); err != nil {
+		return "", err
+	}
+	if err := os.Truncate(private, (blocks+1)*blockSize); err != nil {
+		return "", &RuntimeError{err}
+	}
+	return private, nil
+}
+
 // sameBlocks compares a boot file with its place in the image, as xorriso reports it.
-// Without padding behind the last partition, xorriso leaves out its last block, and exits 0.
 func sameBlocks(ctx context.Context, tree *os.Root, name, image, report string) error {
 	row := regexp.MustCompile(`(?m)/` + regexp.QuoteMeta(name) + ` : offset=(\d+) size=(\d+)$`).FindStringSubmatch(report)
 	if row == nil {

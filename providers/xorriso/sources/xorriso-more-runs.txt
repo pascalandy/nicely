@@ -64,6 +64,12 @@ $ stat -c "%s %n" boot/*
 4096 boot/mbr_part2_efi.img
 32768 boot/systemarea.img
 
+$ cp end.iso padded.iso; truncate -s +2048 padded.iso     (the same image with one empty block at its end)
+
+$ xorriso -no_rc -return_with SORRY 32 -abort_on FAILURE -osirrox on -indev stdio:padded.iso -extract_boot_images boot2; stat -c "%s %n" boot2/*
+6144 boot2/mbr_part2_efi.img
+32768 boot2/systemarea.img
+
 $ xorriso B -indev stdio:one.iso -jigdo clear all
 xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
 
