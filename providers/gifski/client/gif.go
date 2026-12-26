@@ -114,7 +114,8 @@ func (g gifReader) frame() error {
 	data := &blocks{in: g.in}
 	pixels := lzw.NewReader(data, lzw.LSB, int(bits))
 	n, err := io.Copy(io.Discard, pixels)
-	if err != nil || n != int64(at(4))*int64(at(6)) {
+	// gifski can leave out the end code after the last pixel, as other writers do.
+	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) || n != int64(at(4))*int64(at(6)) {
 		return errGIF
 	}
 	if rest, err := io.Copy(io.Discard, data); err != nil || rest > 0 {

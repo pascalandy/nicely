@@ -104,7 +104,7 @@ func (r Request) settings() (settings, error) {
 		}
 		s.args = append(s.args, "--y4m-color-override="+space)
 	}
-	if r.Video && s.fps != defaultFPS && isGIF(r.Inputs[0]) {
+	if r.Video && r.Flags["fps"] != "" && isGIF(r.Inputs[0]) {
 		return s, invalid("gif", "--fps does not apply to a GIF, which keeps its own frames")
 	}
 	return s, nil

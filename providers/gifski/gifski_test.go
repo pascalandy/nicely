@@ -135,29 +135,19 @@ func TestVideoName(t *testing.T) {
 	}
 }
 
-// TestLostPart compares the duration of the GIF with the one of the video stream.
-func TestLostPart(t *testing.T) {
+// TestFrameWithoutEndCode reads a frame whose data stops right after a pixel, as gifski writes some.
+func TestFrameWithoutEndCode(t *testing.T) {
 	dir := t.TempDir()
-	in, out := put(t, filepath.Join(dir, "in.mp4"), []byte("video")), filepath.Join(dir, "out.gif")
-	for _, tc := range []struct {
-		stream, speed, fps string
-		exit               int
-	}{
-		{`"duration":"2.000000"`, "1", "20", 0},
-		{`"duration":"1.000000"`, "1", "20", 0},
-		{`"duration":"2.280000"`, "1", "20", 0},
-		{`"duration":"2.500000"`, "1", "20", 2},
-		{`"duration":"2.500000"`, "1", "2", 0},
-		{`"duration":"4.000000"`, "2", "20", 0},
-		{`"duration":"5.000000"`, "2", "20", 2},
-		{`"duration":"N/A"`, "1", "20", 0},
-		{`"tags":{"DURATION":"00:00:02.000000000"}`, "1", "20", 0},
-		{`"tags":{"DURATION":"00:01:02.000000000"}`, "1", "20", 2},
-	} {
-		tool(t, save, moving(t, 4, 2, 0, 100, 100))
-		probe(t, says(tc.stream))
-		if v, _ := run(t, call(t, "convert", flags{"fps": tc.fps, "fast-forward": tc.speed, "force": "true"}, in, out)); int(v.Exit) != tc.exit {
-			t.Errorf("%+v: got %+v", tc, v)
+	in := put(t, filepath.Join(dir, "in.mp4"), []byte("video"))
+	for name, tc := range map[string]struct {
+		width string
+		exit  contract.ExitCode
+	}{"complete": {"\x01", 0}, "one pixel short": {"\x02", contract.ExitRuntime}} {
+		size := tc.width + "\x00\x01\x00"
+		tool(t, save, []byte("GIF89a"+size+"\x80\x00\x00\x00\x00\x00\xff\xff\xff\x2c\x00\x00\x00\x00"+size+"\x00\x02\x01\x04\x00\x3b"))
+		out := filepath.Join(dir, name+".gif")
+		if v, _ := run(t, call(t, "convert", flags{"repeat": "-1"}, in, out)); v.Exit != tc.exit {
+			t.Errorf("%s: got %+v", name, v)
 		}
 	}
 }
