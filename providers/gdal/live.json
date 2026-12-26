@@ -724,84 +724,64 @@
             },
             "Files": {
               "out.gdb/a00000001.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000001.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000002.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000002.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000003.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000003.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000004.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000004.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000005.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000005.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000006.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000006.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000007.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000007.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000009.gdbindexes": {
-                "Exists": true,
-                "Prefix": "02000000"
+                "Exists": true
               },
               "out.gdb/a00000009.gdbtable": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000009.gdbtablx": {
-                "Exists": true,
-                "Prefix": "03000000"
+                "Exists": true
               },
               "out.gdb/a00000009.spx": {
-                "Exists": true,
-                "Prefix": "00000000"
+                "Exists": true
               },
               "out.gdb/gdb": {
-                "Exists": true,
-                "Prefix": "05000000"
+                "Exists": true
               },
               "out.gdb/timestamps": {
-                "Exists": true,
-                "Prefix": "ffffffff"
+                "Exists": true
               }
             }
           }
@@ -9760,7 +9740,7 @@
             "Exit": 0,
             "Fields": {
               "column": 5,
-              "inside": true,
+              "has_value": true,
               "line": 3,
               "value": 139.5
             }
@@ -9797,7 +9777,7 @@
             "Exit": 0,
             "Fields": {
               "column": 5,
-              "inside": true,
+              "has_value": true,
               "line": 3,
               "value": 139.5
             }
@@ -9820,7 +9800,7 @@
             "Exit": 0,
             "Fields": {
               "column": 6.5,
-              "inside": true,
+              "has_value": true,
               "line": 3.5,
               "value": 124.19999694824219
             }
@@ -9843,7 +9823,7 @@
             "Exit": 0,
             "Fields": {
               "column": 5,
-              "inside": true,
+              "has_value": true,
               "line": 3,
               "value": 75
             }
@@ -9866,7 +9846,7 @@
             "Exit": 0,
             "Fields": {
               "column": 5.2,
-              "inside": true,
+              "has_value": true,
               "line": 3.4,
               "value": 143.6999984741211
             }
@@ -9889,7 +9869,7 @@
             "Exit": 0,
             "Fields": {
               "column": 5,
-              "inside": true,
+              "has_value": true,
               "line": 3,
               "value": 162.6999969482422
             }

@@ -154,7 +154,7 @@ func pixel(s *session, r Request, args []string) (Facts, error) {
 	}
 	p := answer.Features[0].Properties
 	values := []Facts{}
-	facts := Facts{"column": p.Column, "line": p.Line, "inside": false}
+	facts := Facts{"column": p.Column, "line": p.Line, "has_value": false}
 	for _, b := range p.Bands {
 		if b.Raw == nil {
 			continue
@@ -163,7 +163,7 @@ func pixel(s *session, r Request, args []string) (Facts, error) {
 		if v, ok := b.Raw.(float64); ok && facts["value"] == nil {
 			facts["value"] = v
 		}
-		facts["inside"] = true
+		facts["has_value"] = true
 	}
 	facts["values"] = values
 	return facts, nil
