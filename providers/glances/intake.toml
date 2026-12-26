@@ -73,8 +73,8 @@ read = "--export-process-filter with .* and with an open parenthesis, and the pl
 
 [[facts]]
 kind = "sourced"
-statement = "Exports: the CSV export adds to an existing file, and the JSON export empties it at the start. The CSV export writes nothing in its first cycles, until two cycles in a row hold the same plugins. When its columns change, it goes on in a second file named with -001. The client exports to a private folder, refuses a run that left a second file, checks the file, and only then publishes it at the output."
-source = "sources/glances-runs.txt and https://github.com/nicolargo/glances/blob/v5.0.0/glances/exports/glances_csv/export.py"
+statement = "Exports: the CSV export adds to an existing file, and the JSON export empties it at the start. The CSV export writes nothing in its first cycles, until two cycles in a row hold the same plugins. On a busy machine the first row can come one cycle earlier, so the client checks for a least number of rows, not an exact one. When its columns change, it goes on in a second file named with -001. The client exports to a private folder, refuses a run that left a second file, checks the file, and only then publishes it at the output."
+source = "sources/glances-runs.txt, sources/glances-template-export-runs.txt, and https://github.com/nicolargo/glances/blob/v5.0.0/glances/exports/glances_csv/export.py"
 revision = "glances 5.0.0"
 read = "the rows for 2, 3, and 5 cycles, _write_cycle, and _rotate"
 

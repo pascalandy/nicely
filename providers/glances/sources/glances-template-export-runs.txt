@@ -20,3 +20,5 @@ OverflowError: Range too big. The sandbox blocks ranges larger than MAX_RANGE (1
 $ glances -C empty.conf --disable-plugin all --enable-plugin processlist --export-process-filter .* --quiet --export json --export-json-file p.json --stop-after 4
 exit 0; plugins of p.json:
 processcount processlist
+
+CSV exports of ncly glances export-csv on a machine with a load of about 60, on 2026-12-26: --cycles 6 gave 5 rows, and --cycles 4 gave 3 rows. The same calls on a calm machine gave 4 and 2 rows.
