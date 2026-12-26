@@ -1,8 +1,10 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -11,6 +13,7 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/providers/transcript"
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/record"
 	"github.com/rogpeppe/go-internal/testscript"
@@ -21,7 +24,10 @@ import (
 // uv cache of the test binary, which NCLY_TEST_UV_CACHE names, with the test
 // launcher, which NCLY_TEST_LAUNCHER names. Without both, it refuses to run, so a
 // scenario never reaches YouTube or Deepgram. It installs the boundary hook
-// that NCLY_TEST_BOUNDARY asks for, as agent-external does.
+// that NCLY_TEST_BOUNDARY asks for, as agent-external does, and writes
+// $WORK/signalled once a signal ended the context of the handler. A context
+// that the handler derives can end a moment later, so pause only where nothing
+// reads one anymore, as after-completion.
 func transcriptExternal() {
 	shortCleanup()
 	record.Boundary = boundaryHook(os.Getenv("NCLY_TEST_BOUNDARY"))
@@ -32,7 +38,14 @@ func transcriptExternal() {
 		os.Exit(1)
 	}
 	transcript.Test.Offline = true
-	provider.Main(transcript.Provider)
+	e, path := transcript.Provider, "transcript run youtube"
+	run := e.Handlers[path]
+	e.Handlers = maps.Clone(e.Handlers)
+	e.Handlers[path] = func(ctx context.Context, call provider.Call) contract.Outcome {
+		context.AfterFunc(ctx, noteSignalled)
+		return run(ctx, call)
+	}
+	provider.Main(e)
 }
 
 // setupTranscript gives the scenarios of transcript the real uv and Python

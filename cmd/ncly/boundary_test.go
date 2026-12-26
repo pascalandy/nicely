@@ -17,16 +17,19 @@ import (
 // NCLY_TEST_BOUNDARY asks for, which only the test binary reads: none when
 // it is empty. A boundary name, such as after-intent, kills the process
 // with SIGKILL at that boundary, as a crash would. <boundary>@<n> kills at
-// its n-th time, such as after-intent@2. pause:<boundary> writes $WORK/paused
-// at that boundary, then waits 2 seconds, so a scenario can send a signal
-// there. pause:<boundary>@<file> waits until $WORK/<file> exists instead, or a
-// minute, because a busy machine can deliver the signal after 2 seconds.
+// its n-th time, such as after-intent@2. pause:<boundary>@<file> writes
+// $WORK/paused at that boundary, then waits until $WORK/<file> exists, so a
+// scenario can send a signal there. It panics when the file has not come after a
+// minute, because the call would then prove nothing.
 func boundaryHook(name string) func(string) {
 	if name == "" {
 		return nil
 	}
 	pause, paused := strings.CutPrefix(name, "pause:")
 	pause, until, _ := strings.Cut(pause, "@")
+	if paused && until == "" {
+		panic("NCLY_TEST_BOUNDARY: a pause needs the file that ends it: pause:<boundary>@<file>")
+	}
 	kill, count := name, 1
 	if before, n, found := strings.Cut(name, "@"); found {
 		kill = before
@@ -37,11 +40,9 @@ func boundaryHook(name string) func(string) {
 		switch {
 		case paused && at == pause:
 			_ = os.WriteFile(inWork("paused"), nil, 0o644)
-			if until == "" {
-				time.Sleep(2 * time.Second)
-				return
+			if !awaitFile(context.Background(), inWork(until)) {
+				panic("NCLY_TEST_BOUNDARY: " + until + " did not come within a minute")
 			}
-			awaitFile(context.Background(), inWork(until))
 		case at == kill:
 			if seen++; seen == count {
 				_ = syscall.Kill(os.Getpid(), syscall.SIGKILL)
@@ -73,11 +74,13 @@ func noteSignal(start func(context.Context, time.Duration, error) (context.Conte
 		ctx, cancel := start(signals, limit, cause)
 		context.AfterFunc(signals, func() {
 			<-ctx.Done()
-			_ = os.WriteFile(inWork("signalled"), nil, 0o644)
+			noteSignalled()
 		})
 		return ctx, cancel
 	}
 }
+
+func noteSignalled() { _ = os.WriteFile(inWork("signalled"), nil, 0o644) }
 
 // timeoutAt returns a timeout that ends once the file name exists in $WORK,
 // whatever its duration, then writes $WORK/expired. A real timeout also
