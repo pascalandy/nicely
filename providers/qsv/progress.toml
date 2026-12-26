@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv apply operations"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:63"
 
 [[jobs]]
 id = "apply-emptyreplace"
@@ -20,8 +22,10 @@ flags = ["--replacement"]
 class = "command"
 wave = 1
 command = "qsv apply emptyreplace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:205"
 
 [[jobs]]
 id = "apply-dynfmt"
@@ -30,8 +34,10 @@ flags = ["--formatstr", "--new-column"]
 class = "command"
 wave = 1
 command = "qsv apply dynfmt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:231"
 
 [[jobs]]
 id = "apply-calcconv"
@@ -40,8 +46,10 @@ flags = ["--formatstr", "--new-column"]
 class = "command"
 wave = 1
 command = "qsv apply calcconv"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:257"
 
 [[jobs]]
 id = "datefmt"
@@ -50,8 +58,10 @@ flags = ["--formatstr"]
 class = "command"
 wave = 1
 command = "qsv datefmt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:305"
 
 [[jobs]]
 id = "edit"
@@ -60,8 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv edit"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:335"
 
 [[jobs]]
 id = "enum"
@@ -70,8 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv enum"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:366"
 
 [[jobs]]
 id = "fill"
@@ -80,8 +94,10 @@ flags = ["--groupby"]
 class = "command"
 wave = 1
 command = "qsv fill"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:469"
 
 [[jobs]]
 id = "pseudo"
@@ -90,8 +106,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv pseudo"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:525"
 
 [[jobs]]
 id = "replace"
@@ -100,8 +118,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv replace"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:554"
 
 [[jobs]]
 id = "safenames-rename"
@@ -110,8 +130,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv safenames rename"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:612"
 
 [[jobs]]
 id = "safenames-check"
@@ -120,8 +142,10 @@ flags = ["--mode=j"]
 class = "command"
 wave = 1
 command = "qsv safenames check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:636"
 
 [[jobs]]
 id = "rename"
@@ -130,8 +154,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv rename"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:657"
 
 [[jobs]]
 id = "select"
@@ -140,8 +166,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv select"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:686"
 
 [[jobs]]
 id = "behead"
@@ -150,8 +178,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv behead"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:715"
 
 [[jobs]]
 id = "dedup"
@@ -160,8 +190,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv dedup"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:743"
 
 [[jobs]]
 id = "exclude"
@@ -170,8 +202,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv exclude"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:772"
 
 [[jobs]]
 id = "explode"
@@ -180,8 +214,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv explode"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:830"
 
 [[jobs]]
 id = "implode"
@@ -190,8 +226,10 @@ flags = ["--keys", "--value"]
 class = "command"
 wave = 1
 command = "qsv implode"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:860"
 
 [[jobs]]
 id = "extdedup"
@@ -200,8 +238,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv extdedup"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:891"
 
 [[jobs]]
 id = "extsort"
@@ -210,8 +250,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv extsort"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:919"
 
 [[jobs]]
 id = "fixlengths"
@@ -220,8 +262,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv fixlengths"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:947"
 
 [[jobs]]
 id = "reverse"
@@ -230,8 +274,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv reverse"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:975"
 
 [[jobs]]
 id = "sample"
@@ -240,8 +286,10 @@ flags = ["--seed"]
 class = "command"
 wave = 1
 command = "qsv sample"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1003"
 
 [[jobs]]
 id = "search"
@@ -250,8 +298,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv search"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1033"
 
 [[jobs]]
 id = "searchset"
@@ -260,8 +310,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv searchset"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1114"
 
 [[jobs]]
 id = "slice"
@@ -270,8 +322,10 @@ flags = ["--start", "--len"]
 class = "command"
 wave = 1
 command = "qsv slice"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1144"
 
 [[jobs]]
 id = "sort"
@@ -280,8 +334,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv sort"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1167"
 
 [[jobs]]
 id = "transpose"
@@ -290,8 +346,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv transpose"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1322"
 
 [[jobs]]
 id = "transpose-long"
@@ -300,8 +358,10 @@ flags = ["--long"]
 class = "command"
 wave = 1
 command = "qsv transpose long"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1345"
 
 [[jobs]]
 id = "cat-rows"
@@ -310,8 +370,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv cat rows"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1375"
 
 [[jobs]]
 id = "cat-rowskey"
@@ -320,8 +382,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv cat rowskey"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1400"
 
 [[jobs]]
 id = "cat-columns"
@@ -330,8 +394,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv cat columns"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1452"
 
 [[jobs]]
 id = "join"
@@ -340,8 +406,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv join"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1482"
 
 [[jobs]]
 id = "join-cross"
@@ -350,8 +418,10 @@ flags = ["--cross"]
 class = "command"
 wave = 1
 command = "qsv join cross"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1536"
 
 [[jobs]]
 id = "joinp"
@@ -360,8 +430,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv joinp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1566"
 
 [[jobs]]
 id = "joinp-cross"
@@ -370,8 +442,10 @@ flags = ["--cross"]
 class = "command"
 wave = 1
 command = "qsv joinp cross"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1620"
 
 [[jobs]]
 id = "joinp-where"
@@ -380,8 +454,10 @@ flags = ["--non-equi"]
 class = "command"
 wave = 1
 command = "qsv joinp where"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1645"
 
 [[jobs]]
 id = "joinp-asof"
@@ -390,8 +466,10 @@ flags = ["--asof"]
 class = "command"
 wave = 1
 command = "qsv joinp asof"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1671"
 
 [[jobs]]
 id = "diff"
@@ -400,8 +478,10 @@ flags = ["--key"]
 class = "command"
 wave = 1
 command = "qsv diff"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1703"
 
 [[jobs]]
 id = "partition"
@@ -410,8 +490,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv partition"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1775"
 
 [[jobs]]
 id = "split"
@@ -420,8 +502,10 @@ flags = ["--size"]
 class = "command"
 wave = 1
 command = "qsv split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1807"
 
 [[jobs]]
 id = "blake3-hash"
@@ -430,8 +514,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv blake3 hash"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1839"
 
 [[jobs]]
 id = "blake3-check"
@@ -440,8 +526,10 @@ flags = ["--check"]
 class = "command"
 wave = 1
 command = "qsv blake3 check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1890"
 
 [[jobs]]
 id = "clean"
@@ -450,8 +538,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv clean"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1912"
 
 [[jobs]]
 id = "count"
@@ -460,8 +550,10 @@ flags = ["--json", "--width"]
 class = "command"
 wave = 1
 command = "qsv count"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:1950"
 
 [[jobs]]
 id = "headers"
@@ -470,8 +562,10 @@ flags = ["--just-names"]
 class = "command"
 wave = 1
 command = "qsv headers"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2016"
 
 [[jobs]]
 id = "sniff"
@@ -480,8 +574,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "qsv sniff"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2037"
 
 [[jobs]]
 id = "sniff-mime"
@@ -490,8 +586,10 @@ flags = ["--json", "--just-mime"]
 class = "command"
 wave = 1
 command = "qsv sniff mime"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2063"
 
 [[jobs]]
 id = "sortcheck"
@@ -500,8 +598,10 @@ flags = ["--json", "--select"]
 class = "command"
 wave = 1
 command = "qsv sortcheck"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2083"
 
 [[jobs]]
 id = "flatten"
@@ -510,8 +610,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv flatten"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2106"
 
 [[jobs]]
 id = "table"
@@ -520,8 +622,10 @@ flags = ["--align"]
 class = "command"
 wave = 1
 command = "qsv table"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2125"
 
 [[jobs]]
 id = "fmt"
@@ -530,8 +634,10 @@ flags = ["--out-delimiter"]
 class = "command"
 wave = 1
 command = "qsv fmt"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2153"
 
 [[jobs]]
 id = "input"
@@ -540,8 +646,10 @@ flags = ["--delimiter"]
 class = "command"
 wave = 1
 command = "qsv input"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2181"
 
 [[jobs]]
 id = "index"
@@ -550,8 +658,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv index"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2210"
 
 [[jobs]]
 id = "fixedwidth"
@@ -560,8 +670,10 @@ flags = ["--widths"]
 class = "command"
 wave = 1
 command = "qsv fixedwidth"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2237"
 
 [[jobs]]
 id = "stats"
@@ -570,8 +682,10 @@ flags = ["--select"]
 class = "command"
 wave = 1
 command = "qsv stats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2266"
 
 [[jobs]]
 id = "frequency"
@@ -580,8 +694,10 @@ flags = ["--select", "--limit"]
 class = "command"
 wave = 1
 command = "qsv frequency"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2305"
 
 [[jobs]]
 id = "moarstats"
@@ -590,8 +706,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv moarstats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2328"
 
 [[jobs]]
 id = "moarstats-bivariate"
@@ -600,8 +718,10 @@ flags = ["--bivariate"]
 class = "command"
 wave = 1
 command = "qsv moarstats bivariate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2351"
 
 [[jobs]]
 id = "pragmastat"
@@ -610,8 +730,10 @@ flags = ["--standalone", "--select"]
 class = "command"
 wave = 1
 command = "qsv pragmastat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2380"
 
 [[jobs]]
 id = "pragmastat-pairs"
@@ -620,8 +742,10 @@ flags = ["--twosample"]
 class = "command"
 wave = 1
 command = "qsv pragmastat pairs"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2396"
 
 [[jobs]]
 id = "pragmastat-test"
@@ -630,8 +754,10 @@ flags = ["--compare1"]
 class = "command"
 wave = 1
 command = "qsv pragmastat test"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2412"
 
 [[jobs]]
 id = "pragmastat-testpairs"
@@ -640,8 +766,10 @@ flags = ["--compare2"]
 class = "command"
 wave = 1
 command = "qsv pragmastat testpairs"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2430"
 
 [[jobs]]
 id = "denull-report"
@@ -650,8 +778,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv denull report"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2453"
 
 [[jobs]]
 id = "denull-apply"
@@ -660,8 +790,10 @@ flags = ["--apply"]
 class = "command"
 wave = 1
 command = "qsv denull apply"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2470"
 
 [[jobs]]
 id = "schema-json"
@@ -670,8 +802,10 @@ flags = ["--stdout"]
 class = "command"
 wave = 1
 command = "qsv schema json"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2499"
 
 [[jobs]]
 id = "schema-polars"
@@ -680,8 +814,10 @@ flags = ["--polars"]
 class = "command"
 wave = 1
 command = "qsv schema polars"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2523"
 
 [[jobs]]
 id = "profile"
@@ -690,8 +826,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv profile"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2552"
 
 [[jobs]]
 id = "synthesize"
@@ -700,8 +838,10 @@ flags = ["--rows", "--seed"]
 class = "command"
 wave = 1
 command = "qsv synthesize"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2579"
 
 [[jobs]]
 id = "synthesize-fit"
@@ -710,8 +850,10 @@ flags = ["--save-model"]
 class = "command"
 wave = 1
 command = "qsv synthesize fit"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2604"
 
 [[jobs]]
 id = "synthesize-model"
@@ -720,8 +862,10 @@ flags = ["--model"]
 class = "command"
 wave = 1
 command = "qsv synthesize model"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2626"
 
 [[jobs]]
 id = "scoresql"
@@ -730,8 +874,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "qsv scoresql"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2654"
 
 [[jobs]]
 id = "sqlp"
@@ -740,8 +886,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv sqlp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2675"
 
 [[jobs]]
 id = "sqlp-export"
@@ -750,8 +898,10 @@ flags = ["--format"]
 class = "command"
 wave = 1
 command = "qsv sqlp export"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2692"
 
 [[jobs]]
 id = "luau-map"
@@ -760,8 +910,10 @@ flags = ["--begin"]
 class = "command"
 wave = 1
 command = "qsv luau map"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2744"
 
 [[jobs]]
 id = "luau-filter"
@@ -770,8 +922,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv luau filter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2771"
 
 [[jobs]]
 id = "foreach"
@@ -780,8 +934,10 @@ flags = ["--dry-run=false"]
 class = "command"
 wave = 1
 command = "qsv foreach"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2826"
 
 [[jobs]]
 id = "foreach-plan"
@@ -790,8 +946,10 @@ flags = ["--dry-run=true"]
 class = "command"
 wave = 1
 command = "qsv foreach plan"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2875"
 
 [[jobs]]
 id = "template"
@@ -800,8 +958,10 @@ flags = ["--template"]
 class = "command"
 wave = 1
 command = "qsv template"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2905"
 
 [[jobs]]
 id = "template-files"
@@ -810,8 +970,10 @@ flags = ["--outfilename"]
 class = "command"
 wave = 1
 command = "qsv template files"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2928"
 
 [[jobs]]
 id = "pivotp"
@@ -820,8 +982,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv pivotp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2969"
 
 [[jobs]]
 id = "pivotp-group"
@@ -830,8 +994,10 @@ flags = ["--index", "--values"]
 class = "command"
 wave = 1
 command = "qsv pivotp group"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:2996"
 
 [[jobs]]
 id = "timebucketp"
@@ -840,8 +1006,10 @@ flags = ["--index", "--every", "--agg"]
 class = "command"
 wave = 1
 command = "qsv timebucketp"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3028"
 
 [[jobs]]
 id = "timebucketp-rolling"
@@ -850,8 +1018,10 @@ flags = ["--rolling", "--index", "--period", "--agg"]
 class = "command"
 wave = 1
 command = "qsv timebucketp rolling"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3054"
 
 [[jobs]]
 id = "excel"
@@ -860,8 +1030,10 @@ flags = ["--sheet"]
 class = "command"
 wave = 1
 command = "qsv excel"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3086"
 
 [[jobs]]
 id = "excel-sheets"
@@ -870,8 +1042,10 @@ flags = ["--metadata"]
 class = "command"
 wave = 1
 command = "qsv excel sheets"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3135"
 
 [[jobs]]
 id = "geoconvert"
@@ -880,8 +1054,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv geoconvert"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3158"
 
 [[jobs]]
 id = "json"
@@ -890,8 +1066,10 @@ flags = ["--jaq"]
 class = "command"
 wave = 1
 command = "qsv json"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3213"
 
 [[jobs]]
 id = "jsonl"
@@ -900,8 +1078,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv jsonl"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3242"
 
 [[jobs]]
 id = "tojsonl"
@@ -910,8 +1090,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv tojsonl"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3270"
 
 [[jobs]]
 id = "readstat"
@@ -920,8 +1102,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv readstat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3298"
 
 [[jobs]]
 id = "readstat-variables"
@@ -930,8 +1114,10 @@ flags = ["--metadata"]
 class = "command"
 wave = 1
 command = "qsv readstat variables"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3345"
 
 [[jobs]]
 id = "writestat"
@@ -940,8 +1126,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv writestat"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3365"
 
 [[jobs]]
 id = "snappy-compress"
@@ -950,8 +1138,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv snappy compress"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3418"
 
 [[jobs]]
 id = "snappy-decompress"
@@ -960,8 +1150,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv snappy decompress"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3440"
 
 [[jobs]]
 id = "snappy-check"
@@ -970,8 +1162,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv snappy check"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3462"
 
 [[jobs]]
 id = "snappy-validate"
@@ -980,8 +1174,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv snappy validate"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3477"
 
 [[jobs]]
 id = "to-parquet"
@@ -990,8 +1186,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv to parquet"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3497"
 
 [[jobs]]
 id = "to-xlsx"
@@ -1000,8 +1198,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv to xlsx"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3521"
 
 [[jobs]]
 id = "to-ods"
@@ -1010,8 +1210,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv to ods"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3573"
 
 [[jobs]]
 id = "to-sqlite"
@@ -1020,8 +1222,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv to sqlite"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3599"
 
 [[jobs]]
 id = "to-sqlitedump"
@@ -1030,8 +1234,10 @@ flags = ["--dump"]
 class = "command"
 wave = 1
 command = "qsv to sqlitedump"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3649"
 
 [[jobs]]
 id = "to-postgresdump"
@@ -1040,8 +1246,10 @@ flags = ["--dump"]
 class = "command"
 wave = 1
 command = "qsv to postgresdump"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3672"
 
 [[jobs]]
 id = "to-datapackage"
@@ -1050,8 +1258,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv to datapackage"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3695"
 
 [[jobs]]
 id = "validate-csv"
@@ -1060,8 +1270,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "qsv validate csv"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3724"
 
 [[jobs]]
 id = "validate-data"
@@ -1070,8 +1282,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv validate data"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3740"
 
 [[jobs]]
 id = "validate-split"
@@ -1080,8 +1294,10 @@ flags = ["--valid", "--invalid"]
 class = "command"
 wave = 1
 command = "qsv validate split"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3759"
 
 [[jobs]]
 id = "validate-schema"
@@ -1090,8 +1306,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv validate schema"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3795"
 
 [[jobs]]
 id = "describegpt-prepare"
@@ -1100,8 +1318,10 @@ flags = ["--prepare-context", "--$phase"]
 class = "command"
 wave = 1
 command = "qsv describegpt prepare"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3860"
 
 [[jobs]]
 id = "describegpt-process"
@@ -1110,8 +1330,10 @@ flags = ["--process-response", "--$phase"]
 class = "command"
 wave = 1
 command = "qsv describegpt process"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3884"
 
 [[jobs]]
 id = "describegpt-forget"
@@ -1120,8 +1342,10 @@ flags = ["--forget"]
 class = "command"
 wave = 1
 command = "qsv describegpt forget"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3908"
 
 [[jobs]]
 id = "describegpt-flush"
@@ -1130,8 +1354,10 @@ flags = ["--flush-cache"]
 class = "command"
 wave = 1
 command = "qsv describegpt flush"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3931"
 
 [[jobs]]
 id = "cache-add"
@@ -1140,8 +1366,10 @@ flags = ["--name"]
 class = "command"
 wave = 1
 command = "qsv cache add"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3958"
 
 [[jobs]]
 id = "cache-list"
@@ -1150,8 +1378,10 @@ flags = ["--json"]
 class = "command"
 wave = 1
 command = "qsv cache list"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:3986"
 
 [[jobs]]
 id = "cache-fetch"
@@ -1160,8 +1390,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv cache fetch"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4008"
 
 [[jobs]]
 id = "cache-clear"
@@ -1170,8 +1402,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv cache clear"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4031"
 
 [[jobs]]
 id = "cache-prune"
@@ -1180,8 +1414,10 @@ flags = ["--older-than"]
 class = "command"
 wave = 1
 command = "qsv cache prune"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4055"
 
 [[jobs]]
 id = "cache-ttl"
@@ -1190,8 +1426,10 @@ flags = ["--ttl"]
 class = "command"
 wave = 1
 command = "qsv cache ttl"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4080"
 
 [[jobs]]
 id = "cache-policy"
@@ -1200,8 +1438,10 @@ flags = ["--refresh"]
 class = "command"
 wave = 1
 command = "qsv cache policy"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4109"
 
 [[jobs]]
 id = "geocache-info"
@@ -1210,8 +1450,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv geocache info"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4143"
 
 [[jobs]]
 id = "geocache-clear"
@@ -1220,8 +1462,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv geocache clear"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4158"
 
 [[jobs]]
 id = "geocache-prune"
@@ -1230,8 +1474,10 @@ flags = ["--older-than"]
 class = "command"
 wave = 1
 command = "qsv geocache prune"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4180"
 
 [[jobs]]
 id = "viz-smart"
@@ -1240,8 +1486,10 @@ flags = []
 class = "command"
 wave = 1
 command = "qsv viz smart"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4208"
 
 [[jobs]]
 id = "viz-bar"
@@ -1250,8 +1498,10 @@ flags = ["--x", "--y", "--agg"]
 class = "command"
 wave = 1
 command = "qsv viz bar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4231"
 
 [[jobs]]
 id = "viz-line"
@@ -1260,8 +1510,10 @@ flags = ["--x", "--y", "--series"]
 class = "command"
 wave = 1
 command = "qsv viz line"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4258"
 
 [[jobs]]
 id = "viz-scatter"
@@ -1270,8 +1522,10 @@ flags = ["--x", "--y", "--series"]
 class = "command"
 wave = 1
 command = "qsv viz scatter"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4285"
 
 [[jobs]]
 id = "viz-scatter3d"
@@ -1280,8 +1534,10 @@ flags = ["--x", "--y", "--z"]
 class = "command"
 wave = 1
 command = "qsv viz scatter3d"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4312"
 
 [[jobs]]
 id = "viz-histogram"
@@ -1290,8 +1546,10 @@ flags = ["--x"]
 class = "command"
 wave = 1
 command = "qsv viz histogram"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4339"
 
 [[jobs]]
 id = "viz-box"
@@ -1300,8 +1558,10 @@ flags = ["--y", "--x"]
 class = "command"
 wave = 1
 command = "qsv viz box"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4364"
 
 [[jobs]]
 id = "viz-violin"
@@ -1310,8 +1570,10 @@ flags = ["--y", "--x"]
 class = "command"
 wave = 1
 command = "qsv viz violin"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4390"
 
 [[jobs]]
 id = "viz-pie"
@@ -1320,8 +1582,10 @@ flags = ["--x", "--y"]
 class = "command"
 wave = 1
 command = "qsv viz pie"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4416"
 
 [[jobs]]
 id = "viz-funnel"
@@ -1330,8 +1594,10 @@ flags = ["--x", "--y"]
 class = "command"
 wave = 1
 command = "qsv viz funnel"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4442"
 
 [[jobs]]
 id = "viz-heatmap"
@@ -1340,8 +1606,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz heatmap"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4468"
 
 [[jobs]]
 id = "viz-contour"
@@ -1350,8 +1618,10 @@ flags = ["--x", "--y"]
 class = "command"
 wave = 1
 command = "qsv viz contour"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4493"
 
 [[jobs]]
 id = "viz-candlestick"
@@ -1360,8 +1630,10 @@ flags = ["--x", "--ohlc-open", "--high", "--low", "--close"]
 class = "command"
 wave = 1
 command = "qsv viz candlestick"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4519"
 
 [[jobs]]
 id = "viz-ohlc"
@@ -1370,8 +1642,10 @@ flags = ["--x", "--ohlc-open", "--high", "--low", "--close"]
 class = "command"
 wave = 1
 command = "qsv viz ohlc"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4548"
 
 [[jobs]]
 id = "viz-sankey"
@@ -1380,8 +1654,10 @@ flags = ["--source", "--target", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz sankey"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4577"
 
 [[jobs]]
 id = "viz-radar"
@@ -1390,8 +1666,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz radar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4604"
 
 [[jobs]]
 id = "viz-barpolar"
@@ -1400,8 +1678,10 @@ flags = ["--x"]
 class = "command"
 wave = 1
 command = "qsv viz barpolar"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4629"
 
 [[jobs]]
 id = "viz-ternary"
@@ -1410,8 +1690,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz ternary"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4654"
 
 [[jobs]]
 id = "viz-treemap"
@@ -1420,8 +1702,10 @@ flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz treemap"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4679"
 
 [[jobs]]
 id = "viz-sunburst"
@@ -1430,8 +1714,10 @@ flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz sunburst"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4705"
 
 [[jobs]]
 id = "viz-icicle"
@@ -1440,8 +1726,10 @@ flags = ["--cols", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz icicle"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4731"
 
 [[jobs]]
 id = "viz-splom"
@@ -1450,8 +1738,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz splom"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4757"
 
 [[jobs]]
 id = "viz-parcats"
@@ -1460,8 +1750,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz parcats"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4782"
 
 [[jobs]]
 id = "viz-parcoords"
@@ -1470,8 +1762,10 @@ flags = ["--cols"]
 class = "command"
 wave = 1
 command = "qsv viz parcoords"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4807"
 
 [[jobs]]
 id = "viz-map"
@@ -1480,8 +1774,10 @@ flags = ["--lat", "--lon"]
 class = "command"
 wave = 1
 command = "qsv viz map"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4832"
 
 [[jobs]]
 id = "viz-geo"
@@ -1490,8 +1786,10 @@ flags = ["--lat", "--lon"]
 class = "command"
 wave = 1
 command = "qsv viz geo"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4858"
 
 [[jobs]]
 id = "viz-choropleth"
@@ -1500,8 +1798,10 @@ flags = ["--locations", "--value"]
 class = "command"
 wave = 1
 command = "qsv viz choropleth"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4884"
 
 [[jobs]]
 id = "viz-geokeys"
@@ -1510,8 +1810,10 @@ flags = ["--check-geojson-key", "--locations", "--geojson"]
 class = "command"
 wave = 1
 command = "qsv viz geokeys"
-status = "implemented"
+status = "tested"
 owner = "claude-opus-5-6"
+tool_version = "30.0.0-jemalloc+bgthread-apply;fetch;foreach;geocode;Luau"
+evidence = "providers/qsv/live.json:4966"
 
 [[jobs]]
 id = "geocode-suggest"
