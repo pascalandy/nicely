@@ -111,14 +111,11 @@ func TestNamesAndTimes(t *testing.T) {
 	for _, name := range []string{" web", "web ", "a\nb", "a\x00b", ""} {
 		check(t, newCall(t, "watson start", dir, name), refused(contract.UsageInvalid), dir)
 	}
-	// Go reads TZ once, at its start.
 	zone, err := time.LoadLocation("America/Toronto")
 	if err != nil {
 		t.Fatal(err)
 	}
-	old := time.Local
-	time.Local = zone
-	defer func() { time.Local = old }()
+	setZone(t, zone)
 	call := newCall(t, "watson start", dir, "web")
 	call.Flags["at"] = "2026-03-08 02:30"
 	check(t, call, refused(contract.UsageInvalid), dir)

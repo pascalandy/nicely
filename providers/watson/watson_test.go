@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -77,10 +78,19 @@ func holds(t *testing.T, path, want string) {
 	}
 }
 
+// setZone gives the test its own local time. Go reads TZ once, at its start, so the variable alone changes nothing here.
+func setZone(t *testing.T, zone *time.Location) {
+	t.Helper()
+	old := time.Local
+	time.Local = zone
+	t.Cleanup(func() { time.Local = old })
+}
+
 // folder makes a data folder. An empty text leaves its file out.
 func folder(t *testing.T, frames, state string) string {
 	t.Helper()
 	t.Setenv("TZ", "UTC")
+	setZone(t, time.UTC)
 	t.Setenv("XDG_STATE_HOME", t.TempDir())
 	dir := t.TempDir()
 	if frames != "" {
