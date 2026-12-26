@@ -1,0 +1,218 @@
+format_version = 1
+contract_version = 1
+domain = "khal"
+
+[programs.khal]
+version = "0.14.1"
+install = { brew = ["brew", "install", "khal"], pacman = ["sudo", "pacman", "-S", "khal"] }
+
+[[commands]]
+path = "khal"
+summary = "khal.summary"
+examples = ["ncly khal list work 2026-12-25 2026-12-26"]
+
+[[commands]]
+path = "khal list"
+summary = "khal.command.list"
+examples = ["ncly khal list work 2026-12-25 2026-12-26"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "start", required = true, summary = "khal.arg.start" },
+  { name = "end", required = true, summary = "khal.arg.end" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "events"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+events = { type = "array", items = { "$ref" = "#/$defs/event" } }
+
+[commands.result.schema."$defs".event]
+type = "object"
+required = ["uid", "title", "start", "end"]
+properties = { uid = { type = "string" }, title = { type = "string" }, start = { type = "string" }, end = { type = "string" } }
+
+[[commands]]
+path = "khal at"
+summary = "khal.command.at"
+examples = ["ncly khal at work '2026-12-25 10:30'"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "moment", required = true, summary = "khal.arg.moment" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "events"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+events = { type = "array", items = { "$ref" = "#/$defs/event" } }
+
+[commands.result.schema."$defs".event]
+type = "object"
+required = ["uid", "title", "start", "end"]
+properties = { uid = { type = "string" }, title = { type = "string" }, start = { type = "string" }, end = { type = "string" } }
+
+[[commands]]
+path = "khal search"
+summary = "khal.command.search"
+examples = ["ncly khal search work Workshop"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "query", required = true, summary = "khal.arg.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "events"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+events = { type = "array", items = { "$ref" = "#/$defs/event" } }
+
+[commands.result.schema."$defs".event]
+type = "object"
+required = ["uid", "title", "start", "end"]
+properties = { uid = { type = "string" }, title = { type = "string" }, start = { type = "string" }, end = { type = "string" } }
+
+[[commands]]
+path = "khal calendar"
+summary = "khal.command.calendar"
+examples = ["ncly khal calendar work 2026-12-25 2026-12-26"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "start", required = true, summary = "khal.arg.start" },
+  { name = "end", required = true, summary = "khal.arg.end" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[[commands]]
+path = "khal printcalendars"
+summary = "khal.command.printcalendars"
+examples = ["ncly khal printcalendars work"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[[commands]]
+path = "khal printics"
+summary = "khal.command.printics"
+examples = ["ncly khal printics event.ics"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "file", required = true, summary = "khal.arg.file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[[commands]]
+path = "khal new"
+summary = "khal.command.new"
+examples = ["ncly khal new work run-42 '2026-12-25 10:00' '2026-12-25 11:00' Planning --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "id", required = true, summary = "khal.arg.id" },
+  { name = "begin", required = true, summary = "khal.arg.begin" },
+  { name = "finish", required = true, summary = "khal.arg.finish" },
+  { name = "title", required = true, summary = "khal.arg.title" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "khal.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "overwrite"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "khal import"
+summary = "khal.command.import"
+examples = ["ncly khal import work event.ics --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["khal"] }
+args = [
+  { name = "folder", required = true, summary = "khal.arg.folder" },
+  { name = "file", required = true, summary = "khal.arg.file" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "khal.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "overwrite"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

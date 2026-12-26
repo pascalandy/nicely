@@ -1,0 +1,248 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "khal"
+public_name = "khal"
+executable = "khal"
+version = "0.14.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.14.1"
+location = "sources/help.txt"
+sha256 = "a037df759861afb724ef471033eebc2e5c106d671ed671331fdab0f28298f804"
+items = ["list", "at", "search", "new", "import", "printics", "printcalendars", "calendar", "interactive", "ikhal", "edit", "configure", "printformats", "mutt2khal", "help", "version"]
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "khal list"
+flags = []
+target = "result"
+job = "list"
+
+[[jobs]]
+id = "at"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "at"
+source_id = "help"
+kind = "operation"
+source = "khal at"
+flags = []
+target = "result"
+job = "at"
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "khal search"
+flags = []
+target = "result"
+job = "search"
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "new"
+source_id = "help"
+kind = "operation"
+source = "khal new"
+flags = []
+target = "result"
+job = "new"
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "import"
+source_id = "help"
+kind = "operation"
+source = "khal import"
+flags = []
+target = "result"
+job = "import"
+
+[[jobs]]
+id = "printics"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "printics"
+source_id = "help"
+kind = "operation"
+source = "khal printics"
+flags = []
+target = "result"
+job = "printics"
+
+[[jobs]]
+id = "printcalendars"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "printcalendars"
+source_id = "help"
+kind = "operation"
+source = "khal printcalendars"
+flags = []
+target = "result"
+job = "printcalendars"
+
+[[jobs]]
+id = "calendar"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "calendar"
+source_id = "help"
+kind = "operation"
+source = "khal calendar"
+flags = []
+target = "result"
+job = "calendar"
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "interactive"
+source_id = "help"
+kind = "operation"
+source = "khal interactive"
+flags = []
+target = "exclusion"
+job = "interactive"
+
+[[jobs]]
+id = "ikhal"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "ikhal"
+source_id = "help"
+kind = "operation"
+source = "ikhal"
+flags = []
+target = "exclusion"
+job = "ikhal"
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "khal edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[jobs]]
+id = "configure"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "configure"
+source_id = "help"
+kind = "operation"
+source = "khal configure"
+flags = []
+target = "exclusion"
+job = "configure"
+
+[[jobs]]
+id = "printformats"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "printformats"
+source_id = "help"
+kind = "operation"
+source = "khal printformats"
+flags = []
+target = "exclusion"
+job = "printformats"
+
+[[jobs]]
+id = "mutt2khal"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "mutt2khal"
+source_id = "help"
+kind = "operation"
+source = "mutt2khal"
+flags = []
+target = "exclusion"
+job = "mutt2khal"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "khal"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "khal"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

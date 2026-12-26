@@ -1,0 +1,22 @@
+[[facts]]
+kind = "sourced"
+statement = "Khal reads local calendars. List, at and search offer JSON. Calendar, printics and printcalendars render text. Edit, configure and the interactive UI require input. Printformats and the mail filter are upkeep."
+source = "sources/help.txt"
+revision = "0.14.1"
+read = "Command help, ikhal help and companion inventory"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: select a local directory and UTC, omit display, locale, logging, recurrence and other tuning switches. Use batch import in private staging for one event per file, including new events with caller-chosen run identifiers. This avoids prompts, random names, partial batches and duplicate creates. Check the resulting file and reject malformed output. No account, billing or remote job is involved."
+
+[[experiments]]
+command = "khal -c cfg import --batch -a local event.ics"
+result = "Exit 0, UID meeting produced meeting.ics with a normalized PRODID."
+
+[[experiments]]
+command = "khal -c cfg list --json all 2026-12-25 2d"
+result = "Exit 0, one JSON array per day, including an empty array."
+
+[[experiments]]
+command = "khal -c cfg search --json all xyz"
+result = "Exit 0, no output for no matches. Long results wrap at terminal width."
