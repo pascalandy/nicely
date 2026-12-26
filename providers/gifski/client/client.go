@@ -87,8 +87,10 @@ func (c Client) read(ctx context.Context, call provider.Call, r Request, p *plan
 	case !r.Video:
 		p.source.width, p.source.height, err = r.checkImages()
 	case isY4M(r.Inputs[0]):
-		err = r.checkY4M()
-	case !isGIF(r.Inputs[0]):
+		p.source.width, p.source.height, err = r.checkY4M()
+	case isGIF(r.Inputs[0]):
+		p.source.width, p.source.height, err = r.gifSize()
+	default:
 		p.source, err = c.inspect(ctx, call, r.Inputs[0])
 	}
 	switch s := p.source; {
@@ -179,10 +181,6 @@ func (r Request) compare(f Facts, p plan) error {
 	case p.width > 0 && f.Width > p.width, p.height > 0 && f.Height > p.height:
 		return fmt.Errorf("the GIF measures %d x %d", f.Width, f.Height)
 	case r.Video:
-		// The last frame can end one step early. A larger gap means that a part of the video is lost.
-		if want := p.source.seconds / p.speed; want-float64(f.Centiseconds)/100 > 1/p.fps+0.25+want/50 {
-			return &InputError{Code: CodeVideoInvalid, Path: r.Inputs[0]}
-		}
 		return nil
 	case f.Width > p.source.width, f.Height > p.source.height:
 		return fmt.Errorf("the GIF measures %d x %d", f.Width, f.Height)

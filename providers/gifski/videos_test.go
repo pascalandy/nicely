@@ -16,7 +16,7 @@ func TestRefusesVideos(t *testing.T) {
 	dir := t.TempDir()
 	at := func(name string) string { return filepath.Join(dir, name) }
 	in, out, whole := put(t, at("in.mp4"), []byte("video")), at("out.gif"), y4m("", 17)
-	gif := put(t, at("in.gif"), []byte("GIF89a"))
+	gif := put(t, at("in.gif"), []byte("GIF89a\x28\x00\x1e\x00"))
 	usage, video := own(contract.UsageInvalid), own("GIFSKI_VIDEO_INVALID")
 	fails := func(line string) string { return save + "echo '" + line + "' >&2; exit 1\n" }
 	warns := func(line string) string { return save + "echo '" + line + "' >&2\n" }
@@ -41,6 +41,15 @@ func TestRefusesVideos(t *testing.T) {
 		"Y4M rate":          {fails("error: y4m contains invalid data: General parsing error"), in, nil, video, ""},
 		"Y4M header":        {fails("error: Error parsing y4m header"), in, nil, video, ""},
 		"rate of a GIF":     {save, gif, flags{"fps": "5"}, usage, ""},
+		"usual rate, GIF":   {save, gif, flags{"fps": "20"}, usage, ""},
+		"GIF header":        {save, put(t, at("head.gif"), []byte("GIF89a")), nil, video, ""},
+		"GIF code":          {fails("error: invalid code in LZW stream"), gif, nil, video, ""},
+		"GIF code size":     {fails("error: invalid minimal code size"), gif, nil, video, ""},
+		"GIF block":         {fails("error: unknown block type encountered"), gif, nil, video, ""},
+		"GIF control":       {fails("error: control extension has wrong length"), gif, nil, video, ""},
+		"GIF extension":     {fails("error: unknown extension block encountered"), gif, nil, video, ""},
+		"narrow GIF":        {save, gif, flags{"width": "1"}, usage, ""},
+		"narrow Y4M":        {save, put(t, at("wide.y4m"), []byte("YUV4MPEG2 W4 H1 F10:1 C444\nFRAME\n"+strings.Repeat("a", 12))), flags{"width": "1"}, usage, ""},
 		"cut GIF":           {fails("error: unexpected end of file"), gif, nil, video, ""},
 		"damaged GIF":       {fails("error: image truncated"), gif, nil, video, ""},
 		"no video":          {save, in, nil, video, "exit 1"},

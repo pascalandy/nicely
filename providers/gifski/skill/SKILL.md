@@ -18,5 +18,5 @@ gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 
 - `GIFSKI_VIDEO_ROTATED` means that the video is stored on its side, as phones do. Encode it again with `ncly ffmpeg convert`, which turns the picture, then convert the new file
 - gifski ignores the shape of the pixels. When a video has pixels that are not square, give both `--width` and `--height`
 - A GIF as the input keeps its own frames, so `--fps` is refused. `--fast-forward` works
-- `GIFSKI_VIDEO_INVALID` means that a part of the video is lost, or that gifski cannot read it. Some damage leaves no trace, so check an incomplete download with `ncly ffmpeg verify`
+- `GIFSKI_VIDEO_INVALID` means that FFmpeg reports a lost part, or that gifski cannot read the video. FFmpeg says nothing about some damage, and the GIF is then shorter than the video. Check an incomplete download first with `ncly ffmpeg verify`, or compare `duration_ms`
 - The input never changes. An existing output needs `--force`

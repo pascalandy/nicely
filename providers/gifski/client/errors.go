@@ -89,6 +89,11 @@ var videoErrors = regexp.MustCompile(`(?m)^error: (?:` + strings.Join([]string{
 	`y4m contains invalid data: `,
 	`unexpected end of file$`,
 	`image truncated$`,
+	`invalid code in LZW stream$`,
+	`invalid minimal code size$`,
+	`unknown block type encountered$`,
+	`unknown extension block encountered$`,
+	`control extension has wrong length$`,
 }, "|") + `)`)
 
 // damage matches what the libraries of FFmpeg report when a part of a video is lost, also with exit 0.

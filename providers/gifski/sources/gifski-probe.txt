@@ -1,14 +1,14 @@
 ffprobe n9.1 and gifski 1.34.0 (Arch 1.34.0-3), experiments of 2026-12-26.
 
 == Report of ffprobe, the same call as the provider ==
-$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./clip.mp4
-{ "streams": [ { "width": 48, "height": 36, "duration": "0.600000", "tags": { } } ] } 
-$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./turned.mp4
-{ "streams": [ { "width": 48, "height": 36, "duration": "0.600000", "tags": { }, "side_data_list": [ { "rotation": 90 } ] } ] } 
-$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./hurt.webm
-{ "streams": [ { "width": 48, "height": 36, "tags": { "DURATION": "00:00:02.000000000" } } ] } 
-$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height,duration:stream_tags=DURATION:stream_side_data=rotation -of json -i ./sound.wav
-{ "streams": [ ] } 
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height:stream_side_data=rotation -of json -i ./clip.mp4
+{ "streams": [ { "width": 48, "height": 36 } ] }
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height:stream_side_data=rotation -of json -i ./turned.mp4
+{ "streams": [ { "width": 48, "height": 36, "side_data_list": [ { "rotation": 90 } ] } ] }
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height:stream_side_data=rotation -of json -i ./hurt.webm
+{ "streams": [ { "width": 48, "height": 36 } ] }
+$ ffprobe -v error -select_streams V:0 -show_entries stream=width,height:stream_side_data=rotation -of json -i ./sound.wav
+{ "streams": [ ] }
 
 == What gifski makes of them. The last value is the duration of the GIF ==
 $ gifski -q -o z.gif clip.mp4
@@ -54,3 +54,27 @@ error: image truncated
 exit 1
 $ gifski -q -r 5 -o z.gif clip.gif
 the same bytes as with -r 20
+
+== The duration is no proof of a loss. These videos are complete. The last value is the duration of the GIF ==
+slow.mp4 lasts 3.000000
+$ gifski -q -o z.gif slow.mp4
+exit 0
+2.000000
+slow.mp4 lasts 3.000000
+$ gifski -q --fast-forward 0.25 -o z.gif slow.mp4
+exit 0
+8.000000
+$ ffprobe -v error -show_entries stream=start_time:stream_tags=DURATION -of json late.mkv, a video of 2 seconds
+{ "streams": [ { "start_time": "5.000000", "tags": { "DURATION": "00:00:07.000000000" } } ] }
+
+== More damage of a GIF, from 400 random changes of bytes ==
+error: control extension has wrong length, exit 1
+error: image truncated, exit 1
+error: invalid code in LZW stream, exit 1
+error: invalid minimal code size, exit 1
+error: unexpected end of file, exit 1
+error: unknown block type encountered, exit 1
+error: unknown extension block encountered, exit 1
+$ gifski -q --width 1 -o z.gif small.y4m
+error: invalid parameters
+exit 1
