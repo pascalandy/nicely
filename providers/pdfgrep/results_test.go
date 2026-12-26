@@ -2,6 +2,7 @@ package pdfgrep
 
 import (
 	"bytes"
+	"os"
 	"reflect"
 	"strings"
 	"testing"
@@ -118,5 +119,17 @@ func TestProblems(t *testing.T) {
 			!strings.HasSuffix(stdout.String(), "No match.\nFiles or folders not searched, because they do not open: 2.\nPages not searched, because they are damaged: 1.\nFiles without text in the searched pages, such as scans: 1.\n") {
 			t.Errorf("%s: %+v %v %q", verb, v, data, stdout.String())
 		}
+	}
+}
+
+// TestSameFile names one file in two ways that pdfgrep receives as the same path.
+func TestSameFile(t *testing.T) {
+	files(t)
+	if err := os.WriteFile("-a.pdf", []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	tool(t, `printf './-a.pdf\0003\n./-a.pdf\0003\n'`)
+	if _, data := run(t, newCall(t, "count", nil, nil, "x", "-a.pdf", "./-a.pdf")); data["count"] != 6 {
+		t.Errorf("got %v", data)
 	}
 }
