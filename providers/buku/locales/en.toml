@@ -1,0 +1,365 @@
+# English catalog for ncly buku.
+
+["buku.summary"]
+description = "One-line summary of the buku provider"
+other = "Save, find, change, import, and export the bookmarks of a local buku database"
+
+["buku.command.list"]
+description = "Summary of buku list"
+other = "List all bookmarks, or the ones with the given indexes"
+
+["buku.command.search"]
+description = "Summary of buku search"
+other = "Find bookmarks by words in the address, title, tags, or note"
+
+["buku.command.tagged"]
+description = "Summary of buku tagged"
+other = "Find the bookmarks with a tag"
+
+["buku.command.add"]
+description = "Summary of buku add"
+other = "Save an address as a bookmark, without opening it"
+
+["buku.command.update"]
+description = "Summary of buku update"
+other = "Change the title, the note, or the tags of bookmarks"
+
+["buku.command.remove"]
+description = "Summary of buku remove"
+other = "Delete bookmarks by index"
+
+["buku.command.tag"]
+description = "Summary of the group buku tag"
+other = "Work on a tag of all bookmarks"
+
+["buku.command.tag_rename"]
+description = "Summary of buku tag rename"
+other = "Rename a tag in every bookmark"
+
+["buku.command.import"]
+description = "Summary of buku import"
+other = "Add the bookmarks of a browser export or another file"
+
+["buku.command.export"]
+description = "Summary of buku export"
+other = "Write all bookmarks to one file"
+
+["buku.arg.index"]
+description = "Summary of the optional index argument"
+other = "Index of a bookmark to show. All bookmarks without one"
+
+["buku.arg.index_change"]
+description = "Summary of the required index argument"
+other = "Index of a bookmark, as list shows it"
+
+["buku.arg.word"]
+description = "Summary of the word argument"
+other = "Word to find, or an expression with --regex"
+
+["buku.arg.tag"]
+description = "Summary of the tag argument"
+other = "Tag to find"
+
+["buku.arg.url"]
+description = "Summary of the url argument"
+other = "Address to save"
+
+["buku.arg.old"]
+description = "Summary of the old argument"
+other = "Tag to replace"
+
+["buku.arg.new"]
+description = "Summary of the new argument"
+other = "New name of the tag"
+
+["buku.arg.file"]
+description = "Summary of the file argument"
+other = "File to read"
+
+["buku.arg.output"]
+description = "Summary of the output argument"
+other = "File to write"
+
+["buku.flag.database"]
+description = "Summary of --database"
+other = "buku database to use instead of the one of the user"
+
+["buku.flag.limit"]
+description = "Summary of --limit"
+other = "Show at most this number of bookmarks"
+
+["buku.flag.all"]
+description = "Summary of --all of search"
+other = "Require every word"
+
+["buku.flag.all_tags"]
+description = "Summary of --all of tagged"
+other = "Require every tag"
+
+["buku.flag.deep"]
+description = "Summary of --deep"
+other = "Match a part of a word too"
+
+["buku.flag.regex"]
+description = "Summary of --regex"
+other = "Read each word as a Python regular expression"
+
+["buku.flag.title"]
+description = "Summary of --title of add"
+other = "Title of the bookmark"
+
+["buku.flag.note"]
+description = "Summary of --note of add"
+other = "Note of the bookmark"
+
+["buku.flag.tag"]
+description = "Summary of --tag of add"
+other = "Tag of the bookmark. Repeat it for more tags"
+
+["buku.flag.new_title"]
+description = "Summary of --title of update"
+other = "New title. An empty one removes the title"
+
+["buku.flag.new_note"]
+description = "Summary of --note of update"
+other = "New note. An empty one removes the note"
+
+["buku.flag.tags"]
+description = "Summary of --tag of update"
+other = "Tag that replaces all current tags. Repeat it for more tags"
+
+["buku.flag.add_tag"]
+description = "Summary of --add-tag"
+other = "Tag to add to the current tags"
+
+["buku.flag.remove_tag"]
+description = "Summary of --remove-tag"
+other = "Tag to take off"
+
+["buku.flag.format"]
+description = "Summary of --format"
+other = "Format of the file, when its name does not end with it"
+
+["buku.flag.force"]
+description = "Summary of --force of remove"
+other = "Delete without a question"
+
+["buku.flag.force_output"]
+description = "Summary of --force of export"
+other = "Replace an existing file"
+
+["buku.error.database_not_found"]
+description = "A missing database. Detail is its path"
+other = "No buku database exists at {{.Detail}}."
+
+["buku.hint.database_not_found"]
+description = "Hint of a missing database"
+other = "Name another file with --database, or start this one with ncly buku add."
+
+["buku.error.database_encrypted"]
+description = "An encrypted database. Detail is its path"
+other = "The buku database {{.Detail}} is encrypted."
+
+["buku.hint.database_encrypted"]
+description = "Hint of an encrypted database. The command is never translated"
+other = "In a terminal, a person unlocks it with buku --unlock."
+
+["buku.error.database_invalid"]
+description = "A file that is no buku database. Detail is its path"
+other = "The file {{.Detail}} is no buku database, or it is damaged."
+
+["buku.hint.database_invalid"]
+description = "Hint of an invalid database"
+other = "Name a database of buku with --database, or restore it from an export."
+
+["buku.error.database_locked"]
+description = "A database that another program holds. Detail is its path"
+other = "Another program is writing to {{.Detail}}."
+
+["buku.hint.database_locked"]
+description = "Hint of a locked database"
+other = "Close the other program, check the bookmarks with ncly buku list, then try again."
+
+["buku.error.permission_denied"]
+description = "A path without permission. Detail is the path"
+other = "The permissions of {{.Detail}} or of its folder refuse this access."
+
+["buku.hint.permission_denied"]
+description = "Hint of a refused access"
+other = "Change the permissions, or name another file."
+
+["buku.error.bookmark_not_found"]
+description = "An index without a bookmark. Detail is the index"
+other = "No bookmark has the index {{.Detail}}."
+
+["buku.hint.bookmark_not_found"]
+description = "Hint of an unknown index"
+other = "Find the current index with ncly buku list."
+
+["buku.error.url_exists"]
+description = "An address that the database holds. Detail is the address"
+other = "The database already holds {{.Detail}}."
+
+["buku.hint.url_exists"]
+description = "Hint of a known address"
+other = "Find it with ncly buku search, then change it with ncly buku update."
+
+["buku.error.tag_not_found"]
+description = "A tag that no bookmark has. Detail is the tag"
+other = "No bookmark has the tag {{.Detail}}."
+
+["buku.hint.tag_not_found"]
+description = "Hint of an unknown tag"
+other = "Read the tags in the answer of ncly buku list."
+
+["buku.error.file_not_found"]
+description = "A missing input. Detail is its path"
+other = "The file {{.Detail}} does not exist."
+
+["buku.hint.file_not_found"]
+description = "Hint of a missing input"
+other = "Correct the path of the file."
+
+["buku.error.input_invalid"]
+description = "An input that buku cannot read. Detail is its path"
+other = "buku cannot read {{.Detail}} in this format."
+
+["buku.hint.input_invalid"]
+description = "Hint of an unreadable input"
+other = "Export the file again, or name its real format with --format."
+
+["buku.error.no_bookmarks"]
+description = "A file or a database without bookmarks. Detail is its path"
+other = "buku finds no bookmark in {{.Detail}}."
+
+["buku.hint.no_bookmarks"]
+description = "Hint of an empty file or database"
+other = "Name a file that holds bookmarks, and its format with --format."
+
+["buku.error.format_unfit"]
+description = "A format that cannot hold these bookmarks. Detail is the format"
+other = "The bookmarks do not fit in the format {{.Detail}}: a title breaks the file."
+
+["buku.hint.format_unfit"]
+description = "Hint of an unfit format"
+other = "Choose the format xbel or db. Or remove & and < from the titles."
+
+["buku.error.conflict"]
+description = "A file that changed during the command. Detail is its path"
+other = "Another program changed {{.Detail}} during the command."
+
+["buku.hint.conflict"]
+description = "Hint of a conflict"
+other = "Check what the file holds now before you repeat the command."
+
+["buku.error.invalid"]
+description = "A bad value of the caller. Detail is the value"
+other = "Invalid value: {{.Detail}}."
+
+["buku.hint.index"]
+description = "Hint of a bad index"
+other = "Give indexes as whole numbers from 1, as ncly buku list shows them."
+
+["buku.hint.limit"]
+description = "Hint of a bad --limit"
+other = "Give --limit a whole number from 1."
+
+["buku.hint.word"]
+description = "Hint of a bad word to search"
+other = "Give words with text. A word that starts with a dash must be the only one."
+
+["buku.hint.regex"]
+description = "Hint of a bad expression"
+other = "Correct the regular expression, in the syntax of Python."
+
+["buku.hint.tag"]
+description = "Hint of a bad tag"
+other = "Give each tag its own value, with text and without a comma. tagged also refuses + or - as a word of a tag."
+
+["buku.hint.url"]
+description = "Hint of a bad address"
+other = "Give one address without spaces, such as https://example.com."
+
+["buku.hint.text"]
+description = "Hint of a bad title or note"
+other = "Give valid UTF-8 text of at most 100 KB."
+
+["buku.hint.field"]
+description = "Hint of an update without a field"
+other = "Give at least one of --title, --note, --tag, --add-tag, and --remove-tag."
+
+["buku.hint.rename"]
+description = "Hint of a bad rename"
+other = "Give two different tags. Change a tag that starts with a dash with ncly buku update."
+
+["buku.hint.format"]
+description = "Hint of an unknown format"
+other = "End the file name with a supported format, or give --format. buku reads json, but cannot write it."
+
+["buku.hint.input"]
+description = "Hint of a bad input"
+other = "Give a regular file of at most 256 MB that is not the database itself."
+
+["buku.hint.output"]
+description = "Hint of a bad output"
+other = "Give a regular file in an existing folder. It cannot be the database itself."
+
+["buku.hint.database"]
+description = "Hint of a bad --database"
+other = "Give a regular file of at most 256 MB in an existing folder."
+
+["buku.error.runtime"]
+description = "Any other failure"
+other = "buku failed or gave an unexpected answer."
+
+["buku.hint.runtime"]
+description = "Hint of any other failure. The command is never translated"
+other = "Check the bookmarks with ncly buku list and the setup with ncly doctor buku."
+
+["buku.consent.remove"]
+description = "What remove would do"
+other = "Number of bookmarks that remove would delete for good: {{.Total}}."
+
+["buku.consent.hint"]
+description = "Hint of a missing confirmation"
+other = "Check them with --dry-run --force, then run the command with --force."
+
+["buku.consent.ask"]
+description = "Question before a deletion"
+other = "Delete these bookmarks for good?"
+
+["buku.consent.label"]
+description = "Label of the number of bookmarks to delete"
+other = "Bookmarks"
+
+["buku.pending.write"]
+description = "Pending check of a dry run"
+other = "Only execution writes to the database."
+
+["buku.text.plan"]
+description = "First line of a dry run"
+other = "Dry run: nothing changed. The result would be:"
+
+["buku.text.found"]
+description = "Last line of a read"
+other = "Bookmarks shown: {{.Number}} of {{.Total}}."
+
+["buku.text.changed"]
+description = "Last line of a change"
+other = "Bookmarks changed: {{.Number}}. Bookmarks in {{.Path}}: {{.Total}}."
+
+["buku.text.imported"]
+description = "Last line of an import"
+other = "Bookmarks found in {{.Path}}: {{.Found}}. Added: {{.Added}}. Updated: {{.Updated}}."
+
+["buku.text.exported"]
+description = "Last line of an export"
+other = "Bookmarks in {{.Path}}: {{.Number}}."
+
+["buku.warning.export_changed"]
+description = "Warning of an export that loses details"
+other = "The format {{.Format}} does not hold everything. Bookmarks that buku reads back in another form: {{.Altered}}. Notes left out: {{.Notes}}."
+
+["buku.warning.export_changed_hint"]
+description = "Hint of that warning"
+other = "Use the format db for a complete copy."

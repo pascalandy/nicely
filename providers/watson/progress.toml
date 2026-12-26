@@ -1,0 +1,225 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "81e97ccb607c335e44ccf81dad84aeb6e81530fabd60c1e89507e51e64243b9d"
+
+[[jobs]]
+id = "start-timer"
+source = "start"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson start"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:30"
+
+[[jobs]]
+id = "stop-timer"
+source = "stop"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson stop"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:402"
+
+[[jobs]]
+id = "restart-timer"
+source = "restart"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson restart"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:533"
+
+[[jobs]]
+id = "cancel-timer"
+source = "cancel"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson cancel"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:718"
+
+[[jobs]]
+id = "show-status"
+source = "status"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson status"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:814"
+
+[[jobs]]
+id = "add-frame"
+source = "add"
+flags = ["--from", "--to"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson add"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:869"
+
+[[jobs]]
+id = "list-log"
+source = "log"
+flags = ["--json"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson log"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:1055"
+
+[[jobs]]
+id = "report-time"
+source = "report"
+flags = ["--json"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson report"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:1409"
+
+[[jobs]]
+id = "aggregate-days"
+source = "aggregate"
+flags = ["--json"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson aggregate"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:1760"
+
+[[jobs]]
+id = "list-projects"
+source = "projects"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson projects"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:1943"
+
+[[jobs]]
+id = "list-tags"
+source = "tags"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson tags"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:1982"
+
+[[jobs]]
+id = "list-frames"
+source = "frames"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson frames"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:2004"
+
+[[jobs]]
+id = "rename-name"
+source = "rename"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "watson rename"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:2026"
+
+[[jobs]]
+id = "remove-frame"
+source = "remove"
+flags = ["--force"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson remove"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:2179"
+
+[[jobs]]
+id = "merge-frames"
+source = "merge"
+flags = ["--force"]
+class = "command"
+wave = 1
+status = "tested"
+command = "watson merge"
+owner = "claude-opus-5-6"
+tool_version = "3.0.2"
+evidence = "providers/watson/live.json:2274"
+
+[[jobs]]
+id = "edit-frame"
+source = "edit"
+flags = []
+class = "command"
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "sync-frames"
+source = "sync"
+flags = []
+class = "command"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "set-config"
+source = "config"
+flags = []
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+source = "help"
+flags = []
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "watson"
+flags = ["--version"]
+class = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"

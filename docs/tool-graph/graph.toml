@@ -2899,7 +2899,8 @@ command = "npm install -g agent-browser"
 kind = "cli"
 collections = ["browser"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "buku"
 access = "open"
 
 [tool.buku.install.macos]
@@ -4620,7 +4621,8 @@ command = "sudo pacman -S timew"
 kind = "cli"
 collections = ["tasks"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "watson"
 access = "open"
 
 [tool.watson.install.macos]

@@ -1,0 +1,859 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "watson"
+executable = "watson"
+public_name = "watson"
+version = "3.0.2"
+
+[[sources]]
+id = "watson-help"
+kind = "help"
+revision = "3.0.2"
+location = "sources/watson-help.txt"
+sha256 = "4571235f439833a2d32868d291a62c16e8eab37f3c395c70450740d207a3db22"
+items = [
+  "start-timer",
+  "stop-timer",
+  "restart-timer",
+  "cancel-timer",
+  "show-status",
+  "add-frame",
+  "list-log",
+  "report-time",
+  "aggregate-days",
+  "list-projects",
+  "list-tags",
+  "list-frames",
+  "rename-name",
+  "remove-frame",
+  "merge-frames",
+  "edit-frame",
+  "sync-frames",
+  "set-config",
+  "show-help",
+  "show-version",
+  "start-tag",
+  "start-at",
+  "start-no-gap",
+  "stop-at",
+  "restart-id",
+  "restart-at",
+  "restart-no-gap",
+  "restart-stop",
+  "add-tag",
+  "log-from",
+  "log-to",
+  "log-project",
+  "log-tag",
+  "log-current",
+  "log-csv",
+  "log-ignore-project",
+  "log-ignore-tag",
+  "log-day",
+  "log-week",
+  "log-month",
+  "log-luna",
+  "log-year",
+  "log-all",
+  "report-from",
+  "report-to",
+  "report-project",
+  "report-tag",
+  "report-current",
+  "report-csv",
+  "report-ignore-project",
+  "report-ignore-tag",
+  "report-day",
+  "report-week",
+  "report-month",
+  "report-luna",
+  "report-year",
+  "report-all",
+  "aggregate-from",
+  "aggregate-to",
+  "aggregate-project",
+  "aggregate-tag",
+  "aggregate-current",
+  "aggregate-csv",
+  "rename-tag",
+]
+
+[[sources]]
+id = "watson-experiments"
+kind = "docs"
+revision = "3.0.2"
+location = "sources/watson-experiments.txt"
+sha256 = "82cd719c8050962fd0890c255ba0bd9e92344c3b30da77d8dcec0c55728efb50"
+items = []
+
+[[jobs]]
+id = "start-timer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stop-timer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "restart-timer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cancel-timer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-frame"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-log"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report-time"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "aggregate-days"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-projects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-frames"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename-name"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-frame"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-frames"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit-frame"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "sync-frames"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "set-config"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "start-timer"
+source_id = "watson-help"
+kind = "operation"
+source = "start"
+flags = []
+target = "result"
+job = "start-timer"
+
+[[coverage]]
+id = "stop-timer"
+source_id = "watson-help"
+kind = "operation"
+source = "stop"
+flags = []
+target = "result"
+job = "stop-timer"
+
+[[coverage]]
+id = "restart-timer"
+source_id = "watson-help"
+kind = "operation"
+source = "restart"
+flags = []
+target = "result"
+job = "restart-timer"
+
+[[coverage]]
+id = "cancel-timer"
+source_id = "watson-help"
+kind = "operation"
+source = "cancel"
+flags = []
+target = "result"
+job = "cancel-timer"
+
+[[coverage]]
+id = "show-status"
+source_id = "watson-help"
+kind = "operation"
+source = "status"
+flags = []
+target = "result"
+job = "show-status"
+
+[[coverage]]
+id = "add-frame"
+source_id = "watson-help"
+kind = "operation"
+source = "add"
+flags = ["--from", "--to"]
+target = "result"
+job = "add-frame"
+
+[[coverage]]
+id = "list-log"
+source_id = "watson-help"
+kind = "operation"
+source = "log"
+flags = ["--json"]
+target = "result"
+job = "list-log"
+
+[[coverage]]
+id = "report-time"
+source_id = "watson-help"
+kind = "operation"
+source = "report"
+flags = ["--json"]
+target = "result"
+job = "report-time"
+
+[[coverage]]
+id = "aggregate-days"
+source_id = "watson-help"
+kind = "operation"
+source = "aggregate"
+flags = ["--json"]
+target = "result"
+job = "aggregate-days"
+
+[[coverage]]
+id = "list-projects"
+source_id = "watson-help"
+kind = "operation"
+source = "projects"
+flags = []
+target = "result"
+job = "list-projects"
+
+[[coverage]]
+id = "list-tags"
+source_id = "watson-help"
+kind = "operation"
+source = "tags"
+flags = []
+target = "result"
+job = "list-tags"
+
+[[coverage]]
+id = "list-frames"
+source_id = "watson-help"
+kind = "operation"
+source = "frames"
+flags = []
+target = "result"
+job = "list-frames"
+
+[[coverage]]
+id = "rename-name"
+source_id = "watson-help"
+kind = "operation"
+source = "rename"
+flags = []
+target = "result"
+job = "rename-name"
+
+[[coverage]]
+id = "remove-frame"
+source_id = "watson-help"
+kind = "operation"
+source = "remove"
+flags = ["--force"]
+target = "result"
+job = "remove-frame"
+
+[[coverage]]
+id = "merge-frames"
+source_id = "watson-help"
+kind = "operation"
+source = "merge"
+flags = ["--force"]
+target = "result"
+job = "merge-frames"
+
+[[coverage]]
+id = "edit-frame"
+source_id = "watson-help"
+kind = "operation"
+source = "edit"
+flags = []
+target = "exclusion"
+job = "edit-frame"
+
+[[coverage]]
+id = "sync-frames"
+source_id = "watson-help"
+kind = "operation"
+source = "sync"
+flags = []
+target = "exclusion"
+job = "sync-frames"
+
+[[coverage]]
+id = "set-config"
+source_id = "watson-help"
+kind = "operation"
+source = "config"
+flags = []
+target = "exclusion"
+job = "set-config"
+
+[[coverage]]
+id = "show-help"
+source_id = "watson-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "watson-help"
+kind = "operation"
+source = "watson"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "start-tag"
+source_id = "watson-help"
+kind = "example"
+source = "start"
+flags = ["+tag"]
+target = "variant"
+job = "start-timer"
+name = "tag"
+assertion = "start-tag"
+
+[[coverage]]
+id = "start-at"
+source_id = "watson-help"
+kind = "flag"
+source = "start"
+flags = ["--at"]
+target = "parameter"
+job = "start-timer"
+name = "at"
+assertion = "start-at"
+
+[[coverage]]
+id = "start-no-gap"
+source_id = "watson-help"
+kind = "flag"
+source = "start"
+flags = ["--no-gap"]
+target = "parameter"
+job = "start-timer"
+name = "no-gap"
+assertion = "start-no-gap"
+
+[[coverage]]
+id = "stop-at"
+source_id = "watson-help"
+kind = "flag"
+source = "stop"
+flags = ["--at"]
+target = "parameter"
+job = "stop-timer"
+name = "at"
+assertion = "stop-at"
+
+[[coverage]]
+id = "restart-id"
+source_id = "watson-help"
+kind = "example"
+source = "restart"
+flags = ["<id>"]
+target = "variant"
+job = "restart-timer"
+name = "id"
+assertion = "restart-id"
+
+[[coverage]]
+id = "restart-at"
+source_id = "watson-help"
+kind = "flag"
+source = "restart"
+flags = ["--at"]
+target = "parameter"
+job = "restart-timer"
+name = "at"
+assertion = "restart-at"
+
+[[coverage]]
+id = "restart-no-gap"
+source_id = "watson-help"
+kind = "flag"
+source = "restart"
+flags = ["--no-gap"]
+target = "parameter"
+job = "restart-timer"
+name = "no-gap"
+assertion = "restart-no-gap"
+
+[[coverage]]
+id = "restart-stop"
+source_id = "watson-help"
+kind = "flag"
+source = "restart"
+flags = ["--stop"]
+target = "parameter"
+job = "restart-timer"
+name = "stop"
+assertion = "restart-stop"
+
+[[coverage]]
+id = "add-tag"
+source_id = "watson-help"
+kind = "example"
+source = "add"
+flags = ["+tag"]
+target = "variant"
+job = "add-frame"
+name = "tag"
+assertion = "add-tag"
+
+[[coverage]]
+id = "log-from"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--from"]
+target = "parameter"
+job = "list-log"
+name = "from"
+assertion = "log-from"
+
+[[coverage]]
+id = "log-to"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--to"]
+target = "parameter"
+job = "list-log"
+name = "to"
+assertion = "log-to"
+
+[[coverage]]
+id = "log-project"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--project"]
+target = "parameter"
+job = "list-log"
+name = "project"
+assertion = "log-project"
+
+[[coverage]]
+id = "log-tag"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--tag"]
+target = "parameter"
+job = "list-log"
+name = "tag"
+assertion = "log-tag"
+
+[[coverage]]
+id = "log-current"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--current"]
+target = "parameter"
+job = "list-log"
+name = "current"
+assertion = "log-current"
+
+[[coverage]]
+id = "log-csv"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--csv"]
+target = "parameter"
+job = "list-log"
+name = "csv"
+assertion = "log-csv"
+
+[[coverage]]
+id = "log-ignore-project"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--ignore-project"]
+target = "parameter"
+job = "list-log"
+name = "ignore-project"
+assertion = "log-ignore-project"
+
+[[coverage]]
+id = "log-ignore-tag"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--ignore-tag"]
+target = "parameter"
+job = "list-log"
+name = "ignore-tag"
+assertion = "log-ignore-tag"
+
+[[coverage]]
+id = "log-day"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--day"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-day"
+
+[[coverage]]
+id = "log-week"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--week"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-week"
+
+[[coverage]]
+id = "log-month"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--month"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-month"
+
+[[coverage]]
+id = "log-luna"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--luna"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-luna"
+
+[[coverage]]
+id = "log-year"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--year"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-year"
+
+[[coverage]]
+id = "log-all"
+source_id = "watson-help"
+kind = "flag"
+source = "log"
+flags = ["--all"]
+target = "parameter"
+job = "list-log"
+name = "period"
+assertion = "log-all"
+
+[[coverage]]
+id = "report-from"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--from"]
+target = "parameter"
+job = "report-time"
+name = "from"
+assertion = "report-from"
+
+[[coverage]]
+id = "report-to"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--to"]
+target = "parameter"
+job = "report-time"
+name = "to"
+assertion = "report-to"
+
+[[coverage]]
+id = "report-project"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--project"]
+target = "parameter"
+job = "report-time"
+name = "project"
+assertion = "report-project"
+
+[[coverage]]
+id = "report-tag"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--tag"]
+target = "parameter"
+job = "report-time"
+name = "tag"
+assertion = "report-tag"
+
+[[coverage]]
+id = "report-current"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--current"]
+target = "parameter"
+job = "report-time"
+name = "current"
+assertion = "report-current"
+
+[[coverage]]
+id = "report-csv"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--csv"]
+target = "parameter"
+job = "report-time"
+name = "csv"
+assertion = "report-csv"
+
+[[coverage]]
+id = "report-ignore-project"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--ignore-project"]
+target = "parameter"
+job = "report-time"
+name = "ignore-project"
+assertion = "report-ignore-project"
+
+[[coverage]]
+id = "report-ignore-tag"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--ignore-tag"]
+target = "parameter"
+job = "report-time"
+name = "ignore-tag"
+assertion = "report-ignore-tag"
+
+[[coverage]]
+id = "report-day"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--day"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-day"
+
+[[coverage]]
+id = "report-week"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--week"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-week"
+
+[[coverage]]
+id = "report-month"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--month"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-month"
+
+[[coverage]]
+id = "report-luna"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--luna"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-luna"
+
+[[coverage]]
+id = "report-year"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--year"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-year"
+
+[[coverage]]
+id = "report-all"
+source_id = "watson-help"
+kind = "flag"
+source = "report"
+flags = ["--all"]
+target = "parameter"
+job = "report-time"
+name = "period"
+assertion = "report-all"
+
+[[coverage]]
+id = "aggregate-from"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--from"]
+target = "parameter"
+job = "aggregate-days"
+name = "from"
+assertion = "aggregate-from"
+
+[[coverage]]
+id = "aggregate-to"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--to"]
+target = "parameter"
+job = "aggregate-days"
+name = "to"
+assertion = "aggregate-to"
+
+[[coverage]]
+id = "aggregate-project"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--project"]
+target = "parameter"
+job = "aggregate-days"
+name = "project"
+assertion = "aggregate-project"
+
+[[coverage]]
+id = "aggregate-tag"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--tag"]
+target = "parameter"
+job = "aggregate-days"
+name = "tag"
+assertion = "aggregate-tag"
+
+[[coverage]]
+id = "aggregate-current"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--current"]
+target = "parameter"
+job = "aggregate-days"
+name = "current"
+assertion = "aggregate-current"
+
+[[coverage]]
+id = "aggregate-csv"
+source_id = "watson-help"
+kind = "flag"
+source = "aggregate"
+flags = ["--csv"]
+target = "parameter"
+job = "aggregate-days"
+name = "csv"
+assertion = "aggregate-csv"
+
+[[coverage]]
+id = "rename-tag"
+source_id = "watson-help"
+kind = "example"
+source = "rename"
+flags = ["tag"]
+target = "variant"
+job = "rename-name"
+name = "type"
+assertion = "rename-tag"
