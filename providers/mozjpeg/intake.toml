@@ -15,3 +15,11 @@ read = "Switches, bad inputs and strict truncation probes"
 [[experiments]]
 command = "cjpeg -quality 80 -outfile in.jpg in.ppm and jpegtran -copy none -optimize -progressive -outfile small.jpg in.jpg"
 result = "Both files were 422 bytes. Keep the original unless the candidate is smaller."
+
+[[experiments]]
+command = "cjpeg -strict empty and jpegtran -strict empty on a zero-byte file, cjpeg -strict zero.ppm on P6 2 2 with maxval 0"
+result = "MozJPEG 4.1.5 exits 1 with Empty input file for both empty inputs and Not a PPM/PGM file for the zero maxval."
+
+[[experiments]]
+command = "cjpeg -strict cut.png and jpegtran -strict -rotate 90 -perfect tiny.jpg using the live fixtures"
+result = "MozJPEG 4.1.5 exits 1 with Unable to read PNG file: Read Error and jpegtran: transformation is not perfect respectively."

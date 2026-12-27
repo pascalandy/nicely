@@ -1,2 +1,0 @@
-Unable to read PNG file: Read Error
-jpegtran: transformation is not perfect

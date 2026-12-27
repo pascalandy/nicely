@@ -40,8 +40,8 @@ type InvalidError struct{ Cause error }
 
 func (e *InvalidError) Error() string { return e.Cause.Error() }
 
-// Diagnostics recorded in sources/help.txt and sources/probes.txt with MozJPEG 4.1.5.
-var invalidMedia = []string{"MozJPEG can't read the image", "Not a JPEG file", "Premature end of JPEG file", "Premature end of input file", "Unable to read PNG file", "transformation is not perfect"}
+// Diagnostics recorded in sources/help.txt and intake.toml experiments with MozJPEG 4.1.5.
+var invalidMedia = []string{"Empty input file", "Not a PPM/PGM file", "MozJPEG can't read the image", "Not a JPEG file", "Premature end of JPEG file", "Premature end of input file", "Unable to read PNG file", "transformation is not perfect"}
 
 func mapStderr(path string, stderr []byte) error {
 	for _, pattern := range invalidMedia {
