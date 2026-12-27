@@ -23,6 +23,11 @@ func TestMarkdownReader(t *testing.T) {
  _=s.HasPrefix(line,"##") // want "sdk/markdown"
  _=s.HasPrefix(line,"~~~sh") // want "sdk/markdown"
  _=regexp.MustCompile("^## (.+)$") // want "sdk/markdown"
+ _=regexp.MustCompile("(?m)^## (.+)$") // want "sdk/markdown"
+ _=regexp.MustCompile("^~~~") // want "sdk/markdown"
+ _=regexp.MustCompile("^ {0,3}(#{1,6}) +") // want "sdk/markdown"
+ _=regexp.MustCompile("^\\S+$")
+ _=regexp.MustCompile("^.+$")
  _=regexp.MustCompile("^##? (.+)$") // want "sdk/markdown"
  _=s.TrimPrefix(line,"### ") // want "sdk/markdown"
  _=line!="~~~" // want "sdk/markdown"
