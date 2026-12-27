@@ -3,6 +3,8 @@ package main
 import (
 	"errors"
 	"maps"
+	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -89,10 +91,53 @@ func TestExternalReaders(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		if (name == "providers/qpdf/warnings.go" || name == "providers/qpdf/change_test.go") && p.Integration {
+			t.Errorf("%s selected integration for offline readers", name)
+		}
 		for _, dir := range want {
 			if p.Tier != "affected" || !hasTarget(p, dir) {
 				t.Errorf("%s missed %s: %+v", name, dir, p)
 			}
 		}
+	}
+}
+
+func TestAuditReaderInputs(t *testing.T) {
+	root := fixture(t)
+	logs := t.TempDir()
+	put(t, logs, "tools/cmd/read/wrong.log", "# test log\n")
+	if err := auditReaders(t.Context(), root, logs); err == nil || !strings.Contains(err.Error(), "unexpected test log") {
+		t.Fatal(err)
+	}
+	testGit(t, root, "read-tree", "--empty")
+	if err := auditReaders(t.Context(), root, logs); err == nil || !strings.Contains(err.Error(), "no tracked inputs") {
+		t.Fatal(err)
+	}
+}
+
+func TestReaderCheckoutPath(t *testing.T) {
+	root := filepath.Join(t.TempDir(), "reader's checkout")
+	for _, script := range []string{"scripts/test.sh", "scripts/test-reader.sh"} {
+		data, err := os.ReadFile("../../../" + script)
+		if err != nil {
+			t.Fatal(err)
+		}
+		put(t, root, script, string(data))
+	}
+	testGit(t, root, "init", "-q")
+	put(t, root, "go.mod", "module example.com/probe\n\ngo 1.27.0\n")
+	put(t, root, "sdk/providertest/probe_test.go", "package probe\nimport \"testing\"\nfunc TestProbe(t *testing.T){}\n")
+	put(t, root, "tools/go.mod", "module github.com/pascalandy/nicely/tools\n\ngo 1.27.0\n\ntool github.com/pascalandy/nicely/tools/cmd/check\n")
+	put(t, root, "tools/cmd/check/main.go", `package main
+import ("fmt";"os";"path/filepath")
+func main(){
+ if _,err:=os.Stat(filepath.Join(os.Args[3],"sdk/providertest/test.log"));err!=nil{panic(err)}
+ fmt.Println("probe log present")
+}`)
+	t.Setenv("NCLY_AUDIT_READERS", "1")
+	cmd := exec.CommandContext(t.Context(), "bash", "scripts/test.sh", "kit")
+	cmd.Dir = root
+	if out, err := cmd.CombinedOutput(); err != nil || !strings.Contains(string(out), "probe log present") {
+		t.Fatalf("%v: %s", err, out)
 	}
 }

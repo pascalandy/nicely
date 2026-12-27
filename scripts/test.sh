@@ -97,10 +97,11 @@ fct_main() {
 	if [[ "${NCLY_AUDIT_READERS:-}" == 1 && "${part}" =~ ^(go|race|kit|tools)$ ]]; then
 		unset NCLY_AUDIT_READERS
 		NCLY_TEST_LOGS="$(mktemp -d "${TMPDIR:-/tmp}/nicely-reads.XXXXXXXX")"
-		export NCLY_TEST_LOGS
+		export NCLY_TEST_LOGS NCLY_TEST_READER="${PWD}/scripts/test-reader.sh"
 		trap 'rm -rf "${NCLY_TEST_LOGS}"' EXIT
 		shift
-		"fct_${part}" "-exec=bash '${PWD}/scripts/test-reader.sh'" "$@"
+		# Go splits -exec on quotes. Keep the checkout path outside that argument.
+		"fct_${part}" "-exec=bash -c 'exec bash \"\$NCLY_TEST_READER\" \"\$@\"' _" "$@"
 		go -C tools tool github.com/pascalandy/nicely/tools/cmd/check audit-readers "${PWD}" "${NCLY_TEST_LOGS}"
 		return
 	fi

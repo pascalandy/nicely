@@ -261,7 +261,8 @@ func selectPlan(ctx context.Context, root string, c changes, full bool, load fun
 		}
 		merged[key] = target{Module: pkg.module, Package: pkg.name, Dir: rel, Fresh: fresh, TestsOnly: testsOnly, Race: raced[pkg.name]}
 		// Only the proven qpdf leaf graph skips the conservative integration prerequisites.
-		p.Integration = p.Integration || rel != "providers/qpdf" && rel != "providers/qpdf/cmd/ncly-qpdf"
+		offline := testsOnly && extraReaders[rel] && pkg.module == "tools"
+		p.Integration = p.Integration || !offline && rel != "providers/qpdf" && rel != "providers/qpdf/cmd/ncly-qpdf"
 	}
 	for _, pkg := range all {
 		if selected[pkg.name] {
