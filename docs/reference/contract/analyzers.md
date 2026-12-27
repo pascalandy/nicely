@@ -8,7 +8,7 @@ This part says which Go analyzers the SDK holds, and how core and a provider rep
 The package `sdk/analysis` holds the rules, and its command `nicelyvet` serves them to `go vet -vettool`.
 `nicelyvet` only reads the packages that `go vet` gives it, so `go run` of it on a package path fails.
 
-- Core's `just lint` runs them on every package of core and of its fixture providers, through the `tool` line of `go.mod`
+- Core's `just lint` runs them on every package of core, its tools, and its fixture providers, through the `tool` line of `go.mod`
 - `providerrepo check`, which `just check` of a provider repository calls, runs them after `go vet`
 
 `providerrepo check` builds `nicelyvet` into a scratch folder from the Nicely module that the repository pins.

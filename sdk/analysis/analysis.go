@@ -17,6 +17,7 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/analysis/boundary"
 	"github.com/pascalandy/nicely/sdk/analysis/callerenv"
+	"github.com/pascalandy/nicely/sdk/analysis/markdownreader"
 	"github.com/pascalandy/nicely/sdk/analysis/sharedstream"
 	goanalysis "golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/unitchecker"
@@ -26,6 +27,7 @@ import (
 var Analyzers = []*goanalysis.Analyzer{
 	boundary.Analyzer,
 	callerenv.Analyzer,
+	markdownreader.Analyzer,
 	sharedstream.Analyzer,
 }
 

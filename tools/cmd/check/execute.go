@@ -78,10 +78,9 @@ func execute(ctx context.Context, o options, p plan) error {
 		phases = []string{"test"}
 	}
 	var toolchain, vettool string
-	needsCode, needsVet := false, false
+	needsCode := false
 	for _, target := range p.Targets {
 		needsCode = needsCode || !target.TestsOnly
-		needsVet = needsVet || !target.TestsOnly && target.Module != "tools"
 	}
 	if needsCode && o.phase != "test" {
 		data, err := output(ctx, repositoryPath(o.root, "tools"), "go", "env", "GOVERSION")
@@ -89,13 +88,11 @@ func execute(ctx context.Context, o options, p plan) error {
 			return err
 		}
 		toolchain = strings.TrimSpace(string(data))
-		if needsVet {
-			data, err = output(ctx, o.root, "go", "tool", "-n", "nicelyvet")
-			if err != nil {
-				return err
-			}
-			vettool = strings.TrimSpace(string(data))
+		data, err = output(ctx, o.root, "go", "tool", "-n", "nicelyvet")
+		if err != nil {
+			return err
 		}
+		vettool = strings.TrimSpace(string(data))
 	}
 	// Only the whole check runs the race detector and the template test. The hooks run --phase code and test.
 	whole := o.phase == "all"
@@ -201,7 +198,7 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 				}
 			}
 		}
-		if len(selected) == 0 || (phase == "vet" && m.dir == "tools") {
+		if len(selected) == 0 {
 			continue
 		}
 		dir := repositoryPath(root, m.dir)

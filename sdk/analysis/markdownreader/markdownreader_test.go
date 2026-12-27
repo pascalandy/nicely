@@ -1,0 +1,38 @@
+package markdownreader
+
+import (
+	"testing"
+
+	"golang.org/x/tools/go/analysis/analysistest"
+)
+
+func TestMarkdownReader(t *testing.T) {
+	const base = "github.com/pascalandy/nicely/"
+	dir, cleanup, err := analysistest.WriteFiles(map[string]string{
+		base + "tools/cmd/newcheck/read.go": `package newcheck
+ import (s "strings"; "regexp")
+ const marker="~~"+"~"
+ func read(line string){
+ _=s.HasPrefix(line,marker) // want "sdk/markdown"
+ _,_=s.CutPrefix(line,"## ") // want "sdk/markdown"
+ _=s.TrimLeft(line,"#") // want "sdk/markdown"
+ _=regexp.MustCompile("^(#{1,6}) ") // want "sdk/markdown"
+ _=line=="` + "```" + `" // want "sdk/markdown"
+ _=s.HasPrefix(line,"#")
+ _=s.HasPrefix(line,"## Title")
+ _=s.TrimSuffix(line,"#")
+ _=regexp.MustCompile("^#[0-9]+")
+ }`,
+		base + "tools/cmd/newcheck/read_test.go": `package newcheck
+ import "strings"
+ var _=strings.HasPrefix("text","## ")`,
+		base + "providers/parser/read.go": `package parser
+ import "strings"
+ var _=strings.HasPrefix("text","## ")`,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+	analysistest.Run(t, dir, Analyzer, base+"tools/cmd/newcheck", base+"providers/parser")
+}
