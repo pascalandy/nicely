@@ -1,0 +1,455 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "todo.txt-cli"
+executable = "todo.sh"
+public_name = "todotxtcli"
+version = "2.15.0"
+
+[[programs]]
+executable = "awk"
+version = "5.4.2"
+
+[[programs]]
+executable = "basename"
+version = "9.12"
+
+[[programs]]
+executable = "bash"
+version = "5.3.20(1)-release"
+
+[[programs]]
+executable = "cat"
+version = "9.12"
+
+[[programs]]
+executable = "date"
+version = "9.12"
+
+[[programs]]
+executable = "dirname"
+version = "9.12"
+
+[[programs]]
+executable = "env"
+version = "9.12"
+
+[[programs]]
+executable = "grep"
+version = "3.12-modified"
+
+[[programs]]
+executable = "ls"
+version = "9.12"
+
+[[programs]]
+executable = "mv"
+version = "9.12"
+
+[[programs]]
+executable = "sed"
+version = "4.10"
+
+[[programs]]
+executable = "sort"
+version = "9.12"
+
+[[programs]]
+executable = "tail"
+version = "9.12"
+
+[[programs]]
+executable = "tr"
+version = "9.12"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.15.0"
+location = "sources/help.txt"
+sha256 = "b7b32f7f0cdb21a63e089a6498dea712880ff83eaab4251d32136f09da1d5690"
+items = ["add", "add-many", "add-to", "list", "list-all", "priorities", "contexts", "projects", "list-file", "files", "complete", "prioritize", "deprioritize", "append", "prepend", "replace", "delete", "remove-term", "move", "archive", "deduplicate", "report", "help", "shorthelp", "command", "listaddons", "version"]
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-many"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-to"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-all"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "priorities"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "contexts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "projects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "complete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prioritize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "deprioritize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "append"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prepend"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-term"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "deduplicate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "report"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shorthelp"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "command"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "listaddons"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "add"
+source_id = "help"
+kind = "operation"
+source = "add"
+flags = []
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "add-many"
+source_id = "help"
+kind = "operation"
+source = "addm"
+flags = []
+target = "result"
+job = "add-many"
+
+[[coverage]]
+id = "add-to"
+source_id = "help"
+kind = "operation"
+source = "addto"
+flags = []
+target = "result"
+job = "add-to"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "ls"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "list-all"
+source_id = "help"
+kind = "operation"
+source = "lsa"
+flags = []
+target = "result"
+job = "list-all"
+
+[[coverage]]
+id = "priorities"
+source_id = "help"
+kind = "operation"
+source = "lsp"
+flags = []
+target = "result"
+job = "priorities"
+
+[[coverage]]
+id = "contexts"
+source_id = "help"
+kind = "operation"
+source = "lsc"
+flags = []
+target = "result"
+job = "contexts"
+
+[[coverage]]
+id = "projects"
+source_id = "help"
+kind = "operation"
+source = "lsprj"
+flags = []
+target = "result"
+job = "projects"
+
+[[coverage]]
+id = "list-file"
+source_id = "help"
+kind = "operation"
+source = "lf SRC"
+flags = []
+target = "result"
+job = "list-file"
+
+[[coverage]]
+id = "files"
+source_id = "help"
+kind = "operation"
+source = "lf"
+flags = []
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "complete"
+source_id = "help"
+kind = "operation"
+source = "do"
+flags = []
+target = "result"
+job = "complete"
+
+[[coverage]]
+id = "prioritize"
+source_id = "help"
+kind = "operation"
+source = "pri"
+flags = []
+target = "result"
+job = "prioritize"
+
+[[coverage]]
+id = "deprioritize"
+source_id = "help"
+kind = "operation"
+source = "depri"
+flags = []
+target = "result"
+job = "deprioritize"
+
+[[coverage]]
+id = "append"
+source_id = "help"
+kind = "operation"
+source = "append"
+flags = []
+target = "result"
+job = "append"
+
+[[coverage]]
+id = "prepend"
+source_id = "help"
+kind = "operation"
+source = "prepend"
+flags = []
+target = "result"
+job = "prepend"
+
+[[coverage]]
+id = "replace"
+source_id = "help"
+kind = "operation"
+source = "replace"
+flags = []
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "del"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "remove-term"
+source_id = "help"
+kind = "operation"
+source = "del NR TERM"
+flags = []
+target = "result"
+job = "remove-term"
+
+[[coverage]]
+id = "move"
+source_id = "help"
+kind = "operation"
+source = "move"
+flags = []
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "archive"
+source_id = "help"
+kind = "operation"
+source = "archive"
+flags = []
+target = "result"
+job = "archive"
+
+[[coverage]]
+id = "deduplicate"
+source_id = "help"
+kind = "operation"
+source = "deduplicate"
+flags = []
+target = "result"
+job = "deduplicate"
+
+[[coverage]]
+id = "report"
+source_id = "help"
+kind = "operation"
+source = "report"
+flags = []
+target = "result"
+job = "report"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "shorthelp"
+source_id = "help"
+kind = "operation"
+source = "shorthelp"
+flags = []
+target = "exclusion"
+job = "shorthelp"
+
+[[coverage]]
+id = "command"
+source_id = "help"
+kind = "operation"
+source = "command"
+flags = []
+target = "exclusion"
+job = "command"
+
+[[coverage]]
+id = "listaddons"
+source_id = "help"
+kind = "operation"
+source = "listaddons"
+flags = []
+target = "exclusion"
+job = "listaddons"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "todo.sh"
+flags = ["-V"]
+target = "exclusion"
+job = "version"

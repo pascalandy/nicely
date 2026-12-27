@@ -1,0 +1,701 @@
+format_version = 1
+contract_version = 1
+domain = "todotxtcli"
+
+[programs."todo.sh"]
+version = "2.15.0"
+probe = ["-V"]
+install = { brew = ["brew", "install", "todo-txt"] }
+
+[programs.awk]
+version = "5.4.2"
+install = { pacman = ["sudo", "pacman", "-S", "gawk"], brew = ["brew", "install", "gawk"] }
+
+[programs.basename]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.bash]
+version = "5.3.20"
+install = { pacman = ["sudo", "pacman", "-S", "bash"], brew = ["brew", "install", "bash"] }
+
+[programs.cat]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.date]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.dirname]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.env]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.grep]
+version = "3.12"
+install = { pacman = ["sudo", "pacman", "-S", "grep"], brew = ["brew", "install", "grep"] }
+
+[programs.ls]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.mv]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.sed]
+version = "4.10"
+install = { pacman = ["sudo", "pacman", "-S", "sed"], brew = ["brew", "install", "gnu-sed"] }
+
+[programs.sort]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.tail]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[programs.tr]
+version = "9.12"
+install = { pacman = ["sudo", "pacman", "-S", "coreutils"], brew = ["brew", "install", "coreutils"] }
+
+[[errors]]
+code = "TODOTXTCLI_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "todotxtcli"
+summary = "todotxtcli.summary"
+examples = ["ncly todotxtcli list tasks"]
+
+[[commands]]
+path = "todotxtcli add"
+summary = "todotxtcli.cmd.add"
+examples = ["ncly todotxtcli add tasks new Tea --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli add-many"
+summary = "todotxtcli.cmd.add-many"
+examples = ["ncly todotxtcli add-many tasks new Tea Milk --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli add-to"
+summary = "todotxtcli.cmd.add-to"
+examples = ["ncly todotxtcli add-to tasks new inbox.txt Tea --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "file", required = true, summary = "todotxtcli.file" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli list"
+summary = "todotxtcli.cmd.list"
+examples = ["ncly todotxtcli list tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli list-all"
+summary = "todotxtcli.cmd.list-all"
+examples = ["ncly todotxtcli list-all tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli priorities"
+summary = "todotxtcli.cmd.priorities"
+examples = ["ncly todotxtcli priorities tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli contexts"
+summary = "todotxtcli.cmd.contexts"
+examples = ["ncly todotxtcli contexts tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli projects"
+summary = "todotxtcli.cmd.projects"
+examples = ["ncly todotxtcli projects tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli list-file"
+summary = "todotxtcli.cmd.list-file"
+examples = ["ncly todotxtcli list-file tasks inbox.txt"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "file", required = true, summary = "todotxtcli.file" },
+]
+flags = [{ name = "term", value = "word", summary = "todotxtcli.term" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli files"
+summary = "todotxtcli.cmd.files"
+examples = ["ncly todotxtcli files tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli complete"
+summary = "todotxtcli.cmd.complete"
+examples = ["ncly todotxtcli complete tasks new 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli prioritize"
+summary = "todotxtcli.cmd.prioritize"
+examples = ["ncly todotxtcli prioritize tasks new 1 B --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "priority", required = true, summary = "todotxtcli.priority" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli deprioritize"
+summary = "todotxtcli.cmd.deprioritize"
+examples = ["ncly todotxtcli deprioritize tasks new 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli append"
+summary = "todotxtcli.cmd.append"
+examples = ["ncly todotxtcli append tasks new 1 today --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli prepend"
+summary = "todotxtcli.cmd.prepend"
+examples = ["ncly todotxtcli prepend tasks new 1 Now --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli replace"
+summary = "todotxtcli.cmd.replace"
+examples = ["ncly todotxtcli replace tasks new 1 Rest --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "text", required = true, summary = "todotxtcli.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli delete"
+summary = "todotxtcli.cmd.delete"
+examples = ["ncly todotxtcli delete tasks new 1 --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+]
+flags = [{ name = "force", summary = "todotxtcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli remove-term"
+summary = "todotxtcli.cmd.remove-term"
+examples = ["ncly todotxtcli remove-term tasks new 1 tea --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "term", required = true, summary = "todotxtcli.term" },
+]
+flags = [{ name = "force", summary = "todotxtcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli move"
+summary = "todotxtcli.cmd.move"
+examples = ["ncly todotxtcli move tasks new 1 inbox.txt --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+  { name = "line", required = true, summary = "todotxtcli.line" },
+  { name = "file", required = true, summary = "todotxtcli.file" },
+]
+flags = [{ name = "force", summary = "todotxtcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli archive"
+summary = "todotxtcli.cmd.archive"
+examples = ["ncly todotxtcli archive tasks new --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli deduplicate"
+summary = "todotxtcli.cmd.deduplicate"
+examples = ["ncly todotxtcli deduplicate tasks new --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todotxtcli report"
+summary = "todotxtcli.cmd.report"
+examples = ["ncly todotxtcli report tasks new --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo.sh", "awk", "basename", "bash", "cat", "date", "dirname", "env", "grep", "ls", "mv", "sed", "sort", "tail", "tr"] }
+args = [
+  { name = "input", required = true, summary = "todotxtcli.input" },
+  { name = "output", required = true, summary = "todotxtcli.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

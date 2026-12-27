@@ -1,0 +1,1170 @@
+{
+  "Fixtures": {
+    "tasks/todo.txt": "KEEpIEJ1eSB0ZWEgK2hvbWUgQHNob3AKUmVwZWF0ClJlcGVhdAp4IDIwMjUtMDEtMDEgUGFpZAo=",
+    "tasks/done.txt": "eCAyMDI1LTAxLTAxIE9sZAo=",
+    "tasks/inbox.txt": "T3RoZXIK",
+    "tasks/report.txt": ""
+  },
+  "Cases": [
+    {
+      "ID": "tasks",
+      "Assertions": [
+        {
+          "Job": "add",
+          "ID": "add",
+          "Args": [
+            "add",
+            "tasks",
+            "new",
+            "Tea",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "2841292042757920746561202b686f6d65204073686f700a526570656174"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 5,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-plan",
+          "Args": [
+            "add",
+            "tasks",
+            "new",
+            "Tea",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-occupied",
+          "Args": [
+            "add",
+            "tasks",
+            "tasks",
+            "Tea",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "add-many",
+          "ID": "add-many",
+          "Args": [
+            "add-many",
+            "tasks",
+            "new",
+            "Tea\nMilk",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "28412920427579"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 6,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "add-many",
+          "ID": "add-many-plan",
+          "Args": [
+            "add-many",
+            "tasks",
+            "new",
+            "Tea\nMilk",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-many",
+          "ID": "add-many-occupied",
+          "Args": [
+            "add-many",
+            "tasks",
+            "tasks",
+            "Tea\nMilk",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "add-to",
+          "ID": "add-to",
+          "Args": [
+            "add-to",
+            "tasks",
+            "new",
+            "inbox.txt",
+            "Tea",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true,
+                "Prefix": "4f746865720a546561"
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "add-to",
+          "ID": "add-to-plan",
+          "Args": [
+            "add-to",
+            "tasks",
+            "new",
+            "inbox.txt",
+            "Tea",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-to",
+          "ID": "add-to-occupied",
+          "Args": [
+            "add-to",
+            "tasks",
+            "tasks",
+            "inbox.txt",
+            "Tea",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4
+            }
+          }
+        },
+        {
+          "Job": "list-all",
+          "ID": "list-all",
+          "Args": [
+            "list-all",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 5
+            }
+          }
+        },
+        {
+          "Job": "priorities",
+          "ID": "priorities",
+          "Args": [
+            "priorities",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "contexts",
+          "ID": "contexts",
+          "Args": [
+            "contexts",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "projects",
+          "ID": "projects",
+          "Args": [
+            "projects",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-file",
+          "ID": "list-file",
+          "Args": [
+            "list-file",
+            "tasks",
+            "inbox.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "files",
+          "ID": "files",
+          "Args": [
+            "files",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 4
+            }
+          }
+        },
+        {
+          "Job": "complete",
+          "ID": "complete",
+          "Args": [
+            "complete",
+            "tasks",
+            "new",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "7820"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "complete",
+          "ID": "complete-plan",
+          "Args": [
+            "complete",
+            "tasks",
+            "new",
+            "1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "complete",
+          "ID": "complete-occupied",
+          "Args": [
+            "complete",
+            "tasks",
+            "tasks",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "prioritize",
+          "ID": "prioritize",
+          "Args": [
+            "prioritize",
+            "tasks",
+            "new",
+            "1",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "28422920427579"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "prioritize",
+          "ID": "prioritize-plan",
+          "Args": [
+            "prioritize",
+            "tasks",
+            "new",
+            "1",
+            "B",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "prioritize",
+          "ID": "prioritize-occupied",
+          "Args": [
+            "prioritize",
+            "tasks",
+            "tasks",
+            "1",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "deprioritize",
+          "ID": "deprioritize",
+          "Args": [
+            "deprioritize",
+            "tasks",
+            "new",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "427579"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "deprioritize",
+          "ID": "deprioritize-plan",
+          "Args": [
+            "deprioritize",
+            "tasks",
+            "new",
+            "1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "deprioritize",
+          "ID": "deprioritize-occupied",
+          "Args": [
+            "deprioritize",
+            "tasks",
+            "tasks",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "append",
+          "ID": "append",
+          "Args": [
+            "append",
+            "tasks",
+            "new",
+            "1",
+            "today",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "2841292042757920746561202b686f6d65204073686f7020746f646179"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "append",
+          "ID": "append-plan",
+          "Args": [
+            "append",
+            "tasks",
+            "new",
+            "1",
+            "today",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "append",
+          "ID": "append-occupied",
+          "Args": [
+            "append",
+            "tasks",
+            "tasks",
+            "1",
+            "today",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "prepend",
+          "ID": "prepend",
+          "Args": [
+            "prepend",
+            "tasks",
+            "new",
+            "1",
+            "Now",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "284129204e6f77"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "prepend",
+          "ID": "prepend-plan",
+          "Args": [
+            "prepend",
+            "tasks",
+            "new",
+            "1",
+            "Now",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "prepend",
+          "ID": "prepend-occupied",
+          "Args": [
+            "prepend",
+            "tasks",
+            "tasks",
+            "1",
+            "Now",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace",
+          "Args": [
+            "replace",
+            "tasks",
+            "new",
+            "1",
+            "Rest",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "2841292052657374"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-plan",
+          "Args": [
+            "replace",
+            "tasks",
+            "new",
+            "1",
+            "Rest",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "replace",
+          "ID": "replace-occupied",
+          "Args": [
+            "replace",
+            "tasks",
+            "tasks",
+            "1",
+            "Rest",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete",
+          "Args": [
+            "delete",
+            "tasks",
+            "new",
+            "1",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "0a526570656174"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 3,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-plan",
+          "Args": [
+            "delete",
+            "tasks",
+            "new",
+            "1",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-occupied",
+          "Args": [
+            "delete",
+            "tasks",
+            "tasks",
+            "1",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "remove-term",
+          "ID": "remove-term",
+          "Args": [
+            "remove-term",
+            "tasks",
+            "new",
+            "1",
+            "tea",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "28412920427579202b686f6d65"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 4,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "remove-term",
+          "ID": "remove-term-plan",
+          "Args": [
+            "remove-term",
+            "tasks",
+            "new",
+            "1",
+            "tea",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-term",
+          "ID": "remove-term-occupied",
+          "Args": [
+            "remove-term",
+            "tasks",
+            "tasks",
+            "1",
+            "tea",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move",
+          "Args": [
+            "move",
+            "tasks",
+            "new",
+            "1",
+            "inbox.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true,
+                "Prefix": "4f746865720a28412920427579"
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 3,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-plan",
+          "Args": [
+            "move",
+            "tasks",
+            "new",
+            "1",
+            "inbox.txt",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-occupied",
+          "Args": [
+            "move",
+            "tasks",
+            "tasks",
+            "1",
+            "inbox.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "archive",
+          "ID": "archive",
+          "Args": [
+            "archive",
+            "tasks",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true
+              },
+              "new/done.txt": {
+                "Exists": true,
+                "Prefix": "7820323032352d30312d3031204f6c640a782032303235"
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 3,
+              "done": 2
+            }
+          }
+        },
+        {
+          "Job": "archive",
+          "ID": "archive-plan",
+          "Args": [
+            "archive",
+            "tasks",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "archive",
+          "ID": "archive-occupied",
+          "Args": [
+            "archive",
+            "tasks",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "deduplicate",
+          "ID": "deduplicate",
+          "Args": [
+            "deduplicate",
+            "tasks",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true,
+                "Prefix": "2841292042757920746561202b686f6d65204073686f700a5265706561740a0a"
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 3,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "deduplicate",
+          "ID": "deduplicate-plan",
+          "Args": [
+            "deduplicate",
+            "tasks",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "deduplicate",
+          "ID": "deduplicate-occupied",
+          "Args": [
+            "deduplicate",
+            "tasks",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        },
+        {
+          "Job": "report",
+          "ID": "report",
+          "Args": [
+            "report",
+            "tasks",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": true
+              },
+              "new/todo.txt": {
+                "Exists": true
+              },
+              "new/done.txt": {
+                "Exists": true
+              },
+              "new/inbox.txt": {
+                "Exists": true
+              },
+              "new/report.txt": {
+                "Exists": true,
+                "Prefix": "32"
+              }
+            },
+            "Fields": {
+              "count": 3,
+              "done": 2
+            }
+          }
+        },
+        {
+          "Job": "report",
+          "ID": "report-plan",
+          "Args": [
+            "report",
+            "tasks",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "report",
+          "ID": "report-occupied",
+          "Args": [
+            "report",
+            "tasks",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOTXTCLI_OCCUPIED"
+          }
+        }
+      ]
+    }
+  ]
+}
