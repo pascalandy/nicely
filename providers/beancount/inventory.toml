@@ -1,0 +1,345 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "beancount"
+public_name = "beancount"
+executable = "bean-check"
+version = "3.2.3"
+
+[[programs]]
+executable = "bean-format"
+version = "3.2.3"
+
+[[programs]]
+executable = "bean-example"
+version = "3.2.3"
+
+[[programs]]
+executable = "bean-doctor"
+version = "3.2.3"
+
+[[sources]]
+id = "help"
+kind = "help"
+location = "sources/help.txt"
+revision = "3.2.3"
+sha256 = "bee087dded3827f15a19f4f418da724176dab23a86f259b87e8eea8a515613f8"
+items = ["check", "format", "example", "context", "linked", "region", "missing-open", "directories", "in-place", "treeify", "lex", "parse", "roundtrip", "list-options", "print-options", "display-context", "help", "version", "seed", "date-begin", "date-end", "format-output", "example-output"]
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "example"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "context"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "linked"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "region"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "missing-open"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "directories"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "in-place"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "treeify"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "lex"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "parse"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "roundtrip"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-options"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "print-options"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "display-context"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "bean-check"
+flags = ["--no-cache", "--json"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "format"
+source_id = "help"
+kind = "operation"
+source = "bean-format"
+flags = []
+target = "result"
+job = "format"
+
+[[coverage]]
+id = "example"
+source_id = "help"
+kind = "operation"
+source = "bean-example"
+flags = []
+target = "result"
+job = "example"
+
+[[coverage]]
+id = "context"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor context"
+flags = []
+target = "result"
+job = "context"
+
+[[coverage]]
+id = "linked"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor linked"
+flags = []
+target = "result"
+job = "linked"
+
+[[coverage]]
+id = "region"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor region"
+flags = []
+target = "result"
+job = "region"
+
+[[coverage]]
+id = "missing-open"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor missing-open"
+flags = []
+target = "result"
+job = "missing-open"
+
+[[coverage]]
+id = "directories"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor directories"
+flags = []
+target = "result"
+job = "directories"
+
+[[coverage]]
+id = "in-place"
+source_id = "help"
+kind = "operation"
+source = "bean-format"
+flags = ["--in-place"]
+target = "exclusion"
+job = "in-place"
+
+[[coverage]]
+id = "treeify"
+source_id = "help"
+kind = "operation"
+source = "treeify"
+flags = []
+target = "exclusion"
+job = "treeify"
+
+[[coverage]]
+id = "lex"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor lex"
+flags = []
+target = "exclusion"
+job = "lex"
+
+[[coverage]]
+id = "parse"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor parse"
+flags = []
+target = "exclusion"
+job = "parse"
+
+[[coverage]]
+id = "roundtrip"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor roundtrip"
+flags = []
+target = "exclusion"
+job = "roundtrip"
+
+[[coverage]]
+id = "list-options"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor list-options"
+flags = []
+target = "exclusion"
+job = "list-options"
+
+[[coverage]]
+id = "print-options"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor print-options"
+flags = []
+target = "exclusion"
+job = "print-options"
+
+[[coverage]]
+id = "display-context"
+source_id = "help"
+kind = "operation"
+source = "bean-doctor display-context"
+flags = []
+target = "exclusion"
+job = "display-context"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "bean-check"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "bean-check"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "seed"
+source_id = "help"
+kind = "flag"
+source = "bean-example"
+flags = ["--seed"]
+target = "parameter"
+job = "example"
+name = "seed"
+assertion = "seed"
+
+[[coverage]]
+id = "date-begin"
+source_id = "help"
+kind = "flag"
+source = "bean-example"
+flags = ["--date-begin"]
+target = "parameter"
+job = "example"
+name = "date-begin"
+assertion = "date-begin"
+
+[[coverage]]
+id = "date-end"
+source_id = "help"
+kind = "flag"
+source = "bean-example"
+flags = ["--date-end"]
+target = "parameter"
+job = "example"
+name = "date-end"
+assertion = "date-end"
+
+[[coverage]]
+id = "format-output"
+source_id = "help"
+kind = "flag"
+source = "bean-format"
+flags = ["--output"]
+target = "parameter"
+job = "format"
+name = "format-output"
+assertion = "format-output"
+
+[[coverage]]
+id = "example-output"
+source_id = "help"
+kind = "flag"
+source = "bean-example"
+flags = ["--output"]
+target = "parameter"
+job = "example"
+name = "example-output"
+assertion = "example-output"

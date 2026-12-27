@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `beancount` | external | `bean-check`, `bean-doctor`, `bean-example`, `bean-format` | none | none | Check and format ledgers, generate examples and inspect transactions and missing account openings | Distilled; verified with `just distill verify` |
 | `duckdb` | external | `duckdb` | none | none | Query data files and DuckDB databases, and change, load, dump, and export them | Distilled; verified with `just distill verify` |
 | `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |
 | `miller` | external | `mlr` | none | none | Convert, filter, sort, join, reshape, and summarize CSV, TSV, JSON, and other record files with Miller | Distilled; verified with `just distill verify` |

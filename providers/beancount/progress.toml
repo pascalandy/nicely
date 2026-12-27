@@ -1,0 +1,151 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "cea42104e7aa8eb4baef808b70f2817d72017264407db737997c159165d344ec"
+
+[[jobs]]
+id = "check"
+source = "bean-check"
+flags = ["--no-cache", "--json"]
+class = "command"
+wave = 1
+command = "beancount check"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "format"
+source = "bean-format"
+flags = []
+class = "command"
+wave = 1
+command = "beancount format"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "example"
+source = "bean-example"
+flags = []
+class = "command"
+wave = 1
+command = "beancount example"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "context"
+source = "bean-doctor context"
+flags = []
+class = "command"
+wave = 1
+command = "beancount context"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "linked"
+source = "bean-doctor linked"
+flags = []
+class = "command"
+wave = 1
+command = "beancount linked"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "region"
+source = "bean-doctor region"
+flags = []
+class = "command"
+wave = 1
+command = "beancount region"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "missing-open"
+source = "bean-doctor missing-open"
+flags = []
+class = "command"
+wave = 1
+command = "beancount missing-open"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "directories"
+source = "bean-doctor directories"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "in-place"
+source = "bean-format"
+flags = ["--in-place"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "treeify"
+source = "treeify"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "lex"
+source = "bean-doctor lex"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "parse"
+source = "bean-doctor parse"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "roundtrip"
+source = "bean-doctor roundtrip"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-options"
+source = "bean-doctor list-options"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "print-options"
+source = "bean-doctor print-options"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "display-context"
+source = "bean-doctor display-context"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "bean-check"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "bean-check"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,415 @@
+{
+  "Fixtures": {
+    "good.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
+    "bad.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNiBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
+    "missing.bean": "MjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg=="
+  },
+  "Cases": [
+    {
+      "ID": "ledger",
+      "Assertions": [
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "good.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "unbalanced",
+          "Args": [
+            "check",
+            "bad.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": false,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format",
+          "Args": [
+            "format",
+            "good.bean",
+            "new.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 147
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": true,
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+              }
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-output",
+          "Args": [
+            "format",
+            "good.bean",
+            "copy.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "copy.bean": {
+                "Exists": true,
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+              }
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-dry",
+          "Args": [
+            "format",
+            "good.bean",
+            "new.bean",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-occupied",
+          "Args": [
+            "format",
+            "good.bean",
+            "bad.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-force",
+          "Args": [
+            "format",
+            "good.bean",
+            "bad.bean",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "new.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "seed": 42
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example-output",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "copy.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "copy.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example-dry",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "new.bean",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example-occupied",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "bad.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example-force",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "bad.bean",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "seed",
+          "Args": [
+            "example",
+            "1",
+            "2020-01-01",
+            "2020-12-31",
+            "new.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "seed": 1,
+              "bytes_written": 119959
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "date-begin",
+          "Args": [
+            "example",
+            "42",
+            "2020-02-01",
+            "2020-12-31",
+            "new.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "seed": 42,
+              "bytes_written": 108659
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "date-end",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2021-01-31",
+            "new.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "seed": 42,
+              "bytes_written": 126513
+            },
+            "Files": {
+              "new.bean": {
+                "Exists": true,
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+              }
+            }
+          }
+        },
+        {
+          "Job": "context",
+          "ID": "context",
+          "Args": [
+            "context",
+            "good.bean",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 37
+            }
+          }
+        },
+        {
+          "Job": "linked",
+          "ID": "linked",
+          "Args": [
+            "linked",
+            "good.bean",
+            "^meal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 13
+            }
+          }
+        },
+        {
+          "Job": "linked",
+          "ID": "linked-tag",
+          "Args": [
+            "linked",
+            "good.bean",
+            "#food",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 13
+            }
+          }
+        },
+        {
+          "Job": "linked",
+          "ID": "linked-line",
+          "Args": [
+            "linked",
+            "good.bean",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 13
+            }
+          }
+        },
+        {
+          "Job": "region",
+          "ID": "region",
+          "Args": [
+            "region",
+            "good.bean",
+            "3:5",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 13
+            }
+          }
+        },
+        {
+          "Job": "missing-open",
+          "ID": "missing-open",
+          "Args": [
+            "missing-open",
+            "missing.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

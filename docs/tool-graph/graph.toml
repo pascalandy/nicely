@@ -4883,7 +4883,8 @@ kind = "cli"
 executable = "bean-check"
 collections = ["money"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "beancount"
 access = "open"
 
 [tool.beancount.install.macos]

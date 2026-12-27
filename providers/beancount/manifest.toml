@@ -1,0 +1,203 @@
+format_version = 1
+contract_version = 1
+domain = "beancount"
+
+[programs.bean-check]
+version = "3.2.3"
+install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "install", "beancount"] }
+
+[programs.bean-doctor]
+version = "3.2.3"
+install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "install", "beancount"] }
+
+[programs.bean-format]
+version = "3.2.3"
+install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "install", "beancount"] }
+
+[programs.bean-example]
+version = "3.2.3"
+install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "install", "beancount"] }
+
+[[commands]]
+path = "beancount"
+summary = "beancount.summary"
+examples = ["ncly beancount check good.bean"]
+
+[[commands]]
+path = "beancount check"
+summary = "beancount.check"
+examples = ["ncly beancount check good.bean"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-check"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "valid", "count", "diagnostics"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+valid = { type = "boolean" }
+count = { type = "integer" }
+diagnostics = { type = "array", items = { type = "object", required = ["message", "filename", "lineno"], properties = { message = { type = "string" }, filename = { type = "string" }, lineno = { type = "integer" } } } }
+
+[[commands]]
+path = "beancount format"
+summary = "beancount.format"
+examples = ["ncly beancount format good.bean new.bean --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["bean-format"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+  { name = "output", required = true, summary = "beancount.output" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "beancount.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "beancount example"
+summary = "beancount.example"
+examples = ["ncly beancount example 42 2020-01-01 2020-12-31 new.bean --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["bean-example"] }
+args = [
+  { name = "seed", required = true, summary = "beancount.seed" },
+  { name = "begin", required = true, summary = "beancount.begin" },
+  { name = "end", required = true, summary = "beancount.end" },
+  { name = "output", required = true, summary = "beancount.output" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "beancount.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "seed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+seed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "beancount context"
+summary = "beancount.context"
+examples = ["ncly beancount context good.bean 3"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-doctor"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+  { name = "line", required = true, summary = "beancount.line" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "report", "lines"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+report = { type = "string" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "beancount linked"
+summary = "beancount.linked"
+examples = ["ncly beancount linked good.bean ^meal"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-doctor"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+  { name = "selector", required = true, summary = "beancount.selector" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "report", "lines"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+report = { type = "string" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "beancount region"
+summary = "beancount.region"
+examples = ["ncly beancount region good.bean 3:5"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-doctor"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+  { name = "range", required = true, summary = "beancount.range" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "report", "lines"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+report = { type = "string" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "beancount missing-open"
+summary = "beancount.missing-open"
+examples = ["ncly beancount missing-open good.bean"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-doctor"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "report", "lines"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+report = { type = "string" }
+lines = { type = "integer" }

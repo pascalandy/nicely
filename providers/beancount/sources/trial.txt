@@ -1,0 +1,88 @@
+bean-check --no-cache --json good.bean
+{"errors": []}
+0
+bean-check --no-cache --json bad.bean
+{"errors": [{"message": "Transaction does not balance: (-1 USD)", "filename": "EXAMPLE/bad.bean", "lineno": 3}]}
+1
+bean-doctor context good.bean 3
+** Transaction Id --------------------------------
+
+Hash:0af16f9f36d86a102c408a53907bfc3e
+Location: EXAMPLE/good.bean:3
+
+
+** Balances before transaction --------------------------------
+
+  Assets:Cash
+
+  Expenses:Food
+
+
+** Unbooked Transaction --------------------------------
+
+2024-01-02 * "Lunch" #food ^meal
+  Assets:Cash    -5 USD
+  Expenses:Food   5 USD
+
+
+** Transaction --------------------------------
+
+2024-01-02 * "Lunch" #food ^meal
+  Assets:Cash    -5 USD
+  Expenses:Food   5 USD
+
+
+** Residual and Tolerances --------------------------------
+
+
+
+** Balances after transaction --------------------------------
+
+* Assets:Cash                                               -5 USD
+
+* Expenses:Food                                              5 USD
+
+0
+bean-doctor linked good.bean ^meal
+EXAMPLE/good.bean:3:
+
+   2024-01-02 * "Lunch" #food ^meal
+     Assets:Cash    -5 USD
+     Expenses:Food   5 USD
+
+
+|-- Assets
+|   `-- Cash         -5 USD
+`-- Expenses
+    `-- Food          5 USD
+
+Net Income: (-5 USD)
+0
+bean-doctor region good.bean 3:5
+EXAMPLE/good.bean:3:
+
+   2024-01-02 * "Lunch" #food ^meal
+     Assets:Cash    -5 USD
+     Expenses:Food   5 USD
+
+
+|-- Assets
+|   `-- Cash         -5 USD
+`-- Expenses
+    `-- Food          5 USD
+
+Net Income: (-5 USD)
+0
+bean-doctor missing-open missing.bean
+2024-01-02 open Assets:Cash
+2024-01-02 open Expenses:Food
+0
+bean-format good.bean
+2024-01-01 open Assets:Cash USD
+2024-01-01 open Expenses:Food USD
+2024-01-02 * "Lunch" ^meal #food
+  Assets:Cash    -5 USD
+  Expenses:Food   5 USD
+0
+bean-example --seed 42 --date-begin 2020-01-01 --date-end 2020-12-31 --output example.bean
+0

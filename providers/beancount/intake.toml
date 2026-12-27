@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "Beancount ships bean-check, bean-format, bean-example and bean-doctor. Use trusted ledgers only as they can load plugins and includes. Limit the interface to one ledger, no caching for check, default alignment and explicit seed and dates. Omit tuning, automatic plugins, conversion and verbosity."
+source = "sources/help.txt"
+revision = "3.2.3"
+read = "Program and doctor command help"
+
+[[facts]]
+kind = "sourced"
+statement = "Check returns JSON diagnostics on exit 1 and an empty list on success. Doctor reports have no machine format. Validate their structure and preserve the text. Format aligns postings without parsing them."
+source = "sources/trial.txt"
+revision = "3.2.3"
+read = "Fictional ledgers with balanced, unbalanced and unopened accounts"
+
+[[experiments]]
+command = "bean-check --no-cache --json bad.bean"
+result = "Exit 1 with one diagnostic at line 3"

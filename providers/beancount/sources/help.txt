@@ -1,0 +1,153 @@
+Usage: bean-check [OPTIONS] FILENAME
+
+  Parse, check and realize a beancount ledger.
+
+  This also measures the time it takes to run all these steps.
+
+Options:
+  -v, --verbose          Print timings.
+  -C, --no-cache         Disable the cache.
+  --cache-filename PATH  Override the cache filename.
+  -a, --auto             Implicitly enable auto-plugins.
+  --json                 Output errors as JSON.
+  --version              Show the version and exit.
+  --help                 Show this message and exit.
+Usage: bean-doctor [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  context          Describe transaction context.
+  directories      Validate a directory hierarchy against the ledger's...
+  display-context  Print the precision inferred from the parsed numbers...
+  lex              Dump the lexer output for a Beancount syntax file.
+  linked           List related transactions.
+  list-options     List available options.
+  missing-open     Print Open directives missing in FILENAME.
+  parse            Parse a ledger in debug mode.
+  print-options    List options parsed from a ledger.
+  region           Print out a list of transactions within REGION and...
+  roundtrip        Round-trip test on arbitrary ledger.
+Usage: bean-format [OPTIONS] [FILENAMES]...
+
+  Automatically format a Beancount ledger.
+
+  This reformats a beancount or ledger input file so that the amounts in the
+  postings are all aligned to the same column.
+
+  If the alignment is not specified with the --currency-column option, it is
+  determined automatically from the maximum length of the account names and of
+  the numerical part of the transaction amounts in the input file. The
+  automatically determined widths can be overridden with the --prefix-width
+  and --num-width options respectively.
+
+  Note: this tool does not parse the Beancount ledger. It simply uses regular
+  expressions and text manipulations to do its work.
+
+Options:
+  -o, --output FILENAME          Output file.
+  -w, --prefix-width INTEGER     Force fixed prefix width.
+  -W, --num-width INTEGER        Force fixed numbers width.
+  -c, --currency-column INTEGER  Align currencies to this column.
+  -i, --in-place                 Edit files in place.
+  --version                      Show the version and exit.
+  --help                         Show this message and exit.
+Usage: bean-example [OPTIONS]
+
+  Generate a decently-sized example history, based on some rules.
+
+  This script is used to generate some meaningful input to Beancount, input
+  that looks as realistic as possible for a moderately complex mock
+  individual. This can also be used as an input generator for a stress test
+  for performance evaluation.
+
+Options:
+  --date-begin DATE      Beginning date.
+  --date-end DATE        End date.
+  --date-birth DATE      Fictional date of birth.
+  -s, --seed INTEGER     Random seed.
+  --no-reformat          Do not reformat the output.
+  -o, --output FILENAME  Output filename.
+  -v, --verbose BOOLEAN  Produce logging output.
+  --version              Show the version and exit.
+  --help                 Show this message and exit.
+usage: treeify [-h] [-o OUTPUT] [-r PATTERN] [-d DELIMITER] [-s SPLIT] [-F]
+               [-A] [--filler FILLER]
+               [input]
+
+Identify a column of text that contains hierarchical id and treeify that
+column. This script will inspect a text file and attempt to find a vertically
+left-aligned column of text that contains identifiers with multiple
+components, such as "Assets:US:Bank:Checking", and replace those by a tree-
+like structure rendered in ASCII, inserting new empty lines where necessary to
+create the tree. Note: If your paths have spaces in them, this will not work.
+Space is used as a delimiter to detect the end of a column. You can customize
+the delimiter with an option.
+
+positional arguments:
+  input                 Name of the file to process (default: stdin)
+
+options:
+  -h, --help            show this help message and exit
+  -o, --output OUTPUT   Name of the file to write (default: stdout)
+  -r, --pattern PATTERN
+                        Pattern for repeatable components (default: "(Assets|L
+                        iabilities|Equity|Income|Expenses)(:[A-Z0-9][A-Za-z0-
+                        9-_']*)*")
+  -d, --delimiter DELIMITER
+                        Delimiter pattern to detect the end of a column text.
+                        If your pattens contain strings, you may want to set
+                        this to a longer string, like ' {2,}' (default: "[
+                        ]+")
+  -s, --split SPLIT     Pattern splitting into components (default: ":")
+  -F, --filenames       Use pattern and split suitable for filenames
+  -A, --loose-accounts  Use pattern and split suitable for loose account names
+  --filler FILLER       Filler string for new lines inserted for formatting
+Usage: bean-doctor context [OPTIONS] FILENAME LOCATION
+
+  Describe transaction context.
+
+  The transaction is looked up in ledger FILENAME at LOCATION. The LOCATION
+  argument is either a line number or a filename:lineno tuple to indicate a
+  location in a ledger included from the main input file.
+
+Options:
+  --help  Show this message and exit.
+Usage: bean-doctor linked [OPTIONS] FILENAME [LINK|TAG|LOCATION|REGION]
+
+  List related transactions.
+
+  List all transaction in ledger FILENAME linked to LINK or tagged with TAG,
+  or linked to the one at LOCATION, or linked to any transaction in REGION.
+
+  The LINK and TAG arguments must include the leading ^ or # characters. The
+  LOCATION argument is either a line number or a filename:lineno tuple to
+  indicate a location in a ledger file included from the main input file. The
+  REGION argument is either a start:end line numbers tuple or a
+  filename:start:end triplet to indicate a region in a ledger file included
+  from the main input file.
+
+Options:
+  --help  Show this message and exit.
+Usage: bean-doctor region [OPTIONS] FILENAME REGION
+
+  Print out a list of transactions within REGION and compute balances.
+
+  The REGION argument is either a start:end line numbers tuple or a
+  filename:start:end triplet to indicate a region in a ledger file included
+  from the main input file.
+
+Options:
+  --conversion [value|cost]  Convert balances output to market value or cost.
+  --help                     Show this message and exit.
+Usage: bean-doctor missing-open [OPTIONS] FILENAME
+
+  Print Open directives missing in FILENAME.
+
+  This can be useful during demos in order to quickly generate all the
+  required Open directives without having to type them manually.
+
+Options:
+  --help  Show this message and exit.

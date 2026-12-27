@@ -2,6 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
+| `beancount` | Check or format a plain-text ledger. Generate fictional accounts, inspect balances around a transaction or across lines, find linked transactions and list missing account openings. |
 | `duckdb` | Run SQL on CSV, JSON, or Parquet files. Convert data files or query and change DuckDB databases. |
 | `jq` | Query, transform, build, and check local JSON files with jq filters. |
 | `miller` | Convert CSV, TSV, JSON, YAML, and other record files. Filter, sort, join, reshape, deduplicate, split, or summarize records. Compute statistics. |
