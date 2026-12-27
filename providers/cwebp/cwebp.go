@@ -101,7 +101,11 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	if req.DryRun {
 		data["dry_run"] = true
 		data["pending_checks"] = provider.PendingWrite(call.Printer, res.Overwrite)
-		provider.PrintLine(call, call.Printer.T("cwebp.text.plan", names))
+		key := "cwebp.text.plan"
+		if req.Dump {
+			key = "cwebp.text.dump-plan"
+		}
+		provider.PrintLine(call, call.Printer.T(key, names))
 		return contract.Outcome{Data: data}
 	}
 	provider.PrintLine(call, call.Printer.T("cwebp.text.done", names))

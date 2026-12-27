@@ -105,6 +105,9 @@ if [ "$1" = -d ]; then printf 'P5\n2 2\n255\n1234' > "$2"; fi
 			t.Fatalf("%+v %s", v, buf.String())
 		}
 		if dry == "true" {
+			if !strings.Contains(buf.String(), "Would dump") {
+				t.Fatal(buf.String())
+			}
 			if _, err := os.Stat("real/planes.pgm"); !os.IsNotExist(err) {
 				t.Fatal("dry run wrote output")
 			}

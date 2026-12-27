@@ -100,3 +100,6 @@ other = "Block map:\n{{.Value}}"
 ["cwebp.text.estimate"]
 description = "WebP text.estimate message"
 other = "{{.Size}} at {{.Value}} dB"
+["cwebp.text.dump-plan"]
+description = "Dry run for a planar image dump"
+other = "Would dump image planes from {{.Input}} to {{.Output}}"
