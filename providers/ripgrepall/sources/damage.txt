@@ -1,0 +1,121 @@
+Runs of rga 0.10.10 with rg 16.0.0, Poppler 26.12.0, Pandoc 3.11 and FFmpeg 9.1 on damaged and closed files. The path of the folder is shown as /w.
+
+$ rga needle bad/p.pdf
+rg: bad/p.pdf: preprocessor command failed: '"/usr/bin/rga-preproc" "bad/p.pdf"': 
+-------------------------------------------------------------------------------
+/w/bad/p.pdf adapter: poppler
+/w/bad/p.pdf.txt.asciipagebreaks adapter: postprocpagebreaks
+Syntax Error: Couldn't find trailer dictionary
+Syntax Error: Couldn't find trailer dictionary
+Syntax Error: Couldn't read xref table
+Error: copying adapter output to stdout
+
+Caused by:
+    0: adapting /w/bad/p.pdf.txt.asciipagebreaks via postprocpagebreaks failed
+    1: subprocess: Command { std: "pdftotext" "-" "-", kill_on_drop: false }
+    2: ExitStatus(unix_wait_status(256))
+-------------------------------------------------------------------------------
+exit 2
+
+$ rga needle bad/w.docx
+rg: bad/w.docx: preprocessor command failed: '"/usr/bin/rga-preproc" "bad/w.docx"': 
+-------------------------------------------------------------------------------
+/w/bad/w.docx adapter: pandoc
+/w/bad/w.docx.txt adapter: postprocprefix
+couldn't unpack docx container: not enough bytes
+Error: copying adapter output to stdout
+
+Caused by:
+    0: subprocess: Command { std: "pandoc" "--from=docx" "--to=plain" "--wrap=none" "--markdown-headings=atx", kill_on_drop: false }
+    1: ExitStatus(unix_wait_status(16128))
+-------------------------------------------------------------------------------
+exit 2
+
+$ rga needle bad/z.zip
+rg: bad/z.zip: preprocessor command failed: '"/usr/bin/rga-preproc" "bad/z.zip"': 
+-------------------------------------------------------------------------------
+/w/bad/z.zip adapter: zip
+Error: during preprocessing
+
+Caused by:
+    0: run_adapter(/w/bad/z.zip)
+    1: adapting /w/bad/z.zip via zip failed
+    2: unable to locate the end of central directory record
+-------------------------------------------------------------------------------
+exit 2
+
+$ rga needle bad/x.gz
+rg: bad/x.gz: preprocessor command failed: '"/usr/bin/rga-preproc" "bad/x.gz"': 
+-------------------------------------------------------------------------------
+/w/bad/x.gz adapter: decompress
+/w/bad/x adapter: postprocprefix
+Error: copying adapter output to stdout
+
+Caused by:
+    unexpected end of file
+-------------------------------------------------------------------------------
+exit 2
+
+$ rga needle bad/b.sqlite
+rg: bad/b.sqlite: preprocessor command failed: '"/usr/bin/rga-preproc" "bad/b.sqlite"': 
+-------------------------------------------------------------------------------
+/w/bad/b.sqlite adapter: sqlite
+/w/bad/b.sqlite.txt adapter: postprocprefix
+Error: copying adapter output to stdout
+
+Caused by:
+    0: in sqlite.adapt_write
+    1: in synchronous sqlite task
+    2: while preparing query
+    3: database disk image is malformed
+    4: Error code 11: The database disk image is malformed
+-------------------------------------------------------------------------------
+exit 2
+
+$ rga needle mix/a.txt mix/b.txt
+rg: mix/b.txt: Permission denied (os error 13)
+mix/a.txt:needle
+exit 2
+
+$ rga needle bad/v.mkv
+exit 1
+
+$ ffmpeg -nostdin -v error -i bad/v.mkv -map 0 -c copy -f null -
+[in#0/matroska,webm @ 0x55b1678bbf00] File ended prematurely
+exit 0
+
+$ rga -c needle c99.mp4
+2
+exit 0
+
+c99.mp4 lost its last 1 percent. The whole file has 3 matching lines.
+
+$ rg --no-config --regexp=[ -- empty
+rg: regex parse error:
+    (?:[)
+       ^
+error: unclosed character class
+exit 2
+
+$ rg --no-config --regexp=a{99999999} -- empty
+rg: compiled regex exceeds size limit of 104857600
+exit 2
+
+$ rg --no-config --regexp=(?=x) -- empty
+rg: regex parse error:
+    (?:(?=x))
+       ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+exit 2
+
+$ rg --no-config --regexp=ok -- empty
+exit 1
+
+The cache database. Each run is "rga --rga-cache-path=<new file> --json needle d" on 14 files in need of an extractor.
+Some runs were alone, and others were four at once. Exit 2 means that one file was not searched.
+
+- New cache: 6 of 210 runs ended with 2. Four had one file with "Error code 1: SQL error or missing database" or "database is locked" with four runs at once, and two had "database is locked" with one run alone
+- Cache made first by "rga -q first first.gz": 0 of 210 runs ended with 2

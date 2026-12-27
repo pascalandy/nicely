@@ -56,19 +56,19 @@ other = "Ripgrep regular expression"
 
 ["ripgrepall.path"]
 description = "Ripgrep-all path message"
-other = "Cannot search this path"
+other = "Cannot search {{.Path}}"
 
 ["ripgrepall.path_hint"]
 description = "Ripgrep-all path hint message"
-other = "Choose a readable regular file or folder"
+other = "Give a file or a folder that exists and that you can read"
 
 ["ripgrepall.pattern"]
 description = "Ripgrep-all pattern message"
-other = "Invalid regular expression"
+other = "The regular expression is not valid: {{.Detail}}"
 
 ["ripgrepall.pattern_hint"]
 description = "Ripgrep-all pattern hint message"
-other = "Check brackets, escapes and group syntax"
+other = "Check brackets, escapes and groups. A pattern stays on one line, without look-around and back references"
 
 ["ripgrepall.scratch"]
 description = "Ripgrep-all scratch message"
@@ -86,3 +86,20 @@ other = "Total: {{.Count}}"
 ["ripgrepall.details"]
 description = "Ripgrep-all details message"
 other = "Matches: {{.Matches}}, files searched: {{.Files}}, bytes searched: {{.Bytes}}"
+
+["ripgrepall.file"]
+description = "Ripgrep-all file message"
+other = "Cannot read the text of {{.Path}}: {{.Reason}}"
+
+["ripgrepall.file_hint"]
+description = "Ripgrep-all file hint message"
+other = "Check that the file is complete, and that its extension fits its content"
+
+["ripgrepall.skipped"]
+description = "Ripgrep-all skipped message"
+one = "One file was not searched in full: {{.Detail}}"
+other = "{{.Count}} files were not searched in full: {{.Detail}}"
+
+["ripgrepall.skipped_hint"]
+description = "Ripgrep-all skipped hint message"
+other = "Read the list named skipped. A result without a match does not cover these files"

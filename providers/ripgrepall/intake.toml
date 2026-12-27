@@ -30,6 +30,34 @@ read = "rga --rga-list-adapters"
 kind = "inference"
 statement = "Bounded scope uses one local file or folder and a regex. Keep default extraction, detection, archive prefix and recursion settings. Isolate configuration and cache. Leave adapter selection, cache tuning, rg filters, matching options, diagnostics and output formatting internal. Parse text listings strictly to compensate for no-machine-output."
 
+[[facts]]
+kind = "sourced"
+statement = "One damaged or closed file of a folder gives exit 2, and the results of the other files still come on stdout. Stderr names each such file in a line that starts with rg:. The extractor gives the reason inside a block."
+source = "sources/damage.txt"
+revision = "0.10.10 with rg 16.0.0"
+read = "the runs on damaged files, and the run on a closed file"
+
+[[facts]]
+kind = "sourced"
+statement = "A cut Matroska or WebM file gives its subtitles before the cut, and no error. FFmpeg says File ended prematurely when it copies the streams, so the client asks it. A cut MP4 or music file can look complete to every program here. The skill says so."
+source = "sources/damage.txt"
+revision = "0.10.10 with FFmpeg 9.1"
+read = "the runs on v.mkv and on c99.mp4"
+
+[[facts]]
+kind = "sourced"
+statement = "ripgrep refuses a pattern with many different texts, and always with exit 2. The client gives it the pattern on an empty file first, so no text decides."
+source = "sources/damage.txt"
+revision = "16.0.0"
+read = "the runs of rg on the file empty"
+
+[[facts]]
+kind = "sourced"
+statement = "In a new cache database, extractions at the same time can fail at random, about 3 runs in 100 on 14 files. The client makes the database with one tiny file before it searches a folder. Then 0 of 210 runs failed."
+source = "sources/damage.txt"
+revision = "0.10.10"
+read = "the part about the cache database"
+
 [[experiments]]
 command = "rga --rga-no-cache alpha sample.gz"
 result = "Preprocessing failed with No cache? on compressed input. A fresh private cache allowed the same search to succeed."

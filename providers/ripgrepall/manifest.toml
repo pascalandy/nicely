@@ -29,6 +29,25 @@ version = "9.1"
 probe = ["-version"]
 install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
 
+[[errors]]
+code = "RIPGREPALL_PATTERN_INVALID"
+exit = 2
+commands = ["ripgrepall search", "ripgrepall count", "ripgrepall occurrences", "ripgrepall matching", "ripgrepall unmatched", "ripgrepall exists", "ripgrepall stats"]
+
+[[errors]]
+code = "RIPGREPALL_PATH_INVALID"
+exit = 2
+commands = ["ripgrepall search", "ripgrepall count", "ripgrepall occurrences", "ripgrepall matching", "ripgrepall unmatched", "ripgrepall exists", "ripgrepall stats", "ripgrepall files"]
+
+[[errors]]
+code = "RIPGREPALL_FILE_UNREADABLE"
+exit = 2
+commands = ["ripgrepall search", "ripgrepall count", "ripgrepall occurrences", "ripgrepall matching", "ripgrepall unmatched", "ripgrepall exists", "ripgrepall stats", "ripgrepall files"]
+
+[[warnings]]
+code = "RIPGREPALL_FILES_SKIPPED"
+commands = ["ripgrepall search", "ripgrepall count", "ripgrepall occurrences", "ripgrepall matching", "ripgrepall unmatched", "ripgrepall exists", "ripgrepall stats", "ripgrepall files"]
+
 [[commands]]
 path = "ripgrepall"
 summary = "ripgrepall.summary"
@@ -37,7 +56,7 @@ examples = ["ncly ripgrepall search invoice reports", "ncly ripgrepall adapters"
 [[commands]]
 path = "ripgrepall search"
 summary = "ripgrepall.search"
-examples = ["ncly ripgrepall search alpha docs/a.gz"]
+examples = ["ncly ripgrepall search invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -47,49 +66,20 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries", "matches", "files", "bytes"]
+required = ["count", "entries", "skipped", "matches", "files", "bytes"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path", "line", "text"], properties = { path = { type = "string" }, line = { type = "integer", minimum = 1 }, text = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 matches = { type = "integer", minimum = 0 }
 files = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
-
-[[commands]]
-path = "ripgrepall adapters"
-summary = "ripgrepall.adapters"
-examples = ["ncly ripgrepall adapters"]
-effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["rga"] }
-
-[commands.result.schema]
-type = "object"
-required = ["count", "entries"]
-
-[commands.result.schema.properties]
-count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
-
-[[commands]]
-path = "ripgrepall schema"
-summary = "ripgrepall.schema"
-examples = ["ncly ripgrepall schema"]
-effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["rga"] }
-
-[commands.result.schema]
-type = "object"
-required = ["count", "entries"]
-
-[commands.result.schema.properties]
-count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
 
 [[commands]]
 path = "ripgrepall count"
 summary = "ripgrepall.count"
-examples = ["ncly ripgrepall count alpha docs/a.gz"]
+examples = ["ncly ripgrepall count invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -99,16 +89,17 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries"]
+required = ["count", "entries", "skipped"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path", "count"], properties = { path = { type = "string" }, count = { type = "integer", minimum = 1 } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 
 [[commands]]
 path = "ripgrepall occurrences"
 summary = "ripgrepall.occurrences"
-examples = ["ncly ripgrepall occurrences alpha docs/a.gz"]
+examples = ["ncly ripgrepall occurrences invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -118,16 +109,17 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries"]
+required = ["count", "entries", "skipped"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path", "count"], properties = { path = { type = "string" }, count = { type = "integer", minimum = 1 } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 
 [[commands]]
 path = "ripgrepall matching"
 summary = "ripgrepall.matching"
-examples = ["ncly ripgrepall matching alpha docs"]
+examples = ["ncly ripgrepall matching invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -137,16 +129,17 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries"]
+required = ["count", "entries", "skipped"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 
 [[commands]]
 path = "ripgrepall unmatched"
 summary = "ripgrepall.unmatched"
-examples = ["ncly ripgrepall unmatched alpha docs"]
+examples = ["ncly ripgrepall unmatched invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -156,49 +149,17 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries"]
+required = ["count", "entries", "skipped"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
-
-[[commands]]
-path = "ripgrepall files"
-summary = "ripgrepall.files"
-examples = ["ncly ripgrepall files docs"]
-effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["rga", "rg"] }
-args = [
-  { name = "input", required = true, summary = "ripgrepall.input" },
-]
-
-[commands.result.schema]
-type = "object"
-required = ["count", "entries"]
-
-[commands.result.schema.properties]
-count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
-
-[[commands]]
-path = "ripgrepall types"
-summary = "ripgrepall.types"
-examples = ["ncly ripgrepall types"]
-effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["rga", "rg"] }
-
-[commands.result.schema]
-type = "object"
-required = ["count", "entries"]
-
-[commands.result.schema.properties]
-count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 
 [[commands]]
 path = "ripgrepall exists"
 summary = "ripgrepall.exists"
-examples = ["ncly ripgrepall exists alpha docs/a.gz"]
+examples = ["ncly ripgrepall exists invoice contract.pdf --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -208,16 +169,17 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries"]
+required = ["count", "entries", "skipped"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 
 [[commands]]
 path = "ripgrepall stats"
 summary = "ripgrepall.stats"
-examples = ["ncly ripgrepall stats alpha docs/a.gz"]
+examples = ["ncly ripgrepall stats invoice reports --json"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["rga", "rg", "pandoc", "pdftotext", "ffmpeg", "ffprobe"] }
 args = [
@@ -227,11 +189,76 @@ args = [
 
 [commands.result.schema]
 type = "object"
-required = ["count", "entries", "matches", "files", "bytes"]
+required = ["count", "entries", "skipped", "matches", "files", "bytes"]
 
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
-entries = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
 matches = { type = "integer", minimum = 0 }
 files = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "ripgrepall files"
+summary = "ripgrepall.files"
+examples = ["ncly ripgrepall files reports --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg"] }
+args = [
+  { name = "input", required = true, summary = "ripgrepall.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries", "skipped"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "object", required = ["path"], properties = { path = { type = "string" } } } }
+skipped = { type = "array", items = { type = "object", required = ["path", "reason"], properties = { path = { type = "string" }, reason = { type = "string" } } } }
+
+[[commands]]
+path = "ripgrepall adapters"
+summary = "ripgrepall.adapters"
+examples = ["ncly ripgrepall adapters --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "names"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall types"
+summary = "ripgrepall.types"
+examples = ["ncly ripgrepall types --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga", "rg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "names"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+names = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "ripgrepall schema"
+summary = "ripgrepall.schema"
+examples = ["ncly ripgrepall schema --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["rga"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "schema"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+schema = { type = "object" }

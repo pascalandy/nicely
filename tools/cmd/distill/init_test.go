@@ -197,7 +197,7 @@ func TestInitCollisionsAndOfflinePreflight(t *testing.T) {
 
 func TestInitModesAliasesAndParallelAttempts(t *testing.T) {
 	actualRepo := filepath.Join("..", "..", "..")
-	for name, exe := range map[string]string{"handbrake": "HandBrakeCLI", "autoeditor": "auto-editor"} {
+	for name, exe := range map[string]string{"handbrake": "HandBrakeCLI", "autoeditor": "auto-editor", "ripgrepall": "rga"} {
 		for _, alias := range []string{name, exe} {
 			id, registered, err := resolveTool(actualRepo, alias)
 			if err != nil || !registered || id.PublicName != name || id.Executable != exe {
@@ -205,7 +205,7 @@ func TestInitModesAliasesAndParallelAttempts(t *testing.T) {
 			}
 		}
 	}
-	for _, item := range []struct{ request, name, exe string }{{"jq", "jq", "jq"}, {"rg", "rg", "rg"}, {"ripgrep-all", "ripgrep-all", "rga"}, {"curl", "curl", "curl"}, {"magick", "imagemagick", "magick"}, {"ImageMagick", "imagemagick", "magick"}, {"qpdf", "qpdf", "qpdf"}, {"ghostscript", "ghostscript", "gs"}, {"gs", "ghostscript", "gs"}, {"librsvg", "librsvg", "rsvg-convert"}, {"rsvg-convert", "librsvg", "rsvg-convert"}, {"libheif", "libheif", "heif-dec"}, {"heif-dec", "libheif", "heif-dec"}, {"zbar", "zbar", "zbarimg"}, {"zbarimg", "zbar", "zbarimg"}} {
+	for _, item := range []struct{ request, name, exe string }{{"jq", "jq", "jq"}, {"rg", "rg", "rg"}, {"ripgrep-all", "ripgrepall", "rga"}, {"curl", "curl", "curl"}, {"magick", "imagemagick", "magick"}, {"ImageMagick", "imagemagick", "magick"}, {"qpdf", "qpdf", "qpdf"}, {"ghostscript", "ghostscript", "gs"}, {"gs", "ghostscript", "gs"}, {"librsvg", "librsvg", "rsvg-convert"}, {"rsvg-convert", "librsvg", "rsvg-convert"}, {"libheif", "libheif", "heif-dec"}, {"heif-dec", "libheif", "heif-dec"}, {"zbar", "zbar", "zbarimg"}, {"zbarimg", "zbar", "zbarimg"}} {
 		identity, _, err := resolveTool(actualRepo, item.request)
 		if err != nil || identity.PublicName != item.name || identity.Executable != item.exe {
 			t.Fatalf("alias %s: %+v %v", item.request, identity, err)
