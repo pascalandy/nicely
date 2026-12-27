@@ -9,6 +9,7 @@ import (
 
 // Two hard links stand for two spellings of one file. The listing then forgets one of them,
 // as a folder that ignores case lists only FONT.TTF when font.ttf also opens it.
+// The names differ by more than case, so that the test also runs in such a folder.
 func TestListingFindsAnotherSpelling(t *testing.T) {
 	for name, tc := range map[string]struct {
 		later func(t *testing.T, listed, asked string)
@@ -31,7 +32,7 @@ func TestListingFindsAnotherSpelling(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			dir, err := filepath.EvalSymlinks(t.TempDir())
 			must(t, err)
-			listed, asked := filepath.Join(dir, "FONT.TTF"), filepath.Join(dir, "font.ttf")
+			listed, asked := filepath.Join(dir, "listed.ttf"), filepath.Join(dir, "asked.ttf")
 			must(t, os.WriteFile(listed, []byte("old"), 0o600))
 			must(t, os.Link(listed, asked))
 			ctx, err := PrepareOutputs(t.Context(), nil, dir)
@@ -44,7 +45,7 @@ func TestListingFindsAnotherSpelling(t *testing.T) {
 			if tc.later != nil {
 				tc.later(t, listed, asked)
 			}
-			before := listing.Find("font.ttf")
+			before := listing.Find("asked.ttf")
 			if (before != nil) != tc.found {
 				t.Errorf("found=%t, want %t", before != nil, tc.found)
 			}
