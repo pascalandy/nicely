@@ -15,3 +15,7 @@ read = "Fictional ledgers with balanced, unbalanced and unopened accounts"
 [[experiments]]
 command = "bean-check --no-cache --json bad.bean"
 result = "Exit 1 with one diagnostic at line 3"
+
+[[experiments]]
+command = "bean-check --no-cache --json balance.bean and bean-doctor context balance.bean 3"
+result = "Beancount 3.2.3 reports Balance failed for 'Assets:Cash' on line 6 when a zero balance assertion follows a -5 USD posting. Context still shows the transaction on line 3 and the -5 USD balance. The unbalanced transaction in bad.bean likewise returns context with a -1 USD residual."

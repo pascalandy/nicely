@@ -196,3 +196,28 @@ func TestPartialLedger(t *testing.T) {
 		}
 	}
 }
+
+func TestReportsAllowAccountingFindings(t *testing.T) {
+	for _, tc := range []struct{ name, message string }{
+		{"unbalanced", "Transaction does not balance: (-1 USD)"},
+		{"balance", "Balance failed for 'Assets:Cash': expected 0 USD != accumulated -5 USD (5 too little)"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path := t.TempDir() + "/ledger"
+			file(t, path, "entry\n")
+			fake(t, "doctor", "echo '** Transaction Id'\necho '** Balances after transaction'\necho 'Assets:Cash -5 USD'")
+			file(t, filepath.Join(os.Getenv("PATH"), "bean-check"), `#!/bin/sh
+if [ "$1" = --version ]; then echo 'Beancount 3.2.3'; exit 0; fi
+printf '{"errors":[{"message":"%s","filename":"ledger","lineno":1}]}\n' "$FINDING"
+exit 1
+`)
+			t.Setenv("FINDING", tc.message)
+			c := call(t, "context", path, "1")
+			var b bytes.Buffer
+			c.Stdout = &b
+			if got := registry(t).Decide(read(t.Context(), c)); got.Exit != 0 || !strings.Contains(b.String(), "Assets:Cash -5 USD") {
+				t.Fatal(got, b.String())
+			}
+		})
+	}
+}

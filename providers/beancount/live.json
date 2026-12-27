@@ -4,7 +4,8 @@
     "bad.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNiBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
     "missing.bean": "MjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
     "broken.bean": "MjAyNC0wMS0wMiAqICJ1bmNsb3NlZAo=",
-    "partial.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDIgKiAidW5jbG9zZWQK"
+    "partial.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDIgKiAidW5jbG9zZWQK",
+    "balance.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDMgYmFsYW5jZSBBc3NldHM6Q2FzaCAwIFVTRAo="
   },
   "Cases": [
     {
@@ -533,6 +534,51 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-failed-balance",
+          "Args": [
+            "check",
+            "balance.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": false,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "context",
+          "ID": "context-unbalanced",
+          "Args": [
+            "context",
+            "bad.bean",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 38
+            }
+          }
+        },
+        {
+          "Job": "context",
+          "ID": "context-failed-balance",
+          "Args": [
+            "context",
+            "balance.bean",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 37
+            }
           }
         }
       ]
