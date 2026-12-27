@@ -10,8 +10,10 @@ flags = ["--input"]
 class = "command"
 command = "svgo optimize"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "svgo"
+tool_version = "4.1.0"
+evidence = "providers/svgo/live.json:15"
 
 [[jobs]]
 id = "uri"
@@ -20,8 +22,10 @@ flags = ["--datauri"]
 class = "command"
 command = "svgo uri"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "svgo"
+tool_version = "4.1.0"
+evidence = "providers/svgo/live.json:149"
 
 [[jobs]]
 id = "folder"
@@ -30,8 +34,10 @@ flags = ["--folder"]
 class = "command"
 command = "svgo folder"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "svgo"
+tool_version = "4.1.0"
+evidence = "providers/svgo/live.json:163"
 
 [[jobs]]
 id = "plugins"
@@ -40,8 +46,10 @@ flags = ["--show-plugins"]
 class = "command"
 command = "svgo plugins"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "svgo"
+tool_version = "4.1.0"
+evidence = "providers/svgo/live.json:136"
 
 [[jobs]]
 id = "show-help"
