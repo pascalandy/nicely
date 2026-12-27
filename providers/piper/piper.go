@@ -51,6 +51,6 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		result["pending_checks"] = provider.PendingWrite(call.Printer, false)
 		key = "piper.plan"
 	}
-	provider.PrintLine(call, call.Printer.T(key, map[string]any{"Output": provider.Display(r.Output), "Count": n}))
+	provider.PrintLine(call, call.Printer.N(key, n, map[string]any{"Output": provider.Display(r.Output), "Count": n}))
 	return contract.Outcome{Data: result}
 }

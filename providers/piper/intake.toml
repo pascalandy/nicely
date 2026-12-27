@@ -7,7 +7,7 @@ read = "Version, help and package metadata"
 
 [[facts]]
 kind = "sourced"
-statement = "Text and file synthesis write WAV. Directory mode risks partial batches and duplicate names. Use one file invocation per line and numbered names. Verify PCM content even on exit zero. No tuning options exposed. Raw samples duplicate WAV content, playback is interactive, download and HTTP modules require excluded effects."
+statement = "Text and file synthesis write WAV. Directory mode risks partial batches and duplicate names. Run Piper once with -d in a staging directory. Verify the WAV count and contents, sort by numeric timestamp, then number the files in input order and publish the directory atomically. Verify PCM content even on exit zero. No tuning options exposed. Raw samples duplicate WAV content, playback is interactive, download and HTTP modules require excluded effects."
 source = "sources/help.txt"
 revision = "1.9.2"
 read = "Output modes and module list"
