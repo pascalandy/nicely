@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "1e9177b82b4b24ce47b6ba95e96b1bcb6dd87ac251a3f8c6c13fdd4152df9d9f"
+inventory_sha256 = "400fd5df3d9354e69f8279720abfc9eee0b7af1146ba42bb5313700cc45e37db"
+previous_sha256 = "10994d7b447064b52cc0f2a782b41760d2afee4ac19fe87eefe3599614e2ef06"
+approval = "Pascal, 2026-12-25: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Rule 1, proposed by Alfred at 95 %: correct a frozen list to make it more complete or more exact without removing any function if Neon approves. Neon approved adding Node.js for the SVGO launcher."
 request = "all"
 
 [[waves]]

@@ -7,6 +7,10 @@ public_name = "svgo"
 executable = "svgo"
 version = "4.1.0"
 
+[[programs]]
+executable = "node"
+version = "26.15.1"
+
 [[sources]]
 id = "help"
 kind = "help"

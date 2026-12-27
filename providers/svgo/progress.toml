@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "10994d7b447064b52cc0f2a782b41760d2afee4ac19fe87eefe3599614e2ef06"
+selection_sha256 = "9e40656b2f183e674378b83df7497567335f7d232c1fd72a44e575ce7df47c32"
 
 [[jobs]]
 id = "optimize"
@@ -10,9 +10,8 @@ flags = ["--input"]
 class = "command"
 command = "svgo optimize"
 wave = 1
-status = "blocked"
-owner = "scope approver"
-last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
+status = "implemented"
+owner = "svgo"
 
 [[jobs]]
 id = "uri"
@@ -21,9 +20,8 @@ flags = ["--datauri"]
 class = "command"
 command = "svgo uri"
 wave = 1
-status = "blocked"
-owner = "scope approver"
-last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
+status = "implemented"
+owner = "svgo"
 
 [[jobs]]
 id = "folder"
@@ -32,9 +30,8 @@ flags = ["--folder"]
 class = "command"
 command = "svgo folder"
 wave = 1
-status = "blocked"
-owner = "scope approver"
-last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
+status = "implemented"
+owner = "svgo"
 
 [[jobs]]
 id = "plugins"
@@ -43,9 +40,8 @@ flags = ["--show-plugins"]
 class = "command"
 command = "svgo plugins"
 wave = 1
-status = "blocked"
-owner = "scope approver"
-last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
+status = "implemented"
+owner = "svgo"
 
 [[jobs]]
 id = "show-help"

@@ -2,6 +2,11 @@ format_version = 1
 contract_version = 1
 domain = "svgo"
 
+[programs.node]
+version = "26.15.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "node"], pacman = ["sudo", "pacman", "-S", "nodejs"] }
+
 [programs.svgo]
 version = "4.1.0"
 install = { brew = ["brew", "install", "svgo"], pacman = ["sudo", "pacman", "-S", "svgo"] }
