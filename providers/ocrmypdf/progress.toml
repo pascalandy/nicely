@@ -1,0 +1,156 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "20d688c009b4e0825ce9501e7ea2d22e096a8dc1258dff1c4bedb23261caaf36"
+
+[[jobs]]
+id = "search"
+source = "ocrmypdf"
+flags = ["--language"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "image"
+source = "ocrmypdf"
+flags = ["--image-dpi"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "sidecar"
+source = "ocrmypdf"
+flags = ["--sidecar"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "existing"
+source = "ocrmypdf"
+flags = ["--mode", "force"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "strip"
+source = "ocrmypdf"
+flags = ["--mode", "strip"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "straighten"
+source = "ocrmypdf"
+flags = ["--rotate-pages", "--deskew"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "clean"
+source = "ocrmypdf"
+flags = ["--clean"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "pages"
+source = "ocrmypdf"
+flags = ["--pages"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "archive"
+source = "ocrmypdf"
+flags = ["--ocr-engine", "none", "--output-type"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "optimize"
+source = "ocrmypdf"
+flags = ["--ocr-engine", "none", "--optimize"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "metadata"
+source = "ocrmypdf"
+flags = ["--title"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "ocrmypdf process"
+owner = "astra"
+
+[[jobs]]
+id = "plugin"
+source = "ocrmypdf"
+flags = ["--plugin"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "old-modes"
+source = "ocrmypdf"
+flags = ["--force-ocr", "--skip-text", "--redo-ocr"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "old-renderers"
+source = "ocrmypdf"
+flags = ["--pdf-renderer", "hocr", "hocrdebug"]
+status = "out-of-scope"
+reason = "deprecated"
+
+[[jobs]]
+id = "help"
+source = "ocrmypdf"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "ocrmypdf"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "temporary"
+source = "ocrmypdf"
+flags = ["--keep-temporary-files"]
+status = "out-of-scope"
+reason = "tool-upkeep"

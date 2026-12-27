@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "OCRmyPDF reads one local PDF or image. Use installed Tesseract languages, optional page selection, rotation, deskew and cleaning. Existing text may be skipped, replaced, redone or stripped. PDF/A and optimization can run without OCR. Keep signature protection and prevent overwrites. Plugins are outside the request. Keep low-level renderer, rasterizer, compression, debugging, concurrency, engine tuning and signature overrides private."
+source = "sources/help.txt"
+revision = "17.16.0"
+read = "ocrmypdf --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Invalid image data produces UnsupportedImageFormatError. The CLI has no machine report. Check the staged PDF before publication and treat unrecognized failures as runtime errors."
+source = "sources/bad.txt"
+revision = "17.16.0"
+read = "ocrmypdf --no-overwrite bad.pdf badout.pdf"
+
+[[experiments]]
+command = "ocrmypdf --no-overwrite --sidecar text.txt --output-type pdf --image-dpi 150 page.png text.pdf"
+result = "Exit 0. The synthetic image yielded a PDF and a sidecar containing DOCUMENT NUMBER ONE."
+
+[[experiments]]
+command = "ocrmypdf --no-overwrite --ocr-engine none sample.pdf ignored.pdf"
+result = "Exit 6, PriorOcrFoundError on a document that already contains text."
+
+[[experiments]]
+command = "ocrmypdf --ocr-engine none --mode strip --no-overwrite --output-type pdf sample.pdf sample-strip.pdf"
+result = "Exit 0. The synthetic 6249-byte searchable document became a 3256-byte PDF."

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "111e9ce319127967abb65cece4baa19ce2b147ec5c858b4e3fb1114a646b85c2"
+request = "OCR, layer removal, PDF/A conversion, optimization and metadata of one input file. No plugin"
+
+[[waves]]
+id = 1
+chosen = "OCR, layer removal, PDF/A conversion, optimization and metadata of one input file. No plugin"
+selected = ["search", "image", "sidecar", "existing", "strip", "straighten", "clean", "pages", "archive", "optimize", "metadata"]

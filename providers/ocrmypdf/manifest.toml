@@ -1,0 +1,72 @@
+format_version = 1
+contract_version = 1
+domain = "ocrmypdf"
+
+[programs.ocrmypdf]
+version = "17.16.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "ocrmypdf"] }
+
+[programs.tesseract]
+version = "5.5.6"
+probe = ["--version"]
+install = { brew = ["brew", "install", "tesseract"], pacman = ["sudo", "pacman", "-S", "tesseract"] }
+
+[programs.gs]
+version = "10.08.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "ghostscript"], pacman = ["sudo", "pacman", "-S", "ghostscript"] }
+
+[programs.unpaper]
+version = "7.0.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "unpaper"], pacman = ["sudo", "pacman", "-S", "unpaper"] }
+
+[programs.pngquant]
+version = "3.0.3"
+probe = ["--version"]
+install = { brew = ["brew", "install", "pngquant"], pacman = ["sudo", "pacman", "-S", "pngquant"] }
+
+[[commands]]
+path = "ocrmypdf"
+summary = "ocrmypdf.summary"
+
+[[commands]]
+path = "ocrmypdf process"
+summary = "ocrmypdf.process"
+examples = ["ncly ocrmypdf process scan.pdf found.pdf --dry-run", "ncly ocrmypdf process page.png found.pdf --image-dpi 150 --sidecar words.txt", "ncly ocrmypdf process scan.pdf archive.pdf --no-ocr --output-type pdfa"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ocrmypdf", "tesseract", "gs", "unpaper", "pngquant"] }
+args = [{ name = "input", required = true, summary = "ocrmypdf.input" }, { name = "output", required = true, summary = "ocrmypdf.output" }]
+flags = [
+  { name = "language", value = "text", summary = "ocrmypdf.language" },
+  { name = "image-dpi", value = "dpi", type = "integer", summary = "ocrmypdf.image-dpi" },
+  { name = "sidecar", value = "text", summary = "ocrmypdf.sidecar" },
+  { name = "mode", value = "text", values = ["default", "skip", "redo", "force", "strip"], summary = "ocrmypdf.mode" },
+  { name = "rotate-pages", summary = "ocrmypdf.rotate-pages" },
+  { name = "deskew", summary = "ocrmypdf.deskew" },
+  { name = "clean", summary = "ocrmypdf.clean" },
+  { name = "clean-final", summary = "ocrmypdf.clean-final" },
+  { name = "pages", value = "text", summary = "ocrmypdf.pages" },
+  { name = "no-ocr", summary = "ocrmypdf.no-ocr" },
+  { name = "output-type", value = "text", values = ["pdf", "pdfa", "pdfa-1", "pdfa-2", "pdfa-3"], default = "pdf", summary = "ocrmypdf.output-type" },
+  { name = "optimize", value = "text", values = ["0", "1", "2", "3"], summary = "ocrmypdf.optimize" },
+  { name = "title", value = "text", summary = "ocrmypdf.title" },
+  { name = "author", value = "text", summary = "ocrmypdf.author" },
+  { name = "subject", value = "text", summary = "ocrmypdf.subject" },
+  { name = "keywords", value = "text", summary = "ocrmypdf.keywords" },
+  { name = "force", summary = "ocrmypdf.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "text_bytes"]
+properties = { pdfa_part = { type = "integer" }, metadata_fields = { type = "integer" }, smaller = { type = "boolean" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 }, text_bytes = { type = "integer", minimum = 0 } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "text_bytes", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, text_bytes = { type = "integer", minimum = 0 }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

@@ -1,0 +1,363 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ocrmypdf"
+executable = "ocrmypdf"
+public_name = "ocrmypdf"
+version = "17.16.0"
+
+[[programs]]
+executable = "tesseract"
+version = "5.5.6"
+
+[[programs]]
+executable = "gs"
+version = "10.08.1"
+
+[[programs]]
+executable = "unpaper"
+version = "7.0.0"
+
+[[programs]]
+executable = "pngquant"
+version = "3.0.3"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "17.16.0"
+location = "sources/help.txt"
+sha256 = "ebf93df8957661a435e6b4b8a76602ca9dcfffcb61f6d25b03a7add07241c215"
+items = ["search", "image", "sidecar", "existing", "strip", "straighten", "clean", "pages", "archive", "optimize", "metadata", "plugin", "old-modes", "old-renderers", "help", "version", "temporary", "skip", "redo", "clean-final", "pdfa-one", "pdfa-three", "author", "subject", "keywords"]
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "image"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sidecar"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "existing"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "strip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "straighten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "archive"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "metadata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "plugin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "old-modes"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "old-renderers"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "temporary"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--language"]
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "image"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--image-dpi"]
+target = "result"
+job = "image"
+
+[[coverage]]
+id = "sidecar"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--sidecar"]
+target = "result"
+job = "sidecar"
+
+[[coverage]]
+id = "existing"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--mode", "force"]
+target = "result"
+job = "existing"
+
+[[coverage]]
+id = "strip"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--mode", "strip"]
+target = "result"
+job = "strip"
+
+[[coverage]]
+id = "straighten"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--rotate-pages", "--deskew"]
+target = "result"
+job = "straighten"
+
+[[coverage]]
+id = "clean"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--clean"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "pages"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--pages"]
+target = "result"
+job = "pages"
+
+[[coverage]]
+id = "archive"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--ocr-engine", "none", "--output-type"]
+target = "result"
+job = "archive"
+
+[[coverage]]
+id = "optimize"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--ocr-engine", "none", "--optimize"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "metadata"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--title"]
+target = "result"
+job = "metadata"
+
+[[coverage]]
+id = "plugin"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--plugin"]
+target = "result"
+job = "plugin"
+
+[[coverage]]
+id = "old-modes"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--force-ocr", "--skip-text", "--redo-ocr"]
+target = "exclusion"
+job = "old-modes"
+
+[[coverage]]
+id = "old-renderers"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--pdf-renderer", "hocr", "hocrdebug"]
+target = "exclusion"
+job = "old-renderers"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "temporary"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--keep-temporary-files"]
+target = "exclusion"
+job = "temporary"
+
+[[coverage]]
+id = "skip"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--mode", "skip"]
+target = "variant"
+job = "existing"
+name = "skip"
+assertion = "skip"
+
+[[coverage]]
+id = "redo"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--mode", "redo"]
+target = "variant"
+job = "existing"
+name = "redo"
+assertion = "redo"
+
+[[coverage]]
+id = "clean-final"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--clean-final"]
+target = "variant"
+job = "clean"
+name = "clean-final"
+assertion = "clean-final"
+
+[[coverage]]
+id = "pdfa-one"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--output-type", "pdfa-1"]
+target = "variant"
+job = "archive"
+name = "pdfa-one"
+assertion = "pdfa-one"
+
+[[coverage]]
+id = "pdfa-three"
+source_id = "help"
+kind = "operation"
+source = "ocrmypdf"
+flags = ["--output-type", "pdfa-3"]
+target = "variant"
+job = "archive"
+name = "pdfa-three"
+assertion = "pdfa-three"
+
+[[coverage]]
+id = "author"
+source_id = "help"
+kind = "flag"
+source = "ocrmypdf"
+flags = ["--author"]
+target = "parameter"
+job = "metadata"
+name = "author"
+assertion = "author"
+
+[[coverage]]
+id = "subject"
+source_id = "help"
+kind = "flag"
+source = "ocrmypdf"
+flags = ["--subject"]
+target = "parameter"
+job = "metadata"
+name = "subject"
+assertion = "subject"
+
+[[coverage]]
+id = "keywords"
+source_id = "help"
+kind = "flag"
+source = "ocrmypdf"
+flags = ["--keywords"]
+target = "parameter"
+job = "metadata"
+name = "keywords"
+assertion = "keywords"

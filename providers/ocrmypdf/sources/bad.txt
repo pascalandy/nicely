@@ -1,0 +1,4 @@
+Input file is not a PDF, checking if it is an image...
+cannot identify image file 'bad.pdf'
+Input file is a file: /tmp/ocrmypdf.io.example/origin
+UnsupportedImageFormatError

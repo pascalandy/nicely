@@ -1,0 +1,84 @@
+["ocrmypdf.summary"]
+description = "OCRmyPDF summary message"
+other = "Recognize text and prepare local PDFs"
+["ocrmypdf.process"]
+description = "OCRmyPDF process message"
+other = "Write a PDF from one scan or image, optionally saving recognized text"
+["ocrmypdf.input"]
+description = "OCRmyPDF input message"
+other = "Path to the source PDF or image"
+["ocrmypdf.output"]
+description = "OCRmyPDF output message"
+other = "Path to the destination PDF"
+["ocrmypdf.invalid"]
+description = "OCRmyPDF invalid message"
+other = "The input, options or destination cannot be used"
+["ocrmypdf.fix"]
+description = "OCRmyPDF fix message"
+other = "Use a readable scan, distinct local output paths and valid page ranges. For existing text choose skip, redo or force"
+["ocrmypdf.failed"]
+description = "OCRmyPDF failed message"
+other = "OCRmyPDF could not produce a complete result"
+["ocrmypdf.inspect"]
+description = "OCRmyPDF inspect message"
+other = "Check installed language data and output paths. Inspect the PDF before retrying if the sidecar failed"
+["ocrmypdf.conflict"]
+description = "OCRmyPDF conflict message"
+other = "A destination changed during publication"
+["ocrmypdf.done"]
+description = "OCRmyPDF done message"
+other = "Wrote {{.Output}}"
+["ocrmypdf.plan"]
+description = "OCRmyPDF plan message"
+other = "Would write {{.Output}}"
+["ocrmypdf.language"]
+description = "OCRmyPDF language message"
+other = "Installed Tesseract language codes joined by +, such as eng"
+["ocrmypdf.image-dpi"]
+description = "OCRmyPDF image-dpi message"
+other = "Positive resolution in dots per inch for image input"
+["ocrmypdf.sidecar"]
+description = "OCRmyPDF sidecar message"
+other = "Separate file for the recognized text"
+["ocrmypdf.mode"]
+description = "OCRmyPDF mode message"
+other = "How to handle existing text. Force rasterizes pages and strip removes invisible text"
+["ocrmypdf.rotate-pages"]
+description = "OCRmyPDF rotate-pages message"
+other = "Detect page orientation and rotate pages"
+["ocrmypdf.deskew"]
+description = "OCRmyPDF deskew message"
+other = "Straighten crooked scans"
+["ocrmypdf.clean"]
+description = "OCRmyPDF clean message"
+other = "Clean the image for recognition only"
+["ocrmypdf.clean-final"]
+description = "OCRmyPDF clean-final message"
+other = "Include cleaned images in the output, possibly removing content"
+["ocrmypdf.pages"]
+description = "OCRmyPDF pages message"
+other = "Pages to recognize, such as 1,3-5 or 2-end"
+["ocrmypdf.no-ocr"]
+description = "OCRmyPDF no-ocr message"
+other = "Disable recognition for conversion or optimization"
+["ocrmypdf.output-type"]
+description = "OCRmyPDF output-type message"
+other = "Output PDF format or PDF/A conformance level"
+["ocrmypdf.optimize"]
+description = "OCRmyPDF optimize message"
+other = "Optimization level from 0 to 3. Levels 2 and 3 may lose quality"
+["ocrmypdf.title"]
+description = "OCRmyPDF title message"
+other = "Set the document title"
+["ocrmypdf.author"]
+description = "OCRmyPDF author message"
+other = "Set the document author"
+["ocrmypdf.subject"]
+description = "OCRmyPDF subject message"
+other = "Set the document subject"
+["ocrmypdf.keywords"]
+description = "OCRmyPDF keywords message"
+other = "Set document keywords"
+["ocrmypdf.force"]
+description = "OCRmyPDF force message"
+other = "Replace existing output files"

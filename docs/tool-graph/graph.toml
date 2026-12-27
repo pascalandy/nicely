@@ -852,7 +852,8 @@ command = "sudo pacman -S pdftk"
 kind = "cli"
 collections = ["pdf"]
 evidence = "brew 65,678 (#286)"
-status = "candidate"
+status = "distilled"
+provider = "ocrmypdf"
 access = "open"
 
 [tool.ocrmypdf.install.macos]
