@@ -5,6 +5,7 @@
 | `avifenc` | Encode local JPEG, PNG, and Y4M images to AVIF as a still, grid, progressive, or layered image. |
 | `cjxl` | Encode local images to JPEG XL, transcode a JPEG losslessly, and benchmark an encode. |
 | `cwebp` | Encode WebP, estimate size, measure distortion, inspect blocks and dump YUV planes. |
+| `darktablecli` | Export DNG, TIFF, JPEG, or PNG photos to JPEG or PNG with optional XMP edits, size limits, and a color profile. |
 | `exiftool` | Read, change, or remove the location, date, and other metadata of photos and videos. Geotag photos. |
 | `gifsicle` | Make a GIF smaller. Resize, crop, or rotate a GIF. Change its speed, loop, or colors. Join GIFs or extract, add, or remove frames. |
 | `gifski` | Make a high-quality animated GIF from a video, screen recording, or PNG frames. |
