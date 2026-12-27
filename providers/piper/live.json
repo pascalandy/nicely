@@ -45,8 +45,8 @@
             "models/en_US-lessac-low.onnx",
             "Alpha",
             "speech.wav",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
@@ -126,8 +126,8 @@
             "models/en_US-lessac-low.onnx",
             "lines.txt",
             "speech.wav",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
@@ -215,8 +215,8 @@
             "models/en_US-lessac-low.onnx",
             "lines.txt",
             "clips",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
