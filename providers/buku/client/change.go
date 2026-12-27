@@ -91,7 +91,7 @@ func (c Client) change(ctx context.Context, call provider.Call, w Write, create 
 		if err != nil {
 			return err
 		}
-		if !agrees(after, s.want) {
+		if !s.matches(after) {
 			return errShape
 		}
 		if !w.Dry {
@@ -104,11 +104,14 @@ func (c Client) change(ctx context.Context, call provider.Call, w Write, create 
 			if after, err = c.again(ctx, dir, d.path); err != nil {
 				return err
 			}
-			if !agrees(after, s.want) {
+			if !s.matches(after) {
 				return &CodeError{Code: CodeConflict, Detail: d.path}
 			}
 		}
 		result.compare(before, after)
+		if s.ordered() {
+			result.Bookmarks = moved(before, after)
+		}
 		return nil
 	})
 	return result, err

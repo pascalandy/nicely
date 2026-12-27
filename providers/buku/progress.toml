@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "48f1a6a349929a9602423ea3fb85f67acb798cadc481a5bbf7973efc9896b9b4"
+selection_sha256 = "44b7dc27e277733c4d02c730175c035750d1c052ec571e961c4f6694e7864821"
 
 [[jobs]]
 id = "add-bookmark"
@@ -13,7 +13,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:32"
+evidence = "providers/buku/live.json:33"
 
 [[jobs]]
 id = "list-bookmarks"
@@ -25,7 +25,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:274"
+evidence = "providers/buku/live.json:275"
 
 [[jobs]]
 id = "search-any"
@@ -37,7 +37,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:443"
+evidence = "providers/buku/live.json:444"
 
 [[jobs]]
 id = "search-all"
@@ -49,7 +49,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:522"
+evidence = "providers/buku/live.json:523"
 
 [[jobs]]
 id = "search-regex"
@@ -61,7 +61,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:564"
+evidence = "providers/buku/live.json:565"
 
 [[jobs]]
 id = "search-tags"
@@ -73,7 +73,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:609"
+evidence = "providers/buku/live.json:610"
 
 [[jobs]]
 id = "update-fields"
@@ -85,7 +85,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:689"
+evidence = "providers/buku/live.json:690"
 
 [[jobs]]
 id = "delete-bookmarks"
@@ -97,7 +97,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:973"
+evidence = "providers/buku/live.json:974"
 
 [[jobs]]
 id = "import-bookmarks"
@@ -109,7 +109,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1100"
+evidence = "providers/buku/live.json:1101"
 
 [[jobs]]
 id = "export-bookmarks"
@@ -121,7 +121,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1779"
+evidence = "providers/buku/live.json:1780"
 
 [[jobs]]
 id = "rename-tag"
@@ -133,42 +133,67 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1973"
+evidence = "providers/buku/live.json:1974"
 
 [[jobs]]
 id = "import-from-browsers"
 source = "buku"
 flags = ["--ai"]
 class = "command"
-status = "missing"
+command = "buku import"
+wave = 4
+status = "tested"
+owner = "buku-local27"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2729"
 
 [[jobs]]
 id = "list-tags"
 source = "buku"
 flags = ["-t", "--np"]
 class = "command"
-status = "missing"
+command = "buku tag list"
+wave = 4
+status = "tested"
+owner = "buku-local27"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2487"
 
 [[jobs]]
 id = "swap-bookmarks"
 source = "buku"
 flags = ["--swap"]
 class = "command"
-status = "missing"
+command = "buku swap"
+wave = 4
+status = "tested"
+owner = "buku-local27"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2652"
 
 [[jobs]]
 id = "reorder-bookmarks"
 source = "buku"
 flags = ["--reorder"]
 class = "command"
-status = "missing"
+command = "buku reorder"
+wave = 4
+status = "tested"
+owner = "buku-local27"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2581"
 
 [[jobs]]
 id = "random-bookmarks"
 source = "buku"
 flags = ["--random"]
 class = "command"
-status = "missing"
+command = "buku random"
+wave = 4
+status = "tested"
+owner = "buku-local27"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2535"
 
 [[jobs]]
 id = "write-in-editor"
@@ -252,7 +277,7 @@ wave = 3
 status = "tested"
 owner = "buku-clear-local"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2262"
+evidence = "providers/buku/live.json:2263"
 
 [[jobs]]
 id = "bare-tag"
@@ -272,7 +297,7 @@ wave = 2
 status = "tested"
 owner = "buku-local-url"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2103"
+evidence = "providers/buku/live.json:2104"
 
 [[jobs]]
 id = "update-url-without-title"

@@ -144,7 +144,7 @@ func verdict(code contract.Code) contract.Verdict {
 func refuses(t *testing.T, call provider.Call, code contract.Code, dir string) {
 	t.Helper()
 	switch call.Path {
-	case "buku list", "buku search", "buku tagged":
+	case "buku random", "buku tag list", "buku list", "buku search", "buku tagged":
 		before := state(t, dir)
 		if v, _ := run(t, call); v != verdict(code) || state(t, dir) != before {
 			t.Errorf("%+v, want %s", v, code)

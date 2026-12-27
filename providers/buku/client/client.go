@@ -26,7 +26,8 @@ const answerLimit = 64_000_000
 type Client struct {
 	Manifest []byte
 
-	path string
+	path        string
+	browserHome string
 }
 
 // Bookmark is one record of a database. A deletion can give another record its index.
@@ -74,10 +75,14 @@ var ansi = regexp.MustCompile(`\x1b\[[0-9;]*m`)
 // Its subject names the cause for the caller, because the database is often a private copy.
 func (c Client) run(ctx context.Context, database, subject string, allowed string, args ...string) (stdout string, noted bool, err error) {
 	out, problems := runner.Capture{Limit: answerLimit}, runner.Capture{Limit: answerLimit}
+	env := os.Environ()
+	if c.browserHome != "" {
+		env = browserEnv(c.browserHome)
+	}
 	result, err := runner.Run(ctx, runner.Program{
 		Path: c.path, Args: append([]string{"--nostdin", "--np", "--nc", "--tacit", "--db=" + database}, args...),
 		Stdout: &out, Stderr: &problems,
-		Env: runner.Environ(os.Environ(), map[string]string{
+		Env: runner.Environ(env, map[string]string{
 			"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONIOENCODING": "", "PYTHONPATH": "", "PYTHONWARNINGS": "ignore",
 			"BUKU_COLORS": "", "COLUMNS": "200",
 		}),

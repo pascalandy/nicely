@@ -10,7 +10,7 @@ install = { brew = ["brew", "install", "buku"], uv = ["uv", "tool", "install", "
 [[errors]]
 code = "BUKU_DATABASE_NOT_FOUND"
 exit = 2
-commands = ["buku list", "buku search", "buku tagged", "buku update", "buku remove", "buku tag rename", "buku export"]
+commands = ["buku list", "buku random", "buku tag list", "buku swap", "buku reorder", "buku search", "buku tagged", "buku update", "buku remove", "buku tag rename", "buku export"]
 
 [[errors]]
 code = "BUKU_DATABASE_ENCRYPTED"
@@ -31,7 +31,7 @@ exit = 2
 [[errors]]
 code = "BUKU_BOOKMARK_NOT_FOUND"
 exit = 2
-commands = ["buku list", "buku update", "buku remove"]
+commands = ["buku list", "buku swap", "buku update", "buku remove"]
 
 [[errors]]
 code = "BUKU_URL_EXISTS"
@@ -66,7 +66,7 @@ commands = ["buku export"]
 [[errors]]
 code = "BUKU_CONFLICT"
 exit = 1
-commands = ["buku add", "buku update", "buku remove", "buku tag rename", "buku import", "buku export"]
+commands = ["buku add", "buku swap", "buku reorder", "buku update", "buku remove", "buku tag rename", "buku import", "buku export"]
 modes = ["run"]
 
 [[warnings]]
@@ -332,7 +332,7 @@ args = [
   { name = "file", required = true, summary = "buku.arg.file" },
 ]
 flags = [
-  { name = "format", value = "format", values = ["html", "xbel", "json", "md", "org", "rss", "atom", "db"], summary = "buku.flag.format" },
+  { name = "format", value = "format", values = ["html", "xbel", "json", "chromium", "md", "org", "rss", "atom", "db"], summary = "buku.flag.format" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
 
@@ -408,4 +408,113 @@ count = { type = "integer" }
 altered = { type = "integer" }
 lost_notes = { type = "integer" }
 overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku tag list"
+summary = "buku.command.tag_list"
+examples = ["ncly buku tag list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["buku"] }
+flags = [
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "tags"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+tags = { type = "array", items = { type = "object", required = ["name", "count"], properties = { name = { type = "string" }, count = { type = "integer" } } } }
+
+[[commands]]
+path = "buku random"
+summary = "buku.command.random"
+examples = ["ncly buku random --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["buku"] }
+flags = [
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[[commands]]
+path = "buku swap"
+summary = "buku.command.swap"
+examples = ["ncly buku swap 1 2 --dry-run --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+args = [
+  { name = "first", required = true, summary = "buku.arg.index_change" },
+  { name = "second", required = true, summary = "buku.arg.index_change" },
+]
+flags = [
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "buku reorder"
+summary = "buku.command.reorder"
+examples = ["ncly buku reorder --dry-run --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["buku"] }
+flags = [
+  { name = "database", value = "file", summary = "buku.flag.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "count", "total", "bookmarks"]
+
+[commands.result.schema.properties]
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "count", "total", "bookmarks", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+count = { type = "integer" }
+total = { type = "integer" }
+bookmarks = { type = "array", items = { type = "object", required = ["index", "url", "title", "tags", "note"], properties = { index = { type = "integer" }, url = { type = "string" }, title = { type = "string" }, tags = { type = "array", items = { type = "string" } }, note = { type = "string" } } } }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

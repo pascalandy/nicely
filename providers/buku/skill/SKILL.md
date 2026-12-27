@@ -10,12 +10,16 @@ It works on the bookmarks of the user. To work on another database, pass `--data
 
 ## Find
 
+- Use `ncly buku tag list --json` for tag names and bookmark counts. Use `ncly buku random --json` for one random bookmark, or an empty list if the database is empty
+
 - Use `ncly buku search` for words in the address, title, tags, or note. It matches whole words. Add `--deep` for a part of a word
 - Several words match when one of them does. Add `--all` to require each one
 - Use `ncly buku tagged` for a tag, and `list` for everything. Pass `--limit`, because a collection can hold thousands
 - No result exits 0 with a `total` of 0
 
 ## Change
+
+- Preview `ncly buku swap 1 2 --dry-run` to exchange two indexes or `ncly buku reorder --dry-run` to renumber all bookmarks by ascending title. Both return the moved bookmarks with their new indexes. List again after writing
 
 - Find the index first, in the same session. After `remove`, buku gives the free index to another bookmark
 - Dry-run a change first. It runs on a private copy and shows the bookmarks as they would be
@@ -29,6 +33,8 @@ It works on the bookmarks of the user. To work on another database, pass `--data
 - buku stores tags in lowercase
 
 ## Move
+
+- Run `ncly buku import Bookmarks --format chromium --dry-run` with a copy of a Chromium Bookmarks file. Buku reads it in a private profile. Only new addresses are added, as with a database import
 
 - `import` keeps the title and the note of a known address, and adds the new tags. From a `db` file, it adds only new addresses. A repeat is safe
 - `import` refuses a file that was cut. A Markdown or Org file has no end mark, so a cut between two lines stays unseen. A cut database is refused by every command

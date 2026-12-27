@@ -24,7 +24,7 @@ func TestPrerequisite(t *testing.T) {
 	fakeTool(t, "", nil)
 	t.Setenv("PATH", t.TempDir())
 	args := map[string][]string{
-		"list": nil, "search": {"a"}, "tagged": {"old"}, "add": {"https://example.com/b"}, "update": {"1"},
+		"random": nil, "tag list": nil, "swap": {"1", "2"}, "reorder": nil, "list": nil, "search": {"a"}, "tagged": {"old"}, "add": {"https://example.com/b"}, "update": {"1"},
 		"remove": {"1"}, "tag rename": {"old", "new"}, "import": {"$D/in.html"}, "export": {"$D/out.md"},
 	}
 	if len(args) != len(Provider.Handlers) {

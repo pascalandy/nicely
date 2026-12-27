@@ -379,3 +379,23 @@ other = "The format {{.Format}} does not hold everything. Bookmarks that buku re
 ["buku.warning.export_changed_hint"]
 description = "Hint of that warning"
 other = "Use the format db for a complete copy."
+
+["buku.command.tag_list"]
+description = "Summary of buku tag list"
+other = "List each tag and its bookmark count"
+
+["buku.command.random"]
+description = "Summary of buku random"
+other = "Pick one random bookmark"
+
+["buku.command.swap"]
+description = "Summary of buku swap"
+other = "Exchange the indexes of two bookmarks"
+
+["buku.command.reorder"]
+description = "Summary of buku reorder"
+other = "Renumber all bookmarks by title in ascending order"
+
+["buku.hint.distinct"]
+description = "How to select a pair of bookmarks"
+other = "Give two different positive bookmark indexes."

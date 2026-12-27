@@ -2,7 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
-| `buku` | Save, list, search, update and remove local bookmarks. Change one address with `--url` and a nonempty `--title`. Use `update INDEX --clear-tags` alone to remove every tag. Rename tags and import or export bookmark files offline. |
+| `buku` | List tags, pick a random bookmark, swap indexes, reorder by title and import a Chromium Bookmarks file. Save, list, search, update and remove local bookmarks. Change one address with `--url` and a nonempty `--title`. Use `update INDEX --clear-tags` alone to remove every tag. Rename tags and import or export bookmark files offline. |
 | `chromium` | Print trusted, self-contained local HTML to PDF, capture a PNG screenshot, or save the final DOM after JavaScript runs. Later asynchronous changes may be absent. |
 | `gdal` | Inspect, convert, reproject, clip, or join maps and satellite images. Work with GeoTIFF, GeoJSON, GeoPackage, KML, shapefile, or Zarr files. Create hillshades, slopes, contour lines, viewsheds, or web map tiles from elevation models. Buffer, intersect, repair, filter, or simplify shapes. |
 | `gpsbabel` | Convert GPS tracks, routes, and waypoints between GPX, KML, FIT, TCX, GeoJSON, CSV, and other formats. Merge, filter, simplify, or split tracks. Geotag photos from a track or map the last position in an NMEA log. |

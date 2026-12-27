@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 inventory_sha256 = "aeffc246fbcc0802d42eb4e20ba03534be6f3bc616bae1533a795808f5854533"
-previous_sha256 = "37278e86804cdb9bdac8d5d5fd5e893bd9f44df8a9ad3ca1f7290382407d3d76"
+previous_sha256 = "48f1a6a349929a9602423ea3fb85f67acb798cadc481a5bbf7973efc9896b9b4"
 approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "add offline, list, search, update given fields, delete, import, export and rename a tag. Leave out an add without --offline, an update without a field, an empty --tag, --url on an update, --url-redirect, --tag-redirect, --tag-error, --del-error, --export-on, --cached and --ai"
 
@@ -31,3 +31,8 @@ selected = ["update-url"]
 id = 3
 chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 selected = ["clear-tags"]
+
+[[waves]]
+id = 4
+chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+selected = ["list-tags", "random-bookmarks", "reorder-bookmarks", "swap-bookmarks", "import-from-browsers"]

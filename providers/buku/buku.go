@@ -27,6 +27,7 @@ var skill embed.FS
 
 // Provider registers the buku commands.
 var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: skill, Handlers: map[string]provider.Handler{
+	"buku tag list": handleTags, "buku random": reading(random), "buku swap": handleOrder, "buku reorder": handleOrder,
 	"buku list": reading(list), "buku search": reading(search), "buku tagged": reading(tagged),
 	"buku add": handleAdd, "buku update": handleUpdate, "buku remove": handleRemove, "buku tag rename": handleRename,
 	"buku import": handleImport, "buku export": handleExport,

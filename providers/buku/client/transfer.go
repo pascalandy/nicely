@@ -55,6 +55,9 @@ func (c Client) contents(ctx context.Context, dir, file, subject string) ([]Book
 // It also gives the format and the number of bookmarks that buku found in the file.
 func (c Client) Import(ctx context.Context, call provider.Call, w Write, input, given string) (Change, string, int, error) {
 	kind, err := format(given, input)
+	if given == "chromium" {
+		kind, err = given, nil
+	}
 	if err != nil {
 		return Change{}, "", 0, err
 	}
@@ -75,6 +78,9 @@ func (c Client) Import(ctx context.Context, call provider.Call, w Write, input, 
 	}
 	count := 0
 	result, err := c.change(ctx, call, w, true, func(c Client, dir string, before []Bookmark) (step, error) {
+		if kind == "chromium" {
+			return c.browser(ctx, dir, input, before, &count)
+		}
 		file := filepath.Join(dir, "input."+kind)
 		if err := copyParts(input, file); err != nil {
 			return step{}, err
