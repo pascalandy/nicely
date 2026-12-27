@@ -142,3 +142,19 @@ func TestCheckPhaseUsageErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestSelectedModulesMustBeTidy(t *testing.T) {
+	stubLint(t)
+	root := sharedFixture(t)
+	put(t, root, "tools/cmd/read/main.go", "package main\nfunc main() {}\n")
+	for _, phase := range []string{"code", "all", "test"} {
+		r := invoke(t, root, "--phase", phase, "--keep-going")
+		if phase == "test" {
+			if r.err != nil || strings.Contains(r.stderr, "phase=tidy ") {
+				t.Fatalf("test hook ran code checks: %+v", r)
+			}
+		} else if r.err == nil || !strings.Contains(r.out, "-require example.com/check-fixture") {
+			t.Fatalf("%s missed unused module dependency: %+v", phase, r)
+		}
+	}
+}

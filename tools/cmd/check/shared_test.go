@@ -144,6 +144,7 @@ func TestLone(t *testing.T) {
 	put(t, root, "sdk/lone/lone.go", "package lone\n\nimport _ \"embed\"\n\n//go:embed words.toml\nvar Words string\n\nvar More = 1\n")
 	for _, args := range [][]string{{"--keep-going"}, {"--keep-going", "--jobs", "3"}} {
 		r := invoke(t, root, args...)
+		checkTierCoverage(t, r.stderr)
 		if r.err == nil || !strings.Contains(r.out, "script tests ran") || !strings.Contains(r.out, "template test ran") || strings.Count(r.stderr, "exit=7")+strings.Count(r.stderr, "exit status 7") < 2 {
 			t.Fatalf("%v: the red template test did not fail the check: %+v", args, r)
 		}

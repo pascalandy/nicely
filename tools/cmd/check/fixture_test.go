@@ -63,16 +63,16 @@ func fixture(t *testing.T) string {
 		"providers/leaf/spare.go":              "package leaf\nconst Spare = 2\n",
 		"providers/other/other.go":             "package other\nconst Value = 3\n",
 		"testdata/providers/sample/sample.go":  "package sample\nconst Value = 4\n",
-		"tools/go.mod":                         "module example.com/check-tools\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\nreplace example.com/check-fixture => ..\n",
-		"tools/cmd/read/main.go":               "package main\nfunc main() {}\n",
+		"tools/go.mod":                         "module example.com/check-tools\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\n\nreplace example.com/check-fixture => ..\n",
+		"tools/cmd/read/main.go":               "package main\nimport _ \"example.com/check-fixture\"\nfunc main() {}\n",
 		"tools/cmd/plan/main.go":               "package main\nfunc main() {}\n",
 		"tools/cmd/toolgraph/main.go":          "package main\nfunc main() {}\n",
 		"scripts/test.sh":                      "[[ \"$*\" == 'packages race' ]] && go list ./sdk/... ./internal/...\n",
 	}
 	for _, name := range []string{"standalone", "standalone-named"} {
 		base := "testdata/providers/" + name + "/"
-		files[base+"go.mod"] = "module example.com/" + name + "\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\nreplace example.com/check-fixture => ../../..\n"
-		files[base+"fixture.go"] = "package standalone\nconst Value = 1\n"
+		files[base+"go.mod"] = "module example.com/" + name + "\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\n\nreplace example.com/check-fixture => ../../..\n"
+		files[base+"fixture.go"] = "package standalone\nimport _ \"example.com/check-fixture\"\nconst Value = 1\n"
 	}
 	for name, data := range files {
 		put(t, root, name, data)

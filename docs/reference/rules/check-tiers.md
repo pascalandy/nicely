@@ -5,6 +5,8 @@ Which check command runs what, and which tier does CI select?
 ## Affected tier
 
 `just check` and `just check-fast` execute affected builds, formatting, both Go lint mechanisms, tests, changed-content security, and limits.
+Both the whole affected check and its code phase run `go mod tidy -diff` once per selected module, including modules selected only for tests.
+Python, release lint, and Gitleaks rule fixtures belong to the full tier. Changes to their scripts or configuration select that tier.
 They discover committed, staged, unstaged, deleted, renamed, and untracked paths against the merge base of `origin/main`.
 `--base <ref>` overrides `NCLY_CHECK_BASE`, which overrides that default.
 `--head <sha>` requires the exact checked-out commit.

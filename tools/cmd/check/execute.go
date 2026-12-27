@@ -69,11 +69,12 @@ func execute(ctx context.Context, o options, p plan) error {
 		timing("full", start, err)
 		return err
 	}
-	phases := []string{"build", "format", "lint", "vet", "test", "security", "limits"}
-	switch o.phase {
-	case "code":
-		phases = []string{"build", "format", "lint", "vet", "security", "limits"}
-	case "test":
+	phases := []string{"build", "format", "lint", "vet", "tidy"}
+	if o.phase == "all" {
+		phases = append(phases, "test")
+	}
+	phases = append(phases, "security", "limits")
+	if o.phase == "test" {
 		phases = []string{"test"}
 	}
 	var toolchain, vettool string
@@ -173,7 +174,7 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 		var selected []string
 		var formatFiles []string
 		for _, target := range p.Targets {
-			if target.Module == m.dir && !target.TestsOnly {
+			if target.Module == m.dir && (!target.TestsOnly || phase == "tidy") {
 				pattern := target.Package
 				if phase == "lint" {
 					rel, err := filepath.Rel(repositoryPath(root, m.dir), repositoryPath(root, target.Dir))
@@ -206,6 +207,9 @@ func packagePhase(ctx context.Context, o options, p plan, phase, toolchain, vett
 		dir := repositoryPath(root, m.dir)
 		var args, env []string
 		switch phase {
+		case "tidy":
+			args = []string{"go", "mod", "tidy", "-diff"}
+			selected = nil
 		case "build":
 			args = []string{"go", "build", "-o", os.DevNull}
 		case "format", "lint":
