@@ -57,7 +57,7 @@ func checkWriter(t *testing.T, p provider.Provider, command, name string, setup 
 	if c.Path != command || p.Handlers[command] == nil {
 		return fmt.Errorf("expected handler call for %q, got %q", command, c.Path)
 	}
-	c = machineCall(c, false)
+	c = machineCall(m, c, false)
 	delete(c.Flags, "force")
 	if kind != "create" {
 		c.Flags["force"] = "true"

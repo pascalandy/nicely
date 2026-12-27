@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/internal/programs"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -56,7 +57,7 @@ func checkRefusal(ctx context.Context, p provider.Provider, call provider.Call, 
 		return err
 	}
 	for _, mode := range []string{"dry_run", "run"} {
-		c := machineCall(call, mode == "dry_run")
+		c := machineCall(manifest, call, mode == "dry_run")
 		out := handler(ctx, c)
 		got, err := refusalVerdict(registry, out)
 		if err != nil {
@@ -91,8 +92,9 @@ func refusalVerdict(r contract.Registry, out contract.Outcome) (v contract.Verdi
 	return answer.Verdict, nil
 }
 
-func machineCall(call provider.Call, dry bool) provider.Call {
+func machineCall(manifest contract.Manifest, call provider.Call, dry bool) provider.Call {
 	c := call
+	programs.Bind(&c, manifest, c.Path)
 	c.Args = slices.Clone(call.Args)
 	c.Flags = map[string]string{}
 	maps.Copy(c.Flags, call.Flags)

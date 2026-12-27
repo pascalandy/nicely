@@ -34,7 +34,7 @@ func checkPrivate(t *testing.T, p provider.Provider, command string, c provider.
 	// Chdir rejects a parallel test or parent before changing process-wide state.
 	t.Chdir(".")
 	defer syscall.Umask(syscall.Umask(0o077))
-	c = machineCall(c, false)
+	c = machineCall(m, c, false)
 	v, err := refusalVerdict(m.Registry(), p.Handlers[command](t.Context(), c))
 	if err != nil {
 		return err

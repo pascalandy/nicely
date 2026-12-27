@@ -67,7 +67,7 @@ func checkDamage(t *testing.T, p provider.Provider, command string, c FileCase, 
 	if err != nil {
 		return err
 	}
-	call = machineCall(call, false)
+	call = machineCall(m, call, false)
 	out := p.Handlers[command](t.Context(), call)
 	v, err := refusalVerdict(m.Registry(), out)
 	if err != nil {

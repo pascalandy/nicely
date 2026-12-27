@@ -9,6 +9,8 @@ Use [Scenario commands](scenario-commands.md) for process exits, real CLI dispat
 It runs the handler with `--dry-run` first, then without it.
 Supply a validated call without `dry-run` and the expected `contract.Verdict`.
 Use isolated fixtures and fake dependencies.
+The kit binds programs from the command manifest before running a direct handler.
+Only the SDK can bind programs, and the call receives only those in `requires.bins` for its own command.
 The registry checks every returned error, item error, and warning before deciding the verdict.
 Both calls must return the expected leading error and exit with no effect or change to protected paths.
 

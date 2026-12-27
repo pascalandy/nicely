@@ -59,7 +59,7 @@ Each part has one owner: one package and one spec section.
 | 4 | Each provider | Preparation, business steps, result verification, catalog, skill, and recovery evidence beneath its provider root | `providers/<name>/` | Its `spec.md` |
 | 3 | Provider host | Discovery, manifests, dispatch, answer checks, and grants | `internal/cli/` | [Providers](contract/providers.md) |
 | 3 | Core commands | Help, completion, describe, doctor, auth, run, and tap, and core's catalog | `internal/cli/` | [core-spec.md](core-spec.md) |
-| 2 | Provider entry | One entry point that serves a provider as `ncly-<slug>` or bundled, the export of its sidecars, and its embedded workers | `sdk/provider/` | [SDK](contract/sdk.md) |
+| 2 | Provider entry | One entry point that serves a provider as `ncly-<slug>` or bundled, the export of its sidecars, and its embedded workers | `sdk/provider/`, `sdk/internal/programs/` | [SDK](contract/sdk.md) |
 | 2 | Provider repository | The subcommands of the recipes that its spec lists | `sdk/providerrepo/` | [Provider repository](contract/provider-repository.md) |
 | 2 | Wrap helper | One program that a handler runs, such as a worker: its check, input, environment, captured output, and failures | `sdk/wrap/` | [Wrapped programs](contract/wrap.md) |
 | 2 | Analyzers | The Go analyzers that core's `just lint` and `providerrepo check` run through `go vet -vettool` | `sdk/analysis/` | [Analyzers](contract/analyzers.md) |

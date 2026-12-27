@@ -26,6 +26,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	binding "github.com/pascalandy/nicely/sdk/internal/programs"
 	"github.com/spf13/cobra"
 )
 
@@ -54,6 +55,8 @@ type Provider struct {
 // and the handler then returns what it has.
 type Handler func(ctx context.Context, call Call) contract.Outcome
 
+type programs = binding.Set
+
 // Call is one validated call of a command.
 type Call struct {
 	// Path is the command path, such as "hello run".
@@ -80,7 +83,7 @@ type Call struct {
 	services []string
 	// programs holds the entry of each program that the command declares
 	// in requires.bins, which Requirement reads.
-	programs map[string]contract.Requirement
+	programs
 	// workers extracts the workers of the run for Worker.
 	workers *workers
 }

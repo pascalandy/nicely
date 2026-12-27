@@ -1,7 +1,7 @@
 # Test kit
 
 The [core rule index](README.md) lists SDK checks by owner.
-This part holds rules S09 to S18 and K01 to K05 for `sdk/providertest/`.
+This part holds rules S09 to S18 and K01 to K05 and K07 for `sdk/providertest/`.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -20,6 +20,7 @@ This part holds rules S09 to S18 and K01 to K05 for `sdk/providertest/`.
 | K03 | Each first-party file command needs a disturbance case | [Direct handler tests](../contract/direct-handler-tests.md) | [Coverage](../../../tools/cmd/plan/file_coverage_test.go), [Operand names](../../../tools/cmd/plan/file_operands_test.go), [Baseline growth](../../../tools/cmd/plan/limits_gaps.go), partial: a reviewer checks each new name in the lists |
 | K04 | Publish through the physical parent after a symlink | [Direct handler tests](../contract/direct-handler-tests.md) | [Linked output](../../../sdk/providertest/linked.go), [Linked test](../../../sdk/providertest/linked_test.go) |
 | K05 | A private umask limits new files and folders | [Direct handler tests](../contract/direct-handler-tests.md) | [Permissions](../../../sdk/providertest/private.go), [Permissions test](../../../sdk/providertest/private_test.go) |
+| K07 | Bind only the programs that the command declares | [Direct handler tests](../contract/direct-handler-tests.md) | [Binding](../../../sdk/internal/programs/programs.go), [tests](../../../sdk/providertest/binding_test.go) |
 
 [kit]: ../../../sdk/providertest/providertest.go
 [kit-build]: ../../../sdk/providertest/build.go

@@ -8,6 +8,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	binding "github.com/pascalandy/nicely/sdk/internal/programs"
 	"github.com/pascalandy/nicely/sdk/runner"
 	"golang.org/x/term"
 )
@@ -25,10 +26,7 @@ func (l loaded) handle(s selection, p *i18n.Printer, g command.Globals, codes co
 	call := s.call
 	call.JSON, call.Printer = g.JSON, p
 	call.domain, call.services = l.manifest.Slug(), s.command.Requires.Keys
-	call.programs = map[string]contract.Requirement{}
-	for _, name := range s.command.Requires.Bins {
-		call.programs[name] = l.manifest.Requirements[name]
-	}
+	binding.Bind(&call, l.manifest, call.Path)
 	call.workers = &workers{resources: l.Resources, domain: l.manifest.Domain}
 	call.Mode = contract.DetectMode(term.IsTerminal(int(os.Stdin.Fd())), term.IsTerminal(int(stdout.Fd())), g.NoInput, g.JSON, os.LookupEnv)
 	call.Stdin, call.Stdout, call.Stderr = os.Stdin, io.Writer(out), io.Writer(stderr)

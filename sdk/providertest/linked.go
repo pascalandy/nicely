@@ -69,7 +69,7 @@ func checkLinked(t *testing.T, p provider.Provider, command, name string, setup 
 		if err != nil {
 			return err
 		}
-		call := machineCall(c, dry)
+		call := machineCall(m, c, dry)
 		out := p.Handlers[command](t.Context(), call)
 		if dry && out.Effect != contract.NoEffect {
 			return fmt.Errorf("dry run reported an effect")
