@@ -165,7 +165,7 @@ func (s *stagedOutput) publish() error {
 		return &RuntimeError{Reason: "could not set ffmpeg output permissions"}
 	}
 	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
-		return &RuntimeError{Reason: "could not install ffmpeg output"}
+		return err
 	}
 	s.moved = true
 	_ = os.RemoveAll(s.stageDir)

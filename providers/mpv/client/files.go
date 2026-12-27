@@ -230,21 +230,17 @@ func (s *stagedOutput) publish(force bool) (int64, error) {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return 0, &OutputFailedError{Reason: "could not set output file permissions"}
 	}
-	if !force {
-		if err := os.Link(s.path, s.dest); err != nil {
-			if errors.Is(err, os.ErrExist) {
-				return 0, &OverwriteConflictError{Path: s.dest, Reason: "destination appeared before publication"}
-			}
-			return 0, &OutputFailedError{Reason: "could not link staged output to destination"}
+	f := platform.StagedFile{Stage: s.path, Path: s.dest}
+	if force {
+		f.Before = s.before
+	}
+	if err := platform.PublishStaged(f); err != nil {
+		if !force && errors.Is(err, os.ErrExist) {
+			return 0, errors.Join(&OverwriteConflictError{Path: s.dest, Reason: "destination appeared before publication"}, err)
 		}
-		_ = os.RemoveAll(s.stageDir)
-		s.stageDir = ""
-		s.moved = true
-		return info.Size(), nil
+		return 0, errors.Join(&OutputFailedError{Reason: "could not move staged output to destination"}, err)
 	}
-	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
-		return 0, &OutputFailedError{Reason: "could not move staged output to destination"}
-	}
+
 	_ = os.RemoveAll(s.stageDir)
 	s.stageDir = ""
 	s.moved = true

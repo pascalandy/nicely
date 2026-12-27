@@ -120,7 +120,7 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 		}
 	}
 	if err := platform.PublishStaged(platform.StagedFile{Stage: payload, Path: resolved, Before: existingInfo}); err != nil {
-		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
+		return WriteResult{}, err
 	}
 	if err := reportStaged.publish(); err != nil {
 		return WriteResult{}, err
@@ -202,7 +202,7 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)
 	}
 	if err := platform.PublishStaged(files...); err != nil {
-		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
+		return WriteResult{}, err
 	}
 	if len(outputs) == 0 {
 		return WriteResult{}, &StreamNotFoundError{Reason: "no attachment streams found"}

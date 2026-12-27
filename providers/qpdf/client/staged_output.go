@@ -137,7 +137,7 @@ func (s *stagedOutput) publish() error {
 		return &RuntimeError{Reason: "could not set qpdf output permissions"}
 	}
 	if err := platform.PublishStaged(platform.StagedFile{Stage: s.file.Name(), Path: s.dest, Before: s.before}); err != nil {
-		return &RuntimeError{Reason: "could not install qpdf output"}
+		return err
 	}
 	s.moved = true
 	return nil

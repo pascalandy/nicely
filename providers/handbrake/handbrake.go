@@ -149,6 +149,9 @@ func (r *request) problem(code contract.Code, message, hint string, data fields)
 }
 
 func (r *request) failure(err error) contract.Outcome {
+	if out, ok := provider.PublicationFailure(r.call, err); ok {
+		return out
+	}
 	var wrapped *client.WrapOutcomeError
 	if errors.As(err, &wrapped) {
 		return wrapped.Outcome

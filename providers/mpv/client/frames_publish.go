@@ -28,10 +28,10 @@ func publishFrames(stageDir, outDir string, names []string, force bool, before m
 	}
 	if err := platform.PublishStaged(staged...); err != nil {
 		var pathErr *os.PathError
-		if errors.Is(err, os.ErrExist) && errors.As(err, &pathErr) {
-			return nil, &OverwriteConflictError{Path: pathErr.Path, Reason: "frame destination appeared before publication"}
+		if !force && errors.Is(err, os.ErrExist) && errors.As(err, &pathErr) {
+			return nil, errors.Join(&OverwriteConflictError{Path: pathErr.Path, Reason: "frame destination appeared before publication"}, err)
 		}
-		return nil, &OutputFailedError{Reason: "could not publish extracted frame"}
+		return nil, errors.Join(&OutputFailedError{Reason: "could not publish extracted frame"}, err)
 	}
 	return files, nil
 }

@@ -57,7 +57,7 @@ func (s *stagedOutput) publish() (int64, error) {
 		return 0, &RuntimeError{Reason: "could not set editly output permissions"}
 	}
 	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
-		return 0, &RuntimeError{Reason: "could not publish editly output"}
+		return 0, err
 	}
 	return info.Size(), nil
 }

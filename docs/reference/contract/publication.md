@@ -100,9 +100,15 @@ A failure before publication leaves the destination untouched. The SDK removes i
 Use `platform.PublishStaged` when the program already produced and verified a staged file.
 Set `StagedFile.Before` before the first tool call that can change the destination.
 Pass nil when the destination was absent, even with `--force`.
-A new file uses an exclusive link. A replacement requires the same file and unchanged metadata including change time.
+A new file uses an exclusive rename, with a hard link as fallback when the filesystem lacks that operation.
+A replacement requires the same file and unchanged metadata including change time.
 The caller owns staging cleanup and overwrite consent.
 A comparison cannot protect against a writer between the last check and rename.
 Each `StagedFile` names the private file in `Stage` and the destination in `Path`.
 For a group, the SDK checks every file first, then checks each replacement again immediately before moving the original.
 On failure it tries to roll back earlier moves, leaving any newer edits alone.
+When neither operation works, the command fails without overwriting an existing file.
+Backups stay beside the destination, outside the private staging folder.
+If rollback cannot restore a backup, the error names the saved file so the user can recover it.
+`provider.PublicationFailure` gives a specific message and hint for an output conflict or incomplete recovery.
+It preserves the provider's error code for a conflict. Recovery errors use `RUNTIME`.

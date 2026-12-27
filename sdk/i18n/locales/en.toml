@@ -677,3 +677,19 @@ other = 'manifest.toml:{{.Position}}: {{.Kind}} {{.Code}} never observed for `nc
 ["extensiontest.code_untested"]
 description = "The kit logs one UAT reservation per untested declaration. Position is its manifest line and column. Kind, Code, Commands, and Modes identify its scope. Reason is the author's explanation and issue URL."
 other = 'manifest.toml:{{.Position}}: {{.Kind}} {{.Code}} untested (commands={{.Commands}}; modes={{.Modes}}): {{.Reason}}'
+
+["provider.output_changed"]
+description = "A competing writer created, changed or removed the destination during processing."
+other = "Another program changed the output during processing. Nicely kept the other program's change."
+
+["provider.output_changed_hint"]
+description = "Next step after an output conflict. Do not suggest forcing a retry."
+other = "Check the destination before retrying, or choose a different output path."
+
+["provider.recovery_needed"]
+description = "A failed group publication left original files at the quoted backup paths in Backups."
+other = "Nicely could not restore every original file. It saved the originals here: {{.Backups}}."
+
+["provider.recovery_hint"]
+description = "Advice when restoring a backup could overwrite another writer's work."
+other = "Compare the saved originals with the current outputs before moving or deleting any file."

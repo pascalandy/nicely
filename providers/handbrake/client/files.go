@@ -110,26 +110,23 @@ func (s *stagedOutput) publish(allowOverwrite bool) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
+	f := platform.StagedFile{Stage: s.path, Path: s.dest}
 	if allowOverwrite {
-		if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
-			return 0, &RuntimeError{Reason: "could not publish handbrake output"}
-		}
-		s.moved = true
-		return size, nil
+		f.Before = s.before
 	}
-	// os.Link fails atomically with os.ErrExist when a destination appeared after check time.
-	if err := os.Link(s.path, s.dest); err != nil {
-		if errors.Is(err, os.ErrExist) {
-			return 0, &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
-		}
-		if _, statErr := os.Lstat(s.dest); statErr == nil {
-			return 0, &ConfirmationRequiredError{Path: s.dest, Reason: "destination appeared before publish"}
-		}
-		return 0, &RuntimeError{Reason: "could not publish handbrake output"}
+	if err := platform.PublishStaged(f); err != nil {
+		return 0, publishError(err, allowOverwrite)
 	}
 	s.moved = true
-	_ = os.Remove(s.path)
 	return size, nil
+}
+
+func publishError(err error, allowOverwrite bool) error {
+	var pathErr *os.PathError
+	if !allowOverwrite && errors.Is(err, os.ErrExist) && errors.As(err, &pathErr) {
+		return errors.Join(&ConfirmationRequiredError{Path: pathErr.Path, Reason: "destination appeared before publish"}, err)
+	}
+	return errors.Join(&RuntimeError{Reason: "could not publish handbrake output"}, err)
 }
 
 func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
@@ -145,11 +142,7 @@ func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
 		files = append(files, f)
 	}
 	if err := platform.PublishStaged(files...); err != nil {
-		var pathErr *os.PathError
-		if !allowOverwrite && errors.Is(err, os.ErrExist) && errors.As(err, &pathErr) {
-			return &ConfirmationRequiredError{Path: pathErr.Path, Reason: "destination appeared before publish"}
-		}
-		return &RuntimeError{Reason: "could not publish handbrake output"}
+		return publishError(err, allowOverwrite)
 	}
 	for _, s := range outputs {
 		s.moved = true

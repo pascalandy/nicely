@@ -48,7 +48,7 @@ func (s *stagedDir) destination(path string) (ResolvedTarget, error) {
 	}
 	target, err := ResolveOutputTarget(path, "output")
 	if err == nil && target.Info != nil {
-		return ResolvedTarget{}, &RuntimeError{Reason: "output appeared during rendering"}
+		return ResolvedTarget{}, platform.ErrOutputChanged
 	}
 	return target, err
 }
@@ -70,7 +70,7 @@ func (s *stagedDir) publishFile(stagedPath string, destTarget ResolvedTarget) er
 		return &RuntimeError{Reason: "could not set output file permissions"}
 	}
 	if err := platform.PublishStaged(platform.StagedFile{Stage: stagedPath, Path: destTarget.Resolved, Before: destTarget.Info}); err != nil {
-		return &RuntimeError{Reason: "could not publish staged output"}
+		return err
 	}
 	return nil
 }

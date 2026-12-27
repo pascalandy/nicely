@@ -264,7 +264,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 		}
 		if info, statErr := os.Lstat(prev); statErr == nil && info.Mode().IsRegular() {
 			if was := stage.before[prev].Info; was == nil || !platform.Unchanged(was, info) {
-				return ClipSequenceResult{}, &RuntimeError{Reason: "stale clip changed during rendering"}
+				return ClipSequenceResult{}, platform.ErrOutputChanged
 			}
 			if rmErr := os.Remove(prev); rmErr != nil {
 				return ClipSequenceResult{}, &RuntimeError{Reason: "could not remove stale clip file"}
