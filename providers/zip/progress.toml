@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "4d5b0882a9173f4137bdbb4678bdae2a4c993e7eaf9f628a1889d3e9a5024dbe"
+selection_sha256 = "12b9b77bb499cffb567be2369255590802486ebbc0abd36d51fe39fecf8c61e1"
 
 [[jobs]]
 id = "create"
@@ -114,7 +114,7 @@ source = "zip"
 flags = ["-m"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "prompt"
@@ -131,7 +131,7 @@ source = "zip"
 flags = ["-P"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "unzip-password"
@@ -140,7 +140,7 @@ source = "unzip"
 flags = ["-P"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "zip-help"

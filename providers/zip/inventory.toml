@@ -70,7 +70,7 @@ id = "move"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "prompt"
@@ -83,14 +83,14 @@ id = "zip-password"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "unzip-password"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "zip-help"
