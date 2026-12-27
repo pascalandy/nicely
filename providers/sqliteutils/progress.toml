@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils query"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils execute"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils memory"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--save"]
 class = "command"
 wave = 1
 command = "sqliteutils save"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils insert"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils upsert"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils insert-files"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils bulk"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils rows"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils tables"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils views"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils schema"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -130,7 +154,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils indexes"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -140,7 +166,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils triggers"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -150,7 +178,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils analyze-tables"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -160,7 +190,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils create-database"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -170,7 +202,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils create-table"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -180,7 +214,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils create-view"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -190,7 +226,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils create-index"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -200,7 +238,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils transform"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -210,7 +250,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils extract"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -220,7 +262,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils add-column"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -230,7 +274,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils add-foreign-key"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -240,7 +286,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils add-foreign-keys"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -250,7 +298,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils index-foreign-keys"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -260,7 +310,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils rename-table"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -270,7 +322,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils duplicate"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -280,7 +334,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils drop-table"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -290,7 +346,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils drop-view"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -300,7 +358,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils drop-index"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -310,7 +370,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils enable-fts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -320,7 +382,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils populate-fts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -330,7 +394,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils rebuild-fts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -340,7 +406,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils disable-fts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -350,7 +418,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils search"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -360,7 +430,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils enable-counts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -370,7 +442,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils reset-counts"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -380,7 +454,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils optimize"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -390,7 +466,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils analyze"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -400,7 +478,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils vacuum"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -410,7 +490,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils enable-wal"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -420,7 +502,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils disable-wal"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -430,7 +514,9 @@ flags = []
 class = "command"
 wave = 1
 command = "sqliteutils dump"
-status = "implemented"
+status = "tested"
+tool_version = "4.4"
+evidence = "providers/sqliteutils/live.json"
 owner = "Codex"
 
 [[jobs]]
