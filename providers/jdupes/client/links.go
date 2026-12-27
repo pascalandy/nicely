@@ -126,12 +126,6 @@ func (c Client) replace(p Changes, src, dst string) error {
 	switch p.Action {
 	case "hardlink":
 		err = os.Link(src, tmp)
-	case "symlink":
-		target, e := relative(src, dst)
-		if e != nil {
-			return e
-		}
-		err = os.Symlink(target, tmp)
 	case "split":
 		err = clone(src, tmp, c.Files[dst].Mode().Perm(), p.signatures[src])
 	default:
@@ -154,27 +148,6 @@ func (c Client) replace(p Changes, src, dst string) error {
 		return errResult
 	}
 	return nil
-}
-
-func relative(src, dst string) (string, error) {
-	// Resolve links before making paths absolute. Cleaning first changes link/.. .
-	a, err := filepath.EvalSymlinks(src)
-	if err != nil {
-		return "", err
-	}
-	b, err := filepath.EvalSymlinks(parent(dst))
-	if err != nil {
-		return "", err
-	}
-	a, err = filepath.Abs(a)
-	if err != nil {
-		return "", err
-	}
-	b, err = filepath.Abs(b)
-	if err != nil {
-		return "", err
-	}
-	return filepath.Rel(b, a)
 }
 
 func clone(src, path string, mode os.FileMode, want [32]byte) error {

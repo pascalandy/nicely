@@ -196,6 +196,7 @@ func (c Client) Unique(ctx context.Context, call provider.Call) ([]string, error
 		return paths, err
 	}
 	seen := map[identity]bool{}
+	checkedLinks := false
 	for _, path := range strings.Split(string(body), "\x00") {
 		if c.Files[path] == nil && c.Files["./"+path] != nil {
 			path = "./" + path
@@ -205,6 +206,19 @@ func (c Client) Unique(ctx context.Context, call provider.Call) ([]string, error
 			return nil, errResult
 		}
 		id := key(info)
+		// -u can list an alias of a file matched under another name.
+		if !checkedLinks && info.Sys().(*syscall.Stat_t).Nlink > 1 {
+			m, err := c.Scan(ctx, call)
+			if err != nil {
+				return nil, err
+			}
+			for _, group := range m.Groups {
+				for _, name := range group {
+					seen[key(c.Files[name])] = true
+				}
+			}
+			checkedLinks = true
+		}
 		if !seen[id] {
 			paths = append(paths, DisplayPath(path))
 			seen[id] = true

@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "cdf79d5c3a819ebf06f37dd967b3240a236b5d22afc4bbf7f0e9f045ef09d075"
+selection_sha256 = "1a742ecd7db081a1956dfeff6d5668f1597a58af3348d703969521f18ace3b69"
 
 [[jobs]]
 id = "find"
@@ -115,12 +115,9 @@ evidence = "providers/jdupes/live.json"
 id = "delete"
 source = "jdupes"
 flags = ["-d", "-N"]
-class = "command"
-wave = 1
-command = "jdupes delete"
-status = "blocked"
-owner = "human"
-last_failure = "Principle 4 requires SDK trash support (COR-629) before deleting files."
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely jdupes ; exclure la suppression de fichiers et les liens symboliques, que nos contrôles ne savent pas encore prouver, et livrer les onze autres fonctions (90 %)"
 
 [[jobs]]
 id = "hardlink"
@@ -138,11 +135,9 @@ evidence = "providers/jdupes/operations_test.go:51"
 id = "symlink"
 source = "jdupes"
 flags = ["-l"]
-class = "command"
-wave = 1
-status = "implemented"
-command = "jdupes symlink"
-owner = "Codex"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely jdupes ; exclure la suppression de fichiers et les liens symboliques, que nos contrôles ne savent pas encore prouver, et livrer les onze autres fonctions (90 %)"
 
 [[jobs]]
 id = "split"

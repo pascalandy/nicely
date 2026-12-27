@@ -61,7 +61,7 @@ func TestMissing(t *testing.T) {
 	for path := range Provider.Handlers {
 		call := invocation(t, strings.TrimPrefix(path, "jdupes "), dir)
 		switch path {
-		case "jdupes index", "jdupes dedupe", "jdupes clean", "jdupes backup", "jdupes split", "jdupes symlink", "jdupes hardlink":
+		case "jdupes index", "jdupes dedupe", "jdupes clean", "jdupes backup", "jdupes split", "jdupes hardlink":
 			if path == "jdupes index" || path == "jdupes clean" || path == "jdupes backup" {
 				call.Args = append(call.Args, filepath.Join(t.TempDir(), "out"))
 			}

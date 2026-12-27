@@ -56,7 +56,7 @@ func TestLinks(t *testing.T) {
 	if err := os.Chmod("tree/b", 0o640); err != nil {
 		t.Fatal(err)
 	}
-	for _, verb := range []string{"hardlink", "split", "symlink"} {
+	for _, verb := range []string{"hardlink", "split"} {
 		call := invocation(t, verb, "tree")
 		call.Flags["dry-run"] = "true"
 		before := stat(t, "tree/b")
@@ -76,11 +76,6 @@ func TestLinks(t *testing.T) {
 			data, err := os.ReadFile(path)
 			if err != nil || string(data) != "abc" || stat(t, path).Mode().Perm() != 0o600 {
 				t.Fatalf("%s changed contents or mode: %s", verb, path)
-			}
-		}
-		if verb == "symlink" {
-			if target, err := os.Readlink("tree/b"); err != nil || target != "a" {
-				t.Fatal(target, err)
 			}
 		}
 	}
@@ -181,5 +176,30 @@ func TestByteNames(t *testing.T) {
 	groups := success(t, invocation(t, "find", "tree"))["groups"].([][]string)
 	if len(groups) != 1 || strings.Join(groups[0], ",") != "tree/a,tree/b,base64:dHJlZS94/w==" {
 		t.Fatal(groups)
+	}
+}
+
+func TestDuplicateAliases(t *testing.T) {
+	fixture(t)
+	if err := os.Link("tree/b", "tree/b2"); err != nil {
+		t.Fatal(err)
+	}
+	file(t, "tree/c", "abc")
+	file(t, "tree/u", "only")
+	if os.Getenv("NCLY_DISTILL_LIVE") != "1" {
+		fake(t, `case "$2" in
+		-u) printf 'tree/b2\0tree/u\0\n' ;;
+		-B) printf '  [SRC] tree/a\n  ====> tree/b\n  ====> tree/b2\n  ====> tree/c\n\n' ;;
+		*) printf 'tree/a\0tree/b\0tree/c\0\n' ;;
+		esac`)
+	}
+	paths := success(t, invocation(t, "unique", "tree"))["paths"].([]string)
+	if len(paths) != 1 || paths[0] != "tree/u" {
+		t.Errorf("unexpected unique files: %v", paths)
+	}
+	call := invocation(t, "dedupe", "tree")
+	call.Flags["force"] = "true"
+	if got := success(t, call)["duplicates"]; got != 2 {
+		t.Fatal(got)
 	}
 }

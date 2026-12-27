@@ -130,10 +130,6 @@ other = "Share identical extents on a supported filesystem. Files remain separat
 description = "jdupes effect hardlink message"
 other = "Replace copies with links sharing one inode, mode and future edits. Each replaced copy loses its own mode. Changes: {{.Total}}"
 
-["jdupes.effect.symlink"]
-description = "jdupes effect symlink message"
-other = "Replace copies with relative symlinks. They use the target mode and break if the target moves. Changes: {{.Total}}"
-
 ["jdupes.effect.split"]
 description = "jdupes effect split message"
 other = "Copy linked names to independent files. The current mode is preserved, but earlier metadata cannot be recovered. Changes: {{.Total}}"
@@ -177,10 +173,6 @@ other = "Refresh a database and save its previous contents beside the output wit
 ["jdupes.command.hardlink"]
 description = "jdupes command hardlink message"
 other = "Replace duplicate copies with hard links to the first file"
-
-["jdupes.command.symlink"]
-description = "jdupes command symlink message"
-other = "Replace duplicate copies with relative symbolic links"
 
 ["jdupes.command.split"]
 description = "jdupes command split message"

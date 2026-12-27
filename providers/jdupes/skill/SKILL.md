@@ -15,7 +15,6 @@ Paths prefixed with `base64:` encode the original path bytes, including names th
 - Use `ncly jdupes check` for a yes or no and `ncly jdupes unique` for files without a match
 - Use `ncly jdupes dedupe` to share extents on supported filesystems such as Btrfs, XFS with reflinks, or APFS
 - Use `ncly jdupes hardlink` to share one inode, mode and future edits. A replaced copy loses its own mode
-- Use `ncly jdupes symlink` for relative links. Each uses its target's mode and breaks if the target moves
 - Use `ncly jdupes split` to turn hard links in the scan into independent copies. Their current permissions remain, but earlier metadata cannot be recovered
 
 Use `--min-size` in bytes, `--extension` with comma-separated extensions, or `--one-file-system` to limit matching.

@@ -31,7 +31,7 @@ var Provider = provider.Provider{
 	Handlers: map[string]provider.Handler{
 		"jdupes find": handle, "jdupes report": handle, "jdupes summary": handle,
 		"jdupes unique": handle, "jdupes check": handle, "jdupes dedupe": handle,
-		"jdupes hardlink": handle, "jdupes symlink": handle, "jdupes split": handle,
+		"jdupes hardlink": handle, "jdupes split": handle,
 		"jdupes index": handle, "jdupes clean": handle, "jdupes backup": handle,
 	},
 }
@@ -81,7 +81,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		return failure(call, err)
 	}
 	switch call.Path {
-	case "jdupes dedupe", "jdupes hardlink", "jdupes symlink", "jdupes split":
+	case "jdupes dedupe", "jdupes hardlink", "jdupes split":
 		return change(ctx, call, c, m)
 	}
 	for _, group := range m.Groups {

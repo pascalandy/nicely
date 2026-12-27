@@ -13,7 +13,7 @@ kind = "help"
 revision = "1.31.3"
 location = "sources/help.txt"
 sha256 = "8666589f38d057dabfa595fedd624b14c5580ed0832c93928b5cf57f7e8fc401"
-items = ["find", "summary", "report", "check", "unique", "dedupe", "index", "delete", "hardlink", "symlink", "split", "help", "version", "recursive"]
+items = ["find", "summary", "report", "check", "unique", "dedupe", "index", "delete", "hardlink", "symlink", "split", "help", "version", "recursive", "database", "min-size", "extension", "one-file-system", "also", "recursive-summary"]
 
 [[sources]]
 id = "database"
@@ -72,6 +72,8 @@ depends_on = []
 id = "delete"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "nicely jdupes ; exclure la suppression de fichiers et les liens symboliques, que nos contrôles ne savent pas encore prouver, et livrer les onze autres fonctions (90 %)"
 
 [[jobs]]
 id = "hardlink"
@@ -82,6 +84,8 @@ depends_on = []
 id = "symlink"
 class = "command"
 depends_on = []
+reason = "excluded-by-human"
+quote = "nicely jdupes ; exclure la suppression de fichiers et les liens symboliques, que nos contrôles ne savent pas encore prouver, et livrer les onze autres fonctions (90 %)"
 
 [[jobs]]
 id = "split"
@@ -187,7 +191,7 @@ source_id = "help"
 kind = "operation"
 source = "jdupes"
 flags = ["-d", "-N"]
-target = "result"
+target = "exclusion"
 job = "delete"
 
 [[coverage]]
@@ -205,7 +209,7 @@ source_id = "help"
 kind = "operation"
 source = "jdupes"
 flags = ["-l"]
-target = "result"
+target = "exclusion"
 job = "symlink"
 
 [[coverage]]
@@ -245,3 +249,69 @@ target = "parameter"
 job = "find"
 name = "recursive"
 assertion = "recursive"
+
+[[coverage]]
+id = "database"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-y"]
+target = "parameter"
+job = "find"
+name = "database"
+assertion = "cache"
+
+[[coverage]]
+id = "min-size"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-X"]
+target = "parameter"
+job = "summary"
+name = "min-size"
+assertion = "minimum"
+
+[[coverage]]
+id = "extension"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-u", "-X"]
+target = "parameter"
+job = "unique"
+name = "extension"
+assertion = "extensions"
+
+[[coverage]]
+id = "one-file-system"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-1"]
+target = "parameter"
+job = "summary"
+name = "one-file-system"
+assertion = "many"
+
+[[coverage]]
+id = "also"
+source_id = "help"
+kind = "example"
+source = "jdupes"
+flags = ["-Y", "-y"]
+target = "parameter"
+job = "index"
+name = "also"
+assertion = "additional"
+
+[[coverage]]
+id = "recursive-summary"
+source_id = "help"
+kind = "flag"
+source = "jdupes"
+flags = ["-m", "-r"]
+target = "parameter"
+job = "summary"
+name = "recursive"
+assertion = "nested-summary"

@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "816d8bc0439c80846f7c74640cca0b0418654dbf18d34e784e58acc5a8b4df3c"
+inventory_sha256 = "9d06f41d7f30cfe1e10bde13b13cdf3260301456712b8c848021d86863708230"
+previous_sha256 = "cdf79d5c3a819ebf06f37dd967b3240a236b5d22afc4bbf7f0e9f045ef09d075"
+approval = "« nicely jdupes ; exclure la suppression de fichiers et les liens symboliques, que nos contrôles ne savent pas encore prouver, et livrer les onze autres fonctions (90 %) » Pascal, 2026-12-26, Alfred. Deletion requires SDK trash support (COR-629). The verifier rejects symbolic links in output trees. « nicely ; oui, ajouter à la liste toute option oubliée si elle est déjà prouvée et si aucun contrôle ne change »"
 request = "all"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["find", "summary", "report", "check", "unique", "dedupe", "index", "clean", "backup", "delete", "hardlink", "symlink", "split"]
+selected = ["find", "summary", "report", "check", "unique", "dedupe", "index", "clean", "backup", "hardlink", "split"]
