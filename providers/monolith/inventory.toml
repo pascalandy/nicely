@@ -27,6 +27,7 @@ items = [
   "rebase-page",
   "unwrap-noscript",
   "save-url",
+  "save-remote-url",
   "allow-real-domain",
   "block-real-domain",
   "cookie-file",
@@ -67,6 +68,11 @@ depends_on = []
 
 [[jobs]]
 id = "save-url"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save-remote-url"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
@@ -223,10 +229,19 @@ job = "unwrap-noscript"
 id = "save-url"
 source_id = "monolith-help"
 kind = "operation"
+source = "monolith <file URL>"
+flags = ["-d", "-o"]
+target = "result"
+job = "save-url"
+
+[[coverage]]
+id = "save-remote-url"
+source_id = "monolith-help"
+kind = "operation"
 source = "monolith"
 flags = []
 target = "exclusion"
-job = "save-url"
+job = "save-remote-url"
 
 [[coverage]]
 id = "allow-real-domain"

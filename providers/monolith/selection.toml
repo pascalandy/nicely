@@ -1,9 +1,16 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "b518be71730d967dfccea5b6f785cac62e85063ee8879c9fae0b0feef088b1fa"
+inventory_sha256 = "6a945eca6cf45a4e721a9573b30be1c899d29e072b512462593e22a0e7af3481"
+previous_sha256 = "b407a01d046562c556f50e241b3f3e6a01aa2964f51016c8f3be02623ad05e43"
+approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "save a local HTML file and its local assets as one HTML file, with or without each kind of asset. Leave out every URL input and every real domain for -d and -B"
 
 [[waves]]
 id = 1
 chosen = "save a local HTML file and its local assets as one HTML file, with or without each kind of asset. Leave out every URL input and every real domain for -d and -B"
 selected = ["save-page", "save-without-assets", "save-isolated"]
+
+[[waves]]
+id = 2
+chosen = "Add local file URLs with an empty host or localhost to monolith save"
+selected = ["save-url"]

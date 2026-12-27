@@ -16,7 +16,7 @@ read = "the options, and the calls on page.html"
 
 [[facts]]
 kind = "sourced"
-statement = "Network: with --domain and a domain that no page names, a remote asset stays a web address, with no request. A URL input, a real domain, and --blacklist-domains with a false domain each sent a request, so those functions need a download or a server. The provider always passes blocked.invalid, a reserved name that never resolves, and takes only local files."
+statement = "Network: with --domain and a domain that no page names, a remote asset stays a web address, with no request. An HTTP input, a real domain, and --blacklist-domains with a false domain each sent a request, so those functions need a download or a server. The provider always passes blocked.invalid, a reserved name that never resolves, and takes only local files by path or file URL with an empty host or localhost."
 source = "sources/monolith-network.txt"
 revision = "2.10.1"
 read = "network, with a loopback server on port 8765"

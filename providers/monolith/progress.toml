@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "b407a01d046562c556f50e241b3f3e6a01aa2964f51016c8f3be02623ad05e43"
+selection_sha256 = "bd676b13724ac4e855214ce5d4490659de03260b481389a83d8fb1f3ff6cb520"
 
 [[jobs]]
 id = "save-page"
@@ -55,6 +55,16 @@ status = "missing"
 
 [[jobs]]
 id = "save-url"
+source = "monolith <file URL>"
+flags = ["-d", "-o"]
+class = "command"
+wave = 2
+command = "monolith save"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "save-remote-url"
 source = "monolith"
 flags = []
 status = "out-of-scope"

@@ -1026,6 +1026,205 @@
        }
       }
      }
+    },
+    {
+     "Job": "save-url",
+     "ID": "save-url",
+     "Args": [
+      "save",
+      "file:///proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "localhost-url",
+     "Args": [
+      "save",
+      "file://localhost/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "url-dry-run",
+     "Args": [
+      "save",
+      "file:///proc/self/cwd/page.html",
+      "out.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "embedded_files": 8,
+       "images": 4,
+       "styles": 2,
+       "scripts": 1,
+       "fonts": 1,
+       "frames": 1,
+       "audio": 1,
+       "videos": 1,
+       "missing_assets": 0,
+       "remote_assets": 0,
+       "local_links": 0,
+       "outside_files": 0,
+       "isolated": false,
+       "dry_run": true,
+       "overwrite": false
+      },
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "remote-host",
+     "Args": [
+      "save",
+      "file://example.com/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "loopback-host",
+     "Args": [
+      "save",
+      "file://127.0.0.1/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "port",
+     "Args": [
+      "save",
+      "file://localhost:80/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "http-server",
+     "Args": [
+      "save",
+      "http://localhost/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-url",
+     "ID": "https-download",
+     "Args": [
+      "save",
+      "https://example.com/proc/self/cwd/page.html",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      }
+     }
     }
    ]
   }
