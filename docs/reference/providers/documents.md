@@ -15,3 +15,4 @@ This page is part of [First-party providers](../providers.md).
 | `scanimage` | external | `scanimage` | none | none | Scan pages from a scanner of this machine into image files, and list scanners and their options | Distilled; verified with `just distill verify` |
 | `sdcv` | external | `sdcv` | none | none | List local StarDict dictionaries, look up words and search definitions | Distilled; verified with `just distill verify` |
 | `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |
+| `zk` | external | `zk` | none | none | Create, search, and index local Markdown notebooks | Distilled; verified with `just distill verify` |

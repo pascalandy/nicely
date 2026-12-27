@@ -9,3 +9,4 @@
 | `scanimage` | Scan pages from a scanner of this machine into image files, and list scanners and their options. |
 | `sdcv` | List local StarDict dictionaries, look up words and search definitions using exact, fuzzy or wildcard queries. |
 | `tesseract` | Read text from an image with optical character recognition (OCR). Create hOCR or a searchable PDF. |
+| `zk` | Create, search, link, and index local Markdown notes. |
