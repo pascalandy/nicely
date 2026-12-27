@@ -242,9 +242,9 @@ func definitions(text string) map[string]string {
 // or by reference, and why each other link reaches none. file is the path of
 // the index from root.
 func cellLinks(root, file, cell string, refs map[string]string) (targets, broken []string) {
-	cell = codeSpan.ReplaceAllString(cell, "")
+	cell = markdown.CodeSpan.ReplaceAllString(cell, "")
 	var raw []string
-	for _, m := range mdLink.FindAllStringSubmatch(cell, -1) {
+	for _, m := range markdown.Link.FindAllStringSubmatch(cell, -1) {
 		raw = append(raw, m[1])
 	}
 	for _, m := range refLink.FindAllStringSubmatch(cell, -1) {

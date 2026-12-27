@@ -55,8 +55,6 @@ var (
 	codeAfter    = regexp.MustCompile("\\b[Cc]ode `([^`]+)`")
 	envelope     = regexp.MustCompile(`"(?:errors|warnings)"\s*:\s*\\?\[`)
 	jsonCode     = regexp.MustCompile(`"code"\s*:\s*"([^"]*)"`)
-	codeSpan     = regexp.MustCompile("`([^`]+)`")
-	mdLink       = regexp.MustCompile(`\]\(([^)\s]+)\)`)
 )
 
 func main() {
@@ -203,7 +201,7 @@ func checkProse(file, text string, codes map[string]bool) []string {
 			}
 		}
 		for _, p := range prose {
-			for _, r := range codeSpan.ReplaceAllString(p, "") {
+			for _, r := range markdown.CodeSpan.ReplaceAllString(p, "") {
 				if plain, ok := plainForms[r]; ok {
 					problems = append(problems, fmt.Sprintf("%s:%d: the prose holds %c (U+%04X): write %s", file, n, r, r, plain))
 				}

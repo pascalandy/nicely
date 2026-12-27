@@ -166,10 +166,10 @@ func maskProse(text string, re *regexp.Regexp, word bool) string {
 func splitSentences(text string, first int) []sentence {
 	original := text
 	labels := map[int]string{}
-	for _, span := range codeSpan.FindAllStringIndex(text, -1) {
+	for _, span := range markdown.CodeSpan.FindAllStringIndex(text, -1) {
 		labels[span[0]] = text[span[0]:span[1]]
 	}
-	text = maskProse(maskProse(text, codeSpan, true), linkTarget, false)
+	text = maskProse(maskProse(text, markdown.CodeSpan, true), linkTarget, false)
 	var found []sentence
 	start := 0
 	for _, boundary := range sentenceEnd.FindAllStringIndex(text, -1) {
