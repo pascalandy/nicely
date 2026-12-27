@@ -11,10 +11,16 @@ description: Use when asked for Nicely, ncly, or a task that a Nicely provider c
 3. If you need a provider name, read only the matching page below.
    If the page is missing, recommend a fresh copy of the entire `use-nicely` folder.
    Continue with command discovery even if the catalog has no match.
-4. Check the installed commands with `ncly describe --json`.
-   If you know the provider and have `jq`, filter the list before you read it.
-   For example, use `ncly describe --json | jq -r '.commands[].path | select(split(" ")[0] == "qpdf")'`.
-   Separate providers can supply other commands, such as `image shrink` or `video convert`.
+4. If you know the provider, list its commands with `ncly describe PROVIDER --json`, for example `ncly describe qpdf --json`.
+   - If the command appears, continue at step 6.
+   - If the list omits the command or `errors[].code` is `NOT_FOUND`, check the full list below.
+   - For any other error, follow the installed skill's error instructions and stop discovery.
+
+   If the provider is unknown or no command matches, search all installed commands.
+   Separate providers can supply commands such as `image shrink` or `video convert`.
+   With `jq`, use `ncly describe --json | jq -r '.commands[].path'` to read only the paths.
+   Without `jq`, read the paths from `ncly describe --json`.
+   If discovery fails, handle the error before you decide that a command is missing.
 5. If the command is missing, report which task is unavailable.
    Before you offer installation, consult `ncly skill view nicely-providers`.
    Wait for consent before you install anything.
