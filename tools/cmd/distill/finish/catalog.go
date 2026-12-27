@@ -2,9 +2,12 @@ package finish
 
 import (
 	"fmt"
+	"maps"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -12,6 +15,7 @@ import (
 )
 
 var (
+	codeSpan   = regexp.MustCompile("`+[^`\n]*`+")
 	guideLink  = regexp.MustCompile(`\[[^\]\n]+\]\(([^)\n]+)\)`)
 	domainPage = regexp.MustCompile(`^references/[a-z][a-z0-9-]*\.md$`)
 	taskRow    = regexp.MustCompile("^\\| `([a-z][a-z0-9-]*)` \\| ([^|]+) \\|$")
@@ -27,9 +31,9 @@ func readCatalog(repo string) (map[string]string, string, error) {
 		len(strings.Fields(skill.Description)) < 3 || utf8.RuneCountInString(skill.Description) > 1024 {
 		return nil, GuideFile, fmt.Errorf("restore use-nicely skill metadata")
 	}
-	dir := filepath.Dir(GuideFile)
+	dir := path.Dir(GuideFile)
 	pages := map[string]bool{}
-	for _, link := range guideLink.FindAllStringSubmatch(body, -1) {
+	for _, link := range guideLink.FindAllStringSubmatch(guideProse(body), -1) {
 		target := link[1]
 		if strings.HasPrefix(target, "https://") {
 			continue
@@ -39,7 +43,7 @@ func readCatalog(repo string) (map[string]string, string, error) {
 		}
 		pages[target] = true
 	}
-	refs := filepath.Join(dir, "references")
+	refs := path.Join(dir, "references")
 	entries, err := os.ReadDir(filepath.Join(repo, refs))
 	if err != nil || len(pages) == 0 {
 		return nil, GuideFile, fmt.Errorf("link the use-nicely domain pages")
@@ -47,7 +51,7 @@ func readCatalog(repo string) (map[string]string, string, error) {
 	providers := map[string]string{}
 	for _, entry := range entries {
 		target := "references/" + entry.Name()
-		file := filepath.Join(dir, target)
+		file := path.Join(dir, target)
 		if !pages[target] {
 			return nil, GuideFile, fmt.Errorf("link %s from the guide", target)
 		}
@@ -55,7 +59,7 @@ func readCatalog(repo string) (map[string]string, string, error) {
 		if !entry.Type().IsRegular() {
 			return nil, file, fmt.Errorf("use a regular file for %s", target)
 		}
-		data, err := os.ReadFile(filepath.Join(repo, file))
+		data, err := os.ReadFile(filepath.Join(repo, filepath.FromSlash(file)))
 		if err != nil {
 			return nil, file, err
 		}
@@ -63,7 +67,8 @@ func readCatalog(repo string) (map[string]string, string, error) {
 			return nil, file, err
 		}
 	}
-	for missing := range pages {
+	if len(pages) > 0 {
+		missing := slices.Sorted(maps.Keys(pages))[0]
 		return nil, GuideFile, fmt.Errorf("restore the missing page %s", missing)
 	}
 	return providers, "", nil
@@ -86,4 +91,25 @@ func readTasks(page, file string, providers map[string]string) error {
 		providers[slug] = file
 	}
 	return nil
+}
+
+// Ignore link examples in Markdown code spans and fenced blocks.
+func guideProse(body string) string {
+	var prose strings.Builder
+	var fence string
+	for line := range strings.Lines(body) {
+		text := strings.TrimSpace(line)
+		if fence != "" {
+			if strings.HasPrefix(text, fence) && strings.Trim(text, fence[:1]) == "" {
+				fence = ""
+			}
+			continue
+		}
+		if strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~") {
+			fence = text[:len(text)-len(strings.TrimLeft(text, text[:1]))]
+			continue
+		}
+		prose.WriteString(codeSpan.ReplaceAllString(line, ""))
+	}
+	return prose.String()
 }

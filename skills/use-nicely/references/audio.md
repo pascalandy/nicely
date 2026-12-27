@@ -2,7 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
-| `chromaprint` | Make an acoustic fingerprint for AcoustID. Identify each part of a long recording. |
+| `chromaprint` | Make an acoustic fingerprint for AcoustID. Make one fingerprint per segment of a long recording. |
 | `flac` | Encode, decode, verify, and analyze local FLAC audio files. |
 | `lame` | Encode or decode MP3 files. List ID3 genres. |
 | `opustools` | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files. |

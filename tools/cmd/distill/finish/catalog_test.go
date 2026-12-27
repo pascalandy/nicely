@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/BurntSushi/toml"
 )
 
 const (
@@ -23,6 +25,8 @@ func TestTaskCatalog(t *testing.T) {
 		"long description":  {strings.Replace(testGuide, "Nicely", strings.Repeat("x", 1024), 1), testPage, "", false},
 		"invalid yaml":      {strings.Replace(testGuide, "Use", "[Use", 1), testPage, "", false},
 		"orphan":            {testGuide, testPage, testPage, false},
+		"example only":      {strings.Split(testGuide, "[PDF]")[0] + "```md\n[PDF](references/pdf.md)\n```\n", testPage, "", false},
+		"inline only":       {strings.Split(testGuide, "[PDF]")[0] + "`[PDF](references/pdf.md)`\n", testPage, "", false},
 		"missing link":      {strings.Split(testGuide, "[PDF]")[0], testPage, "", false},
 		"missing page":      {testGuide + "[More](references/more.md)\n", testPage, "", false},
 		"outside":           {testGuide + "[More](../more.md)\n", testPage, "", false},
@@ -89,7 +93,17 @@ func TestCatalogMatchesManifests(t *testing.T) {
 		t.Fatalf("manifest discovery: %v", err)
 	}
 	for _, path := range manifests {
-		slug := filepath.Base(filepath.Dir(path))
+		var manifest struct{ Domain, Name string }
+		if _, err := toml.DecodeFile(path, &manifest); err != nil {
+			t.Fatal(err)
+		}
+		slug := manifest.Domain
+		if slug == "" {
+			slug = filepath.Base(filepath.Dir(path))
+		}
+		if manifest.Name != "" {
+			slug += "-" + manifest.Name
+		}
 		if providers[slug] == "" {
 			t.Errorf("missing tasks for %s", slug)
 		}

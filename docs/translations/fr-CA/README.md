@@ -1,4 +1,4 @@
-<!-- sha256:50974d55cc1ea02afb0bca6e65e8c05e2c79cc4ed1ebb55d2fc4af755167d4ff of README.md -->
+<!-- sha256:cebf61d595beb81011d3bdd0b09793866771340fc09b786c2ece25966396e4df of README.md -->
 # Nicely
 
 [English](../../../README.md) · **Français (Canada)** · [Español](../es-419/README.md)

@@ -70,6 +70,8 @@ func TestProviderFilesStayAffected(t *testing.T) {
 	}
 	// Any other file of a provider, other files of the skill package and files without a Go package stay external.
 	external := []string{
+		"skills/use-nicely/.gitattributes", "skills/use-nicely/scripts/run.sh", "skills/use-nicely/extra.md",
+		"skills/use-nicely/references/.gitattributes", "skills/use-nicely/references/sub/pdf.md",
 		".gitattributes", "providers/.gitattributes", "providers/leaf/.gitattributes", "providers/leaf/client/.gitattributes",
 		"providers/leaf/sources/.gitattributes", "providers/leaf/testdata/.gitattributes", "providers/skill/.gitattributes",
 		"providers/leaf/justfile", "providers/leaf/other/en.toml", "providers/leaf/manifest.toml/x", "providers/leaf/locales",

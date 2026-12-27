@@ -81,7 +81,8 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 			docs, broad = true, true
 			continue
 		}
-		if name == "docs/tool-graph/graph.toml" || strings.HasPrefix(name, "skills/use-nicely/") {
+		domainPage := len(parts) == 4 && strings.HasPrefix(name, "skills/use-nicely/references/") && filepath.Ext(name) == ".md"
+		if name == "docs/tool-graph/graph.toml" || name == "skills/use-nicely/SKILL.md" || domainPage {
 			docs, distill = true, true
 			continue
 		}

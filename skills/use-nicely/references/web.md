@@ -1,4 +1,4 @@
-# Maps and GPS tracks
+# Maps, GPS tracks, and web map tiles
 
 | Provider | Tasks |
 |---|---|
