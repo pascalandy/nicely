@@ -68,9 +68,11 @@ func TestResult(t *testing.T) {
 	if r.verify([]byte(`<svg><defs/><text><tspan>a</tspan></text></svg>`), "outline", nil) == nil {
 		t.Error("accepted a visible text")
 	}
-	ruled := []byte(`<svg><style>.h{display:none}</style><text class="h">a</text></svg>`)
-	if err := r.verify(ruled, "outline", nil); !errors.Is(err, ErrDrawing) {
-		t.Error("text hidden by a rule:", err)
+	for _, ruled := range []string{`<style>.h{display:none}</style><text class="h">a</text>`, `<text class="h">a</text><style>.h{display:none}</style>`} {
+		var got *Drawing
+		if err := r.verify([]byte(`<svg>`+ruled+`</svg>`), "outline", nil); !errors.As(err, &got) || got.Cause != Hidden {
+			t.Error("text hidden by a rule:", err)
+		}
 	}
 }
 

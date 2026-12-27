@@ -102,6 +102,10 @@ other = "Choose an existing page, or a visible object that ncly inkscape bounds 
 description = "Hint for a text whose font is missing"
 other = "A font lacks a glyph, or is embedded, which Inkscape ignores. Install the font and remove @font-face, or turn the text into paths first."
 
+["inkscape.fix.hidden"]
+description = "Hint for a text hidden by a style rule, which outline cannot turn into paths"
+other = "A style rule hides a text, so it cannot become a path. Delete the hidden text, or give it display=\"none\" itself."
+
 ["inkscape.usage"]
 description = "Inkscape usage message"
 other = "Invalid path or export option."

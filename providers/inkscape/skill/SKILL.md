@@ -5,7 +5,7 @@ description: Render or measure SVG drawings, isolate an object, remove metadata 
 
 # Inkscape
 
-Inkscape 1.4.4 runs locally for free without an account or key. Use self-contained drawings. A drawing that names another file or a web address is refused, because Inkscape would leave it out without an error. Embedded styles and base64 images are accepted. `outline` leaves hidden text and text in definitions as text. Fonts affect text outlines.
+Inkscape 1.4.4 runs locally for free without an account or key. Use self-contained drawings. A drawing that names another file or a web address is refused, because Inkscape would leave it out without an error. Embedded styles and base64 images are accepted. `outline` leaves hidden text and text in definitions as text. It refuses a drawing where a style rule hides a text. Fonts affect text outlines.
 
 - Use `ncly inkscape render` to render an SVG drawing as a PNG image
 - Use `ncly inkscape vector` to export an SVG drawing to PDF, PS, EPS, EMF or WMF

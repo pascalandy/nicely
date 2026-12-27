@@ -177,17 +177,13 @@ func hidden(t xml.StartElement) bool {
 
 // checkResult reads a plain SVG that Inkscape wrote. It has no editor metadata, and an outline draws no text.
 func checkResult(raw []byte, plain, outline bool) error {
-	unseen, text, style, rule := 0, 0, 0, false
-	return walk(raw, func(tok xml.Token) error {
+	unseen, text, style, rule, left := 0, 0, 0, false, false
+	err := walk(raw, func(tok xml.Token) error {
 		switch t := tok.(type) {
 		case xml.CharData:
 			rule = rule || style > 0 && bytes.Contains(t, []byte("display"))
 			if outline && text > 0 && unseen == 0 && len(bytes.TrimSpace(t)) > 0 {
-				// A style rule can hide a text, and Inkscape keeps a hidden text as it is.
-				if rule {
-					return refuse(Unsupported)
-				}
-				return ErrResult
+				left = true
 			}
 		case xml.EndElement:
 			unseen, text, style = max(unseen-1, 0), max(text-1, 0), max(style-1, 0)
@@ -212,6 +208,14 @@ func checkResult(raw []byte, plain, outline bool) error {
 		}
 		return nil
 	})
+	// A style rule can hide a text, and Inkscape keeps a hidden text as it is. The rule can follow the text.
+	switch {
+	case err != nil || !left:
+		return err
+	case rule:
+		return refuse(Hidden)
+	}
+	return ErrResult
 }
 
 // walk gives each token of one complete svg document.
