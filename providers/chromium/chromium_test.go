@@ -83,7 +83,17 @@ func TestRefusals(t *testing.T) {
 			i, o string
 			code contract.Code
 		}{
-			{in, old, contract.ConfirmationRequired}, {in, in, contract.UsageInvalid}, {d + "/missing/../in.html", old, contract.UsageInvalid}, {"https://example.invalid/in.html", old, contract.UsageInvalid}, {writeFile(t, d+"/bad.html", "\x00"), old, contract.UsageInvalid},
+			{in, old, contract.ConfirmationRequired},
+			{in, in, contract.UsageInvalid},
+			{d + "/missing/../in.html", old, contract.UsageInvalid},
+			{"https://example.invalid/in.html", old, contract.UsageInvalid},
+			{writeFile(t, d+"/bad.html", "\x00"), d + "/new", contract.UsageInvalid},
+			{writeFile(t, d+"/page.txt", "<p>ok"), d + "/new", contract.UsageInvalid},
+			{writeFile(t, d+"/empty.html", ""), d + "/new", contract.UsageInvalid},
+			{writeFile(t, d+"/whitespace.htm", " \t\r\n"), d + "/new", contract.UsageInvalid},
+			{in, "-", contract.UsageInvalid},
+			{in, d + "/missing-parent/output", contract.UsageInvalid},
+			{in, d, contract.UsageInvalid},
 		} {
 			c := newCall(t, nil, nil, tc.i, tc.o)
 			c.Path = "chromium " + v
@@ -114,7 +124,7 @@ func TestBroken(t *testing.T) {
 func TestText(t *testing.T) {
 	tool(t, "echo '<html><body>final</body></html>'")
 	t.Chdir(t.TempDir())
-	c := newCall(t, nil, nil, writeFile(t, "-in.html", "x"), "-out.html")
+	c := newCall(t, nil, nil, writeFile(t, "-in.htm", "x"), "-out.html")
 	for _, dry := range []string{"true", "false"} {
 		var b bytes.Buffer
 		c.JSON = false
