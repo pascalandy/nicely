@@ -146,3 +146,16 @@ echo "{\"ok\":true,\"contract_version\":1,\"first\":$(has env),\"second\":$(has 
 		}
 	}
 }
+
+func TestGoVersion(t *testing.T) {
+	const arch = "go version go1.27.5-X:nodwarf5 linux/amd64"
+	for _, c := range []struct{ text, executable, want string }{
+		{arch, "go", "1.27.5-X:nodwarf5"},
+		{"go version go1.27.5 darwin/arm64", "go", "1.27.5"},
+		{arch, "other", ""},
+	} {
+		if got := versionIn(c.text, c.executable); got != c.want {
+			t.Errorf("%s: %q: got %q, want %q", c.executable, c.text, got, c.want)
+		}
+	}
+}

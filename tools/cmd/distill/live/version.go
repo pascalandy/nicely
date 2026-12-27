@@ -46,9 +46,9 @@ func probeOf(manifest []byte, executable string) (string, error) {
 	return entry.Probe[0], nil
 }
 
-// releasePrefix holds the letter that a program writes before its release, as in "ffmpeg version n9.1".
+// releasePrefix holds the prefix that a program writes before its release, as in "ffmpeg version n9.1".
 // Without it, the first number would be the version of a library of FFmpeg.
-var releasePrefix = map[string]string{"ffmpeg": "n", "ffprobe": "n", "ffplay": "n"}
+var releasePrefix = map[string]string{"ffmpeg": "n", "ffprobe": "n", "ffplay": "n", "go": "go"}
 
 // versionIn returns the first word that starts with two numbers joined by a dot.
 // A program that stands in for Ispell names the version of Ispell first, as in "Ispell Version 3.2.06 (but really Hunspell 1.7.6)".
