@@ -22,8 +22,9 @@ type Result struct {
 }
 
 var (
-	arithmetic = regexp.MustCompile(`^[0-9+*/%^(). -]{1,256}$`)
-	format     = regexp.MustCompile(`^[a-z][a-z0-9_]{0,40}$`)
+	arithmetic       = regexp.MustCompile(`^[0-9+*/%^(). -]{1,256}$`)
+	conversionFormat = regexp.MustCompile(`^[a-z][a-z0-9_]*([+-][a-z0-9_]+)*$`)
+	format           = regexp.MustCompile(`^[a-z][a-z0-9_]{0,40}$`)
 )
 
 // Read runs one checked request. Exec includes the prerequisite check.
@@ -40,6 +41,17 @@ func Read(ctx context.Context, c provider.Call, manifest []byte) (Result, *contr
 	end, problem := wrap.Exec(ctx, c, p)
 	if problem != nil {
 		return Result{}, problem
+	}
+	if op == "convert" {
+		// Pandoc can return success after silently reinterpreting the source bytes.
+		if strings.Contains(string(end.Stderr), "is not UTF-8 encoded: falling back to latin1.") {
+			return invalid(c)
+		}
+		// Pandoc 3.11: unsupported extension, XML, DOCX, parse and notebook errors.
+		switch end.Exit {
+		case 23, 44, 63, 64, 93:
+			return invalid(c)
+		}
 	}
 	if end.Exit != 0 {
 		for _, pattern := range inputErrors {
@@ -78,10 +90,12 @@ func prepare(p *wrap.Program, op, arg string, flags map[string]string) bool {
 			break
 		}
 		from, to := cmp.Or(flags["from"], "markdown"), cmp.Or(flags["to"], "html")
-		if !format.MatchString(from) || !format.MatchString(to) {
+		if !conversionFormat.MatchString(from) || !conversionFormat.MatchString(to) {
 			return false
 		}
-		switch to {
+		writer, _, _ := strings.Cut(to, "+")
+		writer, _, _ = strings.Cut(writer, "-")
+		switch writer {
 		case "pdf", "docx", "odt", "pptx", "epub", "epub2", "epub3", "chunkedhtml":
 			return false
 		}

@@ -4,6 +4,7 @@ package pandoc
 import (
 	"context"
 	"embed"
+	"hash/crc32"
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/pandoc/client"
@@ -37,5 +38,5 @@ func read(ctx context.Context, call provider.Call) contract.Outcome {
 		return *problem
 	}
 	provider.PrintLine(call, call.Printer.T("pandoc.answer", map[string]any{"Text": strings.TrimSuffix(result.Text, "\n")}))
-	return contract.Outcome{Data: map[string]any{"text": result.Text, "bytes": result.Bytes}}
+	return contract.Outcome{Data: map[string]any{"text": result.Text, "bytes": result.Bytes, "crc32": int64(crc32.ChecksumIEEE([]byte(result.Text)))}}
 }

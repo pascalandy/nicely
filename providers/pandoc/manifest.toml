@@ -22,10 +22,11 @@ flags = [{ name = "from", value = "reader", summary = "pandoc.from" }, { name = 
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -37,10 +38,11 @@ requires = { bins = ["pandoc"] }
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -52,10 +54,11 @@ requires = { bins = ["pandoc"] }
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -68,10 +71,11 @@ args = [{ name = "format", required = true, summary = "pandoc.arg.format" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -83,10 +87,11 @@ requires = { bins = ["pandoc"] }
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -98,10 +103,11 @@ requires = { bins = ["pandoc"] }
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -114,10 +120,11 @@ args = [{ name = "format", required = true, summary = "pandoc.arg.format" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -130,10 +137,11 @@ args = [{ name = "resource", required = true, summary = "pandoc.arg.resource" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -146,10 +154,11 @@ args = [{ name = "theme", required = true, summary = "pandoc.arg.theme" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -162,10 +171,11 @@ args = [{ name = "filename", required = true, summary = "pandoc.arg.filename" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -178,10 +188,11 @@ args = [{ name = "document", required = true, summary = "pandoc.arg.document" }]
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }
 
 [[commands]]
@@ -194,8 +205,9 @@ args = [{ name = "expression", required = true, summary = "pandoc.arg.expression
 
 [commands.result.schema]
 type = "object"
-required = ["text", "bytes"]
+required = ["text", "bytes", "crc32"]
 
 [commands.result.schema.properties]
 text = { type = "string" }
+crc32 = { type = "integer", minimum = 0 }
 bytes = { type = "integer", minimum = 0 }

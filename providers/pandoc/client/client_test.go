@@ -20,6 +20,8 @@ func TestLocalOnly(t *testing.T) {
 	for _, tt := range []struct{ op, arg, to string }{
 		{"convert", "missing/../-note", "html"},
 		{"convert", "-note", "pdf"},
+		{"convert", "-note", "docx+smart"},
+		{"convert", "-note", "markdown+evil.lua"},
 		{"convert", "-note", "evil.lua"},
 		{"media", "-", ""},
 		{"lua", "os.execute('id')", ""},
