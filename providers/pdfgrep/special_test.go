@@ -3,6 +3,7 @@ package pdfgrep
 import (
 	"net"
 	"os"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -115,4 +116,18 @@ func TestSpecialKinds(t *testing.T) {
 		t.Fatal(err)
 	}
 	refuses(t, search("hop/..", nil), refused, dir)
+}
+
+// TestSpecialHint keeps the advice from naming a form of --exclude that is refused.
+func TestSpecialHint(t *testing.T) {
+	files(t)
+	tool(t, "exit 1")
+	if err := syscall.Mkfifo("docs/draft?.pdf", 0o600); err != nil {
+		t.Fatal(err)
+	}
+	call := newCall(t, "search", flags{"recursive": "true"}, map[string][]string{"exclude": {"draft?.pdf"}}, "x", "docs")
+	out := Provider.Handlers[call.Path](t.Context(), call)
+	if len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Hint, "if it has no *, ?, [, or backslash") {
+		t.Errorf("got %+v", out.Errors)
+	}
 }
