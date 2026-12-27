@@ -1,0 +1,97 @@
+{
+  "Fixtures": {
+    "square.gp": "cGxvdCB4KioyCg==",
+    "call.gp": "cGxvdCB4K0FSRzEK",
+    "bad.gp": "cGxvdCB4CnF1aXQK"
+  },
+  "Cases": [
+    {
+      "ID": "curves",
+      "Assertions": [
+        {
+          "Job": "plot",
+          "ID": "plot",
+          "Args": [
+            "plot",
+            "sin(x)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "marks": 135
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-invalid",
+          "Args": [
+            "plot",
+            "x; quit",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script",
+          "Args": [
+            "script",
+            "square.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "marks": 82
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-invalid",
+          "Args": [
+            "script",
+            "bad.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call",
+          "Args": [
+            "call",
+            "call.gp",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "marks": 80
+            }
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call-invalid",
+          "Args": [
+            "call",
+            "call.gp",
+            "abc",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        }
+      ]
+    }
+  ]
+}

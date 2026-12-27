@@ -1,0 +1,55 @@
+format_version = 1
+contract_version = 1
+skill = "57088dea07c63fef95f1ff25b8d9587c34990e8b"
+selection_sha256 = "071e6eb68fca7597f4cc5ba7d1b4b3ba1cd01d2861fb6b7785652438f9426a89"
+
+[[jobs]]
+id = "plot"
+source = "gnuplot"
+flags = ["-e"]
+class = "command"
+wave = 1
+command = "gnuplot plot"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "script"
+source = "gnuplot"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot script"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "call"
+source = "gnuplot"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "gnuplot call"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "interactive"
+source = "gnuplot"
+flags = ["-"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "show-help"
+source = "gnuplot"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "gnuplot"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

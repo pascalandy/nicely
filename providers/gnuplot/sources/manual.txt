@@ -1,0 +1,64 @@
+.\" dummy line
+.TH GNUPLOT 1 "February 2020"
+.UC 4
+.SH NAME
+gnuplot \- an interactive plotting program
+.SH SYNOPSIS
+.B gnuplot
+[X11 options] [options] [file ...]
+.br
+.SH DESCRIPTION
+.B Gnuplot
+is a command-driven interactive plotting program.
+.PP
+If file names are given on the command line,
+gnuplot loads and executes each file in the order specified,
+and exits after the last file is processed.
+If no files are given, \fBgnuplot\fP prompts for interactive commands.
+.PP
+Here are some of its features:
+.PP
+Plots any number of functions, built up of C operators, C math library
+functions, and some things C doesn't have like **, sgn(), etc.
+.PP
+User-defined constants and functions.
+.PP
+All computations performed in the complex domain.  Just the real part is
+plotted by default, but functions like imag() and abs() and arg() are
+available to override this.
+.PP
+Many presentation styles for plotting user data from files, including
+surface-fitting, error bars, boxplots, histograms, heat maps, and simple
+manipulation of image data.  There is an on-line demo collection at
+.br
+.I http://www.gnuplot.info/demo
+.PP
+Nonlinear least-squares fitting.
+.PP
+2D and 3D plots with mouse-controlled zooming, rotation, and hypertext.
+.PP
+Shell escapes and command line substitution.
+.PP
+Load and save capability.
+.PP
+Support for a huge variety of output devices and file formats.
+.SH OPTIONS
+.PP
+\fB\-p, \-\-persist\fP lets plot windows survive after main gnuplot program exits.
+.PP
+\fB\-c scriptname ARG1 ARG2 ..., load script using gnuplot's "call" mechanism and pass it the remainder of the command line as arguments
+.PP
+\fB\-d, \-\-default-settings\fP do not read from gnuplotrc, ~/.gnuplot, and $XDG_CONFIG_HOME/gnuplot/gnuplotrc on entry.
+.PP
+\fB\-e "command list"\fP executes the requested commands before loading the next input file.
+.PP
+\fB\-s, \-\-slow\fP wait for slow font initialization rather than continuing with an error.
+.PP
+\fB\-h, \-\-help\fP print summary of usage
+.PP
+\fB\-V, \-\-version\fP show current version
+.SH X11 OPTIONS
+For terminal type x11, \fIgnuplot\fP
+accepts the standard X Toolkit options and resources such as geometry, font,
+and background. See the X(1) man page for a description of common options.
+For additional X options specific to gnuplot, type \fIhelp x11\fP on the

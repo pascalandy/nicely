@@ -1,0 +1,47 @@
+["gnuplot.summary"]
+description = "Gnuplot summary message"
+other = "Plot mathematical functions as text"
+
+["gnuplot.expression"]
+description = "Gnuplot expression message"
+other = "Function of x, for example sin(x)"
+
+["gnuplot.file"]
+description = "Gnuplot file message"
+other = "Local file containing a single plot command"
+
+["gnuplot.argument"]
+description = "Gnuplot argument message"
+other = "Decimal value for ARG1"
+
+["gnuplot.invalid"]
+description = "Gnuplot invalid message"
+other = "The plot input is invalid."
+
+["gnuplot.hint"]
+description = "Gnuplot hint message"
+other = "Use a function of x or a readable script with one plot command. For call, include ARG1 and supply a decimal number."
+
+["gnuplot.failed"]
+description = "Gnuplot failed message"
+other = "gnuplot did not return a complete text chart."
+
+["gnuplot.retry"]
+description = "Gnuplot retry message"
+other = "Check the expression and the installed gnuplot terminal support."
+
+["gnuplot.chart"]
+description = "Gnuplot chart message"
+other = "{{.Chart}}"
+
+["gnuplot.plot"]
+description = "Gnuplot plot message"
+other = "Plot a function of x"
+
+["gnuplot.script"]
+description = "Gnuplot script message"
+other = "Plot a function from a script"
+
+["gnuplot.call"]
+description = "Gnuplot call message"
+other = "Plot a script with a numeric argument"

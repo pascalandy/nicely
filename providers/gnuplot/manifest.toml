@@ -1,0 +1,63 @@
+format_version = 1
+contract_version = 1
+domain = "gnuplot"
+
+[programs.gnuplot]
+version = "6.0"
+install = { brew = ["brew", "install", "gnuplot"], pacman = ["sudo", "pacman", "-S", "gnuplot"] }
+
+[[errors]]
+code = "GNUPLOT_INVALID_INPUT"
+exit = 2
+
+[[commands]]
+path = "gnuplot"
+summary = "gnuplot.summary"
+
+[[commands]]
+path = "gnuplot plot"
+summary = "gnuplot.plot"
+examples = ["ncly gnuplot plot 'sin(x)'"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gnuplot"] }
+args = [{ name = "expression", required = true, summary = "gnuplot.expression" }]
+
+[commands.result.schema]
+type = "object"
+required = ["chart", "marks"]
+
+[commands.result.schema.properties]
+chart = { type = "string" }
+marks = { type = "integer" }
+
+[[commands]]
+path = "gnuplot script"
+summary = "gnuplot.script"
+examples = ["ncly gnuplot script square.gp"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gnuplot"] }
+args = [{ name = "file", required = true, summary = "gnuplot.file" }]
+
+[commands.result.schema]
+type = "object"
+required = ["chart", "marks"]
+
+[commands.result.schema.properties]
+chart = { type = "string" }
+marks = { type = "integer" }
+
+[[commands]]
+path = "gnuplot call"
+summary = "gnuplot.call"
+examples = ["ncly gnuplot call call.gp 3"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["gnuplot"] }
+args = [{ name = "file", required = true, summary = "gnuplot.file" }, { name = "argument", required = true, summary = "gnuplot.argument" }]
+
+[commands.result.schema]
+type = "object"
+required = ["chart", "marks"]
+
+[commands.result.schema.properties]
+chart = { type = "string" }
+marks = { type = "integer" }
