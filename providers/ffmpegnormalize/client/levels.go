@@ -1,36 +1,104 @@
 package client
 
 import (
+	"encoding/binary"
 	"math"
+	"os"
 	"regexp"
 	"strconv"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-// Levels reports whole dBFS measured on the encoded WAV.
 type Levels struct {
-	Mean, Peak int
-	Measured   bool
+	Mean, Peak                int
+	Measured                  bool
+	Gain256, Span             int
+	gain, truePeak, trackPeak float64
 }
 
-// FFmpeg 9.1 volumedetect prints the two readings shown in sources/probes.txt.
-var reading = regexp.MustCompile(`(mean|max)_volume: (-?[0-9]+[.][0-9]+) dB`)
+// A WAV decoder can accept EOF before the declared RIFF boundary.
+func completeRIFF(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	var h [12]byte
+	n, _ := f.ReadAt(h[:], 0)
+	if string(h[:4]) != "RIFF" {
+		return true
+	}
+	info, err := f.Stat()
+	return n == 12 && err == nil && int64(binary.LittleEndian.Uint32(h[4:8]))+8 <= info.Size()
+}
 
-func (s session) measure(path string, levels *Levels) error {
-	end, err := s.exec("ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-xerror", "-err_detect", "explode", "-i", path, "-map", "0:a:0", "-af", "volumedetect", "-abort_on", "empty_output", "-f", "null", "-")
+type meter struct{ peak, rms, lufs, seconds float64 }
+
+// sources/probes.txt records FFmpeg's overall astats and EBU summary.
+var (
+	readings = regexp.MustCompile(`(?m)^\[Parsed_astats_[^\]]+\] (Peak level dB|RMS level dB): (-?[0-9.]+)$|^\s*I:\s+(-?[0-9.]+) LUFS$`)
+	duration = regexp.MustCompile(`(?m)^out_time_us=([0-9]+)$`)
+)
+
+func (s session) measure(path string, dual bool) (meter, error) {
+	var m meter
+	filter := "asetpts=N/SR/TB,astats=measure_perchannel=none:measure_overall=Peak_level+RMS_level,ebur128=framelog=verbose:dualmono=" + strconv.FormatBool(dual)
+	end, err := s.exec("ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-stats_period", "86400", "-progress", "pipe:1", "-xerror", "-err_detect", "explode", "-i", platform.FileArg(path), "-map", "0:a:0", "-af", filter, "-abort_on", "empty_output", "-shortest", "-f", "null", "-")
+	if err != nil {
+		return m, err
+	}
+	values := map[string]*float64{"Peak level dB": &m.peak, "RMS level dB": &m.rms, "": &m.lufs}
+	for _, match := range readings.FindAllStringSubmatch(string(end.Stderr), -1) {
+		ptr := values[match[1]]
+		v, e := strconv.ParseFloat(match[2]+match[3], 64)
+		if ptr == nil || e != nil {
+			return m, errMalformed
+		}
+		*ptr = v
+		delete(values, match[1])
+	}
+	times := duration.FindAllStringSubmatch(string(end.Stdout), -1)
+	if len(values) != 0 || len(times) == 0 {
+		return m, errMalformed
+	}
+	us, err := strconv.ParseInt(times[len(times)-1][1], 10, 64)
+	if err != nil || us <= 0 {
+		return m, errMalformed
+	}
+	m.seconds = float64(us) / 1e6
+	return m, nil
+}
+
+func (s session) verifyTrack(r Request, path string, source meter, target float64) error {
+	if !completeRIFF(path) {
+		return errMalformed
+	}
+	m, err := s.measure(path, r.Setting == "audiobook")
 	if err != nil {
 		return err
 	}
-	values := map[string]int{}
-	for _, m := range reading.FindAllStringSubmatch(string(end.Stderr), -1) {
-		v, err := strconv.ParseFloat(m[2], 64)
-		if err != nil {
-			return errMalformed
-		}
-		values[m[1]] = int(math.Round(v))
-	}
-	if len(values) != 2 {
+	if math.Abs(m.seconds-source.seconds) > .01 {
 		return errMalformed
 	}
-	*levels = Levels{Mean: values["mean"], Peak: values["max"], Measured: true}
+	actual := m.lufs
+	switch r.Mode {
+	case "peak", "album":
+		actual = m.peak
+	case "rms":
+		actual = m.rms
+	case "preset":
+		target = map[string]float64{"podcast": -16, "broadcast": -23, "audiobook": -18, "night-mode": -20, "streaming-video": -14, "music": -20}[r.Setting]
+		if r.Setting == "music" {
+			actual = m.rms
+		}
+	}
+	if math.Abs(actual-target) > .5 {
+		return errMalformed
+	}
+	r.Levels.Mean = int(math.Round(m.rms))
+	r.Levels.Peak = int(math.Round(m.peak))
+	r.Levels.trackPeak = m.peak
+	r.Levels.Measured = r.Mode != "album"
 	return nil
 }

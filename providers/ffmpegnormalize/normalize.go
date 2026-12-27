@@ -68,6 +68,14 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 			return provider.Fail(c, contract.Runtime, "ffmpegnormalize.runtime", "ffmpegnormalize.retry", nil)
 		}
 	}
+	if !dry {
+		switch r.Mode {
+		case "album":
+			data["peak_span_db"] = r.Levels.Span
+		case "replaygain":
+			data["gain_q8"] = r.Levels.Gain256
+		}
+	}
 	if !dry && r.Levels.Measured {
 		data["mean_db"] = r.Levels.Mean
 		data["peak_db"] = r.Levels.Peak

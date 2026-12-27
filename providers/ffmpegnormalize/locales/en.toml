@@ -28,7 +28,7 @@ other = "Check the input, destination and settings"
 
 ["ffmpegnormalize.hint"]
 description = "Audio normalization hint message"
-other = "Use readable local media and a distinct writable destination ending in .wav, .zip for albums or .mp3 for ReplayGain. Choose a level from -99 to 0 or a built-in preset."
+other = "Use readable local media and a distinct writable destination ending in .wav, .zip for albums or the source extension (.mp3, .m4a, .mp4, .ogg or .opus) for ReplayGain. Choose a level from -99 to 0 or a built-in preset."
 
 ["ffmpegnormalize.runtime"]
 description = "Audio normalization runtime message"
@@ -72,4 +72,4 @@ other = "Keep relative track levels in a ZIP of peak-normalized WAV files"
 
 ["ffmpegnormalize.replaygain"]
 description = "Audio normalization replaygain message"
-other = "Write ReplayGain tags to an MP3 copy"
+other = "Write ReplayGain tags to a media copy"

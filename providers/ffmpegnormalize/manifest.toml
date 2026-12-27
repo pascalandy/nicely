@@ -208,13 +208,14 @@ flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["output", "mode", "tracks", "setting"]
+required = ["output", "mode", "tracks", "setting", "peak_span_db"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
 mode = { type = "string" }
 tracks = { type = "integer" }
 setting = { type = "string" }
+peak_span_db = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -246,13 +247,14 @@ flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["output", "mode", "tracks", "setting"]
+required = ["output", "mode", "tracks", "setting", "gain_q8"]
 
 [commands.result.schema.properties]
 output = { type = "string" }
 mode = { type = "string" }
 tracks = { type = "integer" }
 setting = { type = "string" }
+gain_q8 = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"

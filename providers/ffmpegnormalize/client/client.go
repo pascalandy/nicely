@@ -70,9 +70,9 @@ func Prepare(mode string, args []string, flags map[string]string) (Request, erro
 		r.Inputs = args[1:]
 		r.Setting = "-3"
 	case "replaygain":
-		ext = ".mp3"
+		ext = strings.ToLower(filepath.Ext(args[0]))
 		r.Setting = "track"
-		if !strings.EqualFold(filepath.Ext(args[0]), ext) {
+		if !slices.Contains([]string{".mp3", ".m4a", ".mp4", ".ogg", ".opus"}, ext) {
 			return r, ErrInvalid
 		}
 	case "ebu", "plan":
@@ -138,6 +138,11 @@ func (r Request) Run(ctx context.Context, c provider.Call, m []byte) error {
 	}
 	defer func() { _ = os.RemoveAll(home) }()
 	s := session{ctx, c, m, home}
+	for _, path := range r.Inputs {
+		if !completeRIFF(path) {
+			return ErrInvalid
+		}
+	}
 	if r.Mode == "plan" {
 		end, err := s.exec("ffmpeg-normalize", platform.FileArg(r.Inputs[0]), "--dry-run", "-o", home+"/plan.wav")
 		if err != nil {
@@ -166,6 +171,9 @@ func (s session) normalize(r Request, inputs, outputs []string) error {
 	case "replaygain":
 		args = append(args, "--replaygain")
 	}
+	if r.Mode != "replaygain" {
+		args = append(args, "-c:a", "pcm_s32le")
+	}
 	args = append(args, "--print-stats", "-o")
 	end, err := s.exec("ffmpeg-normalize", append(args, outputs...)...)
 	if err != nil {
@@ -173,10 +181,22 @@ func (s session) normalize(r Request, inputs, outputs []string) error {
 	}
 	var rows []struct {
 		Status string
-		Input  string `json:"input_file"`
+		Pass   *struct {
+			I  *float64 `json:"input_i"`
+			TP *float64 `json:"input_tp"`
+		} `json:"ebu_pass2"`
+		Input string `json:"input_file"`
 	}
 	if json.Unmarshal(end.Stdout, &rows) != nil || len(rows) < len(inputs) {
 		return errMalformed
+	}
+	if r.Mode == "replaygain" {
+		p := rows[0].Pass
+		if p == nil || p.I == nil || p.TP == nil || *p.I <= -99 {
+			return errMalformed
+		}
+		r.Levels.gain = -23 - *p.I
+		r.Levels.truePeak = *p.TP
 	}
 	for _, row := range rows {
 		if row.Status != "normalized" || row.Input == "" {

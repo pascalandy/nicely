@@ -7,10 +7,10 @@ read = "ffmpeg-normalize --help"
 
 [[facts]]
 kind = "sourced"
-statement = "The exit-lies gap requires checking normalized stats and actual output. Stage ReplayGain on a copy and verify tags. Stage the complete batch before publication to prevent partial-batch results. Planning measures no loudness."
+statement = "The exit-lies gap requires checking normalized stats and actual output. Export WAV audio only, including from video, for a consistent PCM level check. Tag a matching MP3, M4A, MP4, OGG Vorbis or Opus copy. Verify gain, peak where applicable, and unchanged audio packets. Stage the complete batch before publication to prevent partial-batch results. Planning measures no loudness."
 source = "sources/probes.txt"
 revision = "1.47.2"
-read = "Synthetic WAV and MP3 probes with FFmpeg 9.1"
+read = "Synthetic audio and video probes with FFmpeg 9.1"
 
 [[experiments]]
 command = "ffmpeg-normalize a.wav -o b.wav"

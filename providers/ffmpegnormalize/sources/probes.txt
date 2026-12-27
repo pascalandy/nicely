@@ -25,3 +25,20 @@ exit=0
     REPLAYGAIN_TRACK_PEAK: 0.120088
 mean_volume: -22.4 dB
 max_volume: -19.2 dB
+
+Synthetic signal probes, ffmpeg-normalize 1.47.2 and FFmpeg 9.1
+Single files and batch tracks export PCM WAV audio, including from video.
+Built-in preset JSON target levels: podcast -16, broadcast -23, audiobook
+-18 (dual mono), night-mode -20, streaming-video -14 LUFS, music -20 RMS.
+FFmpeg astats and ebur128, with -progress pipe:1:
+Peak level dB: -18.414490
+RMS level dB: -21.613099
+I:         -19.0 LUFS
+out_time_us=3066125
+FFmpeg ffmetadata reads global tags on MP3, MP4 and M4A. Use
+-map_metadata 0:s:a:0 for Vorbis and Opus stream tags.
+REPLAYGAIN_TRACK_PEAK=0.125458
+REPLAYGAIN_TRACK_GAIN=-1.15 dB
+R128_TRACK_GAIN=-294
+_media_file.py, second pass, lines 775-860: gain = -23 - input_i, peak = 10^(input_tp/20).
+Opus stores gain rounded to signed Q7.8. Other formats use two and six decimals.
