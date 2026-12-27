@@ -3,6 +3,7 @@
 This part of [Architecture](../architecture.md#code-map) says what each folder outside the code map holds.
 
 - `cmd/ncly/`: the entry point. It passes core an explicit list of bundled providers and the keychain backend. When started under a provider's name, it runs that provider
+- `internal/markdowntest/`: checks that Markdown readers ignore hidden examples and find the next visible item
 - `internal/specdoc/`: reads the tables of the reference docs for the tests that compare code and spec
 - `testdata/script/`: core's testscript scenarios. A provider keeps its own in `providers/<name>/testdata/script/`, and the test binary of `cmd/ncly` runs both
 - `testdata/providers/hello/`: the Go fixture provider that proves the SDK, laid out as a first-party provider. `./...` skips it, so `just lint` and `just test` name it
