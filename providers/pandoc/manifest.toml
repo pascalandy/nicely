@@ -1,0 +1,201 @@
+format_version = 1
+contract_version = 1
+domain = "pandoc"
+
+[programs.pandoc]
+version = "3.11"
+install = { brew = ["brew", "install", "pandoc"], pacman = ["sudo", "pacman", "-S", "pandoc-cli"] }
+
+[[commands]]
+path = "pandoc"
+summary = "pandoc.summary"
+examples = ["ncly pandoc convert note.md", "ncly pandoc inputs"]
+
+[[commands]]
+path = "pandoc convert"
+summary = "pandoc.command.convert"
+examples = ["ncly pandoc convert note.md"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "input", required = true, summary = "pandoc.arg.input" }]
+flags = [{ name = "from", value = "reader", summary = "pandoc.from" }, { name = "to", value = "writer", summary = "pandoc.to" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc inputs"
+summary = "pandoc.command.inputs"
+examples = ["ncly pandoc inputs"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc outputs"
+summary = "pandoc.command.outputs"
+examples = ["ncly pandoc outputs"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc extensions"
+summary = "pandoc.command.extensions"
+examples = ["ncly pandoc extensions markdown"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "format", required = true, summary = "pandoc.arg.format" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc languages"
+summary = "pandoc.command.languages"
+examples = ["ncly pandoc languages"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc styles"
+summary = "pandoc.command.styles"
+examples = ["ncly pandoc styles"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc template"
+summary = "pandoc.command.template"
+examples = ["ncly pandoc template html"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "format", required = true, summary = "pandoc.arg.format" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc data"
+summary = "pandoc.command.data"
+examples = ["ncly pandoc data abbreviations"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "resource", required = true, summary = "pandoc.arg.resource" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc style"
+summary = "pandoc.command.style"
+examples = ["ncly pandoc style pygments"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "theme", required = true, summary = "pandoc.arg.theme" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc arguments"
+summary = "pandoc.command.arguments"
+examples = ["ncly pandoc arguments note.md"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "filename", required = true, summary = "pandoc.arg.filename" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc media"
+summary = "pandoc.command.media"
+examples = ["ncly pandoc media dot.docx"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "document", required = true, summary = "pandoc.arg.document" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "pandoc lua"
+summary = "pandoc.command.lua"
+examples = ["ncly pandoc lua 2+3"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pandoc"] }
+args = [{ name = "expression", required = true, summary = "pandoc.arg.expression" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 0 }

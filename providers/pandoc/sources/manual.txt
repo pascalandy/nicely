@@ -1,0 +1,27 @@
+.SH RUNNING PANDOC AS A WEB SERVER
+If you rename (or symlink) the pandoc executable to
+\f[CR]pandoc\-server\f[R], or if you call pandoc with \f[CR]server\f[R]
+as the first argument, it will start up a web server with a JSON API.
+This server exposes most of the conversion functionality of pandoc.
+For full documentation, see the pandoc\-server man page.
+.PP
+If you rename (or symlink) the pandoc executable to
+\f[CR]pandoc\-server.cgi\f[R], it will function as a CGI program
+exposing the same API as \f[CR]pandoc\-server\f[R].
+.PP
+\f[CR]pandoc\-server\f[R] is designed to be maximally secure; it uses
+Haskell\(cqs type system to provide strong guarantees that no I/O will
+be performed on the server during pandoc conversions.
+.SH RUNNING PANDOC AS A LUA INTERPRETER
+Calling the pandoc executable under the name \f[CR]pandoc\-lua\f[R] or
+with \f[CR]lua\f[R] as the first argument will make it function as a
+standalone Lua interpreter.
+The behavior is mostly identical to that of the standalone
+\f[CR]lua\f[R] executable, version 5.4.
+All \f[CR]pandoc.*\f[R] packages, as well as the packages \f[CR]re\f[R]
+and \f[CR]lpeg\f[R], are available via global variables.
+Furthermore, the globals \f[CR]PANDOC_VERSION\f[R],
+\f[CR]PANDOC_STATE\f[R], and \f[CR]PANDOC_API_VERSION\f[R] are set at
+startup.
+For full documentation, see the pandoc\-lua man page.
+.SH A NOTE ON SECURITY

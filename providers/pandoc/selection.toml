@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4111e299044946543d45b1fbf3fcb3c70a1889f9d90ac1adcdf43021a5b66bcb"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "inputs", "outputs", "extensions", "languages", "styles", "template", "data", "style", "arguments", "media", "lua"]

@@ -1,0 +1,99 @@
+["pandoc.summary"]
+description = "Pandoc summary message"
+other = "Convert documents and inspect Pandoc formats and resources"
+
+["pandoc.invalid"]
+description = "Pandoc invalid message"
+other = "Pandoc cannot use this input."
+
+["pandoc.hint"]
+description = "Pandoc hint message"
+other = "Check the local file, format or expression against the pandoc skill."
+
+["pandoc.answer"]
+description = "Pandoc answer message"
+other = "{{.Text}}"
+
+["pandoc.from"]
+description = "Pandoc from message"
+other = "Reader format (default markdown)"
+
+["pandoc.to"]
+description = "Pandoc to message"
+other = "Text writer format (default html)"
+
+["pandoc.command.convert"]
+description = "Pandoc command.convert message"
+other = "Convert a local document to text"
+
+["pandoc.arg.input"]
+description = "Pandoc arg.input message"
+other = "Local input file"
+
+["pandoc.command.inputs"]
+description = "Pandoc command.inputs message"
+other = "List Pandoc readers"
+
+["pandoc.command.outputs"]
+description = "Pandoc command.outputs message"
+other = "List Pandoc writers"
+
+["pandoc.command.extensions"]
+description = "Pandoc command.extensions message"
+other = "List enabled and disabled format extensions"
+
+["pandoc.arg.format"]
+description = "Pandoc arg.format message"
+other = "Pandoc format name"
+
+["pandoc.command.languages"]
+description = "Pandoc command.languages message"
+other = "List syntax highlighting languages"
+
+["pandoc.command.styles"]
+description = "Pandoc command.styles message"
+other = "List highlighting styles"
+
+["pandoc.command.template"]
+description = "Pandoc command.template message"
+other = "Show a default document template"
+
+["pandoc.command.data"]
+description = "Pandoc command.data message"
+other = "Read a built-in data file"
+
+["pandoc.arg.resource"]
+description = "Pandoc arg.resource message"
+other = "abbreviations or default.csl"
+
+["pandoc.command.style"]
+description = "Pandoc command.style message"
+other = "Show a highlighting style as JSON"
+
+["pandoc.arg.theme"]
+description = "Pandoc arg.theme message"
+other = "Built-in highlighting style"
+
+["pandoc.command.arguments"]
+description = "Pandoc command.arguments message"
+other = "Show the output and input names parsed by Pandoc"
+
+["pandoc.arg.filename"]
+description = "Pandoc arg.filename message"
+other = "Input name to parse"
+
+["pandoc.command.media"]
+description = "Pandoc command.media message"
+other = "Extract embedded DOCX media as hexadecimal JSON records"
+
+["pandoc.arg.document"]
+description = "Pandoc arg.document message"
+other = "Local DOCX file"
+
+["pandoc.command.lua"]
+description = "Pandoc command.lua message"
+other = "Evaluate a Lua arithmetic expression"
+
+["pandoc.arg.expression"]
+description = "Pandoc arg.expression message"
+other = "Lua expression with numbers, parentheses and arithmetic operators"

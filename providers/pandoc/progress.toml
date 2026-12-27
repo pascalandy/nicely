@@ -1,0 +1,153 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "f3b559b7e0279e1e7b2eab5aa950332c17ccc21d40e602c8ce733a463fa52bcf"
+
+[[jobs]]
+id = "convert"
+source = "pandoc"
+flags = []
+class = "command"
+wave = 1
+command = "pandoc convert"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "inputs"
+source = "pandoc"
+flags = ["--list-input-formats"]
+class = "command"
+wave = 1
+command = "pandoc inputs"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "outputs"
+source = "pandoc"
+flags = ["--list-output-formats"]
+class = "command"
+wave = 1
+command = "pandoc outputs"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "extensions"
+source = "pandoc"
+flags = ["--list-extensions"]
+class = "command"
+wave = 1
+command = "pandoc extensions"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "languages"
+source = "pandoc"
+flags = ["--list-highlight-languages"]
+class = "command"
+wave = 1
+command = "pandoc languages"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "styles"
+source = "pandoc"
+flags = ["--list-highlight-styles"]
+class = "command"
+wave = 1
+command = "pandoc styles"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "template"
+source = "pandoc"
+flags = ["--print-default-template"]
+class = "command"
+wave = 1
+command = "pandoc template"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "data"
+source = "pandoc"
+flags = ["--print-default-data-file"]
+class = "command"
+wave = 1
+command = "pandoc data"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "style"
+source = "pandoc"
+flags = ["--print-highlight-style"]
+class = "command"
+wave = 1
+command = "pandoc style"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "arguments"
+source = "pandoc"
+flags = ["--dump-args"]
+class = "command"
+wave = 1
+command = "pandoc arguments"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "media"
+source = "pandoc"
+flags = ["--extract-media"]
+class = "command"
+wave = 1
+command = "pandoc media"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "lua"
+source = "pandoc lua"
+flags = []
+class = "command"
+wave = 1
+command = "pandoc lua"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "server"
+source = "pandoc server"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+source = "pandoc"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "pandoc"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion"
+source = "pandoc"
+flags = ["--completion"]
+status = "out-of-scope"
+reason = "tool-upkeep"

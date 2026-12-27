@@ -1355,7 +1355,13 @@ command = "sudo pacman -S libreoffice-fresh"
 kind = "cli"
 collections = ["document"]
 evidence = "brew 413,017 (#45)"
-status = "candidate"
+status = "distilled"
+provider = "pandoc"
+access = "open"
+
+[tool.pandoc.install.linux]
+with = "pacman"
+command = "sudo pacman -S pandoc-cli"
 
 [tool.pandoc.install.macos]
 with = "brew"
