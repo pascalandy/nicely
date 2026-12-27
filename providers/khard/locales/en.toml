@@ -1,0 +1,111 @@
+["khard.summary"]
+description = "Khard summary"
+other = "Read local address books and prepare vCards with khard"
+
+["khard.config"]
+description = "Khard config"
+other = "Path to a trusted local khard configuration"
+
+["khard.card"]
+description = "Khard card"
+other = "Single vCard file"
+
+["khard.query"]
+description = "Khard query"
+other = "Optional search term"
+
+["khard.input"]
+description = "Khard input"
+other = "Contact YAML file"
+
+["khard.output"]
+description = "Khard output"
+other = "Destination vCard path"
+
+["khard.force"]
+description = "Khard force"
+other = "Replace an existing output file"
+
+["khard.plan"]
+description = "Khard plan"
+other = "Would save {{.Path}}"
+
+["khard.saved"]
+description = "Khard saved"
+other = "Saved {{.Path}}"
+
+["khard.report"]
+description = "Khard report"
+other = "{{.Text}}"
+
+["khard.invalid"]
+description = "Khard invalid"
+other = "Invalid contact input or destination."
+
+["khard.hint"]
+description = "Khard hint"
+other = "Check the configuration, contact format and file paths. Use separate input and output files."
+
+["khard.failure"]
+description = "Khard failure"
+other = "Khard could not complete the operation."
+
+["khard.retry"]
+description = "Khard retry"
+other = "Inspect the contact and destination before trying again."
+
+["khard.command.list"]
+description = "Khard command list"
+other = "Search contacts with khard"
+
+["khard.command.show"]
+description = "Khard command show"
+other = "Read a vCard with khard"
+
+["khard.command.pretty"]
+description = "Khard command pretty"
+other = "Inspect contact details with khard"
+
+["khard.command.yaml"]
+description = "Khard command yaml"
+other = "Read an editable YAML contact with khard"
+
+["khard.command.export"]
+description = "Khard command export"
+other = "Export a contact as a vCard with khard"
+
+["khard.command.template"]
+description = "Khard command template"
+other = "Get a blank YAML contact template with khard"
+
+["khard.command.birthdays"]
+description = "Khard command birthdays"
+other = "Find birthdays in calendar order with khard"
+
+["khard.command.email"]
+description = "Khard command email"
+other = "Find email addresses with khard"
+
+["khard.command.phone"]
+description = "Khard command phone"
+other = "Find phone numbers with khard"
+
+["khard.command.postaddress"]
+description = "Khard command postaddress"
+other = "Find postal addresses with khard"
+
+["khard.command.new"]
+description = "Khard command new"
+other = "Create a vCard from a YAML template with khard"
+
+["khard.command.copy"]
+description = "Khard command copy"
+other = "Copy a contact with a fresh identifier with khard"
+
+["khard.command.addressbooks"]
+description = "Khard command addressbooks"
+other = "List configured address books with khard"
+
+["khard.command.filename"]
+description = "Khard command filename"
+other = "Find contact file paths with khard"

@@ -1,0 +1,384 @@
+{
+  "Fixtures": {
+    "book/a.vcf": "QkVHSU46VkNBUkQKVkVSU0lPTjozLjAKVUlEOnRlc3QtYQpOOkFscGhhO1Rlc3Q7OzsKRk46VGVzdCBBbHBoYQpFTUFJTDphbHBoYUBleGFtcGxlLmludmFsaWQKVEVMOisxMjAyNTU1MDEwMQpBRFI6OzsxIFJ1ZSBFeGVtcGxlO1ZpbGxlVGVzdDs7O1paCkJEQVk6MTk5MC0xMi0wMwpFTkQ6VkNBUkQK",
+    "person.yaml": "Rmlyc3QgbmFtZTogVGVzdApMYXN0IG5hbWU6IEFscGhhCg==",
+    "khard.conf": "W2FkZHJlc3Nib29rc10KW1tMb2NhbF1dCnBhdGggPSAuL2Jvb2sKW2dlbmVyYWxdCmVkaXRvciA9IC91c3IvYmluL2ZhbHNlCm1lcmdlX2VkaXRvciA9IC91c3IvYmluL2ZhbHNlCg==",
+    "occupied.vcf": "a2VlcA==",
+    "bad.vcf": "SU5WQUxJRAo="
+  },
+  "Cases": [
+    {
+      "ID": "contacts",
+      "Assertions": [
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show",
+          "Args": [
+            "show",
+            "book/a.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "pretty",
+          "ID": "pretty",
+          "Args": [
+            "pretty",
+            "book/a.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "yaml",
+          "ID": "yaml",
+          "Args": [
+            "yaml",
+            "book/a.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export",
+          "Args": [
+            "export",
+            "book/a.vcf",
+            "out.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643415244"
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-plan",
+          "Args": [
+            "export",
+            "book/a.vcf",
+            "out.vcf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-occupied",
+          "Args": [
+            "export",
+            "book/a.vcf",
+            "occupied.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "template",
+          "ID": "template",
+          "Args": [
+            "template",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "birthdays",
+          "ID": "birthdays",
+          "Args": [
+            "birthdays",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "email",
+          "ID": "email",
+          "Args": [
+            "email",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "phone",
+          "ID": "phone",
+          "Args": [
+            "phone",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "postaddress",
+          "ID": "postaddress",
+          "Args": [
+            "postaddress",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new",
+          "Args": [
+            "new",
+            "person.yaml",
+            "out.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643415244"
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-plan",
+          "Args": [
+            "new",
+            "person.yaml",
+            "out.vcf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-occupied",
+          "Args": [
+            "new",
+            "person.yaml",
+            "occupied.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "book/a.vcf",
+            "out.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643415244"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-plan",
+          "Args": [
+            "copy",
+            "book/a.vcf",
+            "out.vcf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-occupied",
+          "Args": [
+            "copy",
+            "book/a.vcf",
+            "occupied.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "addressbooks",
+          "ID": "addressbooks",
+          "Args": [
+            "addressbooks",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "filename",
+          "ID": "filename",
+          "Args": [
+            "filename",
+            "khard.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": true
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "no-match",
+          "Args": [
+            "list",
+            "khard.conf",
+            "Absent",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "found": false,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "invalid-card",
+          "Args": [
+            "show",
+            "bad.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

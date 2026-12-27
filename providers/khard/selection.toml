@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "fb43218e437d2675cd87ccecc3d88c9bcfd51a36f403f6c934a9151b4c13ec15"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["list", "show", "pretty", "yaml", "export", "template", "birthdays", "email", "phone", "postaddress", "new", "copy", "move", "remove", "addressbooks", "filename"]

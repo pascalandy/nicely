@@ -1,0 +1,23 @@
+miss exit 1
+badcard exit 1
+Filtering some problematic tags from /tmp/badcard/Vide/broken.vcf
+Error: Could not parse file /tmp/badcard/Vide/broken.vcf
+At line 1: Failed to parse line: INVALID
+Error when parsing /tmp/badcard/Vide/broken.vcf in address book Vide: At line 1: Failed to parse line: INVALID
+Use --debug for more information or --skip-unparsable to proceed
+special exit 0
+test-c	Zoë	Étoile
+東京	Vide
+show exit 0
+BEGIN:VCARD
+VERSION:3.0
+UID:test-a
+N:Alpha;Test;;;
+FN:Test Alpha
+EMAIL:alpha@example.invalid
+TEL:+12025550101
+ADR:;;1 Rue Exemple;VilleTest;;;ZZ
+BDAY:1990-12-03
+END:VCARD
+badconfig exit 3
+Error in config file: Invalid line ('[addressbooks') (matched as neither section nor keyword) at line 1.

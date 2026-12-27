@@ -1,0 +1,23 @@
+43:        if not confirm("Do you want to proceed anyway?"):
+64:        new_contact.write_to_file()
+83:        new_contact.write_to_file(overwrite=True)
+87:def merge_existing_contacts(source_contact: Contact,
+120:    if not confirm("Are you sure?"):
+370:def new_subcommand(abooks: AddressBookCollection, data: str, open_editor: bool
+396:            new_contact.write_to_file()
+405:def add_email_to_contact(name: str, email_address: str,
+427:        if not confirm("Email address: {}, Found in contacts: {}. Select anyway?"
+435:        if not confirm("New address: {}. Select?".format(name_and_email)):
+609:        if not confirm("Create contact?", False):
+638:        label = input("email label [internet]: ") or "internet"
+925:def modify_subcommand(selected_vcard: Contact,
+940:        editor.edit_files(selected_vcard.filename)
+958:            if confirm("Do you want to proceed?"):
+959:                new_contact.write_to_file(overwrite=True)
+970:def remove_subcommand(selected_vcard: Contact, force: bool) -> None:
+976:    if not force and not confirm(
+1021:def copy_or_move_subcommand(action: str, vcards: list[Contact],
+1060:        copy_contact(source_vcard, target_abook, action == "move")
+1065:            copy_contact(source_vcard, target_abook, True)
+1080:                copy_contact(source_vcard, target_abook, action == "move")
+1083:                copy_contact(source_vcard, target_abook, action == "move")

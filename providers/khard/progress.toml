@@ -1,0 +1,199 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "a0ef99f01d108837cc35eebe24eedb545471e7d5f5540b533c05c372da3b9767"
+
+[[jobs]]
+id = "list"
+source = "khard list"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard list"
+status = "implemented"
+
+[[jobs]]
+id = "show"
+source = "khard show"
+flags = ["--format", "vcard"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard show"
+status = "implemented"
+
+[[jobs]]
+id = "pretty"
+source = "khard show"
+flags = ["--format", "pretty"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard pretty"
+status = "implemented"
+
+[[jobs]]
+id = "yaml"
+source = "khard show"
+flags = ["--format", "yaml"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard yaml"
+status = "implemented"
+
+[[jobs]]
+id = "export"
+source = "khard show"
+flags = ["--output-file"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard export"
+status = "implemented"
+
+[[jobs]]
+id = "template"
+source = "khard template"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard template"
+status = "implemented"
+
+[[jobs]]
+id = "birthdays"
+source = "khard birthdays"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard birthdays"
+status = "implemented"
+
+[[jobs]]
+id = "email"
+source = "khard email"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard email"
+status = "implemented"
+
+[[jobs]]
+id = "phone"
+source = "khard phone"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard phone"
+status = "implemented"
+
+[[jobs]]
+id = "postaddress"
+source = "khard postaddress"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard postaddress"
+status = "implemented"
+
+[[jobs]]
+id = "new"
+source = "khard new"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard new"
+status = "implemented"
+
+[[jobs]]
+id = "add-email"
+source = "khard add-email"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "merge"
+source = "khard merge"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "edit"
+source = "khard edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "copy"
+source = "khard copy"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard copy"
+status = "implemented"
+
+[[jobs]]
+id = "move"
+source = "khard move"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+status = "blocked"
+last_failure = "The SDK lacks OS trash support required by principle 4 (COR-629) before deleting a source vCard."
+
+[[jobs]]
+id = "remove"
+source = "khard remove"
+flags = ["--force"]
+class = "command"
+wave = 1
+owner = "codex"
+status = "blocked"
+last_failure = "The SDK lacks OS trash support required by principle 4 (COR-629) before deleting a source vCard."
+
+[[jobs]]
+id = "addressbooks"
+source = "khard addressbooks"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard addressbooks"
+status = "implemented"
+
+[[jobs]]
+id = "filename"
+source = "khard filename"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "khard filename"
+status = "implemented"
+
+[[jobs]]
+id = "help"
+source = "khard"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "khard"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

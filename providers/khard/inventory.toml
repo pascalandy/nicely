@@ -1,0 +1,315 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "khard"
+public_name = "khard"
+executable = "khard"
+version = "0.22.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.22.0"
+location = "sources/help.txt"
+sha256 = "1e30ef5591cec0292e72df7983259bc517077b288d192af989202890d404b0e6"
+items = ["list", "show", "pretty", "yaml", "export", "template", "birthdays", "email", "phone", "postaddress", "new", "add-email", "merge", "edit", "copy", "move", "remove", "addressbooks", "filename", "help", "version"]
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pretty"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "yaml"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "birthdays"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "email"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "phone"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "postaddress"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-email"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "addressbooks"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "filename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "khard list"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "khard show"
+flags = ["--format", "vcard"]
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "pretty"
+source_id = "help"
+kind = "operation"
+source = "khard show"
+flags = ["--format", "pretty"]
+target = "result"
+job = "pretty"
+
+[[coverage]]
+id = "yaml"
+source_id = "help"
+kind = "operation"
+source = "khard show"
+flags = ["--format", "yaml"]
+target = "result"
+job = "yaml"
+
+[[coverage]]
+id = "export"
+source_id = "help"
+kind = "operation"
+source = "khard show"
+flags = ["--output-file"]
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "template"
+source_id = "help"
+kind = "operation"
+source = "khard template"
+flags = []
+target = "result"
+job = "template"
+
+[[coverage]]
+id = "birthdays"
+source_id = "help"
+kind = "operation"
+source = "khard birthdays"
+flags = []
+target = "result"
+job = "birthdays"
+
+[[coverage]]
+id = "email"
+source_id = "help"
+kind = "operation"
+source = "khard email"
+flags = []
+target = "result"
+job = "email"
+
+[[coverage]]
+id = "phone"
+source_id = "help"
+kind = "operation"
+source = "khard phone"
+flags = []
+target = "result"
+job = "phone"
+
+[[coverage]]
+id = "postaddress"
+source_id = "help"
+kind = "operation"
+source = "khard postaddress"
+flags = []
+target = "result"
+job = "postaddress"
+
+[[coverage]]
+id = "new"
+source_id = "help"
+kind = "operation"
+source = "khard new"
+flags = []
+target = "result"
+job = "new"
+
+[[coverage]]
+id = "add-email"
+source_id = "help"
+kind = "operation"
+source = "khard add-email"
+flags = []
+target = "exclusion"
+job = "add-email"
+
+[[coverage]]
+id = "merge"
+source_id = "help"
+kind = "operation"
+source = "khard merge"
+flags = []
+target = "exclusion"
+job = "merge"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "khard edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[coverage]]
+id = "copy"
+source_id = "help"
+kind = "operation"
+source = "khard copy"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "move"
+source_id = "help"
+kind = "operation"
+source = "khard move"
+flags = []
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "remove"
+source_id = "help"
+kind = "operation"
+source = "khard remove"
+flags = ["--force"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "addressbooks"
+source_id = "help"
+kind = "operation"
+source = "khard addressbooks"
+flags = []
+target = "result"
+job = "addressbooks"
+
+[[coverage]]
+id = "filename"
+source_id = "help"
+kind = "operation"
+source = "khard filename"
+flags = []
+target = "result"
+job = "filename"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "khard"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "khard"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

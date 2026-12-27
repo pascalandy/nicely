@@ -1,0 +1,335 @@
+format_version = 1
+contract_version = 1
+domain = "khard"
+
+[programs.khard]
+version = "0.22.0"
+install = { brew = ["brew", "install", "khard"], pacman = ["sudo", "pacman", "-S", "khard"] }
+
+[[commands]]
+path = "khard"
+summary = "khard.summary"
+examples = ["ncly khard list khard.conf"]
+
+[[commands]]
+path = "khard list"
+summary = "khard.command.list"
+examples = ["ncly khard list khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard show"
+summary = "khard.command.show"
+examples = ["ncly khard show book/a.vcf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "card", required = true, summary = "khard.card" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard pretty"
+summary = "khard.command.pretty"
+examples = ["ncly khard pretty book/a.vcf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "card", required = true, summary = "khard.card" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard yaml"
+summary = "khard.command.yaml"
+examples = ["ncly khard yaml book/a.vcf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "card", required = true, summary = "khard.card" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard export"
+summary = "khard.command.export"
+examples = ["ncly khard export book/a.vcf out.vcf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "card", required = true, summary = "khard.card" },
+  { name = "output", required = true, summary = "khard.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "khard.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "overwrite"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "khard template"
+summary = "khard.command.template"
+examples = ["ncly khard template"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard birthdays"
+summary = "khard.command.birthdays"
+examples = ["ncly khard birthdays khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard email"
+summary = "khard.command.email"
+examples = ["ncly khard email khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard phone"
+summary = "khard.command.phone"
+examples = ["ncly khard phone khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard postaddress"
+summary = "khard.command.postaddress"
+examples = ["ncly khard postaddress khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard new"
+summary = "khard.command.new"
+examples = ["ncly khard new person.yaml out.vcf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "input", required = true, summary = "khard.input" },
+  { name = "output", required = true, summary = "khard.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "khard.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "overwrite"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "khard copy"
+summary = "khard.command.copy"
+examples = ["ncly khard copy book/a.vcf out.vcf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "card", required = true, summary = "khard.card" },
+  { name = "output", required = true, summary = "khard.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "khard.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "overwrite"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "khard addressbooks"
+summary = "khard.command.addressbooks"
+examples = ["ncly khard addressbooks khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "khard filename"
+summary = "khard.command.filename"
+examples = ["ncly khard filename khard.conf"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["khard"] }
+args = [
+  { name = "config", required = true, summary = "khard.config" },
+  { name = "query", required = false, summary = "khard.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "found", "bytes"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+found = { type = "boolean" }
+bytes = { type = "integer" }
