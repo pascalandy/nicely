@@ -66,6 +66,9 @@ func (r Request) Run(ctx context.Context, c provider.Call) (Result, *contract.Ou
 	if r.Job == "formats" || r.Job == "dependencies" {
 		return r.report(ctx, c)
 	}
+	if _, p := wrap.Check(ctx, c, r.program("perl")); p != nil {
+		return res, p
+	}
 	if _, p := wrap.Check(ctx, c, r.program("exiftool")); p != nil {
 		return res, p
 	}

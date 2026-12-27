@@ -11,6 +11,11 @@ version = "13.68"
 probe = ["-ver"]
 install = { brew = ["brew", "install", "exiftool"], pacman = ["sudo", "pacman", "-S", "perl-image-exiftool"] }
 
+[programs.perl]
+version = "5.44.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "perl"], pacman = ["sudo", "pacman", "-S", "perl"] }
+
 [[commands]]
 path = "mat2"
 summary = "mat2.summary"
@@ -21,7 +26,7 @@ path = "mat2 clean"
 summary = "mat2.clean"
 examples = ["ncly mat2 clean icon.png copy.png --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["mat2", "exiftool"] }
+requires = { bins = ["mat2", "exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "mat2.input" },
   { name = "output", required = true, summary = "mat2.output" },
@@ -57,7 +62,7 @@ path = "mat2 lightweight"
 summary = "mat2.lightweight"
 examples = ["ncly mat2 lightweight icon.png copy.png --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["mat2", "exiftool"] }
+requires = { bins = ["mat2", "exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "mat2.input" },
   { name = "output", required = true, summary = "mat2.output" },
@@ -92,7 +97,7 @@ path = "mat2 inplace"
 summary = "mat2.inplace"
 examples = ["ncly mat2 inplace icon.png --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["mat2", "exiftool"] }
+requires = { bins = ["mat2", "exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "mat2.input" },
 ]
@@ -126,7 +131,7 @@ path = "mat2 show"
 summary = "mat2.show"
 examples = ["ncly mat2 show icon.png"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["mat2", "exiftool"] }
+requires = { bins = ["mat2", "exiftool", "perl"] }
 args = [
   { name = "input", required = true, summary = "mat2.input" },
 ]

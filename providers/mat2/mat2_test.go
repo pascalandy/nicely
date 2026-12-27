@@ -18,7 +18,7 @@ import (
 func fixture(t *testing.T, script string) provider.Call {
 	t.Helper()
 	bin := t.TempDir()
-	for name, body := range map[string]string{"mat2": "if [ \"$1\" = --version ]; then echo 'mat2 0.15.0'; exit 0; fi\n" + script, "exiftool": "echo 13.68"} {
+	for name, body := range map[string]string{"mat2": "if [ \"$1\" = --version ]; then echo 'mat2 0.15.0'; exit 0; fi\n" + script, "exiftool": "echo 13.68", "perl": "echo 5.44.0"} {
 		if err := os.WriteFile(filepath.Join(bin, name), []byte("#!/bin/sh\n"+body), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -134,4 +134,16 @@ func TestPathResolution(t *testing.T) {
 	if o := handle(t.Context(), c); len(o.Errors) > 0 {
 		t.Fatal(o)
 	}
+}
+
+func TestMissingPerl(t *testing.T) {
+	c := fixture(t, "exit 1")
+	bin := os.Getenv("PATH")
+	if err := os.Rename(filepath.Join(bin, "perl"), filepath.Join(bin, "disabled")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(bin, "exiftool"), []byte("#!/bin/sh\n: > probed\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, ".")
 }

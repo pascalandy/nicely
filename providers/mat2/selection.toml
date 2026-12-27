@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "4196297a4fb78ea25a103cc12564b0bde863a90a5a412cf7307987d72db5c106"
+inventory_sha256 = "22711a45a3d1f483730eec4d0af3fb2a8b4fcbc088be76e8c7f59c6d3e81d98b"
+previous_sha256 = "33de871851ca11b8db8989e376ab4394f235c600b9c4f34b3f6464aaec9c0f8e"
+approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Alfred, règle 1: Corriger une liste figée pour la rendre plus complète ou plus exacte, sans jamais retirer une fonction, si Neon approuve (programmes d'aide, fonction exclue à tort, raison inexacte). Add Perl for the ExifTool interpreter. Keep all six jobs."
 request = "all"
 
 [[waves]]
