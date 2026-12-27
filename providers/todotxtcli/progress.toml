@@ -7,199 +7,243 @@ selection_sha256 = "a47a54d65e012a29eaf44da0924d40db0d9828d8b4b0a19d428eb02505ef
 id = "add"
 source = "add"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli add"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "add-many"
 source = "addm"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli add-many"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "add-to"
 source = "addto"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli add-to"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "list"
 source = "ls"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli list"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "list-all"
 source = "lsa"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli list-all"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "priorities"
 source = "lsp"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli priorities"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "contexts"
 source = "lsc"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli contexts"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "projects"
 source = "lsprj"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli projects"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "list-file"
 source = "lf SRC"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli list-file"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "files"
 source = "lf"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli files"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "complete"
 source = "do"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli complete"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "prioritize"
 source = "pri"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli prioritize"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "deprioritize"
 source = "depri"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli deprioritize"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "append"
 source = "append"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli append"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "prepend"
 source = "prepend"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli prepend"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "replace"
 source = "replace"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli replace"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "delete"
 source = "del"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli delete"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "remove-term"
 source = "del NR TERM"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli remove-term"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "move"
 source = "move"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli move"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "archive"
 source = "archive"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli archive"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "deduplicate"
 source = "deduplicate"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli deduplicate"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "report"
 source = "report"
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "todotxtcli report"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
 
 [[jobs]]
 id = "help"
