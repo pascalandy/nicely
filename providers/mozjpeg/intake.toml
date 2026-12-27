@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "MozJPEG cjpeg encodes at quality 0 to 100. jpegtran transforms JPEG coefficients. Require both probes to identify mozjpeg when their respective commands run. The shared names also occur in libjpeg-turbo. Homebrew users need the keg bin directory on PATH."
+source = "sources/help.txt"
+revision = "4.1.5"
+read = "Version probes and usage listings"
+
+[[facts]]
+kind = "sourced"
+statement = "Scope follows the image tasks in the brief. Expose quality and positional transform values. Leave coding tables, scan tuning, metadata controls, compositing and other unrequested variants private. Decode duplicates existing image tools and version is upkeep. Both tools write binary output and overwrite silently. Stage, decode and publish only after success. Reject known bad input diagnostics and treat unknown failures as runtime errors. No network, account, prompt, billing or asynchronous work."
+source = "sources/help.txt"
+revision = "4.1.5"
+read = "Switches, bad inputs and strict truncation probes"
+
+[[experiments]]
+command = "cjpeg -quality 80 -outfile in.jpg in.ppm and jpegtran -copy none -optimize -progressive -outfile small.jpg in.jpg"
+result = "Both files were 422 bytes. Keep the original unless the candidate is smaller."

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "69f442151adcc793bc422519b4e6f61c7770d794206c84a75dc9f923193fd155"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "optimize", "rotate", "flip", "transpose", "crop", "grayscale", "wipe"]

@@ -1,0 +1,1012 @@
+{
+  "Fixtures": {
+    "in.ppm": "UDYKMzIgMTYKMjU1CgFhYgJhYgNhYgRhYgVhYgZhYgdhYghhYglhYgphYgthYgxhYg1hYg5hYg9hYhBhYhFhYhJhYhNhYhRhYhVhYhZhYhdhYhhhYhlhYhphYhthYhxhYh1hYh5hYh9hYiBhYiFhYiJhYiNhYiRhYiVhYiZhYidhYihhYilhYiphYithYixhYi1hYi5hYi9hYjBhYjFhYjJhYjNhYjRhYjVhYjZhYjdhYjhhYjlhYjphYjthYjxhYj1hYj5hYj9hYkBhYkFhYkJhYkNhYkRhYkVhYkZhYkdhYkhhYklhYkphYkthYkxhYk1hYk5hYk9hYlBhYlFhYlJhYlNhYlRhYlVhYlZhYldhYlhhYllhYlphYlthYlxhYl1hYl5hYl9hYmBhYmFhYmJhYmNhYmRhYmVhYmZhYmdhYmhhYmlhYmphYmthYmxhYm1hYm5hYm9hYnBhYnFhYnJhYnNhYnRhYnVhYnZhYndhYnhhYnlhYnphYnthYnxhYn1hYn5hYn9hYoBhYoFhYoJhYoNhYoRhYoVhYoZhYodhYohhYolhYophYothYoxhYo1hYo5hYo9hYpBhYpFhYpJhYpNhYpRhYpVhYpZhYpdhYphhYplhYpphYpthYpxhYp1hYp5hYp9hYqBhYqFhYqJhYqNhYqRhYqVhYqZhYqdhYqhhYqlhYqphYqthYqxhYq1hYq5hYq9hYrBhYrFhYrJhYrNhYrRhYrVhYrZhYrdhYrhhYrlhYrphYrthYrxhYr1hYr5hYr9hYsBhYsFhYsJhYsNhYsRhYsVhYsZhYsdhYshhYslhYsphYsthYsxhYs1hYs5hYs9hYtBhYtFhYtJhYtNhYtRhYtVhYtZhYtdhYthhYtlhYtphYtthYtxhYt1hYt5hYt9hYuBhYuFhYuJhYuNhYuRhYuVhYuZhYudhYuhhYulhYuphYuthYuxhYu1hYu5hYu9hYvBhYvFhYvJhYvNhYvRhYvVhYvZhYvdhYvhhYvlhYvphYvthYvxhYv1hYv5hYv9hYgBhYgFhYgJhYgNhYgRhYgVhYgZhYgdhYghhYglhYgphYgthYgxhYg1hYg5hYg9hYhBhYhFhYhJhYhNhYhRhYhVhYhZhYhdhYhhhYhlhYhphYhthYhxhYh1hYh5hYh9hYiBhYiFhYiJhYiNhYiRhYiVhYiZhYidhYihhYilhYiphYithYixhYi1hYi5hYi9hYjBhYjFhYjJhYjNhYjRhYjVhYjZhYjdhYjhhYjlhYjphYjthYjxhYj1hYj5hYj9hYkBhYkFhYkJhYkNhYkRhYkVhYkZhYkdhYkhhYklhYkphYkthYkxhYk1hYk5hYk9hYlBhYlFhYlJhYlNhYlRhYlVhYlZhYldhYlhhYllhYlphYlthYlxhYl1hYl5hYl9hYmBhYmFhYmJhYmNhYmRhYmVhYmZhYmdhYmhhYmlhYmphYmthYmxhYm1hYm5hYm9hYnBhYnFhYnJhYnNhYnRhYnVhYnZhYndhYnhhYnlhYnphYnthYnxhYn1hYn5hYn9hYoBhYoFhYoJhYoNhYoRhYoVhYoZhYodhYohhYolhYophYothYoxhYo1hYo5hYo9hYpBhYpFhYpJhYpNhYpRhYpVhYpZhYpdhYphhYplhYpphYpthYpxhYp1hYp5hYp9hYqBhYqFhYqJhYqNhYqRhYqVhYqZhYqdhYqhhYqlhYqphYqthYqxhYq1hYq5hYq9hYrBhYrFhYrJhYrNhYrRhYrVhYrZhYrdhYrhhYrlhYrphYrthYrxhYr1hYr5hYr9hYsBhYsFhYsJhYsNhYsRhYsVhYsZhYsdhYshhYslhYsphYsthYsxhYs1hYs5hYs9hYtBhYtFhYtJhYtNhYtRhYtVhYtZhYtdhYthhYtlhYtphYtthYtxhYt1hYt5hYt9hYuBhYuFhYuJhYuNhYuRhYuVhYuZhYudhYuhhYulhYuphYuthYuxhYu1hYu5hYu9hYvBhYvFhYvJhYvNhYvRhYvVhYvZhYvdhYvhhYvlhYvphYvthYvxhYv1hYv5hYv9hYgBhYg==",
+    "in.jpg": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAYGBgYHBgcICAcKCwoLCg8ODAwODxYQERAREBYiFRkVFRkVIh4kHhweJB42KiYmKjY+NDI0PkxERExfWl98fKcBBgYGBgcGBwgIBwoLCgsKDw4MDA4PFhAREBEQFiIVGRUVGRUiHiQeHB4kHjYqJiYqNj40MjQ+TERETF9aX3x8p//CABEIABAAIAMBIQACEQEDEQH/xAAqAAEBAQAAAAAAAAAAAAAAAAACBAYBAQEBAAAAAAAAAAAAAAAAAAQCA//aAAwDAQACEAMQAAAAzzye1Cp3ZWoV/8QAGhABAAMBAQEAAAAAAAAAAAAAAQACBWIRIf/aAAgBAQABPwAwuIYXEMLiOJWlW1gKh6r8AhhcQwuIYXEcStKtrAVD1X4BP//EABkRAAIDAQAAAAAAAAAAAAAAAAABBRVBYf/aAAgBAgEBPwByHSwb0ch0sG9P/8QAGREBAQADAQAAAAAAAAAAAAAAAQIABhFj/9oACAEDAQE/AI07zw1CZlqoADquRp3nhqEzLVQAHVc//9k=",
+    "bad": "YmFkCg==",
+    "old.jpg": "YmFkCg==",
+    "in.png": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEUlEQVR4nGNITEpOSU1jgFAAIJEEq1gTkxMAAAAASUVORK5CYII=",
+    "cut.png": "iVBORw0KGgoAAA==",
+    "in.bmp": "Qk1GAAAAAAAAADYAAAAoAAAAAgAAAAIAAAABABgAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAYWJjZGVmMDBhYmNkZWYwMA==",
+    "cut.bmp": "Qk1GAAAAAAAAAA==",
+    "in.tga": "AAACAAAAAAAAAAAAAgACABgAYWJjZGVmYWJjZGVm",
+    "cut.tga": "AAACAAAAAAAAAA==",
+    "cut.ppm": "UDYKMzIgMTYKMg==",
+    "cut.jpg": "/9j/4AAQSkZJRg==",
+    "tiny.jpg": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/CABEIAAIAAgMBIgACEQEDEQH/xAAnAAEBAAAAAAAAAAAAAAAAAAAABQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEAMQAAAAiBP/xAAWEAADAAAAAAAAAAAAAAAAAAAAATH/2gAIAQEAAT8AUP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQIBAT8Af//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQMBAT8Af//Z",
+    "comment.jpg": "/9j//gAGdGVzdP/gABBKRklGAAEBAAABAAEAAP/bAIQABgYGBgcGBwgIBwoLCgsKDw4MDA4PFhAREBEQFiIVGRUVGRUiHiQeHB4kHjYqJiYqNj40MjQ+TERETF9aX3x8pwEGBgYGBwYHCAgHCgsKCwoPDgwMDg8WEBEQERAWIhUZFRUZFSIeJB4cHiQeNiomJio2PjQyND5MRERMX1pffHyn/8IAEQgAEAAgAwEhAAIRAQMRAf/EACoAAQEBAAAAAAAAAAAAAAAAAAIEBgEBAQEAAAAAAAAAAAAAAAAABAID/9oADAMBAAIQAxAAAADPPJ7UKndlahX/xAAaEAEAAwEBAQAAAAAAAAAAAAABAAIFYhEh/9oACAEBAAE/ADC4hhcQwuI4laVbWAqHqvwCGFxDC4hhcRxK0q2sBUPVfgE//8QAGREAAgMBAAAAAAAAAAAAAAAAAAEFFUFh/9oACAECAQE/AHIdLBvRyHSwb0//xAAZEQEBAAMBAAAAAAAAAAAAAAABAgAGEWP/2gAIAQMBAT8AjTvPDUJmWqgAOq5GneeGoTMtVAAdVz//2Q=="
+  },
+  "Cases": [
+    {
+      "ID": "encode",
+      "Assertions": [
+        {
+          "Job": "encode",
+          "ID": "encode",
+          "Args": [
+            "encode",
+            "in.ppm",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 400
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-quality",
+          "Args": [
+            "encode",
+            "in.ppm",
+            "out.jpg",
+            "--quality",
+            "30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 479
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dry",
+          "Args": [
+            "encode",
+            "in.ppm",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-occupied",
+          "Args": [
+            "encode",
+            "in.ppm",
+            "old.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-invalid",
+          "Args": [
+            "encode",
+            "bad",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-png",
+          "Args": [
+            "encode",
+            "in.png",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 331
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-cut-png",
+          "Args": [
+            "encode",
+            "cut.png",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-bmp",
+          "Args": [
+            "encode",
+            "in.bmp",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 331
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-cut-bmp",
+          "Args": [
+            "encode",
+            "cut.bmp",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-tga",
+          "Args": [
+            "encode",
+            "in.tga",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 331
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-cut-tga",
+          "Args": [
+            "encode",
+            "cut.tga",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-cut-ppm",
+          "Args": [
+            "encode",
+            "cut.ppm",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "optimize",
+      "Assertions": [
+        {
+          "Job": "optimize",
+          "ID": "optimize",
+          "Args": [
+            "optimize",
+            "in.jpg",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 422
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-dry",
+          "Args": [
+            "optimize",
+            "in.jpg",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-occupied",
+          "Args": [
+            "optimize",
+            "in.jpg",
+            "old.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-invalid",
+          "Args": [
+            "optimize",
+            "bad",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-cut-jpg",
+          "Args": [
+            "optimize",
+            "cut.jpg",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "optimize-smaller",
+          "Args": [
+            "optimize",
+            "comment.jpg",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 422
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "rotate",
+      "Assertions": [
+        {
+          "Job": "rotate",
+          "ID": "rotate",
+          "Args": [
+            "rotate",
+            "in.jpg",
+            "out.jpg",
+            "90",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 419
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-180",
+          "Args": [
+            "rotate",
+            "in.jpg",
+            "out.jpg",
+            "180",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 422
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-270",
+          "Args": [
+            "rotate",
+            "in.jpg",
+            "out.jpg",
+            "270",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 419
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-dry",
+          "Args": [
+            "rotate",
+            "in.jpg",
+            "out.jpg",
+            "90",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-occupied",
+          "Args": [
+            "rotate",
+            "in.jpg",
+            "old.jpg",
+            "90",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-invalid",
+          "Args": [
+            "rotate",
+            "bad",
+            "out.jpg",
+            "90",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate-imperfect",
+          "Args": [
+            "rotate",
+            "tiny.jpg",
+            "out.jpg",
+            "90",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "flip",
+      "Assertions": [
+        {
+          "Job": "flip",
+          "ID": "flip",
+          "Args": [
+            "flip",
+            "in.jpg",
+            "out.jpg",
+            "horizontal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 422
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-vertical",
+          "Args": [
+            "flip",
+            "in.jpg",
+            "out.jpg",
+            "vertical",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 422
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-dry",
+          "Args": [
+            "flip",
+            "in.jpg",
+            "out.jpg",
+            "horizontal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-occupied",
+          "Args": [
+            "flip",
+            "in.jpg",
+            "old.jpg",
+            "horizontal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "flip",
+          "ID": "flip-invalid",
+          "Args": [
+            "flip",
+            "bad",
+            "out.jpg",
+            "horizontal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "transpose",
+      "Assertions": [
+        {
+          "Job": "transpose",
+          "ID": "transpose",
+          "Args": [
+            "transpose",
+            "in.jpg",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 419
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "transpose",
+          "ID": "transpose-dry",
+          "Args": [
+            "transpose",
+            "in.jpg",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "transpose",
+          "ID": "transpose-occupied",
+          "Args": [
+            "transpose",
+            "in.jpg",
+            "old.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "transpose",
+          "ID": "transpose-invalid",
+          "Args": [
+            "transpose",
+            "bad",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "crop",
+      "Assertions": [
+        {
+          "Job": "crop",
+          "ID": "crop",
+          "Args": [
+            "crop",
+            "in.jpg",
+            "out.jpg",
+            "16x16+16+0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 391
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-dry",
+          "Args": [
+            "crop",
+            "in.jpg",
+            "out.jpg",
+            "16x16+16+0",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-occupied",
+          "Args": [
+            "crop",
+            "in.jpg",
+            "old.jpg",
+            "16x16+16+0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-invalid",
+          "Args": [
+            "crop",
+            "bad",
+            "out.jpg",
+            "16x16+16+0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "grayscale",
+      "Assertions": [
+        {
+          "Job": "grayscale",
+          "ID": "grayscale",
+          "Args": [
+            "grayscale",
+            "in.jpg",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 216
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "grayscale",
+          "ID": "grayscale-dry",
+          "Args": [
+            "grayscale",
+            "in.jpg",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "grayscale",
+          "ID": "grayscale-occupied",
+          "Args": [
+            "grayscale",
+            "in.jpg",
+            "old.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "grayscale",
+          "ID": "grayscale-invalid",
+          "Args": [
+            "grayscale",
+            "bad",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "wipe",
+      "Assertions": [
+        {
+          "Job": "wipe",
+          "ID": "wipe",
+          "Args": [
+            "wipe",
+            "in.jpg",
+            "out.jpg",
+            "16x16+0+0",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 404
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "wipe",
+          "ID": "wipe-dry",
+          "Args": [
+            "wipe",
+            "in.jpg",
+            "out.jpg",
+            "16x16+0+0",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "wipe",
+          "ID": "wipe-occupied",
+          "Args": [
+            "wipe",
+            "in.jpg",
+            "old.jpg",
+            "16x16+0+0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "wipe",
+          "ID": "wipe-invalid",
+          "Args": [
+            "wipe",
+            "bad",
+            "out.jpg",
+            "16x16+0+0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MOZJPEG_INVALID_MEDIA",
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
