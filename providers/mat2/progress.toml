@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "mat2 clean"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "lightweight"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "mat2 lightweight"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "inplace"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "mat2 inplace"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "show"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 command = "mat2 show"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "formats"
@@ -51,7 +59,9 @@ class = "command"
 wave = 1
 command = "mat2 formats"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "dependencies"
@@ -61,7 +71,9 @@ class = "command"
 wave = 1
 command = "mat2 dependencies"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
 
 [[jobs]]
 id = "help"
