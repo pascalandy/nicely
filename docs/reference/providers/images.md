@@ -12,6 +12,7 @@ This page is part of [First-party providers](../providers.md).
 | `cjxl` | external | `cjxl`, `djxl` | none | none | Encode local images to JPEG XL, transcode a JPEG losslessly, and benchmark an encode | Distilled; verified with `just distill verify` |
 | `cwebp` | external | `cwebp`, `dwebp` | none | none | Encode WebP, estimate size, measure distortion, inspect blocks and dump YUV planes | Distilled; verified with `just distill verify` |
 | `darktablecli` | external | `darktable-cli` | none | none | Use `darktablecli export` to export a JPEG or PNG with darktable XMP edits, size limits and a colour profile | Distilled; verified with `just distill verify` |
+| `deface` | external | `deface` | none | none | Mask faces in PNG or MP4, draw scores and optionally retain audio or EXIF | Distilled; verified with `just distill verify` |
 | `exiftool` | external | `exiftool`, `perl` | none | none | Read, change, copy, and remove the metadata of photos, videos, and documents with ExifTool | Distilled; verified with `just distill verify` |
 | `gifsicle` | external | `gifsicle` | none | none | Edit GIF images and animations, make them smaller, and take out or join their frames | Distilled; verified with `just distill verify` |
 | `gifski` | external | `gifski`, `ffprobe` | none | none | Make animated GIF files of high quality from PNG images or a local video | Distilled; verified with `just distill verify` |
