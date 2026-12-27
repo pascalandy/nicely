@@ -24,3 +24,4 @@ This page is part of [First-party providers](../providers.md).
 | `pastel` | external | `pastel` | none | none | Convert colors, build palettes and simulate color blindness | Distilled; verified with `just distill verify` |
 | `phockup` | external | `phockup`, `exiftool`, `perl` | none | none | Preview or copy photos and videos into dated folders | Distilled; verified with `just distill verify` |
 | `pngquant` | external | `pngquant` | none | none | Make local PNG images smaller with a palette and a limit on the loss of quality | Distilled; verified with `just distill verify` |
+| `rembg` | external | `rembg` | none | none | Remove a background, refine edges or save a mask with a local U²-Net model | Distilled; verified with `just distill verify` |

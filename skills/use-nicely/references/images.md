@@ -18,3 +18,4 @@
 | `pastel` | Convert colors, build palettes and simulate color blindness. |
 | `phockup` | Preview or copy photos and videos into dated folders, optionally for a date range. |
 | `pngquant` | Compress a PNG with fewer colors. |
+| `rembg` | Remove the background of one image, refine its edges or save its mask with a model already on the machine. |
