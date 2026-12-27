@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "ffmpegnormalize ebu"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["-nt", "peak"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize peak"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["-nt", "rms"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize rms"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--preset"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize preset"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["--dry-run"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize plan"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--batch"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize album"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--replaygain"]
 class = "command"
 wave = 1
 command = "ffmpegnormalize replaygain"
-status = "implemented"
+status = "tested"
+tool_version = "1.47.2"
+evidence = "providers/ffmpegnormalize/live.json"
 owner = "Codex"
 
 [[jobs]]
