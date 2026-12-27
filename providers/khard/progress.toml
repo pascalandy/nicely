@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard list"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "show"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard show"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "pretty"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard pretty"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "yaml"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard yaml"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "export"
@@ -51,7 +59,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard export"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "template"
@@ -61,7 +71,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard template"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "birthdays"
@@ -71,7 +83,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard birthdays"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "email"
@@ -81,7 +95,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard email"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "phone"
@@ -91,7 +107,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard phone"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "postaddress"
@@ -101,7 +119,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard postaddress"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "new"
@@ -111,7 +131,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard new"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "add-email"
@@ -142,7 +164,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard copy"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "move"
@@ -152,7 +176,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard move"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "remove"
@@ -162,7 +188,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard remove"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "addressbooks"
@@ -172,7 +200,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard addressbooks"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "filename"
@@ -182,7 +212,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "khard filename"
-status = "implemented"
+status = "tested"
+tool_version = "0.22.0"
+evidence = "providers/khard/live.json"
 
 [[jobs]]
 id = "help"
