@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "6e23589110a1a589adf37f0532e1402275fcb333c7f5b11ef5abe7340c4c0168"
+selection_sha256 = "754a201426b6dfaea94f72edf0b67daeae7453da75a48feb31a7791645b57aa0"
 
 [[jobs]]
 id = "query"
@@ -525,7 +525,7 @@ source = "convert"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "insert-convert"
@@ -533,7 +533,7 @@ source = "insert"
 flags = ["--convert"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "insert-code"
@@ -541,7 +541,7 @@ source = "insert"
 flags = ["--code"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "functions"
@@ -549,7 +549,7 @@ source = "query"
 flags = ["--functions"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "migrate"
@@ -557,7 +557,7 @@ source = "migrate"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "create-migration"
@@ -565,7 +565,7 @@ source = "create-migration"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "record"
@@ -573,7 +573,7 @@ source = "transform"
 flags = ["--record"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "add-geometry-column"
@@ -581,7 +581,7 @@ source = "add-geometry-column"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "create-spatial-index"
@@ -589,7 +589,7 @@ source = "create-spatial-index"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "load-extension"
@@ -597,7 +597,7 @@ source = "query"
 flags = ["--load-extension"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "install"

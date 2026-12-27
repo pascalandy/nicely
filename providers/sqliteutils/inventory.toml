@@ -235,70 +235,70 @@ id = "convert"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "insert-convert"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "insert-code"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "functions"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "migrate"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "create-migration"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "record"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "add-geometry-column"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "create-spatial-index"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "load-extension"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "No Python code option, no migration, no native extension"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "install"
