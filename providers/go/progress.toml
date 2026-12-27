@@ -1,0 +1,1108 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "15bf4b6056d7bc4550a30bf49433415420cd92b8c0f7eca7e14beb0066528994"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1016"
+command = "go manual"
+owner = "Go provider author"
+
+[[jobs]]
+id = "bug"
+source = "bug"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:219"
+command = "go bug"
+owner = "Go provider author"
+
+[[jobs]]
+id = "build"
+source = "build"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1432"
+command = "go build"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean"
+source = "clean"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:393"
+command = "go clean"
+owner = "Go provider author"
+
+[[jobs]]
+id = "doc"
+source = "doc"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1182"
+command = "go doc"
+owner = "Go provider author"
+
+[[jobs]]
+id = "env"
+source = "env"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1052"
+command = "go env"
+owner = "Go provider author"
+
+[[jobs]]
+id = "fix"
+source = "fix"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1784"
+command = "go fix"
+owner = "Go provider author"
+
+[[jobs]]
+id = "fmt"
+source = "fmt"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1888"
+command = "go fmt"
+owner = "Go provider author"
+
+[[jobs]]
+id = "generate"
+source = "generate"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1838"
+command = "go generate"
+owner = "Go provider author"
+
+[[jobs]]
+id = "get"
+source = "get"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2226"
+command = "go get"
+owner = "Go provider author"
+
+[[jobs]]
+id = "install"
+source = "install"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1540"
+command = "go install"
+owner = "Go provider author"
+
+[[jobs]]
+id = "list"
+source = "list"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1125"
+command = "go list"
+owner = "Go provider author"
+
+[[jobs]]
+id = "run"
+source = "run"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1598"
+command = "go run"
+owner = "Go provider author"
+
+[[jobs]]
+id = "telemetry"
+source = "telemetry"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:237"
+command = "go telemetry"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test"
+source = "test"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1654"
+command = "go test"
+owner = "Go provider author"
+
+[[jobs]]
+id = "tool"
+source = "tool command"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:255"
+command = "go tool"
+owner = "Go provider author"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1034"
+command = "go version"
+owner = "Go provider author"
+
+[[jobs]]
+id = "vet"
+source = "vet"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1730"
+command = "go vet"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-download"
+source = "mod download"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:329"
+command = "go mod-download"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit"
+source = "mod edit"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:807"
+command = "go mod-edit"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-graph"
+source = "mod graph"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1221"
+command = "go mod-graph"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-init"
+source = "mod init"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2448"
+command = "go mod-init"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-tidy"
+source = "mod tidy"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2496"
+command = "go mod-tidy"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-vendor"
+source = "mod vendor"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2546"
+command = "go mod-vendor"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-verify"
+source = "mod verify"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1280"
+command = "go mod-verify"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-why"
+source = "mod why"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1240"
+command = "go mod-why"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit"
+source = "work edit"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:865"
+command = "go work-edit"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-init"
+source = "work init"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2612"
+command = "go work-init"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-sync"
+source = "work sync"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2720"
+command = "go work-sync"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-use"
+source = "work use"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2664"
+command = "go work-use"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-vendor"
+source = "work vendor"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2774"
+command = "go work-vendor"
+owner = "Go provider author"
+
+[[jobs]]
+id = "telemetry-on"
+source = "telemetry on"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:161"
+command = "go telemetry-on"
+owner = "Go provider author"
+
+[[jobs]]
+id = "telemetry-off"
+source = "telemetry off"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:103"
+command = "go telemetry-off"
+owner = "Go provider author"
+
+[[jobs]]
+id = "telemetry-local"
+source = "telemetry local"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:45"
+command = "go telemetry-local"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean-installed"
+source = "clean"
+flags = ["-i"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:462"
+command = "go clean-installed"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean-build-cache"
+source = "clean"
+flags = ["-cache"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:530"
+command = "go clean-build-cache"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean-test-cache"
+source = "clean"
+flags = ["-testcache"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:665"
+command = "go clean-test-cache"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean-module-cache"
+source = "clean"
+flags = ["-modcache"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:596"
+command = "go clean-module-cache"
+owner = "Go provider author"
+
+[[jobs]]
+id = "clean-fuzz-cache"
+source = "clean"
+flags = ["-fuzzcache"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:738"
+command = "go clean-fuzz-cache"
+owner = "Go provider author"
+
+[[jobs]]
+id = "env-set"
+source = "env"
+flags = ["-w"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:923"
+command = "go env-set"
+owner = "Go provider author"
+
+[[jobs]]
+id = "env-unset"
+source = "env"
+flags = ["-u"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:971"
+command = "go env-unset"
+owner = "Go provider author"
+
+[[jobs]]
+id = "env-changed"
+source = "env"
+flags = ["-changed"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:273"
+command = "go env-changed"
+owner = "Go provider author"
+
+[[jobs]]
+id = "list-modules"
+source = "list"
+flags = ["-m"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1144"
+command = "go list-modules"
+owner = "Go provider author"
+
+[[jobs]]
+id = "list-dependencies"
+source = "list"
+flags = ["-deps"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1163"
+command = "go list-dependencies"
+owner = "Go provider author"
+
+[[jobs]]
+id = "list-exported"
+source = "list"
+flags = ["-export"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:291"
+command = "go list-exported"
+owner = "Go provider author"
+
+[[jobs]]
+id = "build-dry"
+source = "build"
+flags = ["-n"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1413"
+command = "go build-dry"
+owner = "Go provider author"
+
+[[jobs]]
+id = "get-tool"
+source = "get"
+flags = ["-tool"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2336"
+command = "go get-tool"
+owner = "Go provider author"
+
+[[jobs]]
+id = "get-upgrade"
+source = "get"
+flags = ["-u"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2392"
+command = "go get-upgrade"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test-compile"
+source = "test"
+flags = ["-c"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1942"
+command = "go test-compile"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test-benchmark"
+source = "test"
+flags = ["-bench"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2112"
+command = "go test-benchmark"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test-fuzz"
+source = "test"
+flags = ["-fuzz"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2168"
+command = "go test-fuzz"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test-list"
+source = "test"
+flags = ["-list"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2056"
+command = "go test-list"
+owner = "Go provider author"
+
+[[jobs]]
+id = "test-coverage"
+source = "test"
+flags = ["-cover"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2000"
+command = "go test-coverage"
+owner = "Go provider author"
+
+[[jobs]]
+id = "version-metadata"
+source = "version"
+flags = ["-m"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1106"
+command = "go version-metadata"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-tidy-diff"
+source = "mod tidy"
+flags = ["-diff"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:310"
+command = "go mod-tidy-diff"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-why-module"
+source = "mod why"
+flags = ["-m"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1260"
+command = "go mod-why-module"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-show"
+source = "mod edit"
+flags = ["-json"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1299"
+command = "go mod-edit-show"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-format"
+source = "mod edit"
+flags = ["-fmt"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2832"
+command = "go mod-edit-format"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-show"
+source = "work edit"
+flags = ["-json"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1318"
+command = "go work-edit-show"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-format"
+source = "work edit"
+flags = ["-fmt"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2880"
+command = "go work-edit-format"
+owner = "Go provider author"
+
+[[jobs]]
+id = "tool-path"
+source = "tool"
+flags = ["-n"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1088"
+command = "go tool-path"
+owner = "Go provider author"
+
+[[jobs]]
+id = "generate-preview"
+source = "generate"
+flags = ["-n"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1394"
+command = "go generate-preview"
+owner = "Go provider author"
+
+[[jobs]]
+id = "fmt-preview"
+source = "fmt"
+flags = ["-n"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1375"
+command = "go fmt-preview"
+owner = "Go provider author"
+
+[[jobs]]
+id = "doc-source"
+source = "doc"
+flags = ["-src"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1201"
+command = "go doc-source"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-go"
+source = "mod edit"
+flags = ["-go"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2928"
+command = "go mod-edit-go"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-toolchain"
+source = "mod edit"
+flags = ["-toolchain"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:2986"
+command = "go mod-edit-toolchain"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-godebug"
+source = "mod edit"
+flags = ["-godebug"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3044"
+command = "go mod-edit-godebug"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-dropgodebug"
+source = "mod edit"
+flags = ["-dropgodebug"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3102"
+command = "go mod-edit-dropgodebug"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-replace"
+source = "mod edit"
+flags = ["-replace"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3152"
+command = "go mod-edit-replace"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-dropreplace"
+source = "mod edit"
+flags = ["-dropreplace"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3210"
+command = "go mod-edit-dropreplace"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-print"
+source = "mod edit"
+flags = ["-print"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1337"
+command = "go mod-edit-print"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-module"
+source = "mod edit"
+flags = ["-module"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3260"
+command = "go mod-edit-module"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-require"
+source = "mod edit"
+flags = ["-require"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3318"
+command = "go mod-edit-require"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-droprequire"
+source = "mod edit"
+flags = ["-droprequire"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3376"
+command = "go mod-edit-droprequire"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-exclude"
+source = "mod edit"
+flags = ["-exclude"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3426"
+command = "go mod-edit-exclude"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-dropexclude"
+source = "mod edit"
+flags = ["-dropexclude"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3484"
+command = "go mod-edit-dropexclude"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-retract"
+source = "mod edit"
+flags = ["-retract"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3534"
+command = "go mod-edit-retract"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-dropretract"
+source = "mod edit"
+flags = ["-dropretract"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3592"
+command = "go mod-edit-dropretract"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-tool"
+source = "mod edit"
+flags = ["-tool"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3642"
+command = "go mod-edit-tool"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-droptool"
+source = "mod edit"
+flags = ["-droptool"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3700"
+command = "go mod-edit-droptool"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-ignore"
+source = "mod edit"
+flags = ["-ignore"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3750"
+command = "go mod-edit-ignore"
+owner = "Go provider author"
+
+[[jobs]]
+id = "mod-edit-dropignore"
+source = "mod edit"
+flags = ["-dropignore"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3808"
+command = "go mod-edit-dropignore"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-go"
+source = "work edit"
+flags = ["-go"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3858"
+command = "go work-edit-go"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-toolchain"
+source = "work edit"
+flags = ["-toolchain"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3916"
+command = "go work-edit-toolchain"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-godebug"
+source = "work edit"
+flags = ["-godebug"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:3974"
+command = "go work-edit-godebug"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-dropgodebug"
+source = "work edit"
+flags = ["-dropgodebug"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:4032"
+command = "go work-edit-dropgodebug"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-replace"
+source = "work edit"
+flags = ["-replace"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:4082"
+command = "go work-edit-replace"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-dropreplace"
+source = "work edit"
+flags = ["-dropreplace"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:4140"
+command = "go work-edit-dropreplace"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-print"
+source = "work edit"
+flags = ["-print"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1356"
+command = "go work-edit-print"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-use"
+source = "work edit"
+flags = ["-use"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:4190"
+command = "go work-edit-use"
+owner = "Go provider author"
+
+[[jobs]]
+id = "work-edit-dropuse"
+source = "work edit"
+flags = ["-dropuse"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:4248"
+command = "go work-edit-dropuse"
+owner = "Go provider author"
+
+[[jobs]]
+id = "tool-list"
+source = "tool"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "1.27.5-X:nodwarf5"
+evidence = "providers/go/live.json:1070"
+command = "go tool-list"
+owner = "Go provider author"

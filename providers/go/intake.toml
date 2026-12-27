@@ -1,0 +1,33 @@
+[[facts]]
+kind = "sourced"
+statement = "Go manages source packages, modules, workspaces, tool execution, environment settings and telemetry. The tool subcommand lists built-in and project tools and can run them. Individual companion executables have separate interfaces."
+source = "sources/help.txt"
+revision = "1.27.5-X:nodwarf5"
+read = "go help, go help mod, go help work, go tool and command help"
+
+[[facts]]
+kind = "sourced"
+statement = "Build, run, test, fix, generate and tool can compile or execute project inputs. Configuration, caches, module and workspace files and vendor trees are writable state. No optimization, tracing, compiler tuning or output formatting parameters are exposed in this draft."
+source = "sources/help.txt"
+revision = "1.27.5-X:nodwarf5"
+read = "build, generate, tool, test, clean, env, mod and work help"
+
+[[facts]]
+kind = "inference"
+statement = "Require explicit trust before code execution, never execute project code during a dry run, and distinguish failed tests from malformed tool responses. No sandbox is implied by offline module lookup. Limit environment reports to named non-sensitive fields."
+
+[[experiments]]
+command = "go version"
+result = "exit 0, go version go1.27.5-X:nodwarf5 linux/amd64"
+
+[[experiments]]
+command = "go get example.org/lib@v1.0.0"
+result = "GOPROXY=off refuses module lookup. With a disposable file proxy the same call succeeds, writing go.mod and go.sum."
+
+[[experiments]]
+command = "go mod download -json example.org/lib@v1.0.0 and go mod tidy"
+result = "Both succeed offline in separate fresh module caches with the local proxy."
+
+[[experiments]]
+command = "go work init ./app and go work use ./lib"
+result = "GOWORK=off hides the new file. Setting GOWORK to its absolute path permits use, edit -json, sync and vendor."

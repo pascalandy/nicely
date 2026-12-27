@@ -1,0 +1,2728 @@
+format_version = 1
+contract_version = 1
+domain = "go"
+
+[programs.go]
+version = "1.27.5"
+probe = ["version"]
+install = { brew = ["brew", "install", "go"], pacman = ["sudo", "pacman", "-S", "go"] }
+
+[[errors]]
+code = "GO_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "GO_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "go"
+summary = "go.summary"
+examples = ["ncly go version", "ncly go list project"]
+
+[[commands]]
+path = "go telemetry-local"
+summary = "go.command.telemetry-local"
+examples = ["ncly go telemetry-local app out --dry-run", "ncly go telemetry-local app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go telemetry-off"
+summary = "go.command.telemetry-off"
+examples = ["ncly go telemetry-off app out --dry-run", "ncly go telemetry-off app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go telemetry-on"
+summary = "go.command.telemetry-on"
+examples = ["ncly go telemetry-on app out --dry-run", "ncly go telemetry-on app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go bug"
+summary = "go.command.bug"
+examples = ["ncly go bug", "ncly go bug --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go telemetry"
+summary = "go.command.telemetry"
+examples = ["ncly go telemetry", "ncly go telemetry --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go tool"
+summary = "go.command.tool"
+examples = ["ncly go tool", "ncly go tool --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go env-changed"
+summary = "go.command.env-changed"
+examples = ["ncly go env-changed", "ncly go env-changed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go list-exported"
+summary = "go.command.list-exported"
+examples = ["ncly go list-exported app", "ncly go list-exported app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-tidy-diff"
+summary = "go.command.mod-tidy-diff"
+examples = ["ncly go mod-tidy-diff tidy", "ncly go mod-tidy-diff tidy --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-download"
+summary = "go.command.mod-download"
+examples = ["ncly go mod-download proxy example.org/lib@v1.0.0 out --dry-run", "ncly go mod-download proxy example.org/lib@v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean"
+summary = "go.command.clean"
+examples = ["ncly go clean dirty out --dry-run", "ncly go clean dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean-installed"
+summary = "go.command.clean-installed"
+examples = ["ncly go clean-installed dirty out --dry-run", "ncly go clean-installed dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean-build-cache"
+summary = "go.command.clean-build-cache"
+examples = ["ncly go clean-build-cache dirty out --dry-run", "ncly go clean-build-cache dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean-module-cache"
+summary = "go.command.clean-module-cache"
+examples = ["ncly go clean-module-cache dirty out --dry-run", "ncly go clean-module-cache dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean-test-cache"
+summary = "go.command.clean-test-cache"
+examples = ["ncly go clean-test-cache dirty out --dry-run", "ncly go clean-test-cache dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go clean-fuzz-cache"
+summary = "go.command.clean-fuzz-cache"
+examples = ["ncly go clean-fuzz-cache dirty out --dry-run", "ncly go clean-fuzz-cache dirty out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit"
+summary = "go.command.mod-edit"
+examples = ["ncly go mod-edit app 1.27 out --dry-run", "ncly go mod-edit app 1.27 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit"
+summary = "go.command.work-edit"
+examples = ["ncly go work-edit ws 1.27 out --dry-run", "ncly go work-edit ws 1.27 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go env-set"
+summary = "go.command.env-set"
+examples = ["ncly go env-set config 0 out --dry-run", "ncly go env-set config 0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "toggle", required = true, summary = "go.toggle" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go env-unset"
+summary = "go.command.env-unset"
+examples = ["ncly go env-unset config out --dry-run", "ncly go env-unset config out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go manual"
+summary = "go.command.help"
+examples = ["ncly go manual", "ncly go manual --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go version"
+summary = "go.command.version"
+examples = ["ncly go version", "ncly go version --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go env"
+summary = "go.command.env"
+examples = ["ncly go env", "ncly go env --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go tool-list"
+summary = "go.command.tool-list"
+examples = ["ncly go tool-list", "ncly go tool-list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go tool-path"
+summary = "go.command.tool-path"
+examples = ["ncly go tool-path", "ncly go tool-path --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go version-metadata"
+summary = "go.command.version-metadata"
+examples = ["ncly go version-metadata toolchain", "ncly go version-metadata toolchain --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "binary", required = true, summary = "go.binary" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go list"
+summary = "go.command.list"
+examples = ["ncly go list app", "ncly go list app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go list-modules"
+summary = "go.command.list-modules"
+examples = ["ncly go list-modules dep", "ncly go list-modules dep --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go list-dependencies"
+summary = "go.command.list-dependencies"
+examples = ["ncly go list-dependencies app", "ncly go list-dependencies app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go doc"
+summary = "go.command.doc"
+examples = ["ncly go doc app", "ncly go doc app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go doc-source"
+summary = "go.command.doc-source"
+examples = ["ncly go doc-source app Value", "ncly go doc-source app Value --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-graph"
+summary = "go.command.mod-graph"
+examples = ["ncly go mod-graph dep", "ncly go mod-graph dep --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-why"
+summary = "go.command.mod-why"
+examples = ["ncly go mod-why dep example.org/lib", "ncly go mod-why dep example.org/lib --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-why-module"
+summary = "go.command.mod-why-module"
+examples = ["ncly go mod-why-module dep example.org/lib", "ncly go mod-why-module dep example.org/lib --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-verify"
+summary = "go.command.mod-verify"
+examples = ["ncly go mod-verify app", "ncly go mod-verify app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-edit-show"
+summary = "go.command.mod-edit-show"
+examples = ["ncly go mod-edit-show app", "ncly go mod-edit-show app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go work-edit-show"
+summary = "go.command.work-edit-show"
+examples = ["ncly go work-edit-show ws", "ncly go work-edit-show ws --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go mod-edit-print"
+summary = "go.command.mod-edit-print"
+examples = ["ncly go mod-edit-print app", "ncly go mod-edit-print app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go work-edit-print"
+summary = "go.command.work-edit-print"
+examples = ["ncly go work-edit-print ws", "ncly go work-edit-print ws --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go fmt-preview"
+summary = "go.command.fmt-preview"
+examples = ["ncly go fmt-preview app", "ncly go fmt-preview app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go generate-preview"
+summary = "go.command.generate-preview"
+examples = ["ncly go generate-preview gen", "ncly go generate-preview gen --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go build-dry"
+summary = "go.command.build-dry"
+examples = ["ncly go build-dry app", "ncly go build-dry app --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+
+[[commands]]
+path = "go build"
+summary = "go.command.build"
+examples = ["ncly go build app out --dry-run", "ncly go build app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go install"
+summary = "go.command.install"
+examples = ["ncly go install app out --dry-run", "ncly go install app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go run"
+summary = "go.command.run"
+examples = ["ncly go run app out --dry-run", "ncly go run app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test"
+summary = "go.command.test"
+examples = ["ncly go test app out --dry-run", "ncly go test app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go vet"
+summary = "go.command.vet"
+examples = ["ncly go vet app out --dry-run", "ncly go vet app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go fix"
+summary = "go.command.fix"
+examples = ["ncly go fix app out --dry-run", "ncly go fix app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go generate"
+summary = "go.command.generate"
+examples = ["ncly go generate gen out --dry-run", "ncly go generate gen out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go fmt"
+summary = "go.command.fmt"
+examples = ["ncly go fmt app out --dry-run", "ncly go fmt app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test-compile"
+summary = "go.command.test-compile"
+examples = ["ncly go test-compile app out --dry-run", "ncly go test-compile app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test-coverage"
+summary = "go.command.test-coverage"
+examples = ["ncly go test-coverage app out --dry-run", "ncly go test-coverage app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+coverage_percent = { type = "number" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test-list"
+summary = "go.command.test-list"
+examples = ["ncly go test-list app out --dry-run", "ncly go test-list app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test-benchmark"
+summary = "go.command.test-benchmark"
+examples = ["ncly go test-benchmark app out --dry-run", "ncly go test-benchmark app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go test-fuzz"
+summary = "go.command.test-fuzz"
+examples = ["ncly go test-fuzz app FuzzValue out --dry-run", "ncly go test-fuzz app FuzzValue out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go get"
+summary = "go.command.get"
+examples = ["ncly go get proxy example.org/lib@v1.0.0 out --dry-run", "ncly go get proxy example.org/lib@v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go get-tool"
+summary = "go.command.get-tool"
+examples = ["ncly go get-tool proxy example.org/lib@v1.0.0 out --dry-run", "ncly go get-tool proxy example.org/lib@v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go get-upgrade"
+summary = "go.command.get-upgrade"
+examples = ["ncly go get-upgrade proxy example.org/lib@v1.0.0 out --dry-run", "ncly go get-upgrade proxy example.org/lib@v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-init"
+summary = "go.command.mod-init"
+examples = ["ncly go mod-init empty example.org/app out --dry-run", "ncly go mod-init empty example.org/app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "target", required = true, summary = "go.target" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-tidy"
+summary = "go.command.mod-tidy"
+examples = ["ncly go mod-tidy tidy out --dry-run", "ncly go mod-tidy tidy out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-vendor"
+summary = "go.command.mod-vendor"
+examples = ["ncly go mod-vendor dep out --dry-run", "ncly go mod-vendor dep out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-init"
+summary = "go.command.work-init"
+examples = ["ncly go work-init fresh app out --dry-run", "ncly go work-init fresh app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directory", required = true, summary = "go.directory" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-use"
+summary = "go.command.work-use"
+examples = ["ncly go work-use ws lib out --dry-run", "ncly go work-use ws lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directory", required = true, summary = "go.directory" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-sync"
+summary = "go.command.work-sync"
+examples = ["ncly go work-sync ws out --dry-run", "ncly go work-sync ws out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-vendor"
+summary = "go.command.work-vendor"
+examples = ["ncly go work-vendor ws out --dry-run", "ncly go work-vendor ws out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-format"
+summary = "go.command.mod-edit-format"
+examples = ["ncly go mod-edit-format ed out --dry-run", "ncly go mod-edit-format ed out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-format"
+summary = "go.command.work-edit-format"
+examples = ["ncly go work-edit-format we out --dry-run", "ncly go work-edit-format we out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-go"
+summary = "go.command.mod-edit-go"
+examples = ["ncly go mod-edit-go app 1.27 out --dry-run", "ncly go mod-edit-go app 1.27 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-toolchain"
+summary = "go.command.mod-edit-toolchain"
+examples = ["ncly go mod-edit-toolchain app go1.27.5 out --dry-run", "ncly go mod-edit-toolchain app go1.27.5 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-godebug"
+summary = "go.command.mod-edit-godebug"
+examples = ["ncly go mod-edit-godebug app panicnil=1 out --dry-run", "ncly go mod-edit-godebug app panicnil=1 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-dropgodebug"
+summary = "go.command.mod-edit-dropgodebug"
+examples = ["ncly go mod-edit-dropgodebug ed panicnil out --dry-run", "ncly go mod-edit-dropgodebug ed panicnil out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-replace"
+summary = "go.command.mod-edit-replace"
+examples = ["ncly go mod-edit-replace app example.org/lib=./lib out --dry-run", "ncly go mod-edit-replace app example.org/lib=./lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-dropreplace"
+summary = "go.command.mod-edit-dropreplace"
+examples = ["ncly go mod-edit-dropreplace ed example.org/lib out --dry-run", "ncly go mod-edit-dropreplace ed example.org/lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-module"
+summary = "go.command.mod-edit-module"
+examples = ["ncly go mod-edit-module app example.org/new out --dry-run", "ncly go mod-edit-module app example.org/new out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-require"
+summary = "go.command.mod-edit-require"
+examples = ["ncly go mod-edit-require app example.org/lib@v1.0.0 out --dry-run", "ncly go mod-edit-require app example.org/lib@v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-droprequire"
+summary = "go.command.mod-edit-droprequire"
+examples = ["ncly go mod-edit-droprequire ed example.org/lib out --dry-run", "ncly go mod-edit-droprequire ed example.org/lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-exclude"
+summary = "go.command.mod-edit-exclude"
+examples = ["ncly go mod-edit-exclude app example.org/lib@v1.0.1 out --dry-run", "ncly go mod-edit-exclude app example.org/lib@v1.0.1 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-dropexclude"
+summary = "go.command.mod-edit-dropexclude"
+examples = ["ncly go mod-edit-dropexclude ed example.org/lib@v1.0.1 out --dry-run", "ncly go mod-edit-dropexclude ed example.org/lib@v1.0.1 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-retract"
+summary = "go.command.mod-edit-retract"
+examples = ["ncly go mod-edit-retract app v1.0.0 out --dry-run", "ncly go mod-edit-retract app v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-dropretract"
+summary = "go.command.mod-edit-dropretract"
+examples = ["ncly go mod-edit-dropretract ed v1.0.0 out --dry-run", "ncly go mod-edit-dropretract ed v1.0.0 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-tool"
+summary = "go.command.mod-edit-tool"
+examples = ["ncly go mod-edit-tool app example.org/tool out --dry-run", "ncly go mod-edit-tool app example.org/tool out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-droptool"
+summary = "go.command.mod-edit-droptool"
+examples = ["ncly go mod-edit-droptool ed example.org/tool out --dry-run", "ncly go mod-edit-droptool ed example.org/tool out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-ignore"
+summary = "go.command.mod-edit-ignore"
+examples = ["ncly go mod-edit-ignore app ./old out --dry-run", "ncly go mod-edit-ignore app ./old out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go mod-edit-dropignore"
+summary = "go.command.mod-edit-dropignore"
+examples = ["ncly go mod-edit-dropignore ed ./old out --dry-run", "ncly go mod-edit-dropignore ed ./old out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-go"
+summary = "go.command.work-edit-go"
+examples = ["ncly go work-edit-go ws 1.27 out --dry-run", "ncly go work-edit-go ws 1.27 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-toolchain"
+summary = "go.command.work-edit-toolchain"
+examples = ["ncly go work-edit-toolchain ws go1.27.5 out --dry-run", "ncly go work-edit-toolchain ws go1.27.5 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-godebug"
+summary = "go.command.work-edit-godebug"
+examples = ["ncly go work-edit-godebug ws panicnil=1 out --dry-run", "ncly go work-edit-godebug ws panicnil=1 out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-dropgodebug"
+summary = "go.command.work-edit-dropgodebug"
+examples = ["ncly go work-edit-dropgodebug we panicnil out --dry-run", "ncly go work-edit-dropgodebug we panicnil out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-replace"
+summary = "go.command.work-edit-replace"
+examples = ["ncly go work-edit-replace ws example.org/lib=./lib out --dry-run", "ncly go work-edit-replace ws example.org/lib=./lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-dropreplace"
+summary = "go.command.work-edit-dropreplace"
+examples = ["ncly go work-edit-dropreplace we example.org/lib out --dry-run", "ncly go work-edit-dropreplace we example.org/lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-use"
+summary = "go.command.work-edit-use"
+examples = ["ncly go work-edit-use ws ./lib out --dry-run", "ncly go work-edit-use ws ./lib out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "go work-edit-dropuse"
+summary = "go.command.work-edit-dropuse"
+examples = ["ncly go work-edit-dropuse we ./app out --dry-run", "ncly go work-edit-dropuse we ./app out --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["go"] }
+args = [{ name = "project", required = true, summary = "go.project" }, { name = "directive", required = true, summary = "go.directive" }, { name = "output", required = true, summary = "go.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "go.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "bytes", "lines", "output"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+bytes = { type = "integer" }
+lines = { type = "integer" }
+output = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

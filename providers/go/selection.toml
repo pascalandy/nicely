@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "8fb1550cd543b45d73468d39c78e8aaf7f23969b17c417c41e408262a22bc95a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["help", "bug", "build", "clean", "doc", "env", "fix", "fmt", "generate", "get", "install", "list", "run", "telemetry", "test", "tool", "version", "vet", "mod-download", "mod-edit", "mod-graph", "mod-init", "mod-tidy", "mod-vendor", "mod-verify", "mod-why", "work-edit", "work-init", "work-sync", "work-use", "work-vendor", "telemetry-on", "telemetry-off", "telemetry-local", "clean-installed", "clean-build-cache", "clean-test-cache", "clean-module-cache", "clean-fuzz-cache", "env-set", "env-unset", "env-changed", "list-modules", "list-dependencies", "list-exported", "build-dry", "get-tool", "get-upgrade", "test-compile", "test-benchmark", "test-fuzz", "test-list", "test-coverage", "version-metadata", "mod-tidy-diff", "mod-why-module", "mod-edit-show", "mod-edit-format", "work-edit-show", "work-edit-format", "tool-path", "generate-preview", "fmt-preview", "doc-source", "mod-edit-go", "mod-edit-toolchain", "mod-edit-godebug", "mod-edit-dropgodebug", "mod-edit-replace", "mod-edit-dropreplace", "mod-edit-print", "mod-edit-module", "mod-edit-require", "mod-edit-droprequire", "mod-edit-exclude", "mod-edit-dropexclude", "mod-edit-retract", "mod-edit-dropretract", "mod-edit-tool", "mod-edit-droptool", "mod-edit-ignore", "mod-edit-dropignore", "work-edit-go", "work-edit-toolchain", "work-edit-godebug", "work-edit-dropgodebug", "work-edit-replace", "work-edit-dropreplace", "work-edit-print", "work-edit-use", "work-edit-dropuse", "tool-list"]

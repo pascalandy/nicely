@@ -1,0 +1,1304 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "go"
+executable = "go"
+public_name = "go"
+version = "1.27.5-X:nodwarf5"
+
+[[sources]]
+id = "go-help"
+kind = "help"
+revision = "1.27.5-X:nodwarf5"
+location = "sources/help.txt"
+sha256 = "f85373372f9ea1c121cca53e386d97f2e13642e9a751034f7f4e8dbac5c343ea"
+items = ["help", "bug", "build", "clean", "doc", "env", "fix", "fmt", "generate", "get", "install", "list", "run", "telemetry", "test", "tool", "version", "vet", "mod-download", "mod-edit", "mod-graph", "mod-init", "mod-tidy", "mod-vendor", "mod-verify", "mod-why", "work-edit", "work-init", "work-sync", "work-use", "work-vendor", "telemetry-on", "telemetry-off", "telemetry-local", "clean-installed", "clean-build-cache", "clean-test-cache", "clean-module-cache", "clean-fuzz-cache", "env-set", "env-unset", "env-changed", "list-modules", "list-dependencies", "list-exported", "build-dry", "get-tool", "get-upgrade", "test-compile", "test-benchmark", "test-fuzz", "test-list", "test-coverage", "version-metadata", "mod-tidy-diff", "mod-why-module", "mod-edit-show", "mod-edit-format", "work-edit-show", "work-edit-format", "tool-path", "generate-preview", "fmt-preview", "doc-source", "mod-edit-go", "mod-edit-toolchain", "mod-edit-godebug", "mod-edit-dropgodebug", "mod-edit-replace", "mod-edit-dropreplace", "mod-edit-print", "mod-edit-module", "mod-edit-require", "mod-edit-droprequire", "mod-edit-exclude", "mod-edit-dropexclude", "mod-edit-retract", "mod-edit-dropretract", "mod-edit-tool", "mod-edit-droptool", "mod-edit-ignore", "mod-edit-dropignore", "work-edit-go", "work-edit-toolchain", "work-edit-godebug", "work-edit-dropgodebug", "work-edit-replace", "work-edit-dropreplace", "work-edit-print", "work-edit-use", "work-edit-dropuse", "tool-list"]
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "doc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "env"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "install"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "telemetry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-download"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-graph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-tidy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-vendor"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-verify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-why"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-use"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-vendor"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "telemetry-on"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "telemetry-off"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "telemetry-local"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-installed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-build-cache"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-test-cache"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-module-cache"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean-fuzz-cache"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "env-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "env-unset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "env-changed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-modules"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-dependencies"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-exported"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build-dry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get-tool"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get-upgrade"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-compile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-benchmark"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-fuzz"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-coverage"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version-metadata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-tidy-diff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-why-module"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-path"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate-preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt-preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "doc-source"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-go"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-toolchain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-godebug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-dropgodebug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-dropreplace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-print"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-module"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-require"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-droprequire"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-exclude"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-dropexclude"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-retract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-dropretract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-tool"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-droptool"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-ignore"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mod-edit-dropignore"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-go"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-toolchain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-godebug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-dropgodebug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-dropreplace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-print"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-use"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "work-edit-dropuse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "help"
+source_id = "go-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "result"
+job = "help"
+
+[[coverage]]
+id = "bug"
+source_id = "go-help"
+kind = "operation"
+source = "bug"
+flags = []
+target = "result"
+job = "bug"
+
+[[coverage]]
+id = "build"
+source_id = "go-help"
+kind = "operation"
+source = "build"
+flags = []
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "clean"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = []
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "doc"
+source_id = "go-help"
+kind = "operation"
+source = "doc"
+flags = []
+target = "result"
+job = "doc"
+
+[[coverage]]
+id = "env"
+source_id = "go-help"
+kind = "operation"
+source = "env"
+flags = []
+target = "result"
+job = "env"
+
+[[coverage]]
+id = "fix"
+source_id = "go-help"
+kind = "operation"
+source = "fix"
+flags = []
+target = "result"
+job = "fix"
+
+[[coverage]]
+id = "fmt"
+source_id = "go-help"
+kind = "operation"
+source = "fmt"
+flags = []
+target = "result"
+job = "fmt"
+
+[[coverage]]
+id = "generate"
+source_id = "go-help"
+kind = "operation"
+source = "generate"
+flags = []
+target = "result"
+job = "generate"
+
+[[coverage]]
+id = "get"
+source_id = "go-help"
+kind = "operation"
+source = "get"
+flags = []
+target = "result"
+job = "get"
+
+[[coverage]]
+id = "install"
+source_id = "go-help"
+kind = "operation"
+source = "install"
+flags = []
+target = "result"
+job = "install"
+
+[[coverage]]
+id = "list"
+source_id = "go-help"
+kind = "operation"
+source = "list"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "run"
+source_id = "go-help"
+kind = "operation"
+source = "run"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "telemetry"
+source_id = "go-help"
+kind = "operation"
+source = "telemetry"
+flags = []
+target = "result"
+job = "telemetry"
+
+[[coverage]]
+id = "test"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = []
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "tool"
+source_id = "go-help"
+kind = "operation"
+source = "tool command"
+flags = []
+target = "result"
+job = "tool"
+
+[[coverage]]
+id = "version"
+source_id = "go-help"
+kind = "operation"
+source = "version"
+flags = []
+target = "result"
+job = "version"
+
+[[coverage]]
+id = "vet"
+source_id = "go-help"
+kind = "operation"
+source = "vet"
+flags = []
+target = "result"
+job = "vet"
+
+[[coverage]]
+id = "mod-download"
+source_id = "go-help"
+kind = "operation"
+source = "mod download"
+flags = []
+target = "result"
+job = "mod-download"
+
+[[coverage]]
+id = "mod-edit"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = []
+target = "result"
+job = "mod-edit"
+
+[[coverage]]
+id = "mod-graph"
+source_id = "go-help"
+kind = "operation"
+source = "mod graph"
+flags = []
+target = "result"
+job = "mod-graph"
+
+[[coverage]]
+id = "mod-init"
+source_id = "go-help"
+kind = "operation"
+source = "mod init"
+flags = []
+target = "result"
+job = "mod-init"
+
+[[coverage]]
+id = "mod-tidy"
+source_id = "go-help"
+kind = "operation"
+source = "mod tidy"
+flags = []
+target = "result"
+job = "mod-tidy"
+
+[[coverage]]
+id = "mod-vendor"
+source_id = "go-help"
+kind = "operation"
+source = "mod vendor"
+flags = []
+target = "result"
+job = "mod-vendor"
+
+[[coverage]]
+id = "mod-verify"
+source_id = "go-help"
+kind = "operation"
+source = "mod verify"
+flags = []
+target = "result"
+job = "mod-verify"
+
+[[coverage]]
+id = "mod-why"
+source_id = "go-help"
+kind = "operation"
+source = "mod why"
+flags = []
+target = "result"
+job = "mod-why"
+
+[[coverage]]
+id = "work-edit"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = []
+target = "result"
+job = "work-edit"
+
+[[coverage]]
+id = "work-init"
+source_id = "go-help"
+kind = "operation"
+source = "work init"
+flags = []
+target = "result"
+job = "work-init"
+
+[[coverage]]
+id = "work-sync"
+source_id = "go-help"
+kind = "operation"
+source = "work sync"
+flags = []
+target = "result"
+job = "work-sync"
+
+[[coverage]]
+id = "work-use"
+source_id = "go-help"
+kind = "operation"
+source = "work use"
+flags = []
+target = "result"
+job = "work-use"
+
+[[coverage]]
+id = "work-vendor"
+source_id = "go-help"
+kind = "operation"
+source = "work vendor"
+flags = []
+target = "result"
+job = "work-vendor"
+
+[[coverage]]
+id = "telemetry-on"
+source_id = "go-help"
+kind = "operation"
+source = "telemetry on"
+flags = []
+target = "result"
+job = "telemetry-on"
+
+[[coverage]]
+id = "telemetry-off"
+source_id = "go-help"
+kind = "operation"
+source = "telemetry off"
+flags = []
+target = "result"
+job = "telemetry-off"
+
+[[coverage]]
+id = "telemetry-local"
+source_id = "go-help"
+kind = "operation"
+source = "telemetry local"
+flags = []
+target = "result"
+job = "telemetry-local"
+
+[[coverage]]
+id = "clean-installed"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = ["-i"]
+target = "result"
+job = "clean-installed"
+
+[[coverage]]
+id = "clean-build-cache"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = ["-cache"]
+target = "result"
+job = "clean-build-cache"
+
+[[coverage]]
+id = "clean-test-cache"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = ["-testcache"]
+target = "result"
+job = "clean-test-cache"
+
+[[coverage]]
+id = "clean-module-cache"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = ["-modcache"]
+target = "result"
+job = "clean-module-cache"
+
+[[coverage]]
+id = "clean-fuzz-cache"
+source_id = "go-help"
+kind = "operation"
+source = "clean"
+flags = ["-fuzzcache"]
+target = "result"
+job = "clean-fuzz-cache"
+
+[[coverage]]
+id = "env-set"
+source_id = "go-help"
+kind = "operation"
+source = "env"
+flags = ["-w"]
+target = "result"
+job = "env-set"
+
+[[coverage]]
+id = "env-unset"
+source_id = "go-help"
+kind = "operation"
+source = "env"
+flags = ["-u"]
+target = "result"
+job = "env-unset"
+
+[[coverage]]
+id = "env-changed"
+source_id = "go-help"
+kind = "operation"
+source = "env"
+flags = ["-changed"]
+target = "result"
+job = "env-changed"
+
+[[coverage]]
+id = "list-modules"
+source_id = "go-help"
+kind = "operation"
+source = "list"
+flags = ["-m"]
+target = "result"
+job = "list-modules"
+
+[[coverage]]
+id = "list-dependencies"
+source_id = "go-help"
+kind = "operation"
+source = "list"
+flags = ["-deps"]
+target = "result"
+job = "list-dependencies"
+
+[[coverage]]
+id = "list-exported"
+source_id = "go-help"
+kind = "operation"
+source = "list"
+flags = ["-export"]
+target = "result"
+job = "list-exported"
+
+[[coverage]]
+id = "build-dry"
+source_id = "go-help"
+kind = "operation"
+source = "build"
+flags = ["-n"]
+target = "result"
+job = "build-dry"
+
+[[coverage]]
+id = "get-tool"
+source_id = "go-help"
+kind = "operation"
+source = "get"
+flags = ["-tool"]
+target = "result"
+job = "get-tool"
+
+[[coverage]]
+id = "get-upgrade"
+source_id = "go-help"
+kind = "operation"
+source = "get"
+flags = ["-u"]
+target = "result"
+job = "get-upgrade"
+
+[[coverage]]
+id = "test-compile"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = ["-c"]
+target = "result"
+job = "test-compile"
+
+[[coverage]]
+id = "test-benchmark"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = ["-bench"]
+target = "result"
+job = "test-benchmark"
+
+[[coverage]]
+id = "test-fuzz"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = ["-fuzz"]
+target = "result"
+job = "test-fuzz"
+
+[[coverage]]
+id = "test-list"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = ["-list"]
+target = "result"
+job = "test-list"
+
+[[coverage]]
+id = "test-coverage"
+source_id = "go-help"
+kind = "operation"
+source = "test"
+flags = ["-cover"]
+target = "result"
+job = "test-coverage"
+
+[[coverage]]
+id = "version-metadata"
+source_id = "go-help"
+kind = "operation"
+source = "version"
+flags = ["-m"]
+target = "result"
+job = "version-metadata"
+
+[[coverage]]
+id = "mod-tidy-diff"
+source_id = "go-help"
+kind = "operation"
+source = "mod tidy"
+flags = ["-diff"]
+target = "result"
+job = "mod-tidy-diff"
+
+[[coverage]]
+id = "mod-why-module"
+source_id = "go-help"
+kind = "operation"
+source = "mod why"
+flags = ["-m"]
+target = "result"
+job = "mod-why-module"
+
+[[coverage]]
+id = "mod-edit-show"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-json"]
+target = "result"
+job = "mod-edit-show"
+
+[[coverage]]
+id = "mod-edit-format"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-fmt"]
+target = "result"
+job = "mod-edit-format"
+
+[[coverage]]
+id = "work-edit-show"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-json"]
+target = "result"
+job = "work-edit-show"
+
+[[coverage]]
+id = "work-edit-format"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-fmt"]
+target = "result"
+job = "work-edit-format"
+
+[[coverage]]
+id = "tool-path"
+source_id = "go-help"
+kind = "operation"
+source = "tool"
+flags = ["-n"]
+target = "result"
+job = "tool-path"
+
+[[coverage]]
+id = "generate-preview"
+source_id = "go-help"
+kind = "operation"
+source = "generate"
+flags = ["-n"]
+target = "result"
+job = "generate-preview"
+
+[[coverage]]
+id = "fmt-preview"
+source_id = "go-help"
+kind = "operation"
+source = "fmt"
+flags = ["-n"]
+target = "result"
+job = "fmt-preview"
+
+[[coverage]]
+id = "doc-source"
+source_id = "go-help"
+kind = "operation"
+source = "doc"
+flags = ["-src"]
+target = "result"
+job = "doc-source"
+
+[[coverage]]
+id = "mod-edit-go"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-go"]
+target = "result"
+job = "mod-edit-go"
+
+[[coverage]]
+id = "mod-edit-toolchain"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-toolchain"]
+target = "result"
+job = "mod-edit-toolchain"
+
+[[coverage]]
+id = "mod-edit-godebug"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-godebug"]
+target = "result"
+job = "mod-edit-godebug"
+
+[[coverage]]
+id = "mod-edit-dropgodebug"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-dropgodebug"]
+target = "result"
+job = "mod-edit-dropgodebug"
+
+[[coverage]]
+id = "mod-edit-replace"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-replace"]
+target = "result"
+job = "mod-edit-replace"
+
+[[coverage]]
+id = "mod-edit-dropreplace"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-dropreplace"]
+target = "result"
+job = "mod-edit-dropreplace"
+
+[[coverage]]
+id = "mod-edit-print"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-print"]
+target = "result"
+job = "mod-edit-print"
+
+[[coverage]]
+id = "mod-edit-module"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-module"]
+target = "result"
+job = "mod-edit-module"
+
+[[coverage]]
+id = "mod-edit-require"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-require"]
+target = "result"
+job = "mod-edit-require"
+
+[[coverage]]
+id = "mod-edit-droprequire"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-droprequire"]
+target = "result"
+job = "mod-edit-droprequire"
+
+[[coverage]]
+id = "mod-edit-exclude"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-exclude"]
+target = "result"
+job = "mod-edit-exclude"
+
+[[coverage]]
+id = "mod-edit-dropexclude"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-dropexclude"]
+target = "result"
+job = "mod-edit-dropexclude"
+
+[[coverage]]
+id = "mod-edit-retract"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-retract"]
+target = "result"
+job = "mod-edit-retract"
+
+[[coverage]]
+id = "mod-edit-dropretract"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-dropretract"]
+target = "result"
+job = "mod-edit-dropretract"
+
+[[coverage]]
+id = "mod-edit-tool"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-tool"]
+target = "result"
+job = "mod-edit-tool"
+
+[[coverage]]
+id = "mod-edit-droptool"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-droptool"]
+target = "result"
+job = "mod-edit-droptool"
+
+[[coverage]]
+id = "mod-edit-ignore"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-ignore"]
+target = "result"
+job = "mod-edit-ignore"
+
+[[coverage]]
+id = "mod-edit-dropignore"
+source_id = "go-help"
+kind = "operation"
+source = "mod edit"
+flags = ["-dropignore"]
+target = "result"
+job = "mod-edit-dropignore"
+
+[[coverage]]
+id = "work-edit-go"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-go"]
+target = "result"
+job = "work-edit-go"
+
+[[coverage]]
+id = "work-edit-toolchain"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-toolchain"]
+target = "result"
+job = "work-edit-toolchain"
+
+[[coverage]]
+id = "work-edit-godebug"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-godebug"]
+target = "result"
+job = "work-edit-godebug"
+
+[[coverage]]
+id = "work-edit-dropgodebug"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-dropgodebug"]
+target = "result"
+job = "work-edit-dropgodebug"
+
+[[coverage]]
+id = "work-edit-replace"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-replace"]
+target = "result"
+job = "work-edit-replace"
+
+[[coverage]]
+id = "work-edit-dropreplace"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-dropreplace"]
+target = "result"
+job = "work-edit-dropreplace"
+
+[[coverage]]
+id = "work-edit-print"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-print"]
+target = "result"
+job = "work-edit-print"
+
+[[coverage]]
+id = "work-edit-use"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-use"]
+target = "result"
+job = "work-edit-use"
+
+[[coverage]]
+id = "work-edit-dropuse"
+source_id = "go-help"
+kind = "operation"
+source = "work edit"
+flags = ["-dropuse"]
+target = "result"
+job = "work-edit-dropuse"
+
+[[coverage]]
+id = "tool-list"
+source_id = "go-help"
+kind = "operation"
+source = "tool"
+flags = []
+target = "result"
+job = "tool-list"

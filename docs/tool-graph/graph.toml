@@ -3653,10 +3653,12 @@ with = "pacman"
 command = "sudo pacman -S bun"
 
 [tool.go]
+access = "open"
 kind = "cli"
 collections = ["install"]
 evidence = "brew 1,222,089 (#8)"
-status = "candidate"
+status = "distilled"
+provider = "go"
 
 [tool.go.install.macos]
 with = "brew"

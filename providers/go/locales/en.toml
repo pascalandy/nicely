@@ -1,0 +1,451 @@
+["go.toggle"]
+description = "Go toggle message"
+other = "Use 0 to disable cgo or 1 to enable it"
+
+["go.summary"]
+description = "Go summary message"
+other = "Inspect, build and test local Go projects offline"
+
+["go.invalid"]
+description = "Go invalid message"
+other = "The input, operand or destination is invalid"
+
+["go.invalid-hint"]
+description = "Go invalid-hint message"
+other = "Use a regular project tree without links and a new destination outside it"
+
+["go.occupied"]
+description = "Go occupied message"
+other = "The output already exists"
+
+["go.occupied-hint"]
+description = "Go occupied-hint message"
+other = "Choose an unused output name"
+
+["go.failed"]
+description = "Go failed message"
+other = "Go could not complete or validate the operation"
+
+["go.failed-hint"]
+description = "Go failed-hint message"
+other = "Check the project, local dependencies and toolchain"
+
+["go.trust"]
+description = "Go trust message"
+other = "Project code can change files and access the network"
+
+["go.confirm"]
+description = "Go confirm message"
+other = "Review the project and use --force only for trusted code"
+
+["go.pending"]
+description = "Go pending message"
+other = "Go has not run or published the new project copy"
+
+["go.plan"]
+description = "Go plan message"
+other = "Would create {{.Path}}"
+
+["go.saved"]
+description = "Go saved message"
+other = "Created {{.Path}}"
+
+["go.test-failed"]
+description = "Go test-failed message"
+other = "Tests failed. {{.Report}}"
+
+["go.test-hint"]
+description = "Go test-hint message"
+other = "Correct the failing tests and run them again"
+
+["go.project"]
+description = "Go project message"
+other = "Project directory containing only regular files and directories"
+
+["go.binary"]
+description = "Go binary message"
+other = "Go executable path or toolchain for the installed Go program"
+
+["go.output"]
+description = "Go output message"
+other = "New project directory outside the input tree"
+
+["go.target"]
+description = "Go target message"
+other = "Package, symbol or module requested by the command"
+
+["go.directory"]
+description = "Go directory message"
+other = "Relative path to a module in the project"
+
+["go.directive"]
+description = "Go directive message"
+other = "Value of the selected Go directive"
+
+["go.command.telemetry-local"]
+description = "Go command.telemetry-local message"
+other = "Prepare a local telemetry mode file in the copied project"
+
+["go.command.telemetry-off"]
+description = "Go command.telemetry-off message"
+other = "Prepare an off telemetry mode file in the copied project"
+
+["go.command.telemetry-on"]
+description = "Go command.telemetry-on message"
+other = "Prepare an on telemetry mode file in the copied project"
+
+["go.command.bug"]
+description = "Go command.bug message"
+other = "Prepare a redacted bug report template on Linux"
+
+["go.command.telemetry"]
+description = "Go command.telemetry message"
+other = "Inspect the isolated Go telemetry mode"
+
+["go.command.tool"]
+description = "Go command.tool message"
+other = "Run the built-in compiler version command"
+
+["go.command.env-changed"]
+description = "Go command.env-changed message"
+other = "List non-default target and cgo settings"
+
+["go.command.list-exported"]
+description = "Go command.list-exported message"
+other = "Identify the exported package build"
+
+["go.command.mod-tidy-diff"]
+description = "Go command.mod-tidy-diff message"
+other = "Preview changes to module requirements"
+
+["go.command.mod-download"]
+description = "Go command.mod-download message"
+other = "Export a module archive, metadata and module file from the local proxy"
+
+["go.command.clean"]
+description = "Go command.clean message"
+other = "Remove package artifacts"
+
+["go.command.clean-installed"]
+description = "Go command.clean-installed message"
+other = "Remove installed artifacts under bin"
+
+["go.command.clean-build-cache"]
+description = "Go command.clean-build-cache message"
+other = "Clear build artifacts in gocache"
+
+["go.command.clean-module-cache"]
+description = "Go command.clean-module-cache message"
+other = "Clear downloaded modules in modcache"
+
+["go.command.clean-test-cache"]
+description = "Go command.clean-test-cache message"
+other = "Expire test results in gocache"
+
+["go.command.clean-fuzz-cache"]
+description = "Go command.clean-fuzz-cache message"
+other = "Clear the fuzz cache in gocache"
+
+["go.command.mod-edit"]
+description = "Go command.mod-edit message"
+other = "Set the language version and default toolchain in the mod file"
+
+["go.command.work-edit"]
+description = "Go command.work-edit message"
+other = "Set the language version and default toolchain in the work file"
+
+["go.command.env-set"]
+description = "Go command.env-set message"
+other = "Set cgo in the copied go.env file"
+
+["go.command.env-unset"]
+description = "Go command.env-unset message"
+other = "Remove the cgo override from go.env"
+
+["go.command.help"]
+description = "Go command.help message"
+other = "Read the installed Go command index"
+
+["go.command.version"]
+description = "Go command.version message"
+other = "Identify the local Go release and platform"
+
+["go.command.env"]
+description = "Go command.env message"
+other = "Inspect the operating system, architecture and compiler version"
+
+["go.command.tool-list"]
+description = "Go command.tool-list message"
+other = "List built-in Go tools"
+
+["go.command.tool-path"]
+description = "Go command.tool-path message"
+other = "Locate the Go compiler without running it"
+
+["go.command.version-metadata"]
+description = "Go command.version-metadata message"
+other = "Read build metadata from a Go executable"
+
+["go.command.list"]
+description = "Go command.list message"
+other = "Identify the root package"
+
+["go.command.list-modules"]
+description = "Go command.list-modules message"
+other = "List modules in the build graph"
+
+["go.command.list-dependencies"]
+description = "Go command.list-dependencies message"
+other = "List dependencies of the root package"
+
+["go.command.doc"]
+description = "Go command.doc message"
+other = "Read package documentation"
+
+["go.command.doc-source"]
+description = "Go command.doc-source message"
+other = "Read the source of a documented symbol"
+
+["go.command.mod-graph"]
+description = "Go command.mod-graph message"
+other = "Inspect module requirements"
+
+["go.command.mod-why"]
+description = "Go command.mod-why message"
+other = "Explain the dependency path to a package"
+
+["go.command.mod-why-module"]
+description = "Go command.mod-why-module message"
+other = "Explain the dependency path to a module"
+
+["go.command.mod-verify"]
+description = "Go command.mod-verify message"
+other = "Check the copied modcache for modified modules"
+
+["go.command.mod-edit-show"]
+description = "Go command.mod-edit-show message"
+other = "Inspect go.mod as JSON"
+
+["go.command.work-edit-show"]
+description = "Go command.work-edit-show message"
+other = "Inspect go.work as JSON"
+
+["go.command.mod-edit-print"]
+description = "Go command.mod-edit-print message"
+other = "Read the normalized module file"
+
+["go.command.work-edit-print"]
+description = "Go command.work-edit-print message"
+other = "Read the normalized workspace file"
+
+["go.command.fmt-preview"]
+description = "Go command.fmt-preview message"
+other = "Preview formatting commands"
+
+["go.command.generate-preview"]
+description = "Go command.generate-preview message"
+other = "Preview source generators"
+
+["go.command.build-dry"]
+description = "Go command.build-dry message"
+other = "Preview compiler commands"
+
+["go.command.build"]
+description = "Go command.build message"
+other = "Build a command as program"
+
+["go.command.install"]
+description = "Go command.install message"
+other = "Install the command under bin in the new copy"
+
+["go.command.run"]
+description = "Go command.run message"
+other = "Run a trusted main package"
+
+["go.command.test"]
+description = "Go command.test message"
+other = "Run package tests once"
+
+["go.command.vet"]
+description = "Go command.vet message"
+other = "Check the package for likely mistakes"
+
+["go.command.fix"]
+description = "Go command.fix message"
+other = "Apply Go source fixes"
+
+["go.command.generate"]
+description = "Go command.generate message"
+other = "Run trusted source generators"
+
+["go.command.fmt"]
+description = "Go command.fmt message"
+other = "Format the root package"
+
+["go.command.test-compile"]
+description = "Go command.test-compile message"
+other = "Compile the test executable"
+
+["go.command.test-coverage"]
+description = "Go command.test-coverage message"
+other = "Measure test coverage"
+
+["go.command.test-list"]
+description = "Go command.test-list message"
+other = "List matching tests"
+
+["go.command.test-benchmark"]
+description = "Go command.test-benchmark message"
+other = "Run each benchmark once"
+
+["go.command.test-fuzz"]
+description = "Go command.test-fuzz message"
+other = "Fuzz a named target for one iteration"
+
+["go.command.get"]
+description = "Go command.get message"
+other = "Resolve a dependency from the project proxy"
+
+["go.command.get-tool"]
+description = "Go command.get-tool message"
+other = "Add a tool from the project proxy"
+
+["go.command.get-upgrade"]
+description = "Go command.get-upgrade message"
+other = "Update a dependency from the project proxy"
+
+["go.command.mod-init"]
+description = "Go command.mod-init message"
+other = "Initialize a module"
+
+["go.command.mod-tidy"]
+description = "Go command.mod-tidy message"
+other = "Reconcile module requirements"
+
+["go.command.mod-vendor"]
+description = "Go command.mod-vendor message"
+other = "Copy dependencies into vendor"
+
+["go.command.work-init"]
+description = "Go command.work-init message"
+other = "Initialize a workspace with a module directory"
+
+["go.command.work-use"]
+description = "Go command.work-use message"
+other = "Add a module to a workspace"
+
+["go.command.work-sync"]
+description = "Go command.work-sync message"
+other = "Synchronize workspace requirements"
+
+["go.command.work-vendor"]
+description = "Go command.work-vendor message"
+other = "Vendor workspace dependencies"
+
+["go.command.mod-edit-format"]
+description = "Go command.mod-edit-format message"
+other = "Format go.mod"
+
+["go.command.work-edit-format"]
+description = "Go command.work-edit-format message"
+other = "Format go.work"
+
+["go.command.mod-edit-go"]
+description = "Go command.mod-edit-go message"
+other = "Apply -go to go.mod"
+
+["go.command.mod-edit-toolchain"]
+description = "Go command.mod-edit-toolchain message"
+other = "Apply -toolchain to go.mod"
+
+["go.command.mod-edit-godebug"]
+description = "Go command.mod-edit-godebug message"
+other = "Apply -godebug to go.mod"
+
+["go.command.mod-edit-dropgodebug"]
+description = "Go command.mod-edit-dropgodebug message"
+other = "Apply -dropgodebug to go.mod"
+
+["go.command.mod-edit-replace"]
+description = "Go command.mod-edit-replace message"
+other = "Apply -replace to go.mod"
+
+["go.command.mod-edit-dropreplace"]
+description = "Go command.mod-edit-dropreplace message"
+other = "Apply -dropreplace to go.mod"
+
+["go.command.mod-edit-module"]
+description = "Go command.mod-edit-module message"
+other = "Apply -module to go.mod"
+
+["go.command.mod-edit-require"]
+description = "Go command.mod-edit-require message"
+other = "Apply -require to go.mod"
+
+["go.command.mod-edit-droprequire"]
+description = "Go command.mod-edit-droprequire message"
+other = "Apply -droprequire to go.mod"
+
+["go.command.mod-edit-exclude"]
+description = "Go command.mod-edit-exclude message"
+other = "Apply -exclude to go.mod"
+
+["go.command.mod-edit-dropexclude"]
+description = "Go command.mod-edit-dropexclude message"
+other = "Apply -dropexclude to go.mod"
+
+["go.command.mod-edit-retract"]
+description = "Go command.mod-edit-retract message"
+other = "Apply -retract to go.mod"
+
+["go.command.mod-edit-dropretract"]
+description = "Go command.mod-edit-dropretract message"
+other = "Apply -dropretract to go.mod"
+
+["go.command.mod-edit-tool"]
+description = "Go command.mod-edit-tool message"
+other = "Apply -tool to go.mod"
+
+["go.command.mod-edit-droptool"]
+description = "Go command.mod-edit-droptool message"
+other = "Apply -droptool to go.mod"
+
+["go.command.mod-edit-ignore"]
+description = "Go command.mod-edit-ignore message"
+other = "Apply -ignore to go.mod"
+
+["go.command.mod-edit-dropignore"]
+description = "Go command.mod-edit-dropignore message"
+other = "Apply -dropignore to go.mod"
+
+["go.command.work-edit-go"]
+description = "Go command.work-edit-go message"
+other = "Apply -go to go.work"
+
+["go.command.work-edit-toolchain"]
+description = "Go command.work-edit-toolchain message"
+other = "Apply -toolchain to go.work"
+
+["go.command.work-edit-godebug"]
+description = "Go command.work-edit-godebug message"
+other = "Apply -godebug to go.work"
+
+["go.command.work-edit-dropgodebug"]
+description = "Go command.work-edit-dropgodebug message"
+other = "Apply -dropgodebug to go.work"
+
+["go.command.work-edit-replace"]
+description = "Go command.work-edit-replace message"
+other = "Apply -replace to go.work"
+
+["go.command.work-edit-dropreplace"]
+description = "Go command.work-edit-dropreplace message"
+other = "Apply -dropreplace to go.work"
+
+["go.command.work-edit-use"]
+description = "Go command.work-edit-use message"
+other = "Apply -use to go.work"
+
+["go.command.work-edit-dropuse"]
+description = "Go command.work-edit-dropuse message"
+other = "Apply -dropuse to go.work"

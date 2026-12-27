@@ -1,0 +1,4295 @@
+{
+  "Limits": {
+    "RunSeconds": 1800,
+    "AssertionSeconds": 120
+  },
+  "Fixtures": {
+    "app/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "app/main.go": "cGFja2FnZSBtYWluCgovLyBWYWx1ZSByZXR1cm5zIHNldmVuLgpmdW5jIFZhbHVlKCkgaW50IHtyZXR1cm4gN30KZnVuYyBtYWluKCl7cHJpbnRsbihWYWx1ZSgpKX0K",
+    "app/main_test.go": "cGFja2FnZSBtYWluCmltcG9ydCAidGVzdGluZyIKZnVuYyBUZXN0VmFsdWUodCAqdGVzdGluZy5UKXsgaWYgVmFsdWUoKSE9NyB7dC5GYXRhbCgid3JvbmcgdmFsdWUiKX0gfQpmdW5jIEJlbmNobWFya1ZhbHVlKGIgKnRlc3RpbmcuQil7Zm9yIGIuTG9vcCgpe1ZhbHVlKCl9fQpmdW5jIEZ1enpWYWx1ZShmICp0ZXN0aW5nLkYpe2YuQWRkKDcpOyBmLkZ1enooZnVuYyh0ICp0ZXN0aW5nLlQsbiBpbnQpe1ZhbHVlKCl9KX0K",
+    "fail/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "fail/main_test.go": "cGFja2FnZSBtYWluCmltcG9ydCAidGVzdGluZyIKZnVuYyBUZXN0QmFkKHQgKnRlc3RpbmcuVCl7dC5GYXRhbCgiZGVsaWJlcmF0ZSIpfQo=",
+    "empty/": "",
+    "config/go.env": "Q0dPX0VOQUJMRUQ9MQo=",
+    "gen/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "gen/main.go": "cGFja2FnZSBtYWluCi8vZ286Z2VuZXJhdGUgZ28gZm10IG1haW4uZ28KZnVuYyBtYWluKCl7fQo=",
+    "ws/go.work": "Z28gMS4yNgoKdXNlIC4vYXBwCg==",
+    "ws/app/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "ws/lib/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2xpYgoKZ28gMS4yNgo=",
+    "fresh/app/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "dep/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgoKcmVxdWlyZSBleGFtcGxlLm9yZy9saWIgdjEuMC4wCgpyZXBsYWNlIGV4YW1wbGUub3JnL2xpYiA9PiAuL2xpYgo=",
+    "dep/main.go": "cGFja2FnZSBtYWluCmltcG9ydCAiZXhhbXBsZS5vcmcvbGliIgpmdW5jIG1haW4oKXtwcmludGxuKGxpYi5WYWx1ZSgpKX0K",
+    "dep/lib/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2xpYgoKZ28gMS4yNgo=",
+    "dep/lib/value.go": "cGFja2FnZSBsaWIKZnVuYyBWYWx1ZSgpIGludHtyZXR1cm4gN30K",
+    "tidy/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgoKcmVxdWlyZSBleGFtcGxlLm9yZy9saWIgdjEuMC4wCg==",
+    "tidy/main.go": "cGFja2FnZSBtYWluCgovLyBWYWx1ZSByZXR1cm5zIHNldmVuLgpmdW5jIFZhbHVlKCkgaW50IHtyZXR1cm4gN30KZnVuYyBtYWluKCl7cHJpbnRsbihWYWx1ZSgpKX0K",
+    "proxy/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "proxy/proxy.zip": "UEsDBBQAAAAAAGFom12kM2heBwAAAAcAAAAXAAAAZXhhbXBsZS5vcmcvbGliL0B2L2xpc3R2MS4wLjAKUEsDBBQAAAAAAGFom13PqGKtMgAAADIAAAAeAAAAZXhhbXBsZS5vcmcvbGliL0B2L3YxLjAuMC5pbmZveyJWZXJzaW9uIjoidjEuMC4wIiwiVGltZSI6IjIwMjQtMDEtMDFUMDA6MDA6MDBaIn1QSwMEFAAAAAAAYWibXZO30osiAAAAIgAAAB0AAABleGFtcGxlLm9yZy9saWIvQHYvdjEuMC4wLm1vZG1vZHVsZSBleGFtcGxlLm9yZy9saWIKCmdvIDEuMjcuNQpQSwMEFAAAAAAAYWibXfiv5gZ2AQAAdgEAAB0AAABleGFtcGxlLm9yZy9saWIvQHYvdjEuMC4wLnppcFBLAwQUAAAAAABhkJtdk7fSiyIAAAAiAAAAHQAAAGV4YW1wbGUub3JnL2xpYkB2MS4wLjAvZ28ubW9kbW9kdWxlIGV4YW1wbGUub3JnL2xpYgoKZ28gMS4yNy41ClBLAwQUAAAAAABhkJtdQm1W3DIAAAAyAAAAHQAAAGV4YW1wbGUub3JnL2xpYkB2MS4wLjAvbGliLmdvcGFja2FnZSBsaWI7IGZ1bmMgVmFsdWUoKSBzdHJpbmcge3JldHVybiAibG9jYWwifQpQSwECFAMUAAAAAABhkJtdk7fSiyIAAAAiAAAAHQAAAAAAAAAAAAAApIEAAAAAZXhhbXBsZS5vcmcvbGliQHYxLjAuMC9nby5tb2RQSwECFAMUAAAAAABhkJtdQm1W3DIAAAAyAAAAHQAAAAAAAAAAAAAApIFdAAAAZXhhbXBsZS5vcmcvbGliQHYxLjAuMC9saWIuZ29QSwUGAAAAAAIAAgCWAAAAygAAAAAAUEsBAhQDFAAAAAAAYWibXaQzaF4HAAAABwAAABcAAAAAAAAAAAAAAKSBAAAAAGV4YW1wbGUub3JnL2xpYi9Adi9saXN0UEsBAhQDFAAAAAAAYWibXc+oYq0yAAAAMgAAAB4AAAAAAAAAAAAAAKSBPAAAAGV4YW1wbGUub3JnL2xpYi9Adi92MS4wLjAuaW5mb1BLAQIUAxQAAAAAAGFom12Tt9KLIgAAACIAAAAdAAAAAAAAAAAAAACkgaoAAABleGFtcGxlLm9yZy9saWIvQHYvdjEuMC4wLm1vZFBLAQIUAxQAAAAAAGFom134r+YGdgEAAHYBAAAdAAAAAAAAAAAAAACkgQcBAABleGFtcGxlLm9yZy9saWIvQHYvdjEuMC4wLnppcFBLBQYAAAAABAAEACcBAAC4AgAAAAA=",
+    "dirty/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgo=",
+    "dirty/main.go": "cGFja2FnZSBtYWluCgovLyBWYWx1ZSByZXR1cm5zIHNldmVuLgpmdW5jIFZhbHVlKCkgaW50IHtyZXR1cm4gN30KZnVuYyBtYWluKCl7cHJpbnRsbihWYWx1ZSgpKX0K",
+    "dirty/app": "b2xk",
+    "dirty/bin/app": "b2xk",
+    "dirty/gocache/fuzz/data": "b2xk",
+    "dirty/modcache/example.org/a/file": "b2xk",
+    "dirty/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": "b2xk",
+    "ed/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL2FwcAoKZ28gMS4yNgoKZ29kZWJ1ZyBwYW5pY25pbD0xCnJlcXVpcmUgZXhhbXBsZS5vcmcvbGliIHYxLjAuMApleGNsdWRlIGV4YW1wbGUub3JnL2xpYiB2MS4wLjEKcmVwbGFjZSBleGFtcGxlLm9yZy9saWIgPT4gLi9saWIKcmV0cmFjdCB2MS4wLjAKdG9vbCBleGFtcGxlLm9yZy90b29sCmlnbm9yZSAuL29sZAo=",
+    "we/go.work": "Z28gMS4yNgoKZ29kZWJ1ZyBwYW5pY25pbD0xCnJlcGxhY2UgZXhhbXBsZS5vcmcvbGliID0+IC4vbGliCnVzZSAuL2FwcAo=",
+    "versions/proxy.zip": "UEsDBBQAAAAAAFNwm11jxROtOAAAADgAAAAcAAAAZ29sYW5nLm9yZy90b29sY2hhaW4vQHYvbGlzdHYwLjAuMS1nbzEuMjYuMS5saW51eC1hbWQ2NAp2MC4wLjEtZ28xLjI3LjUubGludXgtYW1kNjQKUEsBAhQDFAAAAAAAU3CbXWPFE604AAAAOAAAABwAAAAAAAAAAAAAAIABAAAAAGdvbGFuZy5vcmcvdG9vbGNoYWluL0B2L2xpc3RQSwUGAAAAAAEAAQBKAAAAcgAAAAAA",
+    "versions/go.mod": "bW9kdWxlIGV4YW1wbGUub3JnL3ZlcnNpb25zCgpnbyAxLjI2Cgp0b29sY2hhaW4gZ28xLjI3LjEK"
+  },
+  "Cases": [
+    {
+      "ID": "telemetry-local",
+      "Assertions": [
+        {
+          "Job": "telemetry-local",
+          "ID": "telemetry-local",
+          "Args": [
+            "telemetry-local",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              },
+              "out/mode": {
+                "Exists": true,
+                "Prefix": "6c6f63616c"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "telemetry-local",
+          "ID": "telemetry-local-plan",
+          "Args": [
+            "telemetry-local",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "telemetry-off",
+      "Assertions": [
+        {
+          "Job": "telemetry-off",
+          "ID": "telemetry-off",
+          "Args": [
+            "telemetry-off",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              },
+              "out/mode": {
+                "Exists": true,
+                "Prefix": "6f6666"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "telemetry-off",
+          "ID": "telemetry-off-plan",
+          "Args": [
+            "telemetry-off",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "telemetry-on",
+      "Assertions": [
+        {
+          "Job": "telemetry-on",
+          "ID": "telemetry-on",
+          "Args": [
+            "telemetry-on",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              },
+              "out/mode": {
+                "Exists": true,
+                "Prefix": "6f6e"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "telemetry-on",
+          "ID": "telemetry-on-plan",
+          "Args": [
+            "telemetry-on",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "bug",
+      "Assertions": [
+        {
+          "Job": "bug",
+          "ID": "bug",
+          "Args": [
+            "bug",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 222
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "telemetry",
+      "Assertions": [
+        {
+          "Job": "telemetry",
+          "ID": "telemetry",
+          "Args": [
+            "telemetry",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool",
+      "Assertions": [
+        {
+          "Job": "tool",
+          "ID": "tool",
+          "Args": [
+            "tool",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 35
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "env-changed",
+      "Assertions": [
+        {
+          "Job": "env-changed",
+          "ID": "env-changed",
+          "Args": [
+            "env-changed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 23
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "list-exported",
+      "Assertions": [
+        {
+          "Job": "list-exported",
+          "ID": "list-exported",
+          "Args": [
+            "list-exported",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-tidy-diff",
+      "Assertions": [
+        {
+          "Job": "mod-tidy-diff",
+          "ID": "mod-tidy-diff",
+          "Args": [
+            "mod-tidy-diff",
+            "tidy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 151
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-download",
+      "Assertions": [
+        {
+          "Job": "mod-download",
+          "ID": "mod-download",
+          "Args": [
+            "mod-download",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/module.info": {
+                "Exists": true,
+                "Prefix": "7b2256657273696f6e223a2276312e302e30222c2254696d65223a2232303234"
+              },
+              "out/module.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32372e"
+              },
+              "out/module.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000000000061909b5d93b7d28b22000000220000001d0000006578"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000000000061689b5da433685e0700000007000000170000006578"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "mod-download",
+          "ID": "mod-download-plan",
+          "Args": [
+            "mod-download",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean",
+      "Assertions": [
+        {
+          "Job": "clean",
+          "ID": "clean",
+          "Args": [
+            "clean",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/app": {
+                "Exists": false
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "clean-plan",
+          "Args": [
+            "clean",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean-installed",
+      "Assertions": [
+        {
+          "Job": "clean-installed",
+          "ID": "clean-installed",
+          "Args": [
+            "clean-installed",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/bin/": {
+                "Exists": true
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/bin/app": {
+                "Exists": false
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean-installed",
+          "ID": "clean-installed-plan",
+          "Args": [
+            "clean-installed",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean-build-cache",
+      "Assertions": [
+        {
+          "Job": "clean-build-cache",
+          "ID": "clean-build-cache",
+          "Args": [
+            "clean-build-cache",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean-build-cache",
+          "ID": "clean-build-cache-plan",
+          "Args": [
+            "clean-build-cache",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean-module-cache",
+      "Assertions": [
+        {
+          "Job": "clean-module-cache",
+          "ID": "clean-module-cache",
+          "Args": [
+            "clean-module-cache",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": false
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean-module-cache",
+          "ID": "clean-module-cache-plan",
+          "Args": [
+            "clean-module-cache",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean-test-cache",
+      "Assertions": [
+        {
+          "Job": "clean-test-cache",
+          "ID": "clean-test-cache",
+          "Args": [
+            "clean-test-cache",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f"
+              },
+              "out/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/testexpire.txt": {
+                "Exists": true
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean-test-cache",
+          "ID": "clean-test-cache-plan",
+          "Args": [
+            "clean-test-cache",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "clean-fuzz-cache",
+      "Assertions": [
+        {
+          "Job": "clean-fuzz-cache",
+          "ID": "clean-fuzz-cache",
+          "Args": [
+            "clean-fuzz-cache",
+            "dirty",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/gocache/ab/ab00000000000000000000000000000000000000000000000000000000000000-a": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/modcache/example.org/a/file": {
+                "Exists": true,
+                "Prefix": "6f6c64"
+              },
+              "out/gocache/fuzz/data": {
+                "Exists": false
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "clean-fuzz-cache",
+          "ID": "clean-fuzz-cache-plan",
+          "Args": [
+            "clean-fuzz-cache",
+            "dirty",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit",
+      "Assertions": [
+        {
+          "Job": "mod-edit",
+          "ID": "mod-edit",
+          "Args": [
+            "mod-edit",
+            "app",
+            "1.27",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32370a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 50
+            }
+          }
+        },
+        {
+          "Job": "mod-edit",
+          "ID": "mod-edit-plan",
+          "Args": [
+            "mod-edit",
+            "app",
+            "1.27",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit",
+      "Assertions": [
+        {
+          "Job": "work-edit",
+          "ID": "work-edit",
+          "Args": [
+            "work-edit",
+            "ws",
+            "1.27",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32370a0a746f6f6c636861696e2064656661756c740a0a75736520"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 37
+            }
+          }
+        },
+        {
+          "Job": "work-edit",
+          "ID": "work-edit-plan",
+          "Args": [
+            "work-edit",
+            "ws",
+            "1.27",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "env-set",
+      "Assertions": [
+        {
+          "Job": "env-set",
+          "ID": "env-set",
+          "Args": [
+            "env-set",
+            "config",
+            "0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.env": {
+                "Exists": true,
+                "Prefix": "43474f5f454e41424c45443d300a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "env-set",
+          "ID": "env-set-plan",
+          "Args": [
+            "env-set",
+            "config",
+            "0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "env-unset",
+      "Assertions": [
+        {
+          "Job": "env-unset",
+          "ID": "env-unset",
+          "Args": [
+            "env-unset",
+            "config",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.env": {
+                "Exists": true
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "env-unset",
+          "ID": "env-unset-plan",
+          "Args": [
+            "env-unset",
+            "config",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "help",
+      "Assertions": [
+        {
+          "Job": "help",
+          "ID": "help",
+          "Args": [
+            "manual",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 1867
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "version",
+      "Assertions": [
+        {
+          "Job": "version",
+          "ID": "version",
+          "Args": [
+            "version",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "env",
+      "Assertions": [
+        {
+          "Job": "env",
+          "ID": "env",
+          "Args": [
+            "env",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 77
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-list",
+      "Assertions": [
+        {
+          "Job": "tool-list",
+          "ID": "tool-list",
+          "Args": [
+            "tool-list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 45
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-path",
+      "Assertions": [
+        {
+          "Job": "tool-path",
+          "ID": "tool-path",
+          "Args": [
+            "tool-path",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 40
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "version-metadata",
+      "Assertions": [
+        {
+          "Job": "version-metadata",
+          "ID": "version-metadata",
+          "Args": [
+            "version-metadata",
+            "toolchain",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 11
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "list",
+      "Assertions": [
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "list-modules",
+      "Assertions": [
+        {
+          "Job": "list-modules",
+          "ID": "list-modules",
+          "Args": [
+            "list-modules",
+            "dep",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 47
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "list-dependencies",
+      "Assertions": [
+        {
+          "Job": "list-dependencies",
+          "ID": "list-dependencies",
+          "Args": [
+            "list-dependencies",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 587
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "doc",
+      "Assertions": [
+        {
+          "Job": "doc",
+          "ID": "doc",
+          "Args": [
+            "doc",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 58
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "doc-source",
+      "Assertions": [
+        {
+          "Job": "doc-source",
+          "ID": "doc-source",
+          "Args": [
+            "doc-source",
+            "app",
+            "Value",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 53
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-graph",
+      "Assertions": [
+        {
+          "Job": "mod-graph",
+          "ID": "mod-graph",
+          "Args": [
+            "mod-graph",
+            "dep",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 118
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-why",
+      "Assertions": [
+        {
+          "Job": "mod-why",
+          "ID": "mod-why",
+          "Args": [
+            "mod-why",
+            "dep",
+            "example.org/lib",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 49
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-why-module",
+      "Assertions": [
+        {
+          "Job": "mod-why-module",
+          "ID": "mod-why-module",
+          "Args": [
+            "mod-why-module",
+            "dep",
+            "example.org/lib",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 49
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-verify",
+      "Assertions": [
+        {
+          "Job": "mod-verify",
+          "ID": "mod-verify",
+          "Args": [
+            "mod-verify",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-show",
+      "Assertions": [
+        {
+          "Job": "mod-edit-show",
+          "ID": "mod-edit-show",
+          "Args": [
+            "mod-edit-show",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 62
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-show",
+      "Assertions": [
+        {
+          "Job": "work-edit-show",
+          "ID": "work-edit-show",
+          "Args": [
+            "work-edit-show",
+            "ws",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 62
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-print",
+      "Assertions": [
+        {
+          "Job": "mod-edit-print",
+          "ID": "mod-edit-print",
+          "Args": [
+            "mod-edit-print",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 31
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-print",
+      "Assertions": [
+        {
+          "Job": "work-edit-print",
+          "ID": "work-edit-print",
+          "Args": [
+            "work-edit-print",
+            "ws",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 18
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "fmt-preview",
+      "Assertions": [
+        {
+          "Job": "fmt-preview",
+          "ID": "fmt-preview",
+          "Args": [
+            "fmt-preview",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 48
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "generate-preview",
+      "Assertions": [
+        {
+          "Job": "generate-preview",
+          "ID": "generate-preview",
+          "Args": [
+            "generate-preview",
+            "gen",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "build-dry",
+      "Assertions": [
+        {
+          "Job": "build-dry",
+          "ID": "build-dry",
+          "Args": [
+            "build-dry",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 499
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "build",
+      "Assertions": [
+        {
+          "Job": "build",
+          "ID": "build",
+          "Args": [
+            "build",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              },
+              "out/program": {
+                "Exists": true,
+                "Prefix": "7f454c46"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-plan",
+          "Args": [
+            "build",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-occupied",
+          "Args": [
+            "build",
+            "app",
+            "app",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GO_OCCUPIED",
+            "Files": {
+              "app/go.mod": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-missing",
+          "Args": [
+            "build",
+            "absent",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GO_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-consent",
+          "Args": [
+            "build",
+            "app",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "install",
+      "Assertions": [
+        {
+          "Job": "install",
+          "ID": "install",
+          "Args": [
+            "install",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/bin/app": {
+                "Exists": true,
+                "Prefix": "7f454c46"
+              },
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-plan",
+          "Args": [
+            "install",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "run",
+      "Assertions": [
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 1
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-plan",
+          "Args": [
+            "run",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test",
+      "Assertions": [
+        {
+          "Job": "test",
+          "ID": "test",
+          "Args": [
+            "test",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "lines": 1
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-plan",
+          "Args": [
+            "test",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-failure",
+          "Args": [
+            "test",
+            "fail",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "vet",
+      "Assertions": [
+        {
+          "Job": "vet",
+          "ID": "vet",
+          "Args": [
+            "vet",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "vet",
+          "ID": "vet-plan",
+          "Args": [
+            "vet",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "fix",
+      "Assertions": [
+        {
+          "Job": "fix",
+          "ID": "fix",
+          "Args": [
+            "fix",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "fix",
+          "ID": "fix-plan",
+          "Args": [
+            "fix",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "generate",
+      "Assertions": [
+        {
+          "Job": "generate",
+          "ID": "generate",
+          "Args": [
+            "generate",
+            "gen",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f676f3a67656e657261746520676f2066"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "generate",
+          "ID": "generate-plan",
+          "Args": [
+            "generate",
+            "gen",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "fmt",
+      "Assertions": [
+        {
+          "Job": "fmt",
+          "ID": "fmt",
+          "Args": [
+            "fmt",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a696d706f7274202274657374696e67220a0a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "fmt",
+          "ID": "fmt-plan",
+          "Args": [
+            "fmt",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test-compile",
+      "Assertions": [
+        {
+          "Job": "test-compile",
+          "ID": "test-compile",
+          "Args": [
+            "test-compile",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              },
+              "out/tests": {
+                "Exists": true,
+                "Prefix": "7f454c46"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "test-compile",
+          "ID": "test-compile-plan",
+          "Args": [
+            "test-compile",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test-coverage",
+      "Assertions": [
+        {
+          "Job": "test-coverage",
+          "ID": "test-coverage",
+          "Args": [
+            "test-coverage",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "coverage_percent": 50
+            }
+          }
+        },
+        {
+          "Job": "test-coverage",
+          "ID": "test-coverage-plan",
+          "Args": [
+            "test-coverage",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test-list",
+      "Assertions": [
+        {
+          "Job": "test-list",
+          "ID": "test-list",
+          "Args": [
+            "test-list",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "lines": 4
+            }
+          }
+        },
+        {
+          "Job": "test-list",
+          "ID": "test-list-plan",
+          "Args": [
+            "test-list",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test-benchmark",
+      "Assertions": [
+        {
+          "Job": "test-benchmark",
+          "ID": "test-benchmark",
+          "Args": [
+            "test-benchmark",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "lines": 7
+            }
+          }
+        },
+        {
+          "Job": "test-benchmark",
+          "ID": "test-benchmark-plan",
+          "Args": [
+            "test-benchmark",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "test-fuzz",
+      "Assertions": [
+        {
+          "Job": "test-fuzz",
+          "ID": "test-fuzz",
+          "Args": [
+            "test-fuzz",
+            "app",
+            "FuzzValue",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "lines": 5
+            }
+          }
+        },
+        {
+          "Job": "test-fuzz",
+          "ID": "test-fuzz-plan",
+          "Args": [
+            "test-fuzz",
+            "app",
+            "FuzzValue",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "get",
+      "Assertions": [
+        {
+          "Job": "get",
+          "ID": "get",
+          "Args": [
+            "get",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32372e"
+              },
+              "out/go.sum": {
+                "Exists": true,
+                "Prefix": "6578616d706c652e6f72672f6c69622076312e302e302068313a7444616a5939"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000000000061689b5da433685e0700000007000000170000006578"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "get",
+          "ID": "get-plan",
+          "Args": [
+            "get",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "get",
+          "ID": "get-go-latest",
+          "Args": [
+            "get",
+            "versions",
+            "go@latest",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 38
+            },
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f76657273696f6e730a0a676f20"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "get",
+          "ID": "get-toolchain-patch",
+          "Args": [
+            "get",
+            "versions",
+            "toolchain@patch",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 56
+            },
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f76657273696f6e730a0a676f20"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "get-tool",
+      "Assertions": [
+        {
+          "Job": "get-tool",
+          "ID": "get-tool",
+          "Args": [
+            "get-tool",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32372e"
+              },
+              "out/go.sum": {
+                "Exists": true,
+                "Prefix": "6578616d706c652e6f72672f6c69622076312e302e302068313a7444616a5939"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000000000061689b5da433685e0700000007000000170000006578"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "get-tool",
+          "ID": "get-tool-plan",
+          "Args": [
+            "get-tool",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "get-upgrade",
+      "Assertions": [
+        {
+          "Job": "get-upgrade",
+          "ID": "get-upgrade",
+          "Args": [
+            "get-upgrade",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32372e"
+              },
+              "out/go.sum": {
+                "Exists": true,
+                "Prefix": "6578616d706c652e6f72672f6c69622076312e302e302068313a7444616a5939"
+              },
+              "out/proxy.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000000000061689b5da433685e0700000007000000170000006578"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "get-upgrade",
+          "ID": "get-upgrade-plan",
+          "Args": [
+            "get-upgrade",
+            "proxy",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-init",
+      "Assertions": [
+        {
+          "Job": "mod-init",
+          "ID": "mod-init",
+          "Args": [
+            "mod-init",
+            "empty",
+            "example.org/app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32372e"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "mod-init",
+          "ID": "mod-init-plan",
+          "Args": [
+            "mod-init",
+            "empty",
+            "example.org/app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-tidy",
+      "Assertions": [
+        {
+          "Job": "mod-tidy",
+          "ID": "mod-tidy",
+          "Args": [
+            "mod-tidy",
+            "tidy",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "mod-tidy",
+          "ID": "mod-tidy-plan",
+          "Args": [
+            "mod-tidy",
+            "tidy",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-vendor",
+      "Assertions": [
+        {
+          "Job": "mod-vendor",
+          "ID": "mod-vendor",
+          "Args": [
+            "mod-vendor",
+            "dep",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f"
+              },
+              "out/lib/value.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206c69620a66756e632056616c7565282920696e747b726574"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d70"
+              },
+              "out/vendor/example.org/lib/value.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206c69620a66756e632056616c7565282920696e747b726574"
+              },
+              "out/vendor/modules.txt": {
+                "Exists": true,
+                "Prefix": "23206578616d706c652e6f72672f6c69622076312e302e30203d3e202e2f6c69"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "mod-vendor",
+          "ID": "mod-vendor-plan",
+          "Args": [
+            "mod-vendor",
+            "dep",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-init",
+      "Assertions": [
+        {
+          "Job": "work-init",
+          "ID": "work-init",
+          "Args": [
+            "work-init",
+            "fresh",
+            "app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32372e350a0a757365202e2f6170700a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "work-init",
+          "ID": "work-init-plan",
+          "Args": [
+            "work-init",
+            "fresh",
+            "app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-use",
+      "Assertions": [
+        {
+          "Job": "work-use",
+          "ID": "work-use",
+          "Args": [
+            "work-use",
+            "ws",
+            "lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a75736520280a092e2f6170700a092e2f6c69620a290a"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "work-use",
+          "ID": "work-use-plan",
+          "Args": [
+            "work-use",
+            "ws",
+            "lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-sync",
+      "Assertions": [
+        {
+          "Job": "work-sync",
+          "ID": "work-sync",
+          "Args": [
+            "work-sync",
+            "ws",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a757365202e2f6170700a"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "work-sync",
+          "ID": "work-sync-plan",
+          "Args": [
+            "work-sync",
+            "ws",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-vendor",
+      "Assertions": [
+        {
+          "Job": "work-vendor",
+          "ID": "work-vendor",
+          "Args": [
+            "work-vendor",
+            "ws",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a757365202e2f6170700a"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              },
+              "out/vendor/modules.txt": {
+                "Exists": true,
+                "Prefix": "232320776f726b73706163650a"
+              }
+            },
+            "Fields": {}
+          }
+        },
+        {
+          "Job": "work-vendor",
+          "ID": "work-vendor-plan",
+          "Args": [
+            "work-vendor",
+            "ws",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-format",
+      "Assertions": [
+        {
+          "Job": "mod-edit-format",
+          "ID": "mod-edit-format",
+          "Args": [
+            "mod-edit-format",
+            "ed",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 202
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-format",
+          "ID": "mod-edit-format-plan",
+          "Args": [
+            "mod-edit-format",
+            "ed",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-format",
+      "Assertions": [
+        {
+          "Job": "work-edit-format",
+          "ID": "work-edit-format",
+          "Args": [
+            "work-edit-format",
+            "we",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a676f64656275672070616e69636e696c3d310a0a726570"
+              }
+            },
+            "Fields": {
+              "bytes": 72
+            }
+          }
+        },
+        {
+          "Job": "work-edit-format",
+          "ID": "work-edit-format-plan",
+          "Args": [
+            "work-edit-format",
+            "we",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-go",
+      "Assertions": [
+        {
+          "Job": "mod-edit-go",
+          "ID": "mod-edit-go",
+          "Args": [
+            "mod-edit-go",
+            "app",
+            "1.27",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32370a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 31
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-go",
+          "ID": "mod-edit-go-plan",
+          "Args": [
+            "mod-edit-go",
+            "app",
+            "1.27",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-toolchain",
+      "Assertions": [
+        {
+          "Job": "mod-edit-toolchain",
+          "ID": "mod-edit-toolchain",
+          "Args": [
+            "mod-edit-toolchain",
+            "app",
+            "go1.27.5",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 51
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-toolchain",
+          "ID": "mod-edit-toolchain-plan",
+          "Args": [
+            "mod-edit-toolchain",
+            "app",
+            "go1.27.5",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-godebug",
+      "Assertions": [
+        {
+          "Job": "mod-edit-godebug",
+          "ID": "mod-edit-godebug",
+          "Args": [
+            "mod-edit-godebug",
+            "app",
+            "panicnil=1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 51
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-godebug",
+          "ID": "mod-edit-godebug-plan",
+          "Args": [
+            "mod-edit-godebug",
+            "app",
+            "panicnil=1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-dropgodebug",
+      "Assertions": [
+        {
+          "Job": "mod-edit-dropgodebug",
+          "ID": "mod-edit-dropgodebug",
+          "Args": [
+            "mod-edit-dropgodebug",
+            "ed",
+            "panicnil",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 182
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-dropgodebug",
+          "ID": "mod-edit-dropgodebug-plan",
+          "Args": [
+            "mod-edit-dropgodebug",
+            "ed",
+            "panicnil",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-replace",
+      "Assertions": [
+        {
+          "Job": "mod-edit-replace",
+          "ID": "mod-edit-replace",
+          "Args": [
+            "mod-edit-replace",
+            "app",
+            "example.org/lib=./lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 65
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-replace",
+          "ID": "mod-edit-replace-plan",
+          "Args": [
+            "mod-edit-replace",
+            "app",
+            "example.org/lib=./lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-dropreplace",
+      "Assertions": [
+        {
+          "Job": "mod-edit-dropreplace",
+          "ID": "mod-edit-dropreplace",
+          "Args": [
+            "mod-edit-dropreplace",
+            "ed",
+            "example.org/lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 168
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-dropreplace",
+          "ID": "mod-edit-dropreplace-plan",
+          "Args": [
+            "mod-edit-dropreplace",
+            "ed",
+            "example.org/lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-module",
+      "Assertions": [
+        {
+          "Job": "mod-edit-module",
+          "ID": "mod-edit-module",
+          "Args": [
+            "mod-edit-module",
+            "app",
+            "example.org/new",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6e65770a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 31
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-module",
+          "ID": "mod-edit-module-plan",
+          "Args": [
+            "mod-edit-module",
+            "app",
+            "example.org/new",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-require",
+      "Assertions": [
+        {
+          "Job": "mod-edit-require",
+          "ID": "mod-edit-require",
+          "Args": [
+            "mod-edit-require",
+            "app",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 63
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-require",
+          "ID": "mod-edit-require-plan",
+          "Args": [
+            "mod-edit-require",
+            "app",
+            "example.org/lib@v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-droprequire",
+      "Assertions": [
+        {
+          "Job": "mod-edit-droprequire",
+          "ID": "mod-edit-droprequire",
+          "Args": [
+            "mod-edit-droprequire",
+            "ed",
+            "example.org/lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 170
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-droprequire",
+          "ID": "mod-edit-droprequire-plan",
+          "Args": [
+            "mod-edit-droprequire",
+            "ed",
+            "example.org/lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-exclude",
+      "Assertions": [
+        {
+          "Job": "mod-edit-exclude",
+          "ID": "mod-edit-exclude",
+          "Args": [
+            "mod-edit-exclude",
+            "app",
+            "example.org/lib@v1.0.1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 63
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-exclude",
+          "ID": "mod-edit-exclude-plan",
+          "Args": [
+            "mod-edit-exclude",
+            "app",
+            "example.org/lib@v1.0.1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-dropexclude",
+      "Assertions": [
+        {
+          "Job": "mod-edit-dropexclude",
+          "ID": "mod-edit-dropexclude",
+          "Args": [
+            "mod-edit-dropexclude",
+            "ed",
+            "example.org/lib@v1.0.1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 170
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-dropexclude",
+          "ID": "mod-edit-dropexclude-plan",
+          "Args": [
+            "mod-edit-dropexclude",
+            "ed",
+            "example.org/lib@v1.0.1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-retract",
+      "Assertions": [
+        {
+          "Job": "mod-edit-retract",
+          "ID": "mod-edit-retract",
+          "Args": [
+            "mod-edit-retract",
+            "app",
+            "v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 47
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-retract",
+          "ID": "mod-edit-retract-plan",
+          "Args": [
+            "mod-edit-retract",
+            "app",
+            "v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-dropretract",
+      "Assertions": [
+        {
+          "Job": "mod-edit-dropretract",
+          "ID": "mod-edit-dropretract",
+          "Args": [
+            "mod-edit-dropretract",
+            "ed",
+            "v1.0.0",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 186
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-dropretract",
+          "ID": "mod-edit-dropretract-plan",
+          "Args": [
+            "mod-edit-dropretract",
+            "ed",
+            "v1.0.0",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-tool",
+      "Assertions": [
+        {
+          "Job": "mod-edit-tool",
+          "ID": "mod-edit-tool",
+          "Args": [
+            "mod-edit-tool",
+            "app",
+            "example.org/tool",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 54
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-tool",
+          "ID": "mod-edit-tool-plan",
+          "Args": [
+            "mod-edit-tool",
+            "app",
+            "example.org/tool",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-droptool",
+      "Assertions": [
+        {
+          "Job": "mod-edit-droptool",
+          "ID": "mod-edit-droptool",
+          "Args": [
+            "mod-edit-droptool",
+            "ed",
+            "example.org/tool",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 179
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-droptool",
+          "ID": "mod-edit-droptool-plan",
+          "Args": [
+            "mod-edit-droptool",
+            "ed",
+            "example.org/tool",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-ignore",
+      "Assertions": [
+        {
+          "Job": "mod-edit-ignore",
+          "ID": "mod-edit-ignore",
+          "Args": [
+            "mod-edit-ignore",
+            "app",
+            "./old",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/main.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a0a2f2f2056616c75652072657475726e732073"
+              },
+              "out/main_test.go": {
+                "Exists": true,
+                "Prefix": "7061636b616765206d61696e0a696d706f7274202274657374696e67220a6675"
+              }
+            },
+            "Fields": {
+              "bytes": 45
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-ignore",
+          "ID": "mod-edit-ignore-plan",
+          "Args": [
+            "mod-edit-ignore",
+            "app",
+            "./old",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mod-edit-dropignore",
+      "Assertions": [
+        {
+          "Job": "mod-edit-dropignore",
+          "ID": "mod-edit-dropignore",
+          "Args": [
+            "mod-edit-dropignore",
+            "ed",
+            "./old",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 188
+            }
+          }
+        },
+        {
+          "Job": "mod-edit-dropignore",
+          "ID": "mod-edit-dropignore-plan",
+          "Args": [
+            "mod-edit-dropignore",
+            "ed",
+            "./old",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-go",
+      "Assertions": [
+        {
+          "Job": "work-edit-go",
+          "ID": "work-edit-go",
+          "Args": [
+            "work-edit-go",
+            "ws",
+            "1.27",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32370a0a757365202e2f6170700a"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 18
+            }
+          }
+        },
+        {
+          "Job": "work-edit-go",
+          "ID": "work-edit-go-plan",
+          "Args": [
+            "work-edit-go",
+            "ws",
+            "1.27",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-toolchain",
+      "Assertions": [
+        {
+          "Job": "work-edit-toolchain",
+          "ID": "work-edit-toolchain",
+          "Args": [
+            "work-edit-toolchain",
+            "ws",
+            "go1.27.5",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a746f6f6c636861696e20676f312e32372e350a0a757365"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 38
+            }
+          }
+        },
+        {
+          "Job": "work-edit-toolchain",
+          "ID": "work-edit-toolchain-plan",
+          "Args": [
+            "work-edit-toolchain",
+            "ws",
+            "go1.27.5",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-godebug",
+      "Assertions": [
+        {
+          "Job": "work-edit-godebug",
+          "ID": "work-edit-godebug",
+          "Args": [
+            "work-edit-godebug",
+            "ws",
+            "panicnil=1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a757365202e2f6170700a0a676f64656275672070616e69"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 38
+            }
+          }
+        },
+        {
+          "Job": "work-edit-godebug",
+          "ID": "work-edit-godebug-plan",
+          "Args": [
+            "work-edit-godebug",
+            "ws",
+            "panicnil=1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-dropgodebug",
+      "Assertions": [
+        {
+          "Job": "work-edit-dropgodebug",
+          "ID": "work-edit-dropgodebug",
+          "Args": [
+            "work-edit-dropgodebug",
+            "we",
+            "panicnil",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a7265706c616365206578616d706c652e6f72672f6c6962"
+              }
+            },
+            "Fields": {
+              "bytes": 52
+            }
+          }
+        },
+        {
+          "Job": "work-edit-dropgodebug",
+          "ID": "work-edit-dropgodebug-plan",
+          "Args": [
+            "work-edit-dropgodebug",
+            "we",
+            "panicnil",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-replace",
+      "Assertions": [
+        {
+          "Job": "work-edit-replace",
+          "ID": "work-edit-replace",
+          "Args": [
+            "work-edit-replace",
+            "ws",
+            "example.org/lib=./lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a757365202e2f6170700a0a7265706c616365206578616d"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 52
+            }
+          }
+        },
+        {
+          "Job": "work-edit-replace",
+          "ID": "work-edit-replace-plan",
+          "Args": [
+            "work-edit-replace",
+            "ws",
+            "example.org/lib=./lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-dropreplace",
+      "Assertions": [
+        {
+          "Job": "work-edit-dropreplace",
+          "ID": "work-edit-dropreplace",
+          "Args": [
+            "work-edit-dropreplace",
+            "we",
+            "example.org/lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a676f64656275672070616e69636e696c3d310a0a757365"
+              }
+            },
+            "Fields": {
+              "bytes": 38
+            }
+          }
+        },
+        {
+          "Job": "work-edit-dropreplace",
+          "ID": "work-edit-dropreplace-plan",
+          "Args": [
+            "work-edit-dropreplace",
+            "we",
+            "example.org/lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-use",
+      "Assertions": [
+        {
+          "Job": "work-edit-use",
+          "ID": "work-edit-use",
+          "Args": [
+            "work-edit-use",
+            "ws",
+            "./lib",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/app/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6170700a0a676f20312e32360a"
+              },
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a75736520280a092e2f6170700a092e2f6c69620a290a"
+              },
+              "out/lib/go.mod": {
+                "Exists": true,
+                "Prefix": "6d6f64756c65206578616d706c652e6f72672f6c69620a0a676f20312e32360a"
+              }
+            },
+            "Fields": {
+              "bytes": 30
+            }
+          }
+        },
+        {
+          "Job": "work-edit-use",
+          "ID": "work-edit-use-plan",
+          "Args": [
+            "work-edit-use",
+            "ws",
+            "./lib",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "work-edit-dropuse",
+      "Assertions": [
+        {
+          "Job": "work-edit-dropuse",
+          "ID": "work-edit-dropuse",
+          "Args": [
+            "work-edit-dropuse",
+            "we",
+            "./app",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/go.work": {
+                "Exists": true,
+                "Prefix": "676f20312e32360a0a676f64656275672070616e69636e696c3d310a0a726570"
+              }
+            },
+            "Fields": {
+              "bytes": 61
+            }
+          }
+        },
+        {
+          "Job": "work-edit-dropuse",
+          "ID": "work-edit-dropuse-plan",
+          "Args": [
+            "work-edit-dropuse",
+            "we",
+            "./app",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
