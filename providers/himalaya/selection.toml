@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "790514d530204af9a1bba067a477ef326be7ecb0c461d91ad77c3f2e57c24ee5"
+request = "mailbox, envelope, flag, attachment and account commands, plus message read, add, copy, move, delete, compose, reply and forward, on local mbox and Maildir accounts only. Without --send, message send and the server backends (IMAP, SMTP, Sieve, JMAP, Gmail, Microsoft Graph). Leave out: himalaya message send, and --send; himalaya imap|smtp|sieve|jmap|gmail|msgraph, and every account on these backends; himalaya maildir|mbox|pimdir|m2dir"
+
+[[waves]]
+id = 1
+chosen = "mailbox, envelope, flag, attachment and account commands, plus message read, add, copy, move, delete, compose, reply and forward, on local mbox and Maildir accounts only. Without --send, message send and the server backends (IMAP, SMTP, Sieve, JMAP, Gmail, Microsoft Graph). Leave out: himalaya message send, and --send; himalaya imap|smtp|sieve|jmap|gmail|msgraph, and every account on these backends; himalaya maildir|mbox|pimdir|m2dir"
+selected = ["account-list", "account-check", "mailbox-list", "envelope-list", "envelope-search", "message-read", "message-add", "message-copy", "message-move", "message-delete", "message-compose", "message-reply", "message-forward", "flag-add", "flag-set", "flag-remove", "attachment-list", "attachment-download"]

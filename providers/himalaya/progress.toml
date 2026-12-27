@@ -1,0 +1,270 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "fd1b5e4d078a26cef056f9f983d9e33684446d0d317a572a07e8e6d15784b2de"
+
+[[jobs]]
+id = "account-list"
+source = "account list"
+class = "command"
+wave = 1
+command = "himalaya account list"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "account-check"
+source = "account check"
+class = "command"
+wave = 1
+command = "himalaya account check"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "mailbox-list"
+source = "mailbox list"
+class = "command"
+wave = 1
+command = "himalaya mailbox list"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "envelope-list"
+source = "envelope list"
+class = "command"
+wave = 1
+command = "himalaya envelope list"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "envelope-search"
+source = "envelope search"
+class = "command"
+wave = 1
+command = "himalaya envelope search"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-read"
+source = "message read"
+class = "command"
+wave = 1
+command = "himalaya message read"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-add"
+source = "message add"
+class = "command"
+wave = 1
+command = "himalaya message add"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-copy"
+source = "message copy"
+class = "command"
+wave = 1
+command = "himalaya message copy"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-move"
+source = "message move"
+class = "command"
+wave = 1
+command = "himalaya message move"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-delete"
+source = "message delete"
+class = "command"
+wave = 1
+command = "himalaya message delete"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-compose"
+source = "message compose"
+class = "command"
+wave = 1
+command = "himalaya message compose"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-reply"
+source = "message reply"
+class = "command"
+wave = 1
+command = "himalaya message reply"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "message-forward"
+source = "message forward"
+class = "command"
+wave = 1
+command = "himalaya message forward"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "flag-add"
+source = "flag add"
+class = "command"
+wave = 1
+command = "himalaya flag add"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "flag-set"
+source = "flag set"
+class = "command"
+wave = 1
+command = "himalaya flag set"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "flag-remove"
+source = "flag remove"
+class = "command"
+wave = 1
+command = "himalaya flag remove"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "attachment-list"
+source = "attachment list"
+class = "command"
+wave = 1
+command = "himalaya attachment list"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "attachment-download"
+source = "attachment download"
+class = "command"
+wave = 1
+command = "himalaya attachment download"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "maildir"
+source = "maildir"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "mbox"
+source = "mbox"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pimdir"
+source = "pimdir"
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "message-send"
+source = "message send"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "imap"
+source = "imap"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "smtp"
+source = "smtp"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sieve"
+source = "sieve"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "jmap"
+source = "jmap"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "gmail"
+source = "gmail"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "msgraph"
+source = "msgraph"
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "completion"
+source = "completion"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "manual"
+source = "manual"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "json-schema"
+source = "json-schema"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "himalaya"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "configure"
+source = "configure"
+status = "out-of-scope"
+reason = "interactive"

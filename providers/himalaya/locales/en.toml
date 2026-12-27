@@ -1,0 +1,199 @@
+["himalaya.summary"]
+description = "Himalaya summary text"
+other = "Inspect and edit local mbox and Maildir mail without sending messages"
+
+["himalaya.invalid"]
+description = "Himalaya invalid text"
+other = "Invalid local mailbox, message, or destination"
+
+["himalaya.hint"]
+description = "Himalaya hint text"
+other = "Use an existing mbox or Maildir root, a single mailbox name, and an ID from the matching list"
+
+["himalaya.runtime"]
+description = "Himalaya runtime text"
+other = "Himalaya could not complete the local operation"
+
+["himalaya.retry"]
+description = "Himalaya retry text"
+other = "Inspect the mailbox before repeating a write"
+
+["himalaya.version"]
+description = "Himalaya version text"
+other = "This provider requires Himalaya 2.2.1"
+
+["himalaya.install"]
+description = "Himalaya install text"
+other = "Use a local installation of Himalaya 2.2.1"
+
+["himalaya.result"]
+description = "Himalaya result text"
+other = "Local mail result: {{.Result}}"
+
+["himalaya.plan"]
+description = "Himalaya plan text"
+other = "Would apply {{.Command}} to {{.Root}}"
+
+["himalaya.occupied"]
+description = "Himalaya occupied text"
+other = "The extraction destination already exists"
+
+["himalaya.new"]
+description = "Himalaya new text"
+other = "Choose a new file path"
+
+["himalaya.root"]
+description = "Himalaya root text"
+other = "Local store directory"
+
+["himalaya.backend"]
+description = "Himalaya backend text"
+other = "Store format, mbox or maildir"
+
+["himalaya.mailbox"]
+description = "Himalaya mailbox text"
+other = "Mailbox name"
+
+["himalaya.id"]
+description = "Himalaya id text"
+other = "ID from envelope list"
+
+["himalaya.query"]
+description = "Himalaya query text"
+other = "Envelope search expression"
+
+["himalaya.input"]
+description = "Himalaya input text"
+other = "RFC 5322 message file"
+
+["himalaya.destination"]
+description = "Himalaya destination text"
+other = "Destination mailbox"
+
+["himalaya.recipient"]
+description = "Himalaya recipient text"
+other = "Recipient address"
+
+["himalaya.subject"]
+description = "Himalaya subject text"
+other = "Subject line"
+
+["himalaya.body"]
+description = "Himalaya body text"
+other = "Plain text body"
+
+["himalaya.flag"]
+description = "Himalaya flag text"
+other = "One of seen, answered, flagged or draft"
+
+["himalaya.part"]
+description = "Himalaya part text"
+other = "Part ID from attachment list"
+
+["himalaya.output"]
+description = "Himalaya output text"
+other = "New destination file"
+
+["himalaya.save"]
+description = "Himalaya save text"
+other = "Append the template to this mailbox"
+
+["himalaya.raw"]
+description = "Himalaya raw text"
+other = "Return the original message text"
+
+["himalaya.force"]
+description = "Himalaya force text"
+other = "Authorize local mailbox changes"
+
+["himalaya.account"]
+description = "Himalaya account text"
+other = "Manage local account data"
+
+["himalaya.attachment"]
+description = "Himalaya attachment text"
+other = "Manage local attachment data"
+
+["himalaya.envelope"]
+description = "Himalaya envelope text"
+other = "Manage local envelope data"
+
+["himalaya.message"]
+description = "Himalaya message text"
+other = "Manage local message data"
+
+["himalaya.account-list"]
+description = "Himalaya account-list text"
+other = "List the generated local account"
+
+["himalaya.account-check"]
+description = "Himalaya account-check text"
+other = "Check the local backend"
+
+["himalaya.mailbox-list"]
+description = "Himalaya mailbox-list text"
+other = "List local mailboxes"
+
+["himalaya.envelope-list"]
+description = "Himalaya envelope-list text"
+other = "List recent envelopes"
+
+["himalaya.envelope-search"]
+description = "Himalaya envelope-search text"
+other = "Find matching envelopes"
+
+["himalaya.message-read"]
+description = "Himalaya message-read text"
+other = "Read a parsed or raw message"
+
+["himalaya.message-add"]
+description = "Himalaya message-add text"
+other = "Append a message file"
+
+["himalaya.message-copy"]
+description = "Himalaya message-copy text"
+other = "Copy a message to another mailbox"
+
+["himalaya.message-move"]
+description = "Himalaya message-move text"
+other = "Move a message to another mailbox"
+
+["himalaya.message-delete"]
+description = "Himalaya message-delete text"
+other = "Move a message to Trash or permanently delete it from Trash"
+
+["himalaya.message-compose"]
+description = "Himalaya message-compose text"
+other = "Compose an unsent message"
+
+["himalaya.message-reply"]
+description = "Himalaya message-reply text"
+other = "Prepare an unsent reply"
+
+["himalaya.message-forward"]
+description = "Himalaya message-forward text"
+other = "Prepare an unsent forward"
+
+["himalaya.flag-add"]
+description = "Himalaya flag-add text"
+other = "Add a message flag"
+
+["himalaya.flag-set"]
+description = "Himalaya flag-set text"
+other = "Replace all message flags"
+
+["himalaya.flag-remove"]
+description = "Himalaya flag-remove text"
+other = "Remove a message flag"
+
+["himalaya.attachment-list"]
+description = "Himalaya attachment-list text"
+other = "List message attachments"
+
+["himalaya.attachment-download"]
+description = "Himalaya attachment-download text"
+other = "Extract one attachment to a new file"
+
+["himalaya.pending"]
+description = "Checks deferred until the local operation runs"
+other = "Himalaya must resolve message IDs and check mailbox access"

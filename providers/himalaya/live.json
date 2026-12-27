@@ -1,0 +1,1467 @@
+{
+  "Fixtures": {
+    "boxes/inbox": "RnJvbSBmaXh0dXJlQGV4YW1wbGUuY29tIFNhdCBKYW4gIDEgMDA6MDA6MDAgMjAyMgpGcm9tOiBmaXh0dXJlQGV4YW1wbGUuY29tClRvOiB0ZXN0QGV4YW1wbGUuY29tCkRhdGU6IFNhdCwgMSBKYW4gMjAyMiAwMDowMDowMCArMDAwMApTdWJqZWN0OiBTYW1wbGUKTWVzc2FnZS1JRDogPHNhbXBsZUBleGFtcGxlLmNvbT4KU3RhdHVzOiBSTwpNSU1FLVZlcnNpb246IDEuMApDb250ZW50LVR5cGU6IG11bHRpcGFydC9taXhlZDsgYm91bmRhcnk9ImZpeHR1cmUiCgotLWZpeHR1cmUKQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluCgpIZWxsbwotLWZpeHR1cmUKQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBuYW1lPSJub3RlLnR4dCIKQ29udGVudC1EaXNwb3NpdGlvbjogYXR0YWNobWVudDsgZmlsZW5hbWU9Im5vdGUudHh0IgpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiBiYXNlNjQKClNHVnNiRzhLCi0tZml4dHVyZS0tCgo=",
+    "boxes/Archive": "",
+    "boxes/Trash": "",
+    "letter.eml": "RnJvbTogZml4dHVyZUBleGFtcGxlLmNvbQpUbzogdGVzdEBleGFtcGxlLmNvbQpEYXRlOiBTYXQsIDEgSmFuIDIwMjIgMDA6MDA6MDAgKzAwMDAKU3ViamVjdDogU2FtcGxlCk1lc3NhZ2UtSUQ6IDxzYW1wbGVAZXhhbXBsZS5jb20+ClN0YXR1czogUk8KTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvbWl4ZWQ7IGJvdW5kYXJ5PSJmaXh0dXJlIgoKLS1maXh0dXJlCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbgoKSGVsbG8KLS1maXh0dXJlCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgbmFtZT0ibm90ZS50eHQiCkNvbnRlbnQtRGlzcG9zaXRpb246IGF0dGFjaG1lbnQ7IGZpbGVuYW1lPSJub3RlLnR4dCIKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogYmFzZTY0CgpTR1ZzYkc4SwotLWZpeHR1cmUtLQoK",
+    "store/inbox/cur/sample": "RnJvbTogZml4dHVyZUBleGFtcGxlLmNvbQpUbzogdGVzdEBleGFtcGxlLmNvbQpEYXRlOiBTYXQsIDEgSmFuIDIwMjIgMDA6MDA6MDAgKzAwMDAKU3ViamVjdDogU2FtcGxlCk1lc3NhZ2UtSUQ6IDxzYW1wbGVAZXhhbXBsZS5jb20+ClN0YXR1czogUk8KTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvbWl4ZWQ7IGJvdW5kYXJ5PSJmaXh0dXJlIgoKLS1maXh0dXJlCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbgoKSGVsbG8KLS1maXh0dXJlCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgbmFtZT0ibm90ZS50eHQiCkNvbnRlbnQtRGlzcG9zaXRpb246IGF0dGFjaG1lbnQ7IGZpbGVuYW1lPSJub3RlLnR4dCIKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogYmFzZTY0CgpTR1ZzYkc4SwotLWZpeHR1cmUtLQoK",
+    "store/inbox/new/": "",
+    "store/inbox/tmp/": ""
+  },
+  "Cases": [
+    {
+      "ID": "account-list",
+      "Assertions": [
+        {
+          "Job": "account-list",
+          "ID": "account-list",
+          "Args": [
+            "account",
+            "list",
+            "mbox",
+            "boxes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "account-list",
+          "ID": "reject-server",
+          "Args": [
+            "account",
+            "list",
+            "imap",
+            "boxes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "account-check",
+      "Assertions": [
+        {
+          "Job": "account-check",
+          "ID": "account-check",
+          "Args": [
+            "account",
+            "check",
+            "mbox",
+            "boxes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "mailbox-list",
+      "Assertions": [
+        {
+          "Job": "mailbox-list",
+          "ID": "mailbox-list",
+          "Args": [
+            "mailbox",
+            "list",
+            "mbox",
+            "boxes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "envelope-list",
+      "Assertions": [
+        {
+          "Job": "envelope-list",
+          "ID": "envelope-list",
+          "Args": [
+            "envelope",
+            "list",
+            "mbox",
+            "boxes",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "envelope-list",
+          "ID": "maildir-store",
+          "Args": [
+            "envelope",
+            "list",
+            "maildir",
+            "store",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "envelope-list",
+          "ID": "envelope-list-mailbox",
+          "Args": [
+            "envelope",
+            "list",
+            "mbox",
+            "boxes",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "envelope-search",
+      "Assertions": [
+        {
+          "Job": "envelope-search",
+          "ID": "envelope-search",
+          "Args": [
+            "envelope",
+            "search",
+            "mbox",
+            "boxes",
+            "inbox",
+            "subject Sample",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "envelope-search",
+          "ID": "envelope-search-mailbox",
+          "Args": [
+            "envelope",
+            "search",
+            "mbox",
+            "boxes",
+            "inbox",
+            "subject Sample",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-read",
+      "Assertions": [
+        {
+          "Job": "message-read",
+          "ID": "message-read",
+          "Args": [
+            "message",
+            "read",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "message-read",
+          "ID": "message-read-raw",
+          "Args": [
+            "message",
+            "read",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--raw",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "message-read",
+          "ID": "message-read-mailbox",
+          "Args": [
+            "message",
+            "read",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-add",
+      "Assertions": [
+        {
+          "Job": "message-add",
+          "ID": "message-add",
+          "Args": [
+            "message",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "letter.eml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-add",
+          "ID": "message-add-mailbox",
+          "Args": [
+            "message",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "letter.eml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-add",
+          "ID": "message-add-plan",
+          "Args": [
+            "message",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "letter.eml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-copy",
+      "Assertions": [
+        {
+          "Job": "message-copy",
+          "ID": "message-copy",
+          "Args": [
+            "message",
+            "copy",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-copy",
+          "ID": "message-copy-from",
+          "Args": [
+            "message",
+            "copy",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-copy",
+          "ID": "message-copy-to",
+          "Args": [
+            "message",
+            "copy",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-copy",
+          "ID": "message-copy-plan",
+          "Args": [
+            "message",
+            "copy",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-move",
+      "Assertions": [
+        {
+          "Job": "message-move",
+          "ID": "message-move",
+          "Args": [
+            "message",
+            "move",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              },
+              "boxes/inbox": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-move",
+          "ID": "message-move-from",
+          "Args": [
+            "message",
+            "move",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              },
+              "boxes/inbox": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-move",
+          "ID": "message-move-to",
+          "Args": [
+            "message",
+            "move",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              },
+              "boxes/inbox": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-move",
+          "ID": "message-move-plan",
+          "Args": [
+            "message",
+            "move",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "Archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-delete",
+      "Assertions": [
+        {
+          "Job": "message-delete",
+          "ID": "message-delete",
+          "Args": [
+            "message",
+            "delete",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Trash": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              },
+              "boxes/inbox": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-delete",
+          "ID": "message-delete-mailbox",
+          "Args": [
+            "message",
+            "delete",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Trash": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              },
+              "boxes/inbox": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-delete",
+          "ID": "message-delete-plan",
+          "Args": [
+            "message",
+            "delete",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Trash": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-compose",
+      "Assertions": [
+        {
+          "Job": "message-compose",
+          "ID": "message-compose",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-compose",
+          "ID": "message-compose-save",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--save",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-compose",
+          "ID": "message-to",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-compose",
+          "ID": "message-subject",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-compose",
+          "ID": "message-body",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-compose",
+          "ID": "message-compose-plan",
+          "Args": [
+            "message",
+            "compose",
+            "mbox",
+            "boxes",
+            "a@example.com",
+            "Sample",
+            "Hello",
+            "--save",
+            "Archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-reply",
+      "Assertions": [
+        {
+          "Job": "message-reply",
+          "ID": "message-reply",
+          "Args": [
+            "message",
+            "reply",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-reply",
+          "ID": "message-reply-save",
+          "Args": [
+            "message",
+            "reply",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--save",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-reply",
+          "ID": "message-reply-mailbox",
+          "Args": [
+            "message",
+            "reply",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-reply",
+          "ID": "message-reply-plan",
+          "Args": [
+            "message",
+            "reply",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--save",
+            "Archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "message-forward",
+      "Assertions": [
+        {
+          "Job": "message-forward",
+          "ID": "message-forward",
+          "Args": [
+            "message",
+            "forward",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-forward",
+          "ID": "message-forward-save",
+          "Args": [
+            "message",
+            "forward",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--save",
+            "Archive",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-forward",
+          "ID": "message-forward-mailbox",
+          "Args": [
+            "message",
+            "forward",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "message-forward",
+          "ID": "message-forward-plan",
+          "Args": [
+            "message",
+            "forward",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--save",
+            "Archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/Archive": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "flag-add",
+      "Assertions": [
+        {
+          "Job": "flag-add",
+          "ID": "flag-add",
+          "Args": [
+            "flag",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "answered",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-add",
+          "ID": "flag-add-value",
+          "Args": [
+            "flag",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "answered",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-add",
+          "ID": "flag-add-mailbox",
+          "Args": [
+            "flag",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "answered",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-add",
+          "ID": "flag-add-plan",
+          "Args": [
+            "flag",
+            "add",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "answered",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "flag-set",
+      "Assertions": [
+        {
+          "Job": "flag-set",
+          "ID": "flag-set",
+          "Args": [
+            "flag",
+            "set",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "flagged",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-set",
+          "ID": "flag-set-value",
+          "Args": [
+            "flag",
+            "set",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "flagged",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-set",
+          "ID": "flag-set-mailbox",
+          "Args": [
+            "flag",
+            "set",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "flagged",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-set",
+          "ID": "flag-set-plan",
+          "Args": [
+            "flag",
+            "set",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "flagged",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "flag-remove",
+      "Assertions": [
+        {
+          "Job": "flag-remove",
+          "ID": "flag-remove",
+          "Args": [
+            "flag",
+            "remove",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "seen",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-remove",
+          "ID": "flag-remove-value",
+          "Args": [
+            "flag",
+            "remove",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "seen",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-remove",
+          "ID": "flag-remove-mailbox",
+          "Args": [
+            "flag",
+            "remove",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "seen",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Prefix": "46726f6d20"
+              }
+            }
+          }
+        },
+        {
+          "Job": "flag-remove",
+          "ID": "flag-remove-plan",
+          "Args": [
+            "flag",
+            "remove",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "seen",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "boxes/inbox": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "attachment-list",
+      "Assertions": [
+        {
+          "Job": "attachment-list",
+          "ID": "attachment-list",
+          "Args": [
+            "attachment",
+            "list",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "attachment-list",
+          "ID": "attachment-list-mailbox",
+          "Args": [
+            "attachment",
+            "list",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "attachment-download",
+      "Assertions": [
+        {
+          "Job": "attachment-download",
+          "ID": "attachment-download",
+          "Args": [
+            "attachment",
+            "download",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "3",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "48656c6c6f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "attachment-download",
+          "ID": "attachment-download-mailbox",
+          "Args": [
+            "attachment",
+            "download",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "3",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "48656c6c6f0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "attachment-download",
+          "ID": "attachment-download-plan",
+          "Args": [
+            "attachment",
+            "download",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "3",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
