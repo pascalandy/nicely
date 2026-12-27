@@ -10,6 +10,7 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `img2pdf` | external | `img2pdf` | none | none | Put images on the pages of a PDF or PDF/A-1b document without quality loss | Distilled; verified with `just distill verify` |
+| `mupdftools` | external | `mutool` | none | none | Render, convert, search, repair, protect, sign, and inspect PDFs and other documents with MuPDF | Distilled; verified with `just distill verify` |
 | `ocrmypdf` | external | `ocrmypdf`, `tesseract`, `gs`, `unpaper`, `pngquant` | none | none | Recognize text, remove OCR layers, produce PDF/A, optimize and label PDFs | Distilled; verified with `just distill verify` |
 | `pdfcpu` | external | `pdfcpu` | none | none | Inspect, edit, assemble, stamp, fill, and protect local PDF files with pdfcpu | Distilled; verified with `just distill verify` |
 | `pdfgrep` | external | `pdfgrep` | none | none | Find the pages of PDF files that hold a text or a pattern, and count or list the matches | Distilled; verified with `just distill verify` |
