@@ -37,7 +37,9 @@ func TestCheckOffline(t *testing.T) {
 	parent := filepath.Join(repo, "providers")
 	path := filepath.Join(parent, "example")
 	graph := "[tool.Example]\nkind='cli'\nstatus='distilled'\nprovider='example'\n"
-	guide := "---\nname: use-nicely\ndescription: Inspect files with Example\n---\n"
+	guide := "---\nname: use-nicely\ndescription: Use when asked for Nicely tasks.\n---\n[Files](references/files.md)\n"
+	const page = "skills/use-nicely/references/files.md"
+	const tasks = "| Provider | Tasks |\n|---|---|\n| `example` | Inspect local files. |\n"
 	register := func(file, data string) {
 		t.Helper()
 		target := filepath.Join(repo, file)
@@ -50,6 +52,7 @@ func TestCheckOffline(t *testing.T) {
 	}
 	register(finish.GraphFile, graph)
 	register(finish.GuideFile, guide)
+	register(page, tasks)
 	if err := os.MkdirAll(path, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -160,7 +163,8 @@ flags=[]
 	for _, tc := range []struct{ file, data string }{
 		{finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1)},
 		{finish.GraphFile, strings.Replace(graph, "provider='example'", "provider='other'", 1)},
-		{finish.GuideFile, strings.Replace(guide, "Example", "a tool", 1)},
+		{page, strings.Replace(tasks, "Inspect local files.", "", 1)},
+		{finish.GuideFile, strings.Replace(guide, "use-nicely", "other", 1)},
 	} {
 		register(tc.file, tc.data)
 		if got := inspect(); len(got.Diagnostics) != 1 || got.Diagnostics[0].File != tc.file || got.Expected != 1 {
@@ -171,6 +175,7 @@ flags=[]
 		}
 		register(finish.GraphFile, graph)
 		register(finish.GuideFile, guide)
+		register(page, tasks)
 	}
 	write("progress.toml", legacy)
 	if got := inspect(); len(got.Diagnostics) == 0 {

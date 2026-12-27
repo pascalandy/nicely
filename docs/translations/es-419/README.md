@@ -30,7 +30,7 @@ Agregue esta línea a las instrucciones de su agente, como `AGENTS.md` o `CLAUDE
 When asked to use nicely, run ncly skill view nicely
 ```
 
-Si su agente carga skills, copie [el skill use-nicely](../../../skills/use-nicely/SKILL.md) (en inglés) en su carpeta de skills.
+Si su agente carga skills, copie toda [la carpeta use-nicely](../../../skills/use-nicely/), incluida `references/`, en su carpeta de skills.
 Después, su agente llama a `ncly` por su cuenta cuando usted le pide una tarea que un proveedor sabe hacer.
 
 ## Usar

@@ -10,7 +10,14 @@ import (
 
 func TestRegistration(t *testing.T) {
 	repo := t.TempDir()
-	files := map[string]string{"docs/tool-graph/graph.toml": "[tool.qpdf]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'", "skills/use-nicely/SKILL.md": "---\nname: use-nicely\ndescription: Inspect PDFs with qpdf\n---\n", "providers/qpdf/client/main.go": "package client\nimport \"os/exec\"\n", "providers/qpdf/app.go": "package qpdf\nimport \"github.com/pascalandy/nicely/providers/qpdf/client\"\n"}
+	const page = "skills/use-nicely/references/pdf.md"
+	files := map[string]string{
+		GraphFile:                       "[tool.qpdf]\nkind='cli'\nstatus='distilled'\nprovider='qpdf'",
+		GuideFile:                       testGuide,
+		page:                            testPage,
+		"providers/qpdf/client/main.go": "package client\nimport \"os/exec\"\n",
+		"providers/qpdf/app.go":         "package qpdf\nimport \"github.com/pascalandy/nicely/providers/qpdf/client\"\n",
+	}
 	write := func(name, value string) {
 		path := filepath.Join(repo, name)
 		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
@@ -36,7 +43,7 @@ func TestRegistration(t *testing.T) {
 	for _, change := range []struct{ path, from, to string }{
 		{"docs/tool-graph/graph.toml", "kind='cli'", "kind='library'"},
 		{"docs/tool-graph/graph.toml", "kind='cli'", "kind='cli'\nexecutable='other'"},
-		{"skills/use-nicely/SKILL.md", "Inspect PDFs with qpdf", "qpdf"},
+		{page, "Inspect PDF files.", "qpdf"},
 	} {
 		original := files[change.path]
 		write(change.path, strings.ReplaceAll(original, change.from, change.to))
@@ -58,16 +65,6 @@ func TestRegistration(t *testing.T) {
 	}
 	if _, err := Registered(repo, "qpdf", "other"); err != nil {
 		t.Error(err)
-	}
-	// The description names the tool, by its public name or by its name in the graph, with job wording.
-	for description, want := range map[string]bool{
-		"Inspect PDFs with qpdf": true, "Inspect PDFs with QPDF-Tool": true,
-		"Inspect PDFs with a tool": false, "qpdf": false,
-	} {
-		write("skills/use-nicely/SKILL.md", "---\nname: use-nicely\ndescription: "+description+"\n---\n")
-		if file, err := Registered(repo, "qpdf", ""); (err == nil) != want || !want && file != GuideFile {
-			t.Errorf("description %q: %v in %q", description, err, file)
-		}
 	}
 	for k, v := range files {
 		write(k, v)

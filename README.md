@@ -27,7 +27,7 @@ Add this line to your agent instructions, such as `AGENTS.md` or `CLAUDE.md`:
 When asked to use nicely, run ncly skill view nicely
 ```
 
-If your agent loads skills, copy [the use-nicely skill](skills/use-nicely/SKILL.md) into its skills folder.
+If your agent loads skills, copy the entire [use-nicely folder](skills/use-nicely/), including `references/`, into its skills folder.
 Your agent then calls `ncly` on its own when you ask for a provider task.
 
 ## Use it

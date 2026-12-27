@@ -51,7 +51,7 @@ Follow every check in [client and errors](review/client-errors.md).
 - **Each command is a bounded operation.** Read each handler. Expect no relay of arbitrary arguments to the tool
 - **Text lives in the catalog.** Run `rg -n 'fmt\.Errorf\("[A-Z]|errors\.New\("[A-Z]|[Mm]essage:|[Hh]int:' $P`. Expect each message and hint in `$P/locales/en.toml`
 - **The skill teaches when.** Run `ncly skill view <tool>`. Expect exit 0, only the commands of the manifest, and no list of the flags that describe gives
-- **The jobs reach the use-nicely skill.** Read the description of `skills/use-nicely/SKILL.md`. Manually confirm the public tool name and selected jobs
+- **The jobs reach the use-nicely skill.** Follow the theme link from `skills/use-nicely/SKILL.md`. Confirm that one row names the provider and covers the selected jobs. For an existing theme, check that the registration leaves `SKILL.md` unchanged
 
 ## 5. Prerequisites
 

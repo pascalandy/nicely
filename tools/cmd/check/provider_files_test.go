@@ -41,6 +41,7 @@ func TestProviderFilesStayAffected(t *testing.T) {
 		"providers/leaf/testdata/case.txt":         leaf,
 		"providers/leaf/client/testdata/case.exit": client,
 		"docs/tool-graph/graph.toml":               tools,
+		"skills/use-nicely/references/pdf.md":      tools,
 		"skills/use-nicely/SKILL.md":               tools,
 	}
 	for name, want := range owned {

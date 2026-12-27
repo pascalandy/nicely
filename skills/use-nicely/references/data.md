@@ -1,0 +1,13 @@
+# Data, spreadsheets, databases, and calculations
+
+| Provider | Tasks |
+|---|---|
+| `duckdb` | Run SQL on CSV, JSON, or Parquet files. Convert data files or query and change DuckDB databases. |
+| `jq` | Query, transform, build, and check local JSON files with jq filters. |
+| `miller` | Convert CSV, TSV, JSON, YAML, and other record files. Filter, sort, join, reshape, deduplicate, split, or summarize records. Compute statistics. |
+| `numbat` | Evaluate scientific expressions, convert units, run Numbat scripts, and inspect default settings. |
+| `qalculate` | Calculate dates, convert units and currencies, solve equations, or find constants. |
+| `qsv` | Clean, filter, sort, join, compare, split, summarize, pivot, validate, chart, or convert CSV files. Run SQL on CSV files. Read or write Excel, ODS, SPSS, and Stata files. |
+| `sqlite` | Query, change, import, export, back up, restore, or repair a SQLite database. |
+| `xlsx2csv` | Convert Excel worksheets to CSV or TSV. Choose delimiters and quotation marks. Select a sheet by number or name. Filter sheets by name or visibility. Include hidden rows or hyperlinks. Format dates, times, and numbers. Expand merged cells. |
+| `yq` | Query, edit, convert, or merge YAML, TOML, XML, CSV, INI, HCL, and front matter. |

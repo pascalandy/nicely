@@ -1,0 +1,10 @@
+# Documents, scans, spelling, books, and journals
+
+| Provider | Tasks |
+|---|---|
+| `hunspell` | Check or correct spelling. Find word stems or use a personal dictionary. |
+| `jrnl` | Write, search, count, export, and import the entries of plain-text jrnl journals. |
+| `kepubify` | Convert EPUB to Kobo EPUB (KEPUB). Change punctuation, add CSS, set hyphenation, or replace text. |
+| `markitdown` | Convert local Word, PowerPoint, Excel, PDF, HTML, EPUB, Outlook, CSV, JSON, XML, or ZIP files to Markdown. |
+| `scanimage` | Scan pages from a scanner of this machine into image files, and list scanners and their options. |
+| `tesseract` | Read text from an image with optical character recognition (OCR). Create hOCR or a searchable PDF. |

@@ -19,7 +19,6 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
-	"go.yaml.in/yaml/v3"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/live"
 	"github.com/pascalandy/nicely/tools/cmd/distill/records"
@@ -163,28 +162,23 @@ func Registered(repo, tool, executable string) (file string, err error) {
 	if own, ok := entries[tool]; ok {
 		entries = map[string]entry{tool: own}
 	}
-	names := []string{tool}
-	for name, entry := range entries {
+	found := false
+	for _, entry := range entries {
 		same := executable == "" || entry.Executable == "" || entry.Executable == executable
 		if entry.Kind == "cli" && entry.Provider == tool && entry.Status == "distilled" && same {
-			names = append(names, name)
+			found = true
+			break
 		}
 	}
-	if err != nil || len(names) == 1 {
+	if err != nil || !found {
 		return GraphFile, fmt.Errorf("restore the distilled %s provider in the tool graph", tool)
 	}
-	data, err := os.ReadFile(filepath.Join(repo, GuideFile))
-	header, ok := strings.CutPrefix(string(data), "---\n")
-	header, _, end := strings.Cut(header, "\n---\n")
-	var skill struct{ Name, Description string }
-	if err != nil || !ok || !end || yaml.Unmarshal([]byte(header), &skill) != nil || skill.Name != "use-nicely" {
-		return GuideFile, fmt.Errorf("restore use-nicely skill metadata")
+	providers, file, err := readCatalog(repo)
+	if err != nil {
+		return file, err
 	}
-	named := slices.ContainsFunc(names, func(name string) bool {
-		return regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(name) + `\b`).MatchString(skill.Description)
-	})
-	if !named || len(strings.Fields(skill.Description)) < 3 {
-		return GuideFile, fmt.Errorf("add the %s jobs to the use-nicely description", tool)
+	if providers[tool] == "" {
+		return GuideFile, fmt.Errorf("add %s and its tasks to a linked use-nicely domain page", tool)
 	}
 	return "", nil
 }
