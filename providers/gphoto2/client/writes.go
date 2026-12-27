@@ -43,10 +43,15 @@ func matches(src string) func(io.Reader) error {
 	}
 }
 
+func downloadable(path string) bool {
+	info, err := os.Lstat(path)
+	return err == nil && info.Mode().IsRegular() && info.Size() > 0
+}
+
 func (s *session) download(r Request, number, src string) error {
 	out := platform.FileOutput{Path: r.Args[2], Replace: r.Force}
 	s.result.Target = out.Path
-	if out.Path == "-" || platform.CheckDistinctPaths(src, out.Path) != nil {
+	if !downloadable(src) || out.Path == "-" || platform.CheckDistinctPaths(src, out.Path) != nil {
 		return ErrInvalid
 	}
 	if err := out.Check(); err != nil {
@@ -77,7 +82,7 @@ func (s *session) importFiles(r Request, names []string) error {
 		if _, err := os.Lstat(out.Path); err == nil {
 			continue
 		}
-		if out.Check() != nil {
+		if !downloadable(filepath.Join(s.root, name)) || out.Check() != nil {
 			return ErrInvalid
 		}
 		pending = append(pending, i)

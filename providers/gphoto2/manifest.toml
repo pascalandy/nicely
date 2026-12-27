@@ -6,6 +6,10 @@ domain = "gphoto2"
 version = "2.5.32"
 install = { brew = ["brew", "install", "gphoto2"], pacman = ["sudo", "pacman", "-S", "gphoto2"] }
 
+[[errors]]
+code = "GPHOTO2_OCCUPIED"
+exit = 2
+
 [[commands]]
 path = "gphoto2"
 summary = "gphoto2.summary"

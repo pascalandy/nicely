@@ -5,7 +5,9 @@
     "new.jpg": "ZGVm",
     "album/": "",
     "taken.jpg": "eHl6",
-    "existing/a.jpg": "eHl6"
+    "existing/a.jpg": "eHl6",
+    "emptycam/zero.jpg": "",
+    "a.jpg": "bmV3"
   },
   "Cases": [
     {
@@ -469,6 +471,67 @@
                 "Same": true
               }
             }
+          }
+        },
+        {
+          "Job": "get-file",
+          "ID": "empty-download",
+          "Args": [
+            "file",
+            "download",
+            "emptycam",
+            "1",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "get-all-files",
+          "ID": "empty-import",
+          "Args": [
+            "file",
+            "import",
+            "emptycam",
+            "album",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "mkdir",
+          "ID": "occupied-directory",
+          "Args": [
+            "folder",
+            "create",
+            "cam",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPHOTO2_OCCUPIED"
+          }
+        },
+        {
+          "Job": "upload-file",
+          "ID": "occupied-file",
+          "Args": [
+            "file",
+            "upload",
+            "cam",
+            "a.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GPHOTO2_OCCUPIED"
           }
         }
       ]

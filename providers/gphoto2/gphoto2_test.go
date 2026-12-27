@@ -93,6 +93,8 @@ func TestCancellation(t *testing.T) {
 }
 
 func TestDownloadPublication(t *testing.T) {
+	old := syscall.Umask(0o077)
+	defer syscall.Umask(old)
 	t.Chdir(t.TempDir())
 	if err := os.Mkdir("cam", 0o700); err != nil {
 		t.Fatal(err)
@@ -123,5 +125,65 @@ func TestDownloadPublication(t *testing.T) {
 	if data, e := os.ReadFile("-out.jpg"); e != nil || string(data) != "abc" {
 		t.Fatal(data, e)
 	}
+	if info, err := os.Stat("-out.jpg"); err != nil || info.Mode().Perm()&0o077 != 0 {
+		t.Fatal(info, err)
+	}
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.ConfirmationRequired, Exit: contract.ExitUsage}, "cam", "-out.jpg")
+	c.Args[2] = "late.jpg"
+	fake(t, list+"printf other > late.jpg; printf abc")
+	if out := Provider.Handlers[c.Path](t.Context(), c); len(out.Errors) == 0 {
+		t.Fatal("accepted a competing writer")
+	}
+	if got, err := os.ReadFile("late.jpg"); err != nil || string(got) != "other" {
+		t.Fatal(string(got), err)
+	}
+}
+
+func TestCameraPreconditions(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	for _, folder := range []string{"cam", "cam/full", "album"} {
+		if err := os.Mkdir(folder, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, file := range []string{"cam/a.jpg", "a.jpg", "cam/full/note"} {
+		if err := os.WriteFile(file, []byte("original"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile("cam/zero.jpg", nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, "echo //a.jpg; echo //zero.jpg")
+	invalid := contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}
+	for _, c := range []provider.Call{
+		call(t, "file download", "cam", "2", "out.jpg"),
+		call(t, "file import", "cam", "album"),
+		call(t, "folder delete", "cam", "full"),
+	} {
+		providertest.Refuses(t, Provider, c, invalid, dir)
+	}
+	if err := os.Symlink("a.jpg", "cam/link.jpg"); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, "echo //link.jpg")
+	providertest.Refuses(t, Provider, call(t, "file download", "cam", "1", "out.jpg"), invalid, dir)
+}
+
+func TestOccupiedCameraEntry(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	if err := os.MkdirAll("cam/full", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range []string{"a.jpg", "cam/a.jpg"} {
+		if err := os.WriteFile(file, []byte(file), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	fake(t, "exit 1")
+	for _, c := range []provider.Call{call(t, "file upload", "cam", "a.jpg"), call(t, "folder create", "cam", "full")} {
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "GPHOTO2_OCCUPIED", Exit: 2}, dir)
+	}
 }

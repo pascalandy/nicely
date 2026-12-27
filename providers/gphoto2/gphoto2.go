@@ -60,7 +60,7 @@ func handle(op string) provider.Handler {
 		case errors.Is(err, client.ErrInvalid):
 			return provider.Fail(c, contract.UsageInvalid, "gphoto2.invalid", "gphoto2.hint", nil)
 		case errors.Is(err, client.ErrOccupied):
-			return provider.Fail(c, contract.UsageInvalid, "gphoto2.occupied", "gphoto2.choose", nil)
+			return provider.Fail(c, "GPHOTO2_OCCUPIED", "gphoto2.occupied", "gphoto2.choose", nil)
 		case errors.Is(err, client.ErrConfirm):
 			return provider.Fail(c, contract.ConfirmationRequired, "gphoto2.delete", "gphoto2.force", fields{"Path": provider.Display(res.Target)})
 		case err != nil:

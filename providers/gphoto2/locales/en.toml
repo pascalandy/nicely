@@ -12,7 +12,7 @@ other = "The camera path, file number or destination is invalid."
 
 ["gphoto2.hint"]
 description = "Camera hint"
-other = "Use an existing directory, a listed positive file number and a valid destination."
+other = "Use an existing directory, a listed positive file number and a valid destination. Download only nonempty files."
 
 ["gphoto2.runtime"]
 description = "Camera runtime"
