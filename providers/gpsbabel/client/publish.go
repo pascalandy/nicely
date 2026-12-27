@@ -54,7 +54,7 @@ func (t *target) changed(path string) bool {
 	if errors.Is(err, fs.ErrNotExist) {
 		return false
 	}
-	return err != nil || was == nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime())
+	return err != nil || was == nil || !platform.Unchanged(was, now)
 }
 
 // check looks at every output before the first publication. It gives the number of files to replace.

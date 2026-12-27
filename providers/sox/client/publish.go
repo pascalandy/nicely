@@ -85,7 +85,7 @@ func (f *File) unchanged() bool {
 }
 
 func same(a, b fs.FileInfo) bool {
-	return a != nil && os.SameFile(a, b) && a.Mode() == b.Mode() && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
+	return a != nil && platform.Unchanged(a, b)
 }
 
 // parts lists the files that stand at the names of a split.

@@ -73,7 +73,7 @@ func writable(path string) bool {
 }
 
 func same(a, b fs.FileInfo) bool {
-	return a != nil && os.SameFile(a, b) && a.Mode() == b.Mode() && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
+	return a != nil && platform.Unchanged(a, b)
 }
 
 // unchanged reports whether a path still holds the file that the client saw before the work.

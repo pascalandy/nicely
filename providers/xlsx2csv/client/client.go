@@ -136,7 +136,7 @@ func Convert(ctx context.Context, c provider.Call, manifest []byte, confirm func
 			return runtimeError
 		}
 		now, err := os.Lstat(out)
-		if old == nil && !errors.Is(err, fs.ErrNotExist) || old != nil && (err != nil || !os.SameFile(old, now) || now.Mode() != old.Mode() || now.Size() != old.Size() || !now.ModTime().Equal(old.ModTime())) {
+		if old == nil && !errors.Is(err, fs.ErrNotExist) || old != nil && (err != nil || !platform.Unchanged(old, now)) {
 			return conflict
 		}
 		if o.on("dry-run") {

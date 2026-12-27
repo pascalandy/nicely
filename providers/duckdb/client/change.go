@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -64,7 +65,7 @@ func (c Client) rehearse(ctx context.Context, call provider.Call, db string, wor
 			return err
 		}
 		after, err := os.Stat(db)
-		if err != nil || !after.ModTime().Equal(before.ModTime()) || after.Size() != before.Size() {
+		if err != nil || !platform.Unchanged(before, after) {
 			return fail(CodeDatabaseLocked, "database_locked", db)
 		}
 		return work(copied)

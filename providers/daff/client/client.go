@@ -147,7 +147,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, force boo
 		if old == nil && errors.Is(e, os.ErrNotExist) {
 			return nil
 		}
-		if old == nil || e != nil || !os.SameFile(old, now) || old.Size() != now.Size() || old.Mode() != now.Mode() || !old.ModTime().Equal(now.ModTime()) {
+		if old == nil || e != nil || !platform.Unchanged(old, now) {
 			return conflict
 		}
 		return nil

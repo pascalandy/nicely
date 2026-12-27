@@ -132,7 +132,7 @@ func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, *con
 	var problem *contract.Outcome
 	produce := func(path string) error {
 		current, err := os.Lstat(j.path)
-		if j.Exists && (err != nil || !os.SameFile(j.old, current) || j.old.Size() != current.Size() || j.old.ModTime() != current.ModTime() || j.old.Mode() != current.Mode()) || !j.Exists && !errors.Is(err, fs.ErrNotExist) {
+		if j.Exists && (err != nil || !platform.Unchanged(j.old, current)) || !j.Exists && !errors.Is(err, fs.ErrNotExist) {
 			return platform.ErrOutputChanged
 		}
 		// Let FileOutput observe the destination throughout rendering and verification.

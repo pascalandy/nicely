@@ -178,7 +178,7 @@ func unchanged(path string, was os.FileInfo) error {
 		return nil
 	}
 	now, err := os.Lstat(path)
-	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+	if err != nil || !platform.Unchanged(was, now) {
 		return platform.ErrOutputChanged
 	}
 	return nil

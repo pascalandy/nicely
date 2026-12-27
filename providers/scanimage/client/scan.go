@@ -120,7 +120,7 @@ func (r Request) unchanged(path string, before os.FileInfo) error {
 		}
 		return nil
 	}
-	if err != nil || !os.SameFile(now, before) || now.Size() != before.Size() || !now.ModTime().Equal(before.ModTime()) || now.Mode() != before.Mode() {
+	if err != nil || !platform.Unchanged(now, before) {
 		return platform.ErrOutputChanged
 	}
 	return nil

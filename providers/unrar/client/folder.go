@@ -182,7 +182,7 @@ func (p *publication) run() (string, error) {
 	}
 	for name, was := range p.got.was {
 		now, err := p.root.Lstat(name)
-		if err != nil || !same(was, now) {
+		if err != nil || !platform.Unchanged(was, now) {
 			return name, platform.ErrOutputChanged
 		}
 		if err := p.mode(name, was); err != nil {
@@ -242,8 +242,4 @@ func (p *publication) create(name string) error {
 		p.made = append(p.made, name)
 	}
 	return err
-}
-
-func same(a, b fs.FileInfo) bool {
-	return os.SameFile(a, b) && a.Size() == b.Size() && a.Mode() == b.Mode() && a.ModTime().Equal(b.ModTime())
 }

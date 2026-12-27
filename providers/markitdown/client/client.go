@@ -130,7 +130,7 @@ func unchanged(path string, was os.FileInfo, force bool) error {
 		}
 		return nil
 	}
-	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+	if err != nil || !platform.Unchanged(was, now) {
 		return platform.ErrOutputChanged
 	}
 	return nil

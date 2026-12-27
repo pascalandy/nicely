@@ -202,7 +202,7 @@ func (t target) unchanged() error {
 		}
 		return nil
 	}
-	if err != nil || !os.SameFile(t.was, now) || t.was.Mode() != now.Mode() || t.was.Size() != now.Size() || !t.was.ModTime().Equal(now.ModTime()) {
+	if err != nil || !platform.Unchanged(t.was, now) {
 		return platform.ErrOutputChanged
 	}
 	return nil

@@ -57,8 +57,7 @@ func (d destination) unchanged() bool {
 		return true
 	}
 	now, err := os.Lstat(d.path)
-	return err == nil && os.SameFile(d.was, now) && d.was.Mode() == now.Mode() &&
-		d.was.Size() == now.Size() && d.was.ModTime().Equal(now.ModTime())
+	return err == nil && platform.Unchanged(d.was, now)
 }
 
 // publish writes checked bytes to the path. The published copy must equal them.

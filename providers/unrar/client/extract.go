@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // The values of --existing.
@@ -207,7 +208,7 @@ func (got *content) occupied(req ExtractRequest, protected []string) error {
 			return fail(contract.ConfirmationRequired, target)
 		}
 		// A file that another program wrote during the work is not the one that the caller allows to replace.
-		if old, planned := got.before[name]; planned && (old == nil || !same(old, info)) {
+		if old, planned := got.before[name]; planned && (old == nil || !platform.Unchanged(old, info)) {
 			return fail(CodeOutputConflict, target)
 		}
 		got.was[name] = info

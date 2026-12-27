@@ -89,7 +89,7 @@ func (d destination) unchanged() bool {
 		return true
 	}
 	now := look(d.Path)
-	return now != nil && os.SameFile(d.was, now) && d.was.Mode() == now.Mode() && d.was.Size() == now.Size() && d.was.ModTime().Equal(now.ModTime())
+	return now != nil && platform.Unchanged(d.was, now)
 }
 
 // check refuses an output before the work. A file that another program makes later is not the one that --force allows.

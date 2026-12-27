@@ -23,6 +23,7 @@ type Changes struct {
 
 func same(path string, info os.FileInfo) bool {
 	now, err := os.Lstat(path)
+	// fileidentity: Creating a hard link changes the source change time. We verify the content digest separately.
 	return err == nil && now.Mode().IsRegular() && os.SameFile(now, info) && now.Mode() == info.Mode() && now.Size() == info.Size() && now.ModTime().Equal(info.ModTime())
 }
 

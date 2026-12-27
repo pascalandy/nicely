@@ -45,7 +45,7 @@ func same(old os.FileInfo, path string) bool {
 	if old == nil {
 		return errors.Is(e, fs.ErrNotExist)
 	}
-	return e == nil && os.SameFile(old, now) && old.Mode() == now.Mode() && old.ModTime().Equal(now.ModTime()) && old.Size() == now.Size()
+	return e == nil && platform.Unchanged(old, now)
 }
 
 // Intake records successful skips. Unknown exits and unverifiable success map to RUNTIME.

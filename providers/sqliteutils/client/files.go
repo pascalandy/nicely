@@ -47,7 +47,7 @@ func stable(path string, was fs.FileInfo) error {
 	if was == nil && err == nil {
 		return occupied
 	}
-	if was == nil || err != nil || !os.SameFile(was, now) || was.Size() != now.Size() || was.Mode() != now.Mode() || !was.ModTime().Equal(now.ModTime()) {
+	if was == nil || err != nil || !platform.Unchanged(was, now) {
 		return conflict
 	}
 	return quiet(path, true)

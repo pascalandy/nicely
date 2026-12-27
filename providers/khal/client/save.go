@@ -57,7 +57,7 @@ func (d destination) unchanged() bool {
 	if d.old.info == nil {
 		return errors.Is(err, fs.ErrNotExist)
 	}
-	if err != nil || !info.Mode().IsRegular() || !os.SameFile(info, d.old.info) || info.Mode() != d.old.info.Mode() || !info.ModTime().Equal(d.old.info.ModTime()) {
+	if err != nil || !info.Mode().IsRegular() || !platform.Unchanged(info, d.old.info) {
 		return false
 	}
 	data, err := readCalendar(d.out.Path)

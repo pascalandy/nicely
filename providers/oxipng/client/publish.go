@@ -17,7 +17,7 @@ func (f *File) unchanged() bool {
 		return true
 	}
 	now, err := os.Lstat(f.Output)
-	return err == nil && os.SameFile(f.was, now) && f.was.Mode() == now.Mode() && f.was.Size() == now.Size() && f.was.ModTime().Equal(now.ModTime())
+	return err == nil && platform.Unchanged(f.was, now)
 }
 
 // publish copies the checked result to its path. The copy must equal the checked bytes.

@@ -67,7 +67,7 @@ func changed(old os.FileInfo, dest string) bool {
 		return false
 	}
 	now, err := os.Lstat(dest)
-	return err != nil || !os.SameFile(old, now) || !old.ModTime().Equal(now.ModTime()) || old.Size() != now.Size()
+	return err != nil || !platform.Unchanged(old, now)
 }
 
 // produce runs qsv and returns the private file that holds the result.

@@ -74,7 +74,7 @@ func (t Target) publish(path string, produce func(string) error, verify func(io.
 		now, err := os.Lstat(path)
 		same := err != nil && before == nil
 		if err == nil && before != nil {
-			same = os.SameFile(now, before) && now.Size() == before.Size() && now.ModTime().Equal(before.ModTime()) && now.Mode() == before.Mode()
+			same = platform.Unchanged(now, before)
 		}
 		if !same {
 			return platform.ErrOutputChanged

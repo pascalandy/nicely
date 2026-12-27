@@ -214,6 +214,7 @@ func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []s
 		return WriteResult{}, err
 	}
 	afterInfo, afterErr := os.Lstat(backup)
+	// fileidentity: Only report a new backup or a write. A metadata change alone does not show that qpdf wrote the backup.
 	if afterErr == nil && (beforeErr != nil || !os.SameFile(beforeInfo, afterInfo) ||
 		!afterInfo.ModTime().Equal(beforeInfo.ModTime()) || afterInfo.Size() != beforeInfo.Size()) {
 		result.BackupOutput = backup

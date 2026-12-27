@@ -150,7 +150,7 @@ func (f item) write(root *os.Root) error {
 		return root.Link(name, f.name)
 	}
 	current, err := root.Lstat(f.name)
-	if err != nil || !os.SameFile(current, f.before) || current.Size() != f.before.Size() || !current.ModTime().Equal(f.before.ModTime()) {
+	if err != nil || !platform.Unchanged(current, f.before) {
 		return fs.ErrExist
 	}
 	return root.Rename(name, f.name)
