@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // skippedDirs hold no links for checkDocs. skippedNames are fixture,
@@ -84,13 +86,12 @@ func checkDocs(root string, codes map[string]bool, c claims) ([]string, error) {
 // links returns the Markdown links of text outside code blocks and spans.
 func links(text string) []docLink {
 	var found []docLink
-	var f fence
-	for i, line := range strings.Split(text, "\n") {
-		if f.in(line) {
+	for l := range markdown.Lines(text) {
+		if l.Kind != markdown.Prose {
 			continue
 		}
-		for _, l := range mdLink.FindAllStringSubmatch(codeSpan.ReplaceAllString(line, ""), -1) {
-			found = append(found, docLink{l[1], i + 1})
+		for _, match := range markdown.Link.FindAllStringSubmatch(markdown.CodeSpan.ReplaceAllString(l.Raw, ""), -1) {
+			found = append(found, docLink{match[1], l.Number})
 		}
 	}
 	return found
@@ -137,17 +138,11 @@ func anchors(file string) []string {
 	}
 	var list []string
 	seen := map[string]int{}
-	var f fence
-	for line := range strings.Lines(string(data)) {
-		code := f.open != ""
-		if !strings.HasPrefix(line, "    ") {
-			code = f.in(line)
-		}
-		level := len(line) - len(strings.TrimLeft(line, "#"))
-		if code || level == 0 || level > 6 || !strings.HasPrefix(line[level:], " ") {
+	for l := range markdown.Lines(string(data)) {
+		if l.Level == 0 {
 			continue
 		}
-		s := slug(strings.TrimSpace(line[level:]))
+		s := slug(l.Title)
 		if n := seen[s]; n > 0 {
 			list = append(list, s+"-"+strconv.Itoa(n))
 		} else {
