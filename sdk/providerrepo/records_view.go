@@ -3,6 +3,8 @@ package providerrepo
 import (
 	"fmt"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // intakeView returns the part ## Intake of vision.md that just records writes
@@ -43,27 +45,17 @@ func intakeView(r intakeRecord) string {
 // reports false when vision holds no such part.
 func withIntake(vision, view string) (string, bool) {
 	lines := strings.SplitAfter(vision, "\n")
-	start, end, fence := -1, len(lines), ""
-	for i, line := range lines {
-		trimmed := strings.TrimSpace(line)
-		switch {
-		case fence != "":
-			if strings.HasPrefix(trimmed, fence) && strings.Trim(trimmed, fence[:1]) == "" {
-				fence = ""
-			}
-			continue
-		case strings.HasPrefix(trimmed, "```"), strings.HasPrefix(trimmed, "~~~"):
-			fence = trimmed[:len(trimmed)-len(strings.TrimLeft(trimmed, trimmed[:1]))]
+	start, end := -1, len(lines)
+	for l := range markdown.Lines(vision) {
+		if !l.Section(2) {
 			continue
 		}
-		if heading := readinessHeading.FindStringSubmatch(strings.TrimRight(line, "\n")); heading != nil && len(heading[1]) <= 2 {
-			if start >= 0 {
-				end = i
-				break
-			}
-			if len(heading[1]) == 2 && heading[2] == "Intake" {
-				start = i
-			}
+		if start >= 0 {
+			end = l.Number - 1
+			break
+		}
+		if l.Level == 2 && l.Title == "Intake" {
+			start = l.Number - 1
 		}
 	}
 	if start < 0 {

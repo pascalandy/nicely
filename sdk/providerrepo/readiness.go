@@ -8,10 +8,9 @@ import (
 )
 
 var (
-	readinessHeading = regexp.MustCompile(`^(#{1,6})\s+(.+?)\s*$`)
-	findingID        = regexp.MustCompile(`^R([1-9][0-9]*)-F[1-9][0-9]*$`)
-	fullSHA          = regexp.MustCompile(`^[0-9a-f]{40}$`)
-	severityRank     = map[string]int{"advise": 1, "warn": 2, "block": 3}
+	findingID    = regexp.MustCompile(`^R([1-9][0-9]*)-F[1-9][0-9]*$`)
+	fullSHA      = regexp.MustCompile(`^[0-9a-f]{40}$`)
+	severityRank = map[string]int{"advise": 1, "warn": 2, "block": 3}
 )
 
 const readinessFix = "Fix: ask an agent that did not write the code to run the readiness review of the nicely-provider-template skill, which writes review.toml, then run just records"
