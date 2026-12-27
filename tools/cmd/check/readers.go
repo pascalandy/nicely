@@ -86,8 +86,8 @@ func auditReaders(ctx context.Context, root, logs string) error {
 		if err != nil {
 			return err
 		}
-		defer f.Close()
 		inputs, err := readInputs(f, root, dir, tracked)
+		err = errors.Join(err, f.Close())
 		if err != nil {
 			return fmt.Errorf("%s: %w", dir, err)
 		}
