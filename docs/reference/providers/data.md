@@ -10,6 +10,7 @@ This page is part of [First-party providers](../providers.md).
 |---|---|---|---|---|---|---|
 | `beancount` | external | `bean-check`, `bean-doctor`, `bean-example`, `bean-format` | none | none | Check and format ledgers, generate examples and inspect transactions and missing account openings | Distilled; verified with `just distill verify` |
 | `duckdb` | external | `duckdb` | none | none | Query data files and DuckDB databases, and change, load, dump, and export them | Distilled; verified with `just distill verify` |
+| `hledger` | external | `hledger` | none | none | Check journals, import transactions and report balances and investment returns | Distilled; verified with `just distill verify` |
 | `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |
 | `miller` | external | `mlr` | none | none | Convert, filter, sort, join, reshape, and summarize CSV, TSV, JSON, and other record files with Miller | Distilled; verified with `just distill verify` |
 | `numbat` | external | `numbat` | none | none | Evaluate scientific expressions, convert units, run Numbat scripts, and inspect default settings | Distilled; verified with `just distill verify` |
