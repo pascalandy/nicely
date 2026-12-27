@@ -69,3 +69,11 @@ other = "Precision and recall cannot both be selected"
 ["trafilatura.conflict_hint"]
 description = "Trafilatura extraction: conflict_hint"
 other = "Choose either --precision or --recall"
+
+["trafilatura.invalid_format"]
+description = "Unsupported extraction format"
+other = "Invalid value for --format"
+
+["trafilatura.invalid_format_hint"]
+description = "List the supported extraction formats"
+other = "Choose text, markdown, json, xml, xmltei, csv, or html for --format"

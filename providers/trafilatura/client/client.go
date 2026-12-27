@@ -2,6 +2,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/csv"
 	"encoding/json"
@@ -35,6 +36,9 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 	case "markdown", "xml", "xmltei", "json", "csv", "html":
 		args = append(args, "--"+format)
 	default:
+		return fail(contract.UsageInvalid, "invalid_format")
+	}
+	if len(call.Args) != 1 {
 		return fail(contract.UsageInvalid, "bad")
 	}
 	if call.Flags["precision"] == "true" && call.Flags["recall"] == "true" {
@@ -63,27 +67,58 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 		defer func() { _ = f.Close() }()
 		input = f
 	}
-	// wrap.Program has no stdin field. Use the checked path with the SDK runner.
-	out := runner.Capture{Limit: 8 << 20}
-	end, err := runner.Run(work, runner.Program{Path: check.Path, Args: args, Stdin: input, Stdout: &out, Stderr: io.Discard, Env: runner.Environ(os.Environ(), map[string]string{"PYTHONIOENCODING": "utf-8"})})
-	if ctx.Err() != nil {
-		return Result{}, &contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}
+	run := func(format string, args []string, input io.Reader) (Result, *contract.Outcome) {
+		// wrap.Program has no stdin field. Use the checked path with the SDK runner.
+		out := runner.Capture{Limit: 8 << 20}
+		end, err := runner.Run(work, runner.Program{Path: check.Path, Args: args, Stdin: input, Stdout: &out, Stderr: io.Discard, Env: runner.Environ(os.Environ(), map[string]string{"PYTHONIOENCODING": "utf-8"})})
+		if ctx.Err() != nil {
+			return Result{}, &contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}
+		}
+		if err != nil || end.Exit != 0 || end.Signal != nil || out.Over() || !utf8.Valid(out.Bytes()) {
+			return fail(contract.Runtime, "failed")
+		}
+		content := string(out.Bytes())
+		if strings.TrimSpace(content) == "" {
+			return fail("TRAFILATURA_EMPTY", "empty")
+		}
+		text, valid := article(format, content)
+		if !valid {
+			return fail(contract.Runtime, "failed")
+		}
+		if strings.TrimSpace(text) == "" {
+			return fail("TRAFILATURA_EMPTY", "empty")
+		}
+		return Result{content, format}, nil
 	}
-	if err != nil || end.Exit != 0 || end.Signal != nil || out.Over() || !utf8.Valid(out.Bytes()) {
-		return fail(contract.Runtime, "failed")
+	if format != "text" && format != "markdown" {
+		return run(format, args, input)
 	}
-	content := string(out.Bytes())
-	if strings.TrimSpace(content) == "" {
-		return fail("TRAFILATURA_EMPTY", "empty")
+	// Text and Markdown merge comments into the output. Feed the same stream
+	// to JSON to check the main article without buffering or rereading stdin.
+	options := args
+	if format == "markdown" {
+		options = args[1:]
 	}
-	text, valid := article(format, content)
-	if !valid {
-		return fail(contract.Runtime, "failed")
+	if input == nil {
+		input = strings.NewReader("")
 	}
-	if strings.TrimSpace(text) == "" {
-		return fail("TRAFILATURA_EMPTY", "empty")
+	reader, writer := io.Pipe()
+	checked := make(chan *contract.Outcome, 1)
+	go func() {
+		defer func() { _ = reader.Close() }()
+		_, failure := run("json", append([]string{"--json"}, options...), reader)
+		checked <- failure
+	}()
+	result, failure := run(format, args, io.TeeReader(input, writer))
+	_ = writer.Close()
+	validation := <-checked
+	if failure != nil {
+		return Result{}, failure
 	}
-	return Result{content, format}, nil
+	if validation != nil {
+		return Result{}, validation
+	}
+	return result, nil
 }
 
 func article(format, s string) (string, bool) {
@@ -103,6 +138,9 @@ func article(format, s string) (string, bool) {
 		if err != nil || len(rows) != 1 || len(rows[0]) != 18 {
 			return "", false
 		}
+		if rows[0][7] == "null" {
+			return "", true
+		}
 		return rows[0][7], true
 	case "html", "xml", "xmltei":
 		root := map[string]string{"html": "html", "xml": "doc", "xmltei": "TEI"}[format]
@@ -112,12 +150,10 @@ func article(format, s string) (string, bool) {
 		}
 		d := xml.NewDecoder(strings.NewReader(s))
 		if format == "html" {
-			d.Strict = false
-			d.AutoClose = xml.HTMLAutoClose
 			d.Entity = xml.HTMLEntity
 		}
 		var text strings.Builder
-		depth, inside, roots := 0, 0, 0
+		depth, inside, roots, skip := 0, 0, 0, 0
 		for {
 			token, err := d.Token()
 			if errors.Is(err, io.EOF) {
@@ -135,20 +171,38 @@ func article(format, s string) (string, bool) {
 					}
 				}
 				depth++
-				if v.Name.Local == body {
+				if format == "html" && v.Name.Local == "section" && attr(v, "class") == "comments" && skip == 0 {
+					skip = depth
+				}
+				if (format == "xmltei" && v.Name.Local == "div" && attr(v, "type") == "entry") || (format != "xmltei" && v.Name.Local == body) {
 					inside = depth
 				}
 			case xml.EndElement:
+				if depth == skip {
+					skip = 0
+				}
 				if depth == inside {
 					inside = 0
 				}
 				depth--
 			case xml.CharData:
-				if inside > 0 {
+				if depth == 0 && len(bytes.TrimSpace(v)) > 0 {
+					return "", false
+				}
+				if inside > 0 && skip == 0 {
 					text.Write(v)
 				}
 			}
 		}
 	}
 	return s, true
+}
+
+func attr(element xml.StartElement, name string) string {
+	for _, a := range element.Attr {
+		if a.Name.Local == name {
+			return a.Value
+		}
+	}
+	return ""
 }
