@@ -5,23 +5,10 @@ package specdoc
 import (
 	"fmt"
 	"os"
-	"regexp"
 	"strings"
-)
 
-// title returns the text of a "## " heading, or of the "# " heading on the
-// first line. Either starts a section, because a part of a split doc opens
-// with its section as "# ". A "# " line further down, such as a shell comment
-// in a code block, starts nothing.
-func title(line string, first bool) (string, bool) {
-	if text, ok := strings.CutPrefix(line, "## "); ok {
-		return text, true
-	}
-	if !first {
-		return "", false
-	}
-	return strings.CutPrefix(line, "# ")
-}
+	"github.com/pascalandy/nicely/sdk/markdown"
+)
 
 // Tables returns the body rows of every table in the section whose title
 // starts with heading. Cells lose their surrounding spaces.
@@ -31,24 +18,18 @@ func Tables(path, heading string) ([][][]string, error) {
 		return nil, err
 	}
 	var tables [][][]string
-	inSection, inTable, first := false, false, true
-	for line := range strings.Lines(string(data)) {
-		line = strings.TrimSpace(line)
-		text, ok := title(line, first)
-		first = false
-		if ok {
-			inSection = strings.HasPrefix(text, heading)
+	inSection, inTable := false, false
+	for l := range markdown.Lines(string(data)) {
+		if l.Level == 2 || l.Level == 1 && l.Number == 1 {
+			inSection = strings.HasPrefix(l.Title, heading)
 		}
-		isRow := inSection && strings.HasPrefix(line, "|")
+		line := strings.TrimSpace(l.Raw)
+		isRow := inSection && l.Kind == markdown.Prose && strings.HasPrefix(line, "|")
 		switch {
 		case isRow && !inTable:
 			tables = append(tables, nil)
 		case isRow && !strings.HasPrefix(line, "|---"):
-			var cells []string
-			for cell := range strings.SplitSeq(strings.Trim(line, "|"), "|") {
-				cells = append(cells, strings.TrimSpace(cell))
-			}
-			tables[len(tables)-1] = append(tables[len(tables)-1], cells)
+			tables[len(tables)-1] = append(tables[len(tables)-1], markdown.Cells(line))
 		}
 		inTable = isRow
 	}
@@ -58,16 +39,10 @@ func Tables(path, heading string) ([][][]string, error) {
 	return tables, nil
 }
 
-var code = regexp.MustCompile("`([^`]+)`")
-
 // Backticked returns the code spans of a cell, such as -h and --help in
 // "`-h`, `--help`".
 func Backticked(cell string) []string {
-	var spans []string
-	for _, m := range code.FindAllStringSubmatch(cell, -1) {
-		spans = append(spans, m[1])
-	}
-	return spans
+	return markdown.Codes(cell)
 }
 
 // Block returns the lines of the first fenced code block in the section
@@ -78,21 +53,19 @@ func Block(path, heading string) ([]string, error) {
 		return nil, err
 	}
 	var lines []string
-	inSection, inBlock, first := false, false, true
-	for line := range strings.Lines(string(data)) {
-		line = strings.TrimRight(line, "\n")
-		text, isTitle := title(line, first)
-		first = false
-		switch {
-		case isTitle:
-			inSection = strings.HasPrefix(text, heading)
-		case inSection && strings.HasPrefix(line, "```"):
-			if inBlock {
-				return lines, nil
-			}
-			inBlock = true
-		case inBlock:
-			lines = append(lines, line)
+	inSection := false
+	for l := range markdown.Lines(string(data)) {
+		if l.Level == 2 || l.Level == 1 && l.Number == 1 {
+			inSection = strings.HasPrefix(l.Title, heading)
+		}
+		if !inSection {
+			continue
+		}
+		switch l.Kind {
+		case markdown.Close:
+			return lines, nil
+		case markdown.Body:
+			lines = append(lines, strings.TrimRight(l.Raw, "\r\n"))
 		}
 	}
 	return nil, fmt.Errorf("%s: no code block under %q", path, heading)

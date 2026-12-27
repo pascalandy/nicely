@@ -90,7 +90,7 @@ func Cells(row string) []string {
 }
 
 var (
-	CodeSpan = regexp.MustCompile("`([^`\\n]+)`")
+	CodeSpan = regexp.MustCompile("`([^`]+)`")
 	Link     = regexp.MustCompile(`\]\(([^)\s]+)\)`)
 )
 
