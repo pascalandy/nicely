@@ -8,90 +8,108 @@ id = "preview"
 source = "f2"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 preview"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "rename"
 source = "f2"
 flags = ["--exec"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 rename"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "csv"
 source = "f2"
 flags = ["--csv"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 csv"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "directories"
 source = "f2"
 flags = ["--only-dir"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 directories"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "pair"
 source = "f2"
 flags = ["--pair"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 pair"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "move"
 source = "f2"
 flags = ["--target-dir"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 move"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "clean"
 source = "f2"
 flags = ["--clean"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 clean"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "undo"
 source = "f2"
 flags = ["--undo"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 undo"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "resolve"
 source = "f2"
 flags = ["--fix-conflicts"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "f2 resolve"
 owner = "codex"
+tool_version = "2.3.1"
+evidence = "providers/f2/live.json"
 
 [[jobs]]
 id = "help"
