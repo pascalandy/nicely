@@ -19,10 +19,14 @@ func TestProviderFilesStayAffected(t *testing.T) {
 	testGit(t, root, "add", ".")
 	testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "owners")
 	testGit(t, root, "tag", "-f", "base")
-	change := func(name string) plan {
+	reset := func() {
 		t.Helper()
 		testGit(t, root, "checkout", "-q", "--", ".")
 		testGit(t, root, "clean", "-qfd")
+	}
+	change := func(name string) plan {
+		t.Helper()
+		reset()
 		put(t, root, name, "changed\n")
 		return planned(t, root)
 	}
@@ -58,6 +62,7 @@ func TestProviderFilesStayAffected(t *testing.T) {
 	}
 	// A changed guard also needs the test that decides whether it still counts.
 	const guard = "providers/leaf/writer_guard_test.go"
+	reset()
 	put(t, root, guard, "package leaf\n")
 	testGit(t, root, "add", ".")
 	testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "guard")
