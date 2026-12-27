@@ -76,6 +76,7 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export) (Expor
 			return fail(CodeNoResult, "no_result", e.Output)
 		}
 		if e.Format == "json" {
+			// stagedreplace: Both files belong to the private FileOutput producer.
 			return os.Rename(s.stage, file)
 		}
 		if e.Format == "parquet" {

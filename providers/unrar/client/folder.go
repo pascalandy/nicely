@@ -192,6 +192,7 @@ func (p *publication) run() (string, error) {
 		if err := p.mode(name, was); err != nil {
 			return name, err
 		}
+		// stagedreplace: The rooted destination was checked with platform.Unchanged before setting the staged mode.
 		if err := p.root.Rename(p.stage+name, name); err != nil {
 			return name, err
 		}

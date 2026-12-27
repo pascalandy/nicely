@@ -157,5 +157,6 @@ func (f item) write(root *os.Root) error {
 	if err != nil || !platform.Unchanged(current, f.before) {
 		return fs.ErrExist
 	}
+	// stagedreplace: The rooted destination was checked with platform.Unchanged immediately above.
 	return root.Rename(name, f.name)
 }

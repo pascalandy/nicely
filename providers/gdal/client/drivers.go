@@ -163,5 +163,6 @@ func indexParts(s *session, t *task) error {
 		return drift("the index does not give every feature of its parts")
 	}
 	t.facts = Facts{"indexed_files": len(t.parts), "features": want}
+	// stagedreplace: The index moves within the private workspace before verification.
 	return os.Rename(index, t.result)
 }

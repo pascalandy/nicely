@@ -25,6 +25,7 @@ func publish(trees []unpacked, items []string, folder string, creates bool) (err
 			} else {
 				// Only a folder left its first name. Its move needs the right to write in it.
 				_ = os.Chmod(m[1], 0o700)
+				// stagedreplace: Rollback returns a directory to its vacated private staging name.
 				_ = os.Rename(m[1], m[0])
 			}
 		}
@@ -63,6 +64,7 @@ func publish(trees []unpacked, items []string, folder string, creates bool) (err
 			if err := os.Mkdir(dst, 0o700); err != nil {
 				return mapRace(dst, err)
 			}
+			// stagedreplace: The preceding exclusive mkdir reserves the empty destination directory.
 			if err := unix.Rename(m.path, dst); err != nil {
 				_ = os.Remove(dst)
 				return mapRace(dst, err)

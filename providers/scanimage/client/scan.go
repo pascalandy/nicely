@@ -255,6 +255,7 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 			}
 			frame = &list[i]
 		}
+		// stagedreplace: FileOutput gives this producer a private staging name.
 		page.Bytes, err = r.output(page.Path).Publish(func(stage string) error { return os.Rename(scanned(i), stage) }, func(in io.Reader) error {
 			if err := r.unchanged(page.Path, before[i]); err != nil {
 				return err

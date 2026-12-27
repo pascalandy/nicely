@@ -213,6 +213,7 @@ func (s *stage) publish() error {
 			if !same(c.To, c.old) {
 				return conflict(c.To)
 			}
+			// stagedreplace: The old inode is already linked to its exclusive backup name and checked again above.
 			if err := os.Rename(s.path(c, c.To), c.To); err != nil {
 				return conflict(c.To)
 			}

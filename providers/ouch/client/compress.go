@@ -254,6 +254,7 @@ func digest(path string) ([]byte, error) {
 
 // move renames a private file, or copies it when the output lies on another file system.
 func move(from, to string) error {
+	// stagedreplace: The FileOutput producer receives the private destination.
 	if os.Rename(from, to) == nil {
 		return nil
 	}

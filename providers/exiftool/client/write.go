@@ -118,6 +118,7 @@ func (c Client) stage(ctx context.Context, call provider.Call, j job, stage, ext
 	if err == nil && ended.Exit != 0 {
 		err = j.mapExit(ended)
 	}
+	// stagedreplace: The destination is the private stage that FileOutput will verify.
 	if err == nil && os.Rename(filepath.Join(filepath.Dir(stage), "edited"+ext), stage) != nil {
 		err = runtimeError(j.input)
 	}

@@ -57,5 +57,6 @@ func stageFuzz(dir, cache string) error {
 	if err := os.MkdirAll(cache, 0o700); err != nil {
 		return err
 	}
+	// stagedreplace: The copied fuzz subtree moves into a disposable cache before Go runs.
 	return os.Rename(src, filepath.Join(cache, "fuzz"))
 }

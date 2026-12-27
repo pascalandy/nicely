@@ -84,6 +84,7 @@ func extract(cache string) (string, error) {
 		}
 	}
 	if err == nil {
+		// stagedreplace: Install a private engine cache directory. A competing installation wins if the directory exists.
 		err = os.Rename(tmp, dir)
 	}
 	if err != nil {

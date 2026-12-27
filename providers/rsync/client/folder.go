@@ -66,6 +66,7 @@ func publishFolder(output string, produce func(stage string) error) error {
 		return raced(output, err)
 	}
 	// rename(2) replaces only an empty folder, so a file that another program adds here stays.
+	// stagedreplace: The preceding exclusive mkdir reserves the empty output directory.
 	if err := unix.Rename(stage, output); err != nil {
 		_ = os.Remove(output)
 		return raced(output, err)

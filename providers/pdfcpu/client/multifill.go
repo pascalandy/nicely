@@ -97,6 +97,7 @@ func (c *Client) MultiFill(t Target, source, data string, merge bool) (Parts, er
 			// pdfcpu gives the merged PDF the name of the empty form. Another name can stay beside it.
 			old := p.Names[0]
 			p.Names[0] = name + "_filled.pdf"
+			// stagedreplace: Rename the single generated form inside the private work directory.
 			if err := os.Rename(filepath.Join(dir, old), filepath.Join(dir, p.Names[0])); err != nil {
 				return broken(err.Error())
 			}

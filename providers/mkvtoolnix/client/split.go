@@ -208,6 +208,7 @@ func (c Client) cut(ctx context.Context, call provider.Call, r Request, was map[
 	}
 	for i, path := range made {
 		out := platform.FileOutput{Path: results[i].Path, Replace: r.Force}
+		// stagedreplace: FileOutput gives this producer a private staging name.
 		results[i].Bytes, err = out.Publish(func(to string) error { return os.Rename(path, to) },
 			func(file io.Reader) error {
 				return errors.Join(results[i].verify(file, true), changed(results[i].Path, r.Force, was[results[i].Path]))

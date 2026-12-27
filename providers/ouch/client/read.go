@@ -92,6 +92,7 @@ func (c Client) unpack(ctx context.Context, call provider.Call, input, first, st
 		if err := os.Mkdir(out, 0o700); err != nil {
 			return tree{}, err
 		}
+		// stagedreplace: The extracted file gets a private name before the archive is inspected.
 		if err := os.Rename(file, out+"/"+stem); err != nil {
 			return tree{}, err
 		}

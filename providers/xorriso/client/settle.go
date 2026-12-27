@@ -196,6 +196,7 @@ func settle(root *os.Root, from, to string) error {
 			return err
 		}
 	}
+	// stagedreplace: Only directories reach this branch. A file or populated directory cannot be replaced.
 	if err := root.Rename(from, to); err != nil {
 		return err
 	}

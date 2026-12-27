@@ -174,6 +174,7 @@ func (c Client) replace(p Changes, src, dst string) error {
 			return err
 		}
 	}
+	// stagedreplace: Validation rechecks the inode and content digest after staging a link, which itself changes metadata.
 	if err = os.Rename(tmp, dst); err != nil {
 		return err
 	}

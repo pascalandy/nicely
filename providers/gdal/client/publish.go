@@ -219,6 +219,7 @@ func publishFolder(from, to string) error {
 		}
 		return err
 	}
+	// stagedreplace: The preceding exclusive mkdir reserves the empty output directory.
 	if err := unix.Rename(stage+"/result", to); err != nil {
 		// Remove takes away only an empty folder, so the files of another program stay.
 		_ = os.Remove(to)

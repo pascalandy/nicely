@@ -164,6 +164,7 @@ func number(dir string, count int) error {
 		if err != nil {
 			return err
 		}
+		// stagedreplace: Number the private WAV files before publishing the folder.
 		if err = os.Rename(path, filepath.Join(dir, fmt.Sprintf("line-%06d.wav", i+1))); err != nil {
 			return err
 		}

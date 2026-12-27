@@ -149,6 +149,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	if err != nil {
 		return result, nil, err
 	}
+	// stagedreplace: The preceding exclusive mkdir reserves the empty restore directory.
 	if err = unix.Rename(stage, p.Output); err != nil {
 		_ = os.Remove(p.Output)
 		return result, nil, err

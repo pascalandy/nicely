@@ -29,6 +29,7 @@ func rewriting(inputs []string, plan func(session, []Document) (int, error), arg
 			if err := s.reopen(named, w); err != nil {
 				return err
 			}
+			// stagedreplace: Both names are inside the private PDF stage.
 			return os.Rename(named, stage)
 		},
 	}

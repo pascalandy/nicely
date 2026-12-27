@@ -161,6 +161,7 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, r Decompress
 	if err := os.Mkdir(r.Folder, 0o777); err != nil {
 		return res, mapRace(r.Folder, err)
 	}
+	// stagedreplace: The preceding exclusive mkdir reserves the empty output directory.
 	return res, mapRace(r.Folder, unix.Rename(whole, r.Folder))
 }
 
@@ -261,6 +262,7 @@ func (x *extraction) publish(all tree, folder string) error {
 			if !old.same(dst) {
 				return fail(CodeOutputConflict, "output_conflict", dst)
 			}
+			// stagedreplace: The preceding state check verifies identity and change time for files and symbolic links.
 			err = os.Rename(m.path, dst)
 		case m.kind == KindLink:
 			err = os.Symlink(m.target, dst)

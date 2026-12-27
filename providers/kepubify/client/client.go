@@ -145,6 +145,7 @@ func (c Client) make(ctx context.Context, call provider.Call, input string, o op
 	if err != nil {
 		return Facts{}, nil, err
 	}
+	// stagedreplace: The temporary book moves to the private stage before FileOutput verifies its digest.
 	return facts, sum, os.Rename(made, filepath.Join(folder, name))
 }
 

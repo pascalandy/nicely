@@ -127,6 +127,7 @@ func (c Client) Rename(ctx context.Context, call provider.Call, input, folder, t
 		if _, err := c.text(ctx, call, input, "-FileName="+out+"/renamed", "-o", out+"/", "--", link); err != nil {
 			return err
 		}
+		// stagedreplace: Move the privately renamed copy to the verification stage.
 		if os.Rename(filepath.Join(filepath.Dir(stage), "renamed"), stage) != nil || !sameBytes(input, stage) {
 			return runtimeError(input)
 		}
@@ -162,6 +163,7 @@ func (c Client) Restore(ctx context.Context, call provider.Call, input string, t
 		if _, err := c.text(ctx, call, input, "-restore_original", "--", platform.FileArg(edited)); err != nil {
 			return err
 		}
+		// stagedreplace: The edited copy and destination are private staging files.
 		if os.Rename(edited, stage) != nil || !sameBytes(backup, stage) {
 			return runtimeError(input)
 		}

@@ -49,5 +49,6 @@ func restoreUTF8(stage string) error {
 	if err = errors.Join(err, w.Close(), out.Close()); err != nil {
 		return err
 	}
+	// stagedreplace: The rewritten archive replaces the private stage before verification.
 	return os.Rename(out.Name(), stage)
 }
