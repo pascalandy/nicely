@@ -1,0 +1,272 @@
+{
+  "Models": {
+    "models/en_US-lessac-low.onnx": "f7d01dde371555732c4c314111ac79672b1a5ce2fc19266ab42178fd8df7f375",
+    "models/en_US-lessac-low.onnx.json": "45754dfdebb3b8661c3fc564713772deec6e064feeb5b4e9594857dc7305193a"
+  },
+  "Fixtures": {
+    "lines.txt": "QWxwaGEKQWxwaGEKCkJyYXZvCg==",
+    "kept": "a2VlcA=="
+  },
+  "Limits": {
+    "AssertionSeconds": 120,
+    "RunSeconds": 300
+  },
+  "Cases": [
+    {
+      "ID": "piper",
+      "Assertions": [
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            "models/en_US-lessac-low.onnx",
+            "Alpha",
+            "speech.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "speech.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-dry",
+          "Args": [
+            "text",
+            "models/en_US-lessac-low.onnx",
+            "Alpha",
+            "speech.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "dry_run": true
+            },
+            "Files": {
+              "speech.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-missing",
+          "Args": [
+            "text",
+            "missing.onnx",
+            "Alpha",
+            "speech.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_VOICE_UNAVAILABLE"
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-occupied",
+          "Args": [
+            "text",
+            "models/en_US-lessac-low.onnx",
+            "Alpha",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_OUTPUT_CONFLICT",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "file",
+          "ID": "file",
+          "Args": [
+            "file",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "speech.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "speech.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "file",
+          "ID": "file-dry",
+          "Args": [
+            "file",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "speech.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1,
+              "dry_run": true
+            },
+            "Files": {
+              "speech.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "file",
+          "ID": "file-missing",
+          "Args": [
+            "file",
+            "missing.onnx",
+            "lines.txt",
+            "speech.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_VOICE_UNAVAILABLE"
+          }
+        },
+        {
+          "Job": "file",
+          "ID": "file-occupied",
+          "Args": [
+            "file",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_OUTPUT_CONFLICT",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines",
+          "Args": [
+            "lines",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "clips",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3
+            },
+            "Files": {
+              "clips/line-000001.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              },
+              "clips/line-000002.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              },
+              "clips/line-000003.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-dry",
+          "Args": [
+            "lines",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "clips",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 3,
+              "dry_run": true
+            },
+            "Files": {
+              "clips/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-missing",
+          "Args": [
+            "lines",
+            "missing.onnx",
+            "lines.txt",
+            "clips",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_VOICE_UNAVAILABLE"
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines-occupied",
+          "Args": [
+            "lines",
+            "models/en_US-lessac-low.onnx",
+            "lines.txt",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PIPER_OUTPUT_CONFLICT",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

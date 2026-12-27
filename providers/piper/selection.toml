@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3e6d95ecfd98cdfd07798990efcb7a18425ce2f7b3369fa2653b4750e853b307"
+request = "Speech from a voice file that the user already has. No voice download, no web server"
+
+[[waves]]
+id = 1
+chosen = "Speech from a voice file that the user already has. No voice download, no web server"
+selected = ["text", "file", "lines"]

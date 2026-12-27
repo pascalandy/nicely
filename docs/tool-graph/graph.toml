@@ -1793,8 +1793,9 @@ command = "uv tool install argostranslate"
 [tool.piper]
 kind = "cli"
 collections = ["text"]
-evidence = "unverified (not a Homebrew formula)"
-status = "candidate"
+evidence = "piper-tts 1.9.2, piper --help and --version"
+status = "distilled"
+provider = "piper"
 access = "open"
 
 [tool.piper.install.macos]

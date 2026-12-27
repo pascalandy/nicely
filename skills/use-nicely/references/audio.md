@@ -1,4 +1,4 @@
-# Audio and music
+# Audio, music, and speech
 
 | Provider | Tasks |
 |---|---|
@@ -9,6 +9,7 @@
 | `lame` | Encode or decode MP3 files. List ID3 genres. |
 | `m4btool` | Merge audiobook files or split them by chapter or duration. Adjust chapters to silences, import or export chapters, export covers, and read or edit tags. |
 | `opustools` | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files. |
+| `piper` | Turn text or a text file into WAV speech with a voice file you already have. Make one recording or one clip per nonblank line. |
 | `rsgain` | Make songs play at the same volume. Measure loudness or write and remove ReplayGain tags. |
 | `songsee` | Draw a spectrogram or show notes and tempo as an image. |
 | `sox` | Convert, cut, join, mix, record, or play sound. Change volume, speed, or pitch. Reduce noise or draw a spectrogram. |

@@ -1,0 +1,133 @@
+format_version = 1
+contract_version = 1
+domain = "piper"
+
+[programs.piper]
+version = "1.9.2"
+probe = ["--version"]
+install = { uv = ["uv", "tool", "install", "piper-tts"] }
+
+[[errors]]
+code = "PIPER_VOICE_UNAVAILABLE"
+exit = 2
+
+[[errors]]
+code = "PIPER_INVALID_TEXT"
+exit = 2
+
+[[errors]]
+code = "PIPER_OUTPUT_CONFLICT"
+exit = 2
+
+[[commands]]
+path = "piper"
+summary = "piper.summary"
+examples = ["ncly piper text voice.onnx Hello hello.wav --dry-run"]
+
+[[commands]]
+path = "piper text"
+summary = "piper.command.text"
+examples = ["ncly piper text voice.onnx Alpha speech.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["piper"] }
+args = [
+  { name = "voice", required = true, summary = "piper.voice" },
+  { name = "text", required = true, summary = "piper.text" },
+  { name = "output", required = true, summary = "piper.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "files"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "files", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "piper file"
+summary = "piper.command.file"
+examples = ["ncly piper file voice.onnx lines.txt speech.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["piper"] }
+args = [
+  { name = "voice", required = true, summary = "piper.voice" },
+  { name = "input", required = true, summary = "piper.input" },
+  { name = "output", required = true, summary = "piper.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "files"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "files", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "piper lines"
+summary = "piper.command.lines"
+examples = ["ncly piper lines voice.onnx lines.txt clips --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["piper"] }
+args = [
+  { name = "voice", required = true, summary = "piper.voice" },
+  { name = "input", required = true, summary = "piper.input" },
+  { name = "folder", required = true, summary = "piper.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "files"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "files", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+files = { type = "integer", minimum = 1 }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

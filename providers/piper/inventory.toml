@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "piper"
+executable = "piper"
+public_name = "piper"
+version = "1.9.2"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.9.2"
+location = "sources/help.txt"
+sha256 = "fddfac48ae83e1c19d46527ecb7e80777452311461a35eda56cbcd1f7e6b88f3"
+items = ["text", "file", "lines", "raw", "play", "download", "server", "upkeep"]
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lines"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "raw"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "play"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "upkeep"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "text"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["-m", "-f"]
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "file"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["-i"]
+target = "result"
+job = "file"
+
+[[coverage]]
+id = "lines"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["-d"]
+target = "result"
+job = "lines"
+
+[[coverage]]
+id = "raw"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["--output-raw"]
+target = "exclusion"
+job = "raw"
+
+[[coverage]]
+id = "play"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = []
+target = "exclusion"
+job = "play"
+
+[[coverage]]
+id = "download"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["-m", "piper_tts.download_voices"]
+target = "exclusion"
+job = "download"
+
+[[coverage]]
+id = "server"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["-m", "piper_tts.http_server"]
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "upkeep"
+source_id = "help"
+kind = "operation"
+source = "piper"
+flags = ["--help", "--version"]
+target = "exclusion"
+job = "upkeep"

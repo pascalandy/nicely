@@ -32,7 +32,7 @@ description: Use when asked for Nicely, ncly, or a task that a Nicely provider c
 ## Find a provider by task
 
 - [Codex, skills, and YouTube transcripts](references/general.md)
-- [Audio and music](references/audio.md)
+- [Audio, music, and speech](references/audio.md)
 - [Video, subtitles, and media streams](references/video.md)
 - [Images, photos, colors, and GIFs](references/images.md)
 - [SVG, drawings, QR codes, and barcodes](references/drawings.md)

@@ -1,0 +1,85 @@
+["piper.summary"]
+description = "Piper summary"
+other = "Synthesize local speech with a Piper voice"
+
+["piper.voice"]
+description = "Piper voice"
+other = "Local ONNX voice with an adjacent .onnx.json file"
+
+["piper.text"]
+description = "Piper text"
+other = "Text to speak"
+
+["piper.input"]
+description = "Piper input"
+other = "UTF-8 text file"
+
+["piper.output"]
+description = "Piper output"
+other = "New WAV file"
+
+["piper.folder"]
+description = "Piper folder"
+other = "New folder for numbered WAV files"
+
+["piper.done"]
+description = "Piper done"
+one = "Wrote one WAV file to {{.Output}}"
+other = "Wrote {{.Count}} WAV files to {{.Output}}"
+
+["piper.plan"]
+description = "Piper plan"
+one = "Would write one WAV file to {{.Output}}"
+other = "Would write {{.Count}} WAV files to {{.Output}}"
+
+["piper.error.identity"]
+description = "Piper error.identity"
+other = "This piper executable does not identify itself as Piper speech synthesis"
+
+["piper.hint.identity"]
+description = "Piper hint.identity"
+other = "Install the speech tool with uv tool install piper-tts"
+
+["piper.error.voice"]
+description = "Piper error.voice"
+other = "The local voice or its configuration is unavailable for offline synthesis"
+
+["piper.hint.voice"]
+description = "Piper hint.voice"
+other = "Supply an existing .onnx file and its .onnx.json companion. See https://huggingface.co/rhasspy/piper-voices"
+
+["piper.error.input"]
+description = "Piper error.input"
+other = "The text is missing, empty or invalid"
+
+["piper.hint.input"]
+description = "Piper hint.input"
+other = "Supply nonempty UTF-8 text without NUL characters"
+
+["piper.error.occupied"]
+description = "Piper error.occupied"
+other = "The destination is occupied or inaccessible"
+
+["piper.hint.occupied"]
+description = "Piper hint.occupied"
+other = "Choose an unused path in an existing writable folder"
+
+["piper.error.runtime"]
+description = "Piper error.runtime"
+other = "Piper could not produce complete WAV audio"
+
+["piper.hint.runtime"]
+description = "Piper hint.runtime"
+other = "Check the voice, its configuration and available disk space"
+
+["piper.command.text"]
+description = "Piper command.text"
+other = "Speak text into a WAV file"
+
+["piper.command.file"]
+description = "Piper command.file"
+other = "Read a text file into one WAV file"
+
+["piper.command.lines"]
+description = "Piper command.lines"
+other = "Write one numbered WAV per nonblank line"
