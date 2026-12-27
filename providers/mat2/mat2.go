@@ -40,7 +40,7 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		r.Output = r.Input
 	}
 	res, p := r.Run(ctx, c)
-	if p != nil && !r.Dry && !r.Force && len(p.Errors) > 0 && p.Errors[0].Code == contract.ConfirmationRequired {
+	if res.Overwrite && p != nil && !r.Dry && !r.Force && len(p.Errors) > 0 && p.Errors[0].Code == contract.ConfirmationRequired {
 		ok, denied := provider.ConfirmOverwrite(ctx, c, r.Output)
 		if !ok {
 			return denied

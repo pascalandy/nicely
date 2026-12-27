@@ -95,8 +95,7 @@ func (r Request) Run(ctx context.Context, c provider.Call) (Result, *contract.Ou
 	err = out.Check()
 	res.Overwrite = errors.Is(err, fs.ErrExist)
 	if res.Overwrite && !r.Force {
-		o := provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", map[string]any{"Path": provider.Display(r.Output)})
-		return res, &o
+		return res, r.confirmation(c)
 	}
 	if err != nil && !res.Overwrite {
 		return res, invalid(c)
@@ -106,6 +105,11 @@ func (r Request) Run(ctx context.Context, c provider.Call) (Result, *contract.Ou
 		return res, nil
 	}
 	return r.publish(ctx, c, out, data, res)
+}
+
+func (r Request) confirmation(c provider.Call) *contract.Outcome {
+	o := provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", map[string]any{"Path": provider.Display(r.Output)})
+	return &o
 }
 
 func (r Request) publish(ctx context.Context, c provider.Call, out platform.FileOutput, data []byte, res Result) (Result, *contract.Outcome) {
@@ -143,6 +147,9 @@ func (r Request) publish(ctx context.Context, c provider.Call, out platform.File
 		return ctx.Err()
 	}
 	size, err := out.Publish(produce, verify)
+	if errors.Is(err, fs.ErrExist) && !r.Force {
+		return res, r.confirmation(c)
+	}
 	if problem != nil {
 		return res, problem
 	}

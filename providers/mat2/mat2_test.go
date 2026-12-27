@@ -147,3 +147,20 @@ func TestMissingPerl(t *testing.T) {
 	}
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, ".")
 }
+
+func TestCompetingCreate(t *testing.T) {
+	for _, force := range []string{"false", "true"} {
+		c := fixture(t, `printf 'body{}' > "$2"
+printf x >> out.css`)
+		c.Flags = map[string]string{"force": force}
+		want := contract.ConfirmationRequired
+		if force == "true" {
+			want = contract.Runtime
+		}
+		o := handle(t.Context(), c)
+		b, err := os.ReadFile("out.css")
+		if err != nil || string(b) != "x" || len(o.Errors) != 1 || o.Errors[0].Code != want {
+			t.Fatal(o, err, string(b))
+		}
+	}
+}
