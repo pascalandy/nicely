@@ -1,0 +1,41 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "eb0a158f4169efbc142c31ae87ffe3366484ed43310a5cc288e490e0670b16fb"
+previous_sha256 = "0027fe89c429756efc5ace49aa0a30c0125d6aa59c4c79564fd44072bc99a225"
+approval = "« mupdf-tools ; oui, remplacer la liste et ajouter les 5 options (95 %) », in answer to: ajouter à la liste figée bake --keep-forms, draw-svg --page, read-scan --pages, read-scan --resolution et trace-pages --pages, déjà prouvées"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = [
+  "render-page",
+  "draw-svg",
+  "extract-text",
+  "read-scan",
+  "convert",
+  "trace-pages",
+  "audit-size",
+  "clean",
+  "merge",
+  "bake",
+  "split-poster",
+  "recolor",
+  "trim",
+  "create",
+  "encrypt",
+  "decrypt",
+  "sign",
+  "clear-signatures",
+  "extract-resource",
+  "extract-stream",
+  "run-script",
+  "list-pages",
+  "list-resources",
+  "list-layers",
+  "search",
+  "show-object",
+  "show-part",
+  "check-signatures",
+  "fingerprint-pages",
+]

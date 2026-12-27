@@ -1,0 +1,201 @@
+# Intake record for mutool 1.28.7 of the Arch package mupdf-tools 1.28.7-2.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: the package mupdf-tools installs mutool, muraster, and mupdf-x11-curl. This provider covers mutool. The two others are tools of their own."
+source = "sources/mutool-experiments.txt (E-VERSION)"
+revision = "1.28.7"
+read = "the version line and the file list of the package"
+
+[[facts]]
+kind = "sourced"
+statement = "Interface: mutool has 18 subcommands. Each one reads local files. No subcommand uses the network, an account, or a key."
+source = "sources/mutool-help-read.txt"
+revision = "1.28.7"
+read = "the usage of mutool"
+
+[[facts]]
+kind = "sourced"
+statement = "The manual documents barcode, but the usage does not list it, and mutool barcode answers with the usage and exit 1. The build has no such job. The record excludes it as deprecated, the nearest reason that the format allows."
+source = "sources/mutool-experiments.txt (E-BARCODE) and sources/mutool-manual-1.txt"
+revision = "1.28.7"
+read = "the BARCODE section and the run"
+
+[[facts]]
+kind = "sourced"
+statement = "Version probe: mutool -v prints 'mutool version 1.28.7' and exits 0."
+source = "sources/mutool-experiments.txt (E-VERSION)"
+revision = "1.28.7"
+read = "the run"
+
+[[facts]]
+kind = "sourced"
+statement = "Pages: a selection is a comma list of numbers and ranges, and N is the last page. mutool moves a page past the end to the last page without a word, so the client compares the selection with the page count first."
+source = "sources/mutool-experiments.txt (E-RANGE) and sources/mutool-manual-3.txt"
+revision = "1.28.7"
+read = "the run, and the entry pages of draw"
+
+[[facts]]
+kind = "sourced"
+statement = "Locked files: each command fails with 'cannot authenticate password' and exit 1. The flag -p shows the password in the process list, so only decrypt takes one, from a file, through a script."
+source = "sources/mutool-experiments.txt (E-LOCKED)"
+revision = "1.28.7"
+read = "the run"
+
+[[facts]]
+kind = "sourced"
+statement = "Damaged files: 'no objects found', 'cannot find document handler', or a segmentation fault with exit 139 for a truncated PDF. The probe calls each of them an invalid input."
+source = "sources/mutool-experiments.txt (E-DAMAGED)"
+revision = "1.28.7"
+read = "the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: merge drops an unreadable input, sign -s fails, trim finds no box, and sign finds no field, each with exit 0. The client reads stderr first, then opens the result again and compares its page count."
+source = "sources/mutool-experiments.txt (E-MERGE, E-CERTIFICATE, E-BOX, E-UNSIGNED)"
+revision = "1.28.7"
+read = "the exits of the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: pages, info, sign, grep, and draw -s and -Y print text. The client parses it, and answers RUNTIME for another shape."
+source = "sources/mutool-experiments.txt (E-PAGES, E-INFO, E-SIGNED, E-STREAMS)"
+revision = "1.28.7"
+read = "the output of the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap prompt: only mutool run without a script opens a prompt. No command of the provider makes that call."
+source = "sources/mutool-manual-3.txt"
+revision = "1.28.7"
+read = "the RUN section"
+
+[[facts]]
+kind = "sourced"
+statement = "A search without a match exits 1 without any output. An invalid pattern exits 1 with 'regcomp failure'."
+source = "sources/mutool-experiments.txt (E-PATTERN)"
+revision = "1.28.7"
+read = "the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Text recognition needs Tesseract data. A missing language gives 'Tesseract language initialisation failed' and exit 1."
+source = "sources/mutool-experiments.txt (E-LANGUAGE)"
+revision = "1.28.7"
+read = "the run"
+
+[[facts]]
+kind = "sourced"
+statement = "Signatures: sign -v exits 0 for a broken signature too. An intact one prints 'The document is unchanged since signing.', and a changed file prints 'Digest error'."
+source = "sources/mutool-experiments.txt (E-SIGNED)"
+revision = "1.28.7"
+read = "the two runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Objects: show prints null for a missing object and exits 0. With -g, the line of a stream ends with the word stream."
+source = "sources/mutool-experiments.txt (E-OBJECT)"
+revision = "1.28.7"
+read = "the runs"
+
+[[facts]]
+kind = "sourced"
+statement = "Extraction: mutool extract writes files under its own names in the current folder and has no output flag. The scripts of the provider use loadImage and saveAsPNG, which give the bytes of mutool extract."
+source = "sources/mutool-experiments.txt (E-EXTRACT)"
+revision = "1.28.7"
+read = "the comparison"
+
+[[facts]]
+kind = "sourced"
+statement = "This build of 1.28.7 cannot read Markdown, although the manual names md."
+source = "sources/mutool-experiments.txt (E-MARKDOWN)"
+revision = "1.28.7"
+read = "the run"
+
+[[facts]]
+kind = "sourced"
+statement = "A page file of create names its fonts and images in %% lines. A missing one fails with 'No such file or directory' and exit 1."
+source = "sources/mutool-experiments.txt (E-CREATE) and sources/mutool-manual-2.txt"
+revision = "1.28.7"
+read = "the run, and the CREATE section"
+
+[[facts]]
+kind = "sourced"
+statement = "An output name with %d stands for the page number in convert and draw. The client refuses % in each output name."
+source = "sources/mutool-manual-3.txt"
+revision = "1.28.7"
+read = "the entry -o of draw"
+
+[[facts]]
+kind = "inference"
+statement = "Signing and both password jobs run through mutool run, whose script reads the password from a file. The command line of mutool takes passwords only as arguments."
+
+[[facts]]
+kind = "inference"
+statement = "The option string of MuPDF separates options with a comma, so a password that holds a comma cannot pass. The client refuses it."
+
+[[facts]]
+kind = "inference"
+statement = "Rewrites keep the shape of their input. The shared PDF check refuses valid shapes such as an indirect media box, so a rewrite relies on a reopen without repair, the page count, and the end marker. New PDFs of convert, read-scan, and create pass the shared check."
+
+[[facts]]
+kind = "inference"
+statement = "mutool pages leaves out the boxes that a page inherits, and mutool info does too. list-pages reads them with a script and marks them."
+
+[[facts]]
+kind = "inference"
+statement = "mutool trim finds no box that a page inherits from the page tree, with -f too. A copy by merge holds the box in each page, and trim then works."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: these flags tune a result and stay out of the inventory: antialiasing, gamma, ICC profiles, bands, threads, spot colors, box and size of a render, EPUB layout, skew, image resampling, appearance streams, font subsets, and the search and text option strings. The render formats pkm, j2k, and psd are out too."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: merge takes whole files. Keep pages with clean --pages first. Rendering with another layer state is out too."
+
+[[facts]]
+kind = "inference"
+statement = "run-script gives the script a private output path. It cannot keep a script from other files, so the skill asks for trusted scripts only."
+
+[[facts]]
+kind = "inference"
+statement = "XPS input comes from the manual. No experiment read one. PDF, PNG, SVG, CBZ, and EPUB inputs were read."
+
+[[experiments]]
+command = "mutool merge -o mm.pdf two.pdf junk.pdf"
+result = "exit 0; mm.pdf holds only the pages of two.pdf"
+
+[[experiments]]
+command = "mutool pages two.pdf 9"
+result = "exit 0; page 2 of 2"
+
+[[experiments]]
+command = "mutool pages trunc.pdf"
+result = "exit 139, a segmentation fault"
+
+[[experiments]]
+command = "mutool draw -F png -r 150, twice"
+result = "equal bytes; each format of the live plan is deterministic but encryption and signing"
+
+[[experiments]]
+command = "ncly mupdftools convert a.epub ep.pdf"
+result = "exit 0; the text of the PDF is 'Hello EPUB'"
+
+[[experiments]]
+command = "ncly mupdftools clean broken.pdf r.pdf"
+result = "exit 0; a PDF with a wrong startxref opens again with 2 pages"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: mutool repairs a cut PDF, pads a truncated image, and skips a zlib error with exit 0, and the text or the picture can then be wrong. Only stderr tells it. The provider refuses such an input, and only clean accepts a PDF that needs a repair."
+source = "sources/mutool-damage.txt"
+revision = "1.28.7"
+read = "E-BROKEN-DATA and E-MESSAGES"
+
+[[facts]]
+kind = "sourced"
+statement = "Each error line of MuPDF names its class. A format, syntax, library, limit, or unsupported error of a failed run blames the data of the input. A system or argument error does not. convert and draw can also copy a damaged image, or leave a blank page, with exit 0, so the provider draws the pages once in memory first."
+source = "sources/mutool-damage.txt"
+revision = "1.28.7"
+read = "E-CLASSES and E-BLANK"
