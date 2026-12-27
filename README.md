@@ -55,6 +55,7 @@ Nicely combines a small Go core with external `ncly-<slug>` providers:
 
 - Core commands: `auth`, `completion`, `describe`, `doctor`, and `run`, plus the bundled `skill` provider
 - First-party providers in `providers/`, for jobs such as transcription, video, audio, and PDF files
+- Distilled image provider in `providers/`: `darktable-cli`
 - Standalone external providers built from the Copier template, such as `ncly-video-convert` and `ncly-image-shrink`
 
 See [First-party providers](docs/reference/providers.md) for the full list, prerequisites, keys, and verification details.
