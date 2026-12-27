@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "1c3068ca96cd51edb2bc9a5e2fb68a42db96afc50b53683d446d0873c86389f7"
+selection_sha256 = "30ccfb9de5cc29988514e1dceff18be85837391f22773b30ec7c1ded12d79b08"
 
 [[jobs]]
 id = "text"
@@ -120,7 +120,7 @@ source = "whisper-cli"
 flags = ["-di"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the split by speaker and the download of models"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "version"

@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "1ea8ca50aad01b58efe1470f218105801c453fef25253a869d19ab32556157da"
+inventory_sha256 = "d88b6ee5f5466c5677482d74c943c228c91871f2fae1d6819abc81ef158106be"
+previous_sha256 = "1c3068ca96cd51edb2bc9a5e2fb68a42db96afc50b53683d446d0873c86389f7"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 request = "text, subtitles, JSON, CSV, translation to English and language detection, with a model that is already on the machine. Leave out the split by speaker and the download of models"
 
 [[waves]]
