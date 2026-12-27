@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "unison sync"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "2.54.0"
+evidence = "providers/unison/live.json:14"
 
 [[jobs]]
 id = "prefer"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "unison prefer"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "2.54.0"
+evidence = "providers/unison/live.json:80"
 
 [[jobs]]
 id = "path"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "unison path"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "2.54.0"
+evidence = "providers/unison/live.json:147"
 
 [[jobs]]
 id = "graphic"
