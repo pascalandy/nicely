@@ -143,7 +143,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper mp4"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:889"
 
 [[jobs]]
 id = "auth"
