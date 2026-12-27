@@ -11,6 +11,7 @@ This page is part of [First-party providers](../providers.md).
 | `hunspell` | external | `hunspell` | none | none | Check, correct, and analyze the spelling of local text files, and list dictionaries | Distilled; verified with `just distill verify` |
 | `jrnl` | external | `jrnl` | none | none | Write, search, count, export, and import the entries of plain-text jrnl journals | Distilled; verified with `just distill verify` |
 | `kepubify` | external | `kepubify` | none | none | Convert an EPUB book to a Kobo EPUB book, with typographic punctuation, extra CSS, hyphenation, or replaced text | Distilled; verified with `just distill verify` |
+| `languagetool` | external | `languagetool`, `java` | none | none | Check grammar, analyze words and preview corrections in local text | All 11 commands passed live assertions with LanguageTool 6.8. |
 | `libreoffice` | external | `soffice`, `basename`, `dirname`, `ls`, `uname`, `grep`, `sed` | none | none | Convert local office files and read text or embedded scripts | Distilled; verified with `just distill verify` |
 | `markitdown` | external | `markitdown` | none | none | Convert local office files, PDFs, web pages, e-books, and data files to Markdown | Distilled; verified with `just distill verify` |
 | `pandoc` | external | `pandoc`, `typst` | none | none | Convert documents. Only PDF needs Typst. Save reference files, extract media inline or to ZIP, evaluate Lua arithmetic, and inspect formats and templates | Distilled; verified with `just distill verify` |
