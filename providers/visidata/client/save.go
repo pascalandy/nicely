@@ -17,13 +17,17 @@ import (
 
 func (r Request) canSave() bool {
 	switch r.Format {
-	case "csv", "json", "jsonl", "jsonla", "tsv", "html", "sqlite", "rec", "lsv", "md", "jira", "fixed", "psv", "usv":
+	case "xlsx", "npy", "parquet", "arrow", "csv", "json", "jsonl", "jsonla", "tsv", "html", "sqlite", "rec", "lsv", "md", "jira", "fixed", "psv", "usv":
 	default:
 		return false
 	}
 	for i, row := range r.Rows {
 		for _, v := range row {
 			switch r.Format {
+			case "xlsx":
+				if strings.HasPrefix(v, "=") || v == "" || len([]rune(v)) > 32767 {
+					return false
+				}
 			case "psv", "md", "jira":
 				if strings.Contains(v, "|") || i == 0 && strings.HasSuffix(v, "_href") && r.Format != "psv" {
 					return false
@@ -131,6 +135,10 @@ func objects(data []byte, rows [][]string, lines bool) bool {
 func (r Request) verify(ctx context.Context, call provider.Call, manifest []byte, dir string, data []byte) bool {
 	if len(data) == 0 {
 		return false
+	}
+	if binaryFormat(r.Format) {
+		rows, err := localRows(ctx, call, manifest, r.Format, dir+"/result."+r.Format)
+		return err == nil && sameRows(r.Rows, rows)
 	}
 	switch r.Format {
 	case "sqlite":

@@ -109,3 +109,11 @@ other = "This output format is unsupported or would change a cell."
 ["visidata.hint.format"]
 description = "format hint for VisiData"
 other = "Choose a supported extension such as .tsv or .json and avoid ambiguous separators or padding."
+
+["visidata.modules"]
+description = "Missing Python dependency for the selected file format"
+other = "Python cannot load the module for this file format."
+
+["visidata.modules.hint"]
+description = "Python environment required for optional VisiData formats"
+other = "Use the VisiData Python environment with lxml for XML or HTML, openpyxl for XLSX, pyarrow for Arrow or Parquet, or numpy for NPY."

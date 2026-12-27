@@ -34,7 +34,7 @@ result = "Exit 0, TSV on stdout and a 57357-byte vd.pyprof in the working direct
 
 [[facts]]
 kind = "sourced"
-statement = "The local -f loaders and -of savers are selected by extension. SQLite and rec open a subsheet. The CLI reports missing openpyxl, pyarrow, numpy or lxml for the excluded conversions. A pipe inside PSV or Markdown adds a column. Fixed and Markdown pad cells. Compare complete output against source values and reject ambiguous cells."
+statement = "The local -f loaders and -of savers are selected by extension. SQLite and rec open a subsheet. Offline trials with lxml 6.2.1, openpyxl 3.1.5, pyarrow 27.0.0 and numpy 2.5.5 read XML and HTML and preserved text cells in XLSX, Parquet, Arrow and NPY. HTML needs open-row on the table index. A pipe inside PSV or Markdown adds a column. Fixed and Markdown pad cells. Compare complete output against source values and reject ambiguous cells."
 source = "sources/cli.txt"
 revision = "3.5.1"
 read = "SUPPORTED SOURCES, EXAMPLES and local loader, saver and delimiter trials"

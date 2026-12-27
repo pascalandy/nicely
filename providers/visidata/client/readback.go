@@ -16,6 +16,10 @@ import (
 func (r Request) readBack(ctx context.Context, call provider.Call, manifest []byte, dir string, data []byte) error {
 	path := filepath.Join(dir, "result."+r.Format)
 	format := r.Format
+	// Binary artifacts were reopened by their native readers in verify.
+	if binaryFormat(format) {
+		return nil
+	}
 	if format == "tsv" {
 		if err := os.WriteFile(path, data, 0o600); err != nil {
 			return err

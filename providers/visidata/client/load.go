@@ -44,7 +44,7 @@ func (r *Request) load(ctx context.Context, call provider.Call, manifest []byte)
 	switch format {
 	case "csv":
 		r.Rows, err = csv.NewReader(bytes.NewReader(r.Data)).ReadAll()
-	case "json", "jsonl", "jsonla", "tsv", "psv", "usv", "fixed", "toml", "sqlite", "rec", "lsv":
+	case "json", "jsonl", "jsonla", "tsv", "psv", "usv", "fixed", "toml", "sqlite", "rec", "lsv", "xml", "html":
 		if format == "sqlite" && !sqliteFile(r.Data) {
 			return ErrInvalid
 		}
@@ -64,14 +64,22 @@ func (r *Request) load(ctx context.Context, call provider.Call, manifest []byte)
 				return err
 			}
 		}
-		r.Rows, err = loadRows(ctx, call, manifest, path, format)
+		markup := format == "xml" || format == "html"
+		if markup {
+			if bytes.Contains(r.Data, []byte("<!")) || bytes.Contains(r.Data, []byte("<?")) || bytes.ContainsRune(r.Data, 0) {
+				return ErrInvalid
+			}
+			r.Rows, err = markupRows(ctx, call, manifest, path, format)
+		} else {
+			r.Rows, err = loadRows(ctx, call, manifest, path, format)
+		}
 		if err != nil {
 			return err
 		}
 		if format == "lsv" && bytes.HasSuffix(r.Data, []byte("\n\n")) && len(r.Rows) > 1 && strings.Join(r.Rows[len(r.Rows)-1], "") == "" {
 			r.Rows = r.Rows[:len(r.Rows)-1]
 		}
-		if format == "sqlite" && !sameRows(original, r.Rows) || format != "sqlite" && !matchesSource(format, r.Data, r.Rows) {
+		if format == "sqlite" && !sameRows(original, r.Rows) || format != "sqlite" && !markup && !matchesSource(format, r.Data, r.Rows) {
 			return ErrInvalid
 		}
 		var buf bytes.Buffer

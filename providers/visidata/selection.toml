@@ -1,11 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "366509ebaac6eab1e9c5db5619127a84ea8d89b1681880080a88055a77bd1b32"
+inventory_sha256 = "e61df75314b53d0bc1b9c7a854a22ab03f33d5e30358e0b01e2a33a7448f264f"
 request = "all"
-previous_sha256 = "7ca8faf380df95718305ff1b855a0e8fbb0dd4efd1738148473391305b37835b"
-approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+previous_sha256 = "54a93f16f638ab330bb039e95040caf5840ff05a0109225735d512605365699e"
+approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["sheet", "export", "cell", "replay", "options", "profile", "read-tsv", "read-json", "read-jsonl", "read-psv", "read-usv", "read-jsonla", "read-fixed", "read-toml", "read-sqlite", "read-rec", "read-lsv", "write-csv", "write-json", "write-jsonl", "write-md", "write-html", "write-fixed", "write-usv", "write-psv", "write-lsv", "write-jsonla", "write-rec", "write-sqlite", "write-jira"]
+selected = ["sheet", "export", "cell", "replay", "options", "profile", "read-tsv", "read-json", "read-jsonl", "read-psv", "read-usv", "read-jsonla", "read-fixed", "read-toml", "read-sqlite", "read-rec", "read-lsv", "write-csv", "write-json", "write-jsonl", "write-md", "write-html", "write-fixed", "write-usv", "write-psv", "write-lsv", "write-jsonla", "write-rec", "write-sqlite", "write-jira", "read-xml", "read-html", "write-xlsx", "write-parquet", "write-arrow", "write-npy"]
