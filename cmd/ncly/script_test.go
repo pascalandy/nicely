@@ -26,6 +26,10 @@ import (
 func TestMain(m *testing.M) {
 	// Every command of the test binary refuses a plural message sent through Printer.T.
 	i18n.PluralGuard = true
+	if doctorClock() {
+		runDoctorClock(m)
+		return
+	}
 	testscript.Main(m, map[string]func(){
 		"ncly":       testNcly,
 		"closedpipe": closedPipe,
@@ -83,13 +87,6 @@ var fixtures = map[string]provider.Provider{
 	"taskwarrior": taskwarrior.Provider, "video-convert": convert.Provider, "video-subtitle": subtitle.Provider,
 }
 
-// testNcly runs ncly with a short cleanup and the test keychain.
-func testNcly() {
-	shortCleanup()
-	useTestKeychain()
-	main()
-}
-
 // shortCleanup gives cleanup 4 seconds instead of 15, so that a scenario
 // reaches the SIGKILL of cleanup quickly. The drain limit keeps its 2
 // seconds, so the scenarios still tell the two clocks apart. A scenario that
@@ -105,6 +102,10 @@ func shortCleanup() {
 // TestScripts runs core's scenarios, then those of each provider and of
 // each fixture provider, which keep theirs in their own folder.
 func TestScripts(t *testing.T) {
+	if doctorClock() {
+		testDoctorClock(t)
+		return
+	}
 	core, others := scriptDirs(filepath.Join("..", ".."))
 	t.Run("core", func(t *testing.T) { runScripts(t, core, setupHome) })
 	for _, dir := range others {

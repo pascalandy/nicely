@@ -65,6 +65,7 @@ env NCLY_TEST_KEYCHAIN=
 cp seed.jsonl test-keychain.jsonl
 env NCLY_TEST_KEYCHAIN=hang
 env OPENAI_API_KEY=oa-from-env
+env NCLY_TEST_DOCTOR_CLOCK=1
 exec ncly doctor --timeout 6s --json
 stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRING_ENV_ONLY",'
 grep -count=1 '"call":"get"' test-keychain.jsonl
@@ -80,6 +81,7 @@ stdout '\{"id":"hello\.plain","component":"hello","status":"pass",'
 ! stdout '"component":"(core|providers|hello)","status":"fail"'
 grep -count=1 '"call":"get"' test-keychain.jsonl
 env NCLY_TEST_KEYCHAIN=
+env NCLY_TEST_DOCTOR_CLOCK=
 
 # A keychain that answers its check, then refuses a read, warns with KEYRING_ENV_ONLY:
 # auth.keychain gives the keychain's state after the last read
@@ -118,7 +120,9 @@ answer stderr INTERRUPTED
 env NCLY_TEST_KEYCHAIN=unavailable
 env DEEPGRAM_API_KEY=dg-from-env
 env OPENAI_API_KEY=oa-from-env
+env NCLY_TEST_DOCTOR_CLOCK=1
 exits 78 ncly doctor auth --timeout 20ms --json
+env NCLY_TEST_DOCTOR_CLOCK=
 stdout '\{"id":"auth\.keychain","component":"auth","status":"warn","code":"KEYRING_ENV_ONLY",'
 stdout '\{"id":"auth\.deepgram","component":"auth","status":"fail","code":"CHECK_TIMEOUT",'
 env NCLY_TEST_KEYCHAIN=
