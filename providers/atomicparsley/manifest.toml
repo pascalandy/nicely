@@ -1,0 +1,835 @@
+format_version = 1
+contract_version = 1
+domain = "atomicparsley"
+
+[programs.atomicparsley]
+version = "20240608.083822.0"
+install = { brew = ["brew", "install", "atomicparsley"], pacman = ["sudo", "pacman", "-S", "atomicparsley"] }
+
+[[errors]]
+code = "ATOMICPARSLEY_OUTPUT_CONFLICT"
+exit = 1
+commands = ["atomicparsley extract-art", "atomicparsley dump", "atomicparsley extract-file", "atomicparsley extract-files", "atomicparsley extract-picture", "atomicparsley remove", "atomicparsley clear", "atomicparsley clean", "atomicparsley compact", "atomicparsley ipod", "atomicparsley clear-art", "atomicparsley delete", "atomicparsley set", "atomicparsley set-iso", "atomicparsley set-id3", "atomicparsley set-3gp", "atomicparsley embed"]
+modes = ["run"]
+
+[[commands]]
+path = "atomicparsley"
+summary = "atomicparsley.summary"
+examples = ["ncly atomicparsley tree audio.mp4"]
+
+[[commands]]
+path = "atomicparsley tree"
+summary = "atomicparsley.tree"
+examples = ["ncly atomicparsley tree M4A.mp4"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "atoms"]
+[commands.result.schema.properties]
+kind = { type = "string" }
+count = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+atoms = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "atomicparsley show"
+summary = "atomicparsley.show"
+examples = ["ncly atomicparsley show tagged.mp4"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "tags"]
+[commands.result.schema.properties]
+kind = { type = "string" }
+count = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+tags = { type = "array", items = { type = "object" } }
+brands = { type = "array", items = { type = "string" } }
+schemes = { type = "array", items = { type = "string" } }
+pictures = { type = "integer" }
+
+[[commands]]
+path = "atomicparsley extract-art"
+summary = "atomicparsley.extract-art"
+examples = ["ncly atomicparsley extract-art tagged.mp4 cover.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley dump"
+summary = "atomicparsley.dump"
+examples = ["ncly atomicparsley dump M4A.mp4 data.bin --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley extract-file"
+summary = "atomicparsley.extract-file"
+examples = ["ncly atomicparsley extract-file embedded.mp4 data.bin --name abcd --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "name", value = "value", summary = "atomicparsley.flag-name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley extract-files"
+summary = "atomicparsley.extract-files"
+examples = ["ncly atomicparsley extract-files embedded.mp4 data.bin --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley extract-picture"
+summary = "atomicparsley.extract-picture"
+examples = ["ncly atomicparsley extract-picture picture.mp4 cover.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley remove"
+summary = "atomicparsley.remove"
+examples = ["ncly atomicparsley remove tagged.mp4 out.mp4 moov.udta.meta.ilst.©nam --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+  { name = "value", required = true, summary = "atomicparsley.value" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley clear"
+summary = "atomicparsley.clear"
+examples = ["ncly atomicparsley clear tagged.mp4 out.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley clean"
+summary = "atomicparsley.clean"
+examples = ["ncly atomicparsley clean foobar.m4a out.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley compact"
+summary = "atomicparsley.compact"
+examples = ["ncly atomicparsley compact M4A.mp4 out.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley ipod"
+summary = "atomicparsley.ipod"
+examples = ["ncly atomicparsley ipod video.mp4 out.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley clear-art"
+summary = "atomicparsley.clear-art"
+examples = ["ncly atomicparsley clear-art tagged.mp4 out.mp4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley delete"
+summary = "atomicparsley.delete"
+examples = ["ncly atomicparsley delete tagged.mp4 out.mp4 --tag artist --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "tag", value = "value", variadic = true, summary = "atomicparsley.delete-tag" },
+  { name = "domain", value = "value", summary = "atomicparsley.flag-domain" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley set"
+summary = "atomicparsley.set"
+examples = ["ncly atomicparsley set M4A.mp4 out.mp4 --artist Hello --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "artist", value = "value", summary = "atomicparsley.flag-artist" },
+  { name = "title", value = "value", summary = "atomicparsley.flag-title" },
+  { name = "album", value = "value", summary = "atomicparsley.flag-album" },
+  { name = "genre", value = "value", summary = "atomicparsley.flag-genre" },
+  { name = "track-number", value = "value", summary = "atomicparsley.flag-track-number" },
+  { name = "disk", value = "value", summary = "atomicparsley.flag-disk" },
+  { name = "comment", value = "value", summary = "atomicparsley.flag-comment" },
+  { name = "year", value = "value", summary = "atomicparsley.flag-year" },
+  { name = "lyrics", value = "value", summary = "atomicparsley.flag-lyrics" },
+  { name = "lyrics-file", value = "value", summary = "atomicparsley.flag-lyrics-file" },
+  { name = "composer", value = "value", summary = "atomicparsley.flag-composer" },
+  { name = "copyright", value = "value", summary = "atomicparsley.flag-copyright" },
+  { name = "grouping", value = "value", summary = "atomicparsley.flag-grouping" },
+  { name = "artwork", value = "value", variadic = true, summary = "atomicparsley.flag-artwork" },
+  { name = "bpm", value = "value", summary = "atomicparsley.flag-bpm" },
+  { name = "album-artist", value = "value", summary = "atomicparsley.flag-album-artist" },
+  { name = "compilation", value = "value", summary = "atomicparsley.flag-compilation" },
+  { name = "hdvideo", value = "value", summary = "atomicparsley.flag-hdvideo" },
+  { name = "advisory", value = "value", summary = "atomicparsley.flag-advisory" },
+  { name = "stik", value = "value", summary = "atomicparsley.flag-stik" },
+  { name = "description", value = "value", summary = "atomicparsley.flag-description" },
+  { name = "long-description", value = "value", summary = "atomicparsley.flag-long-description" },
+  { name = "store-description", value = "value", summary = "atomicparsley.flag-store-description" },
+  { name = "tv-network", value = "value", summary = "atomicparsley.flag-tv-network" },
+  { name = "tv-show", value = "value", summary = "atomicparsley.flag-tv-show" },
+  { name = "tv-episode", value = "value", summary = "atomicparsley.flag-tv-episode" },
+  { name = "tv-season-number", value = "value", summary = "atomicparsley.flag-tv-season-number" },
+  { name = "tv-episode-number", value = "value", summary = "atomicparsley.flag-tv-episode-number" },
+  { name = "podcast-flag", value = "value", summary = "atomicparsley.flag-podcast-flag" },
+  { name = "category", value = "value", summary = "atomicparsley.flag-category" },
+  { name = "keyword", value = "value", summary = "atomicparsley.flag-keyword" },
+  { name = "podcast-url", value = "value", summary = "atomicparsley.flag-podcast-url" },
+  { name = "podcast-guid", value = "value", summary = "atomicparsley.flag-podcast-guid" },
+  { name = "purchase-date", value = "value", summary = "atomicparsley.flag-purchase-date" },
+  { name = "encoding-tool", value = "value", summary = "atomicparsley.flag-encoding-tool" },
+  { name = "encoded-by", value = "value", summary = "atomicparsley.flag-encoded-by" },
+  { name = "ap-id", value = "value", summary = "atomicparsley.flag-ap-id" },
+  { name = "cn-id", value = "value", summary = "atomicparsley.flag-cn-id" },
+  { name = "ge-id", value = "value", summary = "atomicparsley.flag-ge-id" },
+  { name = "x-id", value = "value", summary = "atomicparsley.flag-x-id" },
+  { name = "gapless", value = "value", summary = "atomicparsley.flag-gapless" },
+  { name = "content-rating", value = "value", summary = "atomicparsley.flag-content-rating" },
+  { name = "sort-order", value = "value", variadic = true, summary = "atomicparsley.flag-sort-order" },
+  { name = "tag", value = "value", variadic = true, summary = "atomicparsley.flag-tag" },
+  { name = "information", value = "value", summary = "atomicparsley.flag-information" },
+  { name = "url", value = "value", summary = "atomicparsley.flag-url" },
+  { name = "tagtime", value = "value", summary = "atomicparsley.flag-tagtime" },
+  { name = "uuid", value = "value", variadic = true, summary = "atomicparsley.flag-uuid" },
+  { name = "rating", value = "value", summary = "atomicparsley.flag-rating" },
+  { name = "domain", value = "value", summary = "atomicparsley.flag-domain" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley set-iso"
+summary = "atomicparsley.set-iso"
+examples = ["ncly atomicparsley set-iso M4A.mp4 out.mp4 --copyright Hello --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "copyright", value = "value", summary = "atomicparsley.flag-copyright" },
+  { name = "language", value = "value", summary = "atomicparsley.flag-language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley set-id3"
+summary = "atomicparsley.set-id3"
+examples = ["ncly atomicparsley set-id3 bare.mp4 out.mp4 --frame TIT2=Hello --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "filename", value = "value", summary = "atomicparsley.flag-filename" },
+  { name = "image-type", value = "value", summary = "atomicparsley.flag-image-type" },
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "frame", value = "value", variadic = true, summary = "atomicparsley.flag-frame" },
+  { name = "language", value = "value", summary = "atomicparsley.flag-language" },
+  { name = "description", value = "value", summary = "atomicparsley.flag-set-id3-description" },
+  { name = "type", value = "value", summary = "atomicparsley.flag-type" },
+  { name = "data", value = "value", summary = "atomicparsley.flag-data" },
+  { name = "owner-id", value = "value", summary = "atomicparsley.flag-owner-id" },
+  { name = "group", value = "value", summary = "atomicparsley.flag-group" },
+  { name = "counter", value = "value", summary = "atomicparsley.flag-counter" },
+  { name = "rating", value = "value", summary = "atomicparsley.flag-set-id3-rating" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley set-3gp"
+summary = "atomicparsley.set-3gp"
+examples = ["ncly atomicparsley set-3gp 3gp6.mp4 out.mp4 --title Hello --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "notes", value = "value", summary = "atomicparsley.flag-notes" },
+  { name = "body", value = "value", summary = "atomicparsley.flag-body" },
+  { name = "role", value = "value", summary = "atomicparsley.flag-role" },
+  { name = "altitude", value = "value", summary = "atomicparsley.flag-altitude" },
+  { name = "longitude", value = "value", summary = "atomicparsley.flag-longitude" },
+  { name = "latitude", value = "value", summary = "atomicparsley.flag-latitude" },
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "title", value = "value", summary = "atomicparsley.flag-title" },
+  { name = "author", value = "value", summary = "atomicparsley.flag-author" },
+  { name = "performer", value = "value", summary = "atomicparsley.flag-performer" },
+  { name = "genre", value = "value", summary = "atomicparsley.flag-set-3gp-genre" },
+  { name = "description", value = "value", summary = "atomicparsley.flag-description" },
+  { name = "copyright", value = "value", summary = "atomicparsley.flag-copyright" },
+  { name = "album", value = "value", summary = "atomicparsley.flag-album" },
+  { name = "year", value = "value", summary = "atomicparsley.flag-set-3gp-year" },
+  { name = "rating", value = "value", summary = "atomicparsley.flag-set-3gp-rating" },
+  { name = "classification", value = "value", summary = "atomicparsley.flag-classification" },
+  { name = "keyword", value = "value", variadic = true, summary = "atomicparsley.flag-set-3gp-keyword" },
+  { name = "location", value = "value", summary = "atomicparsley.flag-location" },
+  { name = "language", value = "value", summary = "atomicparsley.flag-language" },
+  { name = "track", value = "value", summary = "atomicparsley.flag-track" },
+  { name = "entity", value = "value", summary = "atomicparsley.flag-entity" },
+  { name = "criteria", value = "value", summary = "atomicparsley.flag-criteria" },
+  { name = "index", value = "value", summary = "atomicparsley.flag-index" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley embed"
+summary = "atomicparsley.embed"
+examples = ["ncly atomicparsley embed M4A.mp4 out.mp4 note.txt --name abcd --type text/plain --description Note --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "input", required = true, summary = "atomicparsley.input" },
+  { name = "output", required = true, summary = "atomicparsley.output" },
+  { name = "value", required = true, summary = "atomicparsley.value" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "atomicparsley.force" },
+  { name = "name", value = "value", summary = "atomicparsley.flag-name" },
+  { name = "type", value = "value", summary = "atomicparsley.flag-type" },
+  { name = "description", value = "value", summary = "atomicparsley.flag-embed-description" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "messages"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+media_sha256 = { type = "string" }
+metadata_sha256 = { type = "string" }
+metadata_checksum = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks", "messages"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+messages = { type = "array", items = { type = "string" } }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "atomicparsley list"
+summary = "atomicparsley.list"
+examples = ["ncly atomicparsley list id3frames"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["atomicparsley"] }
+args = [
+  { name = "kind", required = true, summary = "atomicparsley.kind" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["kind", "entries"]
+[commands.result.schema.properties]
+kind = { type = "string" }
+count = { type = "integer" }
+messages = { type = "array", items = { type = "string" } }
+entries = { type = "array", items = { type = "object" } }

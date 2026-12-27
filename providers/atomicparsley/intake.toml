@@ -1,0 +1,54 @@
+[[facts]]
+kind = "sourced"
+statement = "AtomicParsley inspects local MPEG-4 files and edits iTunes, 3GPP, ISO, UUID and ID3 metadata. URL values are tags. No account or network is required."
+source = "sources/help.txt"
+revision = "20240608.083822.0"
+read = "Combined quick, long, reverseDNS, 3gp, ISO, file, uuid and ID3 help and version, normalized for UTF-8 and whitespace"
+
+[[facts]]
+kind = "inference"
+statement = "Scope uses canonical operations. Short aliases, extractPixToPath naming, padding, DeepScan, placement, language, encoding, optimization and output policy are tuning. Nicely controls publication. Human reports require shape checks and writes require independent output validation."
+
+[[experiments]]
+command = "atomicparsley M4A.mp4 --3gp-title Hello"
+result = "Exit 0 despite Skipping and No changes. Brand-specific edits may produce no output."
+
+[[experiments]]
+command = "atomicparsley M4A.mp4 --test"
+result = "Exit 0 with Atom ftyp, tree and Total size in bytes."
+
+[[experiments]]
+command = "atomicparsley embedded.mp4 --extract1uuid abcd and --extract-uuids"
+result = "Both extractors crash with signal 11 on AtomicParsley attachments. The provider reads the UUID payload length and copies its trailing bytes."
+
+[[experiments]]
+command = "atomicparsley M4A.mp4 --Rating '5 stars' -o rated.mp4"
+result = "Exit 0. The text report shows rate with value 5 stars."
+
+[[experiments]]
+command = "atomicparsley foobar.m4a --foobar2000Enema -o clean.m4a"
+result = "Removes moov.udta.tags. The reverse DNS tags in ilst are independent."
+
+[[facts]]
+kind = "inference"
+statement = "Path length and invalid MPEG-4 diagnostics indicate invalid input. Other nonzero exits and unverified successful edits map to RUNTIME. A changed destination has a separate conflict code."
+
+[[experiments]]
+command = "atomicparsley bare.mp4 --ID3Tag UFID Hello uniqueID=abc --ID3Tag POPM Hello rating=45 counter=3 -o frames.mp4"
+result = "UFID loses its identifier and POPM loses its counter. Isolated GRID and SIGN disappear. MCDI crashes on ordinary files. The provider reserves equal frame space and encodes these fields directly."
+
+[[experiments]]
+command = "atomicparsley frag.mp4 --title Track --output changed.mp4"
+result = "Fragment offsets can become stale even when media bytes match. Reject writes containing moof and verify relative stco and co64 positions after other edits."
+
+[[experiments]]
+command = "atomicparsley v.mp4 --DeepScan --iPod-uuid 1200"
+result = "The tool skips incompatible AVC tracks. Its size test uses integer division by 16 on each dimension and requires 301 to 1200 macroblocks."
+
+[[experiments]]
+command = "atomicparsley embedded.mp4 --textdata 1"
+result = "The program crashes with signal 11 on a UUID attachment. The provider renders tags from parsed atoms and uses --brands for scheme names."
+
+[[experiments]]
+command = "atomicparsley a.m4a --meta-uuid ab12 file n.txt mime-type=text/plain description=Value7128 --output out.mp4"
+result = "The file size overwrites the attachment header. Restore the description, suffix, MIME and length fields expected by APar_Extract_uuid_binary_file before verifying the payload."

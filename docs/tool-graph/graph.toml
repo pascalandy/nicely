@@ -1102,7 +1102,9 @@ status = "candidate"
 kind = "cli"
 collections = ["audio"]
 evidence = "brew 1,778"
-status = "candidate"
+status = "distilled"
+provider = "atomicparsley"
+access = "open"
 
 [tool.atomicparsley.install.macos]
 with = "brew"

@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "26b1e143d741bcde0ab0e67254d5d2a105e6c724af5079380d06272624dc0c75"
+request = "all"
+previous_sha256 = "20b317589648022f0d70cdd792904ccea41c98fc5ea50c221166a25148442b72"
+approval = "nicely ; oui, ajouter à la liste toute option oubliée si elle est déjà prouvée et si aucun contrôle ne change"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["set-rating", "tree", "tags", "brands", "extract-art", "dump", "extract-file", "extract-files", "extract-picture", "remove", "clear", "clean", "compact", "ipod", "clear-art", "delete", "set-artist", "set-title", "set-album", "set-genre", "set-tracknum", "set-disk", "set-comment", "set-year", "set-lyrics", "set-lyricsfile", "set-composer", "set-copyright", "set-grouping", "set-artwork", "set-bpm", "set-albumartist", "set-compilation", "set-hdvideo", "set-advisory", "set-stik", "set-description", "set-longdesc", "set-storedesc", "set-tvnetwork", "set-tvshowname", "set-tvepisode", "set-tvseasonnum", "set-tvepisodenum", "set-podcastflag", "set-category", "set-keyword", "set-podcasturl", "set-podcastguid", "set-purchasedate", "set-encodingtool", "set-encodedby", "set-apid", "set-cnid", "set-geid", "set-xid", "set-gapless", "set-contentrating", "set-sortorder", "set-rdnsatom", "set-iso-copyright", "set-information", "set-url", "set-tagtime", "set-meta-uuid", "set-id3tag", "set-3gp-title", "set-3gp-author", "set-3gp-performer", "set-3gp-genre", "set-3gp-description", "set-3gp-copyright", "set-3gp-album", "set-3gp-year", "set-3gp-rating", "set-3gp-classification", "set-3gp-keyword", "set-3gp-location", "embed", "id3frames-list", "genre-list", "genre-movie-id-list", "genre-tv-id-list", "imagetype-list", "language-list", "ratings-list", "stik-list"]

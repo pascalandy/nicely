@@ -1,0 +1,1264 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "atomicparsley"
+executable = "atomicparsley"
+public_name = "atomicparsley"
+version = "20240608.083822.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "20240608.083822.0"
+location = "sources/help.txt"
+sha256 = "6dc6871ce956bfee4cfa8547422e99db09817c5249717ce8ee4c5fc625c68689"
+items = ["set-rating", "tree", "tags", "brands", "extract-art", "dump", "extract-file", "extract-files", "extract-picture", "remove", "clear", "clean", "compact", "ipod", "clear-art", "delete", "set-artist", "set-title", "set-album", "set-genre", "set-tracknum", "set-disk", "set-comment", "set-year", "set-lyrics", "set-lyricsfile", "set-composer", "set-copyright", "set-grouping", "set-artwork", "set-bpm", "set-albumartist", "set-compilation", "set-hdvideo", "set-advisory", "set-stik", "set-description", "set-longdesc", "set-storedesc", "set-tvnetwork", "set-tvshowname", "set-tvepisode", "set-tvseasonnum", "set-tvepisodenum", "set-podcastflag", "set-category", "set-keyword", "set-podcasturl", "set-podcastguid", "set-purchasedate", "set-encodingtool", "set-encodedby", "set-apid", "set-cnid", "set-geid", "set-xid", "set-gapless", "set-contentrating", "set-sortorder", "set-rdnsatom", "set-iso-copyright", "set-information", "set-url", "set-tagtime", "set-meta-uuid", "set-id3tag", "set-3gp-title", "set-3gp-author", "set-3gp-performer", "set-3gp-genre", "set-3gp-description", "set-3gp-copyright", "set-3gp-album", "set-3gp-year", "set-3gp-rating", "set-3gp-classification", "set-3gp-keyword", "set-3gp-location", "embed", "id3frames-list", "genre-list", "genre-movie-id-list", "genre-tv-id-list", "imagetype-list", "language-list", "ratings-list", "stik-list", "help", "version"]
+
+[[jobs]]
+id = "tree"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "brands"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-art"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract-picture"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clear"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compact"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ipod"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clear-art"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-artist"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-title"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-album"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-genre"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tracknum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-disk"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-comment"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-year"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-lyrics"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-lyricsfile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-composer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-copyright"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-grouping"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-artwork"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-bpm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-albumartist"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-compilation"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-hdvideo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-advisory"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-stik"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-description"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-longdesc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-storedesc"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tvnetwork"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tvshowname"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tvepisode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tvseasonnum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tvepisodenum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-podcastflag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-category"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-keyword"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-podcasturl"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-podcastguid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-purchasedate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-encodingtool"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-encodedby"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-apid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-cnid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-geid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-xid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-gapless"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-contentrating"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-sortorder"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-rdnsatom"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-iso-copyright"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-information"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-url"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-tagtime"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-meta-uuid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-id3tag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-title"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-author"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-performer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-genre"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-description"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-copyright"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-album"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-year"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-rating"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-classification"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-keyword"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set-3gp-location"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "embed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "id3frames-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "genre-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "genre-movie-id-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "genre-tv-id-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "imagetype-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "language-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ratings-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stik-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "tree"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--test"]
+target = "result"
+job = "tree"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--textdata"]
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "brands"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--brands"]
+target = "result"
+job = "brands"
+
+[[coverage]]
+id = "extract-art"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--extractPix"]
+target = "result"
+job = "extract-art"
+
+[[coverage]]
+id = "dump"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--metaDump"]
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "extract-file"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--extract1uuid"]
+target = "result"
+job = "extract-file"
+
+[[coverage]]
+id = "extract-files"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--extract-uuids"]
+target = "result"
+job = "extract-files"
+
+[[coverage]]
+id = "extract-picture"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--ID3Tag", "APIC", "extract"]
+target = "result"
+job = "extract-picture"
+
+[[coverage]]
+id = "remove"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--manualAtomRemove"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "clear"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--metaEnema"]
+target = "result"
+job = "clear"
+
+[[coverage]]
+id = "clean"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--foobar2000Enema"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "compact"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--freefree"]
+target = "result"
+job = "compact"
+
+[[coverage]]
+id = "ipod"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--iPod-uuid"]
+target = "result"
+job = "ipod"
+
+[[coverage]]
+id = "clear-art"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--artwork", "REMOVE_ALL"]
+target = "result"
+job = "clear-art"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--artist", "\"\""]
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "set-artist"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--artist"]
+target = "result"
+job = "set-artist"
+
+[[coverage]]
+id = "set-title"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--title"]
+target = "result"
+job = "set-title"
+
+[[coverage]]
+id = "set-album"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--album"]
+target = "result"
+job = "set-album"
+
+[[coverage]]
+id = "set-genre"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--genre"]
+target = "result"
+job = "set-genre"
+
+[[coverage]]
+id = "set-tracknum"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--tracknum"]
+target = "result"
+job = "set-tracknum"
+
+[[coverage]]
+id = "set-disk"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--disk"]
+target = "result"
+job = "set-disk"
+
+[[coverage]]
+id = "set-comment"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--comment"]
+target = "result"
+job = "set-comment"
+
+[[coverage]]
+id = "set-year"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--year"]
+target = "result"
+job = "set-year"
+
+[[coverage]]
+id = "set-lyrics"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--lyrics"]
+target = "result"
+job = "set-lyrics"
+
+[[coverage]]
+id = "set-lyricsfile"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--lyricsFile"]
+target = "result"
+job = "set-lyricsfile"
+
+[[coverage]]
+id = "set-composer"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--composer"]
+target = "result"
+job = "set-composer"
+
+[[coverage]]
+id = "set-copyright"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--copyright"]
+target = "result"
+job = "set-copyright"
+
+[[coverage]]
+id = "set-grouping"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--grouping"]
+target = "result"
+job = "set-grouping"
+
+[[coverage]]
+id = "set-artwork"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--artwork"]
+target = "result"
+job = "set-artwork"
+
+[[coverage]]
+id = "set-bpm"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--bpm"]
+target = "result"
+job = "set-bpm"
+
+[[coverage]]
+id = "set-albumartist"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--albumArtist"]
+target = "result"
+job = "set-albumartist"
+
+[[coverage]]
+id = "set-compilation"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--compilation"]
+target = "result"
+job = "set-compilation"
+
+[[coverage]]
+id = "set-hdvideo"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--hdvideo"]
+target = "result"
+job = "set-hdvideo"
+
+[[coverage]]
+id = "set-advisory"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--advisory"]
+target = "result"
+job = "set-advisory"
+
+[[coverage]]
+id = "set-stik"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--stik"]
+target = "result"
+job = "set-stik"
+
+[[coverage]]
+id = "set-description"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--description"]
+target = "result"
+job = "set-description"
+
+[[coverage]]
+id = "set-longdesc"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--longdesc"]
+target = "result"
+job = "set-longdesc"
+
+[[coverage]]
+id = "set-storedesc"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--storedesc"]
+target = "result"
+job = "set-storedesc"
+
+[[coverage]]
+id = "set-tvnetwork"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--TVNetwork"]
+target = "result"
+job = "set-tvnetwork"
+
+[[coverage]]
+id = "set-tvshowname"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--TVShowName"]
+target = "result"
+job = "set-tvshowname"
+
+[[coverage]]
+id = "set-tvepisode"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--TVEpisode"]
+target = "result"
+job = "set-tvepisode"
+
+[[coverage]]
+id = "set-tvseasonnum"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--TVSeasonNum"]
+target = "result"
+job = "set-tvseasonnum"
+
+[[coverage]]
+id = "set-tvepisodenum"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--TVEpisodeNum"]
+target = "result"
+job = "set-tvepisodenum"
+
+[[coverage]]
+id = "set-podcastflag"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--podcastFlag"]
+target = "result"
+job = "set-podcastflag"
+
+[[coverage]]
+id = "set-category"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--category"]
+target = "result"
+job = "set-category"
+
+[[coverage]]
+id = "set-keyword"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--keyword"]
+target = "result"
+job = "set-keyword"
+
+[[coverage]]
+id = "set-podcasturl"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--podcastURL"]
+target = "result"
+job = "set-podcasturl"
+
+[[coverage]]
+id = "set-podcastguid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--podcastGUID"]
+target = "result"
+job = "set-podcastguid"
+
+[[coverage]]
+id = "set-purchasedate"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--purchaseDate"]
+target = "result"
+job = "set-purchasedate"
+
+[[coverage]]
+id = "set-encodingtool"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--encodingTool"]
+target = "result"
+job = "set-encodingtool"
+
+[[coverage]]
+id = "set-encodedby"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--encodedBy"]
+target = "result"
+job = "set-encodedby"
+
+[[coverage]]
+id = "set-apid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--apID"]
+target = "result"
+job = "set-apid"
+
+[[coverage]]
+id = "set-cnid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--cnID"]
+target = "result"
+job = "set-cnid"
+
+[[coverage]]
+id = "set-geid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--geID"]
+target = "result"
+job = "set-geid"
+
+[[coverage]]
+id = "set-xid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--xID"]
+target = "result"
+job = "set-xid"
+
+[[coverage]]
+id = "set-gapless"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--gapless"]
+target = "result"
+job = "set-gapless"
+
+[[coverage]]
+id = "set-contentrating"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--contentRating"]
+target = "result"
+job = "set-contentrating"
+
+[[coverage]]
+id = "set-sortorder"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--sortOrder"]
+target = "result"
+job = "set-sortorder"
+
+[[coverage]]
+id = "set-rdnsatom"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--rDNSatom"]
+target = "result"
+job = "set-rdnsatom"
+
+[[coverage]]
+id = "set-iso-copyright"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--ISO-copyright"]
+target = "result"
+job = "set-iso-copyright"
+
+[[coverage]]
+id = "set-information"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--information"]
+target = "result"
+job = "set-information"
+
+[[coverage]]
+id = "set-url"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--url"]
+target = "result"
+job = "set-url"
+
+[[coverage]]
+id = "set-tagtime"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--tagtime"]
+target = "result"
+job = "set-tagtime"
+
+[[coverage]]
+id = "set-meta-uuid"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--meta-uuid"]
+target = "result"
+job = "set-meta-uuid"
+
+[[coverage]]
+id = "set-id3tag"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--ID3Tag"]
+target = "result"
+job = "set-id3tag"
+
+[[coverage]]
+id = "set-3gp-title"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-title"]
+target = "result"
+job = "set-3gp-title"
+
+[[coverage]]
+id = "set-3gp-author"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-author"]
+target = "result"
+job = "set-3gp-author"
+
+[[coverage]]
+id = "set-3gp-performer"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-performer"]
+target = "result"
+job = "set-3gp-performer"
+
+[[coverage]]
+id = "set-3gp-genre"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-genre"]
+target = "result"
+job = "set-3gp-genre"
+
+[[coverage]]
+id = "set-3gp-description"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-description"]
+target = "result"
+job = "set-3gp-description"
+
+[[coverage]]
+id = "set-3gp-copyright"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-copyright"]
+target = "result"
+job = "set-3gp-copyright"
+
+[[coverage]]
+id = "set-3gp-album"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-album"]
+target = "result"
+job = "set-3gp-album"
+
+[[coverage]]
+id = "set-3gp-year"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-year"]
+target = "result"
+job = "set-3gp-year"
+
+[[coverage]]
+id = "set-3gp-rating"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-rating"]
+target = "result"
+job = "set-3gp-rating"
+
+[[coverage]]
+id = "set-3gp-classification"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-classification"]
+target = "result"
+job = "set-3gp-classification"
+
+[[coverage]]
+id = "set-3gp-keyword"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-keyword"]
+target = "result"
+job = "set-3gp-keyword"
+
+[[coverage]]
+id = "set-3gp-location"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--3gp-location"]
+target = "result"
+job = "set-3gp-location"
+
+[[coverage]]
+id = "embed"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--meta-uuid", "file"]
+target = "result"
+job = "embed"
+
+[[coverage]]
+id = "id3frames-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--ID3frames-list"]
+target = "result"
+job = "id3frames-list"
+
+[[coverage]]
+id = "genre-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--genre-list"]
+target = "result"
+job = "genre-list"
+
+[[coverage]]
+id = "genre-movie-id-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--genre-movie-id-list"]
+target = "result"
+job = "genre-movie-id-list"
+
+[[coverage]]
+id = "genre-tv-id-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--genre-tv-id-list"]
+target = "result"
+job = "genre-tv-id-list"
+
+[[coverage]]
+id = "imagetype-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--imagetype-list"]
+target = "result"
+job = "imagetype-list"
+
+[[coverage]]
+id = "language-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--language-list"]
+target = "result"
+job = "language-list"
+
+[[coverage]]
+id = "ratings-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--ratings-list"]
+target = "result"
+job = "ratings-list"
+
+[[coverage]]
+id = "stik-list"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--stik-list"]
+target = "result"
+job = "stik-list"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "set-rating"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "set-rating"
+source_id = "help"
+kind = "operation"
+source = "atomicparsley"
+flags = ["--Rating"]
+target = "result"
+job = "set-rating"

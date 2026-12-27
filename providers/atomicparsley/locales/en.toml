@@ -1,0 +1,675 @@
+["atomicparsley.summary"]
+description = "AtomicParsley summary message"
+other = "Inspect MPEG-4 atoms and edit metadata in a separate copy"
+
+["atomicparsley.input"]
+description = "AtomicParsley input message"
+other = "Source MPEG-4 file"
+
+["atomicparsley.output"]
+description = "AtomicParsley output message"
+other = "Destination file"
+
+["atomicparsley.value"]
+description = "AtomicParsley value message"
+other = "Metadata value or attachment path"
+
+["atomicparsley.force"]
+description = "AtomicParsley force message"
+other = "Replace an existing output file"
+
+["atomicparsley.invalid"]
+description = "AtomicParsley invalid guidance"
+other = "The metadata request is invalid."
+
+["atomicparsley.fix"]
+description = "AtomicParsley fix message"
+other = "Check the source, tag value and distinct output path."
+
+["atomicparsley.runtime"]
+description = "AtomicParsley runtime message"
+other = "AtomicParsley returned no verifiable result."
+
+["atomicparsley.retry"]
+description = "AtomicParsley retry message"
+other = "Check the file brand and whether the requested tag is supported."
+
+["atomicparsley.done"]
+description = "AtomicParsley done message"
+other = "Saved {{.Path}}"
+
+["atomicparsley.plan"]
+description = "AtomicParsley plan message"
+other = "Would save {{.Path}}"
+
+["atomicparsley.report"]
+description = "AtomicParsley report message"
+other = "Report for {{.Path}}"
+
+["atomicparsley.kind"]
+description = "AtomicParsley kind message"
+other = "Choose genre, genre-movie-id, genre-tv-id, stik, language, ratings, imagetype or id3frames"
+
+["atomicparsley.conflict"]
+description = "AtomicParsley conflict message"
+other = "The destination changed during this call. Its current contents were kept."
+
+["atomicparsley.tree"]
+description = "AtomicParsley tree message"
+other = "Inspect the MPEG-4 atom tree"
+
+["atomicparsley.show"]
+description = "AtomicParsley show message"
+other = "Inspect brands, schemes, tags and pictures"
+
+["atomicparsley.extract-art"]
+description = "AtomicParsley extract-art message"
+other = "Extract a single cover image"
+
+["atomicparsley.dump"]
+description = "AtomicParsley dump message"
+other = "Save the user data atom"
+
+["atomicparsley.extract-file"]
+description = "AtomicParsley extract-file message"
+other = "Extract a named UUID attachment"
+
+["atomicparsley.flag-name"]
+description = "AtomicParsley flag-name guidance"
+other = "Supply a four-character UUID name using letters, digits, underscores or internal hyphens."
+
+["atomicparsley.extract-files"]
+description = "AtomicParsley extract-files message"
+other = "Extract one attachment directly or several as a ZIP archive"
+
+["atomicparsley.extract-picture"]
+description = "AtomicParsley extract-picture message"
+other = "Extract an ID3 picture"
+
+["atomicparsley.remove"]
+description = "AtomicParsley remove message"
+other = "Remove a named metadata atom"
+
+["atomicparsley.clear"]
+description = "AtomicParsley clear message"
+other = "Clear iTunes metadata"
+
+["atomicparsley.clean"]
+description = "AtomicParsley clean message"
+other = "Remove foobar2000 metadata"
+
+["atomicparsley.compact"]
+description = "AtomicParsley compact message"
+other = "Remove filler atoms"
+
+["atomicparsley.ipod"]
+description = "AtomicParsley ipod message"
+other = "Add an iPod video UUID"
+
+["atomicparsley.clear-art"]
+description = "AtomicParsley clear-art message"
+other = "Remove all cover art"
+
+["atomicparsley.delete"]
+description = "AtomicParsley delete message"
+other = "Delete named tags"
+
+["atomicparsley.delete-tag"]
+description = "AtomicParsley delete-tag guidance"
+other = "Name a tag flag such as artist or title. Repeat for additional tags."
+
+["atomicparsley.flag-domain"]
+description = "AtomicParsley flag-domain guidance"
+other = "Give the reverse DNS domain for --tag, such as org.example."
+
+["atomicparsley.set"]
+description = "AtomicParsley set message"
+other = "Write iTunes and UUID tags together"
+
+["atomicparsley.flag-artist"]
+description = "AtomicParsley flag-artist guidance"
+other = "Name the performing artist."
+
+["atomicparsley.flag-title"]
+description = "AtomicParsley flag-title guidance"
+other = "Set the track title."
+
+["atomicparsley.flag-album"]
+description = "AtomicParsley flag-album guidance"
+other = "Name the album containing the track."
+
+["atomicparsley.flag-genre"]
+description = "AtomicParsley flag-genre guidance"
+other = "Set a genre from ncly atomicparsley list genre or enter a custom name."
+
+["atomicparsley.flag-track-number"]
+description = "AtomicParsley flag-track-number guidance"
+other = "Give the track number as N or N/TOTAL, with each number from 0 to 65535."
+
+["atomicparsley.flag-disk"]
+description = "AtomicParsley flag-disk guidance"
+other = "Give the disc number as N or N/TOTAL, with each number from 0 to 65535."
+
+["atomicparsley.flag-comment"]
+description = "AtomicParsley flag-comment guidance"
+other = "Add a short comment to the track."
+
+["atomicparsley.flag-year"]
+description = "AtomicParsley flag-year guidance"
+other = "Supply a four-digit release year or an RFC 3339 timestamp."
+
+["atomicparsley.flag-lyrics"]
+description = "AtomicParsley flag-lyrics guidance"
+other = "Store the full lyrics as UTF-8 text."
+
+["atomicparsley.flag-lyrics-file"]
+description = "AtomicParsley flag-lyrics-file guidance"
+other = "Read lyrics from a nonempty UTF-8 file separate from the output."
+
+["atomicparsley.flag-composer"]
+description = "AtomicParsley flag-composer guidance"
+other = "Name the composer of the work."
+
+["atomicparsley.flag-copyright"]
+description = "AtomicParsley flag-copyright guidance"
+other = "Supply the copyright notice as text."
+
+["atomicparsley.flag-grouping"]
+description = "AtomicParsley flag-grouping guidance"
+other = "Name the collection or work that groups these tracks."
+
+["atomicparsley.flag-artwork"]
+description = "AtomicParsley flag-artwork guidance"
+other = "Add a PNG or JPEG file. Repeat to include multiple images."
+
+["atomicparsley.flag-bpm"]
+description = "AtomicParsley flag-bpm guidance"
+other = "Set the tempo in whole beats per minute from 1 to 65535."
+
+["atomicparsley.flag-album-artist"]
+description = "AtomicParsley flag-album-artist guidance"
+other = "Name the main artist credited on the album."
+
+["atomicparsley.flag-compilation"]
+description = "AtomicParsley flag-compilation guidance"
+other = "Use true for a compilation or false to remove the marker."
+
+["atomicparsley.flag-hdvideo"]
+description = "AtomicParsley flag-hdvideo guidance"
+other = "Set HD video to 1 for 720p or 2 for 1080p. Use 0 to remove the marker."
+
+["atomicparsley.flag-advisory"]
+description = "AtomicParsley flag-advisory guidance"
+other = "Choose clean, explicit or remove for the content advisory."
+
+["atomicparsley.flag-stik"]
+description = "AtomicParsley flag-stik guidance"
+other = "Choose a media kind from ncly atomicparsley list stik, value=0 through value=255, or remove."
+
+["atomicparsley.flag-description"]
+description = "AtomicParsley flag-description guidance"
+other = "Supply a short description of the item."
+
+["atomicparsley.flag-long-description"]
+description = "AtomicParsley flag-long-description guidance"
+other = "Store the full description as UTF-8 text."
+
+["atomicparsley.flag-store-description"]
+description = "AtomicParsley flag-store-description guidance"
+other = "Supply the full store description as UTF-8 text."
+
+["atomicparsley.flag-tv-network"]
+description = "AtomicParsley flag-tv-network guidance"
+other = "Name the television network."
+
+["atomicparsley.flag-tv-show"]
+description = "AtomicParsley flag-tv-show guidance"
+other = "Name the television series."
+
+["atomicparsley.flag-tv-episode"]
+description = "AtomicParsley flag-tv-episode guidance"
+other = "Give the episode identifier as text."
+
+["atomicparsley.flag-tv-season-number"]
+description = "AtomicParsley flag-tv-season-number guidance"
+other = "Set the season number from 0 to 4294967295."
+
+["atomicparsley.flag-tv-episode-number"]
+description = "AtomicParsley flag-tv-episode-number guidance"
+other = "Set the episode number from 0 to 4294967295."
+
+["atomicparsley.flag-podcast-flag"]
+description = "AtomicParsley flag-podcast-flag guidance"
+other = "Use true for a podcast or false to remove the marker."
+
+["atomicparsley.flag-category"]
+description = "AtomicParsley flag-category guidance"
+other = "Set the podcast category as text."
+
+["atomicparsley.flag-keyword"]
+description = "AtomicParsley flag-keyword guidance"
+other = "Supply a keyword for search and discovery."
+
+["atomicparsley.flag-podcast-url"]
+description = "AtomicParsley flag-podcast-url guidance"
+other = "Give the URL of the podcast feed."
+
+["atomicparsley.flag-podcast-guid"]
+description = "AtomicParsley flag-podcast-guid guidance"
+other = "Give the unique identifier of the podcast episode."
+
+["atomicparsley.flag-purchase-date"]
+description = "AtomicParsley flag-purchase-date guidance"
+other = "Give an RFC 3339 purchase time or use timestamp for the current UTC time."
+
+["atomicparsley.flag-encoding-tool"]
+description = "AtomicParsley flag-encoding-tool guidance"
+other = "Name the software used to encode the media."
+
+["atomicparsley.flag-encoded-by"]
+description = "AtomicParsley flag-encoded-by guidance"
+other = "Name the person who encoded the media."
+
+["atomicparsley.flag-ap-id"]
+description = "AtomicParsley flag-ap-id guidance"
+other = "Give the iTunes account name associated with the purchase."
+
+["atomicparsley.flag-cn-id"]
+description = "AtomicParsley flag-cn-id guidance"
+other = "Set the iTunes Store content identifier from 0 to 4294967295."
+
+["atomicparsley.flag-ge-id"]
+description = "AtomicParsley flag-ge-id guidance"
+other = "Set the iTunes Store genre identifier from 0 to 4294967295. See ncly atomicparsley list genre-movie-id or genre-tv-id."
+
+["atomicparsley.flag-x-id"]
+description = "AtomicParsley flag-x-id guidance"
+other = "Give the external catalogue identifier as text."
+
+["atomicparsley.flag-gapless"]
+description = "AtomicParsley flag-gapless guidance"
+other = "Use true for gapless playback or false to remove the marker."
+
+["atomicparsley.flag-content-rating"]
+description = "AtomicParsley flag-content-rating guidance"
+other = "Choose a US content rating from ncly atomicparsley list ratings."
+
+["atomicparsley.flag-sort-order"]
+description = "AtomicParsley flag-sort-order guidance"
+other = "Use FIELD=VALUE for name, artist, albumartist, album, composer or show."
+
+["atomicparsley.flag-tag"]
+description = "AtomicParsley flag-tag guidance"
+other = "Supply NAME=VALUE and --domain for a reverse DNS field. Repeat for additional fields."
+
+["atomicparsley.flag-information"]
+description = "AtomicParsley flag-information guidance"
+other = "Store a private information note as UTF-8 text."
+
+["atomicparsley.flag-url"]
+description = "AtomicParsley flag-url guidance"
+other = "Store a URL as private UUID metadata."
+
+["atomicparsley.flag-tagtime"]
+description = "AtomicParsley flag-tagtime guidance"
+other = "Use timestamp to record the current UTC time."
+
+["atomicparsley.flag-uuid"]
+description = "AtomicParsley flag-uuid guidance"
+other = "Use NAME=TEXT with a four-character UUID name."
+
+["atomicparsley.flag-rating"]
+description = "AtomicParsley flag-rating guidance"
+other = "Supply a textual rating for the item."
+
+["atomicparsley.set-iso"]
+description = "AtomicParsley set-iso message"
+other = "Write an ISO copyright notice"
+
+["atomicparsley.flag-language"]
+description = "AtomicParsley flag-language guidance"
+other = "Choose a three-letter language code from ncly atomicparsley list language. The default is eng."
+
+["atomicparsley.set-id3"]
+description = "AtomicParsley set-id3 message"
+other = "Write ID3 frames and pictures"
+
+["atomicparsley.flag-frame"]
+description = "AtomicParsley flag-frame guidance"
+other = "Use ID=VALUE from ncly atomicparsley list id3frames. APIC takes a PNG or JPEG path."
+
+["atomicparsley.flag-type"]
+description = "AtomicParsley flag-type guidance"
+other = "Supply a MIME type such as image/png or text/plain."
+
+["atomicparsley.flag-data"]
+description = "AtomicParsley flag-data guidance"
+other = "Supply the private data for PRIV or the registration data for GRID."
+
+["atomicparsley.flag-owner-id"]
+description = "AtomicParsley flag-owner-id guidance"
+other = "Give the unique identifier associated with the UFID owner."
+
+["atomicparsley.flag-group"]
+description = "AtomicParsley flag-group guidance"
+other = "Set the GRID or SIGN group symbol from 128 to 240."
+
+["atomicparsley.flag-counter"]
+description = "AtomicParsley flag-counter guidance"
+other = "Set the POPM play count from 0 to 4294967295."
+
+["atomicparsley.set-3gp"]
+description = "AtomicParsley set-3gp message"
+other = "Write localized 3GPP assets"
+
+["atomicparsley.flag-author"]
+description = "AtomicParsley flag-author guidance"
+other = "Name the author of the 3GPP asset."
+
+["atomicparsley.flag-performer"]
+description = "AtomicParsley flag-performer guidance"
+other = "Name the artist performing the recorded work."
+
+["atomicparsley.flag-classification"]
+description = "AtomicParsley flag-classification guidance"
+other = "Set the classification label, optionally with --entity and --index."
+
+["atomicparsley.flag-location"]
+description = "AtomicParsley flag-location guidance"
+other = "Name the location described by the coordinates."
+
+["atomicparsley.flag-track"]
+description = "AtomicParsley flag-track guidance"
+other = "Set the track number on a 3GPP album from 1 to 255."
+
+["atomicparsley.flag-entity"]
+description = "AtomicParsley flag-entity guidance"
+other = "Give the four-byte rating or classification authority code."
+
+["atomicparsley.flag-criteria"]
+description = "AtomicParsley flag-criteria guidance"
+other = "Supply the four-byte rating criteria code."
+
+["atomicparsley.flag-index"]
+description = "AtomicParsley flag-index guidance"
+other = "Set the classification index from 0 to 65535."
+
+["atomicparsley.embed"]
+description = "AtomicParsley embed message"
+other = "Embed a named attachment"
+
+["atomicparsley.list"]
+description = "AtomicParsley list message"
+other = "List supported metadata values"
+
+["atomicparsley.flag-image-type"]
+description = "AtomicParsley flag-image-type guidance"
+other = "Choose an APIC picture type from 0x00 to 0x14 using ncly atomicparsley list imagetype."
+
+["atomicparsley.flag-filename"]
+description = "AtomicParsley flag-filename guidance"
+other = "Give the filename stored in the GEOB object."
+
+["atomicparsley.flag-latitude"]
+description = "AtomicParsley flag-latitude guidance"
+other = "Supply latitude from -90 to 90 degrees. A trailing S indicates south."
+
+["atomicparsley.flag-longitude"]
+description = "AtomicParsley flag-longitude guidance"
+other = "Supply longitude from -180 to 180 degrees. A trailing W indicates west."
+
+["atomicparsley.flag-altitude"]
+description = "AtomicParsley flag-altitude guidance"
+other = "Set altitude from -32767 to 32767 metres. A trailing B means below sea level."
+
+["atomicparsley.flag-role"]
+description = "AtomicParsley flag-role guidance"
+other = "Choose shooting, real or fictional for the location."
+
+["atomicparsley.flag-body"]
+description = "AtomicParsley flag-body guidance"
+other = "Name the astronomical body containing the location. The default is Earth."
+
+["atomicparsley.flag-notes"]
+description = "AtomicParsley flag-notes guidance"
+other = "Add text describing the location."
+
+["atomicparsley.flag"]
+description = "AtomicParsley flag guidance"
+other = "Invalid value for --{{.Flag}} in this command: {{.Value}}."
+
+["atomicparsley.quicktime"]
+description = "AtomicParsley quicktime guidance"
+other = "AtomicParsley does not support QuickTime movies with the qt brand."
+
+["atomicparsley.quicktime-hint"]
+description = "AtomicParsley quicktime-hint guidance"
+other = "Convert the movie to MPEG-4 before using this command."
+
+["atomicparsley.fragmented"]
+description = "AtomicParsley fragmented guidance"
+other = "AtomicParsley cannot safely write a fragmented MP4 containing moof atoms."
+
+["atomicparsley.fragmented-hint"]
+description = "AtomicParsley fragmented-hint guidance"
+other = "Use show or tree to inspect it, or remux it to a nonfragmented MP4 before editing."
+
+["atomicparsley.brand"]
+description = "AtomicParsley brand guidance"
+other = "AtomicParsley does not recognize MPEG-4 brand {{.Value}}."
+
+["atomicparsley.brand-hint"]
+description = "AtomicParsley brand-hint guidance"
+other = "Use a supported brand such as isom, mp42, M4A or 3gp6."
+
+["atomicparsley.itunes"]
+description = "AtomicParsley itunes guidance"
+other = "Brand {{.Value}} does not support iTunes tags."
+
+["atomicparsley.itunes-hint"]
+description = "AtomicParsley itunes-hint guidance"
+other = "Use ncly atomicparsley set-3gp for 3GPP assets or set-iso for copyright."
+
+["atomicparsley.threegp"]
+description = "AtomicParsley threegp guidance"
+other = "Brand {{.Value}} does not support 3GPP assets."
+
+["atomicparsley.threegp-hint"]
+description = "AtomicParsley threegp-hint guidance"
+other = "Use ncly atomicparsley set for iTunes tags or set-iso for copyright."
+
+["atomicparsley.id3"]
+description = "AtomicParsley id3 guidance"
+other = "Brand {{.Value}} does not advertise ID32 support."
+
+["atomicparsley.id3-hint"]
+description = "AtomicParsley id3-hint guidance"
+other = "Use a 3GPP release 7 file or one listing iso2 or mp42 as a compatible brand."
+
+["atomicparsley.size"]
+description = "AtomicParsley size guidance"
+other = "No AVC track meets the iPod macroblock range."
+
+["atomicparsley.size-hint"]
+description = "AtomicParsley size-hint guidance"
+other = "Use an avc1 track with more than 300 and at most 1200 macroblocks."
+
+["atomicparsley.profile"]
+description = "AtomicParsley profile guidance"
+other = "The AVC profile or level is incompatible with the iPod preset."
+
+["atomicparsley.profile-hint"]
+description = "AtomicParsley profile-hint guidance"
+other = "Use AVC Baseline profile 66 at level 3.0 or lower."
+
+["atomicparsley.length"]
+description = "AtomicParsley length guidance"
+other = "The value for --{{.Flag}} exceeds 255 UTF-8 characters."
+
+["atomicparsley.length-hint"]
+description = "AtomicParsley length-hint guidance"
+other = "Shorten the value to 255 characters or fewer."
+
+["atomicparsley.format"]
+description = "AtomicParsley format guidance"
+other = "The input {{.Value}} is not an MPEG-4 file."
+
+["atomicparsley.format-hint"]
+description = "AtomicParsley format-hint guidance"
+other = "Choose a file with an MPEG-4 file type box."
+
+["atomicparsley.damaged"]
+description = "AtomicParsley damaged guidance"
+other = "The MPEG-4 file {{.Value}} is damaged or incomplete."
+
+["atomicparsley.damaged-hint"]
+description = "AtomicParsley damaged-hint guidance"
+other = "Check the atom sizes, chunk offsets and media data, or restore the original file."
+
+["atomicparsley.input-error"]
+description = "AtomicParsley input-error guidance"
+other = "Cannot read input file {{.Value}}."
+
+["atomicparsley.input-error-hint"]
+description = "AtomicParsley input-error-hint guidance"
+other = "Choose an existing regular file."
+
+["atomicparsley.same"]
+description = "AtomicParsley same guidance"
+other = "The output {{.Value}} identifies the input file."
+
+["atomicparsley.same-hint"]
+description = "AtomicParsley same-hint guidance"
+other = "Choose a separate output path."
+
+["atomicparsley.destination"]
+description = "AtomicParsley destination guidance"
+other = "Cannot write the output {{.Value}}."
+
+["atomicparsley.destination-hint"]
+description = "AtomicParsley destination-hint guidance"
+other = "Choose a regular file in an existing writable directory."
+
+["atomicparsley.kind-error"]
+description = "AtomicParsley kind-error guidance"
+other = "Unknown list kind {{.Value}}."
+
+["atomicparsley.kind-error-hint"]
+description = "AtomicParsley kind-error-hint guidance"
+other = "Use genre, genre-movie-id, genre-tv-id, language, ratings, stik, imagetype or id3frames."
+
+["atomicparsley.empty"]
+description = "AtomicParsley empty guidance"
+other = "No edit was requested for {{.Value}}."
+
+["atomicparsley.empty-hint"]
+description = "AtomicParsley empty-hint guidance"
+other = "Specify at least one tag or asset flag."
+
+["atomicparsley.combination"]
+description = "AtomicParsley combination guidance"
+other = "The requested metadata flags do not work together."
+
+["atomicparsley.combination-hint"]
+description = "AtomicParsley combination-hint guidance"
+other = "Use only one lyrics source and pair --domain with --tag."
+
+["atomicparsley.missing-tag"]
+description = "AtomicParsley missing-tag guidance"
+other = "Nothing to change. The requested tag {{.Value}} is absent."
+
+["atomicparsley.missing-tag-hint"]
+description = "AtomicParsley missing-tag-hint guidance"
+other = "Use ncly atomicparsley show to inspect the available tags."
+
+["atomicparsley.missing-atom"]
+description = "AtomicParsley missing-atom guidance"
+other = "Nothing to change. The requested metadata atom {{.Value}} is absent."
+
+["atomicparsley.missing-atom-hint"]
+description = "AtomicParsley missing-atom-hint guidance"
+other = "Copy a metadata path from ncly atomicparsley tree."
+
+["atomicparsley.attachment"]
+description = "AtomicParsley attachment guidance"
+other = "Cannot embed attachment {{.Value}}."
+
+["atomicparsley.attachment-hint"]
+description = "AtomicParsley attachment-hint guidance"
+other = "Choose a separate nonempty file with an extension and a size up to 128 MiB."
+
+["atomicparsley.missing-extract-file"]
+description = "AtomicParsley missing-extract-file guidance"
+other = "No attachment has the name {{.Value}}."
+
+["atomicparsley.missing-extract-file-hint"]
+description = "AtomicParsley missing-extract-file-hint guidance"
+other = "Use ncly atomicparsley show to check the UUID names."
+
+["atomicparsley.missing-extract-files"]
+description = "AtomicParsley missing-extract-files guidance"
+other = "The movie has no extractable UUID attachments."
+
+["atomicparsley.missing-extract-files-hint"]
+description = "AtomicParsley missing-extract-files-hint guidance"
+other = "Choose a file with an embedded attachment."
+
+["atomicparsley.missing-extract-art"]
+description = "AtomicParsley missing-extract-art guidance"
+other = "The file has no cover artwork."
+
+["atomicparsley.missing-extract-art-hint"]
+description = "AtomicParsley missing-extract-art-hint guidance"
+other = "Use show to check for a covr atom."
+
+["atomicparsley.missing-extract-picture"]
+description = "AtomicParsley missing-extract-picture guidance"
+other = "The file has no extractable ID3 picture."
+
+["atomicparsley.missing-extract-picture-hint"]
+description = "AtomicParsley missing-extract-picture-hint guidance"
+other = "Use show to check for an APIC frame."
+
+["atomicparsley.missing-dump"]
+description = "AtomicParsley missing-dump guidance"
+other = "The movie has no readable user data atom."
+
+["atomicparsley.missing-dump-hint"]
+description = "AtomicParsley missing-dump-hint guidance"
+other = "Choose a movie with a moov.udta atom up to 128 MiB."
+
+["atomicparsley.flag-set-id3-rating"]
+description = "Help for set-id3 rating"
+other = "Set the POPM popularity rating from 1 to 255."
+
+["atomicparsley.flag-set-id3-description"]
+description = "Help for set-id3 description"
+other = "Describe a picture, object or text frame."
+
+["atomicparsley.flag-set-3gp-year"]
+description = "Help for set-3gp year"
+other = "Supply the four-digit recording year."
+
+["atomicparsley.flag-set-3gp-keyword"]
+description = "Help for set-3gp keyword"
+other = "Supply one to 255 keywords of up to 254 bytes each. Repeat the flag or use commas."
+
+["atomicparsley.flag-set-3gp-rating"]
+description = "Help for set-3gp rating"
+other = "Give a rating label, optionally with --entity and --criteria."
+
+["atomicparsley.flag-set-3gp-genre"]
+description = "Help for set-3gp genre"
+other = "Name the genre of this 3GPP asset."
+
+["atomicparsley.flag-embed-description"]
+description = "Help for embed description"
+other = "Describe the attached file."
+
+["atomicparsley.unchanged"]
+description = "Refusal for an edit already satisfied"
+other = "Nothing to change for {{.Value}}."
+
+["atomicparsley.unchanged-hint"]
+description = "How to inspect the current state"
+other = "Use ncly atomicparsley show or tree to inspect the current file before requesting another edit."

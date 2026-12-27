@@ -1,0 +1,1062 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "504c9f1c285a1a59d4c707f50710d74349bd1431dc7fd5bacfc16caba2fa8192"
+
+[[jobs]]
+id = "tree"
+source = "atomicparsley"
+flags = ["--test"]
+class = "command"
+wave = 1
+command = "atomicparsley tree"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:25"
+
+[[jobs]]
+id = "tags"
+source = "atomicparsley"
+flags = ["--textdata"]
+class = "command"
+wave = 1
+command = "atomicparsley show"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:39"
+
+[[jobs]]
+id = "brands"
+source = "atomicparsley"
+flags = ["--brands"]
+class = "command"
+wave = 1
+command = "atomicparsley show"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:54"
+
+[[jobs]]
+id = "extract-art"
+source = "atomicparsley"
+flags = ["--extractPix"]
+class = "command"
+wave = 1
+command = "atomicparsley extract-art"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:69"
+
+[[jobs]]
+id = "dump"
+source = "atomicparsley"
+flags = ["--metaDump"]
+class = "command"
+wave = 1
+command = "atomicparsley dump"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:122"
+
+[[jobs]]
+id = "extract-file"
+source = "atomicparsley"
+flags = ["--extract1uuid"]
+class = "command"
+wave = 1
+command = "atomicparsley extract-file"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:175"
+
+[[jobs]]
+id = "extract-files"
+source = "atomicparsley"
+flags = ["--extract-uuids"]
+class = "command"
+wave = 1
+command = "atomicparsley extract-files"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:234"
+
+[[jobs]]
+id = "extract-picture"
+source = "atomicparsley"
+flags = ["--ID3Tag", "APIC", "extract"]
+class = "command"
+wave = 1
+command = "atomicparsley extract-picture"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:287"
+
+[[jobs]]
+id = "remove"
+source = "atomicparsley"
+flags = ["--manualAtomRemove"]
+class = "command"
+wave = 1
+command = "atomicparsley remove"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:340"
+
+[[jobs]]
+id = "clear"
+source = "atomicparsley"
+flags = ["--metaEnema"]
+class = "command"
+wave = 1
+command = "atomicparsley clear"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:396"
+
+[[jobs]]
+id = "clean"
+source = "atomicparsley"
+flags = ["--foobar2000Enema"]
+class = "command"
+wave = 1
+command = "atomicparsley clean"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:449"
+
+[[jobs]]
+id = "compact"
+source = "atomicparsley"
+flags = ["--freefree"]
+class = "command"
+wave = 1
+command = "atomicparsley compact"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:502"
+
+[[jobs]]
+id = "ipod"
+source = "atomicparsley"
+flags = ["--iPod-uuid"]
+class = "command"
+wave = 1
+command = "atomicparsley ipod"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:555"
+
+[[jobs]]
+id = "clear-art"
+source = "atomicparsley"
+flags = ["--artwork", "REMOVE_ALL"]
+class = "command"
+wave = 1
+command = "atomicparsley clear-art"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:608"
+
+[[jobs]]
+id = "delete"
+source = "atomicparsley"
+flags = ["--artist", "\"\""]
+class = "command"
+wave = 1
+command = "atomicparsley delete"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:661"
+
+[[jobs]]
+id = "set-artist"
+source = "atomicparsley"
+flags = ["--artist"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:720"
+
+[[jobs]]
+id = "set-title"
+source = "atomicparsley"
+flags = ["--title"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:779"
+
+[[jobs]]
+id = "set-album"
+source = "atomicparsley"
+flags = ["--album"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:838"
+
+[[jobs]]
+id = "set-genre"
+source = "atomicparsley"
+flags = ["--genre"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:897"
+
+[[jobs]]
+id = "set-tracknum"
+source = "atomicparsley"
+flags = ["--tracknum"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:956"
+
+[[jobs]]
+id = "set-disk"
+source = "atomicparsley"
+flags = ["--disk"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1015"
+
+[[jobs]]
+id = "set-comment"
+source = "atomicparsley"
+flags = ["--comment"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1074"
+
+[[jobs]]
+id = "set-year"
+source = "atomicparsley"
+flags = ["--year"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1133"
+
+[[jobs]]
+id = "set-lyrics"
+source = "atomicparsley"
+flags = ["--lyrics"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1192"
+
+[[jobs]]
+id = "set-lyricsfile"
+source = "atomicparsley"
+flags = ["--lyricsFile"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1251"
+
+[[jobs]]
+id = "set-composer"
+source = "atomicparsley"
+flags = ["--composer"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1310"
+
+[[jobs]]
+id = "set-copyright"
+source = "atomicparsley"
+flags = ["--copyright"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1369"
+
+[[jobs]]
+id = "set-grouping"
+source = "atomicparsley"
+flags = ["--grouping"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1428"
+
+[[jobs]]
+id = "set-artwork"
+source = "atomicparsley"
+flags = ["--artwork"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1487"
+
+[[jobs]]
+id = "set-bpm"
+source = "atomicparsley"
+flags = ["--bpm"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1546"
+
+[[jobs]]
+id = "set-albumartist"
+source = "atomicparsley"
+flags = ["--albumArtist"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1605"
+
+[[jobs]]
+id = "set-compilation"
+source = "atomicparsley"
+flags = ["--compilation"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1664"
+
+[[jobs]]
+id = "set-hdvideo"
+source = "atomicparsley"
+flags = ["--hdvideo"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1723"
+
+[[jobs]]
+id = "set-advisory"
+source = "atomicparsley"
+flags = ["--advisory"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1782"
+
+[[jobs]]
+id = "set-stik"
+source = "atomicparsley"
+flags = ["--stik"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1841"
+
+[[jobs]]
+id = "set-description"
+source = "atomicparsley"
+flags = ["--description"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1900"
+
+[[jobs]]
+id = "set-longdesc"
+source = "atomicparsley"
+flags = ["--longdesc"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:1959"
+
+[[jobs]]
+id = "set-storedesc"
+source = "atomicparsley"
+flags = ["--storedesc"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2018"
+
+[[jobs]]
+id = "set-tvnetwork"
+source = "atomicparsley"
+flags = ["--TVNetwork"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2077"
+
+[[jobs]]
+id = "set-tvshowname"
+source = "atomicparsley"
+flags = ["--TVShowName"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2136"
+
+[[jobs]]
+id = "set-tvepisode"
+source = "atomicparsley"
+flags = ["--TVEpisode"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2195"
+
+[[jobs]]
+id = "set-tvseasonnum"
+source = "atomicparsley"
+flags = ["--TVSeasonNum"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2254"
+
+[[jobs]]
+id = "set-tvepisodenum"
+source = "atomicparsley"
+flags = ["--TVEpisodeNum"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2313"
+
+[[jobs]]
+id = "set-podcastflag"
+source = "atomicparsley"
+flags = ["--podcastFlag"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2372"
+
+[[jobs]]
+id = "set-category"
+source = "atomicparsley"
+flags = ["--category"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2431"
+
+[[jobs]]
+id = "set-keyword"
+source = "atomicparsley"
+flags = ["--keyword"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2490"
+
+[[jobs]]
+id = "set-podcasturl"
+source = "atomicparsley"
+flags = ["--podcastURL"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2549"
+
+[[jobs]]
+id = "set-podcastguid"
+source = "atomicparsley"
+flags = ["--podcastGUID"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2608"
+
+[[jobs]]
+id = "set-purchasedate"
+source = "atomicparsley"
+flags = ["--purchaseDate"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2667"
+
+[[jobs]]
+id = "set-encodingtool"
+source = "atomicparsley"
+flags = ["--encodingTool"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2726"
+
+[[jobs]]
+id = "set-encodedby"
+source = "atomicparsley"
+flags = ["--encodedBy"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2785"
+
+[[jobs]]
+id = "set-apid"
+source = "atomicparsley"
+flags = ["--apID"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2844"
+
+[[jobs]]
+id = "set-cnid"
+source = "atomicparsley"
+flags = ["--cnID"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2903"
+
+[[jobs]]
+id = "set-geid"
+source = "atomicparsley"
+flags = ["--geID"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:2962"
+
+[[jobs]]
+id = "set-xid"
+source = "atomicparsley"
+flags = ["--xID"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3021"
+
+[[jobs]]
+id = "set-gapless"
+source = "atomicparsley"
+flags = ["--gapless"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3080"
+
+[[jobs]]
+id = "set-contentrating"
+source = "atomicparsley"
+flags = ["--contentRating"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3139"
+
+[[jobs]]
+id = "set-sortorder"
+source = "atomicparsley"
+flags = ["--sortOrder"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3198"
+
+[[jobs]]
+id = "set-rdnsatom"
+source = "atomicparsley"
+flags = ["--rDNSatom"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3257"
+
+[[jobs]]
+id = "set-iso-copyright"
+source = "atomicparsley"
+flags = ["--ISO-copyright"]
+class = "command"
+wave = 1
+command = "atomicparsley set-iso"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3322"
+
+[[jobs]]
+id = "set-information"
+source = "atomicparsley"
+flags = ["--information"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3381"
+
+[[jobs]]
+id = "set-url"
+source = "atomicparsley"
+flags = ["--url"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3440"
+
+[[jobs]]
+id = "set-tagtime"
+source = "atomicparsley"
+flags = ["--tagtime"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3499"
+
+[[jobs]]
+id = "set-meta-uuid"
+source = "atomicparsley"
+flags = ["--meta-uuid"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3557"
+
+[[jobs]]
+id = "set-id3tag"
+source = "atomicparsley"
+flags = ["--ID3Tag"]
+class = "command"
+wave = 1
+command = "atomicparsley set-id3"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3616"
+
+[[jobs]]
+id = "set-3gp-title"
+source = "atomicparsley"
+flags = ["--3gp-title"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3675"
+
+[[jobs]]
+id = "set-3gp-author"
+source = "atomicparsley"
+flags = ["--3gp-author"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3734"
+
+[[jobs]]
+id = "set-3gp-performer"
+source = "atomicparsley"
+flags = ["--3gp-performer"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3793"
+
+[[jobs]]
+id = "set-3gp-genre"
+source = "atomicparsley"
+flags = ["--3gp-genre"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3852"
+
+[[jobs]]
+id = "set-3gp-description"
+source = "atomicparsley"
+flags = ["--3gp-description"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3911"
+
+[[jobs]]
+id = "set-3gp-copyright"
+source = "atomicparsley"
+flags = ["--3gp-copyright"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:3970"
+
+[[jobs]]
+id = "set-3gp-album"
+source = "atomicparsley"
+flags = ["--3gp-album"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4029"
+
+[[jobs]]
+id = "set-3gp-year"
+source = "atomicparsley"
+flags = ["--3gp-year"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4088"
+
+[[jobs]]
+id = "set-3gp-rating"
+source = "atomicparsley"
+flags = ["--3gp-rating"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4147"
+
+[[jobs]]
+id = "set-3gp-classification"
+source = "atomicparsley"
+flags = ["--3gp-classification"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4206"
+
+[[jobs]]
+id = "set-3gp-keyword"
+source = "atomicparsley"
+flags = ["--3gp-keyword"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4265"
+
+[[jobs]]
+id = "set-3gp-location"
+source = "atomicparsley"
+flags = ["--3gp-location"]
+class = "command"
+wave = 1
+command = "atomicparsley set-3gp"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4324"
+
+[[jobs]]
+id = "embed"
+source = "atomicparsley"
+flags = ["--meta-uuid", "file"]
+class = "command"
+wave = 1
+command = "atomicparsley embed"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4383"
+
+[[jobs]]
+id = "id3frames-list"
+source = "atomicparsley"
+flags = ["--ID3frames-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4456"
+
+[[jobs]]
+id = "genre-list"
+source = "atomicparsley"
+flags = ["--genre-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4470"
+
+[[jobs]]
+id = "genre-movie-id-list"
+source = "atomicparsley"
+flags = ["--genre-movie-id-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4484"
+
+[[jobs]]
+id = "genre-tv-id-list"
+source = "atomicparsley"
+flags = ["--genre-tv-id-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4498"
+
+[[jobs]]
+id = "imagetype-list"
+source = "atomicparsley"
+flags = ["--imagetype-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4512"
+
+[[jobs]]
+id = "language-list"
+source = "atomicparsley"
+flags = ["--language-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4526"
+
+[[jobs]]
+id = "ratings-list"
+source = "atomicparsley"
+flags = ["--ratings-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4540"
+
+[[jobs]]
+id = "stik-list"
+source = "atomicparsley"
+flags = ["--stik-list"]
+class = "command"
+wave = 1
+command = "atomicparsley list"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4554"
+
+[[jobs]]
+id = "set-rating"
+source = "atomicparsley"
+flags = ["--Rating"]
+class = "command"
+wave = 1
+command = "atomicparsley set"
+owner = "codex"
+status = "tested"
+tool_version = "20240608.083822.0"
+evidence = "providers/atomicparsley/live.json:4568"
+
+[[jobs]]
+id = "help"
+source = "atomicparsley"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "atomicparsley"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
