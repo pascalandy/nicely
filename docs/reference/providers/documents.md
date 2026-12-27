@@ -14,6 +14,7 @@ This page is part of [First-party providers](../providers.md).
 | `languagetool` | external | `languagetool`, `java` | none | none | Check grammar, analyze words and preview corrections in local text | All 11 commands passed live assertions with LanguageTool 6.8. |
 | `libreoffice` | external | `soffice`, `basename`, `dirname`, `ls`, `uname`, `grep`, `sed` | none | none | Convert local office files and read text or embedded scripts | Distilled; verified with `just distill verify` |
 | `markitdown` | external | `markitdown` | none | none | Convert local office files, PDFs, web pages, e-books, and data files to Markdown | Distilled; verified with `just distill verify` |
+| `marpcli` | external | `marp`, `chromium` | none | none | Convert Markdown slide decks to HTML, PDF, PowerPoint, images, or presenter notes | Distilled; verified with `just distill verify` |
 | `pandoc` | external | `pandoc`, `typst` | none | none | Convert documents. Only PDF needs Typst. Save reference files, extract media inline or to ZIP, evaluate Lua arithmetic, and inspect formats and templates | Distilled; verified with `just distill verify` |
 | `scanimage` | external | `scanimage` | none | none | Scan pages from a scanner of this machine into image files, and list scanners and their options | Distilled; verified with `just distill verify` |
 | `sdcv` | external | `sdcv` | none | none | List local StarDict dictionaries, look up words and search definitions | Distilled; verified with `just distill verify` |

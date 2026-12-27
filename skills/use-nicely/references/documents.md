@@ -8,6 +8,7 @@
 | `languagetool` | Detect languages, check grammar in files, folders, lines or bilingual pairs, tag words, list unknown words, profile rules and preview corrections. |
 | `libreoffice` | Convert local documents, spreadsheets and slides to PDF or other formats. Read text or inspect embedded scripts without running them. |
 | `markitdown` | Convert local Word, PowerPoint, Excel, PDF, HTML, EPUB, Outlook, CSV, JSON, XML, or ZIP files to Markdown. |
+| `marpcli` | Convert a Markdown slide deck to HTML with an optional theme, PDF with optional notes and bookmarks, or PowerPoint. Export the first slide or every slide as PNG or JPEG, or extract presenter notes as text. |
 | `pandoc` | Convert documents, export books or PDFs, save reference files, extract embedded media, inspect formats and highlighting, and evaluate Lua arithmetic. |
 | `scanimage` | Scan pages from a scanner of this machine into image files, and list scanners and their options. |
 | `sdcv` | List local StarDict dictionaries, look up words and search definitions using exact, fuzzy or wildcard queries. |
