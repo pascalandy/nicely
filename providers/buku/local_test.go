@@ -1,6 +1,7 @@
 package buku
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/buku/client"
@@ -36,7 +37,7 @@ func TestPrivateBrowser(t *testing.T) {
  [ -z "$FIREFOX_PROFILE" ] && [ "$HOME" = "$XDG_RUNTIME_DIR" ] && [ -f "$HOME/.config/chromium/Default/Bookmarks" ] || [ -f "$HOME/Library/Application Support/Chromium/Default/Bookmarks" ] || exit 9
  save '[`+two+`]'; exit;; esac`, flags{"AFTER": "[" + one + "," + two + "]"})
 	dir := folder(t)
-	input := put(t, dir, "Bookmarks", `{"roots":{}}`)
+	input := put(t, dir, "Bookmarks", `{"roots":{"sync_transaction_version":"1","bookmark_bar":{"type":"folder","name":"Bar","children":[{"type":"folder","name":"Nested","children":[{"type":"url","name":"B","url":"https://example.com/b"}]}]}}}`)
 	call := request(t, dir, "import", []string{input}, flags{"format": "chromium", "dry-run": "true"})
 	before := state(t, dir)
 	v, data := run(t, call)
@@ -46,4 +47,40 @@ func TestPrivateBrowser(t *testing.T) {
 	put(t, dir, "Bookmarks", `{"roots":{}`)
 	delete(call.Flags, "dry-run")
 	refuses(t, call, client.CodeInputInvalid, dir)
+}
+
+func TestSparseRandom(t *testing.T) {
+	fakeTool(t, `case "$1 $2" in
+	"--reorder title") save '[`+one+`]'; exit;;
+	"-p --random") { read -r _; read -r rows; } < "$db"
+	[ "$rows" = '[`+one+`]' ] || { echo '[ERROR] No matching index [1]' >&2; exit; }
+	[ "$3" = 1 ] && echo "$rows"; exit;;
+	esac`, nil)
+	dir := folder(t)
+	put(t, dir, "b.db", schema+"["+strings.Replace(one, "index\":1", "index\":999999", 1)+"]\n")
+	before := state(t, dir)
+	got, err := random(t.Context(), request(t, dir, "random", nil, nil))
+	if err != nil || len(got.Bookmarks) != 1 || got.Bookmarks[0].Index != 999999 || got.Bookmarks[0].URL != "https://example.com/a" || state(t, dir) != before {
+		t.Fatalf("%+v %v", got, err)
+	}
+}
+
+func TestBrowserTree(t *testing.T) {
+	fakeTool(t, `if [ "$1" = --ai ]; then save '[`+two+`]'; exit; fi`, flags{"AFTER": "[" + one + "," + two + "]"})
+	dir := folder(t)
+	call := request(t, dir, "import", []string{"$D/Bookmarks"}, flags{"format": "chromium"})
+	for _, root := range []string{
+		`"bad"`, `null`, `{"type":"folder","children":[]}`, `{"type":"folder","name":"Bar","children":null}`,
+		`{"type":"folder","name":"Bar","children":[{"type":"url","name":"Good","url":"https://good.invalid/"},{"type":"folder","name":"Nested","children":[{"type":"url","name":"Broken"}]}]}`,
+		`{"type":"folder","name":"Bar","children":[{"type":"url","name":null,"url":"https://bad.invalid/"}]}`,
+		`{"type":"folder","name":"Bar","children":[{"type":"url","name":"Bad","url":" "}]}`,
+		`{"type":"folder","name":"Bar","children":[{"type":"other","name":"Bad"}]}`,
+	} {
+		put(t, dir, "Bookmarks", `{"roots":{"bookmark_bar":`+root+`}}`)
+		refuses(t, call, client.CodeInputInvalid, dir)
+	}
+	for _, roots := range []string{`{}`, `{"sync_transaction_version":"1","bookmark_bar":{"type":"folder","name":"Bar","children":[]}}`} {
+		put(t, dir, "Bookmarks", `{"roots":`+roots+`}`)
+		refuses(t, call, client.CodeNoBookmarks, dir)
+	}
 }

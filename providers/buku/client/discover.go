@@ -65,6 +65,15 @@ func (c Client) Random(ctx context.Context, call provider.Call, given string) (F
 		if err != nil || len(all) == 0 {
 			return all, err
 		}
+		// Buku draws from 1..max_id, including holes. Renumber only the copy.
+		for _, b := range all {
+			if b.Index > len(all) {
+				if _, _, err := c.run(ctx, copied, path, "", "--reorder", "title"); err != nil {
+					return nil, err
+				}
+				break
+			}
+		}
 		got, err := c.matches(ctx, copied, path, []string{"-p", "--random", "1"})
 		if err != nil {
 			return nil, err
@@ -72,10 +81,10 @@ func (c Client) Random(ctx context.Context, call provider.Call, given string) (F
 		if len(got) != 1 {
 			return nil, errShape
 		}
-		want, err := pick(all, []int{got[0].Index})
-		if err != nil || !got[0].same(want[0]) {
+		want, ok := byURL(all)[got[0].URL]
+		if !ok || got[0].Index > len(all) || !got[0].same(want) {
 			return nil, errShape
 		}
-		return got, nil
+		return []Bookmark{want}, nil
 	})
 }

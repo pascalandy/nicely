@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
+	"unicode/utf8"
 )
 
 // browserEnv limits discovery to the profile staged for this import.
@@ -21,9 +23,12 @@ func (c Client) browser(ctx context.Context, dir, input string, before []Bookmar
 	if err != nil {
 		return step{}, err
 	}
-	var snapshot struct{ Roots map[string]json.RawMessage }
-	if json.Unmarshal(data, &snapshot) != nil || snapshot.Roots == nil {
+	countURLs, valid := browserTree(data)
+	if !valid {
 		return step{}, &CodeError{Code: CodeInputInvalid, Detail: input}
+	}
+	if countURLs == 0 {
+		return step{}, &CodeError{Code: CodeNoBookmarks, Detail: input}
 	}
 	home, err := filepath.Abs(dir)
 	if err != nil {
@@ -60,4 +65,60 @@ func (c Client) browser(ctx context.Context, dir, input string, before []Bookmar
 		return step{}, &CodeError{Code: CodeNoBookmarks, Detail: input}
 	}
 	return step{[]string{"--import=" + db}, merge(before, found, false)}, nil
+}
+
+// Buku silently skips malformed entries. Check the entire tree before staging it.
+func browserTree(data []byte) (int, bool) {
+	var snapshot map[string]any
+	if !utf8.Valid(data) || json.Unmarshal(data, &snapshot) != nil {
+		return 0, false
+	}
+	roots, ok := snapshot["roots"].(map[string]any)
+	if !ok {
+		return 0, false
+	}
+	count := 0
+	for key, value := range roots {
+		if key == "sync_transaction_version" {
+			if _, ok := value.(string); !ok {
+				return 0, false
+			}
+			continue
+		}
+		root, _ := value.(map[string]any)
+		if root["type"] != "folder" || !browserNode(root, &count) {
+			return 0, false
+		}
+	}
+	return count, true
+}
+
+func browserNode(node map[string]any, count *int) bool {
+	if _, ok := node["name"].(string); !ok {
+		return false
+	}
+	switch node["type"] {
+	case "url":
+		url, _ := node["url"].(string)
+		_, hasChildren := node["children"]
+		if hasChildren || strings.TrimSpace(url) == "" {
+			return false
+		}
+		*count++
+	case "folder":
+		children, ok := node["children"].([]any)
+		_, hasURL := node["url"]
+		if !ok || hasURL {
+			return false
+		}
+		for _, child := range children {
+			item, _ := child.(map[string]any)
+			if !browserNode(item, count) {
+				return false
+			}
+		}
+	default:
+		return false
+	}
+	return true
 }

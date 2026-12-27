@@ -153,3 +153,24 @@ statement = "To clear tags, read the current list and remove those names with --
 source = "sources/buku-local-tags.txt"
 revision = "5.1"
 read = "Tag removal and exports with and without an HTTP status"
+
+[[facts]]
+kind = "sourced"
+statement = "Tag listing with -t --np prints numbered names and counts without a prompt. Even -j leaves that list as text. Check the counts against the records. --swap N M exchanges two indexes and --reorder title renumbers by title. Read back the indexes because the write summaries omit the resulting records."
+source = "sources/buku-help.txt and buku 5.1 runs on a private two-row database with titles Zulu and Alpha, both tagged red"
+revision = "5.1"
+read = "-t -j with --np printed red (2). After --reorder title, -p -j showed Alpha at 1. After --swap 1 2 it showed Zulu at 1."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap: -p --random 1 -j samples 1 through max_id, including missing indexes. A lone row at 999999 gave No matching index [751404] with exit 0. --reorder title on a private copy moved it to 1. Draw there and match by unique URL and content to return the original index."
+source = "sources/buku-help.txt and https://github.com/jarun/buku/blob/v5.1/buku.py#L6480-L6488"
+revision = "5.1"
+read = "The print branch builds id_range and passes it to random.sample. Checked with a private sparse database."
+
+[[facts]]
+kind = "sourced"
+statement = "Gap: --ai discovers browser profiles. Chromium import skips every string root and URL entries missing url. With one good entry and one missing url, only the good one appeared in -p -j. Validate the complete snapshot before staging it in a private profile. Allow sync_transaction_version metadata and distinguish an empty tree from invalid input."
+source = "sources/buku-help.txt and https://github.com/jarun/buku/blob/v5.1/buku.py#L2726-L2795"
+revision = "5.1"
+read = "traverse_bm_folder and load_chrome_database, checked with a synthetic Chromium Default/Bookmarks file"
