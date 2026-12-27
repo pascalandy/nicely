@@ -63,6 +63,10 @@ func run(pass *analysis.Pass) (any, error) {
 					marker(e.X, "equal")
 					marker(e.Y, "equal")
 				}
+			case *ast.CaseClause:
+				for _, value := range e.List {
+					marker(value, "equal")
+				}
 			}
 			return true
 		})
@@ -74,8 +78,8 @@ func isMarker(text, op string) bool {
 	if op == "regexp" {
 		return matchesMarker(text)
 	}
-	prefix := strings.TrimRight(text, " \t")
-	heading := len(prefix) >= 2 && len(prefix) <= 6 && strings.Trim(prefix, "#") == ""
+	level := len(text) - len(strings.TrimLeft(text, "#"))
+	heading := level >= 2 && level <= 6 && (level == len(text) || text[level] == ' ' || text[level] == '\t')
 	fence := strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~")
 	return heading || fence || op == "TrimLeft" && text == "#"
 }
