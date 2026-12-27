@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "beancount check"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "format"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "beancount format"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "example"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "beancount example"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "context"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 command = "beancount context"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "linked"
@@ -51,7 +59,9 @@ class = "command"
 wave = 1
 command = "beancount linked"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "region"
@@ -61,7 +71,9 @@ class = "command"
 wave = 1
 command = "beancount region"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "missing-open"
@@ -71,7 +83,9 @@ class = "command"
 wave = 1
 command = "beancount missing-open"
 owner = "astra"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.3"
+evidence = "providers/beancount/live.json"
 
 [[jobs]]
 id = "directories"
