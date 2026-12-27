@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `atomicparsley` | external | `atomicparsley` | none | none | Inspect MPEG-4 files and edit or extract metadata | Distilled; verified with `just distill verify` |
 | `chromaprint` | external | `fpcalc` | none | none | Make acoustic fingerprints that recognize the same recording in different audio files | Distilled; verified with `just distill verify` |
 | `ffmpegnormalize` | external | `ffmpeg-normalize`, `ffmpeg` | none | none | Normalize audio by loudness, peak, RMS or preset, plan a run, preserve album dynamics or tag a media copy | Distilled; verified with `just distill verify` |
 | `flac` | external | `flac` | none | none | Encode, decode, verify, and analyze local FLAC audio files | Distilled; verified with `just distill verify` |
