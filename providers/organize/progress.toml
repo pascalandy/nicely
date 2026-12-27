@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "2a3259785a7dd7734875b9e27fdba7f972521baf5f4bb00b6c529b51fcc5c04f"
+selection_sha256 = "964f15331da6b42a7ae0a33709bc16fa37ba4f702052fd7d11faf1d3976e77ca"
 
 [[jobs]]
 id = "check"
@@ -118,4 +118,4 @@ source = "organize rule actions"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out rules that run code or delete files"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"

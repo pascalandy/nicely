@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "bdc2aa20a2ce1e6ba5295ad052336d5ae02c1ab4dc942759925fb93b7ec85c8b"
+inventory_sha256 = "4d84279aa4c8f25723c9369cdf3ecd69f5776f647d67115b0e11425925df6793"
+previous_sha256 = "2a3259785a7dd7734875b9e27fdba7f972521baf5f4bb00b6c529b51fcc5c04f"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 request = "check, sim, run, show and list. Leave out rules that run code or delete files"
 
 [[waves]]
