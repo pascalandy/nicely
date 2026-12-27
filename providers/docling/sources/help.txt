@@ -1,0 +1,494 @@
+Usage: docling [OPTIONS] COMMAND [ARGS]...
+
+ Convert documents to a unified representation, locally with `convert` or through a docling-serve service with `convert-remote`.
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --help  -h        Show this message and exit.                                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ convert                                                                                                                                  │
+│ options         Show the KEY=VALUE options that `docling convert` accepts for an engine.                                                 │
+│ models          List the VLM and ASR models, and the backends that can run them.                                                         │
+│ convert-remote  Convert via a remote docling-serve service (see `docling convert-remote --help`).                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+ Remote conversion: when installed with the `service-client` extra, use `docling convert-remote` and read `docling convert-remote --help`
+ for authentication (DOCLING_SERVICE_URL / DOCLING_SERVICE_API_KEY), supported options, and exit codes before invoking it.
+
+Usage: docling convert [OPTIONS] {source}
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ *    source      <str>  PDF files to convert. Can be local file / directory paths or URL. [required]                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --from                                                                  [docx|doc|rtf|pptx|ppt|html|mh  Input formats to accept. Use     │
+│                                                                         tml|image|pdf|asciidoc|md|csv|  'odf' for odt, ods, and odp.     │
+│                                                                         xlsx|xls|odt|ods|odp|xml_uspto  Defaults to all.                 │
+│                                                                         |xml_jats|xml_xbrl|xml_doclang                                   │
+│                                                                         |dclx|mets_gbs|mediawiki|json_                                   │
+│                                                                         docling|audio|video|vtt|latex|                                   │
+│                                                                         email|epub|boxnote|iwork_pages                                   │
+│                                                                         |iwork_keynote|iwork_numbers|e                                   │
+│                                                                         bcdic|afp|calendar|odf]                                          │
+│ --to                                                                    <md|json|yaml|html|html_split_  Specify output formats. Defaults │
+│                                                                         page|text|doctags|vtt|doclang|  to Markdown.                     │
+│                                                                         dclx|chunks|latex>                                               │
+│ --chunks-type                                                           <hybrid|hierarchical>           Chunker type for '--to chunks'.  │
+│                                                                                                         [default: hybrid]                │
+│ --chunks-max-tokens                                                     <int>                           Max tokens per chunk. Defaults   │
+│                                                                                                         to the tokenizer's own limit.    │
+│ --chunks-tokenizer                                                      <str>                           HuggingFace tokenizer model      │
+│                                                                                                         name/path. Used only with        │
+│                                                                                                         --chunks-type hybrid.            │
+│                                                                                                         [default:                        │
+│                                                                                                         sentence-transformers/all-MiniL… │
+│ --show-layout                        --no-show-layout                                                   If enabled, the page images will │
+│                                                                                                         show the bounding-boxes of the   │
+│                                                                                                         items.                           │
+│                                                                                                         [default: no-show-layout]        │
+│ --headers                                                               <str>                           Specify http request headers     │
+│                                                                                                         used when fetching url input     │
+│                                                                                                         sources in the form of a JSON    │
+│                                                                                                         string                           │
+│ --html-image-headers                                                    <str>                           Specify http request headers     │
+│                                                                                                         used when fetching HTML and EPUB │
+│                                                                                                         image resources in the form of a │
+│                                                                                                         JSON string. They are only sent  │
+│                                                                                                         to the source document's origin, │
+│                                                                                                         or to the origins given with     │
+│                                                                                                         --html-image-headers-origin.     │
+│ --html-image-headers-origin                                             <str>                           Origin (e.g.                     │
+│                                                                                                         https://cdn.example.com) allowed │
+│                                                                                                         to receive --html-image-headers. │
+│                                                                                                         Can be repeated. Replaces the    │
+│                                                                                                         default, which is the source     │
+│                                                                                                         document's origin.               │
+│ --image-export-mode                                                     <placeholder|embedded|referenc  Image export mode for            │
+│                                                                         ed>                             image-capable document outputs   │
+│                                                                                                         (JSON, YAML, HTML, HTML          │
+│                                                                                                         split-page, and Markdown). Text, │
+│                                                                                                         DocTags, and WebVTT outputs do   │
+│                                                                                                         not export images. With          │
+│                                                                                                         `placeholder`, only the position │
+│                                                                                                         of the image is marked in the    │
+│                                                                                                         output. In `embedded` mode, the  │
+│                                                                                                         image is embedded as base64      │
+│                                                                                                         encoded string. In `referenced`  │
+│                                                                                                         mode, the image is exported in   │
+│                                                                                                         PNG format and referenced from   │
+│                                                                                                         the main exported document.      │
+│                                                                                                         [default: embedded]              │
+│ --html-image-fetch                                                      <none|local|remote|all>         Fetch image resources referenced │
+│                                                                                                         by HTML and EPUB inputs. Choose  │
+│                                                                                                         none, local, remote, or all.     │
+│                                                                                                         [default: none]                  │
+│ --pipeline                                                              <legacy|standard|native|vlm|as  Choose the pipeline to process   │
+│                                                                         r>                              PDF or image files. The default  │
+│                                                                                                         is standard, or vlm when         │
+│                                                                                                         --vlm-model is given. The asr    │
+│                                                                                                         pipeline accepts only audio and  │
+│                                                                                                         video files.                     │
+│ --vlm-model                                                             NAME                            Choose the VLM preset to use     │
+│                                                                                                         with PDF or image files. This    │
+│                                                                                                         selects the vlm pipeline. With   │
+│                                                                                                         --pipeline vlm, the default is   │
+│                                                                                                         granite_docling_v2_500m. Run     │
+│                                                                                                         'docling models --vlm' to list   │
+│                                                                                                         the presets.                     │
+│ --vlm-max-new-tokens                                                    <int>                           Override max_new_tokens for VLM  │
+│                                                                                                         conversion generation.           │
+│ --doclang-tasks                                                         <str>                           Comma-separated tasks for a      │
+│                                                                                                         doclang --vlm-model such as      │
+│                                                                                                         granite_docling_v2_2b, for       │
+│                                                                                                         example 'table,layout'. The      │
+│                                                                                                         model returns only these         │
+│                                                                                                         elements. Without layout the     │
+│                                                                                                         elements have no bounding boxes. │
+│                                                                                                         detailed adds picture            │
+│                                                                                                         descriptions. Valid tasks: ocr,  │
+│                                                                                                         layout, table, picture,          │
+│                                                                                                         detailed, formula, code,         │
+│                                                                                                         caption, section_header, list,   │
+│                                                                                                         footnote, page_header,           │
+│                                                                                                         page_footer, smiles,             │
+│                                                                                                         classification, description. By  │
+│                                                                                                         default the model converts the   │
+│                                                                                                         full page.                       │
+│ --trust-remote-code                                                                                     Allow the local VLM engine to    │
+│                                                                                                         run code from the model          │
+│                                                                                                         repository. Some --vlm-model     │
+│                                                                                                         presets require it. Review the   │
+│                                                                                                         model's code at the preset's     │
+│                                                                                                         pinned revision first.           │
+│ --debug-vlm-native-output                                                                               Write each page's unparsed VLM   │
+│                                                                                                         response to the document's debug │
+│                                                                                                         output directory.                │
+│ --asr-model                                                             NAME                            Choose the ASR model to use with │
+│                                                                                                         audio/video files. These files   │
+│                                                                                                         use the ASR model without        │
+│                                                                                                         --pipeline. The default is       │
+│                                                                                                         whisper_tiny. Run 'docling       │
+│                                                                                                         models --asr' to list the        │
+│                                                                                                         models.                          │
+│ --asr-language                                                          <str>                           Source language for Transformers │
+│                                                                                                         and mlx-audio ASR.               │
+│ --asr-timestamps                     --no-asr-timestamps                                                Give real phrase times with      │
+│                                                                                                         Granite Speech Plus. Each option │
+│                                                                                                         costs one decoding pass. Other   │
+│                                                                                                         models ignore it.                │
+│                                                                                                         [default: asr-timestamps]        │
+│ --asr-speakers                       --no-asr-speakers                                                  Add speaker labels with Granite  │
+│                                                                                                         Speech Plus. Each option costs   │
+│                                                                                                         one decoding pass. Other models  │
+│                                                                                                         ignore it.                       │
+│                                                                                                         [default: asr-speakers]          │
+│ --keep-media                         --no-keep-media                                                    Reference audio and video inputs │
+│                                                                                                         from their transcript, so that   │
+│                                                                                                         --to dclx stores them in the     │
+│                                                                                                         archive. The document then holds │
+│                                                                                                         the input's local path. The      │
+│                                                                                                         video and audio that slides play │
+│                                                                                                         (PPTX, ODP) are kept as well.    │
+│                                                                                                         [default: no-keep-media]         │
+│ --convert-media                      --no-convert-media                                                 Transcribe the video and audio   │
+│                                                                                                         that slides play (PPTX, ODP),    │
+│                                                                                                         and sample the frames of their   │
+│                                                                                                         videos, into the track of each   │
+│                                                                                                         media object. Uses the --asr-*   │
+│                                                                                                         options like audio and video     │
+│                                                                                                         inputs.                          │
+│                                                                                                         [default: no-convert-media]      │
+│ --keep-source                        --no-keep-source                                                   Store the input file unchanged   │
+│                                                                                                         in the archive written by --to   │
+│                                                                                                         dclx, with its file name and     │
+│                                                                                                         media type.                      │
+│                                                                                                         [default: no-keep-source]        │
+│ --video-sampling-mode                                                   <fixed|scene>                   frame sampling mode.             │
+│                                                                                                         [default: fixed]                 │
+│ --video-frame-interval                                                  <float>                         Seconds between frames in fixed  │
+│                                                                                                         interval mode.                   │
+│                                                                                                         [default: 10.0]                  │
+│ --video-cuts-per-minute                                                 <float>                         Target cuts per minute in scene  │
+│                                                                                                         mode (overrides prominence).     │
+│                                                                                                         [default: 0.0]                   │
+│ --video-prominence                                                      <float>                         Scene change prominence          │
+│                                                                                                         threshold. 0 = auto (adapts      │
+│                                                                                                         sensitivity to video motion;     │
+│                                                                                                         recommended). Set a fixed value  │
+│                                                                                                         (e.g. 0.01) only to override.    │
+│                                                                                                         [default: 0.0]                   │
+│ --video-diarization                  --no-video-diarization                                             Enable speaker diarization (who  │
+│                                                                                                         said what). Requires             │
+│                                                                                                         resemblyzer.                     │
+│                                                                                                         [default: no-video-diarization]  │
+│ --ocr                                --no-ocr                                                           If enabled, the bitmap content   │
+│                                                                                                         will be processed using OCR.     │
+│                                                                                                         [default: ocr]                   │
+│ --force-ocr                          --no-force-ocr                                                     DEPRECATED: use `--ocr-mode      │
+│                                                                                                         full_page` instead. Replace any  │
+│                                                                                                         existing text with OCR generated │
+│                                                                                                         text over the full content.      │
+│                                                                                                         [default: no-force-ocr]          │
+│ --ocr-mode                                                              <full_page|layout_regions|pdf_  Which document regions are fed   │
+│                                                                         aware_layout_regions|default>   to the OCR engine.               │
+│                                                                                                         [default: default]               │
+│ --replace-broken-text-layer          --no-replace-broken-text-layer                                     Replace a page's PDF text with   │
+│                                                                                                         OCR when its text layer is       │
+│                                                                                                         broken, e.g. from a font whose   │
+│                                                                                                         glyphs were not mapped to real   │
+│                                                                                                         characters.                      │
+│                                                                                                         [default:                        │
+│                                                                                                         no-replace-broken-text-layer]    │
+│ --tables                             --no-tables                                                        If enabled, the table structure  │
+│                                                                                                         model will be used to extract    │
+│                                                                                                         table information.               │
+│                                                                                                         [default: tables]                │
+│ --extract-form-fields                --no-extract-form-fields                                           If enabled, native PDF form      │
+│                                                                                                         widgets (AcroForm) become        │
+│                                                                                                         fillable field values with field │
+│                                                                                                         keys from printed text. Standard │
+│                                                                                                         and legacy pipelines with the    │
+│                                                                                                         docling-parse backend only.      │
+│                                                                                                         [default:                        │
+│                                                                                                         no-extract-form-fields]          │
+│ --reading-order-separators           --no-reading-order-separators                                      Use visible horizontal and       │
+│                                                                                                         vertical PDF rules as structural │
+│                                                                                                         signals for reading order.       │
+│                                                                                                         [default:                        │
+│                                                                                                         reading-order-separators]        │
+│ --heading-hierarchy                  --no-heading-hierarchy                                             Infer section-header levels for  │
+│                                                                                                         PDF and image inputs from the    │
+│                                                                                                         PDF bookmarks, the heading       │
+│                                                                                                         numbering and the font style.    │
+│                                                                                                         Standard and legacy pipelines    │
+│                                                                                                         only.                            │
+│                                                                                                         [default: no-heading-hierarchy]  │
+│ --layout-engine                                                         [layout_object_detection|docli  The layout engine to use. When   │
+│                                                                         ng_layout_default|docling_expe  --allow-external-plugins is      │
+│                                                                         rimental_table_crops_layout]    *not* set, the available values  │
+│                                                                                                         are: layout_object_detection,    │
+│                                                                                                         docling_layout_default,          │
+│                                                                                                         docling_experimental_table_crop… │
+│                                                                                                         Use the option                   │
+│                                                                                                         --show-external-plugins to see   │
+│                                                                                                         the options allowed with         │
+│                                                                                                         external plugins.                │
+│                                                                                                         [default:                        │
+│                                                                                                         layout_object_detection]         │
+│ --table-structure-engine                                                [docling_tableformer|docling_t  The table structure engine to    │
+│                                                                         ableformer_v2|granite_vision_t  use. When                        │
+│                                                                         able]                           --allow-external-plugins is      │
+│                                                                                                         *not* set, the available values  │
+│                                                                                                         are: docling_tableformer,        │
+│                                                                                                         docling_tableformer_v2,          │
+│                                                                                                         granite_vision_table. Use the    │
+│                                                                                                         option --show-external-plugins   │
+│                                                                                                         to see the options allowed with  │
+│                                                                                                         external plugins.                │
+│                                                                                                         [default: docling_tableformer]   │
+│ --ocr-engine                                                            [auto|easyocr|kserve_v2_ocr|ne  The OCR engine to use. When      │
+│                                                                         motron-ocr|ocrmac|rapidocr|tes  --allow-external-plugins is      │
+│                                                                         serocr|tesseract]               *not* set, the available values  │
+│                                                                                                         are: auto, easyocr,              │
+│                                                                                                         kserve_v2_ocr, nemotron-ocr,     │
+│                                                                                                         ocrmac, rapidocr, tesserocr,     │
+│                                                                                                         tesseract. Use the option        │
+│                                                                                                         --show-external-plugins to see   │
+│                                                                                                         the options allowed with         │
+│                                                                                                         external plugins.                │
+│                                                                                                         [default: auto]                  │
+│ --ocr-option                                                            KEY=VALUE                       Set an option of the selected    │
+│                                                                                                         OCR engine, e.g. '--ocr-engine   │
+│                                                                                                         rapidocr --ocr-option            │
+│                                                                                                         model_size=tiny'. Repeatable.    │
+│                                                                                                         VALUE is read as JSON when       │
+│                                                                                                         possible (0.6, false,            │
+│                                                                                                         ["en","de"]), else as a string.  │
+│                                                                                                         Run 'docling options ocr         │
+│                                                                                                         <engine>' to list the keys.      │
+│ --layout-option                                                         KEY=VALUE                       Set an option of the selected    │
+│                                                                                                         layout engine. Repeatable, same  │
+│                                                                                                         format as --ocr-option. Run      │
+│                                                                                                         'docling options layout          │
+│                                                                                                         <engine>' to list the keys.      │
+│ --table-structure-option                                                KEY=VALUE                       Set an option of the selected    │
+│                                                                                                         table structure engine, e.g.     │
+│                                                                                                         '--table-structure-option        │
+│                                                                                                         mode=fast'. Repeatable, same     │
+│                                                                                                         format as --ocr-option. Run      │
+│                                                                                                         'docling options table-structure │
+│                                                                                                         <engine>' to list the keys.      │
+│ --ocr-lang                                                              <str>                           Comma-separated list of OCR      │
+│                                                                                                         languages. The OCR language can  │
+│                                                                                                         be provided in 2 ways: As a      │
+│                                                                                                         'native' tag, which is specific  │
+│                                                                                                         to the selected OCR              │
+│                                                                                                         engine/backend, or as a          │
+│                                                                                                         canonicalized BCP-47 tag (e.g.   │
+│                                                                                                         'en,de' or 'zh-Hant'). By        │
+│                                                                                                         default the language is handled  │
+│                                                                                                         as a native tag and is passed    │
+│                                                                                                         through verbatim to the OCR      │
+│                                                                                                         engine. For example              │
+│                                                                                                         '--ocr-engine rapidocr           │
+│                                                                                                         --ocr-lang ch' is PP-OCR's       │
+│                                                                                                         Simplified Chinese, and          │
+│                                                                                                         '--ocr-engine tesseract          │
+│                                                                                                         --ocr-lang deu' is the           │
+│                                                                                                         deu.traineddata. A BCP-47 tag    │
+│                                                                                                         must be prefixed with 'iso:',    │
+│                                                                                                         e.g. '--ocr-engine rapidocr      │
+│                                                                                                         --ocr-lang iso:zh-Hans'. When an │
+│                                                                                                         empty language is provided       │
+│                                                                                                         (--ocr-lang ''), the OCR engine  │
+│                                                                                                         chooses the language. An empty   │
+│                                                                                                         language triggers the OSD script │
+│                                                                                                         detection for Tesseract and      │
+│                                                                                                         selects a  default language for  │
+│                                                                                                         the other engines. In case of    │
+│                                                                                                         the Kserve engine, there is zero │
+│                                                                                                         language validation. The entire  │
+│                                                                                                         input is pass through verbatim   │
+│                                                                                                         to the remote OCR engine. To     │
+│                                                                                                         skip OCR entirely use --no-ocr.  │
+│ --psm                                                                   <int>                           DEPRECATED: use `--ocr-option    │
+│                                                                                                         psm=N` instead. Page             │
+│                                                                                                         Segmentation Mode for the        │
+│                                                                                                         Tesseract OCR engines (0-13).    │
+│ --pdf-backend                                                           [pypdfium2|docling_parse]       The PDF backend to use.          │
+│                                                                                                         [default: docling_parse]         │
+│ --pdf-password                                                          <str>                           Password for protected PDF       │
+│                                                                                                         documents                        │
+│ --page-range                                                            <str>                           Only convert a range of pages,   │
+│                                                                                                         e.g. 1-4 (page numbers start at  │
+│                                                                                                         1). Honored by the PDF, XLSX and │
+│                                                                                                         PPTX backends.                   │
+│ --table-mode                                                            <fast|accurate>                 The mode to use in the table     │
+│                                                                                                         structure model.                 │
+│                                                                                                         [default: accurate]              │
+│ --enrich-code                        --no-enrich-code                                                   Enable the code enrichment model │
+│                                                                                                         in the pipeline.                 │
+│                                                                                                         [default: no-enrich-code]        │
+│ --enrich-formula                     --no-enrich-formula                                                Enable the formula enrichment    │
+│                                                                                                         model in the pipeline.           │
+│                                                                                                         [default: no-enrich-formula]     │
+│ --enrich-picture-classes             --no-enrich-picture-classes                                        Enable the picture               │
+│                                                                                                         classification enrichment model  │
+│                                                                                                         in the pipeline.                 │
+│                                                                                                         [default:                        │
+│                                                                                                         no-enrich-picture-classes]       │
+│ --enrich-picture-description         --no-enrich-picture-description                                    Enable the picture description   │
+│                                                                                                         model in the pipeline.           │
+│                                                                                                         [default:                        │
+│                                                                                                         no-enrich-picture-description]   │
+│ --use-embedded-picture-images        --no-use-embedded-picture-imag…                                    Use a directly extracted         │
+│                                                                                                         embedded PDF image when a        │
+│                                                                                                         picture region contains one safe │
+│                                                                                                         image. Falls back to a rendered  │
+│                                                                                                         crop otherwise.                  │
+│                                                                                                         [default:                        │
+│                                                                                                         no-use-embedded-picture-images]  │
+│ --picture-description-max-new-…                                         <int>                           Override max_new_tokens for      │
+│                                                                                                         picture description generation.  │
+│ --enrich-chart-extraction            --no-enrich-chart-extraction                                       Enable chart data extraction     │
+│                                                                                                         from bar, pie, and line charts.  │
+│                                                                                                         [default:                        │
+│                                                                                                         no-enrich-chart-extraction]      │
+│ --chart-extraction-preset                                               <str>                           Choose the chart extraction      │
+│                                                                                                         preset. Available presets:       │
+│                                                                                                         granite_vision_v3_3,             │
+│                                                                                                         granite_vision_v4,               │
+│                                                                                                         granite_vision_v4_mlx            │
+│                                                                                                         [default: granite_vision_v4]     │
+│ --artifacts-path                                                        <path>                          If provided, the location of the │
+│                                                                                                         model artifacts.                 │
+│ --enable-remote-services             --no-enable-remote-services                                        Must be enabled when using       │
+│                                                                                                         models connecting to remote      │
+│                                                                                                         services.                        │
+│                                                                                                         [default:                        │
+│                                                                                                         no-enable-remote-services]       │
+│ --allow-external-plugins             --no-allow-external-plugins                                        Must be enabled for loading      │
+│                                                                                                         modules from third-party         │
+│                                                                                                         plugins.                         │
+│                                                                                                         [default:                        │
+│                                                                                                         no-allow-external-plugins]       │
+│ --show-external-plugins              --no-show-external-plugins                                         List the third-party plugins     │
+│                                                                                                         which are available when the     │
+│                                                                                                         option --allow-external-plugins  │
+│                                                                                                         is set.                          │
+│                                                                                                         [default:                        │
+│                                                                                                         no-show-external-plugins]        │
+│ --abort-on-error                     --no-abort-on-error                                                If enabled, the processing will  │
+│                                                                                                         be aborted when the first error  │
+│                                                                                                         is encountered.                  │
+│                                                                                                         [default: no-abort-on-error]     │
+│ --fail-on                                                               <never|failure|partial>         Which outcome makes docling exit │
+│                                                                                                         with code 1: 'failure' (default) │
+│                                                                                                         if any document fails, 'partial' │
+│                                                                                                         also if any document is only     │
+│                                                                                                         partially converted, 'never' to  │
+│                                                                                                         always exit 0.                   │
+│                                                                                                         [default: failure]               │
+│ --output                                                                <path>                          Output directory where results   │
+│                                                                                                         are saved.                       │
+│                                                                                                         [default: .]                     │
+│ --output-file                                                           <path>                          Write the primary result to this │
+│                                                                                                         exact path. Requires one input   │
+│                                                                                                         document and one output format.  │
+│ --verbose                        -v                                     <int>                           Set the verbosity level. -v for  │
+│                                                                                                         info logging, -vv for debug      │
+│                                                                                                         logging.                         │
+│                                                                                                         [default: 0]                     │
+│ --quiet                          -q                                                                     Suppress the per-file progress   │
+│                                                                                                         log emitted at default           │
+│                                                                                                         verbosity, restoring fully       │
+│                                                                                                         silent output (warnings and      │
+│                                                                                                         errors only). Has no effect when │
+│                                                                                                         -v/--verbose is given.           │
+│ --debug-visualize-cells              --no-debug-visualize-cells                                         Enable debug output which        │
+│                                                                                                         visualizes the PDF cells         │
+│                                                                                                         [default:                        │
+│                                                                                                         no-debug-visualize-cells]        │
+│ --debug-visualize-ocr                --no-debug-visualize-ocr                                           Enable debug output which        │
+│                                                                                                         visualizes the OCR cells         │
+│                                                                                                         [default:                        │
+│                                                                                                         no-debug-visualize-ocr]          │
+│ --debug-visualize-layout             --no-debug-visualize-layout                                        Enable debug output which        │
+│                                                                                                         visualizes the layout clusters   │
+│                                                                                                         [default:                        │
+│                                                                                                         no-debug-visualize-layout]       │
+│ --debug-visualize-tables             --no-debug-visualize-tables                                        Enable debug output which        │
+│                                                                                                         visualizes the table cells       │
+│                                                                                                         [default:                        │
+│                                                                                                         no-debug-visualize-tables]       │
+│ --version                                                                                               Show version information.        │
+│ --document-timeout                                                      <float>                         The timeout for processing each  │
+│                                                                                                         document, in seconds.            │
+│ --num-threads                                                           <int>                           Number of threads for model      │
+│                                                                                                         inference                        │
+│                                                                                                         [default: 4]                     │
+│ --parser-threads                                                        <int>                           Number of PDF parser threads     │
+│                                                                                                         used by `--pipeline native`.     │
+│                                                                                                         Defaults to all but one of the   │
+│                                                                                                         machine's CPU threads.           │
+│ --release-native-memory-every-…                                         <int>                           Release native parser memory     │
+│                                                                                                         after every N decoded pages when │
+│                                                                                                         using the threaded docling-parse │
+│                                                                                                         backend.                         │
+│                                                                                                         [default: 128]                   │
+│ --device                                                                <auto|cpu|cuda|mps|xpu>         Accelerator device               │
+│                                                                                                         [default: auto]                  │
+│ --logo                                                                                                  Docling logo                     │
+│ --page-batch-size                                                       <int>                           Number of pages processed in one │
+│                                                                                                         batch. Default: 4                │
+│                                                                                                         [default: 4]                     │
+│ --profiling                          --no-profiling                                                     If enabled, it summarizes        │
+│                                                                                                         profiling details for all        │
+│                                                                                                         conversion stages.               │
+│                                                                                                         [default: no-profiling]          │
+│ --save-profiling                     --no-save-profiling                                                If enabled, it saves the         │
+│                                                                                                         profiling summaries to json.     │
+│                                                                                                         [default: no-save-profiling]     │
+│ --progress                           --no-progress                                                      Show progress bars for pages and │
+│                                                                                                         enrichment on stderr. On by      │
+│                                                                                                         default when stderr is a         │
+│                                                                                                         terminal and --quiet is not      │
+│                                                                                                         given.                           │
+│ --help                           -h                                                                     Show this message and exit.      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+ Exit codes:
+ 0  success; partially converted documents are written too (see --fail-on)
+ 1  a document failed to convert (see --fail-on), or another runtime error
+ 2  usage error
+
+Usage: docling models [OPTIONS]
+
+ List the VLM and ASR models, and the backends that can run them.
+
+ Use a name with `docling convert --vlm-model` or `--asr-model`. To download a
+ model, use `docling-tools models`.
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --asr                           List only the ASR models.                                                                                │
+│ --vlm                           List only the VLM presets.                                                                               │
+│ --family          <str>         List only the models of a family, for example 'granite'.                                                 │
+│ --format          <table|json>  The output format. [default: table]                                                                      │
+│ --help    -h                    Show this message and exit.                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Usage: docling options [OPTIONS] {stage}:<ocr|layout|table-structure> [engine]
+
+ Show the KEY=VALUE options that `docling convert` accepts for an engine.
+
+ The keys go to --ocr-option, --layout-option or --table-structure-option.
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ *    stage       <ocr|layout|table-structure>  The pipeline stage of the engine. [required]                                              │
+│      engine      <str>                         The engine to describe. Omit it to list the engines of the stage.                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --allow-external-plugins      --no-allow-external-plugins      Must be enabled for loading modules from third-party plugins.             │
+│                                                                [default: no-allow-external-plugins]                                      │
+│ --help                    -h                                   Show this message and exit.                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

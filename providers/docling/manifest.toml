@@ -1,0 +1,81 @@
+format_version = 1
+contract_version = 1
+domain = "docling"
+
+[programs.docling]
+version = "2.159.2"
+probe = ["--version"]
+install = { uv = ["uv", "tool", "install", "docling"] }
+
+[[errors]]
+code = "DOCLING_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "DOCLING_OUTPUT_EXISTS"
+exit = 2
+
+[[commands]]
+path = "docling"
+summary = "docling.summary"
+examples = ["ncly docling models --json", "ncly docling convert page.html page.md --dry-run"]
+
+[[commands]]
+path = "docling convert"
+summary = "docling.convert"
+examples = ["ncly docling convert page.html page.md --dry-run", "ncly docling convert table.csv table.json --to json --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["docling"] }
+args = [
+ { name = "input", required = true, summary = "docling.input" },
+ { name = "output", required = true, summary = "docling.output" },
+]
+flags = [{ name = "to", value = "format", summary = "docling.to" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "docling models"
+summary = "docling.models"
+examples = ["ncly docling models --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["docling"] }
+[commands.result.schema]
+type = "object"
+required = ["count", "models"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 1 }
+models = { type = "array", items = { type = "object", required = ["kind", "name"], properties = { kind = { type = "string" }, name = { type = "string" } } } }
+
+[[commands]]
+path = "docling options"
+summary = "docling.options"
+examples = ["ncly docling options ocr --json", "ncly docling options ocr easyocr --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["docling"] }
+args = [
+ { name = "stage", required = true, summary = "docling.stage" },
+ { name = "engine", required = false, summary = "docling.engine" },
+]
+[commands.result.schema]
+type = "object"
+required = ["details", "options"]
+[commands.result.schema.properties]
+details = { type = "boolean" }
+options = { type = "string" }

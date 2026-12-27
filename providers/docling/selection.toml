@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4db75ea34e01d380f3bd596dffa05421742aa790b7de14d42a33063deec25eb4"
+request = "docling convert on local DOCX, PPTX, XLSX, HTML, EPUB and CSV files, docling models and docling options. No PDF, image, audio, video or chunk output, no picture or chart enrichment and no --convert-media, which need downloaded models. No remote image in HTML or EPUB, no remote service, no URL input, no plugin"
+
+[[waves]]
+id = 1
+chosen = "docling convert on local DOCX, PPTX, XLSX, HTML, EPUB and CSV files, docling models and docling options. No PDF, image, audio, video or chunk output, no picture or chart enrichment and no --convert-media, which need downloaded models. No remote image in HTML or EPUB, no remote service, no URL input, no plugin"
+selected = ["convert", "models", "options"]

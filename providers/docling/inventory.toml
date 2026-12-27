@@ -1,0 +1,291 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "docling"
+executable = "docling"
+public_name = "docling"
+version = "2.159.2"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.159.2"
+location = "sources/help.txt"
+sha256 = "2d524b452ab7412d5c3b3a8ba4bcc5e7fc9d6a2b9f1f359ed0727c320bd5893d"
+items = ["convert", "models", "options", "remote", "url", "services", "download", "download-repo", "model-input", "chunks", "enrich", "fetch", "plugins", "help", "version", "logo", "show-plugins", "debug"]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "models"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "options"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "services"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "download-repo"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "model-input"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "chunks"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "enrich"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "plugins"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "logo"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-plugins"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--to", "--output-file"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "models"
+source_id = "help"
+kind = "operation"
+source = "docling models"
+flags = ["--format"]
+target = "result"
+job = "models"
+
+[[coverage]]
+id = "options"
+source_id = "help"
+kind = "operation"
+source = "docling options"
+flags = []
+target = "result"
+job = "options"
+
+[[coverage]]
+id = "remote"
+source_id = "help"
+kind = "operation"
+source = "docling convert-remote"
+flags = []
+target = "exclusion"
+job = "remote"
+
+[[coverage]]
+id = "url"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["URL"]
+target = "exclusion"
+job = "url"
+
+[[coverage]]
+id = "services"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--enable-remote-services"]
+target = "exclusion"
+job = "services"
+
+[[coverage]]
+id = "download"
+source_id = "help"
+kind = "operation"
+source = "docling-tools models download"
+flags = []
+target = "exclusion"
+job = "download"
+
+[[coverage]]
+id = "download-repo"
+source_id = "help"
+kind = "operation"
+source = "docling-tools models download-hf-repo"
+flags = []
+target = "exclusion"
+job = "download-repo"
+
+[[coverage]]
+id = "model-input"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["pdf", "image", "audio", "video"]
+target = "exclusion"
+job = "model-input"
+
+[[coverage]]
+id = "chunks"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--to", "chunks"]
+target = "exclusion"
+job = "chunks"
+
+[[coverage]]
+id = "enrich"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--enrich-picture-classes", "--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
+target = "exclusion"
+job = "enrich"
+
+[[coverage]]
+id = "fetch"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--html-image-fetch", "--html-image-headers"]
+target = "exclusion"
+job = "fetch"
+
+[[coverage]]
+id = "plugins"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--allow-external-plugins", "--trust-remote-code"]
+target = "result"
+job = "plugins"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "docling"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "logo"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--logo"]
+target = "exclusion"
+job = "logo"
+
+[[coverage]]
+id = "show-plugins"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--show-external-plugins"]
+target = "exclusion"
+job = "show-plugins"
+
+[[coverage]]
+id = "debug"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--debug-visualize-*"]
+target = "exclusion"
+job = "debug"

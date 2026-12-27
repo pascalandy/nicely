@@ -1,0 +1,148 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "bf2fa8b1bf4e9179540d57f5660147658c56aca9adf782dc164e80077615f8b1"
+
+[[jobs]]
+id = "convert"
+source = "docling convert"
+flags = ["--to", "--output-file"]
+class = "command"
+wave = 1
+command = "docling convert"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "models"
+source = "docling models"
+flags = ["--format"]
+class = "command"
+wave = 1
+command = "docling models"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "options"
+source = "docling options"
+flags = []
+class = "command"
+wave = 1
+command = "docling options"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "remote"
+source = "docling convert-remote"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "url"
+source = "docling convert"
+flags = ["URL"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "services"
+source = "docling convert"
+flags = ["--enable-remote-services"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "download"
+source = "docling-tools models download"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "download-repo"
+source = "docling-tools models download-hf-repo"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "model-input"
+source = "docling convert"
+flags = ["pdf", "image", "audio", "video"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "chunks"
+source = "docling convert"
+flags = ["--to", "chunks"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "enrich"
+source = "docling convert"
+flags = ["--enrich-picture-classes", "--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "fetch"
+source = "docling convert"
+flags = ["--html-image-fetch", "--html-image-headers"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "plugins"
+source = "docling convert"
+flags = ["--allow-external-plugins", "--trust-remote-code"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "help"
+source = "docling"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "docling convert"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "logo"
+source = "docling convert"
+flags = ["--logo"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-plugins"
+source = "docling convert"
+flags = ["--show-external-plugins"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug"
+source = "docling convert"
+flags = ["--debug-visualize-*"]
+status = "out-of-scope"
+reason = "tool-upkeep"

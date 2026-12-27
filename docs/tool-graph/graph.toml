@@ -1419,7 +1419,8 @@ command = "uv tool install 'markitdown[all]'"
 kind = "cli"
 collections = ["document"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "docling"
 access = "open"
 
 [tool.docling.install.macos]

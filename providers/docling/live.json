@@ -1,0 +1,146 @@
+{
+  "Limits": {
+    "AssertionSeconds": 180,
+    "RunSeconds": 900
+  },
+  "Fixtures": {
+    "page.html": "PGgxPkZpeHR1cmU8L2gxPjxwPkJvZHk8L3A+Cg==",
+    "kept.md": "a2VlcA=="
+  },
+  "Cases": [
+    {
+      "ID": "docling",
+      "Assertions": [
+        {
+          "Job": "convert",
+          "ID": "convert",
+          "Args": [
+            "convert",
+            "page.html",
+            "page.md",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "page.md": {
+                "Exists": true,
+                "Prefix": "232046697874757265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "json",
+          "Args": [
+            "convert",
+            "page.html",
+            "page.json",
+            "--to",
+            "json",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "page.json": {
+                "Exists": true,
+                "Prefix": "7b0a202022736368656d615f6e616d65223a2022446f636c696e67446f63"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "plan",
+          "Args": [
+            "convert",
+            "page.html",
+            "page.md",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "page.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "occupied",
+          "Args": [
+            "convert",
+            "page.html",
+            "kept.md",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DOCLING_OUTPUT_EXISTS"
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "invalid",
+          "Args": [
+            "convert",
+            "missing.pdf",
+            "page.md",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DOCLING_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "models",
+          "ID": "models",
+          "Args": [
+            "models",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 55
+            }
+          }
+        },
+        {
+          "Job": "options",
+          "ID": "options",
+          "Args": [
+            "options",
+            "ocr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "details": false
+            }
+          }
+        },
+        {
+          "Job": "options",
+          "ID": "engine",
+          "Args": [
+            "options",
+            "ocr",
+            "easyocr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "details": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

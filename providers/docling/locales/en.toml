@@ -1,0 +1,91 @@
+["docling.summary"]
+description = "Docling summary message"
+other = "Convert local documents and inspect Docling engines"
+
+["docling.convert"]
+description = "Docling convert message"
+other = "Convert a local document to a new file"
+
+["docling.input"]
+description = "Docling input message"
+other = "Local DOCX, PPTX, XLSX, HTML, EPUB or CSV file"
+
+["docling.output"]
+description = "Docling output message"
+other = "Unused destination file"
+
+["docling.to"]
+description = "Docling to message"
+other = "Output format (md by default, json, yaml, html, text, doctags or latex)"
+
+["docling.models"]
+description = "Docling models message"
+other = "List model presets without fetching weights"
+
+["docling.options"]
+description = "Docling options message"
+other = "List engines or show options for one engine"
+
+["docling.stage"]
+description = "Docling stage message"
+other = "Choose ocr, layout or table-structure"
+
+["docling.engine"]
+description = "Docling engine message"
+other = "Engine name from the stage listing"
+
+["docling.presets"]
+description = "Docling presets message"
+other = "Model presets: {{.Names}}"
+
+["docling.table"]
+description = "Docling table message"
+other = "Engine options:\n{{.Table}}"
+
+["docling.saved"]
+description = "Docling saved message"
+other = "Wrote {{.Path}}."
+
+["docling.plan"]
+description = "Docling plan message"
+other = "Would write {{.Path}}."
+
+["docling.error.runtime"]
+description = "Docling error runtime message"
+other = "Docling failed or returned an incomplete result."
+
+["docling.hint.runtime"]
+description = "Docling hint runtime message"
+other = "Check the document, format and engine name."
+
+["docling.error.missing"]
+description = "Docling error missing message"
+other = "Docling 2.159.2 or later is required."
+
+["docling.hint.missing"]
+description = "Docling hint missing message"
+other = "Run uv tool install docling."
+
+["docling.error.invalid"]
+description = "Docling error invalid message"
+other = "The input is unavailable or unsupported."
+
+["docling.hint.invalid"]
+description = "Docling hint invalid message"
+other = "Choose a readable local DOCX, PPTX, XLSX, HTML, EPUB or CSV file."
+
+["docling.error.exists"]
+description = "Docling error exists message"
+other = "The destination already exists."
+
+["docling.hint.exists"]
+description = "Docling hint exists message"
+other = "Choose an unused file name."
+
+["docling.error.usage"]
+description = "Docling error usage message"
+other = "The arguments are invalid."
+
+["docling.hint.usage"]
+description = "Docling hint usage message"
+other = "Check the format, stage and output directory with ncly describe docling."
