@@ -107,7 +107,15 @@ func Read(ctx context.Context, c provider.Call, manifest []byte, job string) (Re
 	if platform.CheckRegularInput(path) != nil {
 		return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", path)
 	}
-	if job != "check" && job != "missing-open" {
+	if job == "directories" {
+		for _, dir := range c.Args[1:] {
+			info, err := os.Stat(dir)
+			if err != nil || !info.IsDir() {
+				return Report{}, failure(c, contract.UsageInvalid, "bad-directory", "directory-hint", dir)
+			}
+			p.Args = append(p.Args, platform.FileArg(dir))
+		}
+	} else if job != "check" && job != "missing-open" {
 		if !validSelector(job, c.Args[1]) || !containsLine(path, c.Args[1]) {
 			return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", c.Args[1])
 		}
@@ -176,6 +184,14 @@ func validReport(job, text string) bool {
 	switch job {
 	case "context":
 		return strings.HasPrefix(text, "** Transaction Id") && strings.Contains(text, "** Balances after transaction")
+	case "directories":
+		// bean-doctor reports unknown accounts on stdout and exits zero (sources/directories.txt).
+		for l := range strings.Lines(text) {
+			if !strings.HasPrefix(l, "ERROR: Invalid directory '") || !strings.Contains(l, "': no corresponding account '") || !strings.HasSuffix(l, "'\n") {
+				return false
+			}
+		}
+		return true
 	case "missing-open":
 		for l := range strings.Lines(text) {
 			f := strings.Fields(l)

@@ -24,7 +24,8 @@ var skill embed.FS
 // Provider registers the Beancount commands.
 var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: skill, Handlers: map[string]provider.Handler{
 	"beancount check": read, "beancount context": read, "beancount linked": read, "beancount region": read, "beancount missing-open": read,
-	"beancount format": write, "beancount example": write,
+	"beancount directories": read,
+	"beancount format":      write, "beancount example": write,
 }}
 
 type fields = map[string]any

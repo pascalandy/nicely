@@ -201,3 +201,24 @@ required = ["ledger", "report", "lines"]
 ledger = { type = "string" }
 report = { type = "string" }
 lines = { type = "integer" }
+
+[[commands]]
+path = "beancount directories"
+summary = "beancount.directories"
+examples = ["ncly beancount directories good.bean documents"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["bean-doctor", "bean-check"] }
+args = [
+  { name = "ledger", required = true, summary = "beancount.ledger" },
+  { name = "directory", required = true, variadic = true, summary = "beancount.directory" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["ledger", "report", "lines"]
+
+[commands.result.schema.properties]
+ledger = { type = "string" }
+report = { type = "string" }
+lines = { type = "integer" }

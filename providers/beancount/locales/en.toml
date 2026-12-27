@@ -113,3 +113,19 @@ other = "Cannot confirm that the entire ledger was read at {{.Path}}"
 ["beancount.inspect"]
 description = "How to inspect a ledger before retrying a report"
 other = "Run ncly beancount check on the ledger and resolve the reported errors."
+
+["beancount.directories"]
+description = "Beancount directory check: directories"
+other = "List document folders without a matching ledger account"
+
+["beancount.directory"]
+description = "Beancount directory check: directory"
+other = "Root directory containing account folders"
+
+["beancount.bad-directory"]
+description = "Beancount directory check: bad-directory"
+other = "Cannot read directory {{.Path}}."
+
+["beancount.directory-hint"]
+description = "Beancount directory check: directory-hint"
+other = "Pass an existing directory containing account folders."

@@ -10,6 +10,7 @@ Use only trusted ledgers. Includes can read other files and plugins can execute 
 - Use `check` before relying on balances. Inspect `valid` and `diagnostics` even when the command succeeds
 - Use `context` to see balances around an entry and `linked` to follow a link, tag or line
 - Use `region` for balances across a range of lines and `missing-open` to find accounts that need opening directives
+- Use `ncly beancount directories good.bean documents` to compare capitalized subfolders with accounts. Pass one or more roots. Inspect `report` even on success. Zero lines means no unmatched folder was reported
 - Use `format` for a separate aligned copy. Formatting does not validate the ledger
 - Use `example` for fictional test data with an explicit seed and date range
 

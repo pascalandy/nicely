@@ -221,3 +221,20 @@ exit 1
 		})
 	}
 }
+
+func TestDirectoryInputs(t *testing.T) {
+	dir := t.TempDir()
+	ledger := filepath.Join(dir, "book.bean")
+	file(t, ledger, "2024-01-01 open Assets:Cash USD\n")
+	t.Setenv("PATH", t.TempDir())
+	for _, root := range []string{ledger, filepath.Join(dir, "absent"), dir} {
+		want := contract.ExitCode(2)
+		if root == dir {
+			want = 78
+		}
+		got := read(t.Context(), call(t, "directories", ledger, dir, root))
+		if registry(t).Decide(got).Exit != want {
+			t.Fatalf("%s: %+v", root, got)
+		}
+	}
+}

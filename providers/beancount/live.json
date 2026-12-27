@@ -5,7 +5,10 @@
     "missing.bean": "MjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
     "broken.bean": "MjAyNC0wMS0wMiAqICJ1bmNsb3NlZAo=",
     "partial.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDIgKiAidW5jbG9zZWQK",
-    "balance.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDMgYmFsYW5jZSBBc3NldHM6Q2FzaCAwIFVTRAo="
+    "balance.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDMgYmFsYW5jZSBBc3NldHM6Q2FzaCAwIFVTRAo=",
+    "docs/Assets/Cash/": "",
+    "other/Assets/Unknown/": "",
+    "other/Expenses/Missing/": ""
   },
   "Cases": [
     {
@@ -579,6 +582,65 @@
             "Fields": {
               "lines": 37
             }
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories",
+          "Args": [
+            "directories",
+            "good.bean",
+            "docs",
+            "other",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2
+            }
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories-match",
+          "Args": [
+            "directories",
+            "good.bean",
+            "docs",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 0
+            }
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories-absent",
+          "Args": [
+            "directories",
+            "good.bean",
+            "absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories-file",
+          "Args": [
+            "directories",
+            "good.bean",
+            "good.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         }
       ]

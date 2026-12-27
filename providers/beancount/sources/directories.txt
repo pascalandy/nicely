@@ -1,0 +1,24 @@
+Usage: bean-doctor directories [OPTIONS] FILENAME [DIRS]...
+
+  Validate a directory hierarchy against the ledger's account names.
+
+  Read a ledger's list of account names and check that all the capitalized
+  subdirectory names under the given roots match the account names.
+
+  Args:   filename: A string, the Beancount input filename.   args: The rest
+  of the arguments provided on the command-line, which in this     case will
+  be interpreted as the names of root directories to validate against     the
+  accounts in the given ledger.
+
+Options:
+  --help  Show this message and exit.
+docs 0
+stderr
+other 0
+ERROR: Invalid directory '/tmp/other/Assets/Unknown': no corresponding account 'Assets:Unknown'
+ERROR: Invalid directory '/tmp/other/Expenses/Missing': no corresponding account 'Expenses:Missing'
+stderr
+Usage: bean-doctor directories [OPTIONS] FILENAME [DIRS]...
+Try 'bean-doctor directories --help' for help.
+
+Error: Invalid value for '[DIRS]...': Directory 'missing' does not exist.
