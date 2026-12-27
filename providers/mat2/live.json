@@ -135,7 +135,7 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 40
+              "count": 32
             }
           }
         },

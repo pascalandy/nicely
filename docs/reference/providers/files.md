@@ -14,7 +14,7 @@ This page is part of [First-party providers](../providers.md).
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
 | `jdupes` | external | `jdupes` | none | none | Find duplicates, share extents, link or split files and manage hash databases | Eleven jobs verified. Deletion needs SDK trash support (COR-629). The verifier rejects symbolic links in output trees |
-| `mat2` | external | `mat2`, `exiftool` | none | none | Inspect and clean metadata in PNG, CSS and flat ZIP files | Distilled; verified with `just distill verify` |
+| `mat2` | external | `mat2`, `exiftool` | none | none | Inspect and clean metadata in PNG, CSS and flat ZIP files | Live verification needs the Perl interpreter for ExifTool |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
 | `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |
