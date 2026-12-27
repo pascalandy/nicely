@@ -28,7 +28,7 @@ Pass `--model-cache models/hub` to select an existing Hub cache. Otherwise Docli
 
 ## Read scans and tables
 
-OCR can misread text even when conversion succeeds. Compare words, quantities and cell positions with the source. One test read “Opal” as “ledao” in row 4, column 1. The CLI prints this risk and returns `ocr_warning` in JSON when you select OCR.
+OCR can misread text even when conversion succeeds. Compare words, quantities and cell positions with the source. One test read "Opal" as "ledao" in row 4, column 1. The CLI prints this risk and returns `ocr_warning` in JSON when you select OCR.
 
 Use Markdown output and `--pipeline standard --artifacts-path assets`. Keep these files in the local assets directory. The conversion checks the selected files before starting. Leave out `--model-cache` when using this directory.
 
