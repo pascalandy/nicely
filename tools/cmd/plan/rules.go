@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // The rule indexes of D068. Each row of a table with an Enforced by column is
@@ -135,10 +137,10 @@ func readRules(root, file, text string, index *ruleIndex, named map[string]bool,
 	var problems []string
 	refs := definitions(text)
 	var header []string
-	var f fence
+	var reader markdown.Reader
 	for i, line := range strings.Split(text, "\n") {
 		n := i + 1
-		if f.in(line) {
+		if reader.Next(line).Kind != markdown.Prose {
 			header = nil
 			continue
 		}
@@ -202,9 +204,13 @@ func supportCode(root string) map[string]bool {
 	refs := definitions(text)
 	support := map[string]bool{}
 	var section string
-	for line := range strings.Lines(text) {
-		if title, ok := strings.CutPrefix(strings.TrimRight(line, "\n"), "## "); ok {
-			section = title
+	for l := range markdown.Lines(text) {
+		line := l.Raw
+		if l.Kind != markdown.Prose {
+			continue
+		}
+		if l.Level == 2 {
+			section = l.Title
 			continue
 		}
 		if section == supportTitle {
@@ -220,9 +226,9 @@ func supportCode(root string) map[string]bool {
 // definitions maps each reference of text, outside code, to its target.
 func definitions(text string) map[string]string {
 	refs := map[string]string{}
-	var f fence
+	var reader markdown.Reader
 	for line := range strings.Lines(text) {
-		if f.in(line) {
+		if reader.Next(line).Kind != markdown.Prose {
 			continue
 		}
 		if m := refDefinition.FindStringSubmatch(line); m != nil {
