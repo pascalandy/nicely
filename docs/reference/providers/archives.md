@@ -13,6 +13,7 @@ This page is part of [First-party providers](../providers.md).
 | `ouch` | external | `ouch` | none | none | Pack, unpack, and list local archives of many formats | Distilled; verified with `just distill verify` |
 | `sevenzip` | external | `7z` | none | none | Read, create, change, and check archives with 7-Zip, such as 7z, zip, rar, tar, and iso | Distilled; verified with `just distill verify` |
 | `tar` | external | `tar` | none | none | Create, list, extract, change, and compare local tar archives | Distilled; verified with `just distill verify` |
+| `unar` | external | `unar` | none | none | Extract archives, read member bytes and list filename encodings | Distilled; verified with `just distill verify` |
 | `unrar` | external | `unrar` | none | none | List, test, and extract local RAR archives, with volumes, passwords, and damaged files | Distilled; verified with `just distill verify` |
 | `xorriso` | external | `xorriso` | none | none | Create, read, change, check, and extract ISO image files | Distilled; verified with `just distill verify` |
 | `xz` | external | `xz` | none | none | Compress, decompress, verify, and inspect local XZ archives | Distilled; verified with `just distill verify` |

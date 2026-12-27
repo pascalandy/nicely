@@ -1,0 +1,224 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "unar"
+executable = "unar"
+public_name = "unar"
+version = "1.10.7"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.10.7"
+location = "sources/help.txt"
+sha256 = "18aff7a12827f5ead8165aacbbf94e2ab7681189ae12b0f3dfc7af3053c52441"
+items = ["extract", "read", "encodings", "interactive", "help", "version", "rename", "overwrite", "skip", "password-file", "encoding", "index", "no-recursion", "directory", "copy-time", "forks", "password-encoding"]
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "read"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encodings"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "extract"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = ["-D"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "read"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = ["-o", "-"]
+target = "result"
+job = "read"
+
+[[coverage]]
+id = "encodings"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = ["-e", "list"]
+target = "result"
+job = "encodings"
+
+[[coverage]]
+id = "interactive"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = []
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = ["-help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "unar"
+flags = ["-version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "rename"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-r"]
+target = "parameter"
+job = "extract"
+name = "rename"
+assertion = "rename"
+
+[[coverage]]
+id = "overwrite"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-f"]
+target = "parameter"
+job = "extract"
+name = "overwrite"
+assertion = "overwrite"
+
+[[coverage]]
+id = "skip"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-s"]
+target = "parameter"
+job = "extract"
+name = "skip"
+assertion = "skip"
+
+[[coverage]]
+id = "password-file"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-p"]
+target = "parameter"
+job = "extract"
+name = "password-file"
+assertion = "password-file"
+
+[[coverage]]
+id = "encoding"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-e"]
+target = "parameter"
+job = "extract"
+name = "encoding"
+assertion = "encoding"
+
+[[coverage]]
+id = "index"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-i"]
+target = "parameter"
+job = "extract"
+name = "index"
+assertion = "index"
+
+[[coverage]]
+id = "no-recursion"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-nr"]
+target = "parameter"
+job = "extract"
+name = "no-recursion"
+assertion = "no-recursion"
+
+[[coverage]]
+id = "directory"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-d"]
+target = "parameter"
+job = "extract"
+name = "directory"
+assertion = "directory"
+
+[[coverage]]
+id = "copy-time"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-t"]
+target = "parameter"
+job = "extract"
+name = "copy-time"
+assertion = "copy-time"
+
+[[coverage]]
+id = "forks"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-k"]
+target = "parameter"
+job = "extract"
+name = "forks"
+assertion = "forks"
+
+[[coverage]]
+id = "password-encoding"
+source_id = "help"
+kind = "flag"
+source = "unar"
+flags = ["-E"]
+target = "parameter"
+job = "extract"
+name = "password-encoding"
+assertion = "password-encoding"

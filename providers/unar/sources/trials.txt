@@ -1,0 +1,5 @@
+unar -version: v1.10.7 (Arch unarchiver 1.10.8-7)
+unar -q -s -o - sample.zip absent: exit 0, empty stdout
+unar -q -s -o - a.txt: exit 1, Couldn't recognize the archive format.
+unar -q -s -D -o folder -p demo locked.zip: exit 0, folder/a.txt contains hello
+unar -e list: Available encodings are: followed by starred names including UTF-8

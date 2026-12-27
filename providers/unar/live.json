@@ -1,0 +1,398 @@
+{
+  "Fixtures": {
+    "sample.zip": "UEsDBAoAAAAAAEw8m10gMDo2BgAAAAYAAAAFABwAYS50eHRVVAkAA3+/MGt/vzBrdXgLAAEE6AMAAAToAwAAaGVsbG8KUEsDBAoAAAAAAEw8m12oYTjdBgAAAAYAAAAFABwAYi50eHRVVAkAA3+/MGt/vzBrdXgLAAEE6AMAAAToAwAAd29ybGQKUEsBAh4DCgAAAAAATDybXSAwOjYGAAAABgAAAAUAGAAAAAAAAQAAAKSBAAAAAGEudHh0VVQFAAN/vzBrdXgLAAEE6AMAAAToAwAAUEsBAh4DCgAAAAAATDybXahhON0GAAAABgAAAAUAGAAAAAAAAQAAAKSBRQAAAGIudHh0VVQFAAN/vzBrdXgLAAEE6AMAAAToAwAAUEsFBgAAAAACAAIAlgAAAIoAAAAAAA==",
+    "locked.zip": "UEsDBAoACQAAAEw8m10gMDo2EgAAAAYAAAAFABwAYS50eHRVVAkAA3+/MGt/vzBrdXgLAAEE6AMAAAToAwAAunzGest8kZOTvuDv9nQc5FSsUEsHCCAwOjYSAAAABgAAAFBLAQIeAwoACQAAAEw8m10gMDo2EgAAAAYAAAAFABgAAAAAAAEAAACkgQAAAABhLnR4dFVUBQADf78wa3V4CwABBOgDAAAE6AMAAFBLBQYAAAAAAQABAEsAAABhAAAAAAA=",
+    "pass.txt": "ZGVtbwo=",
+    "bad.zip": "cGxhaW4=",
+    "old/a.txt": "b2xk"
+  },
+  "Cases": [
+    {
+      "ID": "unar",
+      "Assertions": [
+        {
+          "Job": "extract",
+          "ID": "extract",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              },
+              "out/b.txt": {
+                "Exists": true,
+                "Prefix": "776f726c64"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "password-file",
+          "Args": [
+            "extract",
+            "locked.zip",
+            "out",
+            "--password-file",
+            "pass.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "password-encoding",
+          "Args": [
+            "extract",
+            "locked.zip",
+            "out",
+            "--password-file",
+            "pass.txt",
+            "--password-encoding",
+            "UTF-8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "encoding",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--entry",
+            "a.txt",
+            "--encoding",
+            "UTF-8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "no-recursion",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--entry",
+            "a.txt",
+            "--no-recursion",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "forks",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--entry",
+            "a.txt",
+            "--forks",
+            "skip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "directory",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--entry",
+            "a.txt",
+            "--directory",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/sample/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "copy-time",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--entry",
+            "a.txt",
+            "--directory",
+            "--copy-time",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/sample/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "index",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--index",
+            "--entry",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "out/b.txt": {
+                "Exists": true,
+                "Prefix": "776f726c64"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "rename",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "old",
+            "--entry",
+            "a.txt",
+            "--rename",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "old/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "old/a-1.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "overwrite",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "old",
+            "--entry",
+            "a.txt",
+            "--overwrite",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "old/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "skip",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "old",
+            "--skip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "old/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "old/b.txt": {
+                "Exists": true,
+                "Prefix": "776f726c64"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "preview",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "files": 2
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "occupied",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "bad.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bad.zip": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "UNAR_OCCUPIED"
+          }
+        },
+        {
+          "Job": "read",
+          "ID": "read",
+          "Args": [
+            "read",
+            "sample.zip",
+            "--entry",
+            "a.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 6
+            }
+          }
+        },
+        {
+          "Job": "read",
+          "ID": "invalid",
+          "Args": [
+            "read",
+            "bad.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UNAR_INVALID"
+          }
+        },
+        {
+          "Job": "encodings",
+          "ID": "encodings",
+          "Args": [
+            "encodings",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 232
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

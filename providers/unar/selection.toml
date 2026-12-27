@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "dc43fb64dfb214ea42231bacb35d603dc361e1a29c4703feb1c63623649137b1"
+request = "all operations of unar. lsar is a separate program"
+
+[[waves]]
+id = 1
+chosen = "all operations of unar. lsar is a separate program"
+selected = ["extract", "read", "encodings"]

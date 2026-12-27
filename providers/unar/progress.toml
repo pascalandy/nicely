@@ -1,0 +1,55 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "b4030cc83c4e3ef84458a3fc73e86bfc4a639e6a19343fc0d733f459b0f78fe3"
+
+[[jobs]]
+id = "extract"
+source = "unar"
+flags = ["-D"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "Codex"
+command = "unar extract"
+
+[[jobs]]
+id = "read"
+source = "unar"
+flags = ["-o", "-"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "Codex"
+command = "unar read"
+
+[[jobs]]
+id = "encodings"
+source = "unar"
+flags = ["-e", "list"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "Codex"
+command = "unar encodings"
+
+[[jobs]]
+id = "interactive"
+source = "unar"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "unar"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "unar"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,110 @@
+format_version = 1
+contract_version = 1
+domain = "unar"
+
+[programs.unar]
+version = "1.10.7"
+probe = ["-version"]
+install = { brew = ["brew", "install", "unar"], pacman = ["sudo", "pacman", "-S", "unarchiver"] }
+
+[[errors]]
+code = "UNAR_INVALID"
+exit = 2
+
+[[errors]]
+code = "UNAR_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "unar"
+summary = "unar.summary"
+examples = ["ncly unar extract notes.zip out --dry-run", "ncly unar read notes.zip --entry a.txt --json", "ncly unar encodings"]
+
+[[commands]]
+path = "unar extract"
+summary = "unar.extract"
+examples = ["ncly unar extract notes.zip out --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["unar"] }
+modes = { dry_run = true }
+args = [
+  { name = "archive", required = true, summary = "unar.archive" },
+  { name = "folder", required = true, summary = "unar.folder" },
+]
+flags = [
+  { name = "entry", value = "name", variadic = true, summary = "unar.entry" },
+  { name = "index", summary = "unar.index" },
+  { name = "password-file", value = "name", summary = "unar.password-file" },
+  { name = "encoding", value = "name", summary = "unar.encoding" },
+  { name = "password-encoding", value = "name", summary = "unar.password-encoding" },
+  { name = "no-recursion", summary = "unar.no-recursion" },
+  { name = "rename", summary = "unar.rename" },
+  { name = "overwrite", summary = "unar.overwrite" },
+  { name = "skip", summary = "unar.skip" },
+  { name = "directory", summary = "unar.directory" },
+  { name = "copy-time", summary = "unar.copy-time" },
+  { name = "forks", value = "name", summary = "unar.forks" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["files"]
+
+[commands.result.schema.properties]
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "files", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+files = { type = "integer" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "unar read"
+summary = "unar.read"
+examples = ["ncly unar read notes.zip --entry a.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unar"] }
+args = [
+  { name = "archive", required = true, summary = "unar.archive" },
+]
+flags = [
+  { name = "entry", value = "name", variadic = true, summary = "unar.entry" },
+  { name = "index", summary = "unar.index" },
+  { name = "password-file", value = "name", summary = "unar.password-file" },
+  { name = "encoding", value = "name", summary = "unar.encoding" },
+  { name = "password-encoding", value = "name", summary = "unar.password-encoding" },
+  { name = "no-recursion", summary = "unar.no-recursion" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["bytes", "base64"]
+
+[commands.result.schema.properties]
+bytes = { type = "integer" }
+base64 = { type = "string" }
+
+[[commands]]
+path = "unar encodings"
+summary = "unar.encodings"
+examples = ["ncly unar encodings"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unar"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "names"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+names = { type = "array", items = { type = "string" } }

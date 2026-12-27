@@ -7,6 +7,7 @@
 | `ouch` | Zip a folder. Unpack or list a ZIP, 7z, RAR, or tar.gz archive. |
 | `sevenzip` | Create, split, encrypt, or change 7z or ZIP archives. Open ISO images or calculate file hashes and checksums. |
 | `tar` | Create, list, extract, change, and compare local tar archives. |
+| `unar` | Extract selected files from protected or legacy archives, read member bytes, or list encodings. |
 | `unrar` | List, test, or extract RAR archives. Recover files from damaged archives. |
 | `xorriso` | Create a bootable ISO image. Extract, change, or check an ISO image. |
 | `xz` | Compress, decompress, verify, and inspect local XZ archives. |

@@ -1,0 +1,97 @@
+["unar.summary"]
+description = "English text for unar summary"
+other = "Extract local archives or read their contents without saving files"
+
+["unar.extract"]
+description = "English text for unar extract"
+other = "Extract selected files into a folder"
+
+["unar.read"]
+description = "English text for unar read"
+other = "Read archive bytes on stdout or as base64 in JSON"
+
+["unar.encodings"]
+description = "English text for unar encodings"
+other = "List supported filename encodings"
+
+["unar.archive"]
+description = "English text for unar archive"
+other = "Local archive path"
+
+["unar.folder"]
+description = "English text for unar folder"
+other = "Destination folder"
+
+["unar.entry"]
+description = "English text for unar entry"
+other = "Member name or wildcard pattern, repeatable"
+
+["unar.index"]
+description = "English text for unar index"
+other = "Treat entries as numeric indexes"
+
+["unar.rename"]
+description = "English text for unar rename"
+other = "Keep both files by numbering the new one"
+
+["unar.overwrite"]
+description = "English text for unar overwrite"
+other = "Replace existing regular files"
+
+["unar.skip"]
+description = "English text for unar skip"
+other = "Keep existing files (default)"
+
+["unar.directory"]
+description = "English text for unar directory"
+other = "Create a containing directory"
+
+["unar.forks"]
+description = "English text for unar forks"
+other = "Resource fork handling (visible, hidden or skip)"
+
+["unar.encoding"]
+description = "English text for unar encoding"
+other = "Filename encoding"
+
+["unar.invalid"]
+description = "English text for unar invalid"
+other = "The archive, selection or options are invalid"
+
+["unar.occupied"]
+description = "English text for unar occupied"
+other = "The destination conflicts with an input or a non-file"
+
+["unar.failed"]
+description = "English text for unar failed"
+other = "The archive operation failed"
+
+["unar.hint"]
+description = "English text for unar hint"
+other = "Check the archive, selected entries and destination permissions"
+
+["unar.done"]
+description = "English text for unar done"
+one = "Wrote one file"
+other = "Wrote {{.Count}} files"
+
+["unar.plan"]
+description = "English text for unar plan"
+one = "Would write one file"
+other = "Would write {{.Count}} files"
+
+["unar.password-file"]
+description = "English text for unar password-file"
+other = "Read the archive password from a local file"
+
+["unar.password-encoding"]
+description = "English text for unar password-encoding"
+other = "Password encoding"
+
+["unar.no-recursion"]
+description = "English text for unar no-recursion"
+other = "Leave nested archives packed"
+
+["unar.copy-time"]
+description = "English text for unar copy-time"
+other = "Copy the archive time to the containing directory"

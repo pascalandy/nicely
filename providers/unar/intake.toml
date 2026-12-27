@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "unar extracts archives to files or stdout. The encoding list is a separate result. Always choose a collision policy to avoid interactive prompts. Quiet mode is fixed. Directory layout, recursion, forks, password and member selection tune extraction. lsar is separate."
+source = "sources/help.txt"
+revision = "1.10.7"
+read = "unar -h"
+
+[[facts]]
+kind = "sourced"
+statement = "No machine output. Check staged files before publication because a missing member can exit zero. Reject an empty read. Never forward diagnostics containing a password."
+source = "sources/trials.txt"
+revision = "1.10.7"
+read = "Synthetic ZIP and plain text trials"
+
+[[experiments]]
+command = "unar -version"
+result = "v1.10.7"
+
+[[experiments]]
+command = "unar -q -s -o - sample.zip a.txt"
+result = "exit 0, hello followed by a newline"
