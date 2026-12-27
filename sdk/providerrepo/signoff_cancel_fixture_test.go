@@ -133,6 +133,9 @@ func TestSignoffCancelHelper(t *testing.T) {
 		case slices.Equal(args[1:], []string{"env", "GOVERSION"}):
 			fmt.Println("go1.27.0")
 			code = 0
+		case slices.Equal(args[1:], []string{"tool", "-n", "nicelyvet"}):
+			fmt.Println(filepath.Join(os.Getenv("NCLY_SIGNOFF_CANCEL_BIN"), "nicelyvet"))
+			code = 0
 		case slices.Equal(args[1:], []string{"tool", "-n", "github.com/pascalandy/nicely/sdk/providerrepo/cmd/providerrepo"}):
 			fmt.Println(filepath.Join(os.Getenv("NCLY_SIGNOFF_CANCEL_BIN"), "providerrepo"))
 			code = 0
