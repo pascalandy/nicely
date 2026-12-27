@@ -20,7 +20,12 @@ func TestLimitsChanges(t *testing.T) {
 			write(t, filepath.Join(root, "large.txt"), strings.Repeat("x", 10002))
 			write(t, filepath.Join(root, "new.md"), long)
 			write(t, filepath.Join(root, "second.md"), long)
-		}, nil, []string{"AGENTS.md holds 1251", "large.txt holds 2501", "new.md:1", "second.md:1", "AGENTS.md only routes", "Split each file", "Rewrite each sentence"}},
+		}, nil, []string{
+			"AGENTS.md holds 1251", "large.txt holds 2501", "new.md:1", "second.md:1",
+			"AGENTS.md only routes", "Split each file", "Rewrite each sentence",
+			"writing-standard", "STE_11 and STE_09 only",
+			"https://github.com/pascalandy/skills/tree/main/skills/writing-standard",
+		}},
 		{"move between files and rewrap", func(t *testing.T, root string) {
 			write(t, filepath.Join(root, "old.md"), "Short.\n")
 			write(t, filepath.Join(root, "new.md"), "# New\n\n"+strings.Repeat("word ", 15)+"\n"+strings.Repeat("word ", 10)+"last.\n")
