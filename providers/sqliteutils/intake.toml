@@ -1,0 +1,75 @@
+[[facts]]
+kind = "sourced"
+statement = "sqlite-utils 4.4 offers local SQLite commands without login. Query accepts SQL and named parameters. Memory imports files and can save a database. Transform changes table structure. Scope bounds tuning to the parameters in inventory. Python conversions, migrations and native extensions are excluded by Pascal on 2026-12-25. Package maintenance and help are tool upkeep."
+source = "sources/help.txt"
+revision = "4.4"
+read = "Root command list and subcommand help, including insert, transform, memory, convert and migrate"
+
+[[facts]]
+kind = "inference"
+statement = "Use private databases for every operation and publish only after integrity checks to absorb partial batches. Bound save to one source. Treat column reports and dumps as text with structural checks. Warn about SQLite affinity, binary values and rounding."
+
+[[experiments]]
+command = "sqlite-utils query fruit.db 'select * from missing'"
+result = "Error: no such table: missing"
+
+[[experiments]]
+command = "sqlite-utils tables fruit.csv"
+result = "sqlite3.DatabaseError: file is not a database"
+
+[[experiments]]
+command = "sqlite-utils query fruit.db 'update items set name=name'"
+result = "JSON rows_affected 2. SQL can write."
+
+[[experiments]]
+command = "sqlite-utils query fruit.db 'pragma integrity_check'"
+result = "One object with integrity_check equal to ok"
+
+[[facts]]
+kind = "sourced"
+statement = "SQLite reports invalid tables, columns, functions, syntax, duplicate objects, constraints and foreign database files on stderr. The client maps known patterns and leaves unknown exits to the runtime."
+source = "sources/errors.txt"
+revision = "4.4"
+read = "Disposable query, insert, tables, exclusive lock and corrupted page failures"
+
+[[facts]]
+kind = "sourced"
+statement = "Incomplete SQL, missing bindings, unauthorized SQL functions and invalid types have distinct diagnostic signatures."
+source = "sources/review.txt"
+revision = "4.4"
+read = "Disposable query, rows and create-table trials"
+
+[[facts]]
+kind = "sourced"
+statement = "Rows supports limit and offset. Search supports limit alone. Bulk and upsert accept CSV, TSV and newline-delimited JSON. Check required objects against the private database because disable-fts may silently ignore missing tables."
+source = "sources/paging.txt"
+revision = "4.4"
+read = "Option lists and trials with missing tables, views, indexes and full-text configuration"
+
+[[facts]]
+kind = "sourced"
+statement = "Schema mistakes can succeed silently. Saved statistics retain typed counts despite multiline samples. Empty delimited pages retain headers and bulk does not report affected rows."
+source = "sources/adverse.txt"
+revision = "4.4"
+read = "Adverse SQL and import operands, saved statistics, empty pages and schema-qualified bulk"
+
+[[facts]]
+kind = "sourced"
+statement = "Missing schema operands, incompatible types, views, duplicate names and malformed searches have command-specific behavior."
+source = "sources/schema-trials.txt"
+revision = "4.4"
+read = "Adverse schema, foreign key, FTS and maintenance trials"
+
+[[facts]]
+kind = "sourced"
+statement = "An indexed column drop raises TransformError. Other transformations may silently remove triggers or leave views, foreign keys and external-content search unusable."
+source = "sources/dependencies.txt"
+revision = "4.4"
+read = "Column drop, rename and type change plus table drop and rename in seven disposable schemas"
+
+[[facts]]
+kind = "sourced"
+statement = "Rebuilding foreign keys can lose triggers. Probe views and virtual tables and compare staged schema objects, relationships and foreign key violations before publishing."
+source = "sources/effects.txt"
+revision = "4.4"
+read = "35 dependency trials, unused columns, user triggers, pre-existing failures, constraint indexes and every write command with count triggers where applicable"

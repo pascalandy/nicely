@@ -1,0 +1,1616 @@
+format_version = 1
+contract_version = 1
+domain = "sqliteutils"
+
+[programs.sqlite-utils]
+version = "4.4"
+install = { brew = ["brew", "install", "sqlite-utils"], uv = ["uv", "tool", "install", "sqlite-utils"] }
+
+[[errors]]
+code = "SQLITEUTILS_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_DATABASE_INVALID"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_DATABASE_BUSY"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_OUTPUT_OCCUPIED"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_OUTPUT_CONFLICT"
+exit = 1
+
+[[errors]]
+code = "SQLITEUTILS_SQL_INVALID"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_OPERATION_FAILED"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_OBJECT_MISSING"
+exit = 2
+
+[[errors]]
+code = "SQLITEUTILS_RESULT_TOO_LARGE"
+exit = 2
+
+[[commands]]
+path = "sqliteutils"
+summary = "sqliteutils.summary"
+examples = ["ncly sqliteutils tables base.db"]
+
+[[commands]]
+path = "sqliteutils query"
+summary = "sqliteutils.cmd.query"
+examples = ["ncly sqliteutils query base.db 'select * from items'"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "sql", required = true, summary = "sqliteutils.arg.sql" },
+]
+flags = [
+  { name = "param", variadic = true, value = "text", summary = "sqliteutils.flag.param" },
+  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils execute"
+summary = "sqliteutils.cmd.execute"
+examples = ["ncly sqliteutils execute base.db 'update items set name='\"'\"'Pear'\"'\"' where id=1' --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "sql", required = true, summary = "sqliteutils.arg.sql" },
+]
+flags = [
+  { name = "param", variadic = true, value = "text", summary = "sqliteutils.flag.param" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_affected = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_affected = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils memory"
+summary = "sqliteutils.cmd.memory"
+examples = ["ncly sqliteutils memory fruit.csv 'select * from t1'"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "file", required = true, summary = "sqliteutils.arg.file" },
+  { name = "sql", required = true, summary = "sqliteutils.arg.sql" },
+]
+
+flags = [
+  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+  { name = "param", variadic = true, value = "text", summary = "sqliteutils.flag.param" },
+  { name = "file", value = "text", variadic = true, summary = "sqliteutils.flag.file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils save"
+summary = "sqliteutils.cmd.save"
+examples = ["ncly sqliteutils save new.db fruit.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "file", required = true, summary = "sqliteutils.arg.file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils insert"
+summary = "sqliteutils.cmd.insert"
+examples = ["ncly sqliteutils insert base.db items more.json --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "file", required = true, summary = "sqliteutils.arg.file" },
+]
+flags = [
+  { name = "not-null", value = "text", variadic = true, summary = "sqliteutils.flag.not-null" },
+  { name = "truncate", summary = "sqliteutils.flag.truncate" },
+  { name = "replace", summary = "sqliteutils.flag.replace" },
+  { name = "ignore", summary = "sqliteutils.flag.ignore" },
+  { name = "alter", summary = "sqliteutils.flag.alter" },
+  { name = "pk", value = "text", summary = "sqliteutils.flag.pk" },
+  { name = "csv", summary = "sqliteutils.flag.csv" },
+  { name = "tsv", summary = "sqliteutils.flag.tsv" },
+  { name = "nl", summary = "sqliteutils.flag.nl" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+columns = { type = "integer" }
+required_columns = { type = "integer" }
+primary_keys = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+columns = { type = "integer" }
+required_columns = { type = "integer" }
+primary_keys = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils upsert"
+summary = "sqliteutils.cmd.upsert"
+examples = ["ncly sqliteutils upsert base.db items update.json --pk id --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "file", required = true, summary = "sqliteutils.arg.file" },
+]
+flags = [
+  { name = "csv", summary = "sqliteutils.flag.csv" },
+  { name = "tsv", summary = "sqliteutils.flag.tsv" },
+  { name = "nl", summary = "sqliteutils.flag.nl" },
+  { name = "pk", value = "text", summary = "sqliteutils.flag.pk" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+primary_keys = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+primary_keys = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils insert-files"
+summary = "sqliteutils.cmd.insert-files"
+examples = ["ncly sqliteutils insert-files base.db docs fruit.csv --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "file", required = true, summary = "sqliteutils.arg.file", variadic = true },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+rows_before = { type = "integer" }
+rows_after = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils bulk"
+summary = "sqliteutils.cmd.bulk"
+examples = ["ncly sqliteutils bulk base.db 'insert into items values (:id,:name)' more.json --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "sql", required = true, summary = "sqliteutils.arg.sql" },
+  { name = "file", required = true, summary = "sqliteutils.arg.file" },
+]
+flags = [
+  { name = "csv", summary = "sqliteutils.flag.csv" },
+  { name = "tsv", summary = "sqliteutils.flag.tsv" },
+  { name = "nl", summary = "sqliteutils.flag.nl" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+input_records = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+input_records = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils rows"
+summary = "sqliteutils.cmd.rows"
+examples = ["ncly sqliteutils rows base.db items"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+
+flags = [
+  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+  { name = "offset", value = "text", summary = "sqliteutils.flag.offset" },
+  { name = "limit", value = "text", summary = "sqliteutils.flag.limit" },
+  { name = "column", value = "text", variadic = true, summary = "sqliteutils.flag.column" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils tables"
+summary = "sqliteutils.cmd.tables"
+examples = ["ncly sqliteutils tables base.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils views"
+summary = "sqliteutils.cmd.views"
+examples = ["ncly sqliteutils views meta.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils schema"
+summary = "sqliteutils.cmd.schema"
+examples = ["ncly sqliteutils schema base.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "result", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils indexes"
+summary = "sqliteutils.cmd.indexes"
+examples = ["ncly sqliteutils indexes meta.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils triggers"
+summary = "sqliteutils.cmd.triggers"
+examples = ["ncly sqliteutils triggers meta.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils analyze-tables"
+summary = "sqliteutils.cmd.analyze-tables"
+examples = ["ncly sqliteutils analyze-tables base.db items"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "rows", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils create-database"
+summary = "sqliteutils.cmd.create-database"
+examples = ["ncly sqliteutils create-database new.db --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils create-table"
+summary = "sqliteutils.cmd.create-table"
+examples = ["ncly sqliteutils create-table base.db notes id integer name text --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "columns", required = true, summary = "sqliteutils.arg.columns", variadic = true },
+]
+flags = [
+  { name = "pk", value = "text", summary = "sqliteutils.flag.pk" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils create-view"
+summary = "sqliteutils.cmd.create-view"
+examples = ["ncly sqliteutils create-view base.db fruits 'select * from items' --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "view", required = true, summary = "sqliteutils.arg.view" },
+  { name = "sql", required = true, summary = "sqliteutils.arg.sql" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils create-index"
+summary = "sqliteutils.cmd.create-index"
+examples = ["ncly sqliteutils create-index base.db items name --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column", variadic = true },
+]
+flags = [
+  { name = "unique", summary = "sqliteutils.flag.unique" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+unique_indexes = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+unique_indexes = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils transform"
+summary = "sqliteutils.cmd.transform"
+examples = ["ncly sqliteutils transform base.db items --rename name:title --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+flags = [
+  { name = "type", value = "text", summary = "sqliteutils.flag.type" },
+  { name = "rename", value = "text", summary = "sqliteutils.flag.rename" },
+  { name = "drop", value = "text", summary = "sqliteutils.flag.drop" },
+  { name = "pk", value = "text", summary = "sqliteutils.flag.pk" },
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils extract"
+summary = "sqliteutils.cmd.extract"
+examples = ["ncly sqliteutils extract base.db items name --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column", variadic = true },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils add-column"
+summary = "sqliteutils.cmd.add-column"
+examples = ["ncly sqliteutils add-column base.db items color text --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column" },
+  { name = "type", required = true, summary = "sqliteutils.arg.type" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["columns", "column_count", "primary_keys", "path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+columns = { type = "array", items = { type = "object" } }
+column_count = { type = "integer" }
+primary_keys = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils add-foreign-key"
+summary = "sqliteutils.cmd.add-foreign-key"
+examples = ["ncly sqliteutils add-foreign-key base.db children first parents id --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column" },
+  { name = "parent", required = true, summary = "sqliteutils.arg.parent" },
+  { name = "key", required = true, summary = "sqliteutils.arg.key" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils add-foreign-keys"
+summary = "sqliteutils.cmd.add-foreign-keys"
+examples = ["ncly sqliteutils add-foreign-keys base.db children first parents id children second parents id --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "relations", required = true, summary = "sqliteutils.arg.relations", variadic = true },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils index-foreign-keys"
+summary = "sqliteutils.cmd.index-foreign-keys"
+examples = ["ncly sqliteutils index-foreign-keys fk.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils rename-table"
+summary = "sqliteutils.cmd.rename-table"
+examples = ["ncly sqliteutils rename-table base.db items produce --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "destination", required = true, summary = "sqliteutils.arg.destination" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils duplicate"
+summary = "sqliteutils.cmd.duplicate"
+examples = ["ncly sqliteutils duplicate base.db items produce --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "destination", required = true, summary = "sqliteutils.arg.destination" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils drop-table"
+summary = "sqliteutils.cmd.drop-table"
+examples = ["ncly sqliteutils drop-table base.db items --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils drop-view"
+summary = "sqliteutils.cmd.drop-view"
+examples = ["ncly sqliteutils drop-view meta.db fruits --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "view", required = true, summary = "sqliteutils.arg.view" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils drop-index"
+summary = "sqliteutils.cmd.drop-index"
+examples = ["ncly sqliteutils drop-index meta.db items idx_items_name --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "index", required = true, summary = "sqliteutils.arg.index" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils enable-fts"
+summary = "sqliteutils.cmd.enable-fts"
+examples = ["ncly sqliteutils enable-fts base.db items name --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column", variadic = true },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils populate-fts"
+summary = "sqliteutils.cmd.populate-fts"
+examples = ["ncly sqliteutils populate-fts fts.db items name --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "column", required = true, summary = "sqliteutils.arg.column", variadic = true },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils rebuild-fts"
+summary = "sqliteutils.cmd.rebuild-fts"
+examples = ["ncly sqliteutils rebuild-fts fts.db items --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils disable-fts"
+summary = "sqliteutils.cmd.disable-fts"
+examples = ["ncly sqliteutils disable-fts fts.db items --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils search"
+summary = "sqliteutils.cmd.search"
+examples = ["ncly sqliteutils search fts.db items Apple"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", required = true, summary = "sqliteutils.arg.table" },
+  { name = "words", required = true, summary = "sqliteutils.arg.words" },
+]
+
+flags = [
+  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+  { name = "offset", value = "text", summary = "sqliteutils.flag.offset" },
+  { name = "limit", value = "text", summary = "sqliteutils.flag.limit" },
+  { name = "column", value = "text", variadic = true, summary = "sqliteutils.flag.column" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "columns", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+rows = { type = "array", items = { type = "object" } }
+columns = { type = "integer" }
+text_bytes = { type = "integer" }
+count = { type = "integer" }
+
+[[commands]]
+path = "sqliteutils enable-counts"
+summary = "sqliteutils.cmd.enable-counts"
+examples = ["ncly sqliteutils enable-counts base.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+  { name = "table", variadic = true, summary = "sqliteutils.arg.table" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils reset-counts"
+summary = "sqliteutils.cmd.reset-counts"
+examples = ["ncly sqliteutils reset-counts meta.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils optimize"
+summary = "sqliteutils.cmd.optimize"
+examples = ["ncly sqliteutils optimize base.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils analyze"
+summary = "sqliteutils.cmd.analyze"
+examples = ["ncly sqliteutils analyze base.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils vacuum"
+summary = "sqliteutils.cmd.vacuum"
+examples = ["ncly sqliteutils vacuum base.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils enable-wal"
+summary = "sqliteutils.cmd.enable-wal"
+examples = ["ncly sqliteutils enable-wal base.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils disable-wal"
+summary = "sqliteutils.cmd.disable-wal"
+examples = ["ncly sqliteutils disable-wal wal.db --force --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+modes = { dry_run = true }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+flags = [
+  { name = "force", summary = "sqliteutils.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "size", "overwrite"]
+[commands.result.schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["path", "size", "overwrite", "dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+path = { type = "string" }
+size = { type = "integer" }
+overwrite = { type = "boolean" }
+database_changed = { type = "integer" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "sqliteutils dump"
+summary = "sqliteutils.cmd.dump"
+examples = ["ncly sqliteutils dump base.db"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sqlite-utils"] }
+args = [
+  { name = "database", required = true, summary = "sqliteutils.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "result", "count"]
+[commands.result.schema.properties]
+path = { type = "string" }
+result = { type = "string" }
+count = { type = "integer" }

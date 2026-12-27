@@ -1,0 +1,100 @@
+SQLite Utilities 4.4. Disposable copies of the seven fixtures described in
+dependencies.txt. Commands use mixedcase and --force --json. Check index_list,
+triggers, views, foreign_key_check and FTS search again after execution.
+The last field includes intentional losses when dropping the owning table.
+index | transform --drop Name | 2 | SQLite refused the operation ("sqlite_utils.db.TransformError: Index 'idx_name' column 'Name' is not in updated…")
+index | transform --rename Name Title | 0 | ok
+index | transform --type Name blob | 0 | ok
+index | drop-table | 0 | ok; index gone
+index | rename-table NextTable | 0 | ok
+view | transform --drop Name | 2 | SQLite refused the operation ("Names")
+view | transform --rename Name Title | 2 | SQLite refused the operation ("Names")
+view | transform --type Name blob | 0 | ok
+view | drop-table | 2 | SQLite refused the operation ("Names")
+view | rename-table NextTable | 0 | ok
+trigger | transform --drop Name | 2 | SQLite refused the operation ("log_name")
+trigger | transform --rename Name Title | 2 | SQLite refused the operation ("log_name")
+trigger | transform --type Name blob | 2 | SQLite refused the operation ("log_name")
+trigger | drop-table | 0 | ok; trigger gone
+trigger | rename-table NextTable | 0 | ok
+foreign | transform --drop Name | 2 | SQLite refused the operation ("MixedCase")
+foreign | transform --rename Name Title | 0 | ok
+foreign | transform --type Name blob | 0 | ok
+foreign | drop-table | 0 | ok; FK gone
+foreign | rename-table NextTable | 0 | ok
+unique | transform --drop Name | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+unique | transform --rename Name Title | 0 | ok
+unique | transform --type Name blob | 0 | ok
+unique | drop-table | 0 | ok; index gone
+unique | rename-table NextTable | 0 | ok
+fts | transform --drop Name | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | transform --rename Name Title | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | transform --type Name blob | 0 | ok
+fts | drop-table | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | rename-table NextTable | 2 | SQLite refused the operation ("MixedCase_fts")
+incoming | transform --drop Name | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+incoming | transform --rename Name Title | 2 | SQLite refused the operation ("Child")
+incoming | transform --type Name blob | 0 | ok
+incoming | drop-table | 2 | SQLite refused the operation ("Child")
+incoming | rename-table NextTable | 0 | ok
+
+Unused columns. t(id,nom,r,big), view ids selects id, FTS indexes nom,
+child.n references t.id and child has an update trigger.
+Cases below give ID, command before --json, exit, message, missing triggers
+and database_changed. Audit and violation trials use a user trigger and
+a deletion of a referenced row. Preexisting uses a broken view and orphan.
+unused-drop | transform unused.db t --drop r --force | 0 | ok | none | 1
+unused-type | transform unused.db t --type r:text --force | 0 | ok | none | 1
+unused-rename | transform unused.db t --rename big:grand --force | 0 | ok | none | 1
+audit-add-foreign-key | add-foreign-key audit.db child pid parent id --force | 2 | SQLite refused the operation ("log_child") | none | -
+audit-add-foreign-keys | add-foreign-keys audit.db child pid parent id --force | 2 | SQLite refused the operation ("log_child") | none | -
+violation-execute | execute unused.db 'delete from t where id=1' --force | 2 | SQLite refused the operation ("child") | none | -
+violation-bulk | bulk unused.db 'delete from t where id=1' more.json --force | 2 | SQLite refused the operation ("child") | none | -
+preexisting | execute invalid.db 'insert into t values (1,2)' --force | 0 | ok | none | 1
+
+Write commands. Each existing destination has enable-counts triggers.
+Compare trigger names on a fresh copy before and after each call. Save
+and create-database require unused paths and have no prior triggers.
+counts-execute | execute countsbase.db 'update items set name='"'"'Pear'"'"' where id=1' --force | 0 | ok | none | 1
+counts-save | save new.db fruit.csv | 0 | ok | none | -
+counts-insert | insert countsbase.db items more.json --force | 0 | ok | none | 1
+counts-upsert | upsert countsbase.db items update.json --force | 0 | ok | none | 1
+counts-insert-files | insert-files files.db docs fruit.csv --force | 0 | ok | none | 1
+counts-bulk | bulk countsbase.db 'insert into items values (:id,:name)' more.json --force | 0 | ok | none | 1
+counts-create-database | create-database new.db | 0 | ok | none | -
+counts-create-table | create-table countsbase.db notes id integer name text --force | 0 | ok | none | 1
+counts-create-view | create-view countsbase.db fruits 'select * from items' --force | 0 | ok | none | 1
+counts-create-index | create-index countsbase.db items name --force | 0 | ok | none | 1
+counts-transform | transform countsbase.db items --rename name:title --force | 2 | SQLite refused the operation ("items_counts_delete") | none | -
+counts-extract | extract countsbase.db items name --force | 2 | SQLite refused the operation ("items_counts_delete") | none | -
+counts-add-column | add-column countsbase.db items color text --force | 0 | ok | none | 1
+counts-add-foreign-key | add-foreign-key countsbase.db children first parents id --force | 2 | SQLite refused the operation ("children_counts_delete") | none | -
+counts-add-foreign-keys | add-foreign-keys countsbase.db children first parents id children second parents id --force | 2 | SQLite refused the operation ("children_counts_delete") | none | -
+counts-index-foreign-keys | index-foreign-keys countsfk.db --force | 0 | ok | none | 1
+counts-rename-table | rename-table countsbase.db items produce --force | 0 | ok | none | 1
+counts-duplicate | duplicate countsbase.db items produce --force | 0 | ok | none | 1
+counts-drop-table | drop-table countsbase.db items --force | 0 | ok | items_counts_delete,items_counts_insert | 1
+counts-drop-view | drop-view countsmeta.db fruits --force | 0 | ok | none | 1
+counts-drop-index | drop-index countsmeta.db items idx_items_name --force | 0 | ok | none | 1
+counts-enable-fts | enable-fts countsbase.db items name --force | 0 | ok | none | 1
+counts-populate-fts | populate-fts countsfts.db items name --force | 0 | ok | none | 1
+counts-rebuild-fts | rebuild-fts countsfts.db items --force | 0 | ok | none | 1
+counts-disable-fts | disable-fts countsfts.db items --force | 0 | ok | none | 1
+counts-enable-counts | enable-counts countsbase.db --force | 0 | ok | none | 1
+counts-reset-counts | reset-counts countsmeta.db --force | 0 | ok | none | 1
+counts-optimize | optimize countsbase.db --force | 0 | ok | none | 1
+counts-analyze | analyze countsbase.db --force | 0 | ok | none | 1
+counts-vacuum | vacuum countsbase.db --force | 0 | ok | none | 1
+counts-enable-wal | enable-wal countsbase.db --force | 0 | ok | none | 1
+counts-disable-wal | disable-wal countswal.db --force | 0 | ok | none | 1
+
+Additional raw diagnostics and probes
+drop-index unique.db MixedCase sqlite_autoindex_MixedCase_1
+Error: index associated with UNIQUE or PRIMARY KEY constraint cannot be dropped
+query mismatch.db "select count(*) n from pragma_foreign_key_check('Child')"
+Error: foreign key mismatch - "Child" referencing "MixedCase"
+query invalid.db "select * from loop limit 0"
+Error: view loop is circularly defined
+After dropping Name on an external-content FTS fixture, select * from
+MixedCase_fts limit 0 returned []. With where rowid=null it correctly
+reported Error: no such column: T.Name.

@@ -1,0 +1,9 @@
+Error: no such table: missing
+Error: near "from": syntax error
+Error: no such column: nonexistent
+Error: no such function: readfile
+sqlite3.IntegrityError: UNIQUE constraint failed: items.id
+Error: table items already exists
+sqlite3.DatabaseError: file is not a database
+Error: database is locked
+sqlite3.DatabaseError: database disk image is malformed

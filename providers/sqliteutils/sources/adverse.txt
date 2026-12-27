@@ -1,0 +1,65 @@
+See schema-trials.txt for structure, foreign keys, FTS and maintenance.
+Disposable SQLite Utilities 4.4 trials. Each row uses a fresh copy of meta.db
+(items, parents, children, view fruits, index idx_items_name) or fts.db
+for search, enable-fts and populate-fts except missing and view trials.
+The first column is the provider job. Execute uses query. Memory takes
+its file instead of a database. The final column is the last stderr line,
+or ok for empty stderr. N/a means no corresponding operand. A missing
+destination may legitimately create a table. Some wrong columns and
+duplicate names exit zero, so the provider checks the staged schema.
+sqlite-utils 4.4 | category | operands after database | exit | diagnostic or result
+query | table | 'select * from none' | 1 | Error: no such table: none
+query | column | 'select none from items' | 1 | Error: no such column: none
+query | other | 'select abs(1,2)' | 1 | Error: wrong number of arguments to function abs()
+query | other | 'select :x' | 1 | sqlite3.ProgrammingError: You did not supply a value for binding parameter :x.
+query | other | 'select ?' | 1 | sqlite3.ProgrammingError: Binding 1 has no name, but you supplied a dictionary (which has only names).
+query | other | 'select * from items where (' | 1 | Error: incomplete input
+execute | table | 'update none set name=:name' | 1 | Error: no such table: none
+execute | column | 'update items set none=:name' | 1 | Error: no such column: none
+execute | other | 'insert into items values (1)' | 1 | Error: table items has 2 columns but 1 values were supplied
+execute | other | 'update fruits set name=1' | 1 | Error: cannot modify fruits because it is a view
+execute | other | 'insert into items(bad) values(3)' | 1 | Error: table items has no column named bad
+memory | table | fruit.csv 'select * from none' | 1 | Error: no such table: none
+memory | column | fruit.csv 'select none from t1' | 1 | Error: no such column: none
+save | n/a | no table, column, type, schema destination or search expression operand
+insert | missing | none more.json | 0 | ok
+insert | view | fruits more.json | 1 | Error: Table fruits is actually a view
+insert | exists | items update.json | 1 | parameters = [1, 'Apricot']
+insert | column | items unknown.json | 1 | Try using --alter to add additional columns
+insert | other | new more.json --pk none | 0 | ok
+insert | other | new more.json --not-null bad | 1 | ValueError: not_null set {'bad'} includes items not in columns {'id', 'name'}
+upsert | missing | none more.json --pk id | 0 | ok
+upsert | view | fruits more.json --pk id | 1 | Error: Table fruits is actually a view
+upsert | column | items unknown.json --pk id | 1 | Try using --alter to add additional columns
+upsert | other | new more.json --pk none | 1 | Error: upsert() requires a value for the primary key column: none
+insert-files | missing | none fruit.csv | 0 | ok
+insert-files | view | fruits fruit.csv | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+bulk | table | 'update none set name=:name' more.json | 1 | Error: no such table: none
+bulk | column | 'update items set none=:name' more.json | 1 | Error: no such column: none
+rows | missing | none | 1 | Error: no such table: none
+rows | view | fruits | 0 | ok
+rows | column | items --column none | 0 | ok
+tables | n/a | no table, column, type, schema destination or search expression operand
+views | n/a | no table, column, type, schema destination or search expression operand
+schema | n/a | no table, column, type, schema destination or search expression operand
+indexes | n/a | no table, column, type, schema destination or search expression operand
+triggers | n/a | no table, column, type, schema destination or search expression operand
+analyze-tables | missing | none | 1 | sqlite3.OperationalError: no such table: none
+analyze-tables | view | fruits | 1 | AttributeError: 'View' object has no attribute 'analyze_column'
+create-database | n/a | no table, column, type, schema destination or search expression operand
+
+Additional diagnostics and observations
+insert items unknown.json --silent | Error: table items has no column named bad
+search items '"unterminated' | Error: unterminated string
+enable-fts items none on a copy without FTS | no diagnostic
+query select 1 union select 1,2 | Error: SELECTs to the left and right of UNION do not have the same number of result columns
+query select 1 order by 9 | Error: 1st ORDER BY term out of range - should be between 1 and 1
+query select id from items join parents | Error: ambiguous column name: id
+query select * from items limit "a" | sqlite3.IntegrityError: datatype mismatch
+query select json('bad') | Error: malformed JSON
+bulk insert into main.items values (:id,:name) more.json | exit 0, no affected count
+rows children --csv | first,second
+search items zz --csv | rowid,id,name
+analyze-tables --save -- tricky.db items followed by rows tricky.db _analyze_tables_
+[{"table": "items", "column": "id", "total_rows": 1, "num_null": 0, "num_blank": 0, "num_distinct": 1, "most_common": "[[1, 1]]", "least_common": null},
+ {"table": "items", "column": "name", "total_rows": 1, "num_null": 0, "num_blank": 0, "num_distinct": 1, "most_common": "[[\"foo\\n  Total rows: 999\\nbar\", 1]]", "least_common": null}]

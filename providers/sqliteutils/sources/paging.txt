@@ -1,0 +1,51 @@
+sqlite-utils 4.4, disposable databases. Excerpts from --help and trials.
+
+rows --help
+  --limit INTEGER             Number of rows to return - defaults to everything
+  --offset INTEGER            SQL offset to use
+search --help
+  --limit INTEGER        Number of rows to return - defaults to everything
+Search lists no offset option.
+rows --limit 1 --offset 1 -- base.db items
+[{"id": 2, "name": "Berry"}]
+search --limit 1 -- fts.db items "Apple OR Berry"
+[{"rowid": 1, "id": 1, "name": "Apple"}]
+bulk and upsert --help both list --csv, --tsv and --nl.
+bulk --csv -- bulk.db 'insert into coded values(:id,:v)' s.csv
+rows bulk.db coded
+[{"id": 1, "v": "007"},
+ {"id": 2, "v": ""}]
+
+Object checks use sqlite_schema because upstream has inconsistent missing-object outcomes.
+query base.db "select name from sqlite_schema where type='table' and name=:name collate nocase" -p name none
+[]
+drop-table probe.db none
+Error: Table "none" does not exist
+drop-view probe.db none
+Error: View "none" does not exist
+drop-index probe.db items none
+Error: No index named none on table items
+rename-table probe.db none b
+Error: Table "none" could not be renamed. no such table: none
+duplicate probe.db none b
+Error: Table "none" does not exist
+transform probe.db none --rename a b
+ValueError: Cannot transform a table that doesn't exist yet
+extract probe.db none a
+Error: Invalid columns ['a'] for table with columns []
+create-index probe.db none a
+sqlite3.OperationalError: no such table: main.none
+enable-fts probe.db none a
+Error: no such table: none
+populate-fts probe.db items name
+sqlite3.OperationalError: no such table: items_fts
+disable-fts probe.db none
+No diagnostic.
+rebuild-fts probe.db none
+sqlite3.OperationalError: no such table: none
+search probe.db items Apple
+Error: Table 'items' is not configured for full-text search
+enable-counts probe.db none
+Error: Invalid tables: ['none']
+reset-counts probe.db
+No table operand. Creates _counts when absent.

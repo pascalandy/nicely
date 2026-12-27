@@ -1,0 +1,985 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "sqlite-utils"
+public_name = "sqliteutils"
+executable = "sqlite-utils"
+version = "4.4"
+
+[[sources]]
+id = "cli"
+kind = "help"
+revision = "4.4"
+location = "sources/help.txt"
+sha256 = "8e72b81daf0d51aa88a4a569c065cf3b4b1af72d56bfb8371f6268ef2c2d6075"
+items = ["query", "query-param", "query-format", "execute", "memory", "save", "insert", "insert-pk", "insert-csv", "insert-tsv", "insert-nl", "upsert", "upsert-pk", "insert-files", "bulk", "rows", "tables", "views", "schema", "indexes", "triggers", "analyze-tables", "create-database", "create-table", "create-table-pk", "create-view", "create-index", "transform", "transform-type", "transform-rename", "transform-drop", "transform-pk", "extract", "add-column", "add-foreign-key", "add-foreign-keys", "index-foreign-keys", "rename-table", "duplicate", "drop-table", "drop-view", "drop-index", "enable-fts", "populate-fts", "rebuild-fts", "disable-fts", "search", "enable-counts", "reset-counts", "optimize", "analyze", "vacuum", "enable-wal", "disable-wal", "dump", "convert", "insert-convert", "insert-code", "functions", "migrate", "create-migration", "record", "add-geometry-column", "create-spatial-index", "load-extension", "install", "uninstall", "plugins", "help", "version"]
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "execute"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "memory"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "insert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "upsert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "insert-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bulk"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rows"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "views"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "schema"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "indexes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "triggers"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "analyze-tables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create-database"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create-table"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create-view"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create-index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transform"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-column"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-foreign-key"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-foreign-keys"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "index-foreign-keys"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename-table"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "duplicate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "drop-table"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "drop-view"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "drop-index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "enable-fts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "populate-fts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rebuild-fts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "disable-fts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "enable-counts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reset-counts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "analyze"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vacuum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "enable-wal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "disable-wal"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "insert-convert"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "insert-code"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "functions"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "migrate"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "create-migration"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "record"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "add-geometry-column"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "create-spatial-index"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "load-extension"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "install"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "uninstall"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "plugins"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "query"
+source_id = "cli"
+kind = "operation"
+source = "query"
+flags = []
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "query-param"
+source_id = "cli"
+kind = "flag"
+source = "query"
+flags = ["--param"]
+target = "parameter"
+job = "query"
+name = "param"
+assertion = "query-param"
+
+[[coverage]]
+id = "query-format"
+source_id = "cli"
+kind = "flag"
+source = "query"
+flags = ["--csv"]
+target = "parameter"
+job = "query"
+name = "format"
+assertion = "query-format"
+
+[[coverage]]
+id = "execute"
+source_id = "cli"
+kind = "operation"
+source = "query SQL write"
+flags = []
+target = "result"
+job = "execute"
+
+[[coverage]]
+id = "memory"
+source_id = "cli"
+kind = "operation"
+source = "memory"
+flags = []
+target = "result"
+job = "memory"
+
+[[coverage]]
+id = "save"
+source_id = "cli"
+kind = "operation"
+source = "memory"
+flags = ["--save"]
+target = "result"
+job = "save"
+
+[[coverage]]
+id = "insert"
+source_id = "cli"
+kind = "operation"
+source = "insert"
+flags = []
+target = "result"
+job = "insert"
+
+[[coverage]]
+id = "insert-pk"
+source_id = "cli"
+kind = "flag"
+source = "insert"
+flags = ["--pk"]
+target = "parameter"
+job = "insert"
+name = "pk"
+assertion = "insert-pk"
+
+[[coverage]]
+id = "insert-csv"
+source_id = "cli"
+kind = "flag"
+source = "insert"
+flags = ["--csv"]
+target = "parameter"
+job = "insert"
+name = "csv"
+assertion = "insert-csv"
+
+[[coverage]]
+id = "insert-tsv"
+source_id = "cli"
+kind = "flag"
+source = "insert"
+flags = ["--tsv"]
+target = "parameter"
+job = "insert"
+name = "tsv"
+assertion = "insert-tsv"
+
+[[coverage]]
+id = "insert-nl"
+source_id = "cli"
+kind = "flag"
+source = "insert"
+flags = ["--nl"]
+target = "parameter"
+job = "insert"
+name = "nl"
+assertion = "insert-nl"
+
+[[coverage]]
+id = "upsert"
+source_id = "cli"
+kind = "operation"
+source = "upsert"
+flags = []
+target = "result"
+job = "upsert"
+
+[[coverage]]
+id = "upsert-pk"
+source_id = "cli"
+kind = "flag"
+source = "upsert"
+flags = ["--pk"]
+target = "parameter"
+job = "upsert"
+name = "pk"
+assertion = "upsert-pk"
+
+[[coverage]]
+id = "insert-files"
+source_id = "cli"
+kind = "operation"
+source = "insert-files"
+flags = []
+target = "result"
+job = "insert-files"
+
+[[coverage]]
+id = "bulk"
+source_id = "cli"
+kind = "operation"
+source = "bulk"
+flags = []
+target = "result"
+job = "bulk"
+
+[[coverage]]
+id = "rows"
+source_id = "cli"
+kind = "operation"
+source = "rows"
+flags = []
+target = "result"
+job = "rows"
+
+[[coverage]]
+id = "tables"
+source_id = "cli"
+kind = "operation"
+source = "tables"
+flags = []
+target = "result"
+job = "tables"
+
+[[coverage]]
+id = "views"
+source_id = "cli"
+kind = "operation"
+source = "views"
+flags = []
+target = "result"
+job = "views"
+
+[[coverage]]
+id = "schema"
+source_id = "cli"
+kind = "operation"
+source = "schema"
+flags = []
+target = "result"
+job = "schema"
+
+[[coverage]]
+id = "indexes"
+source_id = "cli"
+kind = "operation"
+source = "indexes"
+flags = []
+target = "result"
+job = "indexes"
+
+[[coverage]]
+id = "triggers"
+source_id = "cli"
+kind = "operation"
+source = "triggers"
+flags = []
+target = "result"
+job = "triggers"
+
+[[coverage]]
+id = "analyze-tables"
+source_id = "cli"
+kind = "operation"
+source = "analyze-tables"
+flags = []
+target = "result"
+job = "analyze-tables"
+
+[[coverage]]
+id = "create-database"
+source_id = "cli"
+kind = "operation"
+source = "create-database"
+flags = []
+target = "result"
+job = "create-database"
+
+[[coverage]]
+id = "create-table"
+source_id = "cli"
+kind = "operation"
+source = "create-table"
+flags = []
+target = "result"
+job = "create-table"
+
+[[coverage]]
+id = "create-table-pk"
+source_id = "cli"
+kind = "flag"
+source = "create-table"
+flags = ["--pk"]
+target = "parameter"
+job = "create-table"
+name = "pk"
+assertion = "create-table-pk"
+
+[[coverage]]
+id = "create-view"
+source_id = "cli"
+kind = "operation"
+source = "create-view"
+flags = []
+target = "result"
+job = "create-view"
+
+[[coverage]]
+id = "create-index"
+source_id = "cli"
+kind = "operation"
+source = "create-index"
+flags = []
+target = "result"
+job = "create-index"
+
+[[coverage]]
+id = "transform"
+source_id = "cli"
+kind = "operation"
+source = "transform"
+flags = []
+target = "result"
+job = "transform"
+
+[[coverage]]
+id = "transform-type"
+source_id = "cli"
+kind = "flag"
+source = "transform"
+flags = ["--type"]
+target = "parameter"
+job = "transform"
+name = "type"
+assertion = "transform-type"
+
+[[coverage]]
+id = "transform-rename"
+source_id = "cli"
+kind = "flag"
+source = "transform"
+flags = ["--rename"]
+target = "parameter"
+job = "transform"
+name = "rename"
+assertion = "transform-rename"
+
+[[coverage]]
+id = "transform-drop"
+source_id = "cli"
+kind = "flag"
+source = "transform"
+flags = ["--drop"]
+target = "parameter"
+job = "transform"
+name = "drop"
+assertion = "transform-drop"
+
+[[coverage]]
+id = "transform-pk"
+source_id = "cli"
+kind = "flag"
+source = "transform"
+flags = ["--pk"]
+target = "parameter"
+job = "transform"
+name = "pk"
+assertion = "transform-pk"
+
+[[coverage]]
+id = "extract"
+source_id = "cli"
+kind = "operation"
+source = "extract"
+flags = []
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "add-column"
+source_id = "cli"
+kind = "operation"
+source = "add-column"
+flags = []
+target = "result"
+job = "add-column"
+
+[[coverage]]
+id = "add-foreign-key"
+source_id = "cli"
+kind = "operation"
+source = "add-foreign-key"
+flags = []
+target = "result"
+job = "add-foreign-key"
+
+[[coverage]]
+id = "add-foreign-keys"
+source_id = "cli"
+kind = "operation"
+source = "add-foreign-keys"
+flags = []
+target = "result"
+job = "add-foreign-keys"
+
+[[coverage]]
+id = "index-foreign-keys"
+source_id = "cli"
+kind = "operation"
+source = "index-foreign-keys"
+flags = []
+target = "result"
+job = "index-foreign-keys"
+
+[[coverage]]
+id = "rename-table"
+source_id = "cli"
+kind = "operation"
+source = "rename-table"
+flags = []
+target = "result"
+job = "rename-table"
+
+[[coverage]]
+id = "duplicate"
+source_id = "cli"
+kind = "operation"
+source = "duplicate"
+flags = []
+target = "result"
+job = "duplicate"
+
+[[coverage]]
+id = "drop-table"
+source_id = "cli"
+kind = "operation"
+source = "drop-table"
+flags = []
+target = "result"
+job = "drop-table"
+
+[[coverage]]
+id = "drop-view"
+source_id = "cli"
+kind = "operation"
+source = "drop-view"
+flags = []
+target = "result"
+job = "drop-view"
+
+[[coverage]]
+id = "drop-index"
+source_id = "cli"
+kind = "operation"
+source = "drop-index"
+flags = []
+target = "result"
+job = "drop-index"
+
+[[coverage]]
+id = "enable-fts"
+source_id = "cli"
+kind = "operation"
+source = "enable-fts"
+flags = []
+target = "result"
+job = "enable-fts"
+
+[[coverage]]
+id = "populate-fts"
+source_id = "cli"
+kind = "operation"
+source = "populate-fts"
+flags = []
+target = "result"
+job = "populate-fts"
+
+[[coverage]]
+id = "rebuild-fts"
+source_id = "cli"
+kind = "operation"
+source = "rebuild-fts"
+flags = []
+target = "result"
+job = "rebuild-fts"
+
+[[coverage]]
+id = "disable-fts"
+source_id = "cli"
+kind = "operation"
+source = "disable-fts"
+flags = []
+target = "result"
+job = "disable-fts"
+
+[[coverage]]
+id = "search"
+source_id = "cli"
+kind = "operation"
+source = "search"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "enable-counts"
+source_id = "cli"
+kind = "operation"
+source = "enable-counts"
+flags = []
+target = "result"
+job = "enable-counts"
+
+[[coverage]]
+id = "reset-counts"
+source_id = "cli"
+kind = "operation"
+source = "reset-counts"
+flags = []
+target = "result"
+job = "reset-counts"
+
+[[coverage]]
+id = "optimize"
+source_id = "cli"
+kind = "operation"
+source = "optimize"
+flags = []
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "analyze"
+source_id = "cli"
+kind = "operation"
+source = "analyze"
+flags = []
+target = "result"
+job = "analyze"
+
+[[coverage]]
+id = "vacuum"
+source_id = "cli"
+kind = "operation"
+source = "vacuum"
+flags = []
+target = "result"
+job = "vacuum"
+
+[[coverage]]
+id = "enable-wal"
+source_id = "cli"
+kind = "operation"
+source = "enable-wal"
+flags = []
+target = "result"
+job = "enable-wal"
+
+[[coverage]]
+id = "disable-wal"
+source_id = "cli"
+kind = "operation"
+source = "disable-wal"
+flags = []
+target = "result"
+job = "disable-wal"
+
+[[coverage]]
+id = "dump"
+source_id = "cli"
+kind = "operation"
+source = "dump"
+flags = []
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "convert"
+source_id = "cli"
+kind = "operation"
+source = "convert"
+flags = []
+target = "exclusion"
+job = "convert"
+
+[[coverage]]
+id = "insert-convert"
+source_id = "cli"
+kind = "operation"
+source = "insert"
+flags = ["--convert"]
+target = "exclusion"
+job = "insert-convert"
+
+[[coverage]]
+id = "insert-code"
+source_id = "cli"
+kind = "operation"
+source = "insert"
+flags = ["--code"]
+target = "exclusion"
+job = "insert-code"
+
+[[coverage]]
+id = "functions"
+source_id = "cli"
+kind = "operation"
+source = "query"
+flags = ["--functions"]
+target = "exclusion"
+job = "functions"
+
+[[coverage]]
+id = "migrate"
+source_id = "cli"
+kind = "operation"
+source = "migrate"
+flags = []
+target = "exclusion"
+job = "migrate"
+
+[[coverage]]
+id = "create-migration"
+source_id = "cli"
+kind = "operation"
+source = "create-migration"
+flags = []
+target = "exclusion"
+job = "create-migration"
+
+[[coverage]]
+id = "record"
+source_id = "cli"
+kind = "operation"
+source = "transform"
+flags = ["--record"]
+target = "exclusion"
+job = "record"
+
+[[coverage]]
+id = "add-geometry-column"
+source_id = "cli"
+kind = "operation"
+source = "add-geometry-column"
+flags = []
+target = "exclusion"
+job = "add-geometry-column"
+
+[[coverage]]
+id = "create-spatial-index"
+source_id = "cli"
+kind = "operation"
+source = "create-spatial-index"
+flags = []
+target = "exclusion"
+job = "create-spatial-index"
+
+[[coverage]]
+id = "load-extension"
+source_id = "cli"
+kind = "operation"
+source = "query"
+flags = ["--load-extension"]
+target = "exclusion"
+job = "load-extension"
+
+[[coverage]]
+id = "install"
+source_id = "cli"
+kind = "operation"
+source = "install"
+flags = []
+target = "exclusion"
+job = "install"
+
+[[coverage]]
+id = "uninstall"
+source_id = "cli"
+kind = "operation"
+source = "uninstall"
+flags = []
+target = "exclusion"
+job = "uninstall"
+
+[[coverage]]
+id = "plugins"
+source_id = "cli"
+kind = "operation"
+source = "plugins"
+flags = []
+target = "exclusion"
+job = "plugins"
+
+[[coverage]]
+id = "help"
+source_id = "cli"
+kind = "operation"
+source = "sqlite-utils"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "cli"
+kind = "operation"
+source = "sqlite-utils"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

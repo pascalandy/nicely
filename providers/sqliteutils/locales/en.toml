@@ -1,0 +1,404 @@
+
+["sqliteutils.INPUT_INVALID"]
+description = "SQLite Utilities INPUT_INVALID"
+other = "Invalid file, identifier or option ({{.Detail}})"
+
+["sqliteutils.INPUT_INVALID.hint"]
+description = "SQLite Utilities INPUT_INVALID hint"
+other = "Use distinct regular files, complete UTF-8 records and nonempty names without control characters. Check the column names and types."
+
+["sqliteutils.DATABASE_INVALID"]
+description = "SQLite Utilities DATABASE_INVALID"
+other = "The database is missing or damaged ({{.Detail}})"
+
+["sqliteutils.DATABASE_INVALID.hint"]
+description = "SQLite Utilities DATABASE_INVALID hint"
+other = "Choose a complete SQLite database and check its integrity."
+
+["sqliteutils.DATABASE_BUSY"]
+description = "SQLite Utilities DATABASE_BUSY"
+other = "The database has locks or sidecar files ({{.Detail}})"
+
+["sqliteutils.DATABASE_BUSY.hint"]
+description = "SQLite Utilities DATABASE_BUSY hint"
+other = "Close the other program and all connections and checkpoint the database before retrying."
+
+["sqliteutils.OUTPUT_OCCUPIED"]
+description = "SQLite Utilities OUTPUT_OCCUPIED"
+other = "The destination already exists ({{.Detail}})"
+
+["sqliteutils.OUTPUT_OCCUPIED.hint"]
+description = "SQLite Utilities OUTPUT_OCCUPIED hint"
+other = "Choose an unused database name."
+
+["sqliteutils.OUTPUT_CONFLICT"]
+description = "SQLite Utilities OUTPUT_CONFLICT"
+other = "The destination changed during the operation ({{.Detail}})"
+
+["sqliteutils.OUTPUT_CONFLICT.hint"]
+description = "SQLite Utilities OUTPUT_CONFLICT hint"
+other = "Inspect the current file before planning the change again."
+
+["sqliteutils.SQL_INVALID"]
+description = "SQLite Utilities SQL_INVALID"
+other = "Unsupported or invalid SQL ({{.Detail}})"
+
+["sqliteutils.SQL_INVALID.hint"]
+description = "SQLite Utilities SQL_INVALID hint"
+other = "Use one SELECT, VALUES or WITH query for reads or one INSERT, UPDATE, REPLACE or DELETE for writes. Check object names and bindings."
+
+["sqliteutils.OPERATION_FAILED"]
+description = "SQLite Utilities OPERATION_FAILED"
+other = "SQLite refused the operation ({{.Detail}})"
+
+["sqliteutils.OPERATION_FAILED.hint"]
+description = "SQLite Utilities OPERATION_FAILED hint"
+other = "Check the schema, constraints, input records and object names."
+
+["sqliteutils.runtime"]
+description = "SQLite Utilities runtime"
+other = "Unexpected sqlite-utils response or file error"
+
+["sqliteutils.runtime.hint"]
+description = "SQLite Utilities runtime hint"
+other = "Check the tool version, permissions and available disk space."
+
+["sqliteutils.summary"]
+description = "SQLite Utilities summary"
+other = "Query, load, search and maintain local SQLite databases"
+
+["sqliteutils.force"]
+description = "SQLite Utilities force"
+other = "Authorize replacement of the named database"
+
+["sqliteutils.done"]
+description = "SQLite Utilities done"
+other = "Verified {{.Path}} ({{.Size}})."
+
+["sqliteutils.plan"]
+description = "SQLite Utilities plan"
+other = "Would publish {{.Path}} ({{.Size}})."
+
+["sqliteutils.read"]
+description = "SQLite Utilities read"
+other = "Result from {{.Path}}"
+
+["sqliteutils.arg.database"]
+description = "SQLite Utilities arg database"
+other = "Local SQLite database path"
+
+["sqliteutils.arg.file"]
+description = "SQLite Utilities arg file"
+other = "Regular input file"
+
+["sqliteutils.arg.table"]
+description = "SQLite Utilities arg table"
+other = "Table name"
+
+["sqliteutils.arg.view"]
+description = "SQLite Utilities arg view"
+other = "View name"
+
+["sqliteutils.arg.sql"]
+description = "SQLite Utilities arg sql"
+other = "One SQL statement"
+
+["sqliteutils.arg.column"]
+description = "SQLite Utilities arg column"
+other = "Column name"
+
+["sqliteutils.arg.index"]
+description = "SQLite Utilities arg index"
+other = "Index name"
+
+["sqliteutils.arg.type"]
+description = "SQLite Utilities arg type"
+other = "SQLite column type"
+
+["sqliteutils.arg.words"]
+description = "SQLite Utilities arg words"
+other = "Full-text search expression"
+
+["sqliteutils.arg.parent"]
+description = "SQLite Utilities arg parent"
+other = "Referenced table"
+
+["sqliteutils.arg.key"]
+description = "SQLite Utilities arg key"
+other = "Referenced column"
+
+["sqliteutils.arg.destination"]
+description = "SQLite Utilities arg destination"
+other = "New table name"
+
+["sqliteutils.arg.columns"]
+description = "SQLite Utilities arg columns"
+other = "Alternating column names and types as separate operands"
+
+["sqliteutils.arg.relations"]
+description = "SQLite Utilities arg relations"
+other = "Separate operands in groups of table, column, referenced table and referenced column"
+
+["sqliteutils.flag.param"]
+description = "SQLite Utilities flag param"
+other = "Bind name=value as text"
+
+["sqliteutils.flag.format"]
+description = "SQLite Utilities flag format"
+other = "Result format (json, csv, tsv, nl or table)"
+
+["sqliteutils.flag.pk"]
+description = "SQLite Utilities flag pk"
+other = "Primary key column"
+
+["sqliteutils.flag.csv"]
+description = "SQLite Utilities flag csv"
+other = "Read comma-separated text"
+
+["sqliteutils.flag.tsv"]
+description = "SQLite Utilities flag tsv"
+other = "Read tab-separated text"
+
+["sqliteutils.flag.nl"]
+description = "SQLite Utilities flag nl"
+other = "Read newline-delimited JSON"
+
+["sqliteutils.flag.type"]
+description = "SQLite Utilities flag type"
+other = "Change column:type"
+
+["sqliteutils.flag.rename"]
+description = "SQLite Utilities flag rename"
+other = "Rename old:new"
+
+["sqliteutils.flag.drop"]
+description = "SQLite Utilities flag drop"
+other = "Remove this column"
+
+["sqliteutils.cmd.query"]
+description = "SQLite Utilities cmd query"
+other = "Read rows with one SELECT, VALUES or WITH query"
+
+["sqliteutils.cmd.execute"]
+description = "SQLite Utilities cmd execute"
+other = "Run a single data change on a private copy"
+
+["sqliteutils.cmd.memory"]
+description = "SQLite Utilities cmd memory"
+other = "Query CSV, TSV or JSON files in memory"
+
+["sqliteutils.cmd.save"]
+description = "SQLite Utilities cmd save"
+other = "Build a new database from one CSV, TSV or JSON file"
+
+["sqliteutils.cmd.insert"]
+description = "SQLite Utilities cmd insert"
+other = "Add records from JSON, CSV, TSV or newline-delimited JSON"
+
+["sqliteutils.cmd.upsert"]
+description = "SQLite Utilities cmd upsert"
+other = "Insert or update records by primary key"
+
+["sqliteutils.cmd.insert-files"]
+description = "SQLite Utilities cmd insert-files"
+other = "Store local files as BLOBs"
+
+["sqliteutils.cmd.bulk"]
+description = "SQLite Utilities cmd bulk"
+other = "Apply one SQL change per input record"
+
+["sqliteutils.cmd.rows"]
+description = "SQLite Utilities cmd rows"
+other = "Output all rows in the specified table"
+
+["sqliteutils.cmd.tables"]
+description = "SQLite Utilities cmd tables"
+other = "List the tables in the database"
+
+["sqliteutils.cmd.views"]
+description = "SQLite Utilities cmd views"
+other = "List the views in the database"
+
+["sqliteutils.cmd.schema"]
+description = "SQLite Utilities cmd schema"
+other = "Read the SQL schema"
+
+["sqliteutils.cmd.indexes"]
+description = "SQLite Utilities cmd indexes"
+other = "List index columns"
+
+["sqliteutils.cmd.triggers"]
+description = "SQLite Utilities cmd triggers"
+other = "Show triggers configured in this database"
+
+["sqliteutils.cmd.analyze-tables"]
+description = "SQLite Utilities cmd analyze-tables"
+other = "Read saved column statistics for one table on a private copy"
+
+["sqliteutils.cmd.create-database"]
+description = "SQLite Utilities cmd create-database"
+other = "Create a new empty database file"
+
+["sqliteutils.cmd.create-table"]
+description = "SQLite Utilities cmd create-table"
+other = "Create a table with typed columns"
+
+["sqliteutils.cmd.create-view"]
+description = "SQLite Utilities cmd create-view"
+other = "Create a view for the provided SELECT query"
+
+["sqliteutils.cmd.create-index"]
+description = "SQLite Utilities cmd create-index"
+other = "Index one or more columns"
+
+["sqliteutils.cmd.transform"]
+description = "SQLite Utilities cmd transform"
+other = "Change columns or the primary key on a private copy"
+
+["sqliteutils.cmd.extract"]
+description = "SQLite Utilities cmd extract"
+other = "Extract one or more columns into a separate table"
+
+["sqliteutils.cmd.add-column"]
+description = "SQLite Utilities cmd add-column"
+other = "Add a column to the specified table"
+
+["sqliteutils.cmd.add-foreign-key"]
+description = "SQLite Utilities cmd add-foreign-key"
+other = "Add a foreign key to a table"
+
+["sqliteutils.cmd.add-foreign-keys"]
+description = "SQLite Utilities cmd add-foreign-keys"
+other = "Add several foreign keys"
+
+["sqliteutils.cmd.index-foreign-keys"]
+description = "SQLite Utilities cmd index-foreign-keys"
+other = "Ensure every foreign key column has an index on it"
+
+["sqliteutils.cmd.rename-table"]
+description = "SQLite Utilities cmd rename-table"
+other = "Rename this table"
+
+["sqliteutils.cmd.duplicate"]
+description = "SQLite Utilities cmd duplicate"
+other = "Copy a table and its rows"
+
+["sqliteutils.cmd.drop-table"]
+description = "SQLite Utilities cmd drop-table"
+other = "Drop the specified table"
+
+["sqliteutils.cmd.drop-view"]
+description = "SQLite Utilities cmd drop-view"
+other = "Drop the specified view"
+
+["sqliteutils.cmd.drop-index"]
+description = "SQLite Utilities cmd drop-index"
+other = "Drop an index by index name from the specified table"
+
+["sqliteutils.cmd.enable-fts"]
+description = "SQLite Utilities cmd enable-fts"
+other = "Build a full-text index"
+
+["sqliteutils.cmd.populate-fts"]
+description = "SQLite Utilities cmd populate-fts"
+other = "Re-populate full-text search for specific table"
+
+["sqliteutils.cmd.rebuild-fts"]
+description = "SQLite Utilities cmd rebuild-fts"
+other = "Rebuild the full-text index for one table"
+
+["sqliteutils.cmd.disable-fts"]
+description = "SQLite Utilities cmd disable-fts"
+other = "Disable full-text search for specific table"
+
+["sqliteutils.cmd.search"]
+description = "SQLite Utilities cmd search"
+other = "Execute a full-text search against this table"
+
+["sqliteutils.cmd.enable-counts"]
+description = "SQLite Utilities cmd enable-counts"
+other = "Maintain row counts with triggers"
+
+["sqliteutils.cmd.reset-counts"]
+description = "SQLite Utilities cmd reset-counts"
+other = "Reset calculated counts in the _counts table"
+
+["sqliteutils.cmd.optimize"]
+description = "SQLite Utilities cmd optimize"
+other = "Optimize full-text indexes and vacuum the database"
+
+["sqliteutils.cmd.analyze"]
+description = "SQLite Utilities cmd analyze"
+other = "Refresh query planner statistics"
+
+["sqliteutils.cmd.vacuum"]
+description = "SQLite Utilities cmd vacuum"
+other = "Run VACUUM against the database"
+
+["sqliteutils.cmd.enable-wal"]
+description = "SQLite Utilities cmd enable-wal"
+other = "Enable WAL for database files"
+
+["sqliteutils.cmd.disable-wal"]
+description = "SQLite Utilities cmd disable-wal"
+other = "Disable WAL for database files"
+
+["sqliteutils.cmd.dump"]
+description = "SQLite Utilities cmd dump"
+other = "Read the database as SQL"
+
+["sqliteutils.flag.file"]
+description = "SQLite file option"
+other = "Additional memory input file, in t2, t3 order"
+
+["sqliteutils.flag.column"]
+description = "SQLite column option"
+other = "Return this column, repeat for more"
+
+["sqliteutils.flag.limit"]
+description = "SQLite limit option"
+other = "Maximum rows to return"
+
+["sqliteutils.flag.offset"]
+description = "SQLite offset option"
+other = "Rows to skip before applying the limit"
+
+["sqliteutils.flag.unique"]
+description = "SQLite unique option"
+other = "Require unique index entries"
+
+["sqliteutils.flag.not-null"]
+description = "SQLite not-null option"
+other = "Require a value for this new column"
+
+["sqliteutils.flag.alter"]
+description = "SQLite alter option"
+other = "Add missing columns to the existing table"
+
+["sqliteutils.flag.ignore"]
+description = "SQLite ignore option"
+other = "Skip records with duplicate keys"
+
+["sqliteutils.flag.replace"]
+description = "SQLite replace option"
+other = "Replace records with duplicate keys"
+
+["sqliteutils.flag.truncate"]
+description = "SQLite truncate option"
+other = "Remove existing rows before inserting"
+
+["sqliteutils.OBJECT_MISSING"]
+description = "A required SQLite schema object is missing"
+other = "No matching table, column, view or index was found ({{.Detail}})."
+
+["sqliteutils.OBJECT_MISSING.hint"]
+description = "How to inspect names and full-text indexes"
+other = "Check tables, columns, views and indexes in the database. Enable full-text search before using its index."
+
+["sqliteutils.RESULT_TOO_LARGE"]
+description = "The result exceeds the provider capture budget"
+other = "The SQLite result exceeds 8 MB."
+
+["sqliteutils.RESULT_TOO_LARGE.hint"]
+description = "How to request less data or stream a SQL script"
+other = "Use --limit with rows or search, select fewer columns, or run a smaller SELECT. For a large dump use ncly sqlite dump app.db app.sql."

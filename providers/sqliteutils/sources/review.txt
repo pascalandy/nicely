@@ -1,0 +1,5 @@
+Error: incomplete input
+Error: no such table: missing
+Error: column types must be one of ('INTEGER', 'TEXT', 'FLOAT', 'REAL', 'BLOB', 'ANY')
+sqlite3.ProgrammingError: You did not supply a value for binding parameter :x.
+Error: not authorized

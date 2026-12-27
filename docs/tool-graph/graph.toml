@@ -1589,7 +1589,8 @@ command = "sudo pacman -S sqlite"
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "sqliteutils"
 access = "open"
 
 [tool.sqlite-utils.install.macos]

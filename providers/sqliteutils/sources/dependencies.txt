@@ -1,0 +1,87 @@
+SQLite Utilities 4.4, fresh copies of MixedCase(Id integer primary key,
+Name text) with one row (1, Alpha). Each fixture has one dependency.
+index: idx_name on Name
+view: Names selecting Name
+trigger: log_name after update of Name, reading new.Name
+foreign: Name references Parent(Name)
+unique: Name text unique
+fts: sqlite-utils enable-fts DB MixedCase Name
+incoming: Name unique, Child(n) references MixedCase(Name)
+Each command names MixedCase. The table below gives exit and diagnostics.
+Afterward inspect pragma index_list, foreign_key_list and foreign_key_check,
+update Name for the trigger, select from Names, or search FTS for Alpha.
+Dropping a table naturally removes its own indexes and outbound constraints.
+
+Upstream
+index | transform --drop Name | 1 | sqlite_utils.db.TransformError: Index 'idx_name' column 'Name' is not in updated table 'MixedCase'. You must manually drop this index prior to running this transformation and manually recreate the new index after running this transformation. The original index sql statement is: `CREATE INDEX idx_name on MixedCase(Name)`. No changes have been applied to this table.
+index | transform --rename Name Title | 0 | ok
+index | transform --type Name blob | 0 | ok
+index | drop-table | 0 | ok; index gone
+index | rename-table NextTable | 0 | ok
+view | transform --drop Name | 0 | ok; no such column: Name
+view | transform --rename Name Title | 0 | ok; no such column: Name
+view | transform --type Name blob | 0 | ok
+view | drop-table | 0 | ok; no such table: main.MixedCase
+view | rename-table NextTable | 0 | ok
+trigger | transform --drop Name | 0 | ok; trigger gone
+trigger | transform --rename Name Title | 0 | ok; trigger gone
+trigger | transform --type Name blob | 0 | ok; trigger gone
+trigger | drop-table | 0 | ok; trigger gone
+trigger | rename-table NextTable | 0 | ok
+foreign | transform --drop Name | 0 | ok; FK gone
+foreign | transform --rename Name Title | 0 | ok
+foreign | transform --type Name blob | 0 | ok
+foreign | drop-table | 0 | ok; FK gone
+foreign | rename-table NextTable | 0 | ok
+unique | transform --drop Name | 0 | ok; index gone
+unique | transform --rename Name Title | 0 | ok
+unique | transform --type Name blob | 0 | ok
+unique | drop-table | 0 | ok; index gone
+unique | rename-table NextTable | 0 | ok
+fts | transform --drop Name | 0 | ok; no such column: T.Name
+fts | transform --rename Name Title | 0 | ok; no such column: T.Name
+fts | transform --type Name blob | 0 | ok
+fts | drop-table | 0 | ok; no such table: main.MixedCase
+fts | rename-table NextTable | 0 | ok; no such table: main.MixedCase
+incoming | transform --drop Name | 0 | ok; foreign key mismatch - "Child" referencing "MixedCase"
+incoming | transform --rename Name Title | 0 | ok; foreign key mismatch - "Child" referencing "MixedCase"
+incoming | transform --type Name blob | 0 | ok
+incoming | drop-table | 0 | ok; FK violation
+incoming | rename-table NextTable | 0 | ok
+
+Provider with mixedcase operands and --force --json
+index | transform --drop Name | 2 | SQLite refused the operation ("idx_name")
+index | transform --rename Name Title | 0 | ok
+index | transform --type Name blob | 0 | ok
+index | drop-table | 0 | ok; index gone
+index | rename-table NextTable | 0 | ok
+view | transform --drop Name | 2 | SQLite refused the operation ("Names")
+view | transform --rename Name Title | 2 | SQLite refused the operation ("Names")
+view | transform --type Name blob | 2 | SQLite refused the operation ("Names")
+view | drop-table | 2 | SQLite refused the operation ("Names")
+view | rename-table NextTable | 2 | SQLite refused the operation ("Names")
+trigger | transform --drop Name | 2 | SQLite refused the operation ("log_name")
+trigger | transform --rename Name Title | 2 | SQLite refused the operation ("log_name")
+trigger | transform --type Name blob | 2 | SQLite refused the operation ("log_name")
+trigger | drop-table | 2 | SQLite refused the operation ("log_name")
+trigger | rename-table NextTable | 2 | SQLite refused the operation ("log_name")
+foreign | transform --drop Name | 2 | SQLite refused the operation ("Parent")
+foreign | transform --rename Name Title | 2 | SQLite refused the operation ("Parent")
+foreign | transform --type Name blob | 2 | SQLite refused the operation ("Parent")
+foreign | drop-table | 0 | ok; FK gone
+foreign | rename-table NextTable | 0 | ok
+unique | transform --drop Name | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+unique | transform --rename Name Title | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+unique | transform --type Name blob | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+unique | drop-table | 0 | ok; index gone
+unique | rename-table NextTable | 0 | ok
+fts | transform --drop Name | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | transform --rename Name Title | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | transform --type Name blob | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | drop-table | 2 | SQLite refused the operation ("MixedCase_fts")
+fts | rename-table NextTable | 2 | SQLite refused the operation ("MixedCase_fts")
+incoming | transform --drop Name | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+incoming | transform --rename Name Title | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+incoming | transform --type Name blob | 2 | SQLite refused the operation ("sqlite_autoindex_MixedCase_1")
+incoming | drop-table | 2 | SQLite refused the operation ("Child")
+incoming | rename-table NextTable | 2 | SQLite refused the operation ("Child")

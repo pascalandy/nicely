@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "abed4f971a73ad043b05356d2d2ed79db77d7855d87dd3a402a97f82ae8ab718"
+request = "Queries, inserts, structure, indexes, full-text search, upkeep and dump of a local database. No Python code option, no migration, no native extension"
+
+[[waves]]
+id = 1
+chosen = "Queries, inserts, structure, indexes, full-text search, upkeep and dump of a local database. No Python code option, no migration, no native extension"
+selected = ["query", "execute", "memory", "save", "insert", "upsert", "insert-files", "bulk", "rows", "tables", "views", "schema", "indexes", "triggers", "analyze-tables", "create-database", "create-table", "create-view", "create-index", "transform", "extract", "add-column", "add-foreign-key", "add-foreign-keys", "index-foreign-keys", "rename-table", "duplicate", "drop-table", "drop-view", "drop-index", "enable-fts", "populate-fts", "rebuild-fts", "disable-fts", "search", "enable-counts", "reset-counts", "optimize", "analyze", "vacuum", "enable-wal", "disable-wal", "dump"]

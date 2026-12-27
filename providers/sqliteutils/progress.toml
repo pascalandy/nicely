@@ -1,0 +1,549 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "6e23589110a1a589adf37f0532e1402275fcb333c7f5b11ef5abe7340c4c0168"
+
+[[jobs]]
+id = "query"
+source = "query"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils query"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "execute"
+source = "query SQL write"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils execute"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "memory"
+source = "memory"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils memory"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "save"
+source = "memory"
+flags = ["--save"]
+class = "command"
+wave = 1
+command = "sqliteutils save"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "insert"
+source = "insert"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils insert"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "upsert"
+source = "upsert"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils upsert"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "insert-files"
+source = "insert-files"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils insert-files"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "bulk"
+source = "bulk"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils bulk"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "rows"
+source = "rows"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils rows"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "tables"
+source = "tables"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils tables"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "views"
+source = "views"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils views"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "schema"
+source = "schema"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils schema"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "indexes"
+source = "indexes"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils indexes"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "triggers"
+source = "triggers"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils triggers"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "analyze-tables"
+source = "analyze-tables"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils analyze-tables"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "create-database"
+source = "create-database"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils create-database"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "create-table"
+source = "create-table"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils create-table"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "create-view"
+source = "create-view"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils create-view"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "create-index"
+source = "create-index"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils create-index"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "transform"
+source = "transform"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils transform"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "extract"
+source = "extract"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils extract"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "add-column"
+source = "add-column"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils add-column"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "add-foreign-key"
+source = "add-foreign-key"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils add-foreign-key"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "add-foreign-keys"
+source = "add-foreign-keys"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils add-foreign-keys"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "index-foreign-keys"
+source = "index-foreign-keys"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils index-foreign-keys"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "rename-table"
+source = "rename-table"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils rename-table"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "duplicate"
+source = "duplicate"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils duplicate"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "drop-table"
+source = "drop-table"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils drop-table"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "drop-view"
+source = "drop-view"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils drop-view"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "drop-index"
+source = "drop-index"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils drop-index"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "enable-fts"
+source = "enable-fts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils enable-fts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "populate-fts"
+source = "populate-fts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils populate-fts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "rebuild-fts"
+source = "rebuild-fts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils rebuild-fts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "disable-fts"
+source = "disable-fts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils disable-fts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils search"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "enable-counts"
+source = "enable-counts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils enable-counts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "reset-counts"
+source = "reset-counts"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils reset-counts"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "optimize"
+source = "optimize"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils optimize"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "analyze"
+source = "analyze"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils analyze"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "vacuum"
+source = "vacuum"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils vacuum"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "enable-wal"
+source = "enable-wal"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils enable-wal"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "disable-wal"
+source = "disable-wal"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils disable-wal"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "dump"
+source = "dump"
+flags = []
+class = "command"
+wave = 1
+command = "sqliteutils dump"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "convert"
+source = "convert"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "insert-convert"
+source = "insert"
+flags = ["--convert"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "insert-code"
+source = "insert"
+flags = ["--code"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "functions"
+source = "query"
+flags = ["--functions"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "migrate"
+source = "migrate"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "create-migration"
+source = "create-migration"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "record"
+source = "transform"
+flags = ["--record"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "add-geometry-column"
+source = "add-geometry-column"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "create-spatial-index"
+source = "create-spatial-index"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "load-extension"
+source = "query"
+flags = ["--load-extension"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "No Python code option, no migration, no native extension"
+
+[[jobs]]
+id = "install"
+source = "install"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "uninstall"
+source = "uninstall"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "plugins"
+source = "plugins"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "sqlite-utils"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "sqlite-utils"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

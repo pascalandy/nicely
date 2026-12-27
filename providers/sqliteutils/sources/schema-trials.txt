@@ -1,0 +1,99 @@
+See adverse.txt for SQL, imports, reads and supplemental trials.
+Disposable SQLite Utilities 4.4 trials. Each row uses a fresh copy of meta.db
+(items, parents, children, view fruits, index idx_items_name) or fts.db
+for search, enable-fts and populate-fts except missing and view trials.
+The first column is the provider job. Execute uses query. Memory takes
+its file instead of a database. The final column is the last stderr line,
+or ok for empty stderr. N/a means no corresponding operand. A missing
+destination may legitimately create a table. Some wrong columns and
+duplicate names exit zero, so the provider checks the staged schema.
+create-table | type | notes id badtype | 1 | Error: column types must be one of ('INTEGER', 'TEXT', 'FLOAT', 'REAL', 'BLOB', 'ANY')
+create-table | exists | items id integer | 1 | Error: Table "items" already exists. Use --replace to delete and replace it.
+create-table | exists | fruits id integer | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+create-table | other | a id integer --pk none | 0 | ok
+create-table | other | empty x text x text | 0 | ok
+create-table | other | t id int | 1 | Error: column types must be one of ('INTEGER', 'TEXT', 'FLOAT', 'REAL', 'BLOB', 'ANY')
+create-view | exists | items 'select * from items' | 1 | sqlite3.OperationalError: table "items" already exists
+create-view | exists | fruits 'select * from items' | 1 | Error: View "fruits" already exists. Use --replace to delete and replace it.
+create-view | table | v 'select * from none' | 0 | ok
+create-view | column | v 'select none from items' | 0 | ok
+create-view | other | v 'not sql' | 1 | sqlite3.OperationalError: near "not": syntax error
+create-index | missing | none name | 1 | sqlite3.OperationalError: no such table: main.none
+create-index | view | fruits name | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+create-index | column | items none | 0 | ok
+create-index | exists | items name | 1 | sqlite3.OperationalError: index idx_items_name already exists
+create-index | other | items id --unique | 0 | ok
+transform | missing | none --rename name title | 1 | ValueError: Cannot transform a table that doesn't exist yet
+transform | view | fruits --rename name title | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+transform | type | items --type name badtype | 2 | Error: Invalid value for '--type': 'badtype' is not one of 'integer', 'text', 'float', 'real', 'blob', 'any'.
+transform | exists | items --rename name id | 0 | ok
+transform | column | items --pk none | 0 | ok
+transform | column | items --drop none | 0 | ok
+transform | column | items --type none text | 0 | ok
+transform | column | items --rename none title | 0 | ok
+transform | other | items --type name int | 2 | Error: Invalid value for '--type': 'int' is not one of 'integer', 'text', 'float', 'real', 'blob', 'any'.
+transform | other | items --drop id | 0 | ok
+transform | other | items --type id text | 0 | ok
+extract | missing | none name | 1 | Error: Invalid columns ['name'] for table with columns []
+extract | view | fruits name | 1 | Error: Table fruits is actually a view
+extract | column | items none | 1 | Error: Invalid columns ['none'] for table with columns ['id', 'name']
+extract | other | items id | 0 | ok
+add-column | missing | none other text | 1 | Error: no such table: none
+add-column | view | fruits other text | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+add-column | type | items c badtype | 2 | Error: Invalid value for '[integer|int|float|real|text|str|blob|bytes|any]': 'badtype' is not one of 'integer', 'int', 'float', 'real', 'text', 'str', 'blob', 'bytes', 'any'.
+add-column | exists | items name text | 1 | Error: duplicate column name: name
+add-column | other | items x int | 0 | ok
+add-foreign-key | missing | none id parents id | 1 | Error: No such column: id
+add-foreign-key | view | fruits id parents id | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+add-foreign-key | column | children first none id | 1 | Error: No such column: none.id
+add-foreign-key | column | children none parents id | 1 | Error: No such column: none
+add-foreign-key | column | children first parents none | 1 | Error: No such column: parents.none
+add-foreign-keys | missing | none id parents id | 1 | Error: No such table: none
+add-foreign-keys | view | fruits id parents id | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+add-foreign-keys | column | children first none id | 1 | Error: No such other_table: none
+add-foreign-keys | column | children none parents id | 1 | Error: No such column: none in children
+add-foreign-keys | column | children first parents none | 1 | Error: No such other_column: none in parents
+index-foreign-keys | n/a | no table, column, type, schema destination or search expression operand
+rename-table | missing | none target | 1 | Error: Table "none" could not be renamed. no such table: none
+rename-table | view | fruits target | 1 | Error: Table "fruits" could not be renamed. view fruits may not be altered
+rename-table | exists | items parents | 1 | Error: Table "items" could not be renamed. there is already another table or index with this name: parents
+duplicate | missing | none copy | 1 | Error: Table "none" does not exist
+duplicate | view | fruits copy | 1 | Error: Table "fruits" does not exist
+duplicate | exists | items parents | 1 | sqlite3.OperationalError: table "parents" already exists
+drop-table | missing | none | 1 | Error: Table "none" does not exist
+drop-table | view | fruits | 1 | Error: "fruits" is a view, not a table - use drop-view to drop it
+drop-view | table | items | 1 | Error: "items" is a table, not a view - use drop-table to drop it
+drop-view | missing | none | 1 | Error: View "none" does not exist
+drop-index | missing | none idx_items_name | 1 | Error: No index named idx_items_name on table none
+drop-index | view | fruits idx_items_name | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+drop-index | other | items none | 1 | Error: No index named none on table items
+enable-fts | missing | none name | 1 | Error: no such table: none
+enable-fts | view | fruits name | 1 | Error: Table fruits is actually a view
+enable-fts | column | items none | 1 | Error: table "items_fts" already exists
+enable-fts | exists | items name | 1 | Error: table "items_fts" already exists
+populate-fts | missing | none name | 1 | sqlite3.OperationalError: no such table: none_fts
+populate-fts | view | fruits name | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+populate-fts | column | items none | 1 | sqlite3.OperationalError: table items_fts has no column named none
+rebuild-fts | missing | none | 1 | sqlite3.OperationalError: no such table: none
+rebuild-fts | view | fruits | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+disable-fts | missing | none | 0 | ok
+disable-fts | view | fruits | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+search | missing | none Apple | 1 | Error: Table 'none' does not exist
+search | view | fruits Apple | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+search | column | items Apple --column none | 1 | Error: Table 'items' has no column 'none
+search | fts | items '"unterminated' | 1 | Try running this again with the --quote option
+search | fts | items 'Apple OR' | 1 | Error: fts5: syntax error near ""
+search | fts | items '(' | 1 | Error: fts5: syntax error near ""
+search | fts | items '*' | 1 | Error: unknown special query:
+search | fts | items bad:term | 1 | Error: no such column: bad
+search | fts | items a-b | 1 | Error: no such column: b
+search | other | items zz | 0 | ok
+enable-counts | missing | none | 1 | Error: Invalid tables: ['none']
+enable-counts | view | fruits | 1 | sqlite_utils.db.NoTable: Table fruits is actually a view
+reset-counts | n/a | no table, column, type, schema destination or search expression operand
+optimize | n/a | no table, column, type, schema destination or search expression operand
+analyze | n/a | no table, column, type, schema destination or search expression operand
+vacuum | n/a | no table, column, type, schema destination or search expression operand
+enable-wal | n/a | no table, column, type, schema destination or search expression operand
+disable-wal | n/a | no table, column, type, schema destination or search expression operand
+dump | n/a | no table, column, type, schema destination or search expression operand
