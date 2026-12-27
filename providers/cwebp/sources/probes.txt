@@ -1,0 +1,132 @@
+-map 1
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+.
+0
+-print_psnr
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+PSNR: B:35.70 G:33.51 R:31.23 A:99.00  Total:34.35
+0
+-print_ssim
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+SSIM: B:8.06 G:7.53 R:7.51 A:99.00  Total:8.94
+0
+-print_lsim
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+LSIM: B:35.70 G:33.51 R:31.23 A:99.00  Total:34.35
+0
+-d ../../dump.pgm
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+0
+-lossless
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    64 bytes (128.00 bpp)
+Lossless-ARGB compressed size: 64 bytes
+  * Header size: 38 bytes, image data size: 1
+  * Lossless features used: PALETTE
+  * Precision Bits: histogram=2 cache=0
+  * Palette size:   4
+0
+
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+File:      ../../in.ppm
+Dimension: 2 x 2
+Output:    46 bytes Y-U-V-All-PSNR 44.62 45.70 45.70   44.95 dB
+           (92.00 bpp)
+block count:  intra4:          0  (0.00%)
+              intra16:         1  (100.00%)
+              skipped:         0  (0.00%)
+bytes used:  header:              6  (13.0%)
+             mode-partition:      3  (6.5%)
+ Residuals bytes  |segment 1|segment 2|segment 3|segment 4|  total
+    macroblocks:  |     100%|       0%|       0%|       0%|       1
+      quantizer:  |      26 |      26 |      26 |      26 |
+   filter level:  |       8 |       8 |       8 |       8 |
+0
+Error! Could not process file help.txt
+Error! Cannot read input picture file 'help.txt'
+1
+No output file specified (no -o flag). Encoding will
+be performed, but its results discarded.
+
+Error! Cannot crop picture

@@ -1,0 +1,102 @@
+["cwebp.force"]
+description = "Replace output"
+other = "Replace an existing regular output file"
+["cwebp.error.conflict"]
+description = "Output changed during the run"
+other = "The output changed while the encoder ran: {{.Path}}"
+["cwebp.hint.conflict"]
+description = "Inspect the output or choose another"
+other = "Inspect the file at the output path, or choose another output path"
+["cwebp.error.media"]
+description = "Input is damaged or unsupported"
+other = "The image is damaged, or its format is not supported: {{.Path}}"
+["cwebp.error.runtime"]
+description = "WebP encoding failed"
+other = "cwebp could not complete the operation"
+["cwebp.hint.runtime"]
+description = "Inspect the input and output folder"
+other = "Check that the input opens in another program and that the output folder is writable"
+["cwebp.text.done"]
+description = "Successful encoding output"
+other = "Wrote {{.Output}} ({{.Size}})"
+["cwebp.text.plan"]
+description = "Dry run output"
+other = "Would encode {{.Input}} to {{.Output}}"
+["cwebp.encode"]
+description = "WebP encode message"
+other = "Encode a still image as WebP"
+["cwebp.estimate"]
+description = "WebP estimate message"
+other = "Estimate the compressed size and PSNR at default settings"
+["cwebp.dump"]
+description = "WebP dump message"
+other = "Save reconstructed YUV planes as a PGM image"
+["cwebp.map"]
+description = "WebP map message"
+other = "Show the encoder block map"
+["cwebp.psnr"]
+description = "WebP psnr message"
+other = "Measure peak signal-to-noise ratio"
+["cwebp.ssim"]
+description = "WebP ssim message"
+other = "Measure structural similarity"
+["cwebp.lsim"]
+description = "WebP lsim message"
+other = "Measure local similarity"
+["cwebp.quality"]
+description = "WebP quality message"
+other = "Quality from 0 to 100 (default 75)"
+["cwebp.lossless"]
+description = "WebP lossless message"
+other = "Use lossless WebP compression"
+["cwebp.crop"]
+description = "WebP crop message"
+other = "Crop before resizing (x,y,width,height)"
+["cwebp.resize"]
+description = "WebP resize message"
+other = "Resize to width,height"
+["cwebp.no-alpha"]
+description = "WebP no-alpha message"
+other = "Discard transparency"
+["cwebp.near-lossless"]
+description = "WebP near-lossless message"
+other = "Preprocess before lossless coding (0 strongest to 100 off)"
+["cwebp.blend"]
+description = "WebP blend message"
+other = "Flatten transparency on a six-digit RGB hex color"
+["cwebp.metadata"]
+description = "WebP metadata message"
+other = "Copy all, none, exif, icc or xmp metadata"
+["cwebp.yuv"]
+description = "WebP yuv message"
+other = "Read raw planar YUV 4:2:0 with width,height"
+["cwebp.summary"]
+description = "WebP summary message"
+other = "Encode and inspect WebP images locally"
+["cwebp.input"]
+description = "WebP input message"
+other = "Path to a still image"
+["cwebp.output"]
+description = "WebP output message"
+other = "Destination file path"
+["cwebp.mode"]
+description = "WebP mode message"
+other = "Map type from 1 to 6"
+["cwebp.hint.media"]
+description = "WebP hint.media message"
+other = "Use a complete still PNG, JPEG, WebP, TIFF or PNM image, or give raw YUV dimensions for encode"
+["cwebp.error.invalid"]
+description = "WebP error.invalid message"
+other = "Invalid input, destination or encoder setting"
+["cwebp.hint.invalid"]
+description = "WebP hint.invalid message"
+other = "Use distinct regular files, quality and near-lossless from 0 to 100, map type 1 to 6 and positive dimensions up to 16383. Choose one alpha treatment and one lossless mode."
+["cwebp.text.metric"]
+description = "WebP text.metric message"
+other = "{{.Metric}} total: {{.Value}}"
+["cwebp.text.map"]
+description = "WebP text.map message"
+other = "Block map:\n{{.Value}}"
+["cwebp.text.estimate"]
+description = "WebP text.estimate message"
+other = "{{.Size}} at {{.Value}} dB"

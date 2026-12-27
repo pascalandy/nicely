@@ -415,11 +415,16 @@ command = "brew install mozjpeg"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 74,872 (#249, formula `webp`)"
-status = "candidate"
+status = "distilled"
+provider = "cwebp"
 
 [tool.cwebp.install.macos]
 with = "brew"
 command = "brew install webp"
+
+[tool.cwebp.install.linux]
+with = "pacman"
+command = "sudo pacman -S libwebp-utils"
 
 [tool.avifenc]
 kind = "cli"

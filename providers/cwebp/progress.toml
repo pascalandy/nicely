@@ -1,0 +1,88 @@
+format_version = 1
+contract_version = 1
+skill = "be1b9ed170d296f8d0e4df858f3bb81bcaf35095"
+selection_sha256 = "f987c295deeb49f2d1652bd9c633f72079c9964abbc5f3be6479757fd0397bef"
+
+[[jobs]]
+id = "encode"
+source = "cwebp"
+flags = []
+class = "command"
+wave = 1
+command = "cwebp encode"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "estimate"
+source = "cwebp"
+flags = ["-short"]
+class = "command"
+wave = 1
+command = "cwebp estimate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "dump"
+source = "cwebp"
+flags = ["-d"]
+class = "command"
+wave = 1
+command = "cwebp dump"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "map"
+source = "cwebp"
+flags = ["-map"]
+class = "command"
+wave = 1
+command = "cwebp map"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "psnr"
+source = "cwebp"
+flags = ["-print_psnr"]
+class = "command"
+wave = 1
+command = "cwebp psnr"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "ssim"
+source = "cwebp"
+flags = ["-print_ssim"]
+class = "command"
+wave = 1
+command = "cwebp ssim"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "lsim"
+source = "cwebp"
+flags = ["-print_lsim"]
+class = "command"
+wave = 1
+command = "cwebp lsim"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show-help"
+source = "cwebp"
+flags = ["-h", "-help", "-H", "-longhelp"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "cwebp"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "95e7c853eb3d36da84a2fbfae63e2d9ed18abbcc2b059940b41a64631ee4266e"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["encode", "estimate", "dump", "map", "psnr", "ssim", "lsim"]

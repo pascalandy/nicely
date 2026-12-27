@@ -1,0 +1,45 @@
+format_version = 1
+contract_version = 1
+
+[[facts]]
+kind = "sourced"
+statement = "Local libwebp-utils supplies cwebp and the dwebp decoder. No account or key is needed."
+source = "sources/version.txt"
+revision = "1.6.0"
+read = "Usage, options or diagnostic lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Encode one still PNG, JPEG, TIFF, WebP, PNM or raw YUV. -o selects the destination. Help and version exit without image processing."
+source = "sources/help.txt"
+revision = "1.6.0"
+read = "Usage, options or diagnostic lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Crop precedes resize. Lossless and near-lossless tune encoding. Debug maps range from 1 to 6."
+source = "sources/manual.txt and sources/manual-options.txt"
+revision = "1.6.0"
+read = "Usage, options or diagnostic lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Without -o the encoder discards the compressed data. It can report distortion on stderr or dump a PGM. Cannot read input picture file identifies bad media and Cannot crop picture identifies an invalid rectangle."
+source = "sources/probes.txt"
+revision = "1.6.0"
+read = "Usage, options or diagnostic lines"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded tuning scope leaves presets, method, alpha quality and filtering, effort, segmentation, target size and PSNR, noise shaping, filters, partition controls, passes, quality range, resize mode, threading, memory, exact RGB, hint, verbosity and experimental controls at upstream defaults."
+source = "sources/help.txt"
+revision = "1.6.0"
+read = "Usage, options or diagnostic lines"
+
+[[experiments]]
+command = "cwebp -short in.ppm"
+result = "Exit 0, 46 bytes and 44.95 dB on stderr for the 2 by 2 sample"
+
+[[experiments]]
+command = "cwebp -map 1 in.ppm through -map 6"
+result = "ASCII rows on stderr after the filter level table"

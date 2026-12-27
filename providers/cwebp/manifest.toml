@@ -1,0 +1,145 @@
+format_version = 1
+contract_version = 1
+domain = "cwebp"
+
+[programs.cwebp]
+version = "1.6.0"
+probe = ["-version"]
+install = { brew = ["brew", "install", "webp"], pacman = ["sudo", "pacman", "-S", "libwebp-utils"] }
+
+[programs.dwebp]
+version = "1.6.0"
+probe = ["-version"]
+install = { brew = ["brew", "install", "webp"], pacman = ["sudo", "pacman", "-S", "libwebp-utils"] }
+
+[[errors]]
+code = "CWEBP_OUTPUT_CONFLICT"
+exit = 1
+commands = ["cwebp encode", "cwebp dump"]
+modes = ["run"]
+
+[[errors]]
+code = "CWEBP_INVALID_MEDIA"
+exit = 2
+commands = ["cwebp encode", "cwebp estimate", "cwebp dump", "cwebp map", "cwebp psnr", "cwebp ssim", "cwebp lsim"]
+
+[[commands]]
+path = "cwebp"
+summary = "cwebp.summary"
+
+[[commands]]
+path = "cwebp encode"
+summary = "cwebp.encode"
+examples = ["ncly cwebp encode sample.png out.webp --dry-run", "ncly cwebp encode sample.png out.webp"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["cwebp", "dwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "output", required = true, summary = "cwebp.output" }]
+flags = [
+  { name = "quality", value = "number", type = "integer", summary = "cwebp.quality" },
+  { name = "lossless", summary = "cwebp.lossless" },
+  { name = "crop", value = "value", type = "string", summary = "cwebp.crop" },
+  { name = "resize", value = "value", type = "string", summary = "cwebp.resize" },
+  { name = "no-alpha", summary = "cwebp.no-alpha" },
+  { name = "near-lossless", value = "number", type = "integer", summary = "cwebp.near-lossless" },
+  { name = "blend", value = "value", type = "string", summary = "cwebp.blend" },
+  { name = "metadata", value = "value", type = "string", summary = "cwebp.metadata" },
+  { name = "yuv", value = "value", type = "string", summary = "cwebp.yuv" },
+  { name = "force", summary = "cwebp.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "cwebp estimate"
+summary = "cwebp.estimate"
+examples = ["ncly cwebp estimate sample.png"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "bytes", "psnr"]
+properties = { input = { type = "string" }, bytes = { type = "integer" }, psnr = { type = "number" } }
+
+[[commands]]
+path = "cwebp dump"
+summary = "cwebp.dump"
+examples = ["ncly cwebp dump sample.png planes.pgm --dry-run", "ncly cwebp dump sample.png planes.pgm"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "output", required = true, summary = "cwebp.output" }]
+flags = [
+  { name = "force", summary = "cwebp.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "input", "output", "pending_checks"]
+properties = { dry_run = { const = true }, input = { type = "string" }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "cwebp map"
+summary = "cwebp.map"
+examples = ["ncly cwebp map sample.png 1"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "mode", required = true, summary = "cwebp.mode" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "rows", "blocks"]
+properties = { input = { type = "string" }, rows = { type = "integer" }, blocks = { type = "string" } }
+
+[[commands]]
+path = "cwebp psnr"
+summary = "cwebp.psnr"
+examples = ["ncly cwebp psnr sample.png"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "total"]
+properties = { input = { type = "string" }, total = { type = "number" } }
+
+[[commands]]
+path = "cwebp ssim"
+summary = "cwebp.ssim"
+examples = ["ncly cwebp ssim sample.png"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "total"]
+properties = { input = { type = "string" }, total = { type = "number" } }
+
+[[commands]]
+path = "cwebp lsim"
+summary = "cwebp.lsim"
+examples = ["ncly cwebp lsim sample.png"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["cwebp"] }
+args = [{ name = "input", required = true, summary = "cwebp.input" }]
+[commands.result.schema]
+type = "object"
+required = ["input", "total"]
+properties = { input = { type = "string" }, total = { type = "number" } }

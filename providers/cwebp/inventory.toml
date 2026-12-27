@@ -1,0 +1,247 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "cwebp"
+executable = "cwebp"
+public_name = "cwebp"
+version = "1.6.0"
+
+[[programs]]
+executable = "dwebp"
+version = "1.6.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.6.0"
+sha256 = "38214fedf917af004d277ae39a1d75feafa68f7ec9b798ca2fc936606e2be190"
+location = "sources/help.txt"
+items = ["encode", "estimate", "dump", "map", "psnr", "ssim", "lsim", "show-help", "show-version", "quality", "lossless", "crop", "resize", "no-alpha", "near-lossless", "blend", "metadata", "yuv"]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "estimate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "map"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "psnr"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ssim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lsim"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "estimate"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-short"]
+target = "result"
+job = "estimate"
+
+[[coverage]]
+id = "dump"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-d"]
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "map"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-map"]
+target = "result"
+job = "map"
+
+[[coverage]]
+id = "psnr"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-print_psnr"]
+target = "result"
+job = "psnr"
+
+[[coverage]]
+id = "ssim"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-print_ssim"]
+target = "result"
+job = "ssim"
+
+[[coverage]]
+id = "lsim"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-print_lsim"]
+target = "result"
+job = "lsim"
+
+[[coverage]]
+id = "show-help"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-h", "-help", "-H", "-longhelp"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "help"
+kind = "operation"
+source = "cwebp"
+flags = ["-version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "quality"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-q"]
+target = "parameter"
+job = "encode"
+name = "quality"
+assertion = "encode-quality"
+
+[[coverage]]
+id = "lossless"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-lossless"]
+target = "parameter"
+job = "encode"
+name = "lossless"
+assertion = "encode-lossless"
+
+[[coverage]]
+id = "crop"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-crop"]
+target = "parameter"
+job = "encode"
+name = "crop"
+assertion = "encode-crop"
+
+[[coverage]]
+id = "resize"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-resize"]
+target = "parameter"
+job = "encode"
+name = "resize"
+assertion = "encode-resize"
+
+[[coverage]]
+id = "no-alpha"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-noalpha"]
+target = "parameter"
+job = "encode"
+name = "no-alpha"
+assertion = "encode-no-alpha"
+
+[[coverage]]
+id = "near-lossless"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-near_lossless"]
+target = "parameter"
+job = "encode"
+name = "near-lossless"
+assertion = "encode-near-lossless"
+
+[[coverage]]
+id = "blend"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-blend_alpha"]
+target = "parameter"
+job = "encode"
+name = "blend"
+assertion = "encode-blend"
+
+[[coverage]]
+id = "metadata"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-metadata"]
+target = "parameter"
+job = "encode"
+name = "metadata"
+assertion = "encode-metadata"
+
+[[coverage]]
+id = "yuv"
+source_id = "help"
+kind = "flag"
+source = "cwebp"
+flags = ["-s"]
+target = "parameter"
+job = "encode"
+name = "yuv"
+assertion = "encode-yuv"
