@@ -1,6 +1,7 @@
 package uv
 
 import (
+	"archive/tar"
 	"bytes"
 	"context"
 	"io/fs"
@@ -240,6 +241,35 @@ func TestApprovedCommands(t *testing.T) {
 	for _, path := range []string{"uv auth dir", "uv pip sync", "uv environment check", "uv python uninstall"} {
 		if Provider.Handlers[path] == nil {
 			t.Error("missing command", path)
+		}
+	}
+}
+
+func TestIncompleteEnvironment(t *testing.T) {
+	installFakeUv(t, fakeProbe+"exit 1")
+	t.Chdir(t.TempDir())
+	const env = "state/tools/demo"
+	if err := os.MkdirAll(env+"/lib/python3.14/site-packages", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"pyproject.toml", "uv.lock", env + "/pyvenv.cfg"} {
+		if err := os.WriteFile(name, []byte("version = 1"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tree := func() string {
+		var b bytes.Buffer
+		if err := tar.NewWriter(&b).AddFS(os.DirFS(".")); err != nil {
+			t.Fatal(err)
+		}
+		return b.String()
+	}
+	before := tree()
+	for path, arg := range map[string]string{"uv environment check": env, "uv pip tree": env, "uv pip check": env, "uv tool list": "state", "uv tool outdated": "state"} {
+		c := provider.Call{Path: path, Args: []string{arg}, Printer: testPrinter(t), JSON: true}
+		v := registry(t).Decide(Provider.Handlers[path](t.Context(), c))
+		if v.Lead != "UV_INCOMPLETE_ENVIRONMENT" || v.Exit != contract.ExitUsage || tree() != before {
+			t.Error(path, v)
 		}
 	}
 }
