@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "b2d57e863ff9618c5917e84c53b43bc104dc2196964376fcc2d228a357540d61"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["check", "languages", "detect", "tags", "unknown", "bitext", "profile", "analyze", "apply", "tree", "lines"]

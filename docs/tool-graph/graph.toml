@@ -1459,7 +1459,9 @@ command = "sudo pacman -S hunspell"
 kind = "cli"
 collections = ["document"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "languagetool"
+access = "open"
 
 [tool.languagetool.install.linux]
 with = "pacman"

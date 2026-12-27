@@ -1,0 +1,232 @@
+{
+  "Settings": [
+    "/etc/java-openjdk"
+  ],
+  "Fixtures": {
+    "sample.txt": "VGhpcyBpcyBpcyBhIHRlc3QuIFp6cXh4Lgo=",
+    "pair.txt": "RGFzIGlzdCBha3R1ZWxsLglUaGlzIGlzIGFjdHVhbC4K",
+    "texts/sample.txt": "VGhpcyBpcyBpcyBhIHRlc3QuIFp6cXh4Lgo=",
+    "lines.txt": "VGhpcyBpcyBpcyByZWQuClRoYXQgaXMgaXMgYmx1ZS4KVGhpcyBpcwppcyBhIHRlc3QuCg=="
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "language",
+          "Args": [
+            "check",
+            "sample.txt",
+            "--language",
+            "en",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "languages",
+          "ID": "languages",
+          "Args": [
+            "languages",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 52
+            }
+          }
+        },
+        {
+          "Job": "detect",
+          "ID": "detect",
+          "Args": [
+            "detect",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "language": "English"
+            }
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags",
+          "Args": [
+            "tags",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "unknown",
+          "ID": "unknown",
+          "Args": [
+            "unknown",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "bitext",
+          "ID": "bitext",
+          "Args": [
+            "bitext",
+            "pair.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "bitext",
+          "ID": "german-source",
+          "Args": [
+            "bitext",
+            "pair.txt",
+            "--mother",
+            "de",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "profile",
+          "ID": "profile",
+          "Args": [
+            "profile",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 5827
+            }
+          }
+        },
+        {
+          "Job": "analyze",
+          "ID": "analyze",
+          "Args": [
+            "analyze",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "apply",
+          "ID": "apply",
+          "Args": [
+            "apply",
+            "sample.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 21
+            }
+          }
+        },
+        {
+          "Job": "tree",
+          "ID": "tree",
+          "Args": [
+            "tree",
+            "texts",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "lines",
+          "ID": "lines",
+          "Args": [
+            "lines",
+            "lines.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "missing",
+          "Args": [
+            "check",
+            "missing.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "bitext",
+          "ID": "mother",
+          "Args": [
+            "bitext",
+            "pair.txt",
+            "--mother",
+            "zz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

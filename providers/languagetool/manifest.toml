@@ -1,0 +1,222 @@
+format_version = 1
+contract_version = 1
+domain = "languagetool"
+
+[programs.languagetool]
+version = "6.8"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "languagetool"] }
+
+[programs.java]
+version = "27.0.1.1"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "jre-openjdk"] }
+
+[[commands]]
+path = "languagetool"
+summary = "languagetool.summary"
+examples = ["ncly languagetool languages", "ncly languagetool check notes.txt --json"]
+
+[[commands]]
+path = "languagetool check"
+summary = "languagetool.command.check"
+examples = ["ncly languagetool check sample.txt", "ncly languagetool check sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["matches", "count"]
+
+[commands.result.schema.properties]
+matches = { type = "array", items = { type = "object", required = ["message", "offset", "length", "rule", "replacements"], properties = { message = { type = "string" }, offset = { type = "integer", minimum = 0 }, length = { type = "integer", minimum = 0 }, rule = { type = "object", required = ["id"], properties = { id = { type = "string" } } }, replacements = { type = "array", items = { type = "object", required = ["value"], properties = { value = { type = "string" } } } } } } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool languages"
+summary = "languagetool.command.languages"
+examples = ["ncly languagetool languages", "ncly languagetool languages --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool detect"
+summary = "languagetool.command.detect"
+examples = ["ncly languagetool detect sample.txt", "ncly languagetool detect sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count", "language"]
+
+[commands.result.schema.properties]
+language = { type = "string" }
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool tags"
+summary = "languagetool.command.tags"
+examples = ["ncly languagetool tags sample.txt", "ncly languagetool tags sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool unknown"
+summary = "languagetool.command.unknown"
+examples = ["ncly languagetool unknown sample.txt", "ncly languagetool unknown sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool bitext"
+summary = "languagetool.command.bitext"
+examples = ["ncly languagetool bitext pair.txt", "ncly languagetool bitext pair.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+  { name = "mother", value = "code", default = "fr", summary = "languagetool.mother" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool profile"
+summary = "languagetool.command.profile"
+examples = ["ncly languagetool profile sample.txt", "ncly languagetool profile sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool analyze"
+summary = "languagetool.command.analyze"
+examples = ["ncly languagetool analyze sample.txt", "ncly languagetool analyze sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool apply"
+summary = "languagetool.command.apply"
+examples = ["ncly languagetool apply sample.txt", "ncly languagetool apply sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool tree"
+summary = "languagetool.command.tree"
+examples = ["ncly languagetool tree texts", "ncly languagetool tree texts --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.folder" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "languagetool lines"
+summary = "languagetool.command.lines"
+examples = ["ncly languagetool lines sample.txt", "ncly languagetool lines sample.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["languagetool", "java"] }
+args = [{ name = "input", required = true, summary = "languagetool.input" }]
+flags = [
+  { name = "language", value = "code", default = "en-US", summary = "languagetool.language" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }

@@ -1,0 +1,312 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "languagetool"
+executable = "languagetool"
+public_name = "languagetool"
+version = "6.8"
+
+[[programs]]
+executable = "java"
+version = "27.0.1.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "6.8"
+location = "sources/help.txt"
+sha256 = "4272ced8cf265baccb8e9f63944eb38e8f7cefe4d31af7687e3afc25076485bc"
+items = ["check", "languages", "detect", "tags", "unknown", "bitext", "profile", "analyze", "apply", "tree", "lines", "version", "remote", "xml", "language", "mother"]
+
+[[sources]]
+id = "launcher"
+kind = "docs"
+revision = "6.8"
+location = "sources/launcher.txt"
+sha256 = "1230bed5e596ba161a08cddc70764afb46f018e8f483e9934017b3c7b2aaea70"
+items = ["gui", "http", "https", "help"]
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "languages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "detect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unknown"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bitext"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "profile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "analyze"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tree"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lines"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "gui"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "http"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "https"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "xml"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--json"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "languages"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--list"]
+target = "result"
+job = "languages"
+
+[[coverage]]
+id = "detect"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--autoDetect"]
+target = "result"
+job = "detect"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--taggeronly"]
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "unknown"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--list-unknown"]
+target = "result"
+job = "unknown"
+
+[[coverage]]
+id = "bitext"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--bitext"]
+target = "result"
+job = "bitext"
+
+[[coverage]]
+id = "profile"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--profile"]
+target = "result"
+job = "profile"
+
+[[coverage]]
+id = "analyze"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--verbose"]
+target = "result"
+job = "analyze"
+
+[[coverage]]
+id = "apply"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--apply"]
+target = "result"
+job = "apply"
+
+[[coverage]]
+id = "tree"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--recursive"]
+target = "result"
+job = "tree"
+
+[[coverage]]
+id = "lines"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--line-by-line"]
+target = "result"
+job = "lines"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "help"
+source_id = "launcher"
+kind = "operation"
+source = "languagetool"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "gui"
+source_id = "launcher"
+kind = "operation"
+source = "languagetool"
+flags = []
+target = "exclusion"
+job = "gui"
+
+[[coverage]]
+id = "http"
+source_id = "launcher"
+kind = "operation"
+source = "languagetool"
+flags = ["--http"]
+target = "exclusion"
+job = "http"
+
+[[coverage]]
+id = "https"
+source_id = "launcher"
+kind = "operation"
+source = "languagetool"
+flags = ["--config"]
+target = "exclusion"
+job = "https"
+
+[[coverage]]
+id = "remote"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--remoterules"]
+target = "exclusion"
+job = "remote"
+
+[[coverage]]
+id = "xml"
+source_id = "help"
+kind = "operation"
+source = "languagetool"
+flags = ["--xmlfilter"]
+target = "exclusion"
+job = "xml"
+
+[[coverage]]
+id = "language"
+source_id = "help"
+kind = "flag"
+source = "languagetool"
+flags = ["--language"]
+target = "parameter"
+job = "check"
+name = "language"
+assertion = "language"
+
+[[coverage]]
+id = "mother"
+source_id = "help"
+kind = "flag"
+source = "languagetool"
+flags = ["--mothertongue"]
+target = "parameter"
+job = "bitext"
+name = "mother"
+assertion = "mother"

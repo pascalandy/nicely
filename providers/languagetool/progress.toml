@@ -1,0 +1,188 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "f69541c8b11060fd7f1715270a60bd56ce3aac7b7ac24aeeceb65a4935101ab7"
+
+[[jobs]]
+id = "check"
+source = "languagetool"
+flags = ["--json"]
+class = "command"
+wave = 1
+command = "languagetool check"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "languages"
+source = "languagetool"
+flags = ["--list"]
+class = "command"
+wave = 1
+command = "languagetool languages"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "detect"
+source = "languagetool"
+flags = ["--autoDetect"]
+class = "command"
+wave = 1
+command = "languagetool detect"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "tags"
+source = "languagetool"
+flags = ["--taggeronly"]
+class = "command"
+wave = 1
+command = "languagetool tags"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "unknown"
+source = "languagetool"
+flags = ["--list-unknown"]
+class = "command"
+wave = 1
+command = "languagetool unknown"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "bitext"
+source = "languagetool"
+flags = ["--bitext"]
+class = "command"
+wave = 1
+command = "languagetool bitext"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "profile"
+source = "languagetool"
+flags = ["--profile"]
+class = "command"
+wave = 1
+command = "languagetool profile"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "analyze"
+source = "languagetool"
+flags = ["--verbose"]
+class = "command"
+wave = 1
+command = "languagetool analyze"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "apply"
+source = "languagetool"
+flags = ["--apply"]
+class = "command"
+wave = 1
+command = "languagetool apply"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "tree"
+source = "languagetool"
+flags = ["--recursive"]
+class = "command"
+wave = 1
+command = "languagetool tree"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "lines"
+source = "languagetool"
+flags = ["--line-by-line"]
+class = "command"
+wave = 1
+command = "languagetool lines"
+status = "tested"
+tool_version = "6.8"
+evidence = "providers/languagetool/live.json"
+owner = "astra"
+
+[[jobs]]
+id = "version"
+source = "languagetool"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "languagetool"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "gui"
+source = "languagetool"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "http"
+source = "languagetool"
+flags = ["--http"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "https"
+source = "languagetool"
+flags = ["--config"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+source = "languagetool"
+flags = ["--remoterules"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "xml"
+source = "languagetool"
+flags = ["--xmlfilter"]
+status = "out-of-scope"
+reason = "deprecated"

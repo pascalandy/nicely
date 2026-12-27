@@ -1,0 +1,27 @@
+[[facts]]
+kind = "sourced"
+statement = "Arch Linux languagetool 6.8-1 runs the Java CLI when given a file, --list or --version. With no arguments it opens the interactive GUI. --http and --config select HTTP and HTTPS servers. Neither is invoked."
+source = "sources/launcher.txt"
+revision = "6.8-1"
+read = "Argument dispatch and Java entry points"
+
+[[facts]]
+kind = "sourced"
+statement = "LanguageTool reports 6.8. No account or payment is needed for local checks."
+source = "sources/version.txt"
+revision = "6.8"
+read = "languagetool --version"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: UTF-8 text, built-in rules and local language detection. Encoding, paragraph splitting, rule and category filters, external rule files, local model paths, fastText, temporary rules, overlap and level tune these results. JSON changes the encoding of findings. The XML filter is deprecated. Remote rules require external services."
+source = "sources/help.txt"
+revision = "6.8"
+read = "Java CLI Main -h, available options"
+
+[[facts]]
+kind = "sourced"
+statement = "An unsupported language exits 1 and prints is not a language code known to LanguageTool. Other unknown failures map to RUNTIME."
+source = "sources/error.txt"
+revision = "6.8"
+read = "Start of stderr for -l zz sample.txt"

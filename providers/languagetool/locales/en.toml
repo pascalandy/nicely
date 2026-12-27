@@ -1,0 +1,120 @@
+["languagetool.summary"]
+description = "LanguageTool summary"
+other = "Check grammar and analyze local text with LanguageTool"
+
+["languagetool.input"]
+description = "LanguageTool input"
+other = "UTF-8 text file"
+
+["languagetool.folder"]
+description = "LanguageTool folder"
+other = "Folder of UTF-8 text files"
+
+["languagetool.language"]
+description = "LanguageTool language"
+other = "Language code from languages, such as en-US"
+
+["languagetool.mother"]
+description = "LanguageTool mother"
+other = "Source language of the first column"
+
+["languagetool.detected"]
+description = "Name of the language identified by LanguageTool"
+other = "Detected language: {{.Language}}"
+
+["languagetool.missing"]
+description = "Input does not exist"
+other = "Cannot find {{.Input}}."
+
+["languagetool.unreadable"]
+description = "Input cannot be opened as the requested file or folder"
+other = "Cannot read {{.Input}} as the requested file or folder."
+
+["languagetool.encoding"]
+description = "Invalid text encoding or binary data"
+other = "{{.Input}} must contain UTF-8 text without NUL bytes."
+
+["languagetool.pair"]
+description = "Malformed bilingual row"
+other = "{{.Input}} needs two nonempty columns separated by one tab on each row."
+
+["languagetool.badCode"]
+description = "Unsupported source or target language"
+other = "Unsupported language code {{.Input}}."
+
+["languagetool.codeHint"]
+description = "Where to find supported codes"
+other = "Choose a code from ncly languagetool languages."
+
+["languagetool.hint"]
+description = "How to repair a text input"
+other = "Check the path, permissions and file contents."
+
+["languagetool.batch"]
+description = "A batch could not finish within its time or output budget"
+other = "The check of {{.Input}} exceeded its time or output limit."
+
+["languagetool.split"]
+description = "How to reduce a batch"
+other = "Split the input into smaller groups."
+
+["languagetool.command.check"]
+description = "LanguageTool command check"
+other = "Report grammar and spelling matches with offsets and suggestions"
+
+["languagetool.command.languages"]
+description = "LanguageTool command languages"
+other = "List installed language codes and names"
+
+["languagetool.command.detect"]
+description = "LanguageTool command detect"
+other = "Check text with automatic language detection"
+
+["languagetool.command.tags"]
+description = "LanguageTool command tags"
+other = "Show sentences and part-of-speech tags"
+
+["languagetool.command.unknown"]
+description = "LanguageTool command unknown"
+other = "Report words the tagger does not recognize"
+
+["languagetool.command.bitext"]
+description = "LanguageTool command bitext"
+other = "Check tab-separated source and translation pairs"
+
+["languagetool.command.profile"]
+description = "LanguageTool command profile"
+other = "Measure analysis and rule execution times"
+
+["languagetool.command.analyze"]
+description = "LanguageTool command analyze"
+other = "Show grammar findings with the tagger and disambiguation trace"
+
+["languagetool.command.apply"]
+description = "LanguageTool command apply"
+other = "Preview automatic corrections without changing the file"
+
+["languagetool.command.tree"]
+description = "LanguageTool command tree"
+other = "Check text files recursively in a folder"
+
+["languagetool.command.lines"]
+description = "LanguageTool command lines"
+other = "Check lines independently without cross-paragraph rules"
+
+["languagetool.match"]
+description = "One grammar finding with its UTF-16 offset and rule identifier"
+other = "Offset {{.Offset}} ({{.Rule}}) {{.Message}}"
+
+["languagetool.total"]
+description = "Number of grammar and spelling findings"
+one = "Match found: {{.Count}}"
+other = "Matches found: {{.Count}}"
+
+["languagetool.temp"]
+description = "Could not stage a line for checking"
+other = "Cannot manage a private temporary file for {{.Input}}."
+
+["languagetool.tempHint"]
+description = "How to restore temporary storage"
+other = "Check the temporary folder permissions and available space."
