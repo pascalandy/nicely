@@ -38,7 +38,7 @@ read = "the part about the database of another program"
 
 [[facts]]
 kind = "sourced"
-statement = "Requests: an add with --offline, and an update with a title, a note, or a tag, make no request. An add without --offline, an update without a field, an empty --tag, and --url without --title open the page. So do --url-redirect, --tag-redirect, --tag-error, --del-error, and --export-on with a status. --cached asks archive.org."
+statement = "Requests: an add with --offline, and an update with a title, a note, or a tag, make no request. An add without --offline, an update without a field, an empty --tag, and --url without --title open the page. Changing an address with --url and a nonempty --title makes no observed request. Without --title, a failed lookup can erase the saved title. So do --url-redirect, --tag-redirect, --tag-error, --del-error, and --export-on with a status. --cached asks archive.org."
 source = "sources/buku-request-runs.txt"
 revision = "5.1"
 read = "every line"

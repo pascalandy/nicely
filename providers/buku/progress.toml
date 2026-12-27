@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "deed6464dfb8c211b23d6ee4707c40dfed5526e52c6dc78d5442d57b9d5f4d36"
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "37278e86804cdb9bdac8d5d5fd5e893bd9f44df8a9ad3ca1f7290382407d3d76"
 
 [[jobs]]
 id = "add-bookmark"
@@ -252,6 +252,18 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 
 [[jobs]]
 id = "update-url"
+source = "buku"
+flags = ["-u", "--url", "--title"]
+class = "command"
+command = "buku update"
+wave = 2
+status = "tested"
+owner = "buku-local-url"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2103"
+
+[[jobs]]
+id = "update-url-without-title"
 source = "buku"
 flags = ["-u", "--url"]
 status = "out-of-scope"

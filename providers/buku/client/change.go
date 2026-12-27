@@ -154,9 +154,13 @@ func (r *Change) compare(before, after []Bookmark) {
 
 func stored(tags []string) string { return "," + strings.Join(tags, ",") }
 
+func validURL(url string) bool {
+	return plain(url) && !strings.ContainsFunc(url, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) })
+}
+
 // Add saves one address without opening it. A second add of the same address is refused, so a repeat adds nothing.
 func (c Client) Add(ctx context.Context, call provider.Call, w Write, b Bookmark) (Change, error) {
-	if !plain(b.URL) || strings.ContainsFunc(b.URL, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }) {
+	if !validURL(b.URL) {
 		return Change{}, &InvalidError{Hint: "url", Detail: b.URL}
 	}
 	if !fits(b.Title) || !fits(b.Note) {
@@ -181,7 +185,7 @@ func (c Client) Add(ctx context.Context, call provider.Call, w Write, b Bookmark
 
 // Edit holds the fields to change. A nil text stays as it is.
 type Edit struct {
-	Title, Note            *string
+	URL, Title, Note       *string
 	Tags, AddTags, Without []string
 }
 
@@ -192,6 +196,16 @@ func (c Client) Update(ctx context.Context, call provider.Call, w Write, words [
 		return Change{}, err
 	}
 	fieldArgs := []string{}
+	if e.URL != nil {
+		if !validURL(*e.URL) {
+			return Change{}, &InvalidError{Hint: "url", Detail: *e.URL}
+		}
+		// Without a title buku fetches the new page and can erase the saved title.
+		if len(words) != 1 || e.Title == nil || !plain(*e.Title) {
+			return Change{}, &InvalidError{Hint: "url_title", Detail: *e.URL}
+		}
+		fieldArgs = append(fieldArgs, "--url="+*e.URL)
+	}
 	for _, text := range []struct {
 		flag  string
 		value *string
@@ -228,6 +242,11 @@ func (c Client) Update(ctx context.Context, call provider.Call, w Write, words [
 		if _, err := pick(before, indexes); err != nil {
 			return step{}, err
 		}
+		if e.URL != nil {
+			if other, exists := byURL(before)[*e.URL]; exists && other.Index != indexes[0] {
+				return step{}, &CodeError{Code: CodeURLExists, Detail: *e.URL}
+			}
+		}
 		want := slices.Clone(before)
 		for i, b := range want {
 			if slices.Contains(indexes, b.Index) {
@@ -239,6 +258,9 @@ func (c Client) Update(ctx context.Context, call provider.Call, w Write, words [
 }
 
 func (e Edit) on(b Bookmark) Bookmark {
+	if e.URL != nil {
+		b.URL = *e.URL
+	}
 	if e.Title != nil {
 		b.Title = *e.Title
 	}

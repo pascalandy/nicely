@@ -44,6 +44,9 @@ func handleAdd(ctx context.Context, call provider.Call) contract.Outcome {
 
 func handleUpdate(ctx context.Context, call provider.Call) contract.Outcome {
 	edit := client.Edit{Tags: call.Lists["tag"], AddTags: call.Lists["add-tag"], Without: call.Lists["remove-tag"]}
+	if text, given := call.Flags["url"]; given {
+		edit.URL = &text
+	}
 	if text, given := call.Flags["title"]; given {
 		edit.Title = &text
 	}

@@ -36,7 +36,7 @@ commands = ["buku list", "buku update", "buku remove"]
 [[errors]]
 code = "BUKU_URL_EXISTS"
 exit = 2
-commands = ["buku add"]
+commands = ["buku add", "buku update"]
 
 [[errors]]
 code = "BUKU_TAG_NOT_FOUND"
@@ -207,6 +207,7 @@ args = [
   { name = "index", required = true, variadic = true, summary = "buku.arg.index_change" },
 ]
 flags = [
+  { name = "url", value = "address", summary = "buku.flag.new_url" },
   { name = "title", value = "text", summary = "buku.flag.new_title" },
   { name = "note", value = "text", summary = "buku.flag.new_note" },
   { name = "tag", value = "name", variadic = true, summary = "buku.flag.tags" },

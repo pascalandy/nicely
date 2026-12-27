@@ -35,6 +35,14 @@ func TestWrites(t *testing.T) {
 			"--offline --add=https://example.com/b --title=B --comment= --tag=,a b,zoo",
 			fields{"count": 1, "total": 2},
 		},
+		"update URL": {
+			"update",
+			[]string{"1"},
+			flags{"url": "https://example.com/b", "title": "B"},
+			flags{"AFTER": "[" + strings.NewReplacer("/a", "/b", `"A"`, `"B"`).Replace(one) + "]"},
+			"-u 1 --url=https://example.com/b --title=B",
+			fields{"count": 1, "total": 1},
+		},
 		"update": {
 			"update",
 			[]string{"1"},

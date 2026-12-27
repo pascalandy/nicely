@@ -2094,6 +2094,165 @@
      }
     }
    ]
+  },
+  {
+   "ID": "update-url",
+   "Assertions": [
+    {
+     "Job": "update-url",
+     "ID": "update-url",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.net/new",
+      "--title",
+      "New pasta",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 1,
+       "total": 4
+      },
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Prefix": "53514c69746520666f726d6174203300"
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-url",
+     "ID": "update-url-dry-run",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.net/new",
+      "--title",
+      "New pasta",
+      "--dry-run",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Fields": {
+       "count": 1,
+       "total": 4,
+       "dry_run": true
+      },
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-url",
+     "ID": "update-url-no-title",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.net/new",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-url",
+     "ID": "update-url-empty-title",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.net/new",
+      "--title",
+      "",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-url",
+     "ID": "update-url-blank-title",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.net/new",
+      "--title",
+      "  ",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "USAGE_INVALID",
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    },
+    {
+     "Job": "update-url",
+     "ID": "update-url-duplicate",
+     "Args": [
+      "update",
+      "1",
+      "--url",
+      "https://example.org/docs",
+      "--title",
+      "Team docs",
+      "--database",
+      "b.db",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "BUKU_URL_EXISTS",
+      "Files": {
+       "b.db": {
+        "Exists": true,
+        "Same": true
+       }
+      }
+     }
+    }
+   ]
   }
  ]
 }

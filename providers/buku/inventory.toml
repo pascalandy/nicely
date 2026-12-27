@@ -42,6 +42,7 @@ items = [
   "refresh-bookmarks",
   "clear-tags",
   "update-url",
+  "update-url-without-title",
   "follow-redirect",
   "tag-redirects",
   "tag-errors",
@@ -263,6 +264,11 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 
 [[jobs]]
 id = "update-url"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update-url-without-title"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
@@ -582,9 +588,18 @@ id = "update-url"
 source_id = "buku-help"
 kind = "operation"
 source = "buku"
+flags = ["-u", "--url", "--title"]
+target = "result"
+job = "update-url"
+
+[[coverage]]
+id = "update-url-without-title"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
 flags = ["-u", "--url"]
 target = "exclusion"
-job = "update-url"
+job = "update-url-without-title"
 
 [[coverage]]
 id = "follow-redirect"

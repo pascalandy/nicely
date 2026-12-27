@@ -22,7 +22,7 @@ other = "Save an address as a bookmark, without opening it"
 
 ["buku.command.update"]
 description = "Summary of buku update"
-other = "Change the title, the note, or the tags of bookmarks"
+other = "Change a bookmark address, title, note, or tags"
 
 ["buku.command.remove"]
 description = "Summary of buku remove"
@@ -115,6 +115,14 @@ other = "Note of the bookmark"
 ["buku.flag.tag"]
 description = "Summary of --tag of add"
 other = "Tag of the bookmark. Repeat it for more tags"
+
+["buku.flag.new_url"]
+description = "Summary of --url on update"
+other = "New address for one bookmark. Requires a nonempty --title"
+
+["buku.hint.url_title"]
+description = "Hint for an address change without one index and a title"
+other = "Give one bookmark index and a nonempty --title with --url."
 
 ["buku.flag.new_title"]
 description = "Summary of --title of update"
