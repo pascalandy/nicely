@@ -15,6 +15,7 @@ This page is part of [First-party providers](../providers.md).
 | `exiftool` | external | `exiftool`, `perl` | none | none | Read, change, copy, and remove the metadata of photos, videos, and documents with ExifTool | Distilled; verified with `just distill verify` |
 | `gifsicle` | external | `gifsicle` | none | none | Edit GIF images and animations, make them smaller, and take out or join their frames | Distilled; verified with `just distill verify` |
 | `gifski` | external | `gifski`, `ffprobe` | none | none | Make animated GIF files of high quality from PNG images or a local video | Distilled; verified with `just distill verify` |
+| `gphoto2` | external | `gphoto2` | none | none | Discover cameras and ports, transfer and delete files and manage folders with Directory Browse | Distilled; verified with `just distill verify` |
 | `graphicsmagick` | external | `gm` | none | none | Convert, change, compare, and combine images with GraphicsMagick | Distilled; verified with `just distill verify` |
 | `imagemagick` | external | `magick` | none | none | Convert, change, compare, and combine images with ImageMagick | Distilled; verified with `just distill verify` |
 | `jpegoptim` | external | `jpegoptim` | none | none | Make local JPEG files smaller, remove their metadata, and change their layout | Distilled; verified with `just distill verify` |

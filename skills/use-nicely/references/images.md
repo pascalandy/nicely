@@ -9,6 +9,7 @@
 | `exiftool` | Read, change, or remove the location, date, and other metadata of photos and videos. Geotag photos. |
 | `gifsicle` | Make a GIF smaller. Resize, crop, or rotate a GIF. Change its speed, loop, or colors. Join GIFs or extract, add, or remove frames. |
 | `gifski` | Make a high-quality animated GIF from a video, screen recording, or PNG frames. |
+| `gphoto2` | List cameras and ports. List, download, upload or delete files and create or remove folders in a Directory Browse camera. |
 | `graphicsmagick` | Convert, resize, crop, compare, or combine images. Make contact sheets, GIFs, or batch scripts. |
 | `imagemagick` | Make an image smaller or convert it to AVIF, HEIC, or WebP. Straighten a scan or find an image in a screenshot. Edit transparency, channels, or gradients. |
 | `jpegoptim` | Compress a JPEG photo or remove its GPS data. |
