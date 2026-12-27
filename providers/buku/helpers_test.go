@@ -20,14 +20,14 @@ const fake = `#!/bin/sh
 [ "$1" = --version ] && { echo 5.1; exit; }
 [ "$1$2$3$4" = --nostdin--np--nc--tacit ] && [ "$LC_ALL" = C ] || exit 9
 db="${5#--db=}"; shift 5; for last; do :; done
-[ -z "$LOG" ] || echo "$*" >> "$LOG"
+[ -z "$LOG" ] || printf '%s\n' "$*" >> "$LOG"
 save() { printf 'CREATE TABLE bookmarks\n%s\n' "$1" > "$db"; }
 EXTRA
 case "$1" in
--p) { read -r _; read -r all; } < "$db"; [ "$all" = '[]' ] && { echo '[ERROR] 0 records' >&2; exit; }; echo "$all";;
+-p) { read -r _; read -r all; } < "$db"; [ "$all" = '[]' ] && { echo '[ERROR] 0 records' >&2; exit; }; printf '%s\n' "$all";;
 --import=*) case "$db" in */contents.db) save "$CONTENTS";; *) save "$AFTER";; esac;;
 --export=*) printf '%b' "$EXPORT" > "${1#--export=}"; echo '1 exported';;
---sany*|--sall*|--sreg*|--stag*) echo "$MATCHES";;
+--sany*|--sall*|--sreg*|--stag*) printf '%s\n' "$MATCHES";;
 *) save "$AFTER";;
 esac
 `
