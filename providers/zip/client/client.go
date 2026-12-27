@@ -12,6 +12,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -34,6 +35,7 @@ type Job struct {
 	Manifest                  []byte
 	members                   map[string]*zip.File
 	addsUTF8                  bool
+	appleZipInfo              bool
 }
 
 func (j Job) program(name string, args ...string) wrap.Program {
@@ -43,6 +45,14 @@ func (j Job) program(name string, args ...string) wrap.Program {
 // UnZip 6 escapes flagged names under LC_ALL=C. Read the literal UTF-8
 // bytes already checked by names. ZipInfo mode requires -Z first.
 func (j Job) unzip(flag string, args ...string) wrap.Program {
+	// Apple's ZipInfo rejects -UU and replaces nonprintable bytes with '?'.
+	// Darwin's single-byte PT154 locale treats every UTF-8 high byte as
+	// printable. Read still requires an exact match, even if the locale is absent.
+	if j.appleZipInfo && flag == "-Z1" {
+		p := j.program("unzip", append([]string{flag}, args...)...)
+		p.Env["LC_ALL"] = "kk_KZ.PT154"
+		return p
+	}
 	options := []string{flag}
 	if j.hasUTF8Names() {
 		options = append(options, "-UU")
@@ -76,9 +86,11 @@ func (j *Job) Prepare(ctx context.Context, c provider.Call) (*contract.Outcome, 
 		bins = []string{"zip"}
 	}
 	for _, b := range bins {
-		if _, bad := wrap.Check(ctx, c, j.program(b)); bad != nil {
+		found, bad := wrap.Check(ctx, c, j.program(b))
+		if bad != nil {
 			return bad, nil
 		}
+		j.appleZipInfo = j.Op == "list" && runtime.GOOS == "darwin" && found.Path == "/usr/bin/unzip"
 	}
 	if j.Archive != "" {
 		if platform.CheckRegularInput(j.Archive) != nil || strings.ContainsAny(j.Archive, "*?[]\\") {
