@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity backup"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:42"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity full"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:131"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity incremental"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:186"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity status"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:600"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity list"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:614"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity restore"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:253"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity verify"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:692"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity cleanup"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:299"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity prune"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:369"
 owner = "codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity trim"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:442"
 owner = "codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "duplicity expire"
-status = "implemented"
+status = "tested"
+tool_version = "3.2.2"
+evidence = "providers/duplicity/live.json:527"
 owner = "codex"
 
 [[jobs]]
