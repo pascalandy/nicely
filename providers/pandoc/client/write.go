@@ -127,28 +127,32 @@ func (j *Job) Prepare(ctx context.Context, c provider.Call) *contract.Outcome {
 	return nil
 }
 
-func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, error) {
+func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, *contract.Outcome, error) {
 	out := platform.FileOutput{Path: j.path, Replace: j.Exists}
-	content := j.content
+	var problem *contract.Outcome
 	produce := func(path string) error {
 		current, err := os.Lstat(j.path)
 		if j.Exists && (err != nil || !os.SameFile(j.old, current) || j.old.Size() != current.Size() || j.old.ModTime() != current.ModTime() || j.old.Mode() != current.Mode()) || !j.Exists && !errors.Is(err, fs.ErrNotExist) {
 			return platform.ErrOutputChanged
 		}
-		if len(content) == 0 || ctx.Err() != nil {
+		// Let FileOutput observe the destination throughout rendering and verification.
+		if problem = j.Prepare(ctx, c); problem != nil {
 			return fs.ErrInvalid
 		}
-		return os.WriteFile(path, content, 0o600)
+		if len(j.content) == 0 || ctx.Err() != nil {
+			return fs.ErrInvalid
+		}
+		return os.WriteFile(path, j.content, 0o600)
 	}
 	verify := func(r io.Reader) error {
 		b, err := io.ReadAll(io.LimitReader(r, limit+1))
-		if err != nil || !bytes.Equal(b, content) || len(b) > limit {
+		if err != nil || !bytes.Equal(b, j.content) || len(b) > limit {
 			return fs.ErrInvalid
 		}
 		return ctx.Err()
 	}
 	size, err := out.Publish(produce, verify)
-	return map[string]any{"output": j.path, "bytes": size, "entries": j.entries, "crc32": int64(crc32.ChecksumIEEE(content))}, err
+	return map[string]any{"output": j.path, "bytes": size, "entries": j.entries, "crc32": int64(crc32.ChecksumIEEE(j.content))}, problem, err
 }
 
 // PrivateOutputs runs once at provider startup, before starting workers.

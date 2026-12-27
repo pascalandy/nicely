@@ -1,7 +1,9 @@
 package pandoc
 
 import (
+	"bytes"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -101,5 +103,53 @@ echo invalid`)
 				}
 			}
 		}
+	}
+}
+
+func TestSameSizeEditDuringRender(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, name := range []string{"input", "out", "stamp"} {
+		if err := os.WriteFile(name, []byte("before"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	info, err := os.Stat("out")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chtimes("stamp", info.ModTime(), info.ModTime()); err != nil {
+		t.Fatal(err)
+	}
+	c, r := setup(t, "printf edited > out; /usr/bin/touch -r stamp out || exit 1; echo result")
+	c.Path = "pandoc export"
+	c.Args = []string{"input"}
+	c.Flags = map[string]string{"output": "out", "force": "true"}
+	v := r.Decide(write(t.Context(), c))
+	b, err := os.ReadFile("out")
+	if err != nil || string(b) != "edited" || v.Lead != "PANDOC_OUTPUT_CONFLICT" || v.Exit != 1 {
+		t.Fatal(v, string(b), err)
+	}
+}
+
+func TestInteractivePreviewNeverPrompts(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, name := range []string{"input", "out"} {
+		if err := os.WriteFile(name, []byte("prior"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	c, r := setup(t, "echo result")
+	var buf bytes.Buffer
+	answer := strings.NewReader("y\n")
+	c.Path = "pandoc export"
+	c.Mode = contract.Interactive
+	c.JSON = false
+	c.Stdin = answer
+	c.Stdout = &buf
+	c.Args = []string{"input"}
+	c.Flags = map[string]string{"output": "out", "dry-run": "true"}
+	v := r.Decide(write(t.Context(), c))
+	if v.Lead != contract.ConfirmationRequired || v.Exit != 2 || buf.Len() != 0 || answer.Len() != 2 {
+		t.Fatal(v, buf.String(), answer.Len())
 	}
 }
