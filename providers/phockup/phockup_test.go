@@ -72,7 +72,7 @@ if [ "$3" = --dry-run ]; then
  echo "time - [INFO] - Would have copied 1 files." >&2
  exit
 fi
-/bin/mkdir -p "$2/2024"
+/bin/mkdir -p "$2/2024" "$2/2023/01/02"
 echo "time - [INFO] - Copied 1 files." >&2
 `
 
@@ -124,6 +124,9 @@ func TestPublication(t *testing.T) {
 			delete(call.Flags, "dry-run")
 			r := handle(t.Context(), call)
 			if tc.code == "" {
+				if _, err := os.Stat("out/2023"); !os.IsNotExist(err) {
+					t.Fatal("published filtered folder")
+				}
 				got, err := os.ReadFile("out/2024/a")
 				if err != nil || string(got) != "alpha" || len(r.Errors) != 0 {
 					t.Fatalf("%+v %v", r, err)

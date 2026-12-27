@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -135,14 +136,23 @@ func parse(log, dst string, files inventory) ([]Copy, bool) {
 
 func verify(stage, dst string, copies []Copy, files inventory) bool {
 	expected := inventory{}
+	folders := map[string]bool{stage: true}
+	var unused []string
 	for _, c := range copies {
-		expected[stage+strings.TrimPrefix(c.Destination, dst)] = files[c.Source]
+		target := stage + strings.TrimPrefix(c.Destination, dst)
+		expected[target] = files[c.Source]
+		for dir := filepath.Dir(target); dir != stage; dir = filepath.Dir(dir) {
+			folders[dir] = true
+		}
 	}
 	err := filepath.WalkDir(stage, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		if d.IsDir() {
+			if !folders[path] {
+				unused = append(unused, path)
+			}
 			return nil
 		}
 		want, ok := expected[path]
@@ -156,5 +166,14 @@ func verify(stage, dst string, copies []Copy, files inventory) bool {
 		delete(expected, path)
 		return nil
 	})
-	return err == nil && len(expected) == 0
+	if err != nil || len(expected) != 0 {
+		return false
+	}
+	// Phockup creates empty date folders even for files outside the requested range.
+	for _, dir := range slices.Backward(unused) {
+		if os.Remove(dir) != nil {
+			return false
+		}
+	}
+	return true
 }
