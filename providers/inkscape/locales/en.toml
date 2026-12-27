@@ -1,0 +1,127 @@
+["inkscape.summary"]
+description = "Inkscape summary message"
+other = "Export and measure SVG drawings and import PDF pages"
+
+["inkscape.input"]
+description = "Inkscape input message"
+other = "Local self-contained SVG file or, for page, a PDF file"
+
+["inkscape.output"]
+description = "Inkscape output message"
+other = "Destination with the desired file extension"
+
+["inkscape.force"]
+description = "Inkscape force message"
+other = "Replace an existing file"
+
+["inkscape.width"]
+description = "Inkscape width message"
+other = "PNG width in pixels"
+
+["inkscape.height"]
+description = "Inkscape height message"
+other = "PNG height in pixels"
+
+["inkscape.dpi"]
+description = "Inkscape dpi message"
+other = "PNG resolution in dots per inch"
+
+["inkscape.id"]
+description = "Inkscape id message"
+other = "ID of the object to export"
+
+["inkscape.number"]
+description = "Inkscape number message"
+other = "Page number starting at one"
+
+["inkscape.render"]
+description = "Inkscape render message"
+other = "Render an SVG drawing as a PNG image"
+
+["inkscape.vector"]
+description = "Inkscape vector message"
+other = "Export an SVG drawing to PDF, PS, EPS, EMF or WMF"
+
+["inkscape.plain"]
+description = "Inkscape plain message"
+other = "Remove editor metadata from an SVG drawing"
+
+["inkscape.outline"]
+description = "Inkscape outline message"
+other = "Turn SVG text into paths"
+
+["inkscape.object"]
+description = "Inkscape object message"
+other = "Render one SVG object alone as a PNG image"
+
+["inkscape.page"]
+description = "Inkscape page message"
+other = "Convert one PDF page to plain SVG"
+
+["inkscape.bounds"]
+description = "Inkscape bounds message"
+other = "List SVG object IDs and bounding boxes in user units"
+
+["inkscape.clean"]
+description = "Inkscape clean message"
+other = "Remove unused SVG definitions and editor metadata"
+
+["inkscape.done"]
+description = "Inkscape done message"
+other = "Wrote {{.Path}}"
+
+["inkscape.plan"]
+description = "Inkscape plan message"
+other = "Would write {{.Path}}"
+
+["inkscape.row"]
+description = "Inkscape row message"
+other = "{{.ID}} at {{.X}}, {{.Y}} with size {{.Width}} × {{.Height}}"
+
+["inkscape.invalid"]
+description = "Inkscape invalid message"
+other = "Invalid drawing or page selection."
+
+["inkscape.fix.broken"]
+description = "Hint for a cut or malformed drawing"
+other = "The file is cut, or has a malformed shape, style or image. Use a complete SVG or a readable PDF."
+
+["inkscape.fix.external"]
+description = "Hint for a drawing that names other files or addresses"
+other = "The drawing names another file or a web address. Embed its images and styles first."
+
+["inkscape.fix.unsupported"]
+description = "Hint for a drawing with content that Inkscape would leave out"
+other = "The drawing has HTML, media, XML entities, CSS escapes or an image format that Inkscape can leave out. Embed images as base64 PNG, JPEG, GIF or SVG."
+
+["inkscape.fix.missing"]
+description = "Hint for a page or object that does not exist"
+other = "Choose an existing page, or a visible object that ncly inkscape bounds lists."
+
+["inkscape.fix.font"]
+description = "Hint for a text whose font is missing"
+other = "A font lacks a glyph, or is embedded, which Inkscape ignores. Install the font and remove @font-face, or turn the text into paths first."
+
+["inkscape.usage"]
+description = "Inkscape usage message"
+other = "Invalid path or export option."
+
+["inkscape.options"]
+description = "Inkscape options message"
+other = "Choose distinct regular files, a supported extension and one positive size or page number."
+
+["inkscape.runtime"]
+description = "Inkscape runtime message"
+other = "Inkscape could not produce a complete result."
+
+["inkscape.inspect"]
+description = "Inkscape inspect message"
+other = "Check the drawing and Inkscape diagnostics."
+
+["inkscape.conflict"]
+description = "Inkscape conflict message"
+other = "The destination changed during export."
+
+["inkscape.retry"]
+description = "Inkscape retry message"
+other = "Inspect the destination before trying again."

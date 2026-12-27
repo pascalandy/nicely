@@ -1,0 +1,29 @@
+Inkscape 1.4.4 (dcaf3e7d9e, 2026-05-05), Arch Linux
+inkscape in.svg --query-all
+page,0,0,40,30
+r1,0,0,40,30
+inkscape cut.svg -o cut.png: parser error, exit 0
+inkscape in.svg -i wrong -j -o bad.png: Object with id="wrong" was not found in the document. Skipping.
+inkscape out.pdf --pages=2 --pdf-poppler -l -o two.svg: No pages selected, getting first page only. Exit 0.
+Healthy calls also print Failed to wrap object of type 'PangoFT2FontMap' and Failed to wrap object of type 'GtkRecentManager'.
+An image linked to out.png changed rendered pixels. A missing file gave a placeholder without diagnostic. A loopback URL gave URI::getContents failed and the same placeholder, with no HTTP request logged.
+--with-gui: No GUI available
+--shell: Inkscape interactive shell mode
+--active-window: No active desktop to run
+--action-list: Print a list of actions and exit
+--debug-info: build and runtime versions
+An isolated PNG reports Exporting only object with id="r1"; all other objects hidden.
+With no font configuration a shape-only export emits Fontconfig error: Cannot load default config file and retains the requested dimensions.
+A path ending in an incomplete L command gives Malformed SVG path, truncated path up to where error was found. A rectangle with width="x" goes missing from --query-all with no warning. Both commands exit 0.
+--query-all of a drawing without objects prints one empty line. A text with line breaks prints one empty line for each.
+polygon points="bad": Invalid number in the 'points' attribute. transform="bogus(1)": could not parse transform attribute. Both exit 0.
+inkscape in.svg --export-id=defs1 --export-id-only: Object with id="defs1" is not a visible item. Skipping. Exit 0.
+A PDF of a text whose font is missing: Invalid glyph found, continuing... Exit 0.
+<a href="http://..."> gives two warnings, that the URI is not an absolute URI using the "file" scheme and Can't get document for referenced URI. The picture is complete, and a local server saw no request.
+A filter whose feImage has no address: SPFeImage::reread_href: failed to load image. The picture is complete.
+<image href="data:image/png;base64,AAAA"> gives a placeholder, no message and exit 0.
+An <image> with an empty or # address, with data that is not base64, or with DATA: in capitals gives a placeholder, no message and exit 0. Without padding, base64 works.
+An <image> with a negative width is left out, and an unknown width is replaced. No message, exit 0.
+A switch with foreignObject and a rect draws the rect: WARNING: unknown type: svg:foreignObject. An old drawing: Ignoring unrecognized CSS property: block-progression.
+@font-face: end_font_face_cb: font face rule limited support. The font is not used. points="0,0 40,0 40": Error parsing a 'points' attribute. An open comment in a style: parsing error.
+130 real drawings were run for their messages. Two others were seen: Failed to open CMS profile URI, and unknown type of an element that is not SVG.

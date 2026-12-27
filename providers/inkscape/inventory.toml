@@ -1,0 +1,355 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "inkscape"
+public_name = "inkscape"
+executable = "inkscape"
+version = "1.4.4"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.4.4"
+location = "sources/help.txt"
+sha256 = "b08d16678c08fe8b4612d316585bf9d1d4207d332272a369f199699adc57add8"
+items = ["render", "vector", "plain", "outline", "object", "page", "bounds", "clean", "with-gui", "shell", "active-window", "action-list", "debug-info", "help", "version", "system-data-directory", "user-data-directory", "list-input-types", "width", "height", "dpi", "ps", "eps", "wmf", "emf"]
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "vector"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "plain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "outline"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "object"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bounds"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "with-gui"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "shell"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "active-window"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "action-list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "system-data-directory"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "user-data-directory"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-input-types"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "render"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=png"]
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "vector"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=pdf"]
+target = "result"
+job = "vector"
+
+[[coverage]]
+id = "plain"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-plain-svg"]
+target = "result"
+job = "plain"
+
+[[coverage]]
+id = "outline"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-text-to-path"]
+target = "result"
+job = "outline"
+
+[[coverage]]
+id = "object"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-id", "--export-id-only"]
+target = "result"
+job = "object"
+
+[[coverage]]
+id = "page"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--pages"]
+target = "result"
+job = "page"
+
+[[coverage]]
+id = "bounds"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--query-all"]
+target = "result"
+job = "bounds"
+
+[[coverage]]
+id = "clean"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--vacuum-defs"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "with-gui"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--with-gui"]
+target = "exclusion"
+job = "with-gui"
+
+[[coverage]]
+id = "shell"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--shell"]
+target = "exclusion"
+job = "shell"
+
+[[coverage]]
+id = "active-window"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--active-window"]
+target = "exclusion"
+job = "active-window"
+
+[[coverage]]
+id = "action-list"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--action-list"]
+target = "exclusion"
+job = "action-list"
+
+[[coverage]]
+id = "debug-info"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--debug-info"]
+target = "exclusion"
+job = "debug-info"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "system-data-directory"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--system-data-directory"]
+target = "exclusion"
+job = "system-data-directory"
+
+[[coverage]]
+id = "user-data-directory"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--user-data-directory"]
+target = "exclusion"
+job = "user-data-directory"
+
+[[coverage]]
+id = "list-input-types"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--list-input-types"]
+target = "exclusion"
+job = "list-input-types"
+
+[[coverage]]
+id = "width"
+source_id = "help"
+kind = "flag"
+source = "inkscape"
+flags = ["--export-width"]
+target = "parameter"
+job = "render"
+name = "width"
+assertion = "width"
+
+[[coverage]]
+id = "height"
+source_id = "help"
+kind = "flag"
+source = "inkscape"
+flags = ["--export-height"]
+target = "parameter"
+job = "render"
+name = "height"
+assertion = "height"
+
+[[coverage]]
+id = "dpi"
+source_id = "help"
+kind = "flag"
+source = "inkscape"
+flags = ["--export-dpi"]
+target = "parameter"
+job = "render"
+name = "dpi"
+assertion = "dpi"
+
+[[coverage]]
+id = "ps"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=ps"]
+target = "variant"
+job = "vector"
+name = "ps"
+assertion = "ps"
+
+[[coverage]]
+id = "eps"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=eps"]
+target = "variant"
+job = "vector"
+name = "eps"
+assertion = "eps"
+
+[[coverage]]
+id = "wmf"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=wmf"]
+target = "variant"
+job = "vector"
+name = "wmf"
+assertion = "wmf"
+
+[[coverage]]
+id = "emf"
+source_id = "help"
+kind = "operation"
+source = "inkscape"
+flags = ["--export-type=emf"]
+target = "variant"
+job = "vector"
+name = "emf"
+assertion = "emf"

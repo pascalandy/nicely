@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "Inkscape is a local flag-driven drawing editor. Scope covers one file and one result per call. Use query-all for all four geometry fields. Limit exports to the listed native formats, one object or PDF page, and PNG sizing. Omit extension actions, batch scripts, in-place modes, multi-file output, import tuning, background, area, filter, font and compression settings."
+source = "sources/help.txt"
+revision = "1.4.4"
+read = "inkscape --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Exit zero can hide XML recovery, missing images or page substitution. Validate complete private inputs and outputs, refuse external references and unexpected diagnostics, and parse bounds as finite numbers. GUI and shell modes are interactive. Program and action discovery are upkeep."
+source = "sources/probes.txt"
+revision = "1.4.4"
+read = "Local fixture experiments and CLI diagnostics"
+
+[[experiments]]
+command = "inkscape in.svg --query-all"
+result = "Exit 0 with a row for the drawing and one for the rectangle."

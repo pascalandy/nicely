@@ -1,0 +1,308 @@
+format_version = 1
+contract_version = 1
+domain = "inkscape"
+
+[programs.inkscape]
+version = "1.4.4"
+install = { brew = ["brew", "install", "--cask", "inkscape"], pacman = ["sudo", "pacman", "-S", "inkscape"] }
+
+[[errors]]
+code = "INKSCAPE_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "INKSCAPE_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "inkscape"
+summary = "inkscape.summary"
+
+[[commands]]
+path = "inkscape render"
+summary = "inkscape.render"
+examples = ["ncly inkscape render in.svg new.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "width", value = "width", summary = "inkscape.width" },
+  { name = "height", value = "height", summary = "inkscape.height" },
+  { name = "dpi", value = "dpi", summary = "inkscape.dpi" },
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "width", "height"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+width = { type = "integer" }
+height = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "width", "height", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape vector"
+summary = "inkscape.vector"
+examples = ["ncly inkscape vector in.svg new.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape plain"
+summary = "inkscape.plain"
+examples = ["ncly inkscape plain in.svg new.svg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape outline"
+summary = "inkscape.outline"
+examples = ["ncly inkscape outline in.svg new.svg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape object"
+summary = "inkscape.object"
+examples = ["ncly inkscape object in.svg new.png --id r1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "id", value = "id", required = true, summary = "inkscape.id" },
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written", "width", "height"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+width = { type = "integer" }
+height = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "width", "height", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape page"
+summary = "inkscape.page"
+examples = ["ncly inkscape page in.pdf new.svg --number 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "number", value = "number", required = true, summary = "inkscape.number" },
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "inkscape bounds"
+summary = "inkscape.bounds"
+examples = ["ncly inkscape bounds in.svg"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "objects"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+objects = { type = "array", items = { type = "object", required = ["id", "x", "y", "width", "height"], properties = { id = { type = "string" }, x = { type = "number" }, y = { type = "number" }, width = { type = "number" }, height = { type = "number" } } } }
+
+[[commands]]
+path = "inkscape clean"
+summary = "inkscape.clean"
+examples = ["ncly inkscape clean in.svg new.svg --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["inkscape"] }
+args = [{ name = "input", required = true, summary = "inkscape.input" }, { name = "output", required = true, summary = "inkscape.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", shorthand = "f", summary = "inkscape.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "format", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "format", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+format = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
