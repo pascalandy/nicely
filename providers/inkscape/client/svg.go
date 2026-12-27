@@ -5,6 +5,7 @@ import (
 	"encoding/xml"
 	"errors"
 	"io"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -94,11 +95,14 @@ var undrawn = []string{"title", "desc", "metadata", "defs", "style", "script"}
 func sized(root xml.StartElement) bool {
 	sides := 0
 	for _, a := range root.Attr {
+		if a.Name.Space != "" {
+			continue
+		}
 		v := strings.TrimSpace(a.Value)
 		switch a.Name.Local {
 		case "viewBox":
 			box := strings.Fields(strings.ReplaceAll(v, ",", " "))
-			if len(box) == 4 && positive(box[2]) && positive(box[3]) {
+			if len(box) == 4 && finite(box[0]) && finite(box[1]) && positive(box[2]) && positive(box[3]) {
 				return true
 			}
 		case "width", "height":
@@ -110,9 +114,14 @@ func sized(root xml.StartElement) bool {
 	return sides == 2
 }
 
+func finite(v string) bool {
+	n, err := strconv.ParseFloat(v, 64)
+	return err == nil && !math.IsNaN(n) && !math.IsInf(n, 0)
+}
+
 func positive(v string) bool {
 	n, err := strconv.ParseFloat(v, 64)
-	return err == nil && n > 0
+	return err == nil && n > 0 && !math.IsInf(n, 0)
 }
 
 func checkAttributes(t xml.StartElement, depth int) error {

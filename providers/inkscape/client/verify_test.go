@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/binary"
 	"errors"
 	"os"
@@ -75,6 +76,16 @@ func TestResult(t *testing.T) {
 }
 
 func TestRefusedDrawings(t *testing.T) {
+	for _, attrs := range []string{
+		`viewBox="NaN 0 10 10"`, `viewBox="0 -Inf 10 10"`, `viewBox="0 0 Inf 10"`, `viewBox="0 0 10 +Inf"`,
+		`viewBox="bad bad 10 10"`, `x:viewBox="0 0 10 10"`, `x:width="10" height="10"`, `width="10" x:height="10"`,
+	} {
+		data := base64.StdEncoding.EncodeToString([]byte(`<svg xmlns:x="urn:test" ` + attrs + `/>`))
+		var got *Drawing
+		if err := checkSVG([]byte(`<svg><image href="data:image/svg+xml;base64,` + data + `"/></svg>`)); !errors.As(err, &got) || got.Cause != Broken {
+			t.Errorf("embedded %s: %v, want broken drawing", attrs, err)
+		}
+	}
 	for s, cause := range map[string]string{
 		`<rect width="x" height="20"/>`: Broken, `<rect>`: Broken, `<rect height="-2"/>`: Broken,
 		`<image href="a.png"/>`: External, `<use href="http://127.0.0.1/a"/>`: External, `<image absref="/a.png"/>`: External,
