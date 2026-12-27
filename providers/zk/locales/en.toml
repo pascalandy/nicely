@@ -1,0 +1,99 @@
+["zk.summary"]
+description = "zk summary message"
+other = "Create, search, and index local Markdown notebooks"
+
+["zk.notebook"]
+description = "zk notebook message"
+other = "Path to the notebook directory"
+
+["zk.title"]
+description = "zk title message"
+other = "Title of the note"
+
+["zk.match"]
+description = "zk match message"
+other = "Search terms for notes. Commas separate required queries, even inside quotes"
+
+["zk.section"]
+description = "zk section message"
+other = "Choose aliases, filters, or extras"
+
+["zk.invalid"]
+description = "zk invalid message"
+other = "The notebook path or configuration is invalid."
+
+["zk.fix"]
+description = "zk fix message"
+other = "Use a notebook with a readable .zk/config.toml or initialize a new directory."
+
+["zk.occupied"]
+description = "zk occupied message"
+other = "The destination already exists."
+
+["zk.choose"]
+description = "zk choose message"
+other = "Choose a new directory or a title with a different filename."
+
+["zk.usage"]
+description = "zk usage message"
+other = "The title or configuration section is invalid."
+
+["zk.options"]
+description = "zk options message"
+other = "Supply a nonempty title or choose aliases, filters, or extras."
+
+["zk.plan"]
+description = "zk plan message"
+other = "Planned changes for {{.Path}}"
+
+["zk.done"]
+description = "zk done message"
+other = "Notebook result for {{.Path}}"
+
+["zk.init"]
+description = "zk init message"
+other = "Initialize a new notebook directory"
+
+["zk.new"]
+description = "zk new message"
+other = "Create a Markdown note without overwriting a file"
+
+["zk.preview"]
+description = "zk preview message"
+other = "Preview a note and its proposed path"
+
+["zk.list"]
+description = "zk list message"
+other = "Find notes matching a query"
+
+["zk.graph"]
+description = "zk graph message"
+other = "Show notes and the links between them"
+
+["zk.tags"]
+description = "zk tags message"
+other = "Count notes by tag"
+
+["zk.index"]
+description = "zk index message"
+other = "Refresh the search index and report changes"
+
+["zk.config"]
+description = "zk config message"
+other = "List configured aliases, filters, or extras"
+
+["zk.stage"]
+description = "Failure to stage or save a note"
+other = "Could not prepare or save the note."
+
+["zk.space"]
+description = "Recover from a file error"
+other = "Check available space and directory permissions."
+
+["zk.empty"]
+description = "Empty note refusal"
+other = "The note has no readable content."
+
+["zk.template"]
+description = "Choose a template"
+other = "Configure a template that produces nonempty text."

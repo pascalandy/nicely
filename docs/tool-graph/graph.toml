@@ -4553,7 +4553,8 @@ command = "sudo pacman -S jrnl"
 kind = "cli"
 collections = ["notes"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "zk"
 access = "open"
 
 [tool.zk.install.macos]

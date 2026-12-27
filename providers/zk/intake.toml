@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "zk manages local Markdown notebooks without an account. Use an explicit notebook directory and disable prompts. Expose title and match, fixing JSON, pager and path settings. Leave sorting, templates, dates, grouping, advanced search and other tuning to zk. Editor, interactive picker and language server require interactive clients. Help and version maintain the tool."
+source = "sources/help.txt"
+revision = "0.15.7"
+read = "Root and command help, version"
+
+[[facts]]
+kind = "sourced"
+statement = "Index reports human statistics. Parse counts and reject drift. New can reuse an existing path, so stage creation and publish exclusively. Preview may initialize a database, so isolate it. Notebook queries can refresh the index."
+source = "sources/help.txt"
+revision = "0.15.7"
+read = "Index and new help plus disposable trials below"
+
+[[experiments]]
+command = "zk --notebook-dir nb index --no-input"
+result = "Exit 0, Indexed 1 note in 0s then + 0 added, ~ 0 modified, - 0 removed."
+
+[[experiments]]
+command = "zk --notebook-dir nb new --no-input --print-path --title Sample nb"
+result = "Exit 0 twice with the same sample.md path under a slug filename rule."
+
+[[experiments]]
+command = "zk --notebook-dir nb new --no-input --dry-run --title Sample nb"
+result = "Path on stderr, template output on stdout. A fresh notebook gets .zk/notebook.db even on preview."

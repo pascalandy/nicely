@@ -1,0 +1,227 @@
+format_version = 1
+contract_version = 1
+domain = "zk"
+
+[programs.zk]
+version = "0.15.7"
+probe = ["--version"]
+install = { brew = ["brew", "install", "zk"], pacman = ["sudo", "pacman", "-S", "zk"] }
+
+[[errors]]
+code = "ZK_INVALID_NOTEBOOK"
+exit = 2
+
+[[errors]]
+code = "ZK_OCCUPIED"
+commands = ["zk init", "zk new"]
+exit = 2
+
+[[commands]]
+path = "zk"
+summary = "zk.summary"
+
+[[commands]]
+path = "zk init"
+summary = "zk.init"
+examples = ["ncly zk init fresh --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+
+[commands.result.schema]
+type = "object"
+required = ["initialized"]
+
+[commands.result.schema.properties]
+initialized = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk new"
+summary = "zk.new"
+examples = ["ncly zk new nb --title Fixture --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+flags = [{ name = "title", value = "title", required = true, summary = "zk.title" }]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "bytes_written"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+bytes_written = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk preview"
+summary = "zk.preview"
+examples = ["ncly zk preview nb --title Fixture --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zk"] }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+flags = [{ name = "title", value = "title", required = true, summary = "zk.title" }]
+
+[commands.result.schema]
+type = "object"
+required = ["path", "content", "bytes"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+content = { type = "string" }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "zk list"
+summary = "zk.list"
+examples = ["ncly zk list nb --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+flags = [{ name = "match", value = "query", summary = "zk.match" }]
+
+[commands.result.schema]
+type = "object"
+required = ["notes", "count"]
+
+[commands.result.schema.properties]
+notes = { type = "array", items = { type = "object" } }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk graph"
+summary = "zk.graph"
+examples = ["ncly zk graph nb --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+flags = [{ name = "match", value = "query", summary = "zk.match" }]
+
+[commands.result.schema]
+type = "object"
+required = ["notes", "links", "count", "link_count"]
+
+[commands.result.schema.properties]
+notes = { type = "array", items = { type = "object" } }
+links = { type = "array", items = { type = "object" } }
+count = { type = "integer", minimum = 0 }
+link_count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk tags"
+summary = "zk.tags"
+examples = ["ncly zk tags nb --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+
+[commands.result.schema]
+type = "object"
+required = ["tags", "count"]
+
+[commands.result.schema.properties]
+tags = { type = "array", items = { type = "object" } }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk index"
+summary = "zk.index"
+examples = ["ncly zk index nb --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }]
+
+[commands.result.schema]
+type = "object"
+required = ["indexed", "added", "modified", "removed"]
+
+[commands.result.schema.properties]
+indexed = { type = "integer", minimum = 0 }
+added = { type = "integer", minimum = 0 }
+modified = { type = "integer", minimum = 0 }
+removed = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "zk config"
+summary = "zk.config"
+examples = ["ncly zk config nb aliases --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zk"] }
+modes = { dry_run = true }
+args = [{ name = "notebook", required = true, summary = "zk.notebook" }, { name = "section", required = true, summary = "zk.section" }]
+
+[commands.result.schema]
+type = "object"
+required = ["objects", "count"]
+
+[commands.result.schema.properties]
+objects = { type = "object" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "notebook", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+notebook = { type = "string" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "e8dda4e6d1c015deb28f3cbd2c53755887b69d68a173b6d2fa2d2b91f6d66de6"
+
+[[jobs]]
+id = "init"
+source = "zk init"
+flags = []
+class = "command"
+wave = 1
+command = "zk init"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "new"
+source = "zk new"
+flags = []
+class = "command"
+wave = 1
+command = "zk new"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "preview"
+source = "zk new"
+flags = ["--dry-run"]
+class = "command"
+wave = 1
+command = "zk preview"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "list"
+source = "zk list"
+flags = []
+class = "command"
+wave = 1
+command = "zk list"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "graph"
+source = "zk graph"
+flags = []
+class = "command"
+wave = 1
+command = "zk graph"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "tags"
+source = "zk tag list"
+flags = []
+class = "command"
+wave = 1
+command = "zk tags"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "index"
+source = "zk index"
+flags = []
+class = "command"
+wave = 1
+command = "zk index"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "config"
+source = "zk config"
+flags = ["--list"]
+class = "command"
+wave = 1
+command = "zk config"
+status = "tested"
+tool_version = "0.15.7"
+evidence = "providers/zk/live.json"
+owner = "codex"
+
+[[jobs]]
+id = "edit"
+source = "zk edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+source = "zk list"
+flags = ["--interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "lsp"
+source = "zk lsp"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "zk"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "zk"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

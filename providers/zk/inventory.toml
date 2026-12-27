@@ -1,0 +1,247 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "zk"
+public_name = "zk"
+executable = "zk"
+version = "0.15.7"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.15.7"
+location = "sources/help.txt"
+sha256 = "11618e8c68266ccd7fc638498a9bf13fb2406d0391bf472a9746a9f59bd6c82e"
+items = ["init", "new", "preview", "list", "graph", "tags", "index", "config", "edit", "interactive", "lsp", "help", "version", "list-match", "graph-match", "new-title", "preview-title"]
+
+[[jobs]]
+id = "init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "graph"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "index"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "lsp"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "init"
+source_id = "help"
+kind = "operation"
+source = "zk init"
+flags = []
+target = "result"
+job = "init"
+
+[[coverage]]
+id = "new"
+source_id = "help"
+kind = "operation"
+source = "zk new"
+flags = []
+target = "result"
+job = "new"
+
+[[coverage]]
+id = "preview"
+source_id = "help"
+kind = "operation"
+source = "zk new"
+flags = ["--dry-run"]
+target = "result"
+job = "preview"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "zk list"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "graph"
+source_id = "help"
+kind = "operation"
+source = "zk graph"
+flags = []
+target = "result"
+job = "graph"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "zk tag list"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "index"
+source_id = "help"
+kind = "operation"
+source = "zk index"
+flags = []
+target = "result"
+job = "index"
+
+[[coverage]]
+id = "config"
+source_id = "help"
+kind = "operation"
+source = "zk config"
+flags = ["--list"]
+target = "result"
+job = "config"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "zk edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[coverage]]
+id = "interactive"
+source_id = "help"
+kind = "operation"
+source = "zk list"
+flags = ["--interactive"]
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "lsp"
+source_id = "help"
+kind = "operation"
+source = "zk lsp"
+flags = []
+target = "exclusion"
+job = "lsp"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "zk"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "zk"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "list-match"
+source_id = "help"
+kind = "flag"
+source = "zk list"
+flags = ["--match"]
+target = "parameter"
+job = "list"
+name = "match"
+assertion = "list-match"
+
+[[coverage]]
+id = "graph-match"
+source_id = "help"
+kind = "flag"
+source = "zk graph"
+flags = ["--match"]
+target = "parameter"
+job = "graph"
+name = "match"
+assertion = "graph-match"
+
+[[coverage]]
+id = "new-title"
+source_id = "help"
+kind = "flag"
+source = "zk new"
+flags = ["--title"]
+target = "parameter"
+job = "new"
+name = "title"
+assertion = "new-title"
+
+[[coverage]]
+id = "preview-title"
+source_id = "help"
+kind = "flag"
+source = "zk new"
+flags = ["--dry-run", "--title"]
+target = "parameter"
+job = "preview"
+name = "title"
+assertion = "preview-title"

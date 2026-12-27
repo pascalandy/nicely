@@ -1,0 +1,605 @@
+{
+  "Fixtures": {
+    "nb/.zk/config.toml": "W25vdGVdCmZpbGVuYW1lID0gInt7c2x1ZyB0aXRsZX19Igp0ZW1wbGF0ZSA9ICJkZWZhdWx0Lm1kIgpbYWxpYXNdCnJlY2VudCA9ICJ6ayBsaXN0Igo=",
+    "nb/.zk/templates/default.md": "IyB7e3RpdGxlfX0K",
+    "nb/a.md": "IyBBbHBoYQoKI3RvcGljCg==",
+    "nb/b.md": "IyBCZXRhCgpbW2FdXQo="
+  },
+  "Cases": [
+    {
+      "ID": "notebook",
+      "Assertions": [
+        {
+          "Job": "init",
+          "ID": "init",
+          "Args": [
+            "init",
+            "fresh",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "initialized": true
+            },
+            "Files": {
+              "fresh/.zk/config.toml": {
+                "Exists": true,
+                "Prefix": "2320"
+              },
+              "fresh/.zk/templates/default.md": {
+                "Exists": true,
+                "Prefix": "2320"
+              },
+              "fresh/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "init",
+          "ID": "init-dry",
+          "Args": [
+            "init",
+            "fresh",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "fresh/.zk/config.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "init",
+          "ID": "init-refusal",
+          "Args": [
+            "init",
+            "nb",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_OCCUPIED"
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new",
+          "Args": [
+            "new",
+            "nb",
+            "--title",
+            "Fixture",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 10
+            },
+            "Files": {
+              "nb/fixture.md": {
+                "Exists": true,
+                "Prefix": "232046697874757265"
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-title",
+          "Args": [
+            "new",
+            "nb",
+            "--title",
+            "Sun",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 6
+            },
+            "Files": {
+              "nb/sun.md": {
+                "Exists": true,
+                "Prefix": "232053756e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-dry",
+          "Args": [
+            "new",
+            "nb",
+            "--title",
+            "Fixture",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/fixture.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-refusal",
+          "Args": [
+            "new",
+            "missing",
+            "--title",
+            "Fixture",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "preview",
+          "Args": [
+            "preview",
+            "nb",
+            "--title",
+            "Fixture",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 10
+            },
+            "Files": {}
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "preview-title",
+          "Args": [
+            "preview",
+            "nb",
+            "--title",
+            "Sun",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 6
+            },
+            "Files": {}
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "preview-refusal",
+          "Args": [
+            "preview",
+            "missing",
+            "--title",
+            "Fixture",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "nb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-match",
+          "Args": [
+            "list",
+            "nb",
+            "--match",
+            "Alpha",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-dry",
+          "Args": [
+            "list",
+            "nb",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-refusal",
+          "Args": [
+            "list",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "graph",
+          "ID": "graph",
+          "Args": [
+            "graph",
+            "nb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "link_count": 1
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "graph",
+          "ID": "graph-match",
+          "Args": [
+            "graph",
+            "nb",
+            "--match",
+            "Alpha",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "graph",
+          "ID": "graph-dry",
+          "Args": [
+            "graph",
+            "nb",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "graph",
+          "ID": "graph-refusal",
+          "Args": [
+            "graph",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags",
+          "Args": [
+            "tags",
+            "nb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags-dry",
+          "Args": [
+            "tags",
+            "nb",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags-refusal",
+          "Args": [
+            "tags",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "index",
+          "ID": "index",
+          "Args": [
+            "index",
+            "nb",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "indexed": 2,
+              "added": 2
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "index",
+          "ID": "index-dry",
+          "Args": [
+            "index",
+            "nb",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "index",
+          "ID": "index-refusal",
+          "Args": [
+            "index",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "config",
+          "ID": "config",
+          "Args": [
+            "config",
+            "nb",
+            "aliases",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "config",
+          "ID": "config-dry",
+          "Args": [
+            "config",
+            "nb",
+            "aliases",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "config",
+          "ID": "config-refusal",
+          "Args": [
+            "config",
+            "missing",
+            "aliases",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_INVALID_NOTEBOOK"
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "occupied-note",
+          "Args": [
+            "new",
+            "nb",
+            "--title",
+            "A",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZK_OCCUPIED",
+            "Files": {
+              "nb/a.md": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "config",
+          "ID": "filters",
+          "Args": [
+            "config",
+            "nb",
+            "filters",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c697465"
+              }
+            }
+          }
+        },
+        {
+          "Job": "config",
+          "ID": "extras",
+          "Args": [
+            "config",
+            "nb",
+            "extras",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c697465"
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-empty",
+          "Args": [
+            "list",
+            "nb",
+            "--match",
+            "nonexistentword",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            },
+            "Files": {
+              "nb/.zk/notebook.db": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

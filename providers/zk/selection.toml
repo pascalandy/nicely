@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "7ce42b046883d500e76bb50df325caf0f21c4eb3736a571c9c924c585f37e04a"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["init", "new", "preview", "list", "graph", "tags", "index", "config"]
