@@ -1,0 +1,103 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "d41a8d23da10b4cc0a81f61d33da57623fd2999fbfb798c8b1db2751f238d419"
+
+[[jobs]]
+id = "save"
+source = "single-file"
+flags = []
+class = "command"
+wave = 1
+command = "singlefile save"
+status = "tested"
+tool_version = "2.39.0"
+evidence = "providers/singlefile/live.json"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "dump"
+source = "single-file"
+flags = ["--dump-content"]
+class = "command"
+wave = 1
+command = "singlefile dump"
+status = "tested"
+tool_version = "2.39.0"
+evidence = "providers/singlefile/live.json"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "profile"
+source = "single-file"
+flags = ["--create-browser-profile", "--browser-profile"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "download"
+source = "single-file"
+flags = ["--urls-file"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proof"
+source = "single-file"
+flags = ["--add-proof", "--proof-calendar-url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "crawl"
+source = "single-file"
+flags = ["--crawl-links", "--crawl-inner-links-only", "--crawl-no-parent", "--crawl-load-session", "--crawl-remove-url-fragment", "--crawl-save-session", "--crawl-sync-session", "--crawl-max-depth", "--crawl-external-links-max-depth", "--crawl-replace-urls", "--crawl-rewrite-rule", "--crawl-save-archive", "--crawl-save-archive-dedup", "--crawl-save-archive-mark-unarchived-links", "--crawl-save-archive-page-transitions", "--crawl-save-archive-page-list", "--crawl-save-archive-toc"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "browser-server"
+source = "single-file"
+flags = ["--browser-server", "--browser-remote-debugging-url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proxy"
+source = "single-file"
+flags = ["--http-proxy-server", "--http-proxy-username", "--http-proxy-password"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "firefox"
+source = "single-file"
+flags = ["--browser-engine"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "manifest"
+source = "single-file"
+flags = ["--manifest"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "single-file"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "single-file"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

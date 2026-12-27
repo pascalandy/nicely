@@ -1,0 +1,145 @@
+{
+  "Limits": {
+    "AssertionSeconds": 120,
+    "RunSeconds": 300
+  },
+  "Fixtures": {
+    "page.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PHAgaWQ9InAiPmJlZm9yZTwvcD48c2NyaXB0PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJwIikudGV4dENvbnRlbnQ9IlJlbmRlcmVkIjwvc2NyaXB0PjwvYm9keT48L2h0bWw+Cg==",
+    "old.html": "b2xk",
+    "assets.html": "PCFkb2N0eXBlIGh0bWw+PGxpbmsgcmVsPXN0eWxlc2hlZXQgaHJlZj1sb2NhbC5jc3M+PHA+TG9jYWw8L3A+PGltZyBzcmM9cGl4ZWwucG5nPgo=",
+    "local.css": "cCB7IGNvbG9yOiByZ2IoMTIsIDM0LCA1NikgfQo=",
+    "pixel.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aLxoAAAAASUVORK5CYII="
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "save",
+          "ID": "save",
+          "Args": [
+            "save",
+            "page.html",
+            "copy.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 450
+            },
+            "Files": {
+              "copy.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43545950452068746d6c3e203c68746d6c3e3c686561643e3c6d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dump",
+          "ID": "dump",
+          "Args": [
+            "dump",
+            "page.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 450
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "plan",
+          "Args": [
+            "save",
+            "page.html",
+            "copy.html",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "copy.html": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "occupied",
+          "Args": [
+            "save",
+            "page.html",
+            "old.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.html": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "dump",
+          "ID": "missing",
+          "Args": [
+            "dump",
+            "absent.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-assets",
+          "Args": [
+            "save",
+            "assets.html",
+            "copy.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 586
+            },
+            "Files": {
+              "copy.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43545950452068746d6c3e203c68746d6c3e3c686561643e3c6d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dump",
+          "ID": "dump-assets",
+          "Args": [
+            "dump",
+            "assets.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 586
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
