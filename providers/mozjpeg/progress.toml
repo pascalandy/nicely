@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "mozjpeg encode"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:23"
 
 [[jobs]]
 id = "optimize"
@@ -20,8 +22,10 @@ flags = ["-copy", "-optimize", "-progressive"]
 class = "command"
 wave = 1
 command = "mozjpeg optimize"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:271"
 
 [[jobs]]
 id = "rotate"
@@ -30,8 +34,10 @@ flags = ["-rotate", "-perfect"]
 class = "command"
 wave = 1
 command = "mozjpeg rotate"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:397"
 
 [[jobs]]
 id = "flip"
@@ -40,8 +46,10 @@ flags = ["-flip", "-perfect"]
 class = "command"
 wave = 1
 command = "mozjpeg flip"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:551"
 
 [[jobs]]
 id = "transpose"
@@ -50,8 +58,10 @@ flags = ["-transpose", "-perfect"]
 class = "command"
 wave = 1
 command = "mozjpeg transpose"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:663"
 
 [[jobs]]
 id = "crop"
@@ -60,8 +70,10 @@ flags = ["-crop"]
 class = "command"
 wave = 1
 command = "mozjpeg crop"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:749"
 
 [[jobs]]
 id = "grayscale"
@@ -70,8 +82,10 @@ flags = ["-grayscale"]
 class = "command"
 wave = 1
 command = "mozjpeg grayscale"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:839"
 
 [[jobs]]
 id = "wipe"
@@ -80,8 +94,10 @@ flags = ["-wipe"]
 class = "command"
 wave = 1
 command = "mozjpeg wipe"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "4.1.5"
+evidence = "providers/mozjpeg/live.json:925"
 
 [[jobs]]
 id = "decode"
