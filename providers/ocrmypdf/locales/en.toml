@@ -15,7 +15,7 @@ description = "OCRmyPDF invalid message"
 other = "The input, options or destination cannot be used"
 ["ocrmypdf.fix"]
 description = "OCRmyPDF fix message"
-other = "Use a readable scan, distinct local output paths and valid page ranges. For existing text choose skip, redo or force"
+other = "Use a complete unsigned, unencrypted document, distinct output paths and pages within the document. Supply --image-dpi for images without resolution. For existing text choose skip, redo or force"
 ["ocrmypdf.failed"]
 description = "OCRmyPDF failed message"
 other = "OCRmyPDF could not produce a complete result"

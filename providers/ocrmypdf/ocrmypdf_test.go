@@ -3,6 +3,8 @@ package ocrmypdf
 import (
 	"bytes"
 	"context"
+	"image"
+	"image/png"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -111,5 +113,112 @@ func TestCancels(t *testing.T) {
 		marker := filepath.Join(t.TempDir(), "started")
 		tools(t, ": > '"+marker+"'\nexec /bin/sleep 10", "")
 		providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: sig, Want: want, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return process(ctx, c) })
+	}
+}
+
+func TestDiagnostics(t *testing.T) {
+	c, dir := fixture(t)
+	for _, message := range []string{"InputFileError", "DpiError", "EncryptedPdfError", "DigitalSignatureError", "OSError: image file is truncated", "BadArgsError: --pages refers to page(s) 5"} {
+		tools(t, "echo '"+message+"' >&2; exit 2", "")
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+	}
+}
+
+const blankScript = `
+for arg; do
+ if [ "$prev" = --sidecar ]; then : > "$arg"; fi
+ prev=$arg
+done
+printf '%s\n' '%PDF-1.7' xref startxref 9 '%%EOF' > "$prev"
+`
+
+func TestEmptySidecar(t *testing.T) {
+	c, dir := fixture(t)
+	tools(t, blankScript, "")
+	side := filepath.Join(dir, "words.txt")
+	c.Flags["sidecar"] = side
+	if err := os.WriteFile(side, []byte("keep"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(side, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.ConfirmationRequired, Exit: 2}, dir)
+	c.Flags["force"] = "true"
+	for _, dry := range []string{"true", "false"} {
+		c.Flags["dry-run"] = dry
+		result := process(t.Context(), c)
+		if len(result.Errors) != 0 || result.Data.(map[string]any)["text_bytes"] != 0 {
+			t.Fatal(result)
+		}
+		info, err := os.Stat(side)
+		if err != nil || info.Mode().Perm() != 0o640 || info.Size() != map[string]int64{"true": 4, "false": 0}[dry] {
+			t.Fatal(info, err)
+		}
+	}
+}
+
+func TestPathsAndPermissions(t *testing.T) {
+	c, dir := fixture(t)
+	tools(t, blankScript, "")
+	t.Chdir(dir)
+	if err := os.MkdirAll("actual/child", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("actual/child", "link"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(c.Args[0], "-scan.pdf"); err != nil {
+		t.Fatal(err)
+	}
+	c.Args = []string{"-scan.pdf", "missing/../out.pdf"}
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+	c.Args[1] = "link/../out.pdf"
+	c.Flags["sidecar"] = "-words.txt"
+	defer syscall.Umask(syscall.Umask(0o077))
+	for _, dry := range []string{"true", "false"} {
+		c.Flags["dry-run"] = dry
+		result := process(t.Context(), c)
+		if len(result.Errors) != 0 {
+			t.Fatal(result)
+		}
+		for _, name := range []string{"actual/out.pdf", "-words.txt"} {
+			info, err := os.Stat(name)
+			if dry == "true" && os.IsNotExist(err) {
+				continue
+			}
+			if dry == "true" || err != nil || info.Mode().Perm() != 0o600 {
+				t.Fatal(name, info, err)
+			}
+		}
+	}
+}
+
+func TestRepairableInputs(t *testing.T) {
+	c, dir := fixture(t)
+	tools(t, blankScript, "")
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, image.NewGray(image.Rect(0, 0, 2, 2))); err != nil {
+		t.Fatal(err)
+	}
+	pic := buf.Bytes()
+	badCRC := bytes.Clone(pic)
+	badCRC[len(pic)-1] ^= 1
+	pdf := []byte("%PDF-1.7\nxref\nstartxref\n9\n%%EOF\n")
+	c.Flags["sidecar"] = filepath.Join(dir, "words.txt")
+	for _, data := range [][]byte{pdf[:len(pdf)-15], append(bytes.Clone(pdf), 'x'), pic[:len(pic)-10], badCRC} {
+		if err := os.WriteFile(c.Args[0], data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+	}
+	for _, data := range [][]byte{pdf, pic} {
+		if err := os.WriteFile(c.Args[0], data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		c.Flags["dry-run"] = "true"
+		if result := process(t.Context(), c); len(result.Errors) > 0 {
+			t.Fatal(result)
+		}
 	}
 }

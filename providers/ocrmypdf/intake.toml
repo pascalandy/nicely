@@ -23,3 +23,15 @@ result = "Exit 6, PriorOcrFoundError on a document that already contains text."
 [[experiments]]
 command = "ocrmypdf --ocr-engine none --mode strip --no-overwrite --output-type pdf sample.pdf sample-strip.pdf"
 result = "Exit 0. The synthetic 6249-byte searchable document became a 3256-byte PDF."
+
+[[experiments]]
+command = "ocrmypdf --jobs 1 --no-overwrite blank.pdf out.pdf --sidecar words.txt"
+result = "17.16.0 returned 0 and wrote a zero-byte transcript for a blank scan."
+
+[[experiments]]
+command = "ocrmypdf --jobs 1 --no-overwrite INPUT out.pdf"
+result = "17.16.0 synthetic inputs: broken PDF returned 2 InputFileError, PNG without resolution returned 2 DpiError, encrypted PDF returned 8 EncryptedPdfError, PDF with AcroForm SigFlags 3 returned 2 DigitalSignatureError, truncated PNG returned 15 OSError: image file is truncated."
+
+[[experiments]]
+command = "ocrmypdf --jobs 1 --no-overwrite --pages 5 scan.pdf out.pdf"
+result = "17.16.0 returned 1 with BadArgsError: --pages refers to page(s) 5, but the input file has only 1 pages"

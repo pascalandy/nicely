@@ -33,8 +33,8 @@ func validPDF(raw []byte) bool {
 // Inspect the XMP emitted by OCRmyPDF. A PDF/A identifier describes the
 // writer's claim, not an independent conformance audit.
 func inspectXMP(raw []byte, flags map[string]string) (int, int, error) {
-	start := bytes.Index(raw, []byte("<rdf:RDF"))
-	end := bytes.Index(raw, []byte("</rdf:RDF>"))
+	start := bytes.LastIndex(raw, []byte("<rdf:RDF"))
+	end := bytes.LastIndex(raw, []byte("</rdf:RDF>"))
 	fields := map[string]string{"title": "title", "creator": "author", "description": "subject", "Keywords": "keywords"}
 	found := map[string]bool{}
 	part := 0

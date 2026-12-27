@@ -49,3 +49,23 @@ func TestCompetingWriter(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestLastPacket(t *testing.T) {
+	raw := []byte("<rdf:RDF><dc:title>old</dc:title></rdf:RDF><rdf:RDF><dc:title>new</dc:title></rdf:RDF>")
+	if _, _, err := inspectXMP(raw, map[string]string{"title": "new"}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestEmptyConflict(t *testing.T) {
+	out := platform.FileOutput{Path: filepath.Join(t.TempDir(), "words.txt")}
+	if err := os.WriteFile(out.Path, []byte("other"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := publish(out, nil); !errors.Is(err, ErrConflict) {
+		t.Fatal(err)
+	}
+	if b, err := os.ReadFile(out.Path); err != nil || string(b) != "other" {
+		t.Fatal(err)
+	}
+}

@@ -77,6 +77,9 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 			return r, nil
 		}
 	}
+	if err := checkInput(call.Args[0]); err != nil {
+		return r, err
+	}
 	dir, err := os.MkdirTemp("", "ncly-ocr-")
 	if err != nil {
 		return r, err
@@ -93,8 +96,7 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 		return r, nil
 	}
 	if ended.Exit != 0 {
-		// sources/bad.txt records the image decoder refusal.
-		if bytes.Contains(ended.Stderr, []byte("UnsupportedImageFormatError")) || ended.Exit == 6 {
+		if rejectedInput(ended.Exit, ended.Stderr) {
 			return r, ErrInvalid
 		}
 		return r, errors.New("conversion failed")
@@ -114,7 +116,7 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 	}
 	if len(files) == 2 {
 		txt, err := os.ReadFile(text)
-		if err != nil || len(txt) == 0 || !utf8.Valid(txt) {
+		if err != nil || !utf8.Valid(txt) {
 			return r, errors.New("invalid sidecar")
 		}
 		data = append(data, txt)
@@ -134,6 +136,9 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 }
 
 func publish(file platform.FileOutput, data []byte) error {
+	if len(data) == 0 {
+		return publishEmpty(file)
+	}
 	_, err := file.Publish(func(stage string) error { return os.WriteFile(stage, data, 0o600) }, func(reader io.Reader) error {
 		got, err := io.ReadAll(reader)
 		if err != nil || !bytes.Equal(got, data) {
