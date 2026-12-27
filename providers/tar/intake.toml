@@ -24,7 +24,7 @@ read = "Main operation mode and Select output stream"
 
 [[facts]]
 kind = "sourced"
-statement = "Exclusions: the request leaves out the compressed forms, --remove-files, --to-command, --use-compress-program, and --test-label. -M asks for the next volume, so it is interactive. --help, --usage, --version, --show-defaults, and --show-snapshot-field-ranges are upkeep."
+statement = "The agent deferred compressed archives because they require gzip, xz or zstd. --remove-files deletes the originals. --to-command and --use-compress-program run external programs. --test-label checks volume labels outside the plain archive workflow. -M asks for the next volume, so it is interactive. --help, --usage, --version, --show-defaults, and --show-snapshot-field-ranges are upkeep."
 source = "sources/tar-help.txt"
 revision = "tar 1.35"
 read = "Compression options, Device selection and switching, Informative output, and Other options"

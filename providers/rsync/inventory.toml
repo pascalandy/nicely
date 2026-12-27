@@ -63,14 +63,14 @@ id = "mirror"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "move"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "remote-push"

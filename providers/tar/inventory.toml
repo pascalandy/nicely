@@ -96,35 +96,35 @@ id = "compressed-forms"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "use-compress-program"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "remove-files"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "to-command"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "test-label"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "multi-volume"

@@ -199,35 +199,35 @@ id = "device-download"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-upload"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-erase"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-setup"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-position"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "show-help"

@@ -87,7 +87,7 @@ read = "the serial formats, and the calls without hardware"
 
 [[facts]]
 kind = "inference"
-statement = "The five receiver jobs need a GPS receiver on a serial or USB port. The calls without one fail: garmin says Found no Garmin USB devices, and mtk and skytraq cannot open their port. Pascal allowed their exclusion on 2026-12-25, so they left the selection. No function of gpsbabel needs a download or a server: its only network addresses are links in its texts and outputs, and it links no network library"
+statement = "The five receiver jobs need a GPS receiver on a serial or USB port. The calls without one fail: garmin says Found no Garmin USB devices, and mtk and skytraq cannot open their port. The agent identified this hardware requirement as the reason to defer them. No function of gpsbabel needs a download or a server: its only network addresses are links in its texts and outputs, and it links no network library"
 
 [[facts]]
 kind = "inference"

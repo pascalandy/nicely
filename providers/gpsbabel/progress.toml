@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "3795fce6ba7b99f4981b723621fa17c09c19a006e42d90c04d2ee6b12aea1292"
+selection_sha256 = "3b8c33084369304b89e4ff4c7ad2540ac13be67d677a6e85e6de4186136ce1ae"
 
 [[jobs]]
 id = "convert-waypoints"
@@ -381,7 +381,7 @@ source = "gpsbabel"
 flags = ["-i", "garmin,dg-100,dg-200,globalsat,m241,mtk,miniHomer,skytraq"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-upload"
@@ -389,7 +389,7 @@ source = "gpsbabel"
 flags = ["-o", "garmin,miniHomer"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-erase"
@@ -397,7 +397,7 @@ source = "gpsbabel"
 flags = ["-i", "erase,erase_only"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-setup"
@@ -405,7 +405,7 @@ source = "gpsbabel"
 flags = ["-i", "log_enable,configlog,targetlocation,resettime,power_off"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-position"
@@ -413,7 +413,7 @@ source = "gpsbabel"
 flags = ["-i", "get_posn"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "show-help"

@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "5722b1af2fa7a994bd302919e63925e6fbc63ed0e297bcaa78b26e6f91102606"
+selection_sha256 = "5fa011ab1ebe10ae6649838ab69c384e7bbcc3385e8b65824a8d7d9f82d41112"
 
 [[jobs]]
 id = "info"
@@ -448,7 +448,7 @@ source = "xorriso"
 flags = ["-jigdo"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge."
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "as-cdrecord"
@@ -456,7 +456,7 @@ source = "xorriso"
 flags = ["-as", "cdrecord"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "devices"
@@ -464,7 +464,7 @@ source = "xorriso"
 flags = ["-devices"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "device-links"
@@ -472,7 +472,7 @@ source = "xorriso"
 flags = ["-device_links"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "eject"
@@ -480,7 +480,7 @@ source = "xorriso"
 flags = ["-eject"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "commit-eject"
@@ -488,7 +488,7 @@ source = "xorriso"
 flags = ["-commit_eject"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "format"
@@ -496,7 +496,7 @@ source = "xorriso"
 flags = ["-format"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "close-damaged"
@@ -504,7 +504,7 @@ source = "xorriso"
 flags = ["-close_damaged"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "list-formats"
@@ -512,7 +512,7 @@ source = "xorriso"
 flags = ["-list_formats"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "list-speeds"
@@ -520,7 +520,7 @@ source = "xorriso"
 flags = ["-list_speeds"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "list-profiles"
@@ -528,7 +528,7 @@ source = "xorriso"
 flags = ["-list_profiles"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "tell-media-space"
@@ -536,7 +536,7 @@ source = "xorriso"
 flags = ["-tell_media_space"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out every operation on a disc drive"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "dialog"

@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "db1f043be9b174d1da90b866f3fe968e4feb060f25b25f8e74bbe70eeea7e27c"
+inventory_sha256 = "80d56794d9bc7ddc29dde86644da003f18c8209fe06e85aa009578ad815f848b"
+previous_sha256 = "7209192efed496b07f19b70211950b7bdd3ea585fdf3e2ec980b1227a015b2b2"
+approval = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 request = "all operations on regular files. Leave out devices (-f on a device) and direct disc access (-d, -D)"
 
 [[waves]]

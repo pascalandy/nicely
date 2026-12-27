@@ -109,21 +109,21 @@ id = "overwrite-device"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "direct-read"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "direct-write"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Leave out devices (-f on a device) and direct disc access (-d, -D)"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "show-help"

@@ -115,7 +115,7 @@ read = "compare of a file with mode 000"
 
 [[facts]]
 kind = "sourced"
-statement = "Mirror and move are left out. --delete and --remove-source-files remove a file for good, and rule P09 allows that only through the OS trash of the SDK, which does not exist yet. The coordinating agent decided it on the standing approval of the user. Both come back with COR-629."
+statement = "Mirror and move are left out. --delete and --remove-source-files remove a file for good, and rule P09 allows that only through the OS trash of the SDK, which does not exist yet. The coordinating agent flagged both operations for this reason. Both come back with COR-629."
 source = "sources/rsync-manual.txt"
 revision = "rsync 3.5.2-g41bbd895"
 read = "--delete, --remove-source-files"

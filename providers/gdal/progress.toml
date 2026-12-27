@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "00aea99ba073d38bfed985c9ac232f5729b4b11d47a13b6e221410f725faad9f"
+selection_sha256 = "e133de75e91108226dc1fb3172de8d249fa59f5966b8607a02878bea4a923412"
 
 [[jobs]]
 id = "drivers"
@@ -1425,7 +1425,7 @@ source = "dataset delete"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Nicely, 90% et plus, full-send » Pascal, 2026-12-25, a standing approval for decisions of the agent Alfred at 90 % or more. The decision of Alfred, at 90 %: leave out the two deletions while the SDK has no OS trash (principle P09, COR-629), and deliver the rest. They can come back with COR-629"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "vsi-delete"
@@ -1433,7 +1433,7 @@ source = "vsi delete"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "« Nicely, 90% et plus, full-send » Pascal, 2026-12-25, a standing approval for decisions of the agent Alfred at 90 % or more. The decision of Alfred, at 90 %: leave out the two deletions while the SDK has no OS trash (principle P09, COR-629), and deliver the rest. They can come back with COR-629"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "convert"

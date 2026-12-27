@@ -101,7 +101,7 @@ read = "Algorithm and Exit status"
 
 [[facts]]
 kind = "inference"
-statement = "Direct disc access and device overwrite are left out by the words of the request. --ask and --command-mode wait on standard input. The provider refuses every path that is not a regular file, so it never opens a device"
+statement = "The agent flagged direct disc access and device overwrite because they bypass buffered I/O or can overwrite a partition. --ask and --command-mode wait on standard input. The provider refuses every path that is not a regular file, so it never opens a device"
 
 [[facts]]
 kind = "inference"

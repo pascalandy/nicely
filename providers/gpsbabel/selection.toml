@@ -1,8 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "ef86050a1f72c3d395873e3e5598d1a93f3c4397b702d3a6479d55e147e976a7"
-previous_sha256 = "406fe8ab5363a84846985d4a1c6a63ade15d8ebc4182fb661c84ce135399f33f"
-approval = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Pascal, 2026-12-25, in answer to the proposals of the agent Alfred. The proposal applied here, at 95 %: nicely ; oui, exclure toute fonction qui exige un appareil branché, et livrer le reste"
+inventory_sha256 = "2500187953fd68180c8c781f6eff6756c26604c283547258660f89b8f5fe80e5"
+previous_sha256 = "3795fce6ba7b99f4981b723621fa17c09c19a006e42d90c04d2ee6b12aea1292"
+approval = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 request = "all"
 
 [[waves]]

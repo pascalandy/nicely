@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "0515276f81fc36283ce7c603886b4d2b4531b04f7a420171ef81f1dd1d6abfb5"
+inventory_sha256 = "0fd9228083537d95b38b59701f77d8240f64dfba759f9cec167fd2d321e909a5"
+previous_sha256 = "d94a2b4526bf4dacd4dc1777cc5357f06a39bd4acc9916e47e48c582316f446b"
+approval = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 request = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
 
 [[waves]]

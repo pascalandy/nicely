@@ -1,8 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "72574d42f8c02bdc7c49799a629facfbc8653194b709f7a0c826df1312440a5a"
-previous_sha256 = "1026e12249f095e93ef825bbe286077d92b4c056c5ac04b5e71154c1258a1fbb"
-approval = "« Nicely, 90% et plus, full-send » Pascal, 2026-12-25, a standing approval for decisions of the agent Alfred at 90 % or more. The decision of Alfred, at 90 %: leave out the two deletions while the SDK has no OS trash (principle P09, COR-629), and deliver the rest. They can come back with COR-629"
+inventory_sha256 = "08ef577fa0e7179a50c5c85ece1d55ae45d3e46a654a0df5b79314cfaa6e77b6"
+previous_sha256 = "00aea99ba073d38bfed985c9ac232f5729b4b11d47a13b6e221410f725faad9f"
+approval = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 request = "all"
 
 [[waves]]

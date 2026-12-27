@@ -101,7 +101,7 @@ read = "the runs on enc.zip, mix.zip, and cut.zip"
 
 [[facts]]
 kind = "sourced"
-statement = "Exclusions: the request leaves out --remove and --move. --log writes the lines of stdout to a file, and - scans stdin with the result of a file scan, so both are duplicates. Help and version are upkeep."
+statement = "The agent flagged --remove and --move because they delete or relocate user files. --log writes the lines of stdout to a file, and - scans stdin with the result of a file scan, so both are duplicates. Help and version are upkeep."
 source = "sources/clamscan-help.txt and sources/clamscan-manual.txt"
 revision = "1.5.5"
 read = "the option list and EXAMPLES"

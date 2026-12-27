@@ -83,14 +83,14 @@ id = "remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "move"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "save-log"

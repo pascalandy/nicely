@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "7130a7f8e944567ed12f8d0058eae61a65a3e85f3afce38e2db232116b524c34"
+selection_sha256 = "12a7c318318af615476723ae94adb1da7841cf0de31dc57a831984166dd72bab"
 
 [[jobs]]
 id = "copy"
@@ -93,7 +93,7 @@ source = "rsync"
 flags = ["--recursive", "--delete"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "move"
@@ -101,7 +101,7 @@ source = "rsync"
 flags = ["--remove-source-files"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "remote-push"

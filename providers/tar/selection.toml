@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "74c77ec4187f5d7946088e3d2654087908eef1be437172785b92e4813407cdfb"
+inventory_sha256 = "7af3de3eaff1ab70c394c73fff4aa94c4b7371591225ff6cbb44b6028427c2d6"
+previous_sha256 = "fbca01b9ded5564ae575e1ceb5f01c1cc165e2290083171769b3a2944ac752d2"
+approval = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 request = "all operations on plain tar archives. Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
 
 [[waves]]

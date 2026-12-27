@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "fbca01b9ded5564ae575e1ceb5f01c1cc165e2290083171769b3a2944ac752d2"
+selection_sha256 = "d2fd39e2a4d3db4329e60a92dfb414ffb9ae417e07743d56682a21943abd8178"
 
 [[jobs]]
 id = "create"
@@ -117,7 +117,7 @@ source = "tar"
 flags = ["-z"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "use-compress-program"
@@ -125,7 +125,7 @@ source = "tar"
 flags = ["-I"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "remove-files"
@@ -133,7 +133,7 @@ source = "tar"
 flags = ["--remove-files"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "to-command"
@@ -141,7 +141,7 @@ source = "tar"
 flags = ["--to-command"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "test-label"
@@ -149,7 +149,7 @@ source = "tar"
 flags = ["--test-label"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Leave out the compressed forms (-z, -J, --zstd), --remove-files, --to-command, --use-compress-program and --test-label"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "multi-volume"

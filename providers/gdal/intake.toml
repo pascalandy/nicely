@@ -62,7 +62,7 @@ statement = "No operation of gdal needs a server or a download by itself. An inp
 
 [[facts]]
 kind = "inference"
-statement = "dataset delete and vsi delete wait for the OS trash of the SDK, COR-629. Principle P09 lets the first command that deletes a user file ship only with it. Alfred decided on 2026-12-25 to leave them out until then, under a standing approval of Pascal. A move keeps every byte under its new name, so it deletes no content. No other command deletes a file, and each one asks before it replaces one."
+statement = "dataset delete and vsi delete wait for the OS trash of the SDK, COR-629. Principle P09 lets the first command that deletes a user file ship only with it. The agent Alfred flagged both deletions for this reason. A move keeps every byte under its new name, so it deletes no content. No other command deletes a file, and each one asks before it replaces one."
 
 [[facts]]
 kind = "inference"

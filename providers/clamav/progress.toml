@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "d94a2b4526bf4dacd4dc1777cc5357f06a39bd4acc9916e47e48c582316f446b"
+selection_sha256 = "28be7d29b2d35e6554483139ffa782e12541a08924f5f0bd56b80e710e613554"
 
 [[jobs]]
 id = "scan"
@@ -69,7 +69,7 @@ source = "clamscan"
 flags = ["--remove"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "move"
@@ -77,7 +77,7 @@ source = "clamscan"
 flags = ["--move"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "clamscan on files with a given or installed database. Leave out --remove, --move, freshclam, clamsubmit and the daemons"
+quote = "gpsbabel, rsync, gdal, xorriso, tar, clamav et ddrescue ; oui, garder pour plus tard les fonctions déjà écartées et corriger les fiches (90 %)"
 
 [[jobs]]
 id = "save-log"
