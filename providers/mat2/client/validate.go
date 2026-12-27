@@ -14,19 +14,66 @@ import (
 
 const limit = 16 << 20
 
-var comment = regexp.MustCompile(`(?s)/\*.*?\*/`)
-
 func css(data []byte) []byte {
 	if !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 		return nil
 	}
 	data = bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
 	data = bytes.ReplaceAll(data, []byte("\r"), []byte("\n"))
-	clean := comment.ReplaceAll(data, nil)
-	if bytes.Contains(clean, []byte("/*")) || bytes.Contains(clean, []byte("*/")) {
+	// Only remove comments outside strings and functions, at boundaries
+	// where deletion cannot turn two CSS tokens into one.
+	clean := make([]byte, 0, len(data))
+	var quote byte
+	depth := 0
+	for i := 0; i < len(data); i++ {
+		ch := data[i]
+		if ch == '\\' || bytes.HasPrefix(data[i:], []byte("*/")) {
+			return nil
+		}
+		if bytes.HasPrefix(data[i:], []byte("/*")) {
+			if quote != 0 || depth != 0 {
+				return nil
+			}
+			n := bytes.Index(data[i+2:], []byte("*/"))
+			if n < 0 {
+				return nil
+			}
+			i += n + 3
+			if len(clean) > 0 && i+1 < len(data) && !boundary(clean[len(clean)-1]) && !boundary(data[i+1]) {
+				return nil
+			}
+			continue
+		}
+		if quote != 0 {
+			switch ch {
+			case quote:
+				quote = 0
+			case '\n', '\f':
+				return nil
+			}
+		} else {
+			switch ch {
+			case '"', '\'':
+				quote = ch
+			case '(':
+				depth++
+			case ')':
+				depth--
+				if depth < 0 {
+					return nil
+				}
+			}
+		}
+		clean = append(clean, ch)
+	}
+	if quote != 0 || depth != 0 {
 		return nil
 	}
 	return clean
+}
+
+func boundary(b byte) bool {
+	return strings.IndexByte(" \t\n\f{};", b) >= 0
 }
 
 func validPNG(data []byte) bool {
