@@ -2,6 +2,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/binary"
 	"errors"
@@ -51,10 +52,17 @@ func snapshot(c provider.Call, path string, j *journal) *contract.Outcome {
 		return fail(c, "THINGSCLI_INVALID", "invalid")
 	}
 	// A passive checkpoint can backfill the smaller header while a reader
-	// still pins the old file length. Require both sizes in the staged WAL.
+	// still pins the old file length. A first-commit shrink may leave no
+	// record of that length. Check the full page at the indexed checkpoint.
 	pages := binary.BigEndian.Uint32(h[28:])
 	if j == nil || page*int64(pages) == info.Size() {
 		return nil
+	}
+	if info.Size() > page*int64(pages) && int64(len(j.backfilled)) == page {
+		first := make([]byte, page)
+		if _, err := f.ReadAt(first, 0); err == nil && bytes.Equal(first, j.backfilled) {
+			return nil
+		}
 	}
 	if j.shrinkTo != pages || j.shrinkFrom <= pages || int64(j.pageSize) != page || page*int64(j.shrinkFrom) != info.Size() {
 		return fail(c, "THINGSCLI_INVALID", "invalid")
