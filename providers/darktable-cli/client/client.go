@@ -110,7 +110,12 @@ func (r *Request) render(ctx context.Context, call provider.Call, p wrap.Program
 	if r.Adobe {
 		profile = "ADOBERGB"
 	}
-	output := filepath.Join(dir, "export"+strings.ToLower(filepath.Ext(r.Output)))
+	// Darktable writes .jpg even when asked for .jpeg and rejects uppercase suffixes.
+	name := "export.png"
+	if format(r.Output) == "jpeg" {
+		name = "export.jpg"
+	}
+	output := filepath.Join(dir, name)
 	args = append(args, output, "--icc-type", profile, "--apply-custom-presets", "0", "--verbose")
 	for _, name := range []string{"width", "height"} {
 		if s := call.Flags[name]; s != "" {

@@ -25,3 +25,10 @@ In bubblewrap with /usr and no font configuration or sysfs, the same
 successful rotation (90 by 120 pixels) also emits these lines on stderr:
 Fontconfig error: Cannot load default config file: File not found
 hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+
+5.6.2 extension trials with generated images, --verbose --apply-custom-presets 0
+and private config, memory library, OpenCL disabled. All input suffixes
+jpg JPG jpeg JPEG png PNG tif TIF tiff TIFF dng DNG exported successfully
+to lowercase jpg, jpeg or png. Output jpeg produced .jpg, jpg produced .jpg
+and png produced .png (exit 0). JPEG, JPG and PNG each returned 1 with
+"unknown extension" and no file. Retrying those inputs with jpg succeeded.
