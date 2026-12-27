@@ -10,7 +10,9 @@ flags = ["-e"]
 class = "command"
 wave = 1
 command = "gnuplot plot"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot script"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "gnuplot call"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -61,7 +67,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot data"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -71,7 +79,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot surface"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -81,7 +91,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot fit"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -91,7 +103,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot load"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -101,7 +115,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot save"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -111,7 +127,9 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot render"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -121,5 +139,7 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot stats"
-status = "implemented"
+status = "tested"
+tool_version = "6.0"
+evidence = "providers/gnuplot/live.json"
 owner = "codex"
