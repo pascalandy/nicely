@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/markdown"
+
 	"github.com/BurntSushi/toml"
 )
 
@@ -36,15 +38,16 @@ func knownCodes(root string) (map[string]bool, error) {
 		}
 		section := ""
 		var header []string
-		var f fence
+		var reader markdown.Reader
 		for line := range strings.Lines(string(data)) {
 			// A table in an example, such as a fenced Markdown block, defines no code.
-			if f.in(line) {
+			l := reader.Next(line)
+			if l.Kind != markdown.Prose {
 				header = nil
 				continue
 			}
-			if m := sectionTitle.FindStringSubmatch(strings.TrimSpace(line)); m != nil {
-				section = m[1]
+			if l.Section(2) {
+				section = l.Title
 			}
 			cells, isHeader := tableRow(line, &header)
 			if cells == nil || isHeader || !slices.Contains(codeSections, section) {

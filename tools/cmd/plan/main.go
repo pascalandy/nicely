@@ -35,8 +35,6 @@ var frozenMilestones = []string{
 // a whole one.
 var codeSections = []string{"Error codes", "Warning codes", "Codes"}
 
-var sectionTitle = regexp.MustCompile(`^##? (.+)$`)
-
 // exampleCode is the one code that a doc may name without a source.
 const exampleCode = "FLEET_HOST_DOWN"
 
