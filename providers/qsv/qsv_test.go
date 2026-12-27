@@ -194,3 +194,21 @@ func TestCancellation(t *testing.T) {
 		})
 	}
 }
+
+func TestSkillWarnsAboutSQLPTypeInference(t *testing.T) {
+	guide, err := fs.ReadFile(Provider.Skill, "skill/SKILL.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for paragraph := range strings.SplitSeq(string(guide), "\n\n") {
+		if strings.Contains(paragraph, "before `SELECT`") {
+			for _, term := range []string{"`sqlp`", "`sqlp export`", "identifiers", "`007`", "`7.0`", "`1e3`", "`1000.0`"} {
+				if !strings.Contains(paragraph, term) {
+					t.Errorf("SQL type inference warning lacks %q", term)
+				}
+			}
+			return
+		}
+	}
+	t.Fatal("qsv guide lacks a warning about type inference before SELECT")
+}

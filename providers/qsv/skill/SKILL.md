@@ -17,6 +17,10 @@ Every command keeps its input files unchanged. A command that writes refuses an 
 
 ## Ask a question or change data
 
+**Warning:** Both `sqlp` and `sqlp export` infer column types before `SELECT`. This can change identifiers in the result.
+With qsv 30.0.0, selecting column `v` with values `007` and `1e3` returns `7.0` and `1000.0`.
+If exact spelling matters, compare the result with the unchanged input file.
+
 - Use `ncly qsv sqlp` for a question in SQL. Each file is a table named after its file name. An answer holds at most 1 MB, so use `ncly qsv sqlp export` for a larger result
 - Use `ncly qsv apply operations` to clean cells, `ncly qsv replace` for patterns, and `ncly qsv datefmt` for dates. `datefmt` leaves a text that is no date unchanged
 - Use `ncly qsv luau map` or `ncly qsv luau filter` for logic that no other command covers
