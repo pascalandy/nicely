@@ -25,6 +25,7 @@ Use `ncly ffmpeg audio strip` to remove audio tracks from a video.
 
 Use `ncly ffmpeg video gif` to turn a video clip into a palette-optimized animated GIF.
 Use `ncly ffmpeg video frames` to export video frames as numbered images.
+Allow space for a private copy of the complete set. A concurrent edit stops publication of the set.
 Use `ncly ffmpeg video from-images` to assemble numbered images into a video.
 Use `ncly ffmpeg video scale` to resize, filter, crop, or change frame rate and aspect ratio.
 Use `ncly ffmpeg video two-pass` for two-pass bitrate-targeted video encoding.

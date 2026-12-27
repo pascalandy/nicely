@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
@@ -100,7 +101,15 @@ func handler(plan prepare, writes bool) provider.Handler {
 				return r.failure(r.err)
 			}
 			var err error
-			ctx, err = platform.PrepareOutputs(ctx, []string{r.output, r.pass1})
+			files := []string{r.output, r.pass1}
+			if r.replaceInput {
+				resolved, resolveErr := filepath.EvalSymlinks(r.input)
+				if resolveErr != nil {
+					return r.failure(resolveErr)
+				}
+				files = append(files, resolved+".~qpdf-orig")
+			}
+			ctx, err = platform.PrepareOutputs(ctx, files)
 			if err != nil {
 				return r.failure(err)
 			}

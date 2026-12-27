@@ -31,4 +31,5 @@ Use `ncly qpdf form` to flatten annotations, generate field appearances, or remo
 Use `ncly qpdf metadata remove` to strip document information, XMP, or structure data.
 
 Use `ncly qpdf rewrite` to change PDF compression, stream handling, object storage, or version.
+With `--replace-input`, allow space for a private copy. A concurrent edit stops replacement of the PDF and its backup.
 Use `ncly qpdf optimize-images` to reduce image size when JPEG compression fits the document.

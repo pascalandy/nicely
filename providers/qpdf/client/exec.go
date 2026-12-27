@@ -192,39 +192,6 @@ func (c *Client) writePDF(ctx context.Context, req SimpleWriteReq, opts writeOpt
 	return c.atomicWrite(ctx, req, opts, args)
 }
 
-func (c *Client) replaceInput(ctx context.Context, req SimpleWriteReq, flags []string) (WriteResult, error) {
-	path, err := filepath.EvalSymlinks(req.Input)
-	if err != nil {
-		return WriteResult{}, inputFileError(req.Input, "input", err)
-	}
-	info, err := os.Stat(path)
-	if err != nil || !info.Mode().IsRegular() {
-		return WriteResult{}, inputFileError(req.Input, "input", err)
-	}
-	backup := path + ".~qpdf-orig"
-	beforeInfo, beforeErr := os.Lstat(backup)
-	temp := path + ".~qpdf-temp#"
-	if _, err := os.Lstat(temp); !os.IsNotExist(err) {
-		return WriteResult{}, &RuntimeError{Reason: "qpdf replacement temp path is unavailable"}
-	}
-	args := append([]string{fileArg(path)}, flags...)
-	result, err := c.runWrite(ctx, req, exitRules{}, req.Input, append(args, "--replace-input"))
-	if err != nil {
-		_ = os.Remove(temp)
-		return WriteResult{}, err
-	}
-	afterInfo, afterErr := os.Lstat(backup)
-	// fileidentity: Only report a new backup or a write. A metadata change alone does not show that qpdf wrote the backup.
-	if afterErr == nil && (beforeErr != nil || !os.SameFile(beforeInfo, afterInfo) ||
-		!afterInfo.ModTime().Equal(beforeInfo.ModTime()) || afterInfo.Size() != beforeInfo.Size()) {
-		result.BackupOutput = backup
-	}
-	if err := os.Chmod(path, info.Mode().Perm()); err != nil {
-		return WriteResult{}, &RuntimeError{Reason: "could not restore qpdf input permissions"}
-	}
-	return result, nil
-}
-
 func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, opts writeOptions, args []string) (WriteResult, error) {
 	staged, err := stageOutput(req.Output)
 	if err != nil {

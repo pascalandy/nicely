@@ -112,19 +112,14 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 	} else {
 		outArgs = append(outArgs, "-update", "1")
 	}
-	res, err := c.runWrite(ctx, writeInvocation{
+	write := writeInvocation{
 		inputs: []string{req.Input}, output: req.Output, common: req.Common,
 		inputArgs: inArgs, outputArgs: outArgs, format: "image2", direct: pattern,
-	})
-	if err != nil {
-		return WriteResult{}, err
 	}
 	if pattern {
-		if matched, listErr := PatternMatches(req.Output); listErr == nil {
-			res.Outputs = matched
-		}
+		return c.writeFrames(ctx, write)
 	}
-	return res, nil
+	return c.runWrite(ctx, write)
 }
 
 // VideoFromImagesReq configures assembling numbered images into a video.

@@ -43,6 +43,7 @@ var ownOperands = map[string]bool{
 	"todoman task":          true,
 	"units target":          false,
 	"uv state":              true,
+	"watson project":        false,
 }
 
 // fileOperand reports whether a command reads a named file, and each operand name that nobody has reviewed.

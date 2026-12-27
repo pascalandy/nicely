@@ -105,7 +105,10 @@ func handler(plan prepare, writes bool) provider.Handler {
 			}
 			files := []string{r.output}
 			var dirs []string
-			if r.outputDir {
+			if r.framePat && client.IsPattern(r.output) {
+				dirs = []string{client.PatternDir(r.output)}
+				files = nil
+			} else if r.outputDir {
 				dirs = []string{r.output}
 				files = nil
 			}
