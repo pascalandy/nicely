@@ -48,3 +48,31 @@ func TestTileBounds(t *testing.T) {
 		t.Fatal("missing tile count")
 	}
 }
+
+func TestUncompressedCounts(t *testing.T) {
+	for name, image := range map[string]tags{
+		"default one bit":     {256: {9}, 257: {3}, 273: {100}, 279: {6}},
+		"planar strips":       {256: {9}, 257: {3}, 258: {8, 16}, 277: {2}, 284: {2}, 278: {2}, 273: {100, 118, 127, 163}, 279: {18, 9, 36, 18}},
+		"padded planar tiles": {256: {17}, 257: {13}, 258: {8, 16}, 277: {2}, 284: {2}, 322: {16}, 323: {16}, 324: {100, 356, 612, 1124}, 325: {256, 256, 512, 512}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if !image.complete(1636) {
+				t.Fatal("rejected complete image")
+			}
+			counts := image[279]
+			if counts == nil {
+				counts = image[325]
+			}
+			for i := range counts {
+				counts[i]--
+				if image.complete(1636) {
+					t.Errorf("accepted short block %d", i)
+				}
+				counts[i]++
+			}
+		})
+	}
+	if (tags{256: {9}, 257: {3}, 258: {0}, 273: {100}, 279: {6}}).complete(106) {
+		t.Error("accepted zero BitsPerSample")
+	}
+}

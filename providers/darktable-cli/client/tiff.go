@@ -133,7 +133,7 @@ func (t tags) scalar(key uint16, fallback uint64) uint64 {
 }
 
 // sources/raw.txt shows that libtiff can silently repair an incorrect byte
-// count. For uncompressed chunky data, require enough bytes for every row.
+// count. For uncompressed data, require enough bytes for every row.
 func (t tags) complete(length uint64) bool {
 	w, h := t.scalar(256, 0), t.scalar(257, 0)
 	offsets, counts := t[273], t[279]
@@ -155,16 +155,26 @@ func (t tags) complete(length uint64) bool {
 	if w == 0 || h == 0 || rows == 0 || len(offsets) == 0 || len(offsets) != len(counts) {
 		return false
 	}
+	samples := t.scalar(277, 1)
+	if samples == 0 || (t[258] != nil && uint64(len(t[258])) != samples) {
+		return false
+	}
 	planes := uint64(1)
 	if t.scalar(284, 1) == 2 {
-		planes = t.scalar(277, 1)
+		planes = samples
 	}
 	blocks := across * ((h + rows - 1) / rows)
-	if planes == 0 || blocks > uint64(len(offsets)) || blocks*planes != uint64(len(offsets)) {
+	if blocks == 0 || blocks > uint64(len(offsets)) || blocks*planes != uint64(len(offsets)) {
 		return false
 	}
 	var bits uint64
+	if t[258] == nil {
+		bits = samples // TIFF defaults to one bit per sample.
+	}
 	for _, v := range t[258] {
+		if v == 0 {
+			return false
+		}
 		bits += uint64(v)
 	}
 	if bits > 65535 {
@@ -175,12 +185,19 @@ func (t tags) complete(length uint64) bool {
 		if offset < 8 || size == 0 || uint64(offset)+size > length {
 			return false
 		}
-		if t.scalar(259, 1) == 1 && planes == 1 {
+		if t.scalar(259, 1) == 1 {
+			rowBits := bits
+			if planes > 1 {
+				rowBits = 1
+				if t[258] != nil {
+					rowBits = uint64(t[258][uint64(i)/blocks])
+				}
+			}
 			lines := rows
 			if !tiled {
-				lines = min(rows, h-uint64(i)*rows)
+				lines = min(rows, h-(uint64(i)%blocks)*rows)
 			}
-			if size/lines < (w*bits+7)/8 {
+			if size/lines < (w*rowBits+7)/8 {
 				return false
 			}
 		}
