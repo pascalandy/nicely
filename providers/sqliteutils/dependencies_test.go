@@ -74,3 +74,17 @@ func TestBrokenViewAndForeignKeys(t *testing.T) {
 		providertest.Refuses(t, Provider, call(t, "vacuum", db), contract.Verdict{Lead: "SQLITEUTILS_OPERATION_FAILED", Exit: 2}, filepath.Dir(db))
 	}
 }
+
+func TestExternalSearchRebuildFailure(t *testing.T) {
+	db := fixture(t)
+	fakeSchema(t, `case "$3" in
+ "select type kind"*) echo '[{"kind":"virtual","name":"custom","owner":"custom","src":"CREATE VIRTUAL TABLE custom USING fts5(name, CONTENT = items)"}]';;
+ "insert into "*custom*"rebuild"*) if [ -e "$2.changed" ]; then exit 1; fi;;
+ "select "*) echo '[]';;
+ *) : >"$3.changed";; esac`)
+	c := call(t, "vacuum", db)
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "SQLITEUTILS_OPERATION_FAILED", Exit: 2}, filepath.Dir(db))
+	if got := handle(t.Context(), c); len(got.Errors) != 1 || !strings.Contains(got.Errors[0].Message, "custom") {
+		t.Fatal(got)
+	}
+}

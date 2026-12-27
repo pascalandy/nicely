@@ -97,6 +97,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_affected = { type = "integer" }
 
 [commands.result.dry_run_schema]
@@ -107,6 +108,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_affected = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
@@ -210,6 +212,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 columns = { type = "integer" }
@@ -224,6 +227,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 columns = { type = "integer" }
@@ -264,6 +268,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -276,6 +281,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -310,6 +316,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 
@@ -321,6 +328,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 rows_before = { type = "integer" }
 rows_after = { type = "integer" }
 dry_run = { const = true }
@@ -357,6 +365,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 input_records = { type = "integer" }
 
 [commands.result.dry_run_schema]
@@ -367,6 +376,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 input_records = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
@@ -584,6 +594,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -596,6 +607,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -630,6 +642,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -639,6 +652,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -671,6 +685,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 unique_indexes = { type = "integer" }
 
 [commands.result.dry_run_schema]
@@ -681,6 +696,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 unique_indexes = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
@@ -716,6 +732,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -728,6 +745,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -762,6 +780,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -771,6 +790,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -803,6 +823,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -815,6 +836,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 columns = { type = "array", items = { type = "object" } }
 column_count = { type = "integer" }
 primary_keys = { type = "integer" }
@@ -851,6 +873,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -860,6 +883,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -890,6 +914,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -899,6 +924,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -928,6 +954,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -937,6 +964,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -968,6 +996,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -977,6 +1006,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1008,6 +1038,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1017,6 +1048,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1047,6 +1079,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1056,6 +1089,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1086,6 +1120,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1095,6 +1130,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1126,6 +1162,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1135,6 +1172,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1166,6 +1204,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1175,6 +1214,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1206,6 +1246,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1215,6 +1256,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1245,6 +1287,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1254,6 +1297,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1284,6 +1328,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1293,6 +1338,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1353,6 +1399,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1362,6 +1409,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1391,6 +1439,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1400,6 +1449,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1429,6 +1479,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1438,6 +1489,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1467,6 +1519,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1476,6 +1529,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1505,6 +1559,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1514,6 +1569,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1543,6 +1599,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1552,6 +1609,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]
@@ -1581,6 +1639,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -1590,6 +1649,7 @@ path = { type = "string" }
 size = { type = "integer" }
 overwrite = { type = "boolean" }
 database_changed = { type = "integer" }
+search_indexes_rebuilt = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 [commands.result.dry_run_schema."$defs".check]

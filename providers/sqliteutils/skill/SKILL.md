@@ -11,6 +11,8 @@ Existing table, view, index and column names match without regard to ASCII case.
 
 Every write checks the private copy for lost indexes, triggers and foreign keys, broken views and search tables, and new foreign key violations. Existing failures can remain. Only four commands can remove these objects. `drop-index` and `drop-view` remove the named index or view. `disable-fts` removes the search table. `drop-table` removes the table's own indexes, triggers and outbound constraints. Rename a column separately from making it the primary key.
 
+Writes rebuild and check existing external-content FTS4 and FTS5 indexes on the private copy, including during dry runs. The result reports their count in `search_indexes_rebuilt` when positive. If a rebuild or check fails, the command names the index and leaves the original file unchanged.
+
 Use a single SELECT, VALUES or WITH query for reads. Bind each named value with a separate --param name=value. Use separate operands for column and type pairs or foreign key groups. Names may contain spaces and accents. For memory queries use t1 for the first file and repeat --file for t2 and later tables. Pass binary files as separate operands. Save names its table data1.
 
 Use UTF-8 with a header for CSV and TSV. JSON accepts an object or an array of objects. Nested values are stored as JSON text. Delimited columns start as text. Existing SQLite affinities can convert values and decimals can round. Prefer rows in JSON for NULL, empty strings and base64 BLOBs. Text formats use result. SQL dumps can lose embedded NULs and virtual table state. Use a database copy for backup.

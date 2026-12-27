@@ -22,3 +22,18 @@ func TestTableHeaderEscaping(t *testing.T) {
 		t.Fatal(out, err)
 	}
 }
+
+func TestExternalFTS(t *testing.T) {
+	for ddl, want := range map[string]string{
+		"fts5(t, content='d')": "fts5",
+		"FTS4(content=docs,t)": "fts4",
+		"fts5(t, /* source */ CONTENT = [docs], content_rowid='id')": "fts5",
+		"fts5(t, content='')":              "",
+		"fts5(content, tokenize='porter')": "",
+		"rtree(id, x, y)":                  "",
+	} {
+		if got := externalFTS("CREATE VIRTUAL TABLE idx USING " + ddl); got != want {
+			t.Errorf("%s: got %q, want %q", ddl, got, want)
+		}
+	}
+}

@@ -100,6 +100,9 @@ func handler(job client.Job) provider.Handler {
 				data["pending_checks"] = provider.PendingWrite(c.Printer, r.Replace)
 			}
 			provider.PrintLine(c, c.Printer.T(key, vars))
+			if n := r.Metrics["search_indexes_rebuilt"]; n > 0 {
+				provider.PrintLine(c, c.Printer.T("sqliteutils.rebuilt", map[string]any{"Total": n}))
+			}
 		} else {
 			if r.Rows != nil {
 				data["columns"] = r.Columns

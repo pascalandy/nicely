@@ -402,3 +402,7 @@ other = "The SQLite result exceeds 8 MB."
 ["sqliteutils.RESULT_TOO_LARGE.hint"]
 description = "How to request less data or stream a SQL script"
 other = "Use --limit with rows or search, select fewer columns, or run a smaller SELECT. For a large dump use ncly sqlite dump app.db app.sql."
+
+["sqliteutils.rebuilt"]
+description = "External search indexes rebuilt and checked on the private database copy"
+other = "Search indexes rebuilt and checked on the private copy: {{.Total}}."
