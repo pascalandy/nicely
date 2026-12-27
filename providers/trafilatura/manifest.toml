@@ -28,6 +28,7 @@ effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["trafilatura"] }
 args = [{ name = "input", required = true, summary = "trafilatura.input" }]
 flags = [
+  { name = "target-language", value = "code", summary = "trafilatura.language" },
   { name = "format", value = "format", values = ["text", "markdown", "json", "xml", "xmltei", "csv", "html"], summary = "trafilatura.format" },
   { name = "links", summary = "trafilatura.links" },
   { name = "images", summary = "trafilatura.images" },

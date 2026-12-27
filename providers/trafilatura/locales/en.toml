@@ -77,3 +77,23 @@ other = "Invalid value for --format"
 ["trafilatura.invalid_format_hint"]
 description = "List the supported extraction formats"
 other = "Choose text, markdown, json, xml, xmltei, csv, or html for --format"
+
+["trafilatura.language"]
+description = "Trafilatura language filter: language"
+other = "Keep articles matching a two-letter language code such as fr"
+
+["trafilatura.invalid_language"]
+description = "Trafilatura language filter: invalid_language"
+other = "Invalid language code."
+
+["trafilatura.invalid_language_hint"]
+description = "Trafilatura language filter: invalid_language_hint"
+other = "Pass two lowercase letters, for example --target-language fr."
+
+["trafilatura.detector"]
+description = "Trafilatura language filter: detector"
+other = "Trafilatura skipped language detection."
+
+["trafilatura.detector_hint"]
+description = "Trafilatura language filter: detector_hint"
+other = "Use a Trafilatura installation with py3langid or omit --target-language."

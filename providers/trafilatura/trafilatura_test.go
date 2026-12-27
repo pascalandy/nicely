@@ -221,3 +221,14 @@ echo '{"text":"article"}'`)
 		t.Fatalf("unexpected files: %v", entries)
 	}
 }
+
+func TestMissingLanguageDetector(t *testing.T) {
+	fake(t, `[ "$*" = "--json --target-language fr" ] || exit 3
+echo 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' >&2
+echo '{"text":"Unfiltered text"}'`)
+	call := provider.Call{Path: "trafilatura extract", Args: []string{"-"}, Flags: map[string]string{"target-language": "fr", "format": "json"}, Printer: testPrinter(t), JSON: true, Stdin: strings.NewReader("<p>Unfiltered text</p>")}
+	got := extract(t.Context(), call)
+	if registry(t).Decide(got).Exit != 78 || len(got.Errors) != 1 || got.Errors[0].Code != contract.PrereqMissing || got.Data != nil {
+		t.Fatal(got)
+	}
+}

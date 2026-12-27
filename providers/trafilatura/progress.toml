@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "4992fda2ef41092886ef8013dcd58681c8934959e22e4443add22d81c5b69a84"
+selection_sha256 = "fca0a239ddec86346b6f402b367f1c816308aa420c39680438be17c3ecd393ba"
 
 [[jobs]]
 id = "text"
@@ -204,4 +204,9 @@ id = "target-language"
 class = "command"
 source = "trafilatura"
 flags = ["--target-language"]
-status = "missing"
+wave = 2
+command = "trafilatura extract"
+status = "tested"
+owner = "codex"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json:350"

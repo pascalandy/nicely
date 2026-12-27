@@ -38,6 +38,13 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 	default:
 		return fail(contract.UsageInvalid, "invalid_format")
 	}
+	language := call.Flags["target-language"]
+	if language != "" {
+		if len(language) != 2 || language[0] < 'a' || language[0] > 'z' || language[1] < 'a' || language[1] > 'z' {
+			return fail(contract.UsageInvalid, "invalid_language")
+		}
+		args = append(args, "--target-language", language)
+	}
 	if len(call.Args) != 1 {
 		return fail(contract.UsageInvalid, "bad")
 	}
@@ -70,12 +77,22 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 	run := func(format string, args []string, input io.Reader) (Result, *contract.Outcome) {
 		// wrap.Program has no stdin field. Use the checked path with the SDK runner.
 		out := runner.Capture{Limit: 8 << 20}
-		end, err := runner.Run(work, runner.Program{Path: check.Path, Args: args, Stdin: input, Stdout: &out, Stderr: io.Discard, Env: runner.Environ(os.Environ(), map[string]string{"PYTHONIOENCODING": "utf-8"})})
+		diagnostics := runner.Capture{Limit: 64 << 10}
+		end, err := runner.Run(work, runner.Program{Path: check.Path, Args: args, Stdin: input, Stdout: &out, Stderr: &diagnostics, Env: runner.Environ(os.Environ(), map[string]string{"PYTHONIOENCODING": "utf-8"})})
 		if ctx.Err() != nil {
 			return Result{}, &contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}
 		}
 		if err != nil || end.Exit != 0 || end.Signal != nil || out.Over() || !utf8.Valid(out.Bytes()) {
 			return fail(contract.Runtime, "failed")
+		}
+		// Trafilatura 2.4.0 exits successfully with unfiltered text (sources/detector.txt).
+		if language != "" {
+			if diagnostics.Over() {
+				return fail(contract.Runtime, "failed")
+			}
+			if bytes.Contains(diagnostics.Bytes(), []byte("Language detector not installed, skipping detection")) {
+				return fail(contract.PrereqMissing, "detector")
+			}
 		}
 		content := string(out.Bytes())
 		if strings.TrimSpace(content) == "" {

@@ -1,0 +1,3 @@
+Trafilatura 2.4.0 without py3langid, local French article on stdin.
+trafilatura --target-language en returned 442 bytes and exit 0.
+WARNING:trafilatura.utils:Language detector not installed, skipping detection
