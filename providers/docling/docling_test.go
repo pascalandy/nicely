@@ -66,6 +66,8 @@ const output = `while [ "$1" != --output-file ]; do shift || exit 1; done
 `
 
 func TestConversion(t *testing.T) {
+	old := syscall.Umask(0o077)
+	defer syscall.Umask(old)
 	call, r, _ := setup(t, output+`printf Body > "$2"`)
 	if err := os.MkdirAll("tree/child", 0o700); err != nil {
 		t.Fatal(err)
@@ -86,6 +88,9 @@ func TestConversion(t *testing.T) {
 		if _, err := os.Stat("tree/out.md"); dry == "true" && !os.IsNotExist(err) {
 			t.Fatal(err)
 		}
+	}
+	if info, err := os.Stat("tree/out.md"); err != nil || info.Mode().Perm()&0o077 != 0 {
+		t.Fatal(info, err)
 	}
 	if b, err := os.ReadFile("tree/out.md"); err != nil || string(b) != "Body" {
 		t.Fatal(string(b), err)
@@ -112,4 +117,32 @@ func TestCancellation(t *testing.T) {
 	marker := filepath.Join(t.TempDir(), "marker")
 	t.Setenv("MARKER", marker)
 	providertest.Cancels(t, r, providertest.CancelCase{Marker: marker, Signal: syscall.SIGTERM, Want: contract.Verdict{Lead: contract.Terminated, Exit: contract.ExitTerminated}, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return handle(ctx, call) })
+}
+
+func TestCompetingWriter(t *testing.T) {
+	call, registry, dir := setup(t, output+`printf competitor > out.md
+printf Body > "$2"`)
+	if got := registry.Decide(handle(t.Context(), call)); got.Lead != "DOCLING_OUTPUT_EXISTS" {
+		t.Fatal(got)
+	}
+	if b, err := os.ReadFile("out.md"); err != nil || string(b) != "competitor" {
+		t.Fatal(string(b), err)
+	}
+	if entries, err := os.ReadDir(dir); err != nil || len(entries) != 3 {
+		t.Fatal(entries, err)
+	}
+}
+
+func TestMalformedCatalogs(t *testing.T) {
+	call, registry, _ := setup(t, "echo 'unexpected response'")
+	for _, path := range []string{"docling options", "docling models"} {
+		call.Path = path
+		call.Args = []string{"ocr"}
+		if path == "docling models" {
+			call.Args = nil
+		}
+		if got := registry.Decide(handle(t.Context(), call)); got.Lead != contract.Runtime {
+			t.Fatal(got)
+		}
+	}
 }
