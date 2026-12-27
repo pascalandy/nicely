@@ -69,9 +69,22 @@ func TestResult(t *testing.T) {
 	if r.verify([]byte(`<svg><defs/><text><tspan>a</tspan></text></svg>`), "outline", nil) == nil {
 		t.Error("accepted a visible text")
 	}
-	ruled := []byte(`<svg><style>.h{display:none}</style><text class="h">a</text></svg>`)
-	if err := r.verify(ruled, "outline", nil); !errors.Is(err, ErrDrawing) {
-		t.Error("text hidden by a rule:", err)
+	const hiddenText = `<text class="h">a</text>`
+	const rule = `<style>.h{display:none}</style>`
+	for _, body := range []string{rule + hiddenText, hiddenText + rule, hiddenText + `<style>.h{DISPLAY : none}</style>`} {
+		var got *Drawing
+		if err := r.verify([]byte("<svg>"+body+"</svg>"), "outline", nil); !errors.As(err, &got) || got.Cause != Unsupported {
+			t.Errorf("%s: %v, want unsupported drawing", body, err)
+		}
+	}
+	for _, body := range []string{
+		hiddenText + rule + `<g>`, hiddenText + `<style>.h{display:block}</style>`,
+		hiddenText, `<style>.display{fill:red} /* .h{display:none} */</style>` + hiddenText,
+		hiddenText + rule + `<g xmlns:i="http://www.inkscape.org/namespaces/inkscape" i:label="editor"/>`,
+	} {
+		if err := r.verify([]byte("<svg>"+body+"</svg>"), "outline", nil); !errors.Is(err, ErrResult) {
+			t.Errorf("%s: %v, want incomplete result", body, err)
+		}
 	}
 }
 

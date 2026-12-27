@@ -92,7 +92,7 @@ other = "The drawing names another file or a web address. Embed its images and s
 
 ["inkscape.fix.unsupported"]
 description = "Hint for a drawing with content that Inkscape would leave out"
-other = "The drawing has HTML, media, XML entities, CSS escapes or an image format that Inkscape can leave out. Embed images as base64 PNG, JPEG, GIF or SVG."
+other = "For outlines, move display:none from stylesheets onto hidden elements. Remove unsupported HTML, media, XML entities or CSS escapes. Embed images as base64 PNG, JPEG, GIF or SVG."
 
 ["inkscape.fix.missing"]
 description = "Hint for a page or object that does not exist"

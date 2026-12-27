@@ -184,21 +184,30 @@ func hidden(t xml.StartElement) bool {
 	return slices.Contains(templates, t.Name.Local)
 }
 
+var (
+	cssCommentsAndStrings = regexp.MustCompile(`(?s)/\*.*?\*/|"[^"]*"|'[^']*'`)
+	hideRule              = regexp.MustCompile(`(?i)[{;]\s*display\s*:\s*none\s*(?:!\s*important\s*)?[;}]`)
+)
+
 // checkResult reads a plain SVG that Inkscape wrote. It has no editor metadata, and an outline draws no text.
 func checkResult(raw []byte, plain, outline bool) error {
-	unseen, text, style, rule := 0, 0, 0, false
-	return walk(raw, func(tok xml.Token) error {
+	unseen, text, style := 0, 0, 0
+	var css strings.Builder
+	var remaining, rule bool
+	err := walk(raw, func(tok xml.Token) error {
 		switch t := tok.(type) {
 		case xml.CharData:
-			rule = rule || style > 0 && bytes.Contains(t, []byte("display"))
+			if outline && style > 0 {
+				css.Write(t)
+			}
 			if outline && text > 0 && unseen == 0 && len(bytes.TrimSpace(t)) > 0 {
-				// A style rule can hide a text, and Inkscape keeps a hidden text as it is.
-				if rule {
-					return refuse(Unsupported)
-				}
-				return ErrResult
+				remaining = true
 			}
 		case xml.EndElement:
+			if style == 1 && css.Len() > 0 {
+				rule = rule || hideRule.MatchString(cssCommentsAndStrings.ReplaceAllString(css.String(), " "))
+				css.Reset()
+			}
 			unseen, text, style = max(unseen-1, 0), max(text-1, 0), max(style-1, 0)
 		case xml.StartElement:
 			if style > 0 || t.Name.Local == "style" {
@@ -221,6 +230,17 @@ func checkResult(raw []byte, plain, outline bool) error {
 		}
 		return nil
 	})
+	if outline && err != nil {
+		return ErrResult
+	}
+	if !remaining {
+		return err
+	}
+	// A stylesheet can follow the text it hides. Check the complete export first.
+	if rule {
+		return refuse(Unsupported)
+	}
+	return ErrResult
 }
 
 // walk gives each token of one complete svg document.
