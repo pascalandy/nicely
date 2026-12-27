@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "babc063a68e7419f1d0d82b02ba0da0af1fcdde736fbc8381d36b53a292ec043"
+request = "Headless conversions of local files with --convert-to, and the text readers --cat and --script-cat. No URL input, no printing, no macro execution, no UNO server"
+
+[[waves]]
+id = 1
+chosen = "Headless conversions of local files with --convert-to, and the text readers --cat and --script-cat. No URL input, no printing, no macro execution, no UNO server"
+selected = ["convert", "text", "scripts"]

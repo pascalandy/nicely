@@ -1,0 +1,112 @@
+format_version = 1
+contract_version = 1
+domain = "libreoffice"
+
+[programs.soffice]
+version = "26.8.3.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "--cask", "libreoffice"], pacman = ["sudo", "pacman", "-S", "libreoffice-fresh"] }
+
+[programs.basename]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.dirname]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.ls]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.uname]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.grep]
+version = "3.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "grep"], pacman = ["sudo", "pacman", "-S", "grep"] }
+
+[programs.sed]
+version = "4.10"
+probe = ["--version"]
+install = { brew = ["brew", "install", "gnu-sed"], pacman = ["sudo", "pacman", "-S", "sed"] }
+
+[[errors]]
+code = "LIBREOFFICE_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "LIBREOFFICE_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "libreoffice"
+summary = "libreoffice.summary"
+examples = ["ncly libreoffice text report.odt"]
+
+[[commands]]
+path = "libreoffice convert"
+summary = "libreoffice.convert"
+examples = ["ncly libreoffice convert report.odt report.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["soffice", "basename", "dirname", "ls", "uname", "grep", "sed"] }
+args = [
+  { name = "input", required = true, summary = "libreoffice.input" },
+  { name = "output", required = true, summary = "libreoffice.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "bytes_written"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[[commands]]
+path = "libreoffice text"
+summary = "libreoffice.text"
+examples = ["ncly libreoffice text report.odt"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["soffice", "basename", "dirname", "ls", "uname", "grep", "sed"] }
+args = [
+  { name = "input", required = true, summary = "libreoffice.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "text", "bytes_read"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+text = { type = "string" }
+bytes_read = { type = "integer" }
+
+[[commands]]
+path = "libreoffice scripts"
+summary = "libreoffice.scripts"
+examples = ["ncly libreoffice scripts report.odt"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["soffice", "basename", "dirname", "ls", "uname", "grep", "sed"] }
+args = [
+  { name = "input", required = true, summary = "libreoffice.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "text", "bytes_read"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+text = { type = "string" }
+bytes_read = { type = "integer" }

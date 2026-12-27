@@ -1,0 +1,92 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "fdc035af941441cdf8d4f8ee50dcd4b9bcdee65f5e58e3efa157789abc11fe1e"
+
+[[jobs]]
+id = "convert"
+source = "soffice"
+flags = ["--convert-to"]
+class = "command"
+wave = 1
+command = "libreoffice convert"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "text"
+source = "soffice"
+flags = ["--cat"]
+class = "command"
+wave = 1
+command = "libreoffice text"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "scripts"
+source = "soffice"
+flags = ["--script-cat"]
+class = "command"
+wave = 1
+command = "libreoffice scripts"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "interactive"
+source = "soffice"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "print"
+source = "soffice"
+flags = ["-p", "--pt"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "print-file"
+source = "soffice"
+flags = ["--print-to-file"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "macro"
+source = "soffice"
+flags = ["macro:///"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "uno"
+source = "soffice"
+flags = ["--accept", "--unaccept"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "extensions"
+source = "unopkg"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "maintenance"
+source = "soffice"
+flags = ["--version", "--help", "--safe-mode", "--quickstart"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote"
+source = "soffice"
+flags = ["--convert-to", "URL"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

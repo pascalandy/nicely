@@ -1,0 +1,9 @@
+/usr/bin/soffice is owned by libreoffice-fresh 26.8.3-3
+LibreOffice 26.8.3.1 680(Build:1)
+
+basename (GNU coreutils) 9.12
+dirname (GNU coreutils) 9.12
+ls (GNU coreutils) 9.12
+uname (GNU coreutils) 9.12
+grep (GNU grep) 3.12-modified
+sed (GNU sed) 4.10

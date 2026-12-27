@@ -1,0 +1,202 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "LibreOffice"
+public_name = "libreoffice"
+executable = "soffice"
+version = "26.8.3.1"
+
+[[programs]]
+executable = "basename"
+version = "9.12"
+
+[[programs]]
+executable = "dirname"
+version = "9.12"
+
+[[programs]]
+executable = "ls"
+version = "9.12"
+
+[[programs]]
+executable = "uname"
+version = "9.12"
+
+[[programs]]
+executable = "grep"
+version = "3.12-modified"
+
+[[programs]]
+executable = "sed"
+version = "4.10"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "26.8.3.1"
+location = "sources/help.txt"
+sha256 = "8e759fbde6c1c15ea59d00a544451834d4c217c76ff0388fd4564e45f806b581"
+items = ["convert", "text", "scripts", "interactive", "print", "print-file", "macro", "uno", "extensions", "maintenance", "remote"]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scripts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "print"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "print-file"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "macro"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "uno"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "extensions"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "maintenance"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "convert"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--convert-to"]
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "text"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--cat"]
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "scripts"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--script-cat"]
+target = "result"
+job = "scripts"
+
+[[coverage]]
+id = "interactive"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = []
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "print"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["-p", "--pt"]
+target = "result"
+job = "print"
+
+[[coverage]]
+id = "print-file"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--print-to-file"]
+target = "exclusion"
+job = "print-file"
+
+[[coverage]]
+id = "macro"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["macro:///"]
+target = "result"
+job = "macro"
+
+[[coverage]]
+id = "uno"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--accept", "--unaccept"]
+target = "exclusion"
+job = "uno"
+
+[[coverage]]
+id = "extensions"
+source_id = "help"
+kind = "operation"
+source = "unopkg"
+flags = []
+target = "exclusion"
+job = "extensions"
+
+[[coverage]]
+id = "maintenance"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--version", "--help", "--safe-mode", "--quickstart"]
+target = "exclusion"
+job = "maintenance"
+
+[[coverage]]
+id = "remote"
+source_id = "help"
+kind = "operation"
+source = "soffice"
+flags = ["--convert-to", "URL"]
+target = "exclusion"
+job = "remote"

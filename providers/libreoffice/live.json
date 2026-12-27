@@ -1,0 +1,384 @@
+{
+  "Fixtures": {
+    "note.fodt": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPG9mZmljZTpkb2N1bWVudCB4bWxuczpvZmZpY2U9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6b2ZmaWNlOjEuMCIgeG1sbnM6dGV4dD0idXJuOm9hc2lzOm5hbWVzOnRjOm9wZW5kb2N1bWVudDp4bWxuczp0ZXh0OjEuMCIgeG1sbnM6c2NyaXB0PSJ1cm46b2FzaXM6bmFtZXM6dGM6b3BlbmRvY3VtZW50OnhtbG5zOnNjcmlwdDoxLjAiIHhtbG5zOm9vbz0iaHR0cDovL29wZW5vZmZpY2Uub3JnLzIwMDQvb2ZmaWNlIiBvZmZpY2U6bWltZXR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vYXNpcy5vcGVuZG9jdW1lbnQudGV4dCIgb2ZmaWNlOnZlcnNpb249IjEuMyI+PG9mZmljZTpzY3JpcHRzPjxvZmZpY2U6c2NyaXB0IHNjcmlwdDpsYW5ndWFnZT0ib29vOkJhc2ljIj48b29vOmxpYnJhcmllcz48b29vOmxpYnJhcnktZW1iZWRkZWQgb29vOm5hbWU9IlN0YW5kYXJkIj48b29vOm1vZHVsZSBvb286bmFtZT0iU2FtcGxlIj48b29vOnNvdXJjZS1jb2RlPlJFTSBPcmNoYXJkPC9vb286c291cmNlLWNvZGU+PC9vb286bW9kdWxlPjwvb29vOmxpYnJhcnktZW1iZWRkZWQ+PC9vb286bGlicmFyaWVzPjwvb2ZmaWNlOnNjcmlwdD48L29mZmljZTpzY3JpcHRzPjxvZmZpY2U6Ym9keT48b2ZmaWNlOnRleHQ+PHRleHQ6cD5PcmNoYXJkPC90ZXh0OnA+PC9vZmZpY2U6dGV4dD48L29mZmljZTpib2R5Pjwvb2ZmaWNlOmRvY3VtZW50Pgo=",
+    "slide.fodp": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPG9mZmljZTpkb2N1bWVudCB4bWxuczpvZmZpY2U9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6b2ZmaWNlOjEuMCIgeG1sbnM6ZHJhdz0idXJuOm9hc2lzOm5hbWVzOnRjOm9wZW5kb2N1bWVudDp4bWxuczpkcmF3aW5nOjEuMCIgb2ZmaWNlOm1pbWV0eXBlPSJhcHBsaWNhdGlvbi92bmQub2FzaXMub3BlbmRvY3VtZW50LnByZXNlbnRhdGlvbiIgb2ZmaWNlOnZlcnNpb249IjEuMyI+PG9mZmljZTpib2R5PjxvZmZpY2U6cHJlc2VudGF0aW9uPjxkcmF3OnBhZ2UgZHJhdzpuYW1lPSJPcmNoYXJkIi8+PC9vZmZpY2U6cHJlc2VudGF0aW9uPjwvb2ZmaWNlOmJvZHk+PC9vZmZpY2U6ZG9jdW1lbnQ+Cg==",
+    "table.fods": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPG9mZmljZTpkb2N1bWVudCB4bWxuczpvZmZpY2U9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6b2ZmaWNlOjEuMCIgeG1sbnM6dGFibGU9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6dGFibGU6MS4wIiB4bWxuczp0ZXh0PSJ1cm46b2FzaXM6bmFtZXM6dGM6b3BlbmRvY3VtZW50OnhtbG5zOnRleHQ6MS4wIiBvZmZpY2U6bWltZXR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vYXNpcy5vcGVuZG9jdW1lbnQuc3ByZWFkc2hlZXQiIG9mZmljZTp2ZXJzaW9uPSIxLjMiPjxvZmZpY2U6Ym9keT48b2ZmaWNlOnNwcmVhZHNoZWV0Pjx0YWJsZTp0YWJsZSB0YWJsZTpuYW1lPSJGcnVpdCI+PHRhYmxlOnRhYmxlLXJvdz48dGFibGU6dGFibGUtY2VsbCBvZmZpY2U6dmFsdWUtdHlwZT0ic3RyaW5nIj48dGV4dDpwPkFwcGxlPC90ZXh0OnA+PC90YWJsZTp0YWJsZS1jZWxsPjwvdGFibGU6dGFibGUtcm93PjwvdGFibGU6dGFibGU+PC9vZmZpY2U6c3ByZWFkc2hlZXQ+PC9vZmZpY2U6Ym9keT48L29mZmljZTpkb2N1bWVudD4K",
+    "fruit.csv": "TmFtZSxRdHkKQXBwbGUsMwo=",
+    "old.pdf": "b2xk"
+  },
+  "Cases": [
+    {
+      "ID": "office",
+      "Assertions": [
+        {
+          "Job": "convert",
+          "ID": "convert",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.pdf": {
+                "Exists": true,
+                "Prefix": "25504446"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-docx",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.docx",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.docx": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-odt",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.odt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.odt": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-rtf",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.rtf",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.rtf": {
+                "Exists": true,
+                "Prefix": "7b5c727466"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-html",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.html",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.html": {
+                "Exists": true,
+                "Prefix": "3c21"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-txt",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.txt": {
+                "Exists": true,
+                "Prefix": "efbbbf"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-csv",
+          "Args": [
+            "convert",
+            "table.fods",
+            "result.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.csv": {
+                "Exists": true,
+                "Prefix": "4170706c65"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-xlsx",
+          "Args": [
+            "convert",
+            "fruit.csv",
+            "result.xlsx",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.xlsx": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-ods",
+          "Args": [
+            "convert",
+            "fruit.csv",
+            "result.ods",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.ods": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-pptx",
+          "Args": [
+            "convert",
+            "slide.fodp",
+            "result.pptx",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.pptx": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-odp",
+          "Args": [
+            "convert",
+            "slide.fodp",
+            "result.odp",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.odp": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-png",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.png",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.png": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-jpg",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "to-svg",
+          "Args": [
+            "convert",
+            "slide.fodp",
+            "result.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "preview-epub",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result.epub": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "preview",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "result.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "occupied",
+          "Args": [
+            "convert",
+            "note.fodt",
+            "old.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_OCCUPIED",
+            "Files": {
+              "old.pdf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "text",
+            "note.fodt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_read": 11
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-missing",
+          "Args": [
+            "text",
+            "missing.odt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "scripts",
+          "ID": "scripts",
+          "Args": [
+            "scripts",
+            "note.fodt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_read": 78
+            }
+          }
+        },
+        {
+          "Job": "scripts",
+          "ID": "scripts-missing",
+          "Args": [
+            "scripts",
+            "missing.odt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_INVALID_INPUT"
+          }
+        }
+      ]
+    }
+  ]
+}

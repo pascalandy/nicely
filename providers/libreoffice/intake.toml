@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "LibreOffice soffice converts local files via --convert-to and reads text or embedded source with --cat and --script-cat. Use private UserInstallation and a private output directory. Expose only the destination extension, omitting filter options and startup tuning. UNO acceptors listen for clients."
+source = "sources/help.txt"
+revision = "26.8.3.1"
+read = "soffice --help"
+
+[[experiments]]
+command = "soffice --headless --cat missing.txt"
+result = "Exit 1, Error: source file could not be loaded. Check input and output independently because exit status alone cannot establish success."
+
+[[experiments]]
+command = "soffice --headless --script-cat note.txt"
+result = "Exit 0, Libraries: 0 for a synthetic plain text file."
+
+[[experiments]]
+command = "soffice --headless --convert-to epub note.txt"
+result = "The Arch container reports an export error and no file. Its libwpftwriterlo.so lacks libwpg-0.3.so.3. EPUB remains available, with preview only proven here."
+
+[[facts]]
+kind = "sourced"
+statement = "The wrapper uses six helpers. GNU grep reports 3.12-modified. The manifest accepts numeric version 3.12 and inventory pins the full probe."
+source = "sources/versions.txt"
+revision = "26.8.3.1"
+read = "Package owner and --version probes"

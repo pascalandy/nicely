@@ -1,0 +1,55 @@
+["libreoffice.summary"]
+description = "LibreOffice summary message"
+other = "Convert local office files and inspect their contents"
+
+["libreoffice.convert"]
+description = "LibreOffice convert message"
+other = "Convert a local office file to a new file"
+
+["libreoffice.text"]
+description = "LibreOffice text message"
+other = "Read document text"
+
+["libreoffice.scripts"]
+description = "LibreOffice scripts message"
+other = "Read embedded script source"
+
+["libreoffice.input"]
+description = "LibreOffice input message"
+other = "Local input file"
+
+["libreoffice.output"]
+description = "LibreOffice output message"
+other = "New file with the desired extension"
+
+["libreoffice.invalid"]
+description = "LibreOffice invalid message"
+other = "Cannot read this local document"
+
+["libreoffice.occupied"]
+description = "LibreOffice occupied message"
+other = "The destination already exists"
+
+["libreoffice.usage"]
+description = "LibreOffice usage message"
+other = "Choose a supported output extension and a distinct local path"
+
+["libreoffice.runtime"]
+description = "LibreOffice runtime message"
+other = "LibreOffice could not produce a single file"
+
+["libreoffice.hint"]
+description = "LibreOffice hint message"
+other = "Check the input format and choose a new writable destination"
+
+["libreoffice.done"]
+description = "LibreOffice done message"
+other = "Wrote {{.Path}}"
+
+["libreoffice.preview"]
+description = "LibreOffice preview message"
+other = "Would write {{.Path}}"
+
+["libreoffice.content"]
+description = "LibreOffice content message"
+other = "{{.Text}}"

@@ -1362,19 +1362,20 @@ notes = [
   "markitdown and docling do the same task",
 ]
 
-[tool.LibreOffice]
+[tool.libreoffice]
 kind = "cli"
 executable = "soffice"
 collections = ["document", "pdf", "spreadsheet"]
 evidence = "menu: Office to PDF leads the conversions of iLovePDF and Smallpdf; no Homebrew count (cask)"
-status = "candidate"
+status = "distilled"
+provider = "libreoffice"
 access = "open"
 
-[tool.LibreOffice.install.macos]
+[tool.libreoffice.install.macos]
 with = "brew"
 command = "brew install --cask libreoffice"
 
-[tool.LibreOffice.install.linux]
+[tool.libreoffice.install.linux]
 with = "pacman"
 command = "sudo pacman -S libreoffice-fresh"
 
