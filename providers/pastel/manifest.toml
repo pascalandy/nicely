@@ -1,0 +1,416 @@
+format_version = 1
+contract_version = 1
+domain = "pastel"
+
+[programs.pastel]
+version = "0.12.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "pastel"], pacman = ["sudo", "pacman", "-S", "pastel"] }
+
+[[commands]]
+path = "pastel"
+summary = "pastel.summary"
+examples = ["ncly pastel format hex red", "ncly pastel gradient red blue --json"]
+
+[[commands]]
+path = "pastel color"
+summary = "pastel.command.color"
+examples = ["ncly pastel color red", "ncly pastel color red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel colorblind"
+summary = "pastel.command.colorblind"
+examples = ["ncly pastel colorblind prot red", "ncly pastel colorblind prot red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "profile", required = true, summary = "pastel.arg.profile" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel colorcheck"
+summary = "pastel.command.colorcheck"
+examples = ["ncly pastel colorcheck", "ncly pastel colorcheck --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel complement"
+summary = "pastel.command.complement"
+examples = ["ncly pastel complement red", "ncly pastel complement red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel darken"
+summary = "pastel.command.darken"
+examples = ["ncly pastel darken 0.2 red", "ncly pastel darken 0.2 red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "amount", required = true, summary = "pastel.arg.amount" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel desaturate"
+summary = "pastel.command.desaturate"
+examples = ["ncly pastel desaturate 0.3 red", "ncly pastel desaturate 0.3 red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "amount", required = true, summary = "pastel.arg.amount" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel distinct"
+summary = "pastel.command.distinct"
+examples = ["ncly pastel distinct 3", "ncly pastel distinct 3 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "count", required = true, summary = "pastel.arg.count" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel format"
+summary = "pastel.command.format"
+examples = ["ncly pastel format hex red", "ncly pastel format hex red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "format", required = true, summary = "pastel.arg.format" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel gradient"
+summary = "pastel.command.gradient"
+examples = ["ncly pastel gradient red blue", "ncly pastel gradient red blue --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "start", required = true, summary = "pastel.arg.start" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel gray"
+summary = "pastel.command.gray"
+examples = ["ncly pastel gray 0.4", "ncly pastel gray 0.4 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "lightness", required = true, summary = "pastel.arg.lightness" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel lighten"
+summary = "pastel.command.lighten"
+examples = ["ncly pastel lighten 0.2 blue", "ncly pastel lighten 0.2 blue --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "amount", required = true, summary = "pastel.arg.amount" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel list"
+summary = "pastel.command.list"
+examples = ["ncly pastel list", "ncly pastel list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel mix"
+summary = "pastel.command.mix"
+examples = ["ncly pastel mix red blue", "ncly pastel mix red blue --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "base", required = true, summary = "pastel.arg.base" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel paint"
+summary = "pastel.command.paint"
+examples = ["ncly pastel paint red hello", "ncly pastel paint red hello --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "color", required = true, summary = "pastel.arg.color" },
+  { name = "text", required = true, summary = "pastel.arg.text" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel random"
+summary = "pastel.command.random"
+examples = ["ncly pastel random", "ncly pastel random --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel rotate"
+summary = "pastel.command.rotate"
+examples = ["ncly pastel rotate 90 red", "ncly pastel rotate 90 red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "degrees", required = true, summary = "pastel.arg.degrees" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel saturate"
+summary = "pastel.command.saturate"
+examples = ["ncly pastel saturate 0.3 pink", "ncly pastel saturate 0.3 pink --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "amount", required = true, summary = "pastel.arg.amount" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel set"
+summary = "pastel.command.set"
+examples = ["ncly pastel set red 50 blue", "ncly pastel set red 50 blue --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "property", required = true, summary = "pastel.arg.property" },
+  { name = "value", required = true, summary = "pastel.arg.value" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel sort-by"
+summary = "pastel.command.sort_by"
+examples = ["ncly pastel sort-by hue blue red", "ncly pastel sort-by hue blue red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "order", required = true, summary = "pastel.arg.order" },
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel textcolor"
+summary = "pastel.command.textcolor"
+examples = ["ncly pastel textcolor navy", "ncly pastel textcolor navy --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "pastel to-gray"
+summary = "pastel.command.to_gray"
+examples = ["ncly pastel to-gray red", "ncly pastel to-gray red --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["pastel"] }
+args = [
+  { name = "color", required = true, variadic = true, summary = "pastel.arg.color" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer" }
+crc32 = { type = "integer" }

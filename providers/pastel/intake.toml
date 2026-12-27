@@ -1,0 +1,29 @@
+[[facts]]
+kind = "sourced"
+statement = "Pastel runs locally without credentials. Each noninteractive subcommand is a job. Pick requires a person to select a point on screen even with an external picker. Reject pick and stdin aliases in color arguments. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "0.12.0"
+read = "pastel --version, pastel --help and subcommand help"
+
+[[facts]]
+kind = "sourced"
+statement = "Use positional color inputs and default tuning. Omit picker choice, terminal mode switches, metric, verbosity, palette strategy and size switches, interpolation space and fraction, list order, reverse, unique and paint styling flags. Use 24-bit paint and plain color records elsewhere. Compensate for no machine output by validating HSL records or the requested text format."
+source = "sources/help.txt"
+revision = "0.12.0"
+read = "pastel help and subcommand options"
+
+[[experiments]]
+command = "pastel color badcolor"
+result = "exit 1, [pastel error]: Could not parse color 'badcolor'"
+
+[[experiments]]
+command = "pastel set hue foo red"
+result = "exit 1, [pastel error]: Could not parse number 'foo'"
+
+[[experiments]]
+command = "pastel format bad red"
+result = "exit 2, error: invalid value 'bad' for '[type]'"
+
+[[experiments]]
+command = "pastel pick"
+result = "No external picker in the isolated environment. The help requires an interactive screen selection."

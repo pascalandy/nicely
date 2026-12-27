@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4b7993eefcc7a80aef99c7bfc5c66dd6f741f09e39e71ef8c6669c60e67f3403"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["color", "colorblind", "colorcheck", "complement", "darken", "desaturate", "distinct", "format", "gradient", "gray", "lighten", "list", "mix", "paint", "random", "rotate", "saturate", "set", "textcolor", "sort-by", "to-gray"]

@@ -1,0 +1,155 @@
+["pastel.summary"]
+description = "Pastel summary"
+other = "Convert colors, build palettes and check contrast"
+
+["pastel.error.input"]
+description = "Pastel error input"
+other = "Pastel cannot use this input"
+
+["pastel.hint.input"]
+description = "Pastel hint input"
+other = "Use explicit colors such as red or #336699. Use amounts from 0 to 1, a finite angle or value, and 2 to 64 distinct colors. Check the format, profile or property with pastel help."
+
+["pastel.error.runtime"]
+description = "Pastel error runtime"
+other = "Pastel failed or returned unexpected output"
+
+["pastel.hint.runtime"]
+description = "Pastel hint runtime"
+other = "Check pastel --version and retry with a smaller palette."
+
+["pastel.command.color"]
+description = "Pastel command color"
+other = "Display information about the given color"
+
+["pastel.arg.color"]
+description = "Pastel arg color"
+other = "Explicit color such as red or #336699"
+
+["pastel.command.colorblind"]
+description = "Pastel command colorblind"
+other = "Simulate a color under a certain colorblindness profile"
+
+["pastel.arg.profile"]
+description = "Pastel arg profile"
+other = "Vision profile (prot, deuter or trit)"
+
+["pastel.command.colorcheck"]
+description = "Pastel command colorcheck"
+other = "Show a test chart for 24-bit terminal colors"
+
+["pastel.command.complement"]
+description = "Pastel command complement"
+other = "Get the complementary color (hue rotated by 180\u00b0)"
+
+["pastel.command.darken"]
+description = "Pastel command darken"
+other = "Darken color by a specified amount"
+
+["pastel.arg.amount"]
+description = "Pastel arg amount"
+other = "Amount from 0 to 1"
+
+["pastel.command.desaturate"]
+description = "Pastel command desaturate"
+other = "Decrease color saturation by a specified amount"
+
+["pastel.command.distinct"]
+description = "Pastel command distinct"
+other = "Generate a set of visually distinct colors"
+
+["pastel.arg.count"]
+description = "Pastel arg count"
+other = "Palette size from 2 to 64"
+
+["pastel.command.format"]
+description = "Pastel command format"
+other = "Convert a color to the given format"
+
+["pastel.arg.format"]
+description = "Pastel arg format"
+other = "Pastel output format such as hex, rgb, hsl or name"
+
+["pastel.command.gradient"]
+description = "Pastel command gradient"
+other = "Generate an interpolating sequence of colors"
+
+["pastel.arg.start"]
+description = "Pastel arg start"
+other = "First gradient color"
+
+["pastel.command.gray"]
+description = "Pastel command gray"
+other = "Create a gray tone from a given lightness"
+
+["pastel.arg.lightness"]
+description = "Pastel arg lightness"
+other = "Gray lightness from 0 to 1"
+
+["pastel.command.lighten"]
+description = "Pastel command lighten"
+other = "Lighten color by a specified amount"
+
+["pastel.command.list"]
+description = "Pastel command list"
+other = "Show a list of available color names"
+
+["pastel.command.mix"]
+description = "Pastel command mix"
+other = "Mix colors in the default color space"
+
+["pastel.arg.base"]
+description = "Pastel arg base"
+other = "Base color to mix"
+
+["pastel.command.paint"]
+description = "Pastel command paint"
+other = "Print colored text using ANSI escape sequences"
+
+["pastel.arg.text"]
+description = "Pastel arg text"
+other = "Text to paint using 24-bit ANSI color"
+
+["pastel.command.random"]
+description = "Pastel command random"
+other = "Generate a list of random colors"
+
+["pastel.command.rotate"]
+description = "Pastel command rotate"
+other = "Rotate the hue channel by the specified angle"
+
+["pastel.arg.degrees"]
+description = "Pastel arg degrees"
+other = "Hue rotation in degrees"
+
+["pastel.command.saturate"]
+description = "Pastel command saturate"
+other = "Increase color saturation by a specified amount"
+
+["pastel.command.set"]
+description = "Pastel command set"
+other = "Set a color property to a specific value"
+
+["pastel.arg.property"]
+description = "Pastel arg property"
+other = "Channel such as red, hue or alpha"
+
+["pastel.arg.value"]
+description = "Pastel arg value"
+other = "Finite numeric channel value"
+
+["pastel.command.sort_by"]
+description = "Pastel command sort_by"
+other = "Sort colors by the given property"
+
+["pastel.arg.order"]
+description = "Pastel arg order"
+other = "Sort by brightness, luminance, hue, chroma or random"
+
+["pastel.command.textcolor"]
+description = "Pastel command textcolor"
+other = "Get a readable text color for the given background color"
+
+["pastel.command.to_gray"]
+description = "Pastel command to_gray"
+other = "Completely desaturate a color (preserving luminance)"

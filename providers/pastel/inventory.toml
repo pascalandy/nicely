@@ -1,0 +1,355 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pastel"
+public_name = "pastel"
+executable = "pastel"
+version = "0.12.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.12.0"
+location = "sources/help.txt"
+sha256 = "c20dcda3bf3a3c857e1203c5815c55359fafb4bbc688fecd346ad703e3600178"
+items = ["color", "colorblind", "colorcheck", "complement", "darken", "desaturate", "distinct", "format", "gradient", "gray", "lighten", "list", "mix", "paint", "random", "rotate", "saturate", "set", "textcolor", "sort-by", "to-gray", "pick", "help", "version"]
+
+[[jobs]]
+id = "color"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "colorblind"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "colorcheck"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "complement"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "darken"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "desaturate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "distinct"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gradient"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gray"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lighten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "paint"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "random"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "saturate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "textcolor"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sort-by"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "to-gray"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pick"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "color"
+source_id = "help"
+kind = "operation"
+job = "color"
+target = "result"
+source = "color"
+flags = []
+
+[[coverage]]
+id = "colorblind"
+source_id = "help"
+kind = "operation"
+job = "colorblind"
+target = "result"
+source = "colorblind"
+flags = []
+
+[[coverage]]
+id = "colorcheck"
+source_id = "help"
+kind = "operation"
+job = "colorcheck"
+target = "result"
+source = "colorcheck"
+flags = []
+
+[[coverage]]
+id = "complement"
+source_id = "help"
+kind = "operation"
+job = "complement"
+target = "result"
+source = "complement"
+flags = []
+
+[[coverage]]
+id = "darken"
+source_id = "help"
+kind = "operation"
+job = "darken"
+target = "result"
+source = "darken"
+flags = []
+
+[[coverage]]
+id = "desaturate"
+source_id = "help"
+kind = "operation"
+job = "desaturate"
+target = "result"
+source = "desaturate"
+flags = []
+
+[[coverage]]
+id = "distinct"
+source_id = "help"
+kind = "operation"
+job = "distinct"
+target = "result"
+source = "distinct"
+flags = []
+
+[[coverage]]
+id = "format"
+source_id = "help"
+kind = "operation"
+job = "format"
+target = "result"
+source = "format"
+flags = []
+
+[[coverage]]
+id = "gradient"
+source_id = "help"
+kind = "operation"
+job = "gradient"
+target = "result"
+source = "gradient"
+flags = []
+
+[[coverage]]
+id = "gray"
+source_id = "help"
+kind = "operation"
+job = "gray"
+target = "result"
+source = "gray"
+flags = []
+
+[[coverage]]
+id = "lighten"
+source_id = "help"
+kind = "operation"
+job = "lighten"
+target = "result"
+source = "lighten"
+flags = []
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+job = "list"
+target = "result"
+source = "list"
+flags = []
+
+[[coverage]]
+id = "mix"
+source_id = "help"
+kind = "operation"
+job = "mix"
+target = "result"
+source = "mix"
+flags = []
+
+[[coverage]]
+id = "paint"
+source_id = "help"
+kind = "operation"
+job = "paint"
+target = "result"
+source = "paint"
+flags = []
+
+[[coverage]]
+id = "random"
+source_id = "help"
+kind = "operation"
+job = "random"
+target = "result"
+source = "random"
+flags = []
+
+[[coverage]]
+id = "rotate"
+source_id = "help"
+kind = "operation"
+job = "rotate"
+target = "result"
+source = "rotate"
+flags = []
+
+[[coverage]]
+id = "saturate"
+source_id = "help"
+kind = "operation"
+job = "saturate"
+target = "result"
+source = "saturate"
+flags = []
+
+[[coverage]]
+id = "set"
+source_id = "help"
+kind = "operation"
+job = "set"
+target = "result"
+source = "set"
+flags = []
+
+[[coverage]]
+id = "textcolor"
+source_id = "help"
+kind = "operation"
+job = "textcolor"
+target = "result"
+source = "textcolor"
+flags = []
+
+[[coverage]]
+id = "sort-by"
+source_id = "help"
+kind = "operation"
+job = "sort-by"
+target = "result"
+source = "sort-by"
+flags = []
+
+[[coverage]]
+id = "to-gray"
+source_id = "help"
+kind = "operation"
+job = "to-gray"
+target = "result"
+source = "to-gray"
+flags = []
+
+[[coverage]]
+id = "pick"
+source_id = "help"
+kind = "operation"
+job = "pick"
+target = "exclusion"
+source = "pick"
+flags = []
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+job = "help"
+target = "exclusion"
+source = "help"
+flags = []
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+job = "version"
+target = "exclusion"
+source = "pastel"
+flags = ["--version"]

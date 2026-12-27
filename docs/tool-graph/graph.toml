@@ -627,7 +627,8 @@ command = "sudo pacman -S tesseract"
 kind = "cli"
 collections = ["image"]
 evidence = "unverified; raycast 691,565 (Color Picker)"
-status = "candidate"
+status = "distilled"
+provider = "pastel"
 
 [tool.pastel.install.linux]
 with = "pacman"

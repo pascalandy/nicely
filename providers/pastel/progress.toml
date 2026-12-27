@@ -1,0 +1,236 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "707fa8eea52c2bef09c68dbb21c114128eae17239e22e2a1769234428071ba2e"
+
+[[jobs]]
+id = "color"
+source = "color"
+flags = []
+class = "command"
+wave = 1
+command = "pastel color"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "colorblind"
+source = "colorblind"
+flags = []
+class = "command"
+wave = 1
+command = "pastel colorblind"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "colorcheck"
+source = "colorcheck"
+flags = []
+class = "command"
+wave = 1
+command = "pastel colorcheck"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "complement"
+source = "complement"
+flags = []
+class = "command"
+wave = 1
+command = "pastel complement"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "darken"
+source = "darken"
+flags = []
+class = "command"
+wave = 1
+command = "pastel darken"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "desaturate"
+source = "desaturate"
+flags = []
+class = "command"
+wave = 1
+command = "pastel desaturate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "distinct"
+source = "distinct"
+flags = []
+class = "command"
+wave = 1
+command = "pastel distinct"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "format"
+source = "format"
+flags = []
+class = "command"
+wave = 1
+command = "pastel format"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "gradient"
+source = "gradient"
+flags = []
+class = "command"
+wave = 1
+command = "pastel gradient"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "gray"
+source = "gray"
+flags = []
+class = "command"
+wave = 1
+command = "pastel gray"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "lighten"
+source = "lighten"
+flags = []
+class = "command"
+wave = 1
+command = "pastel lighten"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list"
+source = "list"
+flags = []
+class = "command"
+wave = 1
+command = "pastel list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "mix"
+source = "mix"
+flags = []
+class = "command"
+wave = 1
+command = "pastel mix"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "paint"
+source = "paint"
+flags = []
+class = "command"
+wave = 1
+command = "pastel paint"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "random"
+source = "random"
+flags = []
+class = "command"
+wave = 1
+command = "pastel random"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "rotate"
+source = "rotate"
+flags = []
+class = "command"
+wave = 1
+command = "pastel rotate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "saturate"
+source = "saturate"
+flags = []
+class = "command"
+wave = 1
+command = "pastel saturate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "set"
+source = "set"
+flags = []
+class = "command"
+wave = 1
+command = "pastel set"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "textcolor"
+source = "textcolor"
+flags = []
+class = "command"
+wave = 1
+command = "pastel textcolor"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "sort-by"
+source = "sort-by"
+flags = []
+class = "command"
+wave = 1
+command = "pastel sort-by"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "to-gray"
+source = "to-gray"
+flags = []
+class = "command"
+wave = 1
+command = "pastel to-gray"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "pick"
+source = "pick"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+gap = "prompt"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "pastel"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

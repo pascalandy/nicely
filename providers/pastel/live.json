@@ -1,0 +1,399 @@
+{
+  "Cases": [
+    {
+      "ID": "pastel",
+      "Assertions": [
+        {
+          "Job": "color",
+          "ID": "color",
+          "Args": [
+            "color",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 704596706
+            }
+          }
+        },
+        {
+          "Job": "colorblind",
+          "ID": "colorblind",
+          "Args": [
+            "colorblind",
+            "prot",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 302035585
+            }
+          }
+        },
+        {
+          "Job": "colorcheck",
+          "ID": "colorcheck",
+          "Args": [
+            "colorcheck",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 19,
+              "crc32": 3876172489
+            }
+          }
+        },
+        {
+          "Job": "complement",
+          "ID": "complement",
+          "Args": [
+            "complement",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 2858156634
+            }
+          }
+        },
+        {
+          "Job": "darken",
+          "ID": "darken",
+          "Args": [
+            "darken",
+            "0.2",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 4289112575
+            }
+          }
+        },
+        {
+          "Job": "desaturate",
+          "ID": "desaturate",
+          "Args": [
+            "desaturate",
+            "0.3",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1312171384
+            }
+          }
+        },
+        {
+          "Job": "distinct",
+          "ID": "distinct",
+          "Args": [
+            "distinct",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 3
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format",
+          "Args": [
+            "format",
+            "hex",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 2251917755
+            }
+          }
+        },
+        {
+          "Job": "gradient",
+          "ID": "gradient",
+          "Args": [
+            "gradient",
+            "red",
+            "blue",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 10,
+              "crc32": 1677981323
+            }
+          }
+        },
+        {
+          "Job": "gray",
+          "ID": "gray",
+          "Args": [
+            "gray",
+            "0.4",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1464406053
+            }
+          }
+        },
+        {
+          "Job": "lighten",
+          "ID": "lighten",
+          "Args": [
+            "lighten",
+            "0.2",
+            "blue",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 321661725
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 139,
+              "crc32": 3958182066
+            }
+          }
+        },
+        {
+          "Job": "mix",
+          "ID": "mix",
+          "Args": [
+            "mix",
+            "red",
+            "blue",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1427625327
+            }
+          }
+        },
+        {
+          "Job": "paint",
+          "ID": "paint",
+          "Args": [
+            "paint",
+            "red",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 2368599114
+            }
+          }
+        },
+        {
+          "Job": "random",
+          "ID": "random",
+          "Args": [
+            "random",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 10
+            }
+          }
+        },
+        {
+          "Job": "rotate",
+          "ID": "rotate",
+          "Args": [
+            "rotate",
+            "90",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1234537421
+            }
+          }
+        },
+        {
+          "Job": "saturate",
+          "ID": "saturate",
+          "Args": [
+            "saturate",
+            "0.3",
+            "pink",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 2098815928
+            }
+          }
+        },
+        {
+          "Job": "set",
+          "ID": "set",
+          "Args": [
+            "set",
+            "red",
+            "50",
+            "blue",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1477093910
+            }
+          }
+        },
+        {
+          "Job": "sort-by",
+          "ID": "sort-by",
+          "Args": [
+            "sort-by",
+            "hue",
+            "blue",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2,
+              "crc32": 369814960
+            }
+          }
+        },
+        {
+          "Job": "textcolor",
+          "ID": "textcolor",
+          "Args": [
+            "textcolor",
+            "navy",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1352000201
+            }
+          }
+        },
+        {
+          "Job": "to-gray",
+          "ID": "to-gray",
+          "Args": [
+            "to-gray",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "crc32": 1414145004
+            }
+          }
+        },
+        {
+          "Job": "color",
+          "ID": "color-invalid",
+          "Args": [
+            "color",
+            "badcolor",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "gray",
+          "ID": "gray-invalid",
+          "Args": [
+            "gray",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "distinct",
+          "ID": "distinct-invalid",
+          "Args": [
+            "distinct",
+            "1000",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "complement",
+          "ID": "complement-invalid",
+          "Args": [
+            "complement",
+            "pick",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-invalid",
+          "Args": [
+            "format",
+            "bad",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}
