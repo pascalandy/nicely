@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // qaAxes are the axes of docs/qa/north-star.md, which each UAT judges as a
@@ -41,10 +43,15 @@ func missingAxes(protocol string) []string {
 	found := map[string]bool{}
 	var section string
 	var header []string
-	for line := range strings.Lines(protocol) {
-		line = strings.TrimRight(line, "\n")
-		if title, isHeading := strings.CutPrefix(line, "## "); isHeading {
-			section = title
+	for l := range markdown.Lines(protocol) {
+		if l.Kind != markdown.Prose {
+			header = nil
+			continue
+		}
+		line := strings.TrimRight(l.Raw, "\r\n")
+		if l.Level == 2 {
+			header = nil
+			section = l.Title
 			continue
 		}
 		switch section {
@@ -105,10 +112,15 @@ func correctionProblems(ledger string) []string {
 	var section string
 	var header []string
 	found, columns := false, false
-	for line := range strings.Lines(ledger) {
-		line = strings.TrimRight(line, "\n")
-		if title, isHeading := strings.CutPrefix(line, "## "); isHeading {
-			section = title
+	for l := range markdown.Lines(ledger) {
+		if l.Kind != markdown.Prose {
+			header = nil
+			continue
+		}
+		line := strings.TrimRight(l.Raw, "\r\n")
+		if l.Level == 2 {
+			header = nil
+			section = l.Title
 			continue
 		}
 		if section != "Corrections" {
@@ -142,4 +154,15 @@ func correctionProblems(ledger string) []string {
 		problems = append(problems, "the Corrections table has no Level and Owner columns")
 	}
 	return problems
+}
+
+func TestQAExamples(t *testing.T) {
+	const report = "## Report\n1. Automation:\n"
+	if slices.Contains(missingAxes(report), "Report: Automation") || !slices.Contains(missingAxes("~~~\n"+report+"~~~"), "Report: Automation") {
+		t.Fatal("report example supplied an axis")
+	}
+	const ledger = "## Corrections\n| Level | Owner |\n|---|---|\n| 2 | A |\n"
+	if len(correctionProblems(ledger)) != 0 || len(correctionProblems("~~~\n"+ledger+"~~~")) == 0 {
+		t.Fatal("ledger example supplied corrections")
+	}
 }
