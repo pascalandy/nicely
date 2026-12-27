@@ -99,14 +99,7 @@ func verified(action string, args []string, before, after lists) bool {
 			}
 		}
 	case "deduplicate":
-		seen := map[string]bool{}
-		for i, s := range lines {
-			if seen[s] {
-				lines[i] = ""
-			}
-			seen[s] = true
-		}
-		want["todo.txt"] = strings.Join(lines, "\n")
+		want["todo.txt"], _ = deduplicated(before["todo.txt"])
 	default:
 		n, _ := strconv.Atoi(args[0])
 		i := n - 1
@@ -157,4 +150,21 @@ func verified(action string, args []string, before, after lists) bool {
 		want["todo.txt"] = strings.Join(lines, "\n")
 	}
 	return maps.Equal(want, after)
+}
+
+func deduplicated(text string) (string, bool) {
+	lines := strings.Split(text, "\n")
+	seen := make(map[string]bool)
+	changed := false
+	for i, line := range lines {
+		if line == "" {
+			continue
+		}
+		if seen[line] {
+			lines[i] = ""
+			changed = true
+		}
+		seen[line] = true
+	}
+	return strings.Join(lines, "\n"), changed
 }

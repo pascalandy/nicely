@@ -77,7 +77,17 @@ func valid(action string, args []string, data lists) bool {
 		}
 	}
 	switch action {
-	case "add", "addm", "archive", "report", "deduplicate", "ls", "lsa", "lsp", "lsc", "lsprj", "files":
+	case "deduplicate":
+		_, changed := deduplicated(data["todo.txt"])
+		return changed
+	case "addm":
+		for line := range strings.SplitSeq(args[0], "\n") {
+			if strings.TrimSpace(line) == "" {
+				return false
+			}
+		}
+		return true
+	case "add", "archive", "report", "ls", "lsa", "lsp", "lsc", "lsprj", "files":
 		return true
 	case "lf", "addto":
 		_, ok := data[args[0]]
@@ -89,8 +99,12 @@ func valid(action string, args []string, data lists) bool {
 		return false
 	}
 	switch action {
+	case "do":
+		return !strings.HasPrefix(lines[n-1], "x ")
+	case "depri":
+		return priority.MatchString(lines[n-1])
 	case "pri":
-		return len(args[1]) == 1 && args[1][0] >= 'A' && args[1][0] <= 'Z'
+		return len(args[1]) == 1 && args[1][0] >= 'A' && args[1][0] <= 'Z' && !strings.HasPrefix(lines[n-1], "("+args[1]+") ")
 	case "move":
 		_, ok := data[args[1]]
 		return ok && args[1] != "todo.txt"
@@ -115,6 +129,9 @@ func Run(ctx context.Context, c provider.Call, manifest []byte, action string) (
 		} else if err != nil {
 			return bad(c)
 		}
+	}
+	if action == "addm" {
+		args = []string{strings.TrimSuffix(args[0], "\n")}
 	}
 	if !valid(action, args, data) {
 		return bad(c)
