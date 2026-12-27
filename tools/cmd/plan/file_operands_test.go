@@ -41,6 +41,7 @@ var ownOperands = map[string]bool{
 	"pandoc filename":       false,
 	"taskwarrior reference": false,
 	"todoman task":          true,
+	"units target":          false,
 	"uv state":              true,
 }
 
@@ -81,6 +82,8 @@ func TestFileOperand(t *testing.T) {
 		{"demo", "json-file", true, 0},
 		{"demo", "color", false, 0},
 		{"demo", "first", true, 0},
+		{"demo", "target", true, 0},
+		{"units", "target", false, 0},
 		{"gdal", "reference", true, 0},
 		{"taskwarrior", "reference", false, 0},
 		{"demo", "unreviewed", false, 1},
