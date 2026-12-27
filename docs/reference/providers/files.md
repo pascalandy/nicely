@@ -16,6 +16,7 @@ This page is part of [First-party providers](../providers.md).
 | `file` | external | `bzip2`, `file`, `gzip`, `sha256sum`, `xz` | none | none | Identify files, inspect compressed content, and compute and verify SHA-256 checksums | Distilled; verified with `just distill verify` |
 | `jdupes` | external | `jdupes` | none | none | Find duplicates, share extents, link or split files and manage hash databases | Eleven jobs verified. Deletion needs SDK trash support (COR-629). The verifier rejects symbolic links in output trees |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
+| `organize` | external | `organize` | none | none | Check, show and list rules, preview file changes and apply selected rules | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
 | `ripgrepall` | external | `rga`, `rg`, `pandoc`, `pdftotext`, `ffmpeg`, `ffprobe` | none | none | Search local documents, archives and media, count matches and list extraction adapters | Distilled; verified with `just distill verify` |
 | `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |

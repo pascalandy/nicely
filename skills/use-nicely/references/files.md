@@ -10,6 +10,7 @@
 | `file` | Identify file types, encodings, extensions and Apple codes, inspect trusted compressed files, or calculate and verify SHA-256 checksums. |
 | `jdupes` | Group duplicate files or list unique files. Share extents, link or split copies, or maintain hash databases. |
 | `ncdu` | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export. |
+| `organize` | Check, show and list rules. Preview file changes or apply rules by tag. |
 | `rename` | Rename, copy, or link many files by one rule for their names. Linux only. |
 | `ripgrepall` | Search the text inside PDF, Word, EPUB, HTML, archive, SQLite, and media files. Count or list the matches, and show the extractors, file types, and configuration schema. |
 | `rmlint` | Report empty and duplicate files in JSON or CSV. Mark originals in a folder, compare copies byte by byte, or filter saved reports. |
