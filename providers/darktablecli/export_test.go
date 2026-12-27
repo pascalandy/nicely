@@ -61,10 +61,11 @@ func TestRefusals(t *testing.T) {
 	write(t, "bad.xmp", []byte("<xmp/>"))
 	tool(t, save, raw)
 	bad := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
+	providertest.Refuses(t, Provider, call(t, nil, "-in.png", "out.bmp"), bad, dir)
 	for _, name := range []string{"missing/../-in.png", "cut.png", "cut.jpg", "cut.tif"} {
 		providertest.Refuses(t, Provider, call(t, nil, name, "out.png"), bad, dir)
 	}
-	for _, flags := range []map[string]string{{"width": "0"}, {"height": "-1"}, {"icc-type": "FILE"}, {"xmp": "bad.xmp"}} {
+	for _, flags := range []map[string]string{{"width": "0"}, {"width": "65536"}, {"height": "65536"}, {"height": "-1"}, {"icc-type": "FILE"}, {"xmp": "bad.xmp"}} {
 		providertest.Refuses(t, Provider, call(t, flags, "-in.png", "out.png"), bad, dir)
 	}
 	providertest.Refuses(t, Provider, call(t, map[string]string{"force": "true"}, "-in.png", "-in.png"), bad, dir)
@@ -146,5 +147,23 @@ func TestCancels(t *testing.T) {
 		providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: signal, Want: want, Paths: []string{in}}, func(ctx context.Context) contract.Outcome {
 			return export(ctx, call(t, nil, in, filepath.Join(dir, "out.png")))
 		})
+	}
+}
+
+func TestForceJPEGInput(t *testing.T) {
+	t.Chdir(t.TempDir())
+	var photo bytes.Buffer
+	if err := jpeg.Encode(&photo, image.NewRGBA(image.Rect(0, 0, 4, 3)), nil); err != nil {
+		t.Fatal(err)
+	}
+	write(t, "photo.JPEG", photo.Bytes())
+	write(t, "photo.JPEG.xmp", []byte("ignored"))
+	write(t, "existing.PNG", []byte("old"))
+	made := rendered(t)
+	tool(t, "test ! -e \"$1.xmp\" && test \"${2##*/}\" = export.png || exit 1\n"+save, made)
+	v, _ := run(t, call(t, map[string]string{"force": "true"}, "photo.JPEG", "existing.PNG"))
+	got, err := os.ReadFile("existing.PNG")
+	if v.Exit != 0 || err != nil || !bytes.Equal(got, made) {
+		t.Fatal(v, err)
 	}
 }
