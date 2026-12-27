@@ -126,3 +126,23 @@ other = "Remove completed and cancelled tasks from the snapshot"
 ["todoman.verify"]
 description = "Check deferred until Todoman applies the requested change"
 other = "Reread the private copy and verify the changed tasks"
+
+["todoman.force"]
+description = "Flag for delete and flush"
+other = "Confirm removal from the new snapshot"
+
+["todoman.ask-delete"]
+description = "Question before omitting one task"
+other = "Omit {{.Task}} from the new snapshot?"
+
+["todoman.ask-flush"]
+description = "Question before omitting finished tasks"
+other = "Omit all completed and cancelled tasks from the new snapshot?"
+
+["todoman.confirm"]
+description = "Missing or declined removal confirmation"
+other = "Task removal was not confirmed"
+
+["todoman.allow"]
+description = "How to authorize removal"
+other = "Confirm in a terminal or pass --force, including for a dry run"

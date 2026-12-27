@@ -701,6 +701,7 @@
             "tasks",
             "out",
             "A/a.ics",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -727,6 +728,7 @@
             "out",
             "A/a.ics",
             "--dry-run",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -748,6 +750,7 @@
             "tasks",
             "tasks",
             "A/a.ics",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -762,6 +765,7 @@
             "flush",
             "finished",
             "out",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -784,6 +788,7 @@
             "finished",
             "out",
             "--dry-run",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -804,6 +809,7 @@
             "flush",
             "finished",
             "tasks",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -953,6 +959,86 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-unconfirmed",
+          "Args": [
+            "delete",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-plan-unconfirmed",
+          "Args": [
+            "delete",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush-unconfirmed",
+          "Args": [
+            "flush",
+            "finished",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush-plan-unconfirmed",
+          "Args": [
+            "flush",
+            "finished",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
           }
         }
       ]

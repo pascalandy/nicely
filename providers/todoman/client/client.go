@@ -72,6 +72,15 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (R
 	if op == "done" && recurrence.MatchString(data.files[c.key]) {
 		return s.fail("TODOMAN_RECURRING", "recurring", "single")
 	}
+	if op == "delete" || op == "flush" {
+		yes, err := s.confirm(c)
+		if err != nil {
+			return s.failed()
+		}
+		if !yes {
+			return s.fail(contract.ConfirmationRequired, "confirm", "allow")
+		}
+	}
 	s.dir, err = os.MkdirTemp("", "todoman-")
 	if err != nil {
 		return s.failed()

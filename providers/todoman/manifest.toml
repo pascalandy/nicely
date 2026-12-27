@@ -296,10 +296,11 @@ properties = { id = { type = "string" }, message = { type = "string" } }
 [[commands]]
 path = "todoman delete"
 summary = "todoman.delete"
-examples = ["ncly todoman delete tasks out A/a.ics --dry-run"]
+examples = ["ncly todoman delete tasks out A/a.ics --force --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["todo"] }
+flags = [{ name = "force", summary = "todoman.force" }]
 args = [
   { name = "input", required = true, summary = "todoman.input" },
   { name = "output", required = true, summary = "todoman.output" },
@@ -329,10 +330,11 @@ properties = { id = { type = "string" }, message = { type = "string" } }
 [[commands]]
 path = "todoman flush"
 summary = "todoman.flush"
-examples = ["ncly todoman flush finished out --dry-run"]
+examples = ["ncly todoman flush finished out --force --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["todo"] }
+flags = [{ name = "force", summary = "todoman.force" }]
 args = [
   { name = "input", required = true, summary = "todoman.input" },
   { name = "output", required = true, summary = "todoman.output" },
