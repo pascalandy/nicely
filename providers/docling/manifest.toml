@@ -31,13 +31,14 @@ args = [
  { name = "input", required = true, summary = "docling.input" },
  { name = "output", required = true, summary = "docling.output" },
 ]
-flags = [{ name = "to", value = "format", summary = "docling.to" }, { name = "chunks-type", value = "type", summary = "docling.chunks" }, { name = "html-image-fetch", value = "mode", summary = "docling.fetch" }]
+flags = [{ name = "artifacts-path", value = "path", summary = "docling.artifacts" }, { name = "ocr", summary = "docling.ocr" }, { name = "tables", summary = "docling.tables" }, { name = "model-cache", value = "path", summary = "docling.cache" }, { name = "pipeline", value = "pipeline", summary = "docling.pipeline" }, { name = "enrich-picture-classes", summary = "docling.classify" }, { name = "to", value = "format", summary = "docling.to" }, { name = "chunks-type", value = "type", summary = "docling.chunks" }, { name = "html-image-fetch", value = "mode", summary = "docling.fetch" }]
 
 [commands.result.schema]
 type = "object"
 required = ["output", "format", "bytes_written"]
 [commands.result.schema.properties]
 output = { type = "string" }
+ocr_warning = { type = "string" }
 format = { type = "string" }
 bytes_written = { type = "integer", minimum = 1 }
 
@@ -46,6 +47,7 @@ type = "object"
 required = ["output", "format", "dry_run", "pending_checks"]
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
+ocr_warning = { type = "string" }
 format = { type = "string" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

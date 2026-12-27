@@ -8,7 +8,7 @@ other = "Convert a local document to a new file"
 
 ["docling.input"]
 description = "Docling input message"
-other = "Local DOCX, PPTX, XLSX, HTML, EPUB, CSV or text PDF file"
+other = "Local DOCX, PPTX, XLSX, HTML, EPUB, CSV, PDF or PNG file"
 
 ["docling.output"]
 description = "Docling output message"
@@ -72,7 +72,7 @@ other = "The input is unavailable or unsupported."
 
 ["docling.hint.invalid"]
 description = "Docling hint invalid message"
-other = "Choose a readable local DOCX, PPTX, XLSX, HTML, EPUB, CSV or text PDF file."
+other = "Choose a readable local DOCX, PPTX, XLSX, HTML, EPUB, CSV, PDF or PNG file."
 
 ["docling.error.exists"]
 description = "Docling error exists message"
@@ -92,8 +92,44 @@ other = "Check the format, stage and output directory with ncly describe docling
 
 ["docling.chunks"]
 description = "Chunking strategy for local HTML"
-other = "Use hierarchical with HTML and --to chunks"
+other = "Use hierarchical or hybrid with HTML and --to chunks"
 
 ["docling.fetch"]
 description = "Opt in to embedding sibling PNG files"
 other = "Use local with simple HTML and --to json"
+
+["docling.pipeline"]
+description = "Local PDF layout pipeline"
+other = "Choose native (default) or standard with optional OCR and tables"
+
+["docling.classify"]
+description = "Classify embedded PNGs locally"
+other = "Classify pictures with --html-image-fetch local --to json"
+
+["docling.error.cache"]
+description = "Required offline resource is missing"
+other = "The local model or tokenizer cache is missing or incomplete."
+
+["docling.hint.cache"]
+description = "Point Docling at an existing cache"
+other = "Check --model-cache or supply --artifacts-path with layout and the selected OCR or table models. See ncly skill view docling."
+
+["docling.cache"]
+description = "Local Hugging Face Hub directory for model-backed conversion"
+other = "Read the selected model or tokenizer from this local Hub cache"
+
+["docling.artifacts"]
+description = "Local Docling artifacts for PDF or PNG conversion"
+other = "Read layout, RapidOCR or TableFormer files from a local directory"
+
+["docling.ocr"]
+description = "Recognize text from a scan"
+other = "Use local RapidOCR with --pipeline standard and --artifacts-path"
+
+["docling.tables"]
+description = "Recover the positions of table cells"
+other = "Use local TableFormer with --pipeline standard and --artifacts-path"
+
+["docling.ocr-warning"]
+description = "OCR can report success despite recognition errors"
+other = "OCR can misread text even when conversion succeeds. Check words and cells against the original."

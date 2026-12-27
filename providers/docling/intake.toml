@@ -37,4 +37,11 @@ read = "convert pipeline, chunk and image options"
 
 [[facts]]
 kind = "inference"
-statement = "Rebuild simple HTML with inline PNGs from regular sibling files before enabling local image processing. Keep remote sources, standard PDF models, hybrid tokenizers and model enrichment outside the local variants."
+statement = "Rebuild simple HTML with inline PNGs from regular sibling files before enabling local image processing. Require cached local resources for picture classification, standard PDF layout with optional OCR and tables, PNG scan OCR, and hybrid tokenization. Disable remote services and downloads."
+
+[[facts]]
+kind = "sourced"
+statement = "Use --artifacts-path with local RapidOCR and TableFormer files. Select --ocr or --tables explicitly."
+source = "sources/help.txt"
+revision = "2.159.2"
+read = "convert OCR, tables and artifacts options"

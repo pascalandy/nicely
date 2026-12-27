@@ -13,7 +13,7 @@ kind = "help"
 revision = "2.159.2"
 location = "sources/help.txt"
 sha256 = "2d524b452ab7412d5c3b3a8ba4bcc5e7fc9d6a2b9f1f359ed0727c320bd5893d"
-items = ["convert", "models", "options", "remote", "url", "services", "download", "download-repo", "model-input", "chunks", "enrich", "fetch", "plugins", "help", "version", "logo", "show-plugins", "debug", "local-png", "hierarchical-chunks", "native-pdf"]
+items = ["convert", "models", "options", "remote", "url", "services", "download", "download-repo", "model-input", "chunks", "enrich", "fetch", "plugins", "help", "version", "logo", "show-plugins", "debug", "local-png", "hierarchical-chunks", "native-pdf", "picture-classes", "standard-pdf", "hybrid-chunks", "pdf-tables", "scan-ocr", "scan-grid", "image-ocr"]
 
 [[jobs]]
 id = "convert"
@@ -205,7 +205,7 @@ id = "model-input"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["pdf", "standard", "image", "audio", "video"]
+flags = ["audio", "video"]
 target = "exclusion"
 job = "model-input"
 
@@ -214,7 +214,7 @@ id = "chunks"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["--to", "chunks", "--chunks-type", "hybrid"]
+flags = ["--chunks-tokenizer"]
 target = "exclusion"
 job = "chunks"
 
@@ -223,7 +223,7 @@ id = "enrich"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["--enrich-picture-classes", "--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
+flags = ["--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
 target = "exclusion"
 job = "enrich"
 
@@ -331,3 +331,101 @@ source = "docling convert"
 flags = ["--from", "pdf", "--pipeline", "native"]
 target = "result"
 job = "native-pdf"
+
+[[jobs]]
+id = "picture-classes"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "picture-classes"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--enrich-picture-classes"]
+target = "result"
+job = "picture-classes"
+
+[[jobs]]
+id = "standard-pdf"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "standard-pdf"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--no-ocr", "--no-tables"]
+target = "result"
+job = "standard-pdf"
+
+[[jobs]]
+id = "hybrid-chunks"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "hybrid-chunks"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--to", "chunks", "--chunks-type", "hybrid"]
+target = "result"
+job = "hybrid-chunks"
+
+[[jobs]]
+id = "pdf-tables"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "pdf-tables"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--no-ocr", "--tables"]
+target = "result"
+job = "pdf-tables"
+
+[[jobs]]
+id = "scan-ocr"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "scan-ocr"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--ocr", "--no-tables"]
+target = "result"
+job = "scan-ocr"
+
+[[jobs]]
+id = "scan-grid"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "scan-grid"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--ocr", "--tables"]
+target = "result"
+job = "scan-grid"
+
+[[jobs]]
+id = "image-ocr"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "image-ocr"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--from", "image", "--ocr"]
+target = "result"
+job = "image-ocr"

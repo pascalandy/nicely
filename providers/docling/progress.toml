@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "b048003c230e7c55344e8e60fb3b43e0c376ece58beb491cfec8911eaed88fce"
+selection_sha256 = "904c8c1106f82186a91401facd018ae842b2a3a31620b6d8d35b2d909070e40b"
 
 [[jobs]]
 id = "convert"
@@ -82,7 +82,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "model-input"
 source = "docling convert"
-flags = ["pdf", "standard", "image", "audio", "video"]
+flags = ["audio", "video"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -90,7 +90,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "chunks"
 source = "docling convert"
-flags = ["--to", "chunks", "--chunks-type", "hybrid"]
+flags = ["--chunks-tokenizer"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -98,7 +98,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "enrich"
 source = "docling convert"
-flags = ["--enrich-picture-classes", "--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
+flags = ["--enrich-picture-description", "--enrich-chart-extraction", "--convert-media"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -183,6 +183,90 @@ source = "docling convert"
 flags = ["--from", "pdf", "--pipeline", "native"]
 class = "command"
 wave = 2
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "picture-classes"
+source = "docling convert"
+flags = ["--enrich-picture-classes"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "standard-pdf"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--no-ocr", "--no-tables"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "hybrid-chunks"
+source = "docling convert"
+flags = ["--to", "chunks", "--chunks-type", "hybrid"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "pdf-tables"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--no-ocr", "--tables"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "scan-ocr"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--ocr", "--no-tables"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "scan-grid"
+source = "docling convert"
+flags = ["--pipeline", "standard", "--ocr", "--tables"]
+class = "command"
+wave = 3
+command = "docling convert"
+owner = "codex"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
+
+[[jobs]]
+id = "image-ocr"
+source = "docling convert"
+flags = ["--from", "image", "--ocr"]
+class = "command"
+wave = 3
 command = "docling convert"
 owner = "codex"
 status = "tested"

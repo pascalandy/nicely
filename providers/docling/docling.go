@@ -62,7 +62,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		if len(call.Args) != 2 {
 			return failure(ctx, call, client.ErrUsage)
 		}
-		j := client.Conversion{Input: call.Args[0], Output: call.Args[1], Format: call.Flags["to"], Fetch: call.Flags["html-image-fetch"], Chunks: call.Flags["chunks-type"]}
+		j := client.Conversion{Input: call.Args[0], Output: call.Args[1], Format: call.Flags["to"], Fetch: call.Flags["html-image-fetch"], Chunks: call.Flags["chunks-type"], OCR: call.Flags["ocr"] == "true", Tables: call.Flags["tables"] == "true", Artifacts: call.Flags["artifacts-path"], Cache: call.Flags["model-cache"], Pipeline: call.Flags["pipeline"], Classify: call.Flags["enrich-picture-classes"] == "true"}
 		if j.Format == "" {
 			j.Format = "md"
 		}
@@ -81,6 +81,11 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 			data["bytes_written"] = size
 		}
 		provider.PrintLine(call, call.Printer.T(key, fields{"Path": provider.Display(j.Output)}))
+		if j.OCR {
+			warning := call.Printer.T("docling.ocr-warning", nil)
+			data["ocr_warning"] = warning
+			provider.PrintLine(call, warning)
+		}
 		return contract.Outcome{Data: data}
 	}
 }
@@ -91,6 +96,8 @@ func failure(ctx context.Context, call provider.Call, err error) contract.Outcom
 	}
 	code, key := contract.Runtime, "runtime"
 	switch {
+	case errors.Is(err, client.ErrCache):
+		code, key = contract.PrereqMissing, "cache"
 	case errors.Is(err, client.ErrMissing):
 		code, key = contract.PrereqMissing, "missing"
 	case errors.Is(err, client.ErrInput):

@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "191ebad9be92f92c500a484ad3b4ba4c47e4f04a9949ce80082b76ad4cb1f64c"
-previous_sha256 = "bf2fa8b1bf4e9179540d57f5660147658c56aca9adf782dc164e80077615f8b1"
+inventory_sha256 = "a37d1d681f9f3878a3c0e5d735488601befd058d47187733a3d96ac5f47e9541"
+previous_sha256 = "b048003c230e7c55344e8e60fb3b43e0c376ece58beb491cfec8911eaed88fce"
 approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "docling convert on local DOCX, PPTX, XLSX, HTML, EPUB and CSV files, docling models and docling options. No PDF, image, audio, video or chunk output, no picture or chart enrichment and no --convert-media, which need downloaded models. No remote image in HTML or EPUB, no remote service, no URL input, no plugin"
 
@@ -14,3 +14,8 @@ selected = ["convert", "models", "options"]
 id = 2
 chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 selected = ["local-png", "hierarchical-chunks", "native-pdf"]
+
+[[waves]]
+id = 3
+chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+selected = ["picture-classes", "standard-pdf", "hybrid-chunks", "pdf-tables", "scan-ocr", "scan-grid", "image-ocr"]

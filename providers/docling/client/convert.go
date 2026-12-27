@@ -17,17 +17,41 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-type Conversion struct{ Input, Output, Format, Chunks, Fetch string }
+type Conversion struct {
+	Input, Output, Format, Chunks, Fetch, Pipeline, Cache, Artifacts string
+	Classify, OCR, Tables                                            bool
+}
 
 func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, error) {
 	from := strings.TrimPrefix(strings.ToLower(filepath.Ext(j.Input)), ".")
-	if !slices.Contains([]string{"docx", "pptx", "xlsx", "html", "epub", "csv", "pdf"}, from) || strings.Contains(j.Input, "://") || platform.CheckRegularInput(j.Input) != nil {
+	if !slices.Contains([]string{"docx", "pptx", "xlsx", "html", "epub", "csv", "pdf", "png"}, from) || strings.Contains(j.Input, "://") || platform.CheckRegularInput(j.Input) != nil {
 		return 0, ErrInput
 	}
 	if !slices.Contains([]string{"md", "json", "yaml", "html", "text", "doctags", "latex", "chunks"}, j.Format) || j.Output == "-" || platform.CheckDistinctPaths(j.Input, j.Output) != nil {
 		return 0, ErrUsage
 	}
 	extra := []string{}
+	model := ""
+	if from == "png" {
+		if !j.OCR {
+			return 0, ErrUsage
+		}
+		info, err := os.Stat(j.Input)
+		if err != nil || info.Size() > 8<<20 {
+			return 0, ErrInput
+		}
+		data, err := os.ReadFile(j.Input)
+		if err != nil || !validPNG(data) {
+			return 0, ErrInput
+		}
+		from = "image"
+	}
+	if (j.OCR || j.Tables || j.Artifacts != "") && j.Pipeline != "standard" {
+		return 0, ErrUsage
+	}
+	if j.Pipeline != "" && (from != "pdf" && from != "image" || j.Pipeline != "standard" && j.Pipeline != "native") || j.Classify && j.Fetch != "local" {
+		return 0, ErrUsage
+	}
 	if from == "pdf" {
 		f, err := os.Open(j.Input)
 		if err != nil {
@@ -39,16 +63,35 @@ func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, err
 		if err != nil || string(magic[:]) != "%PDF-" {
 			return 0, ErrInput
 		}
+	}
+	if from == "pdf" || from == "image" {
 		if j.Format != "md" {
 			return 0, ErrUsage
 		}
-		extra = append(extra, "--pipeline", "native")
+		if j.Pipeline == "standard" {
+			extra = append(extra, "--pipeline", "standard")
+			if j.OCR || j.Tables || j.Artifacts != "" {
+				args, err := j.artifactArgs()
+				if err != nil {
+					return 0, err
+				}
+				extra = append(extra, args...)
+			} else {
+				model = layout
+				extra = append(extra, "--no-ocr", "--no-tables")
+			}
+		} else {
+			extra = append(extra, "--pipeline", "native")
+		}
 	}
 	if j.Format == "chunks" || j.Chunks != "" {
-		if from != "html" || j.Format != "chunks" || j.Chunks != "hierarchical" {
+		if from != "html" || j.Format != "chunks" || j.Chunks != "hierarchical" && j.Chunks != "hybrid" {
 			return 0, ErrUsage
 		}
-		extra = append(extra, "--chunks-type", "hierarchical")
+		if j.Chunks == "hybrid" {
+			model = tokenizer
+		}
+		extra = append(extra, "--chunks-type", j.Chunks)
 	}
 	var page []byte
 	fetch, mode := "none", "placeholder"
@@ -62,6 +105,18 @@ func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, err
 			return 0, err
 		}
 		fetch, mode = "local", "embedded"
+	}
+	if j.Classify {
+		model = classifier
+		extra = append(extra, "--enrich-picture-classes")
+	}
+	if j.Cache != "" && model == "" {
+		return 0, ErrUsage
+	}
+	if model != "" {
+		if err := c.requireCache(model, j.Cache); err != nil {
+			return 0, err
+		}
 	}
 	out := platform.FileOutput{Path: j.Output}
 	if err := out.Check(); err != nil {
@@ -107,10 +162,11 @@ func (j Conversion) verify(r io.Reader, images int) error {
 		index := 0
 		for line := range bytes.SplitSeq(b, []byte("\n")) {
 			var row struct {
-				Index *int   `json:"chunk_index"`
-				Text  string `json:"text"`
+				Tokens int    `json:"num_tokens"`
+				Index  *int   `json:"chunk_index"`
+				Text   string `json:"text"`
 			}
-			if json.Unmarshal(line, &row) != nil || row.Index == nil || *row.Index != index || strings.TrimSpace(row.Text) == "" {
+			if json.Unmarshal(line, &row) != nil || j.Chunks == "hybrid" && row.Tokens <= 0 || row.Index == nil || *row.Index != index || strings.TrimSpace(row.Text) == "" {
 				return ErrRun
 			}
 			index++
@@ -118,6 +174,14 @@ func (j Conversion) verify(r io.Reader, images int) error {
 	case "json", "yaml":
 		var doc struct {
 			Pictures []struct {
+				Meta struct {
+					Classification struct {
+						Predictions []struct {
+							Name       string   `json:"class_name"`
+							Confidence *float64 `json:"confidence"`
+						} `json:"predictions"`
+					} `json:"classification"`
+				} `json:"meta"`
 				Image struct {
 					URI string `json:"uri"`
 				} `json:"image"`
@@ -143,6 +207,17 @@ func (j Conversion) verify(r io.Reader, images int) error {
 				return ErrRun
 			}
 			for _, pic := range doc.Pictures {
+				if j.Classify {
+					predictions := pic.Meta.Classification.Predictions
+					if len(predictions) == 0 {
+						return ErrRun
+					}
+					for _, p := range predictions {
+						if p.Name == "" || p.Confidence == nil || *p.Confidence < 0 || *p.Confidence > 1 {
+							return ErrRun
+						}
+					}
+				}
 				if !embeddedPNG(pic.Image.URI) {
 					return ErrRun
 				}
