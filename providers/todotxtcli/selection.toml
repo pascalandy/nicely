@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "262a91312d4558cc40686169742283e1d4cc13693fc43f1323e60989fd303688"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["add", "add-many", "add-to", "list", "list-all", "priorities", "contexts", "projects", "list-file", "files", "complete", "prioritize", "deprioritize", "append", "prepend", "replace", "delete", "remove-term", "move", "archive", "deduplicate", "report"]

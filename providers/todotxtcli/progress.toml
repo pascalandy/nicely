@@ -1,0 +1,277 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "a47a54d65e012a29eaf44da0924d40db0d9828d8b4b0a19d428eb02505efa59d"
+
+[[jobs]]
+id = "add"
+source = "add"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli add"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "add-many"
+source = "addm"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli add-many"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "add-to"
+source = "addto"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli add-to"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "list"
+source = "ls"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli list"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "list-all"
+source = "lsa"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli list-all"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "priorities"
+source = "lsp"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli priorities"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "contexts"
+source = "lsc"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli contexts"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "projects"
+source = "lsprj"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli projects"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "list-file"
+source = "lf SRC"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli list-file"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "files"
+source = "lf"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli files"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "complete"
+source = "do"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli complete"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "prioritize"
+source = "pri"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli prioritize"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "deprioritize"
+source = "depri"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli deprioritize"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "append"
+source = "append"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli append"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "prepend"
+source = "prepend"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli prepend"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "replace"
+source = "replace"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli replace"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "delete"
+source = "del"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli delete"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "remove-term"
+source = "del NR TERM"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli remove-term"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "move"
+source = "move"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli move"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "archive"
+source = "archive"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli archive"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "deduplicate"
+source = "deduplicate"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli deduplicate"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "report"
+source = "report"
+class = "command"
+status = "tested"
+wave = 1
+owner = "author"
+command = "todotxtcli report"
+tool_version = "2.15.0"
+evidence = "providers/todotxtcli/live.json"
+
+[[jobs]]
+id = "help"
+source = "help"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shorthelp"
+source = "shorthelp"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "command"
+source = "command"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "listaddons"
+source = "listaddons"
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "todo.sh"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

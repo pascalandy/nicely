@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "todo.sh manages plain text tasks locally without credentials. Include every built-in task operation, both listfile results and both deletion forms. Help, version, built-in dispatch and add-on discovery are upkeep. Keep display, dating, auto-archive, configuration and numbering switches internal."
+source = "sources/help.txt"
+revision = "2.15.0"
+read = "Options and Built-in Actions"
+
+[[facts]]
+kind = "sourced"
+statement = "Plain mode provides numbered rows or tags, without JSON. Validate rows and resulting files in private copies. Pass -N and -a, use only a generated configuration and empty actions folder, and require explicit force before -f. Publish one fresh folder to avoid partial multi-file updates."
+source = "sources/help.txt"
+revision = "2.15.0"
+read = "Options -p, -d, -N, -a and -f, list, archive and move"
+
+[[experiments]]
+command = "todo.sh -d ./cfg -p -N -a -f lf"
+result = "With the thirteen add/list helpers alone, exit 127 for missing ls. Adding GNU ls allows file enumeration. Named lists, task edits, moving, archiving, deduplication and reporting need no further programs."
+
+[[experiments]]
+command = "todo.sh -d ./cfg -p -N -a deduplicate"
+result = "Exit 1 and TODO: No duplicate tasks found on an already unique list."

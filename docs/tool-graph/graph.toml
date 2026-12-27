@@ -4624,7 +4624,8 @@ kind = "cli"
 executable = "todo.sh"
 collections = ["tasks"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "todotxtcli"
 access = "open"
 
 [tool."todo.txt-cli".install.macos]

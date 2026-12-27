@@ -1,0 +1,168 @@
+["todotxtcli.summary"]
+description = "Task list summary message"
+other = "Read and edit local todo.txt lists"
+
+["todotxtcli.input"]
+description = "Task list input message"
+other = "Folder of plain .txt files including todo.txt"
+
+["todotxtcli.output"]
+description = "Task list output message"
+other = "New folder for the updated lists"
+
+["todotxtcli.text"]
+description = "Task list text message"
+other = "Task text, with newlines only for add-many"
+
+["todotxtcli.line"]
+description = "Task list line message"
+other = "Current positive task line number"
+
+["todotxtcli.file"]
+description = "Task list file message"
+other = "Simple .txt filename in the folder"
+
+["todotxtcli.priority"]
+description = "Task list priority message"
+other = "One uppercase letter A through Z"
+
+["todotxtcli.term"]
+description = "Task list term message"
+other = "A simple search word or tag"
+
+["todotxtcli.force"]
+description = "Task list force message"
+other = "Allow removal or movement in the new copy"
+
+["todotxtcli.bad"]
+description = "Task list bad message"
+other = "Invalid task, line, folder or argument"
+
+["todotxtcli.fix"]
+description = "Task list fix message"
+other = "Check the source lists and line numbers, and choose a new output folder."
+
+["todotxtcli.occupied"]
+description = "Task list occupied message"
+other = "That output already exists"
+
+["todotxtcli.fresh"]
+description = "Task list fresh message"
+other = "Choose an unused folder name."
+
+["todotxtcli.failed"]
+description = "Task list failed message"
+other = "Could not verify the task operation"
+
+["todotxtcli.retry"]
+description = "Task list retry message"
+other = "Inspect the source lists and tool version."
+
+["todotxtcli.plan"]
+description = "Task list plan message"
+other = "Would save the updated lists in {{.Output}}"
+
+["todotxtcli.saved"]
+description = "Task list saved message"
+other = "Saved the updated lists in {{.Output}}"
+
+["todotxtcli.shown"]
+description = "Task list shown message"
+one = "{{.Count}} matching entry"
+other = "{{.Count}} matching entries"
+
+["todotxtcli.confirm"]
+description = "Task list confirm message"
+other = "This action requires confirmation"
+
+["todotxtcli.allow"]
+description = "Task list allow message"
+other = "Review the selection and pass --force."
+
+["todotxtcli.cmd.add"]
+description = "Task list cmd.add message"
+other = "Add one task"
+
+["todotxtcli.cmd.add-many"]
+description = "Task list cmd.add-many message"
+other = "Add newline-separated tasks"
+
+["todotxtcli.cmd.add-to"]
+description = "Task list cmd.add-to message"
+other = "Add a task to another list"
+
+["todotxtcli.cmd.list"]
+description = "Task list cmd.list message"
+other = "List numbered tasks"
+
+["todotxtcli.cmd.list-all"]
+description = "Task list cmd.list-all message"
+other = "List tasks including the archive"
+
+["todotxtcli.cmd.priorities"]
+description = "Task list cmd.priorities message"
+other = "List prioritized tasks"
+
+["todotxtcli.cmd.contexts"]
+description = "Task list cmd.contexts message"
+other = "List distinct contexts"
+
+["todotxtcli.cmd.projects"]
+description = "Task list cmd.projects message"
+other = "List distinct projects"
+
+["todotxtcli.cmd.list-file"]
+description = "Task list cmd.list-file message"
+other = "List tasks in another file"
+
+["todotxtcli.cmd.files"]
+description = "Task list cmd.files message"
+other = "List available text files"
+
+["todotxtcli.cmd.complete"]
+description = "Task list cmd.complete message"
+other = "Mark a task complete without archiving"
+
+["todotxtcli.cmd.prioritize"]
+description = "Task list cmd.prioritize message"
+other = "Set a task priority"
+
+["todotxtcli.cmd.deprioritize"]
+description = "Task list cmd.deprioritize message"
+other = "Clear a task priority"
+
+["todotxtcli.cmd.append"]
+description = "Task list cmd.append message"
+other = "Append text to a task"
+
+["todotxtcli.cmd.prepend"]
+description = "Task list cmd.prepend message"
+other = "Prepend text to a task"
+
+["todotxtcli.cmd.replace"]
+description = "Task list cmd.replace message"
+other = "Replace task text"
+
+["todotxtcli.cmd.delete"]
+description = "Task list cmd.delete message"
+other = "Clear a task line"
+
+["todotxtcli.cmd.remove-term"]
+description = "Task list cmd.remove-term message"
+other = "Remove a term from a task"
+
+["todotxtcli.cmd.move"]
+description = "Task list cmd.move message"
+other = "Move a task to another list"
+
+["todotxtcli.cmd.archive"]
+description = "Task list cmd.archive message"
+other = "Move completed tasks into done.txt"
+
+["todotxtcli.cmd.deduplicate"]
+description = "Task list cmd.deduplicate message"
+other = "Clear repeated task lines"
+
+["todotxtcli.cmd.report"]
+description = "Task list cmd.report message"
+other = "Archive completed tasks and record open and done counts"
