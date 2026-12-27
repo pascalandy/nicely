@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "phockup copy"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "1.13.0"
+evidence = "providers/phockup/live.json"
 
 [[jobs]]
 id = "preview"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "phockup preview"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "1.13.0"
+evidence = "providers/phockup/live.json"
 
 [[jobs]]
 id = "move"
