@@ -4,6 +4,7 @@ package client
 import (
 	"cmp"
 	"context"
+	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -38,11 +39,23 @@ func Read(ctx context.Context, c provider.Call, manifest []byte) (Result, *contr
 	if !prepare(&p, op, arg, c.Flags) {
 		return invalid(c)
 	}
+	if op == "media" {
+		dir, err := os.MkdirTemp("", "ncly-pandoc-")
+		if err != nil {
+			out := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
+			return Result{}, &out
+		}
+		defer func() { _ = os.RemoveAll(dir) }()
+		if err = mediaWriter(&p, dir); err != nil {
+			out := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
+			return Result{}, &out
+		}
+	}
 	end, problem := wrap.Exec(ctx, c, p)
 	if problem != nil {
 		return Result{}, problem
 	}
-	if op == "convert" {
+	if op == "convert" || op == "media" {
 		// Pandoc can return success after silently reinterpreting the source bytes.
 		if strings.Contains(string(end.Stderr), "is not UTF-8 encoded: falling back to latin1.") {
 			return invalid(c)
@@ -85,13 +98,15 @@ func prepare(p *wrap.Program, op, arg string, flags map[string]string) bool {
 			return false
 		}
 		if op == "media" {
-			p.Env["PANDOC_DOCUMENT"] = arg
 			reader := cmp.Or(flags["from"], "docx")
 			if !mediaReader(reader) {
 				return false
 			}
-			p.Env["PANDOC_READER"] = reader
-			p.Args = []string{"lua", "-E", "-e", extract}
+			path := platform.FileArg(arg)
+			if !filepath.IsAbs(path) {
+				path = "./" + path
+			}
+			p.Args = []string{"--sandbox", "--from=" + reader, "", "--", path}
 			break
 		}
 		from, to := cmp.Or(flags["from"], "markdown"), cmp.Or(flags["to"], "html")
@@ -151,15 +166,25 @@ local ok, n = pcall(f)
 assert(ok and type(n) == "number" and math.abs(n) < math.huge, "invalid expression")
 print(n)`
 
-// Read only the embedded media bag. Never fetch references or unpack paths.
+// The sandbox reads the document. Only this fixed writer sees the media bag.
+func mediaWriter(p *wrap.Program, dir string) error {
+	path := dir + "/bag.lua"
+	if err := os.WriteFile(path, []byte(extract), 0o600); err != nil {
+		return err
+	}
+	if !filepath.IsAbs(path) {
+		path = "./" + path
+	}
+	p.Args[2] = "--to=" + path
+	return nil
+}
+
 const extract = `
-local file = assert(io.open(os.getenv("PANDOC_DOCUMENT"), "rb"))
-local ok = pcall(pandoc.read, file:read("a"), os.getenv("PANDOC_READER"))
-file:close()
-assert(ok, "invalid DOCX")
-local rows = pandoc.List()
-for name, mime, bytes in pandoc.mediabag.items() do
-  local hex = bytes:gsub(".", function(c) return string.format("%02x", c:byte()) end)
-  rows:insert({name=name, mime=mime, hex=hex})
-end
-print(pandoc.json.encode(rows))`
+function Writer()
+ local rows = pandoc.List()
+ for name, mime, bytes in pandoc.mediabag.items() do
+   local hex = bytes:gsub(".", function(c) return string.format("%02x", c:byte()) end)
+   rows:insert({name=name, mime=mime, hex=hex})
+ end
+ return pandoc.json.encode(rows)
+end`

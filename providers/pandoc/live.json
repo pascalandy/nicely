@@ -785,7 +785,7 @@
             "Files": {
               "export-from.out": {
                 "Exists": true,
-                "Prefix": "3c703e232048656c6c6f3c2f703e"
+                "Prefix": "232048656c6c6f0a"
               }
             }
           }
@@ -810,7 +810,7 @@
               }
             },
             "Fields": {
-              "crc32": 137434052
+              "crc32": 831927574
             }
           }
         },

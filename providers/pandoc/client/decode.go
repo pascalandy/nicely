@@ -26,7 +26,7 @@ func decode(op, arg, text string) (Result, bool) {
 		r.Bytes = 0
 		for _, item := range rows {
 			data, err := hex.DecodeString(item.Hex)
-			if err != nil || item.Name == "" || item.Mime == "" {
+			if err != nil || !safeName(item.Name) || item.Mime == "" {
 				return r, false
 			}
 			r.Bytes += len(data)

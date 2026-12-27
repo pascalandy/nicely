@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -127,3 +128,10 @@ func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, *con
 }
 
 func directory(path string) string { dir, _ := filepath.Split(path); return dir }
+
+// PrivateOutputs runs once at provider startup, before starting workers.
+// Preserve any stricter owner restrictions from the invoking process.
+func PrivateOutputs() {
+	old := syscall.Umask(0o077)
+	syscall.Umask(old | 0o077)
+}

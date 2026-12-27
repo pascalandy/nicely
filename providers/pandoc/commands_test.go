@@ -35,8 +35,8 @@ func TestCommands(t *testing.T) {
 		{"lua", "2+3", "lua", "5"},
 		{"convert", "-note", "--sandbox", "<p>-note</p>"},
 		{"convert", "link/../-note", "--sandbox", "<p>real/-note</p>"},
-		{"media", "-note", "lua", `[{"name":"-note","mime":"image/png","hex":"00"}]`},
-		{"media", "link/../-note", "lua", `[{"name":"real/-note","mime":"image/png","hex":"00"}]`},
+		{"media", "-note", "--sandbox", `[{"name":"-note","mime":"image/png","hex":"00"}]`},
+		{"media", "link/../-note", "--sandbox", `[{"name":"real/-note","mime":"image/png","hex":"00"}]`},
 	} {
 		t.Run(tt.op+"/"+tt.arg, func(t *testing.T) {
 			script := `[ "$1" = '` + tt.first + `' ] || exit 42

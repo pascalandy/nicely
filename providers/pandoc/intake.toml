@@ -30,7 +30,7 @@ result = "One image/png of 68 bytes"
 
 [[experiments]]
 command = "pandoc with --print-default-data-file=bad, --list-extensions=bad, --print-highlight-style=bad and -f json on Markdown, separately"
-result = "97 Could not find data file, 6 bad is not a recognized reader or writer format, 6 Unknown highlight-style bad, 64 JSON parse error:. Fixed Lua assertions identify invalid DOCX and invalid expression."
+result = "97 Could not find data file, 6 bad is not a recognized reader or writer format, 6 Unknown highlight-style bad, 64 JSON parse error:. The original Lua assertions identify invalid DOCX and invalid expression. Media now uses sandboxed archive readers with a fixed Lua writer."
 
 [[experiments]]
 command = "pandoc --sandbox with -f bad or -t bad on note.md"

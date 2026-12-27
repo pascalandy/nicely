@@ -48,9 +48,12 @@ func (j Job) render(ctx context.Context, c provider.Call, dir string) ([]byte, *
 		path = "./" + path
 	}
 	if j.op == "extract" {
-		p.Env["PANDOC_DOCUMENT"] = j.input
-		p.Env["PANDOC_READER"] = j.from
-		raw, o := run("lua", "-E", "-e", extract)
+		p.Args = []string{"--sandbox", "--from=" + j.from, "", "--", path}
+		if err := mediaWriter(&p, dir); err != nil {
+			out := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
+			return nil, &out
+		}
+		raw, o := run(p.Args...)
 		if o != nil {
 			return nil, o
 		}
