@@ -15,6 +15,7 @@
 | `qsv` | Clean, filter, sort, join, compare, split, summarize, pivot, validate, chart, or convert CSV files. Run SQL on CSV files. Read or write Excel, ODS, SPSS, and Stata files. |
 | `sqlite` | Query, change, import, export, back up, restore, or repair a SQLite database. |
 | `sqliteutils` | Run SQL on SQLite databases or in memory. Import records and files, update rows, inspect schemas, reshape tables, and manage views, indexes, foreign keys, and triggers for row counts. Search full text, optimize databases, toggle write-ahead logging, or dump SQL. |
+| `units` | Convert measurements, reduce expressions, list compatible units and definitions, locate the GNU Units database, check it or trace individual checks. |
 | `visidata` | Read, sort, convert, and profile local tables. Inspect a cell or list options. |
 | `xlsx2csv` | Convert Excel worksheets to CSV or TSV. Choose delimiters and quotation marks. Select a sheet by number or name. Filter sheets by name or visibility. Include hidden rows or hyperlinks. Format dates, times, and numbers. Expand merged cells. |
 | `yq` | Query, edit, convert, or merge YAML, TOML, XML, CSV, INI, HCL, and front matter. |

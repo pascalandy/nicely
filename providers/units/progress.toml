@@ -1,0 +1,109 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "cfcbc20c9c0af478e28d99f89aca32cb33754c6906265e86ff4cfc5470acbff5"
+
+[[jobs]]
+id = "convert"
+source = "units"
+flags = []
+class = "command"
+wave = 1
+command = "units convert"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:8"
+owner = "codex"
+
+[[jobs]]
+id = "reduce"
+source = "units"
+flags = ["-t"]
+class = "command"
+wave = 1
+command = "units reduce"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:25"
+owner = "codex"
+
+[[jobs]]
+id = "list"
+source = "units"
+flags = ["--list-units"]
+class = "command"
+wave = 1
+command = "units list"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:53"
+owner = "codex"
+
+[[jobs]]
+id = "compatible"
+source = "units"
+flags = ["--conformable"]
+class = "command"
+wave = 1
+command = "units compatible"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:39"
+owner = "codex"
+
+[[jobs]]
+id = "check"
+source = "units"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "units check"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:66"
+owner = "codex"
+
+[[jobs]]
+id = "trace"
+source = "units"
+flags = ["--check-verbose"]
+class = "command"
+wave = 1
+command = "units trace"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:80"
+owner = "codex"
+
+[[jobs]]
+id = "file"
+source = "units"
+flags = ["--unitsfile"]
+class = "command"
+wave = 1
+command = "units file"
+status = "tested"
+tool_version = "2.27"
+evidence = "providers/units/live.json:93"
+owner = "codex"
+
+[[jobs]]
+id = "help"
+source = "units"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "units"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "info"
+source = "units"
+flags = ["--info"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -21,6 +21,7 @@ This page is part of [First-party providers](../providers.md).
 | `qsv` | external | `qsv` | none | none | Query, clean, join, summarize, check, chart, and convert local CSV files | Distilled; verified with `just distill verify` |
 | `sqlite` | external | `sqlite3` | none | none | Query, change, export, import, copy, repair, and inspect SQLite databases and archives | Distilled; verified with `just distill verify` |
 | `sqliteutils` | external | `sqlite-utils` | none | none | Import records, query and maintain SQLite databases, manage full-text indexes and dump SQL | Distilled |
+| `units` | external | `units` | none | none | Convert measurements, find compatible units and inspect or check the GNU Units database | Distilled; verified with `just distill verify` |
 | `visidata` | external | `visidata` | `sqlite3`, `python3` | none | Read, sort, convert and profile local tables | Distilled; verified with `just distill verify` |
 | `xlsx2csv` | external | `xlsx2csv` | none | none | Convert Excel worksheets to CSV | Distilled; verified with `just distill verify` |
 | `yq` | external | `yq` | none | none | Query, change, convert, and check YAML, TOML, XML, CSV, INI, and other local data files | Distilled; verified with `just distill verify` |

@@ -1,0 +1,68 @@
+["units.summary"]
+description = "GNU Units summary"
+other = "Convert quantities and inspect GNU Units definitions offline"
+
+["units.arg.expression"]
+description = "GNU Units arg expression"
+other = "Quantity or expression in GNU Units syntax"
+
+["units.arg.target"]
+description = "GNU Units arg target"
+other = "Target unit or a semicolon-separated list of units"
+
+["units.invalid"]
+description = "GNU Units invalid"
+other = "GNU Units could not evaluate this expression."
+
+["units.hint"]
+description = "GNU Units hint"
+other = "Check the spelling and dimensions with ncly units list and ncly units compatible m. Use a single line per expression."
+
+["units.result"]
+description = "GNU Units result"
+other = "{{.Text}}"
+
+["units.valid"]
+description = "GNU Units valid"
+one = "The database passed the check (one unit)."
+other = "The database passed the check ({{.Count}} units)."
+
+["units.empty"]
+description = "GNU Units empty"
+other = "No compatible units found."
+
+["units.inverse"]
+description = "GNU Units inverse"
+other = "Reciprocal conversion: {{.Text}}"
+
+["units.command.convert"]
+description = "GNU Units command convert"
+other = "Convert a quantity to one or more target units"
+
+["units.command.reduce"]
+description = "GNU Units command reduce"
+other = "Show a definition or reduce an expression to primitive units"
+
+["units.command.compatible"]
+description = "GNU Units command compatible"
+other = "Find units with the same dimensions"
+
+["units.command.list"]
+description = "GNU Units command list"
+other = "List installed units and definitions"
+
+["units.system"]
+description = "GNU Units system"
+other = "Unit system, such as si, gaussian, natural or planck"
+
+["units.command.check"]
+description = "GNU Units command check"
+other = "Check installed definitions for consistency"
+
+["units.command.trace"]
+description = "GNU Units command trace"
+other = "Show each step of the definition check"
+
+["units.command.file"]
+description = "GNU Units command file"
+other = "Locate the installed definitions file"

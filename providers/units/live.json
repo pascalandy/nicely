@@ -1,0 +1,281 @@
+{
+  "Cases": [
+    {
+      "ID": "units",
+      "Assertions": [
+        {
+          "Job": "convert",
+          "ID": "convert",
+          "Args": [
+            "convert",
+            "2 m",
+            "cm",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "value": 200,
+              "reciprocal": false,
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "reduce",
+          "ID": "reduce",
+          "Args": [
+            "reduce",
+            "ft",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "compatible",
+          "ID": "compatible",
+          "Args": [
+            "compatible",
+            "m",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 631
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7555
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true,
+              "count": 7360
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace",
+          "Args": [
+            "trace",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7680
+            }
+          }
+        },
+        {
+          "Job": "file",
+          "ID": "file",
+          "Args": [
+            "file",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "absolute": true
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-system",
+          "Args": [
+            "list",
+            "--system",
+            "gaussian",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7559
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-system",
+          "Args": [
+            "check",
+            "--system",
+            "gaussian",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7364
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace-system",
+          "Args": [
+            "trace",
+            "--system",
+            "gaussian",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 7684
+            }
+          }
+        },
+        {
+          "Job": "reduce",
+          "ID": "function",
+          "Args": [
+            "reduce",
+            "tempC",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "compatible",
+          "ID": "time",
+          "Args": [
+            "compatible",
+            "s",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 123
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "temperature",
+          "Args": [
+            "convert",
+            "tempC(20)",
+            "tempF",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "value": 68
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "reciprocal",
+          "Args": [
+            "convert",
+            "2Hz",
+            "s",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "value": 0.5,
+              "reciprocal": true
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "mixed",
+          "Args": [
+            "convert",
+            "1m",
+            "ft;in",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "value": 3,
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "dimensions",
+          "Args": [
+            "convert",
+            "m",
+            "s",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "reduce",
+          "ID": "unknown",
+          "Args": [
+            "reduce",
+            "badunit",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "compatible",
+          "ID": "no-match",
+          "Args": [
+            "compatible",
+            "m^19",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "compatible",
+          "ID": "invalid",
+          "Args": [
+            "compatible",
+            "badunit",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2
+          }
+        }
+      ]
+    }
+  ]
+}

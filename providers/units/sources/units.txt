@@ -1,0 +1,144 @@
+GNU Units version 2.27
+With readline, with UTF-8, locale C
+
+Default units data file is '/usr/local/share/units/definitions.units'
+Default personal units file: .units
+
+Copyright (C) 2026 Free Software Foundation, Inc.
+GNU Units comes with ABSOLUTELY NO WARRANTY.
+You may redistribute copies of GNU Units
+under the terms of the GNU General Public License.
+
+
+Usage: units [options] ['from-unit' 'to-unit']
+
+Options:
+    -h, --help           show this help and exit
+        --list-units     show a list of all units and exit
+    -c, --check          check that all units reduce to primitive units
+        --check-verbose  like --check, but lists units as they are checked
+        --verbose-check    so you can find units that cause endless loops
+    -d, --digits         show output to specified number of digits (default: 8)
+    -e, --exponential    exponential format output
+    -f, --file           specify a units data file (-f '' loads default file)
+    -H, --history        specify readline history file (-H '' disables history)
+    -L, --log            specify a file to log conversions
+    -l, --locale         specify a desired locale
+    -m, --minus          make - into a subtraction operator (default)
+        --oldstar        use old '*' precedence, higher than '/'
+        --newstar        use new '*' precedence, equal to '/'
+    -n, --nolists        disable conversion to unit lists
+    -S, --show-factor    show non-unity factor before 1|x in multi-unit output
+        --conformable    in non-interactive mode, show all conformable units
+    -o, --output-format  specify printf numeric output format (default: %.8g)
+    -p, --product        make '-' into a product operator
+    -q, --quiet          suppress prompting
+        --silent         same as --quiet
+    -s, --strict         suppress reciprocal unit conversion (e.g., Hz<->s)
+    -v, --verbose        show slightly more verbose output
+        --compact        suppress printing of tab, '*', and '/' character
+    -1, --one-line       suppress the second line of output
+    -t, --terse          terse output (--strict --compact --quiet --one-line)
+    -r, --round          round last element of unit list output to an integer
+    -U, --unitsfile      show units data filename and exit
+    -u, --units          specify a CGS units system or natural units system:
+                            gauss[ian],esu,emu,hlu,natural,natural-gauss,
+                            hartree,planck,planck-red,si
+    -V, --version        show version, data filenames (with -t: version only)
+    -I, --info           show version, files, and program properties
+
+To learn about the available units look in '/usr/local/share/units/definitions.units'
+
+Report bugs to adrianm@gnu.org.
+
+.BR "MYUNITSFILE"
+Specifies your personal units data file.  If this variable exists,
+\fIunits\fP uses its value rather than searching your home
+directory for \(oq\f(CW.units\fR\(cq.  The personal units file will not be
+loaded if any data files are given using the \(oq\f(CW-f\fR\(cq option.
+.TP
+.BR "PAGER"
+Specifies the pager to use for help and for displaying the conformable
+units.  The help function browses the units database and calls
+the pager using the \(oq\f(CW+n\fR\(cq\fIn\fP syntax for specifying a line
+number.  The default pager is \fImore\fP; \%\f(CWPAGER\fR can be used
+to specify alternatives such as \fIless\fP, \fIpg\fP,
+\fIemacs\fP, or \fIvi\fP.
+.TP
+.BR "UNITS_ENGLISH"
+Set to either \%\(oq\f(CWUS\fR\(cq or
+\%\(oq\f(CWGB\fR\(cq to choose United States or British volume definitions,
+overriding the default from your locale.
+.TP
+.BR "UNITSFILE"
+Specifies the units data file to use (instead of the default).
+You can only specify a single units data file using this environment
+variable.  If units data files are given using the \(oq\f(CW-f\fR\(cq option,
+the file specified by \%\f(CWUNITSFILE\fR will be not be loaded unless the
+\(oq\f(CW-f\fR\(cq option is given with the empty string
+(\%\(oq\f(CWunits\ -f\ ""\fR\(cq).
+units -f '' -H '' --compact -1 m cm
+100
+exit 0
+units -f '' -H '' --compact -1 2Hz s
+reciprocal conversion
+0.5
+exit 0
+units -f '' -H '' --compact -1 m s
+conformability error
+1 m
+1 s
+exit 1
+units -f '' -H '' --compact -1 badunit
+Unknown unit 'badunit'
+exit 1
+units -f '' -H '' --compact -1 1+
+Error in '1+': Parse error
+exit 1
+units -f '' -H '' --compact -1 ft
+foot = 12 inch = 0.3048 m
+exit 0
+units -f '' -H '' --compact -1 1m ft;in
+3;3.3700787
+exit 0
+units -f '' -H '' --compact -1 --conformable m^19
+No matching units found.
+exit 0
+units -f '' -H '' --compact -1 --check
+Currency exchange rates from exchangerate-api.com (USD base) on 2026-04-01
+Crypto prices from coingecko.com on 2026-04-01
+Precious metals prices from packetizer.com on 2026-04-01
+Consumer price index data from US BLS, 2026-03-28
+7360 units, 125 prefixes, 180 nonlinear units
+
+exit 0
+units -f '' -H '' --compact -1 --unitsfile
+/usr/local/share/units/definitions.units
+exit 0
+units -f '' -H '' --compact -1 --list-units
+"                                      arcsec
+$                                      dollar
+$in                                    <nonlinear>
+%                                      percent
+'                                      arcmin
+''                                     "
+A                                      <primitive unit>
+exit 0
+units -f '' -H '' --compact -1 --check-verbose
+Currency exchange rates from exchangerate-api.com (USD base) on 2026-04-01
+Crypto prices from coingecko.com on 2026-04-01
+Precious metals prices from packetizer.com on 2026-04-01
+Consumer price index data from US BLS, 2026-03-28
+7360 units, 125 prefixes, 180 nonlinear units
+
+doing function '$in'
+exit 0
+units -f '' -H '' --compact -1 --conformable m
+DISPLACEMENT
+DISTANCE
+ELONGATION
+FL
+Gf
+Grafut
+IERS_earthradius_equatorial
+exit 0

@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+domain = "units"
+
+[programs.units]
+version = "2.27"
+probe = ["--version"]
+install = { brew = ["brew", "install", "gnu-units"] }
+
+[[commands]]
+path = "units"
+summary = "units.summary"
+examples = ["ncly units convert '2 m' cm", "ncly units reduce ft --json"]
+
+[[commands]]
+path = "units convert"
+summary = "units.command.convert"
+examples = ["ncly units convert '2 m' 'cm'", "ncly units convert '2 m' 'cm' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+args = [
+  { name = "expression", required = true, summary = "units.arg.expression" },
+  { name = "target", required = true, summary = "units.arg.target" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "count", "values", "value", "reciprocal", "target"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+count = { type = "integer" }
+values = { type = "array", items = { type = "number" } }
+value = { type = "number" }
+reciprocal = { type = "boolean" }
+target = { type = "string" }
+
+[[commands]]
+path = "units reduce"
+summary = "units.command.reduce"
+examples = ["ncly units reduce 'ft'", "ncly units reduce 'ft' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+args = [
+  { name = "expression", required = true, summary = "units.arg.expression" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "count"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "units compatible"
+summary = "units.command.compatible"
+examples = ["ncly units compatible 'm'", "ncly units compatible 'm' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+args = [
+  { name = "expression", required = true, summary = "units.arg.expression" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "count"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "units list"
+summary = "units.command.list"
+examples = ["ncly units list", "ncly units list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+flags = [{ name = "system", value = "name", summary = "units.system" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "count"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "units check"
+summary = "units.command.check"
+examples = ["ncly units check", "ncly units check --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+flags = [{ name = "system", value = "name", summary = "units.system" }]
+
+[commands.result.schema]
+type = "object"
+required = ["valid", "count"]
+
+[commands.result.schema.properties]
+valid = { type = "boolean" }
+count = { type = "integer" }
+
+[[commands]]
+path = "units trace"
+summary = "units.command.trace"
+examples = ["ncly units trace", "ncly units trace --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+flags = [{ name = "system", value = "name", summary = "units.system" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "count"]
+
+[commands.result.schema.properties]
+text = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "units file"
+summary = "units.command.file"
+examples = ["ncly units file", "ncly units file --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["units"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path", "absolute"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+absolute = { type = "boolean" }

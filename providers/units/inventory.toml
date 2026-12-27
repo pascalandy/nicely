@@ -1,0 +1,192 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "units"
+executable = "units"
+public_name = "units"
+version = "2.27"
+
+[[sources]]
+id = "units"
+kind = "manual"
+revision = "2.27"
+location = "sources/units.txt"
+sha256 = "8071286749b9191c179ce3fda69586467ab3dd39ebbf25dca20839bff37b5d72"
+items = ["convert", "reduce", "list", "compatible", "check", "trace", "file", "help", "version", "info", "list-system", "check-system", "trace-system"]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reduce"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compatible"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "reduce"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["-t"]
+target = "result"
+job = "reduce"
+
+[[coverage]]
+id = "list"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--list-units"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "compatible"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--conformable"]
+target = "result"
+job = "compatible"
+
+[[coverage]]
+id = "check"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--check"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "trace"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--check-verbose"]
+target = "result"
+job = "trace"
+
+[[coverage]]
+id = "file"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--unitsfile"]
+target = "result"
+job = "file"
+
+[[coverage]]
+id = "help"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "info"
+source_id = "units"
+kind = "operation"
+source = "units"
+flags = ["--info"]
+target = "exclusion"
+job = "info"
+
+[[coverage]]
+id = "list-system"
+source_id = "units"
+kind = "flag"
+source = "units"
+flags = ["--list-units", "--units"]
+target = "parameter"
+job = "list"
+name = "system"
+assertion = "list-system"
+
+[[coverage]]
+id = "check-system"
+source_id = "units"
+kind = "flag"
+source = "units"
+flags = ["--check", "--units"]
+target = "parameter"
+job = "check"
+name = "system"
+assertion = "check-system"
+
+[[coverage]]
+id = "trace-system"
+source_id = "units"
+kind = "flag"
+source = "units"
+flags = ["--check-verbose", "--units"]
+target = "parameter"
+job = "trace"
+name = "system"
+assertion = "trace-system"

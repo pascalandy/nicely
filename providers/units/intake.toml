@@ -1,0 +1,28 @@
+[[facts]]
+kind = "sourced"
+statement = "GNU Units converts expressions, including reciprocal and mixed units, and reduces one operand to a definition or primitive dimensions. It lists all or compatible units, checks definitions with an optional trace and locates the database. Help, version and build information describe the installation."
+source = "sources/units.txt"
+revision = "2.27"
+read = "GNU Units help and sample calls"
+
+[[facts]]
+kind = "sourced"
+statement = "Use installed definitions only. Ignore personal files and environment overrides, disable history, and supply operands without a prompt. File selection, logging, locale, arithmetic conventions, rounding, precision and presentation are tuning options left at fixed settings. List and consistency checks accept --units through --system. The separate units_cur executable is outside this CLI."
+source = "sources/units.txt"
+revision = "2.27"
+read = "Options and environment in units(1)"
+
+[[facts]]
+kind = "sourced"
+statement = "No machine output. Parse compact C.UTF-8 results and reject malformed output. Exit 1 with Unknown unit, Error in or conformability error identifies bad inputs. Other failures remain runtime errors. No writes, billing, updates, remote access or asynchronous work."
+source = "sources/units.txt"
+revision = "2.27"
+read = "Exit and output samples"
+
+[[experiments]]
+command = "units -f '' -H '' --compact -1 2Hz s"
+result = "exit 0, reciprocal conversion followed by 0.5"
+
+[[experiments]]
+command = "units -f '' -H '' --compact -1 m s"
+result = "exit 1, conformability error"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3ec2c1ae6be706b36712fc92ecc29a005c5cb35aac62319796b08da077488ba5"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "reduce", "list", "compatible", "check", "trace", "file"]

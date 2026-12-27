@@ -1946,7 +1946,8 @@ access = "open"
 kind = "cli"
 collections = ["calc"]
 evidence = "GNU Units 2.27, offline conversion on Linux"
-status = "candidate"
+status = "distilled"
+provider = "units"
 access = "open"
 
 [tool.units.install.macos]
