@@ -9,6 +9,7 @@ This page is part of [First-party providers](../providers.md).
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
 | `ddrescue` | external | `ddrescue` | none | none | Rescue data from damaged regular files, and map, resume, or fill the copy | Distilled; verified with `just distill verify` |
+| `detox` | external | `detox` | none | none | Clean filenames, preview renames, and inspect cleaning sequences | Distilled; verified with `just distill verify` |
 | `duf` | external | `duf` | none | none | Show the space and inodes of mounted filesystems, and list mounts with their options | Distilled; verified with `just distill verify` |
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
