@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `age` | external | `age`, `age-plugin-batchpass` | none | none | Encrypt and decrypt files with age keys, SSH keys, or a passphrase | Distilled; verified with `just distill verify` |
 | `clamav` | external | `clamscan` | none | none | Scan local files and folders for malware, inspect a suspicious file, and copy an infected one | Distilled; verified with `just distill verify` |
 | `oathtool` | external | `oathtool` | none | none | Generate and check HOTP and TOTP one-time passwords from a key file | Distilled; verified with `just distill verify` |
 | `openvpn` | external | `openvpn` | none | none | Make OpenVPN keys, and list the ciphers, digests, and curves that OpenVPN can use | Distilled; verified with `just distill verify` |
