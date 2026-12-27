@@ -1,0 +1,1372 @@
+format_version = 1
+contract_version = 1
+domain = "uv"
+
+[programs.uv]
+version = "0.13.12"
+install = { brew = ["brew", "install", "uv"], pacman = ["sudo", "pacman", "-S", "uv"] }
+
+[programs.python3]
+version = "3.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "python"], pacman = ["sudo", "pacman", "-S", "python"] }
+
+[programs.dirname]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.realpath]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[[errors]]
+code = "UV_INVALID_PROJECT"
+exit = 2
+
+[[commands]]
+path = "uv"
+summary = "uv.summary"
+examples = ["ncly uv version", "ncly uv workspace list"]
+
+[[commands]]
+path = "uv cache"
+summary = "uv.group.cache"
+
+[[commands]]
+path = "uv auth"
+summary = "uv.group.auth"
+
+[[commands]]
+path = "uv python"
+summary = "uv.group.python"
+
+[[commands]]
+path = "uv tool"
+summary = "uv.group.tool"
+
+[[commands]]
+path = "uv self"
+summary = "uv.group.self"
+
+[[commands]]
+path = "uv workspace"
+summary = "uv.group.workspace"
+
+[[commands]]
+path = "uv lock"
+summary = "uv.group.lock"
+
+[[commands]]
+path = "uv self version"
+summary = "uv.command.self-version"
+examples = ["ncly uv self version", "ncly uv self version --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["version"]
+
+[commands.result.schema.properties]
+version = { type = "string" }
+
+[[commands]]
+path = "uv version"
+summary = "uv.command.version"
+examples = ["ncly uv version", "ncly uv version --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["version"]
+
+[commands.result.schema.properties]
+version = { type = "string" }
+
+[[commands]]
+path = "uv workspace list"
+summary = "uv.command.workspace-list"
+examples = ["ncly uv workspace list", "ncly uv workspace list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["members"]
+
+[commands.result.schema.properties]
+members = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "uv workspace dir"
+summary = "uv.command.workspace-dir"
+examples = ["ncly uv workspace dir", "ncly uv workspace dir --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv workspace metadata"
+summary = "uv.command.workspace-metadata"
+examples = ["ncly uv workspace metadata", "ncly uv workspace metadata --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["metadata"]
+
+[commands.result.schema.properties]
+metadata = { type = "object" }
+
+[[commands]]
+path = "uv lock validate"
+summary = "uv.command.lock-check-exists"
+examples = ["ncly uv lock validate", "ncly uv lock validate --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["valid"]
+
+[commands.result.schema.properties]
+valid = { type = "boolean" }
+
+[[commands]]
+path = "uv export"
+summary = "uv.command.export"
+examples = ["ncly uv export", "ncly uv export --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["requirements"]
+
+[commands.result.schema.properties]
+requirements = { type = "string" }
+
+[[commands]]
+path = "uv cache size"
+summary = "uv.command.cache-size"
+examples = ["ncly uv cache size", "ncly uv cache size --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["bytes"]
+
+[commands.result.schema.properties]
+bytes = { type = "integer" }
+
+[[commands]]
+path = "uv tool list"
+summary = "uv.command.tool-list"
+examples = ["ncly uv tool list", "ncly uv tool list tool-state --json"]
+args = [{ name = "state", required = false, summary = "uv.arg.state" }]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+
+[commands.result.schema]
+type = "object"
+required = ["tools", "count"]
+
+[commands.result.schema.properties]
+tools = { type = "array", items = { type = "string" } }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "uv manual"
+summary = "uv.command.help"
+examples = ["ncly uv manual", "ncly uv manual --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["manual"]
+
+[commands.result.schema.properties]
+manual = { type = "string" }
+
+[[commands]]
+path = "uv completion"
+summary = "uv.command.generate-shell-completion"
+examples = ["ncly uv completion", "ncly uv completion --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["script"]
+
+[commands.result.schema.properties]
+script = { type = "string" }
+
+[[commands]]
+path = "uv auth dir"
+summary = "uv.command.auth-dir"
+examples = ["ncly uv auth dir", "ncly uv auth dir --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv cache dir"
+summary = "uv.command.cache-dir"
+examples = ["ncly uv cache dir", "ncly uv cache dir --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv python dir"
+summary = "uv.command.python-dir"
+examples = ["ncly uv python dir", "ncly uv python dir --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv python bin"
+summary = "uv.command.python-dir-bin"
+examples = ["ncly uv python bin", "ncly uv python bin --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv tool dir"
+summary = "uv.command.tool-dir"
+examples = ["ncly uv tool dir", "ncly uv tool dir --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv tool bin"
+summary = "uv.command.tool-dir-bin"
+examples = ["ncly uv tool bin", "ncly uv tool bin --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv tree"
+summary = "uv.command.tree"
+examples = ["ncly uv tree", "ncly uv tree --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["tree"]
+
+[commands.result.schema.properties]
+tree = { type = "string" }
+
+[[commands]]
+path = "uv workspace scripts"
+summary = "uv.command.workspace-list-scripts"
+examples = ["ncly uv workspace scripts", "ncly uv workspace scripts --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+
+[commands.result.schema]
+type = "object"
+required = ["scripts"]
+
+[commands.result.schema.properties]
+scripts = { type = "string" }
+
+[[errors]]
+code = "UV_INVALID_PATH"
+exit = 2
+
+[[errors]]
+code = "UV_OUTPUT_CONFLICT"
+exit = 1
+
+[[commands]]
+path = "uv init"
+summary = "uv.command.init"
+examples = ["ncly uv init demo new/pyproject.toml --dry-run", "ncly uv init demo new/pyproject.toml --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv"] }
+args = [{ name = "name", required = true, summary = "uv.name" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv script"
+summary = "uv.command.init-script"
+examples = ["ncly uv script demo.py --dry-run", "ncly uv script demo.py --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv lock create"
+summary = "uv.command.lock"
+examples = ["ncly uv lock create new.lock --dry-run", "ncly uv lock create new.lock --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv bump"
+summary = "uv.command.version-bump"
+examples = ["ncly uv bump updated.toml --dry-run", "ncly uv bump updated.toml --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv"] }
+args = [{ name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv pip"
+summary = "uv.group.pip"
+
+[[commands]]
+path = "uv pip list"
+summary = "uv.command.pip-list"
+examples = ["ncly uv pip list site-packages", "ncly uv pip list site-packages --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "target", required = true, summary = "uv.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["packages"]
+
+[commands.result.schema.properties]
+packages = { type = "array", items = { type = "object" } }
+
+[[commands]]
+path = "uv pip freeze"
+summary = "uv.command.pip-freeze"
+examples = ["ncly uv pip freeze site-packages", "ncly uv pip freeze site-packages --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "target", required = true, summary = "uv.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["requirements"]
+
+[commands.result.schema.properties]
+requirements = { type = "string" }
+
+[[commands]]
+path = "uv pip show"
+summary = "uv.command.pip-show"
+examples = ["ncly uv pip show site-packages demo", "ncly uv pip show site-packages demo --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "target", required = true, summary = "uv.target" }, { name = "package", required = true, summary = "uv.package" }]
+
+[commands.result.schema]
+type = "object"
+required = ["distribution"]
+
+[commands.result.schema.properties]
+distribution = { type = "string" }
+
+[[commands]]
+path = "uv python find"
+summary = "uv.command.python-find"
+examples = ["ncly uv python find", "ncly uv python find --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = []
+
+[commands.result.schema]
+type = "object"
+required = ["path"]
+
+[commands.result.schema.properties]
+path = { type = "string" }
+
+[[commands]]
+path = "uv python list"
+summary = "uv.command.python-list"
+examples = ["ncly uv python list", "ncly uv python list --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = []
+
+[commands.result.schema]
+type = "object"
+required = ["builds"]
+
+[commands.result.schema.properties]
+builds = { type = "array", items = { type = "object" } }
+[[commands]]
+path = "uv add"
+summary = "uv.command.add"
+examples = ["ncly uv add pyproject.toml demo==1.2 next.toml --dry-run", "ncly uv add pyproject.toml demo==1.2 next.toml --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "project", required = true, summary = "uv.project" }, { name = "requirement", required = true, summary = "uv.requirement" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv remove"
+summary = "uv.command.remove"
+examples = ["ncly uv remove pyproject.toml demo next.toml --dry-run", "ncly uv remove pyproject.toml demo next.toml --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv"] }
+args = [{ name = "project", required = true, summary = "uv.project" }, { name = "package", required = true, summary = "uv.package" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv inline add"
+summary = "uv.command.add-script"
+examples = ["ncly uv inline add main.py demo==1.2 next.py --dry-run", "ncly uv inline add main.py demo==1.2 next.py --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "script", required = true, summary = "uv.script" }, { name = "requirement", required = true, summary = "uv.requirement" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv inline remove"
+summary = "uv.command.remove-script"
+examples = ["ncly uv inline remove main.py demo next.py --dry-run", "ncly uv inline remove main.py demo next.py --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv"] }
+args = [{ name = "script", required = true, summary = "uv.script" }, { name = "package", required = true, summary = "uv.package" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv inline lock"
+summary = "uv.command.lock-script"
+examples = ["ncly uv inline lock main.py main.py.lock --dry-run", "ncly uv inline lock main.py main.py.lock --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "script", required = true, summary = "uv.script" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv python pin"
+summary = "uv.command.python-pin"
+examples = ["ncly uv python pin 3.12 .python-version --dry-run", "ncly uv python pin 3.12 .python-version --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv"] }
+args = [{ name = "pin", required = true, summary = "uv.pin" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv inline"
+summary = "uv.group.inline"
+
+[[commands]]
+path = "uv pip install"
+summary = "uv.command.pip-install"
+examples = ["ncly uv pip install demo-1.2-py3-none-any.whl site --dry-run", "ncly uv pip install demo-1.2-py3-none-any.whl site --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "wheel", required = true, summary = "uv.wheel" }, { name = "output", required = true, summary = "uv.output" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "created"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+created = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv pip sync"
+summary = "uv.command.pip-sync"
+examples = ["ncly uv pip sync demo-1.2-py3-none-any.whl site --dry-run", "ncly uv pip sync demo-1.2-py3-none-any.whl site --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "wheel", required = true, summary = "uv.wheel" }, { name = "output", required = true, summary = "uv.output" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "created"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+created = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv pip compile"
+summary = "uv.command.pip-compile"
+examples = ["ncly uv pip compile demo-1.2-py3-none-any.whl requirements.txt --dry-run", "ncly uv pip compile demo-1.2-py3-none-any.whl requirements.txt --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "wheel", required = true, summary = "uv.wheel" }, { name = "output", required = true, summary = "uv.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "uv.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv lock check"
+summary = "uv.command.lock-check"
+examples = ["ncly uv lock check", "ncly uv lock check --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+
+[commands.result.schema]
+type = "object"
+required = ["current"]
+
+[commands.result.schema.properties]
+current = { type = "boolean" }
+
+[[commands]]
+path = "uv inline metadata"
+summary = "uv.command.workspace-metadata-script"
+examples = ["ncly uv inline metadata main.py", "ncly uv inline metadata main.py --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "script", required = true, summary = "uv.script" }]
+
+[commands.result.schema]
+type = "object"
+required = ["metadata"]
+
+[commands.result.schema.properties]
+metadata = { type = "object" }
+
+[[commands]]
+path = "uv pip tree"
+summary = "uv.command.pip-tree"
+examples = ["ncly uv pip tree site", "ncly uv pip tree site --json"]
+args = [{ name = "target", required = true, summary = "uv.target" }]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+
+[commands.result.schema]
+type = "object"
+required = ["tree"]
+
+[commands.result.schema.properties]
+tree = { type = "string" }
+
+[[commands]]
+path = "uv pip check"
+summary = "uv.command.pip-check"
+examples = ["ncly uv pip check site", "ncly uv pip check site --json"]
+args = [{ name = "target", required = true, summary = "uv.target" }]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+
+[commands.result.schema]
+type = "object"
+required = ["compatible"]
+
+[commands.result.schema.properties]
+compatible = { type = "boolean" }
+
+[[errors]]
+code = "UV_OCCUPIED"
+exit = 2
+
+[[errors]]
+code = "UV_REQUIREMENT"
+exit = 2
+
+[[errors]]
+code = "UV_NOT_FOUND"
+exit = 2
+
+[[commands]]
+path = "uv run"
+summary = "uv.command.run"
+examples = ["ncly uv run hello.py result.txt --dry-run", "ncly uv run hello.py result.txt --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "script", required = true, summary = "uv.arg.script" }, { name = "output", required = true, summary = "uv.arg.output" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv tool run"
+summary = "uv.command.tool-run"
+examples = ["ncly uv tool run tools/fixturetool-1.0-py3-none-any.whl fixturecmd result.txt --dry-run", "ncly uv tool run tools/fixturetool-1.0-py3-none-any.whl fixturecmd result.txt --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3", "dirname", "realpath"] }
+args = [{ name = "wheel", required = true, summary = "uv.arg.wheel" }, { name = "executable", required = true, summary = "uv.arg.executable" }, { name = "output", required = true, summary = "uv.arg.output" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv build"
+summary = "uv.group.build"
+
+[[commands]]
+path = "uv build all"
+summary = "uv.command.build"
+examples = ["ncly uv build all package dist --dry-run", "ncly uv build all package dist --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "project", required = true, summary = "uv.arg.project" }, { name = "output", required = true, summary = "uv.arg.output" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv build wheel"
+summary = "uv.command.build-wheel"
+examples = ["ncly uv build wheel package dist --dry-run", "ncly uv build wheel package dist --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "project", required = true, summary = "uv.arg.project" }, { name = "output", required = true, summary = "uv.arg.output" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv build sdist"
+summary = "uv.command.build-sdist"
+examples = ["ncly uv build sdist package dist --dry-run", "ncly uv build sdist package dist --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "project", required = true, summary = "uv.arg.project" }, { name = "output", required = true, summary = "uv.arg.output" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv pip outdated"
+summary = "uv.command.pip-list-outdated"
+examples = ["ncly uv pip outdated site tools", "ncly uv pip outdated site tools --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "target", required = true, summary = "uv.arg.target" }, { name = "wheelhouse", required = true, summary = "uv.arg.wheelhouse" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "uv outdated"
+summary = "uv.command.tree-outdated"
+examples = ["ncly uv outdated tools", "ncly uv outdated tools --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "wheelhouse", required = true, summary = "uv.arg.wheelhouse" }, { name = "project", required = false, summary = "uv.arg.project" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "uv tool outdated"
+summary = "uv.command.tool-list-outdated"
+examples = ["ncly uv tool outdated tool-state", "ncly uv tool outdated tool-state --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "state", required = true, summary = "uv.arg.state" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "uv environment"
+summary = "uv.group.environment"
+
+[[commands]]
+path = "uv environment check"
+summary = "uv.command.sync-check"
+examples = ["ncly uv environment check empty-site", "ncly uv environment check empty-site --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "target", required = true, summary = "uv.arg.target" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "uv pip uninstall"
+summary = "uv.command.pip-uninstall"
+examples = ["ncly uv pip uninstall demo site --dry-run", "ncly uv pip uninstall demo site --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv", "python3"] }
+args = [{ name = "package", required = true, summary = "uv.arg.package" }, { name = "target", required = true, summary = "uv.arg.target" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv cache clean"
+summary = "uv.command.cache-clean"
+examples = ["ncly uv cache clean cache --dry-run", "ncly uv cache clean cache --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "cache", required = true, summary = "uv.arg.cache" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv cache prune"
+summary = "uv.command.cache-prune"
+examples = ["ncly uv cache prune cache --dry-run", "ncly uv cache prune cache --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "cache", required = true, summary = "uv.arg.cache" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv tool update-shell"
+summary = "uv.command.tool-update-shell"
+examples = ["ncly uv tool update-shell local-bin profile --dry-run", "ncly uv tool update-shell local-bin profile --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "bin", required = true, summary = "uv.arg.bin" }, { name = "profile", required = true, summary = "uv.arg.profile" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv python update-shell"
+summary = "uv.command.python-update-shell"
+examples = ["ncly uv python update-shell local-bin profile --dry-run", "ncly uv python update-shell local-bin profile --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "bin", required = true, summary = "uv.arg.bin" }, { name = "profile", required = true, summary = "uv.arg.profile" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "uv python uninstall"
+summary = "uv.command.python-uninstall"
+examples = ["ncly uv python uninstall 3.14 runtimes --dry-run", "ncly uv python uninstall 3.14 runtimes --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["uv"] }
+args = [{ name = "version", required = true, summary = "uv.arg.version" }, { name = "state", required = true, summary = "uv.arg.state" }]
+
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "uv.confirm" }]
+
+[commands.result.schema]
+type = "object"
+required = ["operation", "output", "changed"]
+
+[commands.result.schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+changed = { const = true }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

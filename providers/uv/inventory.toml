@@ -1,0 +1,1091 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "uv"
+public_name = "uv"
+executable = "uv"
+version = "0.13.12"
+
+[[programs]]
+executable = "python3"
+version = "3.14.10"
+
+[[programs]]
+executable = "dirname"
+version = "9.12"
+
+[[programs]]
+executable = "realpath"
+version = "9.12"
+
+[[sources]]
+id = "uv-help"
+kind = "help"
+location = "sources/help.txt"
+revision = "0.13.12"
+sha256 = "6737c1d4e77dba340233ebf7ad11c59692d9ad3850ba0e472f04ec648fc5d2c0"
+items = ["run", "init", "add", "remove", "version", "sync", "lock", "export", "tree", "format", "check", "audit", "venv", "build", "publish", "help", "auth-login", "auth-logout", "auth-token", "auth-dir", "tool-run", "tool-install", "tool-upgrade", "tool-list", "tool-audit", "tool-uninstall", "tool-update-shell", "tool-dir", "python-list", "python-install", "python-upgrade", "python-find", "python-pin", "python-dir", "python-uninstall", "python-update-shell", "pip-compile", "pip-sync", "pip-install", "pip-uninstall", "pip-freeze", "pip-list", "pip-show", "pip-tree", "pip-check", "workspace-metadata", "workspace-dir", "workspace-list", "cache-clean", "cache-prune", "cache-dir", "cache-size", "self-update", "self-version", "generate-shell-completion", "init-script", "version-bump", "lock-check", "lock-check-exists", "sync-check", "format-check", "workspace-list-scripts", "python-dir-bin", "tool-dir-bin", "pip-list-outdated", "tool-list-outdated", "tree-outdated", "build-sdist", "build-wheel", "add-script", "remove-script", "lock-script", "workspace-metadata-script"]
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "lock"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tree"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "audit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "venv"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "publish"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "auth-login"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-logout"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-token"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-dir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-install"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-upgrade"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-audit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tool-uninstall"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-update-shell"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-dir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-install"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "python-upgrade"
+class = "command"
+depends_on = []
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "python-find"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-pin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-dir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-uninstall"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-update-shell"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-compile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-install"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-uninstall"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-freeze"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-tree"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "workspace-metadata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "workspace-dir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "workspace-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-prune"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-dir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cache-size"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "self-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "self-version"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate-shell-completion"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "init-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "version-bump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lock-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lock-check-exists"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "format-check"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "workspace-list-scripts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "python-dir-bin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-dir-bin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pip-list-outdated"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tool-list-outdated"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tree-outdated"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build-sdist"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "build-wheel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lock-script"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "workspace-metadata-script"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "run"
+source_id = "uv-help"
+kind = "operation"
+source = "run"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "init"
+source_id = "uv-help"
+kind = "operation"
+source = "init"
+flags = []
+target = "result"
+job = "init"
+
+[[coverage]]
+id = "add"
+source_id = "uv-help"
+kind = "operation"
+source = "add"
+flags = []
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "remove"
+source_id = "uv-help"
+kind = "operation"
+source = "remove"
+flags = []
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "version"
+source_id = "uv-help"
+kind = "operation"
+source = "version"
+flags = []
+target = "result"
+job = "version"
+
+[[coverage]]
+id = "sync"
+source_id = "uv-help"
+kind = "operation"
+source = "sync"
+flags = []
+target = "exclusion"
+job = "sync"
+
+[[coverage]]
+id = "lock"
+source_id = "uv-help"
+kind = "operation"
+source = "lock"
+flags = []
+target = "result"
+job = "lock"
+
+[[coverage]]
+id = "export"
+source_id = "uv-help"
+kind = "operation"
+source = "export"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "tree"
+source_id = "uv-help"
+kind = "operation"
+source = "tree"
+flags = []
+target = "result"
+job = "tree"
+
+[[coverage]]
+id = "format"
+source_id = "uv-help"
+kind = "operation"
+source = "format"
+flags = []
+target = "exclusion"
+job = "format"
+
+[[coverage]]
+id = "check"
+source_id = "uv-help"
+kind = "operation"
+source = "check"
+flags = []
+target = "exclusion"
+job = "check"
+
+[[coverage]]
+id = "audit"
+source_id = "uv-help"
+kind = "operation"
+source = "audit"
+flags = []
+target = "exclusion"
+job = "audit"
+
+[[coverage]]
+id = "venv"
+source_id = "uv-help"
+kind = "operation"
+source = "venv"
+flags = []
+target = "exclusion"
+job = "venv"
+
+[[coverage]]
+id = "build"
+source_id = "uv-help"
+kind = "operation"
+source = "build"
+flags = []
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "publish"
+source_id = "uv-help"
+kind = "operation"
+source = "publish"
+flags = []
+target = "exclusion"
+job = "publish"
+
+[[coverage]]
+id = "help"
+source_id = "uv-help"
+kind = "operation"
+source = "help"
+flags = []
+target = "result"
+job = "help"
+
+[[coverage]]
+id = "auth-login"
+source_id = "uv-help"
+kind = "operation"
+source = "auth login"
+flags = []
+target = "exclusion"
+job = "auth-login"
+
+[[coverage]]
+id = "auth-logout"
+source_id = "uv-help"
+kind = "operation"
+source = "auth logout"
+flags = []
+target = "exclusion"
+job = "auth-logout"
+
+[[coverage]]
+id = "auth-token"
+source_id = "uv-help"
+kind = "operation"
+source = "auth token"
+flags = []
+target = "exclusion"
+job = "auth-token"
+
+[[coverage]]
+id = "auth-dir"
+source_id = "uv-help"
+kind = "operation"
+source = "auth dir"
+flags = []
+target = "result"
+job = "auth-dir"
+
+[[coverage]]
+id = "tool-run"
+source_id = "uv-help"
+kind = "operation"
+source = "tool run"
+flags = []
+target = "result"
+job = "tool-run"
+
+[[coverage]]
+id = "tool-install"
+source_id = "uv-help"
+kind = "operation"
+source = "tool install"
+flags = []
+target = "exclusion"
+job = "tool-install"
+
+[[coverage]]
+id = "tool-upgrade"
+source_id = "uv-help"
+kind = "operation"
+source = "tool upgrade"
+flags = []
+target = "exclusion"
+job = "tool-upgrade"
+
+[[coverage]]
+id = "tool-list"
+source_id = "uv-help"
+kind = "operation"
+source = "tool list"
+flags = []
+target = "result"
+job = "tool-list"
+
+[[coverage]]
+id = "tool-audit"
+source_id = "uv-help"
+kind = "operation"
+source = "tool audit"
+flags = []
+target = "exclusion"
+job = "tool-audit"
+
+[[coverage]]
+id = "tool-uninstall"
+source_id = "uv-help"
+kind = "operation"
+source = "tool uninstall"
+flags = []
+target = "exclusion"
+job = "tool-uninstall"
+
+[[coverage]]
+id = "tool-update-shell"
+source_id = "uv-help"
+kind = "operation"
+source = "tool update-shell"
+flags = []
+target = "result"
+job = "tool-update-shell"
+
+[[coverage]]
+id = "tool-dir"
+source_id = "uv-help"
+kind = "operation"
+source = "tool dir"
+flags = []
+target = "result"
+job = "tool-dir"
+
+[[coverage]]
+id = "python-list"
+source_id = "uv-help"
+kind = "operation"
+source = "python list"
+flags = []
+target = "result"
+job = "python-list"
+
+[[coverage]]
+id = "python-install"
+source_id = "uv-help"
+kind = "operation"
+source = "python install"
+flags = []
+target = "exclusion"
+job = "python-install"
+
+[[coverage]]
+id = "python-upgrade"
+source_id = "uv-help"
+kind = "operation"
+source = "python upgrade"
+flags = []
+target = "exclusion"
+job = "python-upgrade"
+
+[[coverage]]
+id = "python-find"
+source_id = "uv-help"
+kind = "operation"
+source = "python find"
+flags = []
+target = "result"
+job = "python-find"
+
+[[coverage]]
+id = "python-pin"
+source_id = "uv-help"
+kind = "operation"
+source = "python pin"
+flags = []
+target = "result"
+job = "python-pin"
+
+[[coverage]]
+id = "python-dir"
+source_id = "uv-help"
+kind = "operation"
+source = "python dir"
+flags = []
+target = "result"
+job = "python-dir"
+
+[[coverage]]
+id = "python-uninstall"
+source_id = "uv-help"
+kind = "operation"
+source = "python uninstall"
+flags = []
+target = "result"
+job = "python-uninstall"
+
+[[coverage]]
+id = "python-update-shell"
+source_id = "uv-help"
+kind = "operation"
+source = "python update-shell"
+flags = []
+target = "result"
+job = "python-update-shell"
+
+[[coverage]]
+id = "pip-compile"
+source_id = "uv-help"
+kind = "operation"
+source = "pip compile"
+flags = []
+target = "result"
+job = "pip-compile"
+
+[[coverage]]
+id = "pip-sync"
+source_id = "uv-help"
+kind = "operation"
+source = "pip sync"
+flags = []
+target = "result"
+job = "pip-sync"
+
+[[coverage]]
+id = "pip-install"
+source_id = "uv-help"
+kind = "operation"
+source = "pip install"
+flags = []
+target = "result"
+job = "pip-install"
+
+[[coverage]]
+id = "pip-uninstall"
+source_id = "uv-help"
+kind = "operation"
+source = "pip uninstall"
+flags = []
+target = "result"
+job = "pip-uninstall"
+
+[[coverage]]
+id = "pip-freeze"
+source_id = "uv-help"
+kind = "operation"
+source = "pip freeze"
+flags = []
+target = "result"
+job = "pip-freeze"
+
+[[coverage]]
+id = "pip-list"
+source_id = "uv-help"
+kind = "operation"
+source = "pip list"
+flags = []
+target = "result"
+job = "pip-list"
+
+[[coverage]]
+id = "pip-show"
+source_id = "uv-help"
+kind = "operation"
+source = "pip show"
+flags = []
+target = "result"
+job = "pip-show"
+
+[[coverage]]
+id = "pip-tree"
+source_id = "uv-help"
+kind = "operation"
+source = "pip tree"
+flags = []
+target = "result"
+job = "pip-tree"
+
+[[coverage]]
+id = "pip-check"
+source_id = "uv-help"
+kind = "operation"
+source = "pip check"
+flags = []
+target = "result"
+job = "pip-check"
+
+[[coverage]]
+id = "workspace-metadata"
+source_id = "uv-help"
+kind = "operation"
+source = "workspace metadata"
+flags = []
+target = "result"
+job = "workspace-metadata"
+
+[[coverage]]
+id = "workspace-dir"
+source_id = "uv-help"
+kind = "operation"
+source = "workspace dir"
+flags = []
+target = "result"
+job = "workspace-dir"
+
+[[coverage]]
+id = "workspace-list"
+source_id = "uv-help"
+kind = "operation"
+source = "workspace list"
+flags = []
+target = "result"
+job = "workspace-list"
+
+[[coverage]]
+id = "cache-clean"
+source_id = "uv-help"
+kind = "operation"
+source = "cache clean"
+flags = []
+target = "result"
+job = "cache-clean"
+
+[[coverage]]
+id = "cache-prune"
+source_id = "uv-help"
+kind = "operation"
+source = "cache prune"
+flags = []
+target = "result"
+job = "cache-prune"
+
+[[coverage]]
+id = "cache-dir"
+source_id = "uv-help"
+kind = "operation"
+source = "cache dir"
+flags = []
+target = "result"
+job = "cache-dir"
+
+[[coverage]]
+id = "cache-size"
+source_id = "uv-help"
+kind = "operation"
+source = "cache size"
+flags = []
+target = "result"
+job = "cache-size"
+
+[[coverage]]
+id = "self-update"
+source_id = "uv-help"
+kind = "operation"
+source = "self update"
+flags = []
+target = "exclusion"
+job = "self-update"
+
+[[coverage]]
+id = "self-version"
+source_id = "uv-help"
+kind = "operation"
+source = "self version"
+flags = []
+target = "result"
+job = "self-version"
+
+[[coverage]]
+id = "generate-shell-completion"
+source_id = "uv-help"
+kind = "operation"
+source = "generate-shell-completion"
+flags = []
+target = "result"
+job = "generate-shell-completion"
+
+[[coverage]]
+id = "init-script"
+source_id = "uv-help"
+kind = "operation"
+source = "init"
+flags = ["--script"]
+target = "result"
+job = "init-script"
+
+[[coverage]]
+id = "version-bump"
+source_id = "uv-help"
+kind = "operation"
+source = "version"
+flags = ["--bump"]
+target = "result"
+job = "version-bump"
+
+[[coverage]]
+id = "lock-check"
+source_id = "uv-help"
+kind = "operation"
+source = "lock"
+flags = ["--check"]
+target = "result"
+job = "lock-check"
+
+[[coverage]]
+id = "lock-check-exists"
+source_id = "uv-help"
+kind = "operation"
+source = "lock"
+flags = ["--check-exists"]
+target = "result"
+job = "lock-check-exists"
+
+[[coverage]]
+id = "sync-check"
+source_id = "uv-help"
+kind = "operation"
+source = "sync"
+flags = ["--check"]
+target = "result"
+job = "sync-check"
+
+[[coverage]]
+id = "format-check"
+source_id = "uv-help"
+kind = "operation"
+source = "format"
+flags = ["--check"]
+target = "exclusion"
+job = "format-check"
+
+[[coverage]]
+id = "workspace-list-scripts"
+source_id = "uv-help"
+kind = "operation"
+source = "workspace list"
+flags = ["--scripts"]
+target = "result"
+job = "workspace-list-scripts"
+
+[[coverage]]
+id = "python-dir-bin"
+source_id = "uv-help"
+kind = "operation"
+source = "python dir"
+flags = ["--bin"]
+target = "result"
+job = "python-dir-bin"
+
+[[coverage]]
+id = "tool-dir-bin"
+source_id = "uv-help"
+kind = "operation"
+source = "tool dir"
+flags = ["--bin"]
+target = "result"
+job = "tool-dir-bin"
+
+[[coverage]]
+id = "pip-list-outdated"
+source_id = "uv-help"
+kind = "operation"
+source = "pip list"
+flags = ["--outdated"]
+target = "result"
+job = "pip-list-outdated"
+
+[[coverage]]
+id = "tool-list-outdated"
+source_id = "uv-help"
+kind = "operation"
+source = "tool list"
+flags = ["--outdated"]
+target = "result"
+job = "tool-list-outdated"
+
+[[coverage]]
+id = "tree-outdated"
+source_id = "uv-help"
+kind = "operation"
+source = "tree"
+flags = ["--outdated"]
+target = "result"
+job = "tree-outdated"
+
+[[coverage]]
+id = "build-sdist"
+source_id = "uv-help"
+kind = "operation"
+source = "build"
+flags = ["--sdist"]
+target = "result"
+job = "build-sdist"
+
+[[coverage]]
+id = "build-wheel"
+source_id = "uv-help"
+kind = "operation"
+source = "build"
+flags = ["--wheel"]
+target = "result"
+job = "build-wheel"
+
+[[coverage]]
+id = "add-script"
+source_id = "uv-help"
+kind = "operation"
+source = "add"
+flags = ["--script"]
+target = "result"
+job = "add-script"
+
+[[coverage]]
+id = "remove-script"
+source_id = "uv-help"
+kind = "operation"
+source = "remove"
+flags = ["--script"]
+target = "result"
+job = "remove-script"
+
+[[coverage]]
+id = "lock-script"
+source_id = "uv-help"
+kind = "operation"
+source = "lock"
+flags = ["--script"]
+target = "result"
+job = "lock-script"
+
+[[coverage]]
+id = "workspace-metadata-script"
+source_id = "uv-help"
+kind = "operation"
+source = "workspace metadata"
+flags = ["--script"]
+target = "result"
+job = "workspace-metadata-script"

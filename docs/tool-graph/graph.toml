@@ -3570,10 +3570,12 @@ with = "pacman"
 command = "sudo pacman -S mise"
 
 [tool.uv]
+access = "open"
 kind = "cli"
 collections = ["install"]
 evidence = "brew 2,124,039 (#4)"
-status = "candidate"
+status = "distilled"
+provider = "uv"
 
 [tool.uv.install.macos]
 with = "brew"

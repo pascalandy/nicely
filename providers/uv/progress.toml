@@ -1,0 +1,819 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "fc49f7fc29d0875d9106d301d26456fab3c2dfdc88ba7c5e5aef242fcd7574ad"
+
+[[jobs]]
+id = "run"
+source = "run"
+flags = []
+class = "command"
+wave = 1
+command = "uv run"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "init"
+source = "init"
+flags = []
+class = "command"
+wave = 1
+command = "uv init"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "add"
+source = "add"
+flags = []
+class = "command"
+wave = 1
+command = "uv add"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "remove"
+source = "remove"
+flags = []
+class = "command"
+wave = 1
+command = "uv remove"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+class = "command"
+wave = 1
+command = "uv version"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "sync"
+source = "sync"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "lock"
+source = "lock"
+flags = []
+class = "command"
+wave = 1
+command = "uv lock create"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "export"
+source = "export"
+flags = []
+class = "command"
+wave = 1
+command = "uv export"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tree"
+source = "tree"
+flags = []
+class = "command"
+wave = 1
+command = "uv tree"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "format"
+source = "format"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "check"
+source = "check"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "audit"
+source = "audit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "venv"
+source = "venv"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "build"
+source = "build"
+flags = []
+class = "command"
+wave = 1
+command = "uv build all"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "publish"
+source = "publish"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+class = "command"
+wave = 1
+command = "uv manual"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "auth-login"
+source = "auth login"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-logout"
+source = "auth logout"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-token"
+source = "auth token"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "auth-dir"
+source = "auth dir"
+flags = []
+class = "command"
+wave = 1
+command = "uv auth dir"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-run"
+source = "tool run"
+flags = []
+class = "command"
+wave = 1
+command = "uv tool run"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-install"
+source = "tool install"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-upgrade"
+source = "tool upgrade"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-list"
+source = "tool list"
+flags = []
+class = "command"
+wave = 1
+command = "uv tool list"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-audit"
+source = "tool audit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "tool-uninstall"
+source = "tool uninstall"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "tool-update-shell"
+source = "tool update-shell"
+flags = []
+class = "command"
+wave = 1
+command = "uv tool update-shell"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-dir"
+source = "tool dir"
+flags = []
+class = "command"
+wave = 1
+command = "uv tool dir"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-list"
+source = "python list"
+flags = []
+class = "command"
+wave = 1
+command = "uv python list"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-install"
+source = "python install"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "python-upgrade"
+source = "python upgrade"
+flags = []
+status = "out-of-scope"
+# Deferred until symbolic links can be verified.
+reason = "excluded-by-human"
+quote = "nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %)"
+
+[[jobs]]
+id = "python-find"
+source = "python find"
+flags = []
+class = "command"
+wave = 1
+command = "uv python find"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-pin"
+source = "python pin"
+flags = []
+class = "command"
+wave = 1
+command = "uv python pin"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-dir"
+source = "python dir"
+flags = []
+class = "command"
+wave = 1
+command = "uv python dir"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-uninstall"
+source = "python uninstall"
+flags = []
+class = "command"
+wave = 1
+command = "uv python uninstall"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-update-shell"
+source = "python update-shell"
+flags = []
+class = "command"
+wave = 1
+command = "uv python update-shell"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-compile"
+source = "pip compile"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip compile"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-sync"
+source = "pip sync"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip sync"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-install"
+source = "pip install"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip install"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-uninstall"
+source = "pip uninstall"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip uninstall"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-freeze"
+source = "pip freeze"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip freeze"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-list"
+source = "pip list"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip list"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-show"
+source = "pip show"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip show"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-tree"
+source = "pip tree"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip tree"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-check"
+source = "pip check"
+flags = []
+class = "command"
+wave = 1
+command = "uv pip check"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "workspace-metadata"
+source = "workspace metadata"
+flags = []
+class = "command"
+wave = 1
+command = "uv workspace metadata"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "workspace-dir"
+source = "workspace dir"
+flags = []
+class = "command"
+wave = 1
+command = "uv workspace dir"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "workspace-list"
+source = "workspace list"
+flags = []
+class = "command"
+wave = 1
+command = "uv workspace list"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "cache-clean"
+source = "cache clean"
+flags = []
+class = "command"
+wave = 1
+command = "uv cache clean"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "cache-prune"
+source = "cache prune"
+flags = []
+class = "command"
+wave = 1
+command = "uv cache prune"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "cache-dir"
+source = "cache dir"
+flags = []
+class = "command"
+wave = 1
+command = "uv cache dir"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "cache-size"
+source = "cache size"
+flags = []
+class = "command"
+wave = 1
+command = "uv cache size"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "self-update"
+source = "self update"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "self-version"
+source = "self version"
+flags = []
+class = "command"
+wave = 1
+command = "uv self version"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "generate-shell-completion"
+source = "generate-shell-completion"
+flags = []
+class = "command"
+wave = 1
+command = "uv completion"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "init-script"
+source = "init"
+flags = ["--script"]
+class = "command"
+wave = 1
+command = "uv script"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "version-bump"
+source = "version"
+flags = ["--bump"]
+class = "command"
+wave = 1
+command = "uv bump"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "lock-check"
+source = "lock"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "uv lock check"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "lock-check-exists"
+source = "lock"
+flags = ["--check-exists"]
+class = "command"
+wave = 1
+command = "uv lock validate"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "sync-check"
+source = "sync"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "uv environment check"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "format-check"
+source = "format"
+flags = ["--check"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "workspace-list-scripts"
+source = "workspace list"
+flags = ["--scripts"]
+class = "command"
+wave = 1
+command = "uv workspace scripts"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "python-dir-bin"
+source = "python dir"
+flags = ["--bin"]
+class = "command"
+wave = 1
+command = "uv python bin"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-dir-bin"
+source = "tool dir"
+flags = ["--bin"]
+class = "command"
+wave = 1
+command = "uv tool bin"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "pip-list-outdated"
+source = "pip list"
+flags = ["--outdated"]
+class = "command"
+wave = 1
+command = "uv pip outdated"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tool-list-outdated"
+source = "tool list"
+flags = ["--outdated"]
+class = "command"
+wave = 1
+command = "uv tool outdated"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "tree-outdated"
+source = "tree"
+flags = ["--outdated"]
+class = "command"
+wave = 1
+command = "uv outdated"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "build-sdist"
+source = "build"
+flags = ["--sdist"]
+class = "command"
+wave = 1
+command = "uv build sdist"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "build-wheel"
+source = "build"
+flags = ["--wheel"]
+class = "command"
+wave = 1
+command = "uv build wheel"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "add-script"
+source = "add"
+flags = ["--script"]
+class = "command"
+wave = 1
+command = "uv inline add"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "remove-script"
+source = "remove"
+flags = ["--script"]
+class = "command"
+wave = 1
+command = "uv inline remove"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "lock-script"
+source = "lock"
+flags = ["--script"]
+class = "command"
+wave = 1
+command = "uv inline lock"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"
+
+[[jobs]]
+id = "workspace-metadata-script"
+source = "workspace metadata"
+flags = ["--script"]
+class = "command"
+wave = 1
+command = "uv inline metadata"
+status = "tested"
+tool_version = "0.13.12"
+evidence = "providers/uv/live.json"
+owner = "provider-author"

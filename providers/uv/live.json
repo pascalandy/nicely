@@ -1,0 +1,2398 @@
+{
+  "Fixtures": {
+    "pyproject.toml": "W3Byb2plY3RdCm5hbWUgPSAic2FtcGxlIgp2ZXJzaW9uID0gIjEuMi4zIgpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyIgpkZXBlbmRlbmNpZXMgPSBbXQo=",
+    "uv.lock": "dmVyc2lvbiA9IDEKcmV2aXNpb24gPSA1CnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTIiCgpbW3BhY2thZ2VdXQpuYW1lID0gInNhbXBsZSIKdmVyc2lvbiA9ICIxLjIuMyIKc291cmNlID0geyB2aXJ0dWFsID0gIi4iIH0K",
+    "demo.py": "IyAvLy8gc2NyaXB0CiMgcmVxdWlyZXMtcHl0aG9uID0gIj49My4xMiIKIyBkZXBlbmRlbmNpZXMgPSBbXQojIC8vLwpyYWlzZSBSdW50aW1lRXJyb3IoIm11c3Qgbm90IGV4ZWN1dGUiKQo=",
+    "site/demo-1.2.dist-info/METADATA": "TWV0YWRhdGEtVmVyc2lvbjogMi4xCk5hbWU6IGRlbW8KVmVyc2lvbjogMS4yCg==",
+    "demo-1.2-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQBxyGNmJAAAACQAAAAHAAAAZGVtby5weXJhaXNlIFJ1bnRpbWVFcnJvcigiZG8gbm90IGltcG9ydCIpClBLAwQUAAAAAAAAACEAXvJgsC8AAAAvAAAAGwAAAGRlbW8tMS4yLmRpc3QtaW5mby9NRVRBREFUQU1ldGFkYXRhLVZlcnNpb246IDIuMQpOYW1lOiBkZW1vClZlcnNpb246IDEuMgoKUEsDBBQAAAAAAAAAIQAVD8SATgAAAE4AAAAYAAAAZGVtby0xLjIuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQApZD8R+wAAAPsAAAAZAAAAZGVtby0xLjIuZGlzdC1pbmZvL1JFQ09SRGRlbW8ucHksc2hhMjU2PUQyZklGUkYxdTd5NjQyeWszSzcydEYtRlhOam83ZFBfekl1N1o3OC1FSW8sMzYKZGVtby0xLjIuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj1kMUtLRUV6VHB6WG5rT1o3QTd1YTJHQVpMVGVfbEFJRHFUSmtlcllUME9jLDQ3CmRlbW8tMS4yLmRpc3QtaW5mby9XSEVFTCxzaGEyNTY9ZHQ2SHBpYUxRLXJ3cDJYVUY1dDFOMDFWMFhqWlR1ak9pbjdLRzczN2MxZyw3OApkZW1vLTEuMi5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAHHIY2YkAAAAJAAAAAcAAAAAAAAAAAAAAIABAAAAAGRlbW8ucHlQSwECFAMUAAAAAAAAACEAXvJgsC8AAAAvAAAAGwAAAAAAAAAAAAAAgAFJAAAAZGVtby0xLjIuZGlzdC1pbmZvL01FVEFEQVRBUEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAABgAAAAAAAAAAAAAAIABsQAAAGRlbW8tMS4yLmRpc3QtaW5mby9XSEVFTFBLAQIUAxQAAAAAAAAAIQApZD8R+wAAAPsAAAAZAAAAAAAAAAAAAACAATUBAABkZW1vLTEuMi5kaXN0LWluZm8vUkVDT1JEUEsFBgAAAAAEAAQACwEAAGcCAAAAAA==",
+    "demo.py.lock": "dmVyc2lvbiA9IDEKcmV2aXNpb24gPSA1CnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTIiCg==",
+    "existing.py": "IyAvLy8gc2NyaXB0CiMgcmVxdWlyZXMtcHl0aG9uID0gIj49My4xMiIKIyBkZXBlbmRlbmNpZXMgPSBbImRlbW89PTEuMiJdCiMgLy8vCnJhaXNlIFJ1bnRpbWVFcnJvcigibmV2ZXIgcnVuIikK",
+    "other.toml": "W3Byb2plY3RdCm5hbWU9Im90aGVyIgp2ZXJzaW9uPSIxLjIuMyIKcmVxdWlyZXMtcHl0aG9uPSI+PTMuMTIiCmRlcGVuZGVuY2llcz1bImRlbW89PTEuMiJdCg==",
+    "hello.py": "cHJpbnQoImhlbGxvIGZyb20gZml4dHVyZSIpCg==",
+    "tools/fixturetool-1.0-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQDqmIfiKQAAACkAAAAOAAAAZml4dHVyZXRvb2wucHlkZWYgbWFpbigpOgogICAgcHJpbnQoImZpeHR1cmV0b29sIDEuMCIpClBLAwQUAAAAAAAAACEA4mUNUzYAAAA2AAAAIgAAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vTUVUQURBVEFNZXRhZGF0YS1WZXJzaW9uOiAyLjEKTmFtZTogZml4dHVyZXRvb2wKVmVyc2lvbjogMS4wCgpQSwMEFAAAAAAAAAAhACLlje0wAAAAMAAAACoAAABmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL2VudHJ5X3BvaW50cy50eHRbY29uc29sZV9zY3JpcHRzXQpmaXh0dXJlY21kID0gZml4dHVyZXRvb2w6bWFpbgpQSwMEFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAABmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQCmEK6/eAEAAHgBAAAgAAAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9SRUNPUkRmaXh0dXJldG9vbC5weSxzaGEyNTY9ZG1HNktLcXdlNFlUNTRfWWZHS0g1T09nb2lYQWRXTHl4aExkTmEtc0tTdyw0MQpmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj1FdkRydHJmeF90OUJoUnJEMDNmUEdnLUt4NXBDVUcxcElPcU5XMlJtYnpnLDU0CmZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vZW50cnlfcG9pbnRzLnR4dCxzaGEyNTY9aXY3R3lMTVRIZHRyTVJ6S2c1NjhBbFZxcW5EYzh3Z0M5QlFoOWZIeks0Zyw0OApmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL1dIRUVMLHNoYTI1Nj1kdDZIcGlhTFEtcndwMlhVRjV0MU4wMVYwWGpaVHVqT2luN0tHNzM3YzFnLDc4CmZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAOqYh+IpAAAAKQAAAA4AAAAAAAAAAAAAAIABAAAAAGZpeHR1cmV0b29sLnB5UEsBAhQDFAAAAAAAAAAhAOJlDVM2AAAANgAAACIAAAAAAAAAAAAAAIABVQAAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vTUVUQURBVEFQSwECFAMUAAAAAAAAACEAIuWN7TAAAAAwAAAAKgAAAAAAAAAAAAAAgAHLAAAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9lbnRyeV9wb2ludHMudHh0UEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAAAAAAAAAAAAAIABQwEAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vV0hFRUxQSwECFAMUAAAAAAAAACEAphCuv3gBAAB4AQAAIAAAAAAAAAAAAAAAgAHOAQAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9SRUNPUkRQSwUGAAAAAAUABQB/AQAAhAMAAAAA",
+    "tools/fixturetool-2.0-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQBE6hNkKQAAACkAAAAOAAAAZml4dHVyZXRvb2wucHlkZWYgbWFpbigpOgogICAgcHJpbnQoImZpeHR1cmV0b29sIDIuMCIpClBLAwQUAAAAAAAAACEAMh+tFDYAAAA2AAAAIgAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFNZXRhZGF0YS1WZXJzaW9uOiAyLjEKTmFtZTogZml4dHVyZXRvb2wKVmVyc2lvbjogMi4wCgpQSwMEFAAAAAAAAAAhACLlje0wAAAAMAAAACoAAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL2VudHJ5X3BvaW50cy50eHRbY29uc29sZV9zY3JpcHRzXQpmaXh0dXJlY21kID0gZml4dHVyZXRvb2w6bWFpbgpQSwMEFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQDFbDsCeAEAAHgBAAAgAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRmaXh0dXJldG9vbC5weSxzaGEyNTY9a1djTTdUa2hQSklxMzU0bXczQ3FPVVBvb20zbDFOdlZYVjZYVWZVcHFXRSw0MQpmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj0zVXBGazY2eDhqV25CV0RJa2FJN05Gdjk0UFZNVTkyS1RCb0tiWktodkxrLDU0CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vZW50cnlfcG9pbnRzLnR4dCxzaGEyNTY9aXY3R3lMTVRIZHRyTVJ6S2c1NjhBbFZxcW5EYzh3Z0M5QlFoOWZIeks0Zyw0OApmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMLHNoYTI1Nj1kdDZIcGlhTFEtcndwMlhVRjV0MU4wMVYwWGpaVHVqT2luN0tHNzM3YzFnLDc4CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAETqE2QpAAAAKQAAAA4AAAAAAAAAAAAAAIABAAAAAGZpeHR1cmV0b29sLnB5UEsBAhQDFAAAAAAAAAAhADIfrRQ2AAAANgAAACIAAAAAAAAAAAAAAIABVQAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFQSwECFAMUAAAAAAAAACEAIuWN7TAAAAAwAAAAKgAAAAAAAAAAAAAAgAHLAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9lbnRyeV9wb2ludHMudHh0UEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAAAAAAAAAAAAAIABQwEAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vV0hFRUxQSwECFAMUAAAAAAAAACEAxWw7AngBAAB4AQAAIAAAAAAAAAAAAAAAgAHOAQAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRQSwUGAAAAAAUABQB/AQAAhAMAAAAA",
+    "package/pyproject.toml": "W3Byb2plY3RdCm5hbWU9ImV4YW1wbGUiCnZlcnNpb249IjEuMCIKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXM9W10KYnVpbGQtYmFja2VuZD0iYmFja2VuZCIKYmFja2VuZC1wYXRoPVsiLiJdCg==",
+    "package/backend.py": "ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCB0YXJmaWxlLHppcGZpbGUKCmRlZiBidWlsZF93aGVlbCh3aGVlbF9kaXJlY3RvcnksY29uZmlnX3NldHRpbmdzPU5vbmUsbWV0YWRhdGFfZGlyZWN0b3J5PU5vbmUpOgogICAgbmFtZT0nZXhhbXBsZS0xLjAtcHkzLW5vbmUtYW55LndobCcKICAgIHdpdGggemlwZmlsZS5aaXBGaWxlKFBhdGgod2hlZWxfZGlyZWN0b3J5KS9uYW1lLCd3JykgYXMgejoKICAgICAgICB6LndyaXRlc3RyKCdleGFtcGxlLnB5JywndmFsdWU9NDJcbicpCiAgICAgICAgei53cml0ZXN0cignZXhhbXBsZS0xLjAuZGlzdC1pbmZvL01FVEFEQVRBJywnTWV0YWRhdGEtVmVyc2lvbjogMi4xXG5OYW1lOiBleGFtcGxlXG5WZXJzaW9uOiAxLjBcbicpCiAgICAgICAgei53cml0ZXN0cignZXhhbXBsZS0xLjAuZGlzdC1pbmZvL1dIRUVMJywnV2hlZWwtVmVyc2lvbjogMS4wXG5Sb290LUlzLVB1cmVsaWI6IHRydWVcblRhZzogcHkzLW5vbmUtYW55XG4nKQogICAgICAgIHoud3JpdGVzdHIoJ2V4YW1wbGUtMS4wLmRpc3QtaW5mby9SRUNPUkQnLCdleGFtcGxlLnB5LCxcbicpCiAgICByZXR1cm4gbmFtZQoKZGVmIGJ1aWxkX3NkaXN0KHNkaXN0X2RpcmVjdG9yeSxjb25maWdfc2V0dGluZ3M9Tm9uZSk6CiAgICBuYW1lPSdleGFtcGxlLTEuMC50YXIuZ3onCiAgICB3aXRoIHRhcmZpbGUub3BlbihQYXRoKHNkaXN0X2RpcmVjdG9yeSkvbmFtZSwndzpneicpIGFzIHRhcjoKICAgICAgICBmb3IgZiBpbiBbJ2JhY2tlbmQucHknLCdweXByb2plY3QudG9tbCddOgogICAgICAgICAgICB0YXIuYWRkKGYsJ2V4YW1wbGUtMS4wLycrZikKICAgIHJldHVybiBuYW1lCg==",
+    "site/demo-1.2.dist-info/WHEEL": "V2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkK",
+    "empty-site/": "",
+    "cache/CACHEDIR.TAG": "U2lnbmF0dXJlOiA4YTQ3N2Y1OTdkMjhkMTcyNzg5ZjA2ODg2ODA2YmM1NQ==",
+    "cache/.gitignore": "Kg==",
+    "site/demo-1.2.dist-info/RECORD": "ZGVtby0xLjIuZGlzdC1pbmZvL01FVEFEQVRBLCwKZGVtby0xLjIuZGlzdC1pbmZvL1dIRUVMLCwKZGVtby0xLjIuZGlzdC1pbmZvL1JFQ09SRCwsCg==",
+    "local-bin/": "",
+    "cache/archive-v0/dangling/sample": "Y2FjaGVk",
+    "tool-state/tools/fixturetool/lib/python3.14/site-packages/fixturetool-1.0.dist-info/METADATA": "TWV0YWRhdGEtVmVyc2lvbjogMi4xCk5hbWU6IGZpeHR1cmV0b29sClZlcnNpb246IDEuMAoK",
+    "tool-state/tools/fixturetool/uv-receipt.toml": "W3Rvb2xdCnJlcXVpcmVtZW50cyA9IFt7IG5hbWUgPSAiZml4dHVyZXRvb2wiIH1dCmVudHJ5cG9pbnRzID0gW3sgbmFtZSA9ICJmaXh0dXJlY21kIiwgaW5zdGFsbC1wYXRoID0gImJpbi9maXh0dXJlY21kIiwgZnJvbSA9ICJmaXh0dXJldG9vbCIgfV0KW3Rvb2wub3B0aW9uc10Kbm8taW5kZXggPSB0cnVlCmZpbmQtbGlua3MgPSBbInRvb2xzIl0K",
+    "installed-site/fixturetool-1.0.dist-info/METADATA": "TWV0YWRhdGEtVmVyc2lvbjogMi4xCk5hbWU6IGZpeHR1cmV0b29sClZlcnNpb246IDEuMAoK",
+    "comparison/pyproject.toml": "W3Byb2plY3RdCm5hbWUgPSAiZXhhbXBsZSIKdmVyc2lvbiA9ICIxLjAiCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTIiCmRlcGVuZGVuY2llcyA9IFsiZml4dHVyZXRvb2w+PTEiXQo=",
+    "comparison/uv.lock": "dmVyc2lvbiA9IDEKcmV2aXNpb24gPSA1CnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTIiCgpbW3BhY2thZ2VdXQpuYW1lID0gImZpeHR1cmV0b29sIgp2ZXJzaW9uID0gIjEuMCIKc291cmNlID0geyByZWdpc3RyeSA9ICJzaW1wbGUvIiB9CndoZWVscyA9IFt7IHBhdGggPSAic2ltcGxlL2ZpeHR1cmV0b29sL2ZpeHR1cmV0b29sLTEuMC1weTMtbm9uZS1hbnkud2hsIiB9XQoKW1twYWNrYWdlXV0KbmFtZSA9ICJleGFtcGxlIgp2ZXJzaW9uID0gIjEuMCIKc291cmNlID0geyB2aXJ0dWFsID0gIi4iIH0KZGVwZW5kZW5jaWVzID0gW3sgbmFtZSA9ICJmaXh0dXJldG9vbCIgfV0KCltwYWNrYWdlLm1ldGFkYXRhXQpyZXF1aXJlcy1kaXN0ID0gW3sgbmFtZSA9ICJmaXh0dXJldG9vbCIsIHNwZWNpZmllciA9ICI+PTEiIH1dCg==",
+    "comparison/simple/fixturetool/fixturetool-1.0-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQDqmIfiKQAAACkAAAAOAAAAZml4dHVyZXRvb2wucHlkZWYgbWFpbigpOgogICAgcHJpbnQoImZpeHR1cmV0b29sIDEuMCIpClBLAwQUAAAAAAAAACEA4mUNUzYAAAA2AAAAIgAAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vTUVUQURBVEFNZXRhZGF0YS1WZXJzaW9uOiAyLjEKTmFtZTogZml4dHVyZXRvb2wKVmVyc2lvbjogMS4wCgpQSwMEFAAAAAAAAAAhACLlje0wAAAAMAAAACoAAABmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL2VudHJ5X3BvaW50cy50eHRbY29uc29sZV9zY3JpcHRzXQpmaXh0dXJlY21kID0gZml4dHVyZXRvb2w6bWFpbgpQSwMEFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAABmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQCmEK6/eAEAAHgBAAAgAAAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9SRUNPUkRmaXh0dXJldG9vbC5weSxzaGEyNTY9ZG1HNktLcXdlNFlUNTRfWWZHS0g1T09nb2lYQWRXTHl4aExkTmEtc0tTdyw0MQpmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj1FdkRydHJmeF90OUJoUnJEMDNmUEdnLUt4NXBDVUcxcElPcU5XMlJtYnpnLDU0CmZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vZW50cnlfcG9pbnRzLnR4dCxzaGEyNTY9aXY3R3lMTVRIZHRyTVJ6S2c1NjhBbFZxcW5EYzh3Z0M5QlFoOWZIeks0Zyw0OApmaXh0dXJldG9vbC0xLjAuZGlzdC1pbmZvL1dIRUVMLHNoYTI1Nj1kdDZIcGlhTFEtcndwMlhVRjV0MU4wMVYwWGpaVHVqT2luN0tHNzM3YzFnLDc4CmZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAOqYh+IpAAAAKQAAAA4AAAAAAAAAAAAAAIABAAAAAGZpeHR1cmV0b29sLnB5UEsBAhQDFAAAAAAAAAAhAOJlDVM2AAAANgAAACIAAAAAAAAAAAAAAIABVQAAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vTUVUQURBVEFQSwECFAMUAAAAAAAAACEAIuWN7TAAAAAwAAAAKgAAAAAAAAAAAAAAgAHLAAAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9lbnRyeV9wb2ludHMudHh0UEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAAAAAAAAAAAAAIABQwEAAGZpeHR1cmV0b29sLTEuMC5kaXN0LWluZm8vV0hFRUxQSwECFAMUAAAAAAAAACEAphCuv3gBAAB4AQAAIAAAAAAAAAAAAAAAgAHOAQAAZml4dHVyZXRvb2wtMS4wLmRpc3QtaW5mby9SRUNPUkRQSwUGAAAAAAUABQB/AQAAhAMAAAAA",
+    "comparison/simple/fixturetool/fixturetool-2.0-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQBE6hNkKQAAACkAAAAOAAAAZml4dHVyZXRvb2wucHlkZWYgbWFpbigpOgogICAgcHJpbnQoImZpeHR1cmV0b29sIDIuMCIpClBLAwQUAAAAAAAAACEAMh+tFDYAAAA2AAAAIgAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFNZXRhZGF0YS1WZXJzaW9uOiAyLjEKTmFtZTogZml4dHVyZXRvb2wKVmVyc2lvbjogMi4wCgpQSwMEFAAAAAAAAAAhACLlje0wAAAAMAAAACoAAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL2VudHJ5X3BvaW50cy50eHRbY29uc29sZV9zY3JpcHRzXQpmaXh0dXJlY21kID0gZml4dHVyZXRvb2w6bWFpbgpQSwMEFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQDFbDsCeAEAAHgBAAAgAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRmaXh0dXJldG9vbC5weSxzaGEyNTY9a1djTTdUa2hQSklxMzU0bXczQ3FPVVBvb20zbDFOdlZYVjZYVWZVcHFXRSw0MQpmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj0zVXBGazY2eDhqV25CV0RJa2FJN05Gdjk0UFZNVTkyS1RCb0tiWktodkxrLDU0CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vZW50cnlfcG9pbnRzLnR4dCxzaGEyNTY9aXY3R3lMTVRIZHRyTVJ6S2c1NjhBbFZxcW5EYzh3Z0M5QlFoOWZIeks0Zyw0OApmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMLHNoYTI1Nj1kdDZIcGlhTFEtcndwMlhVRjV0MU4wMVYwWGpaVHVqT2luN0tHNzM3YzFnLDc4CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAETqE2QpAAAAKQAAAA4AAAAAAAAAAAAAAIABAAAAAGZpeHR1cmV0b29sLnB5UEsBAhQDFAAAAAAAAAAhADIfrRQ2AAAANgAAACIAAAAAAAAAAAAAAIABVQAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFQSwECFAMUAAAAAAAAACEAIuWN7TAAAAAwAAAAKgAAAAAAAAAAAAAAgAHLAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9lbnRyeV9wb2ludHMudHh0UEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAAAAAAAAAAAAAIABQwEAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vV0hFRUxQSwECFAMUAAAAAAAAACEAxWw7AngBAAB4AQAAIAAAAAAAAAAAAAAAgAHOAQAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRQSwUGAAAAAAUABQB/AQAAhAMAAAAA",
+    "comparison/simple/fixturetool/index.html": "PGEgaHJlZj0iZml4dHVyZXRvb2wtMS4wLXB5My1ub25lLWFueS53aGwiPmZpeHR1cmV0b29sLTEuMC1weTMtbm9uZS1hbnkud2hsPC9hPgo8YSBocmVmPSJmaXh0dXJldG9vbC0yLjAtcHkzLW5vbmUtYW55LndobCI+Zml4dHVyZXRvb2wtMi4wLXB5My1ub25lLWFueS53aGw8L2E+Cg==",
+    "installed-runtime/.ncly-runtime": "My4xNA==",
+    "installed-runtime/python/cpython-3.14.0-linux-x86_64-gnu/bin/python3.14": "Zml4dHVyZQo="
+  },
+  "Cases": [
+    {
+      "ID": "init",
+      "Assertions": [
+        {
+          "Job": "init",
+          "ID": "init",
+          "Args": [
+            "init",
+            "sample",
+            "new.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new.toml": {
+                "Exists": true,
+                "Prefix": "5b70726f6a6563745d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "init",
+          "ID": "init-plan",
+          "Args": [
+            "init",
+            "sample",
+            "new.toml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "new.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "init",
+          "ID": "init-occupied",
+          "Args": [
+            "init",
+            "sample",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add",
+      "Assertions": [
+        {
+          "Job": "add",
+          "ID": "add",
+          "Args": [
+            "add",
+            "pyproject.toml",
+            "demo==1.2",
+            "next.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "next.toml": {
+                "Exists": true,
+                "Prefix": "5b70726f6a6563745d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-plan",
+          "Args": [
+            "add",
+            "pyproject.toml",
+            "demo==1.2",
+            "next.toml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-occupied",
+          "Args": [
+            "add",
+            "pyproject.toml",
+            "demo==1.2",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "remove",
+      "Assertions": [
+        {
+          "Job": "remove",
+          "ID": "remove",
+          "Args": [
+            "remove",
+            "other.toml",
+            "demo",
+            "next.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "next.toml": {
+                "Exists": true,
+                "Prefix": "5b70726f6a6563745d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-plan",
+          "Args": [
+            "remove",
+            "other.toml",
+            "demo",
+            "next.toml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-occupied",
+          "Args": [
+            "remove",
+            "other.toml",
+            "demo",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "version",
+      "Assertions": [
+        {
+          "Job": "version",
+          "ID": "version",
+          "Args": [
+            "version",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "lock",
+      "Assertions": [
+        {
+          "Job": "lock",
+          "ID": "lock",
+          "Args": [
+            "lock",
+            "create",
+            "new.lock",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new.lock": {
+                "Exists": true,
+                "Prefix": "76657273696f6e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "lock",
+          "ID": "lock-plan",
+          "Args": [
+            "lock",
+            "create",
+            "new.lock",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "new.lock": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "lock",
+          "ID": "lock-occupied",
+          "Args": [
+            "lock",
+            "create",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "export",
+      "Assertions": [
+        {
+          "Job": "export",
+          "ID": "export",
+          "Args": [
+            "export",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tree",
+      "Assertions": [
+        {
+          "Job": "tree",
+          "ID": "tree",
+          "Args": [
+            "tree",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "help",
+      "Assertions": [
+        {
+          "Job": "help",
+          "ID": "help",
+          "Args": [
+            "manual",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "auth-dir",
+      "Assertions": [
+        {
+          "Job": "auth-dir",
+          "ID": "auth-dir",
+          "Args": [
+            "auth",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-list",
+      "Assertions": [
+        {
+          "Job": "tool-list",
+          "ID": "tool-list",
+          "Args": [
+            "tool",
+            "list",
+            "tool-state",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tool-state/tools/fixturetool/uv-receipt.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-dir",
+      "Assertions": [
+        {
+          "Job": "tool-dir",
+          "ID": "tool-dir",
+          "Args": [
+            "tool",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-list",
+      "Assertions": [
+        {
+          "Job": "python-list",
+          "ID": "python-list",
+          "Args": [
+            "python",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-find",
+      "Assertions": [
+        {
+          "Job": "python-find",
+          "ID": "python-find",
+          "Args": [
+            "python",
+            "find",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-pin",
+      "Assertions": [
+        {
+          "Job": "python-pin",
+          "ID": "python-pin",
+          "Args": [
+            "python",
+            "pin",
+            "3.12",
+            "pin.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pin.txt": {
+                "Exists": true,
+                "Prefix": "332e3132"
+              }
+            }
+          }
+        },
+        {
+          "Job": "python-pin",
+          "ID": "python-pin-plan",
+          "Args": [
+            "python",
+            "pin",
+            "3.12",
+            "pin.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "pin.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "python-pin",
+          "ID": "python-pin-occupied",
+          "Args": [
+            "python",
+            "pin",
+            "3.12",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-dir",
+      "Assertions": [
+        {
+          "Job": "python-dir",
+          "ID": "python-dir",
+          "Args": [
+            "python",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-compile",
+      "Assertions": [
+        {
+          "Job": "pip-compile",
+          "ID": "pip-compile",
+          "Args": [
+            "pip",
+            "compile",
+            "demo-1.2-py3-none-any.whl",
+            "requirements.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "requirements.txt": {
+                "Exists": true,
+                "Prefix": "64656d6f3d3d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-compile",
+          "ID": "pip-compile-plan",
+          "Args": [
+            "pip",
+            "compile",
+            "demo-1.2-py3-none-any.whl",
+            "requirements.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "requirements.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-compile",
+          "ID": "pip-compile-occupied",
+          "Args": [
+            "pip",
+            "compile",
+            "demo-1.2-py3-none-any.whl",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-sync",
+      "Assertions": [
+        {
+          "Job": "pip-sync",
+          "ID": "pip-sync",
+          "Args": [
+            "pip",
+            "sync",
+            "demo-1.2-py3-none-any.whl",
+            "installed",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "installed/demo.py": {
+                "Exists": true
+              },
+              "installed/.lock": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/INSTALLER": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/METADATA": {
+                "Exists": true,
+                "Prefix": "4d65746164617461"
+              },
+              "installed/demo-1.2.dist-info/RECORD": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/REQUESTED": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/uv_cache.json": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/WHEEL": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-sync",
+          "ID": "pip-sync-plan",
+          "Args": [
+            "pip",
+            "sync",
+            "demo-1.2-py3-none-any.whl",
+            "installed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "installed/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-sync",
+          "ID": "pip-sync-occupied",
+          "Args": [
+            "pip",
+            "sync",
+            "demo-1.2-py3-none-any.whl",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_OCCUPIED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-install",
+      "Assertions": [
+        {
+          "Job": "pip-install",
+          "ID": "pip-install",
+          "Args": [
+            "pip",
+            "install",
+            "demo-1.2-py3-none-any.whl",
+            "installed",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "installed/demo.py": {
+                "Exists": true
+              },
+              "installed/.lock": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/INSTALLER": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/METADATA": {
+                "Exists": true,
+                "Prefix": "4d65746164617461"
+              },
+              "installed/demo-1.2.dist-info/RECORD": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/REQUESTED": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/uv_cache.json": {
+                "Exists": true
+              },
+              "installed/demo-1.2.dist-info/WHEEL": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-install",
+          "ID": "pip-install-plan",
+          "Args": [
+            "pip",
+            "install",
+            "demo-1.2-py3-none-any.whl",
+            "installed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "installed/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-install",
+          "ID": "pip-install-occupied",
+          "Args": [
+            "pip",
+            "install",
+            "demo-1.2-py3-none-any.whl",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_OCCUPIED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-freeze",
+      "Assertions": [
+        {
+          "Job": "pip-freeze",
+          "ID": "pip-freeze",
+          "Args": [
+            "pip",
+            "freeze",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-list",
+      "Assertions": [
+        {
+          "Job": "pip-list",
+          "ID": "pip-list",
+          "Args": [
+            "pip",
+            "list",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-show",
+      "Assertions": [
+        {
+          "Job": "pip-show",
+          "ID": "pip-show",
+          "Args": [
+            "pip",
+            "show",
+            "site",
+            "demo",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-tree",
+      "Assertions": [
+        {
+          "Job": "pip-tree",
+          "ID": "pip-tree",
+          "Args": [
+            "pip",
+            "tree",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-check",
+      "Assertions": [
+        {
+          "Job": "pip-check",
+          "ID": "pip-check",
+          "Args": [
+            "pip",
+            "check",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "site/demo-1.2.dist-info/METADATA": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "compatible": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "workspace-metadata",
+      "Assertions": [
+        {
+          "Job": "workspace-metadata",
+          "ID": "workspace-metadata",
+          "Args": [
+            "workspace",
+            "metadata",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "workspace-dir",
+      "Assertions": [
+        {
+          "Job": "workspace-dir",
+          "ID": "workspace-dir",
+          "Args": [
+            "workspace",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "workspace-list",
+      "Assertions": [
+        {
+          "Job": "workspace-list",
+          "ID": "workspace-list",
+          "Args": [
+            "workspace",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "cache-dir",
+      "Assertions": [
+        {
+          "Job": "cache-dir",
+          "ID": "cache-dir",
+          "Args": [
+            "cache",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "cache-size",
+      "Assertions": [
+        {
+          "Job": "cache-size",
+          "ID": "cache-size",
+          "Args": [
+            "cache",
+            "size",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "self-version",
+      "Assertions": [
+        {
+          "Job": "self-version",
+          "ID": "self-version",
+          "Args": [
+            "self",
+            "version",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "generate-shell-completion",
+      "Assertions": [
+        {
+          "Job": "generate-shell-completion",
+          "ID": "generate-shell-completion",
+          "Args": [
+            "completion",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "init-script",
+      "Assertions": [
+        {
+          "Job": "init-script",
+          "ID": "init-script",
+          "Args": [
+            "script",
+            "new script.py",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new script.py": {
+                "Exists": true,
+                "Prefix": "23202f2f2f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "init-script",
+          "ID": "init-script-plan",
+          "Args": [
+            "script",
+            "new script.py",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "new script.py": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "init-script",
+          "ID": "init-script-occupied",
+          "Args": [
+            "script",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "version-bump",
+      "Assertions": [
+        {
+          "Job": "version-bump",
+          "ID": "version-bump",
+          "Args": [
+            "bump",
+            "next.toml",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "next.toml": {
+                "Exists": true,
+                "Prefix": "5b70726f6a6563745d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "version-bump",
+          "ID": "version-bump-plan",
+          "Args": [
+            "bump",
+            "next.toml",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next.toml": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "version-bump",
+          "ID": "version-bump-occupied",
+          "Args": [
+            "bump",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "lock-check",
+      "Assertions": [
+        {
+          "Job": "lock-check",
+          "ID": "lock-check",
+          "Args": [
+            "lock",
+            "check",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "uv.lock": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "current": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "lock-check-exists",
+      "Assertions": [
+        {
+          "Job": "lock-check-exists",
+          "ID": "lock-check-exists",
+          "Args": [
+            "lock",
+            "validate",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "valid": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "workspace-list-scripts",
+      "Assertions": [
+        {
+          "Job": "workspace-list-scripts",
+          "ID": "workspace-list-scripts",
+          "Args": [
+            "workspace",
+            "scripts",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-dir-bin",
+      "Assertions": [
+        {
+          "Job": "python-dir-bin",
+          "ID": "python-dir-bin",
+          "Args": [
+            "python",
+            "bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-dir-bin",
+      "Assertions": [
+        {
+          "Job": "tool-dir-bin",
+          "ID": "tool-dir-bin",
+          "Args": [
+            "tool",
+            "bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-script",
+      "Assertions": [
+        {
+          "Job": "add-script",
+          "ID": "add-script",
+          "Args": [
+            "inline",
+            "add",
+            "demo.py",
+            "demo==1.2",
+            "next.py",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "next.py": {
+                "Exists": true,
+                "Prefix": "23202f2f2f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-script",
+          "ID": "add-script-plan",
+          "Args": [
+            "inline",
+            "add",
+            "demo.py",
+            "demo==1.2",
+            "next.py",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next.py": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add-script",
+          "ID": "add-script-occupied",
+          "Args": [
+            "inline",
+            "add",
+            "demo.py",
+            "demo==1.2",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "remove-script",
+      "Assertions": [
+        {
+          "Job": "remove-script",
+          "ID": "remove-script",
+          "Args": [
+            "inline",
+            "remove",
+            "existing.py",
+            "demo",
+            "next.py",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "next.py": {
+                "Exists": true,
+                "Prefix": "23202f2f2f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-script",
+          "ID": "remove-script-plan",
+          "Args": [
+            "inline",
+            "remove",
+            "existing.py",
+            "demo",
+            "next.py",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "next.py": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-script",
+          "ID": "remove-script-occupied",
+          "Args": [
+            "inline",
+            "remove",
+            "existing.py",
+            "demo",
+            "demo.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "demo.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "lock-script",
+      "Assertions": [
+        {
+          "Job": "lock-script",
+          "ID": "lock-script",
+          "Args": [
+            "inline",
+            "lock",
+            "demo.py",
+            "new.lock",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new.lock": {
+                "Exists": true,
+                "Prefix": "76657273696f6e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "lock-script",
+          "ID": "lock-script-plan",
+          "Args": [
+            "inline",
+            "lock",
+            "demo.py",
+            "new.lock",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "new.lock": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "lock-script",
+          "ID": "lock-script-occupied",
+          "Args": [
+            "inline",
+            "lock",
+            "demo.py",
+            "existing.py",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "existing.py": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "workspace-metadata-script",
+      "Assertions": [
+        {
+          "Job": "workspace-metadata-script",
+          "ID": "workspace-metadata-script",
+          "Args": [
+            "inline",
+            "metadata",
+            "demo.py",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pyproject.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "run",
+      "Assertions": [
+        {
+          "Job": "run",
+          "ID": "run-plan",
+          "Args": [
+            "run",
+            "hello.py",
+            "result.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-refusal",
+          "Args": [
+            "run",
+            "hello.py",
+            "result.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "result.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "hello.py",
+            "result.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.txt": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-run",
+      "Assertions": [
+        {
+          "Job": "tool-run",
+          "ID": "tool-run-plan",
+          "Args": [
+            "tool",
+            "run",
+            "tools/fixturetool-1.0-py3-none-any.whl",
+            "fixturecmd",
+            "result.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tool-run",
+          "ID": "tool-run-refusal",
+          "Args": [
+            "tool",
+            "run",
+            "tools/fixturetool-1.0-py3-none-any.whl",
+            "fixturecmd",
+            "result.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "result.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tool-run",
+          "ID": "tool-run",
+          "Args": [
+            "tool",
+            "run",
+            "tools/fixturetool-1.0-py3-none-any.whl",
+            "fixturecmd",
+            "result.txt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.txt": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "build",
+      "Assertions": [
+        {
+          "Job": "build",
+          "ID": "build-plan",
+          "Args": [
+            "build",
+            "all",
+            "package",
+            "dist",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-refusal",
+          "Args": [
+            "build",
+            "all",
+            "package",
+            "dist",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build",
+          "Args": [
+            "build",
+            "all",
+            "package",
+            "dist",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dist/.gitignore": {
+                "Exists": true
+              },
+              "dist/example-1.0-py3-none-any.whl": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              },
+              "dist/example-1.0.tar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "build-wheel",
+      "Assertions": [
+        {
+          "Job": "build-wheel",
+          "ID": "build-wheel-plan",
+          "Args": [
+            "build",
+            "wheel",
+            "package",
+            "dist",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build-wheel",
+          "ID": "build-wheel-refusal",
+          "Args": [
+            "build",
+            "wheel",
+            "package",
+            "dist",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build-wheel",
+          "ID": "build-wheel",
+          "Args": [
+            "build",
+            "wheel",
+            "package",
+            "dist",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dist/.gitignore": {
+                "Exists": true
+              },
+              "dist/example-1.0-py3-none-any.whl": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "build-sdist",
+      "Assertions": [
+        {
+          "Job": "build-sdist",
+          "ID": "build-sdist-plan",
+          "Args": [
+            "build",
+            "sdist",
+            "package",
+            "dist",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build-sdist",
+          "ID": "build-sdist-refusal",
+          "Args": [
+            "build",
+            "sdist",
+            "package",
+            "dist",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "dist/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build-sdist",
+          "ID": "build-sdist",
+          "Args": [
+            "build",
+            "sdist",
+            "package",
+            "dist",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dist/.gitignore": {
+                "Exists": true
+              },
+              "dist/example-1.0.tar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-list-outdated",
+      "Assertions": [
+        {
+          "Job": "pip-list-outdated",
+          "ID": "pip-list-outdated",
+          "Args": [
+            "pip",
+            "outdated",
+            "installed-site",
+            "tools",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "installed-site/fixturetool-1.0.dist-info/METADATA": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tree-outdated",
+      "Assertions": [
+        {
+          "Job": "tree-outdated",
+          "ID": "tree-outdated",
+          "Args": [
+            "outdated",
+            "comparison/simple",
+            "comparison",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-list-outdated",
+      "Assertions": [
+        {
+          "Job": "tool-list-outdated",
+          "ID": "tool-list-outdated",
+          "Args": [
+            "tool",
+            "outdated",
+            "tool-state",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tool-state/tools/fixturetool/uv-receipt.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "sync-check",
+      "Assertions": [
+        {
+          "Job": "sync-check",
+          "ID": "sync-check",
+          "Args": [
+            "environment",
+            "check",
+            "empty-site",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "uv.lock": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pip-uninstall",
+      "Assertions": [
+        {
+          "Job": "pip-uninstall",
+          "ID": "pip-uninstall-plan",
+          "Args": [
+            "pip",
+            "uninstall",
+            "demo",
+            "site",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "site/demo-1.2.dist-info/METADATA": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pip-uninstall",
+          "ID": "pip-uninstall-refusal",
+          "Args": [
+            "pip",
+            "uninstall",
+            "demo",
+            "site",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "pip-uninstall",
+          "ID": "pip-uninstall",
+          "Args": [
+            "pip",
+            "uninstall",
+            "demo",
+            "site",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "site/demo-1.2.dist-info/METADATA": {
+                "Exists": false
+              },
+              "site/demo-1.2.dist-info/RECORD": {
+                "Exists": false
+              },
+              "site/demo-1.2.dist-info/WHEEL": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "cache-clean",
+      "Assertions": [
+        {
+          "Job": "cache-clean",
+          "ID": "cache-clean-plan",
+          "Args": [
+            "cache",
+            "clean",
+            "cache",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cache/archive-v0/dangling/sample": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "cache-clean",
+          "ID": "cache-clean-refusal",
+          "Args": [
+            "cache",
+            "clean",
+            "cache",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "cache-clean",
+          "ID": "cache-clean",
+          "Args": [
+            "cache",
+            "clean",
+            "cache",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "cache/archive-v0/dangling/sample": {
+                "Exists": false
+              },
+              "cache/.lock": {
+                "Exists": true
+              },
+              "cache/.gitignore": {
+                "Exists": false
+              },
+              "cache/CACHEDIR.TAG": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "cache-prune",
+      "Assertions": [
+        {
+          "Job": "cache-prune",
+          "ID": "cache-prune-plan",
+          "Args": [
+            "cache",
+            "prune",
+            "cache",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cache/archive-v0/dangling/sample": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "cache-prune",
+          "ID": "cache-prune-refusal",
+          "Args": [
+            "cache",
+            "prune",
+            "cache",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "cache-prune",
+          "ID": "cache-prune",
+          "Args": [
+            "cache",
+            "prune",
+            "cache",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "cache/archive-v0/dangling/sample": {
+                "Exists": false
+              },
+              "cache/.lock": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tool-update-shell",
+      "Assertions": [
+        {
+          "Job": "tool-update-shell",
+          "ID": "tool-update-shell-plan",
+          "Args": [
+            "tool",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "profile": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tool-update-shell",
+          "ID": "tool-update-shell-refusal",
+          "Args": [
+            "tool",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "tool-update-shell",
+          "ID": "tool-update-shell",
+          "Args": [
+            "tool",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "profile": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-update-shell",
+      "Assertions": [
+        {
+          "Job": "python-update-shell",
+          "ID": "python-update-shell-plan",
+          "Args": [
+            "python",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "profile": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "python-update-shell",
+          "ID": "python-update-shell-refusal",
+          "Args": [
+            "python",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "python-update-shell",
+          "ID": "python-update-shell",
+          "Args": [
+            "python",
+            "update-shell",
+            "local-bin",
+            "profile",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "profile": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "python-uninstall",
+      "Assertions": [
+        {
+          "Job": "python-uninstall",
+          "ID": "python-uninstall-missing-state",
+          "Args": [
+            "python",
+            "uninstall",
+            "3.14",
+            "runtimes",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_INVALID_PATH"
+          }
+        },
+        {
+          "Job": "python-uninstall",
+          "ID": "python-uninstall",
+          "Args": [
+            "python",
+            "uninstall",
+            "3.14",
+            "installed-runtime",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "installed-runtime/.ncly-runtime": {
+                "Exists": false
+              },
+              "installed-runtime/python/cpython-3.14.0-linux-x86_64-gnu/bin/python3.14": {
+                "Exists": false
+              },
+              "installed-runtime/python/.temp/": {
+                "Exists": true
+              },
+              "installed-runtime/python/.gitignore": {
+                "Exists": true
+              },
+              "installed-runtime/python/.lock": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "changed": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Limits": {
+    "RunSeconds": 900,
+    "AssertionSeconds": 60
+  }
+}

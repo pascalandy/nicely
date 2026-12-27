@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "a46cab9cef4e483687af98ea2b1d5196bdea72125dffee7d4fbdfff0af1768ed"
+previous_sha256 = "f7a0f88e3d2d8de183d4962f1fb2d48a1cdebed50f61c2dc0568d8f5bd589913"
+approval = "2026-12-26 « nicely uv ; exclure les 3 fonctions d’authentification et reporter les 7 fonctions nécessitant des liens symboliques, livrer les 56 autres (95 %) ». The previous seven exclusions remain. Exclude auth-login, auth-token and auth-logout. Defer venv, sync, tool-install, tool-upgrade, tool-uninstall, python-install and python-upgrade."
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["run", "init", "add", "remove", "version", "lock", "export", "tree", "build", "help", "auth-dir", "tool-run", "tool-list", "tool-update-shell", "tool-dir", "python-list", "python-find", "python-pin", "python-dir", "python-uninstall", "python-update-shell", "pip-compile", "pip-sync", "pip-install", "pip-uninstall", "pip-freeze", "pip-list", "pip-show", "pip-tree", "pip-check", "workspace-metadata", "workspace-dir", "workspace-list", "cache-clean", "cache-prune", "cache-dir", "cache-size", "self-version", "generate-shell-completion", "init-script", "version-bump", "lock-check", "lock-check-exists", "sync-check", "workspace-list-scripts", "python-dir-bin", "tool-dir-bin", "pip-list-outdated", "tool-list-outdated", "tree-outdated", "build-sdist", "build-wheel", "add-script", "remove-script", "lock-script", "workspace-metadata-script"]

@@ -1,0 +1,56 @@
+[[facts]]
+kind = "sourced"
+statement = "uv manages local projects, environments, tools and Python installations. Unexposed tuning flags are outside the parameter inventory."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Offline resolution can use local files and cached packages."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Project auditing requires a network service."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Tool auditing requires a network service."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Publishing uploads distributions to an index server."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "sourced"
+statement = "Updating uv downloads a release from GitHub."
+source = "sources/help.txt"
+revision = "0.13.12"
+read = "Command help and operation flags"
+
+[[facts]]
+kind = "inference"
+statement = "Text responses require shape checks. Project scripts, build hooks and interpreter discovery need trust controls. Never infer an empty result from a failed probe."
+
+[[experiments]]
+command = "uv --version"
+result = "Exit 0, uv 0.13.12"
+
+[[facts]]
+kind = "sourced"
+statement = "Offline diagnostics distinguish malformed input, self dependencies, absent distributions, verified locks, empty lists and compatibility. On a fresh cache, format and format --check fetch Ruff and check fetches ty. Neither command supports a local index or a PATH substitute."
+source = "sources/errors.txt"
+revision = "0.13.12"
+read = "Offline fixture stderr and independent review of formatter and checker acquisition"

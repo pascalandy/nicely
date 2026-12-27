@@ -1,0 +1,563 @@
+["uv.summary"]
+description = "English text for uv summary"
+other = "Inspect Python projects, workspaces and uv installations offline"
+
+["uv.invalid"]
+description = "English text for uv invalid"
+other = "The project or lock file is missing or invalid"
+
+["uv.hint"]
+description = "English text for uv hint"
+other = "Check pyproject.toml and uv.lock in the current directory"
+
+["uv.command.self-version"]
+description = "English text for uv command.self-version"
+other = "Read the uv executable version"
+
+["uv.result.self-version"]
+description = "English text for uv result.self-version"
+other = "Read the uv executable version, {{.Value}}"
+
+["uv.command.version"]
+description = "English text for uv command.version"
+other = "Read the current project version without syncing"
+
+["uv.result.version"]
+description = "English text for uv result.version"
+other = "Read the current project version without syncing, {{.Value}}"
+
+["uv.command.workspace-list"]
+description = "English text for uv command.workspace-list"
+other = "List workspace package names"
+
+["uv.result.workspace-list"]
+description = "English text for uv result.workspace-list"
+other = "List workspace package names, {{.Value}}"
+
+["uv.command.workspace-dir"]
+description = "English text for uv command.workspace-dir"
+other = "Find the current workspace directory"
+
+["uv.result.workspace-dir"]
+description = "English text for uv result.workspace-dir"
+other = "Find the current workspace directory, {{.Value}}"
+
+["uv.command.workspace-metadata"]
+description = "English text for uv command.workspace-metadata"
+other = "Read frozen workspace metadata"
+
+["uv.result.workspace-metadata"]
+description = "English text for uv result.workspace-metadata"
+other = "Read frozen workspace metadata, {{.Value}}"
+
+["uv.command.lock-check-exists"]
+description = "English text for uv command.lock-check-exists"
+other = "Validate the existing lock without checking freshness"
+
+["uv.result.lock-check-exists"]
+description = "English text for uv result.lock-check-exists"
+other = "Validate the existing lock without checking freshness, {{.Value}}"
+
+["uv.command.export"]
+description = "English text for uv command.export"
+other = "Export frozen requirements with the uv header"
+
+["uv.result.export"]
+description = "English text for uv result.export"
+other = "Export frozen requirements with the uv header, {{.Value}}"
+
+["uv.command.cache-size"]
+description = "English text for uv command.cache-size"
+other = "Measure the local cache in bytes"
+
+["uv.result.cache-size"]
+description = "English text for uv result.cache-size"
+other = "Measure the local cache in bytes, {{.Value}}"
+
+["uv.command.tool-list"]
+description = "English text for uv command.tool-list"
+other = "List installed tool versions and executables"
+
+["uv.result.tool-list"]
+description = "English text for uv result.tool-list"
+other = "List installed tool versions and executables, {{.Value}}"
+
+["uv.command.help"]
+description = "English text for uv command.help"
+other = "Read the uv command reference"
+
+["uv.result.help"]
+description = "English text for uv result.help"
+other = "Read the uv command reference, {{.Value}}"
+
+["uv.command.generate-shell-completion"]
+description = "English text for uv command.generate-shell-completion"
+other = "Generate a Bash completion script without running it"
+
+["uv.result.generate-shell-completion"]
+description = "English text for uv result.generate-shell-completion"
+other = "Generate a Bash completion script without running it, {{.Value}}"
+
+["uv.command.auth-dir"]
+description = "English text for uv command.auth-dir"
+other = "Locate the uv auth directory"
+
+["uv.result.auth-dir"]
+description = "English text for uv result.auth-dir"
+other = "Locate the uv auth directory, {{.Value}}"
+
+["uv.command.cache-dir"]
+description = "English text for uv command.cache-dir"
+other = "Locate the uv cache directory"
+
+["uv.result.cache-dir"]
+description = "English text for uv result.cache-dir"
+other = "Locate the uv cache directory, {{.Value}}"
+
+["uv.command.python-dir"]
+description = "English text for uv command.python-dir"
+other = "Locate the uv python directory"
+
+["uv.result.python-dir"]
+description = "English text for uv result.python-dir"
+other = "Locate the uv python directory, {{.Value}}"
+
+["uv.command.python-dir-bin"]
+description = "English text for uv command.python-dir-bin"
+other = "Locate the python executable directory"
+
+["uv.result.python-dir-bin"]
+description = "English text for uv result.python-dir-bin"
+other = "Locate the python executable directory, {{.Value}}"
+
+["uv.command.tool-dir"]
+description = "English text for uv command.tool-dir"
+other = "Locate the uv tool directory"
+
+["uv.result.tool-dir"]
+description = "English text for uv result.tool-dir"
+other = "Locate the uv tool directory, {{.Value}}"
+
+["uv.command.tool-dir-bin"]
+description = "English text for uv command.tool-dir-bin"
+other = "Locate the tool executable directory"
+
+["uv.result.tool-dir-bin"]
+description = "English text for uv result.tool-dir-bin"
+other = "Locate the tool executable directory, {{.Value}}"
+
+["uv.group.cache"]
+description = "English text for uv group.cache"
+other = "Inspect uv cache information"
+
+["uv.group.auth"]
+description = "English text for uv group.auth"
+other = "Locate the uv authentication directory"
+
+["uv.group.python"]
+description = "English text for uv group.python"
+other = "Inspect uv python information"
+
+["uv.group.tool"]
+description = "English text for uv group.tool"
+other = "Inspect uv tool information"
+
+["uv.group.self"]
+description = "English text for uv group.self"
+other = "Inspect uv self information"
+
+["uv.group.workspace"]
+description = "English text for uv group.workspace"
+other = "Inspect uv workspace information"
+
+["uv.group.lock"]
+description = "English text for uv group.lock"
+other = "Inspect uv lock information"
+
+["uv.command.tree"]
+description = "Message for uv command.tree"
+other = "Read the universal frozen dependency tree"
+
+["uv.result.tree"]
+description = "Message for uv result.tree"
+other = "Read the universal frozen dependency tree, {{.Value}}"
+
+["uv.command.workspace-list-scripts"]
+description = "Message for uv command.workspace-list-scripts"
+other = "List workspace scripts with inline metadata"
+
+["uv.result.workspace-list-scripts"]
+description = "Message for uv result.workspace-list-scripts"
+other = "List workspace scripts with inline metadata, {{.Value}}"
+
+["uv.output"]
+description = "Message for uv output"
+other = "Destination file in an existing directory"
+
+["uv.force"]
+description = "Message for uv force"
+other = "Replace an existing regular file"
+
+["uv.name"]
+description = "Message for uv name"
+other = "Package name in lowercase ASCII with optional hyphens"
+
+["uv.plan"]
+description = "Message for uv plan"
+other = "Would write {{.Path}}"
+
+["uv.saved"]
+description = "Message for uv saved"
+other = "Wrote {{.Path}}"
+
+["uv.bad"]
+description = "Message for uv bad"
+other = "Cannot prepare that input or destination"
+
+["uv.fix"]
+description = "Message for uv fix"
+other = "Choose a valid project and an accessible destination with an existing parent"
+
+["uv.failed"]
+description = "Message for uv failed"
+other = "Could not verify or publish the complete file"
+
+["uv.retry"]
+description = "Message for uv retry"
+other = "Inspect available space and concurrent changes before trying again"
+
+["uv.command.init"]
+description = "Message for uv command.init"
+other = "Create a bare Python 3.12+ project file"
+
+["uv.command.init-script"]
+description = "Message for uv command.init-script"
+other = "Create a Python script with inline metadata"
+
+["uv.command.lock"]
+description = "Message for uv command.lock"
+other = "Lock a standalone local project without building it"
+
+["uv.command.version-bump"]
+description = "Message for uv command.version-bump"
+other = "Save a copy of the project with the patch version incremented"
+
+["uv.target"]
+description = "Message for uv target"
+other = "Existing directory containing installed package metadata"
+
+["uv.package"]
+description = "Message for uv package"
+other = "Installed distribution name"
+
+["uv.group.pip"]
+description = "Message for uv group.pip"
+other = "Inspect Python distribution metadata"
+
+["uv.command.pip-list"]
+description = "Message for uv command.pip-list"
+other = "List distributions in a local site-packages directory"
+
+["uv.result.pip-list"]
+description = "Message for uv result.pip-list"
+other = "List distributions in a local site-packages directory, {{.Value}}"
+
+["uv.command.pip-freeze"]
+description = "Message for uv command.pip-freeze"
+other = "Read pinned requirements from a local site-packages directory"
+
+["uv.result.pip-freeze"]
+description = "Message for uv result.pip-freeze"
+other = "Read pinned requirements from a local site-packages directory, {{.Value}}"
+
+["uv.command.pip-show"]
+description = "Message for uv command.pip-show"
+other = "Inspect one installed distribution in a local directory"
+
+["uv.result.pip-show"]
+description = "Message for uv result.pip-show"
+other = "Inspect one installed distribution in a local directory, {{.Value}}"
+
+["uv.command.python-find"]
+description = "Message for uv command.python-find"
+other = "Locate the system Python interpreter"
+
+["uv.result.python-find"]
+description = "Message for uv result.python-find"
+other = "Locate the system Python interpreter, {{.Value}}"
+
+["uv.command.python-list"]
+description = "Message for uv command.python-list"
+other = "List available Python builds without installing them"
+
+["uv.result.python-list"]
+description = "Message for uv result.python-list"
+other = "List available Python builds without installing them, {{.Value}}"
+
+["uv.requirement"]
+description = "Message for uv requirement"
+other = "Distribution name with an optional exact version, such as demo==1.2"
+
+["uv.script"]
+description = "Message for uv script"
+other = "Python file with inline metadata"
+
+["uv.pin"]
+description = "Message for uv pin"
+other = "Python major and minor version, such as 3.12"
+
+["uv.command.add"]
+description = "Message for uv command.add"
+other = "Add a dependency to a project copy"
+
+["uv.command.remove"]
+description = "Message for uv command.remove"
+other = "Remove a dependency from a project copy"
+
+["uv.command.add-script"]
+description = "Message for uv command.add-script"
+other = "Add a dependency to inline metadata"
+
+["uv.command.remove-script"]
+description = "Message for uv command.remove-script"
+other = "Remove a dependency from inline metadata"
+
+["uv.command.lock-script"]
+description = "Message for uv command.lock-script"
+other = "Lock a local inline script"
+
+["uv.command.python-pin"]
+description = "Message for uv command.python-pin"
+other = "Save a Python version pin without installing it"
+
+["uv.group.inline"]
+description = "Message for uv group.inline"
+other = "Inspect and edit inline script metadata without executing the script"
+
+["uv.wheel"]
+description = "Message for uv wheel"
+other = "Local pure Python wheel without executable entry points"
+
+["uv.rename"]
+description = "Message for uv rename"
+other = "The destination must support an exclusive directory rename"
+
+["uv.command.pip-install"]
+description = "Message for uv command.pip-install"
+other = "Install a local pure Python wheel into a new directory"
+
+["uv.command.pip-sync"]
+description = "Message for uv command.pip-sync"
+other = "Sync a new directory to one local pure Python wheel"
+
+["uv.command.pip-compile"]
+description = "Message for uv command.pip-compile"
+other = "Compile a pinned requirement and hash from a local wheel"
+
+["uv.command.lock-check"]
+description = "Message for uv command.lock-check"
+other = "Check freshness of a standalone local project lock"
+
+["uv.result.lock-check"]
+description = "Message for uv result.lock-check"
+other = "Check freshness of a standalone local project lock, {{.Value}}"
+
+["uv.command.workspace-metadata-script"]
+description = "Message for uv command.workspace-metadata-script"
+other = "Read frozen metadata for a locked script"
+
+["uv.result.workspace-metadata-script"]
+description = "Message for uv result.workspace-metadata-script"
+other = "Read frozen metadata for a locked script, {{.Value}}"
+
+["uv.command.pip-tree"]
+description = "Message for uv command.pip-tree"
+other = "Read the dependency tree of a site-packages directory"
+
+["uv.result.pip-tree"]
+description = "Message for uv result.pip-tree"
+other = "Read the dependency tree of a site-packages directory, {{.Value}}"
+
+["uv.command.pip-check"]
+description = "Message for uv command.pip-check"
+other = "Check dependency compatibility in a site-packages directory"
+
+["uv.result.pip-check"]
+description = "Message for uv result.pip-check"
+other = "Check dependency compatibility in a site-packages directory, {{.Value}}"
+
+["uv.project"]
+description = "Project argument for dependency edits"
+other = "Project TOML file to copy"
+
+["uv.occupied"]
+description = "Message for uv occupied"
+other = "The destination already exists"
+
+["uv.occupied-hint"]
+description = "Message for uv occupied-hint"
+other = "Choose a new directory"
+
+["uv.requirement-error"]
+description = "Message for uv requirement-error"
+other = "Invalid dependency or project name"
+
+["uv.requirement-error-hint"]
+description = "Message for uv requirement-error-hint"
+other = "Use a distribution name or a valid version constraint and avoid self dependencies"
+
+["uv.not-found"]
+description = "Message for uv not-found"
+other = "The requested package is absent"
+
+["uv.not-found-hint"]
+description = "Message for uv not-found-hint"
+other = "Check the distribution name and the selected environment"
+
+["uv.confirm"]
+description = "Text for uv confirm"
+other = "Authorize the operation shown by the dry run"
+
+["uv.execute"]
+description = "Text for uv execute"
+other = "Review and authorize this operation before execution"
+
+["uv.preview"]
+description = "Text for uv preview"
+other = "Planned operation {{.Operation}}"
+
+["uv.complete"]
+description = "Text for uv complete"
+other = "Completed {{.Operation}}"
+
+["uv.answer"]
+description = "Text for uv answer"
+other = "{{.Result}}"
+
+["uv.need"]
+description = "Text for uv need"
+other = "Explicit authorization is required for this operation"
+
+["uv.allow"]
+description = "Text for uv allow"
+other = "Review the dry run and pass --force only if the operation is trusted"
+
+["uv.command.run"]
+description = "Text for uv command.run"
+other = "Run a trusted Python file and save its output"
+
+["uv.arg.script"]
+description = "Text for uv arg.script"
+other = "Script"
+
+["uv.arg.output"]
+description = "Text for uv arg.output"
+other = "Output"
+
+["uv.command.tool-run"]
+description = "Text for uv command.tool-run"
+other = "Run a trusted executable from a local wheel"
+
+["uv.arg.wheel"]
+description = "Text for uv arg.wheel"
+other = "Wheel"
+
+["uv.arg.executable"]
+description = "Text for uv arg.executable"
+other = "Executable"
+
+["uv.command.build"]
+description = "Text for uv command.build"
+other = "Build both archives with the project backend"
+
+["uv.arg.project"]
+description = "Text for uv arg.project"
+other = "Project"
+
+["uv.group.build"]
+description = "Text for uv group.build"
+other = "Manage local build operations"
+
+["uv.command.build-wheel"]
+description = "Text for uv command.build-wheel"
+other = "Build a wheel with the project backend"
+
+["uv.command.build-sdist"]
+description = "Text for uv command.build-sdist"
+other = "Build a source archive with the project backend"
+
+["uv.command.pip-list-outdated"]
+description = "Text for uv command.pip-list-outdated"
+other = "Compare a site-packages directory with local wheels"
+
+["uv.arg.target"]
+description = "Text for uv arg.target"
+other = "Target"
+
+["uv.arg.wheelhouse"]
+description = "Text for uv arg.wheelhouse"
+other = "Wheelhouse"
+
+["uv.command.tree-outdated"]
+description = "Text for uv command.tree-outdated"
+other = "Show available local updates in a frozen dependency tree"
+
+["uv.command.tool-list-outdated"]
+description = "Text for uv command.tool-list-outdated"
+other = "Compare installed tools with their recorded local indexes"
+
+["uv.arg.state"]
+description = "Text for uv arg.state"
+other = "State"
+
+["uv.command.sync-check"]
+description = "Text for uv command.sync-check"
+other = "Check a target environment against the frozen lock"
+
+["uv.group.environment"]
+description = "Text for uv group.environment"
+other = "Manage local environment operations"
+
+["uv.arg.package"]
+description = "Text for uv arg.package"
+other = "Package"
+
+["uv.command.pip-uninstall"]
+description = "Text for uv command.pip-uninstall"
+other = "Remove a distribution from a site directory"
+
+["uv.command.cache-clean"]
+description = "Text for uv command.cache-clean"
+other = "Clear a selected uv cache"
+
+["uv.arg.cache"]
+description = "Text for uv arg.cache"
+other = "Cache"
+
+["uv.command.cache-prune"]
+description = "Text for uv command.cache-prune"
+other = "Remove unused entries from a selected uv cache"
+
+["uv.command.tool-update-shell"]
+description = "Text for uv command.tool-update-shell"
+other = "Append a Bash PATH entry for tool executables"
+
+["uv.arg.bin"]
+description = "Text for uv arg.bin"
+other = "Bin"
+
+["uv.arg.profile"]
+description = "Text for uv arg.profile"
+other = "Profile"
+
+["uv.command.python-update-shell"]
+description = "Text for uv command.python-update-shell"
+other = "Append a Bash PATH entry for python executables"
+
+["uv.arg.version"]
+description = "Text for uv arg.version"
+other = "Version"
+
+["uv.command.python-uninstall"]
+description = "Text for uv command.python-uninstall"
+other = "Remove one managed Python series"

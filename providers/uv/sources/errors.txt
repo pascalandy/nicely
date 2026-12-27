@@ -1,0 +1,15 @@
+uv 0.13.12, offline, exit 2
+uv lock --check-exists (truncated lock)
+error: Failed to parse `uv.lock`
+uv version --no-sync --output-format json (invalid TOML)
+error: Failed to parse: pyproject.toml
+uv pip show (missing distribution): Package(s) not found for:
+uv add (self reference): self-dependencies are not permitted
+uv lock --check: Resolved 1 package
+uv lock --check-exists: only checked for validity
+uv pip check: All installed packages are compatible
+uv tool list: No tools installed
+uv workspace list --scripts: The `--scripts` option is experimental
+uv pip freeze --target: Using Python
+uv format and uv format --check: Failed to fetch version manifest from: https://raw.githubusercontent.com/astral-sh/versions/main/v1/ruff.ndjson
+uv check: Failed to fetch version manifest from: https://raw.githubusercontent.com/astral-sh/versions/main/v1/ty.ndjson
