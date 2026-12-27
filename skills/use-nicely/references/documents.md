@@ -2,6 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
+| `espeakng` | List voices, create or split WAV speech, inspect and save phonemes, trace pronunciation rules, and compile dictionaries, intonation data and phoneme tables. |
 | `hunspell` | Check or correct spelling. Find word stems or use a personal dictionary. |
 | `jrnl` | Write, search, count, export, and import the entries of plain-text jrnl journals. |
 | `kepubify` | Convert EPUB to Kobo EPUB (KEPUB). Change punctuation, add CSS, set hyphenation, or replace text. |

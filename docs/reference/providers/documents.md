@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `espeakng` | external | `espeak-ng` | none | none | List voices, render and split WAV speech, save phonemes, inspect IPA and traces, and compile English dictionaries, debug rules, tunes and phoneme tables | Distilled; verified with `just distill verify` |
 | `hunspell` | external | `hunspell` | none | none | Check, correct, and analyze the spelling of local text files, and list dictionaries | Distilled; verified with `just distill verify` |
 | `jrnl` | external | `jrnl` | none | none | Write, search, count, export, and import the entries of plain-text jrnl journals | Distilled; verified with `just distill verify` |
 | `kepubify` | external | `kepubify` | none | none | Convert an EPUB book to a Kobo EPUB book, with typographic punctuation, extra CSS, hyphenation, or replaced text | Distilled; verified with `just distill verify` |
