@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "1ea8ca50aad01b58efe1470f218105801c453fef25253a869d19ab32556157da"
+request = "text, subtitles, JSON, CSV, translation to English and language detection, with a model that is already on the machine. Leave out the split by speaker and the download of models"
+
+[[waves]]
+id = 1
+chosen = "text, subtitles, JSON, CSV, translation to English and language detection, with a model that is already on the machine. Leave out the split by speaker and the download of models"
+selected = ["text", "srt", "vtt", "lrc", "json", "csv", "translate", "detect"]

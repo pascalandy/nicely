@@ -1,0 +1,29 @@
+[[facts]]
+kind = "sourced"
+statement = "whisper.cpp uses whisper-cli with local audio and a local model. The output switches select text, SRT, VTT, LRC, CSV or JSON. Translation targets English. Detection stops before transcription. Both diarization modes split by speaker. Full JSON detail, decoding, VAD, display and hardware tuning are outside the exposed parameters. Model and audio are positional inputs, and the output prefix is private."
+source = "sources/help.txt"
+revision = "1.9.5-dev"
+read = "whisper-cli --help"
+
+[[facts]]
+kind = "sourced"
+statement = "The model download script needs network access and is excluded."
+source = "sources/models.txt"
+revision = "1.9.5-dev"
+read = "v17 model instructions"
+
+[[experiments]]
+command = "whisper-cli -np -m bad.wav -f speech.wav"
+result = "Exit 3, error: failed to initialize whisper context"
+
+[[experiments]]
+command = "whisper-cli -np -m tiny.bin -f bad.txt"
+result = "Exit 11, error: failed to read audio file"
+
+[[experiments]]
+command = "whisper-cli -m tiny.bin -f french.wav -l auto -oj -dl -of detect"
+result = "Exit 0, result.language fr and empty transcription. Read JSON to avoid the no-machine-output gap on stderr. For writes check all segments against the JSON companion before publication, since exit alone cannot prove file completeness."
+
+[[experiments]]
+command = "whisper-cli -m tiny.bin -f french.wav -l auto -oj -tr -otxt -of english"
+result = "Exit 0. English text starts with Hello, how are you? and params.translate is true."

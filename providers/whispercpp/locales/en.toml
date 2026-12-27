@@ -1,0 +1,91 @@
+["whispercpp.summary"]
+description = "Whisper.cpp summary message"
+other = "Transcribe, translate or identify speech locally with whisper.cpp"
+
+["whispercpp.audio"]
+description = "Whisper.cpp audio message"
+other = "Local WAV, FLAC, MP3 or Ogg audio file"
+
+["whispercpp.model"]
+description = "Whisper.cpp model message"
+other = "Path to an existing whisper.cpp model"
+
+["whispercpp.output"]
+description = "Whisper.cpp output message"
+other = "New destination file"
+
+["whispercpp.invalid"]
+description = "Whisper.cpp invalid message"
+other = "The model or audio file is missing, unreadable or incompatible."
+
+["whispercpp.inputhint"]
+description = "Whisper.cpp inputhint message"
+other = "Use readable local files and a multilingual model for translation or detection."
+
+["whispercpp.occupied"]
+description = "Whisper.cpp occupied message"
+other = "The output file already exists."
+
+["whispercpp.newpath"]
+description = "Whisper.cpp newpath message"
+other = "Choose a new file in an existing folder."
+
+["whispercpp.path"]
+description = "Whisper.cpp path message"
+other = "The destination is invalid or aliases an input."
+
+["whispercpp.runtime"]
+description = "Whisper.cpp runtime message"
+other = "whisper-cli could not produce a complete result."
+
+["whispercpp.retry"]
+description = "Whisper.cpp retry message"
+other = "Check the model, recording and available disk space."
+
+["whispercpp.planned"]
+description = "Whisper.cpp planned message"
+other = "Would write {{.Path}}"
+
+["whispercpp.saved"]
+description = "Whisper.cpp saved message"
+other = "Wrote {{.Path}}"
+
+["whispercpp.language"]
+description = "Whisper.cpp language message"
+other = "Detected language: {{.Language}}"
+
+["whispercpp.pending"]
+description = "Whisper.cpp pending message"
+other = "Decode the audio with the model and verify the result."
+
+["whispercpp.text"]
+description = "Whisper.cpp text message"
+other = "Transcribe speech to plain text"
+
+["whispercpp.srt"]
+description = "Whisper.cpp srt message"
+other = "Write numbered SubRip subtitles"
+
+["whispercpp.vtt"]
+description = "Whisper.cpp vtt message"
+other = "Write WebVTT subtitles for the web"
+
+["whispercpp.lrc"]
+description = "Whisper.cpp lrc message"
+other = "Write time-synchronized LRC lyrics"
+
+["whispercpp.json"]
+description = "Whisper.cpp json message"
+other = "Write a JSON transcript with timestamps and model details"
+
+["whispercpp.csv"]
+description = "Whisper.cpp csv message"
+other = "Write CSV rows with start and end times in milliseconds"
+
+["whispercpp.translate"]
+description = "Whisper.cpp translate message"
+other = "Translate speech into English text"
+
+["whispercpp.detect"]
+description = "Whisper.cpp detect message"
+other = "Detect the spoken language"

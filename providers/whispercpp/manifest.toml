@@ -1,0 +1,292 @@
+format_version = 1
+contract_version = 1
+domain = "whispercpp"
+
+[programs.whisper-cli]
+version = "1.9.5"
+probe = ["--version"]
+install = { brew = ["brew", "install", "whisper.cpp"], pacman = ["sudo", "pacman", "-S", "whisper-cpp"] }
+
+[[errors]]
+code = "WHISPERCPP_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "WHISPERCPP_OUTPUT_EXISTS"
+exit = 2
+
+[[commands]]
+path = "whispercpp"
+summary = "whispercpp.summary"
+examples = ["ncly whispercpp detect speech.wav tiny.bin"]
+
+[[commands]]
+path = "whispercpp text"
+summary = "whispercpp.text"
+examples = ["ncly whispercpp text speech.wav tiny.bin speech.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp srt"
+summary = "whispercpp.srt"
+examples = ["ncly whispercpp srt speech.wav tiny.bin speech.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp vtt"
+summary = "whispercpp.vtt"
+examples = ["ncly whispercpp vtt speech.wav tiny.bin speech.vtt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp lrc"
+summary = "whispercpp.lrc"
+examples = ["ncly whispercpp lrc speech.wav tiny.bin speech.lrc --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp json"
+summary = "whispercpp.json"
+examples = ["ncly whispercpp json speech.wav tiny.bin speech.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp csv"
+summary = "whispercpp.csv"
+examples = ["ncly whispercpp csv speech.wav tiny.bin speech.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp translate"
+summary = "whispercpp.translate"
+examples = ["ncly whispercpp translate speech.wav tiny.bin speech.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+  { name = "output", required = true, summary = "whispercpp.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "segments"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+segments = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "whispercpp detect"
+summary = "whispercpp.detect"
+examples = ["ncly whispercpp detect speech.wav tiny.bin"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["whisper-cli"] }
+args = [
+  { name = "audio", required = true, summary = "whispercpp.audio" },
+  { name = "model", required = true, summary = "whispercpp.model" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["language", "detected"]
+
+[commands.result.schema.properties]
+language = { type = "string" }
+detected = { type = "boolean" }

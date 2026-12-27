@@ -1,0 +1,121 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "1c3068ca96cd51edb2bc9a5e2fb68a42db96afc50b53683d446d0873c86389f7"
+
+[[jobs]]
+id = "text"
+source = "whisper-cli"
+flags = ["-otxt"]
+class = "command"
+wave = 1
+command = "whispercpp text"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "srt"
+source = "whisper-cli"
+flags = ["-osrt"]
+class = "command"
+wave = 1
+command = "whispercpp srt"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "vtt"
+source = "whisper-cli"
+flags = ["-ovtt"]
+class = "command"
+wave = 1
+command = "whispercpp vtt"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "lrc"
+source = "whisper-cli"
+flags = ["-olrc"]
+class = "command"
+wave = 1
+command = "whispercpp lrc"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "json"
+source = "whisper-cli"
+flags = ["-oj"]
+class = "command"
+wave = 1
+command = "whispercpp json"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "csv"
+source = "whisper-cli"
+flags = ["-ocsv"]
+class = "command"
+wave = 1
+command = "whispercpp csv"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "translate"
+source = "whisper-cli"
+flags = ["-tr"]
+class = "command"
+wave = 1
+command = "whispercpp translate"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "detect"
+source = "whisper-cli"
+flags = ["-dl"]
+class = "command"
+wave = 1
+command = "whispercpp detect"
+status = "implemented"
+owner = "astra"
+
+[[jobs]]
+id = "download"
+source = "models/download-ggml-model.sh"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "karaoke"
+source = "whisper-cli"
+flags = ["-owts"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "speakers"
+source = "whisper-cli"
+flags = ["-di"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out the split by speaker and the download of models"
+
+[[jobs]]
+id = "version"
+source = "whisper-cli"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "whisper-cli"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"

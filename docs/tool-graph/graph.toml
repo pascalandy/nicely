@@ -1067,7 +1067,8 @@ kind = "cli"
 executable = "whisper-cli"
 collections = ["audio"]
 evidence = "brew 144,922 (#138)"
-status = "candidate"
+status = "distilled"
+provider = "whispercpp"
 access = "open"
 
 [tool."whisper.cpp".install.macos]

@@ -1,0 +1,213 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "whisper.cpp"
+executable = "whisper-cli"
+public_name = "whispercpp"
+version = "1.9.5-dev"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.9.5-dev"
+location = "sources/help.txt"
+sha256 = "7c5b2ed716ee38dd9cdb6c5fd4600704099e786abc9bba8c243956ecf99cc922"
+items = ["text", "srt", "vtt", "lrc", "json", "csv", "translate", "detect", "karaoke", "speakers", "version", "help"]
+
+[[sources]]
+id = "models"
+kind = "docs"
+revision = "1.9.5-dev"
+location = "sources/models.txt"
+sha256 = "8c99749371e29cd6f12a8d6f6a921aabda61e6c1e2eb5f2cfd2dfc7454e866ac"
+items = ["download"]
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "text"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-otxt"]
+target = "result"
+job = "text"
+
+[[jobs]]
+id = "srt"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "srt"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-osrt"]
+target = "result"
+job = "srt"
+
+[[jobs]]
+id = "vtt"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "vtt"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-ovtt"]
+target = "result"
+job = "vtt"
+
+[[jobs]]
+id = "lrc"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "lrc"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-olrc"]
+target = "result"
+job = "lrc"
+
+[[jobs]]
+id = "json"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-oj"]
+target = "result"
+job = "json"
+
+[[jobs]]
+id = "csv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "csv"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-ocsv"]
+target = "result"
+job = "csv"
+
+[[jobs]]
+id = "translate"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "translate"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-tr"]
+target = "result"
+job = "translate"
+
+[[jobs]]
+id = "detect"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "detect"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-dl"]
+target = "result"
+job = "detect"
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "download"
+source_id = "models"
+kind = "operation"
+source = "models/download-ggml-model.sh"
+flags = []
+target = "exclusion"
+job = "download"
+
+[[jobs]]
+id = "karaoke"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "karaoke"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-owts"]
+target = "exclusion"
+job = "karaoke"
+
+[[jobs]]
+id = "speakers"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out the split by speaker and the download of models"
+
+[[coverage]]
+id = "speakers"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["-di"]
+target = "exclusion"
+job = "speakers"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "whisper-cli"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
