@@ -24,6 +24,14 @@ func TestMarkdownReader(t *testing.T) {
  _=s.HasPrefix(line,"~~~sh") // want "sdk/markdown"
  _=regexp.MustCompile("^## (.+)$") // want "sdk/markdown"
  _=regexp.MustCompile("(?m)^## (.+)$") // want "sdk/markdown"
+ _=regexp.MustCompile("(?m)^## Install$") // want "sdk/markdown"
+ _=regexp.MustCompile("(?m)^~~~(bash|go)$") // want "sdk/markdown"
+ _=regexp.MustCompile("^[[:punct:]]")
+ _=regexp.MustCompile("^[^a-zA-Z0-9]+$")
+ _=regexp.MustCompile("^# ")
+ _=regexp.MustCompile("^(word|### Heading)$") // want "sdk/markdown"
+ _=regexp.MustCompile("^#+ +") // want "sdk/markdown"
+ _=regexp.MustCompile("^~{3,}") // want "sdk/markdown"
  _=regexp.MustCompile("^~~~") // want "sdk/markdown"
  _=regexp.MustCompile("^ {0,3}(#{1,6}) +") // want "sdk/markdown"
  _=regexp.MustCompile("^\\S+$")

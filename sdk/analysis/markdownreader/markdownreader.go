@@ -5,7 +5,6 @@ import (
 	"go/ast"
 	"go/constant"
 	"go/token"
-	"regexp"
 	"strings"
 
 	"golang.org/x/tools/go/analysis"
@@ -79,23 +78,4 @@ func isMarker(text, op string) bool {
 	heading := len(prefix) >= 2 && len(prefix) <= 6 && strings.Trim(prefix, "#") == ""
 	fence := strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~")
 	return heading || fence || op == "TrimLeft" && text == "#"
-}
-
-// Compare each example to its unmarked text so an ordinary word pattern stays legal.
-func matchesMarker(pattern string) bool {
-	re, err := regexp.Compile(pattern)
-	if err != nil || re.MatchString("plain") {
-		return false
-	}
-	for _, sample := range []string{"Title", "sh", "json", ""} {
-		if re.MatchString(sample) {
-			continue
-		}
-		for _, marker := range []string{"# ", "## ", "### ", "#### ", "##### ", "###### ", "```", "~~~"} {
-			if re.MatchString(marker+sample) && !re.MatchString("plain "+sample) {
-				return true
-			}
-		}
-	}
-	return false
 }

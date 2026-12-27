@@ -49,13 +49,16 @@ Goldmark reads fence indentation within each list item or quote and ignores fenc
 The table extension keeps escaped pipes inside their cells.
 Each line belongs to prose, a heading, a table, code, HTML, or frontmatter.
 Checks see only visible content unless they request another kind. Scripts use the indentation that Goldmark renders.
+The documentation check reads error codes in JSON envelopes from both fenced and indented code. Prose and link checks ignore both.
 Every reader tests its input both visible and hidden in each kind of example.
 Only a complete shell block at the document root supplies release installation commands.
 A closing line holds only the same marker, at least as long, and optional spaces or tabs.
 An unclosed block reaches the end of the file.
 Inline code ends at the next backtick run of the same length. A shorter run inside it exposes no link.
 The analyzer checks constant marker arguments of string operations in the documentation, repository, and tools checks.
-Constant regular expressions must distinguish a heading or fence from ordinary text to count as scanners.
+For constant regular expressions, each alternative can start with anchors, indentation, and captures before a literal marker.
+A heading needs a blank after the hashes. A fence needs at least three identical backticks or tildes.
+The check recognizes repeated marker characters. It skips computed patterns, repeated groups, and character classes that merely allow a marker.
 It reports fence prefixes and heading patterns. A single hash followed by a space can introduce a shell comment.
 For a marker in another format, add `// markdownreader: reason` on the line that uses it.
 
