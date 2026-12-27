@@ -1,0 +1,397 @@
+Excerpts of buku.py of buku 5.1, with line numbers. Copyright 2015-2025 Arun Prakash Jana and contributors, GPLv3.
+Source: https://github.com/jarun/buku/blob/v5.1/buku.py
+
+== lines 74:83
+PROMPTMSG = 'buku (? for help): '  # Prompt message string
+
+strip_delim = lambda s, delim=DELIM, sub=' ': str(s).replace(delim, sub)
+taglist = lambda ss: sorted(set(s.lower().strip() for s in ss if (s or '').strip()))
+parse_order = lambda order: [s for ss in order for s in re.split(r'\s*,\s*', ss.strip()) if s]
+like_escape = lambda s, c='`': s.replace(c, c+c).replace('_', c+'_').replace('%', c+'%')
+split_by_marker = lambda s: re.split(r'\s+(?=[.:>#*])', s)
+
+def taglist_str(tag_str, convert=None):
+    tags = taglist(tag_str.split(DELIM))
+
+== lines 484:512
+
+    @staticmethod
+    def get_default_dbdir():
+        """Determine the directory path where dbfile will be stored.
+
+        If $BUKU_DEFAULT_DBDIR is specified, use it
+        else if $XDG_DATA_HOME is defined, use $XDG_DATA_HOME/buku
+        else if $HOME exists, use $HOME/.local/share/buku
+        else if the platform is Windows and %APPDATA% exists, use %APPDATA%\\buku
+        else use the current directory.
+
+        Returns
+        -------
+        str
+            Path to database file.
+        """
+
+        _get = os.environ.get
+        if _get('BUKU_DEFAULT_DBDIR'):
+            return os.path.abspath(_get('BUKU_DEFAULT_DBDIR'))
+        home_locations = [
+            _get('XDG_DATA_HOME'),
+            _get('HOME') and os.path.join(_get('HOME'), '.local', 'share'),
+            sys.platform == 'win32' and _get('APPDATA'),
+        ]
+        data_home = next((s for s in home_locations if s), None)
+        return (os.path.join(data_home, 'buku') if data_home else os.getcwd())
+
+    @staticmethod
+
+== lines 536:557
+        else:
+            dbfile = os.path.abspath(dbfile)
+            dbpath, filename = os.path.split(dbfile)
+
+        try:
+            if not os.path.exists(dbpath):
+                os.makedirs(dbpath)
+        except Exception as e:
+            LOGERR(e)
+            os._exit(1)
+
+        db_exists = os.path.exists(dbfile)
+        enc_exists = os.path.exists(dbfile + '.enc')
+
+        if db_exists and not enc_exists:
+            pass
+        elif enc_exists and not db_exists:
+            LOGERR('Unlock database first')
+            sys.exit(1)
+        elif db_exists and enc_exists:
+            LOGERR('Both encrypted and flat DB files exist!')
+            sys.exit(1)
+
+== lines 850:886
+            else:
+                LOGDBG('Title: [%s]', result.title)
+        else:
+            result = FetchResult(url, fetch_status=200)
+            LOGDBG('ptags: [%s]', result.tags(redirect=tag_redirect, error=tag_error))
+
+        url = (result.url if url_redirect else url)
+        title = (title_in if title_in is not None else result.title)
+
+        # Fix up tags, if broken
+        tags_exclude = set(taglist((tags_except or '').split(DELIM)))
+        tags_fetched = result.tags(keywords=tags_fetch, redirect=tag_redirect, error=tag_error)
+        tags = taglist_str((tags_in or '') + DELIM + tags_fetched,
+                           lambda ss: [s for s in ss if s not in tags_exclude])
+        LOGDBG('tags: [%s]', tags)
+
+        # Process description
+        desc = (desc if desc is not None else result.desc) or ''
+
+        try:
+            assert not del_error or result.fetch_status is not None, 'Network error'
+            assert not del_error or result.fetch_status not in del_error, f'HTTP error {result.fetch_status}'
+            flagset = FLAG_NONE
+            if immutable:
+                flagset |= FLAG_IMMUTABLE
+
+            qry = 'INSERT INTO bookmarks(URL, metadata, tags, desc, flags) VALUES (?, ?, ?, ?, ?)'
+            with self.lock:
+                self.cur.execute(qry, (url, title, tags, desc, flagset))
+                if not delay_commit:
+                    self.conn.commit()
+                if self.chatty:
+                    self.print_rec(self.cur.lastrowid)
+                return self.cur.lastrowid
+        except Exception as e:
+            LOGERR('add_rec(): %s', e)
+            return None
+
+== lines 1016:1030
+    def update_rec(
+            self,
+            index: Optional[IntOrInts],
+            url: Optional[str] = None,
+            title_in: Optional[str] = None,
+            tags_in: Optional[str] = None,
+            desc: Optional[str] = None,
+            immutable: Optional[bool] = None,
+            threads: int = 4,
+            url_redirect: bool = False,
+            tag_redirect: bool | str = False,
+            tag_error: bool | str = False,
+            del_error: Optional[IntSet] = None,
+            export_on: Optional[IntSet] = None,
+            retain_order: bool = False) -> bool:
+
+== lines 1108:1150
+                arguments += (FLAG_IMMUTABLE,)
+            else:
+                query += ' flags = flags & ?,'
+                arguments += (~FLAG_IMMUTABLE,)
+
+        # Update title
+        #
+        # 1. If --title has no arguments, delete existing title
+        # 2. If --title has arguments, update existing title
+        # 3. If --title option is omitted at cmdline:
+        #    If URL is passed, update the title from web using the URL
+        # 4. If no other argument (url, tag, comment, immutable) passed,
+        #    update title from web using DB URL (if title is mutable)
+        fetch_title = {url, title_in, tags_in, desc, immutable} == {None}
+        network_test = url_redirect or tag_redirect or tag_error or del_error or export_on or fetch_title
+        if url and title_in is None:
+            network_test = False
+            _url = url or self.get_rec_by_id(index).url
+            result = fetch_data(_url)
+            if result.bad:
+                print('Malformed URL')
+            elif result.mime:
+                LOGDBG('HTTP HEAD requested')
+            elif not result.title:
+                print('No title')
+            else:
+                LOGDBG('Title: [%s]', result.title)
+
+            if result.desc and not desc:
+                query += ' desc = ?,'
+                arguments += (result.desc,)
+
+            if url_redirect and result.url != _url:
+                url = result.url
+
+            if result.fetch_status in export_on:  # storing the old URL
+                self._to_export[url or _url] = _url
+        else:
+            result = FetchResult(url, title_in)
+
+        if result.title is not None:
+            query += ' metadata = ?,'
+            arguments += (result.title,)
+
+== lines 1880:1890
+    def delete_rec(
+            self,
+            index: int = None,
+            low: int = 0,
+            high: int = 0,
+            is_range: bool = False,
+            delay_commit: bool = False,
+            chatty: Optional[bool] = None,
+            retain_order: bool = False,
+    ) -> bool:
+        """Delete a single record or remove the table if index is 0.
+
+== lines 2011:2050
+                with self.lock:
+                    self.compactdb(low, upto=high, delay_commit=True, retain_order=retain_order)
+                    if not delay_commit:
+                        self.conn.commit()
+                        self.cur.execute('VACUUM')
+            except IndexError:
+                LOGERR('No matching index')
+                return False
+        elif index == 0:  # Remove the table
+            return self.cleardb()
+        else:  # Remove a single entry
+            try:
+                if chatty:
+                    with self.lock:
+                        self.cur.execute('SELECT COUNT(*) FROM bookmarks WHERE '
+                                         'id = ? LIMIT 1', (index,))
+                        count = self.cur.fetchone()
+                    if count[0] < 1:
+                        LOGERR('No matching index %d', index)
+                        return False
+
+                    if self.print_rec(index) is True:
+                        resp = input('Delete this bookmark? (y/n): ')
+                        if resp != 'y':
+                            return False
+
+                with self.lock:
+                    query = 'DELETE FROM bookmarks WHERE id = ?'
+                    self.cur.execute(query, (index,))
+                    if self.cur.rowcount == 1:
+                        print('Index %d deleted' % index)
+                        self.compactdb(index, delay_commit=True, retain_order=retain_order)
+                        if not delay_commit:
+                            self.conn.commit()
+                            self.cur.execute('VACUUM')
+                    else:
+                        LOGERR('No matching index %d', index)
+                        return False
+            except IndexError:
+                LOGERR('No matching index %d', index)
+
+== lines 2374:2421
+    def replace_tag(self, orig: str, new: List[str] = []):
+        """Replace original tag by new tags in all records.
+
+        Remove original tag if new tag is empty.
+
+        Parameters
+        ----------
+        orig : str
+            Original tag.
+        new : list
+            Replacement tags.
+
+        Raises
+        -------
+        ValueError: Invalid input(s) provided.
+        RuntimeError: Tag deletion failed.
+
+        """
+
+        if DELIM in orig:
+            raise ValueError("Original tag cannot contain delimiter ({}).".format(DELIM))
+
+        orig = delim_wrap(orig)
+        newtags = taglist_str(DELIM.join(new))
+
+        if orig == newtags:
+            raise ValueError("Original and replacement tags are the same.")
+
+        # Remove original tag from DB if new tagset reduces to delimiter
+        if newtags == DELIM:
+            if not self.delete_tag_at_index(0, orig, chatty=self.chatty):
+                raise RuntimeError("Tag deletion failed.")
+
+        # Update bookmarks with original tag
+        with self.lock:
+            query = 'SELECT id, tags FROM bookmarks WHERE tags LIKE ?'
+            self.cur.execute(query, ('%' + orig + '%',))
+            results = self.cur.fetchall()
+            if results:
+                query = 'UPDATE bookmarks SET tags = ? WHERE id = ?'
+                for row in results:
+                    tags = row[1].replace(orig, newtags)
+                    tags = parse_tags([tags])
+                    self.cur.execute(query, (tags, row[0],))
+                    print('Index %d updated' % row[0])
+
+                self.conn.commit()
+
+
+== lines 3013:3022
+        -------
+        bool
+            True on success, False on failure.
+        """
+
+        if filepath.endswith('.db'):
+            return self.mergedb(filepath)
+
+        newtag = None
+        append_tags_resp = 'y'
+
+== lines 3104:3121
+                    use_nested_folder_structure = True
+
+            items = import_html(soup, add_parent_folder_as_tag, newtag, use_nested_folder_structure)
+            infp.close()
+
+        with self.lock:
+            for item in items:
+                add_rec_res = self.add_rec(*item)
+                if not add_rec_res and append_tags_resp == 'y':
+                    rec_id = self.get_rec_id(item[0])
+                    self.append_tag_at_index(rec_id, item[2])
+
+            self.conn.commit()
+
+        if newtag:
+            print('\nAuto-generated tag: %s' % newtag)
+
+        return True
+
+== lines 4087:4115
+def is_nongeneric_url(url):
+    """Returns True for URLs which are non-http and non-generic.
+
+    Parameters
+    ----------
+    url : str
+        URL to scan.
+
+    Returns
+    -------
+    bool
+        True if URL is a non-generic URL, False otherwise.
+    """
+
+    ignored_prefix = [
+        'about:',
+        'apt:',
+        'chrome://',
+        'file://',
+        'place:',
+        'vivaldi://',
+    ]
+
+    for prefix in ignored_prefix:
+        if url.startswith(prefix):
+            return True
+
+    return False
+
+
+== lines 4490:4546
+def prep_tag_search(tags: str) -> Tuple[List[str], Optional[str], Optional[str]]:
+    """Prepare list of tags to search and determine search operator.
+
+    Parameters
+    ----------
+    tags : str
+        String list of tags to search.
+
+    Returns
+    -------
+    tuple
+        (list of formatted tags to search,
+         a string indicating query search operator (either OR or AND),
+         a regex string of tags or None if ' - ' delimiter not in tags).
+    """
+
+    exclude_only = False
+
+    # tags may begin with `- ` if only exclusion list is provided
+    if tags.startswith('- '):
+        tags = ' ' + tags
+        exclude_only = True
+
+    # tags may start with `+ ` etc., tricky test case
+    if tags.startswith(('+ ', ', ')):
+        tags = tags[2:]
+
+    # tags may end with ` -` etc., tricky test case
+    if tags.endswith((' -', ' +', ' ,')):
+        tags = tags[:-2]
+
+    # tag exclusion list can be separated by comma (,), so split it first
+    excluded_tags = None
+    if ' - ' in tags:
+        tags, excluded_tags = tags.split(' - ', 1)
+
+        excluded_taglist = [delim_wrap(re.escape(t.strip())) for t in excluded_tags.split(',')]
+        # join with pipe to construct regex string
+        excluded_tags = '|'.join(excluded_taglist)
+
+    if exclude_only:
+        search_operator = 'OR'
+        tags_ = ['']
+    else:
+        # do not allow combination of search logics in tag inclusion list
+        if ' + ' in tags and ',' in tags:
+            return [], None, None
+
+        search_operator = 'OR'
+        tag_delim = ','
+        if ' + ' in tags:
+            search_operator = 'AND'
+            tag_delim = ' + '
+
+        tags_ = [delim_wrap(t.strip()) for t in tags.split(tag_delim)]
+
+    return tags_, search_operator, excluded_tags

@@ -1,0 +1,24 @@
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New -> exit 0, requests: none, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --tag=,a -> exit 0, requests: none, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --tag + ,a -> exit 0, requests: none, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --comment=a -> exit 0, requests: none, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u -> exit 0, requests: yes, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u 1 -> exit 0, requests: yes, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --tag -> exit 0, requests: yes, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --url=https://example.net/d -> exit 0, requests: yes, titles after: ['']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --url=https://example.net/d --title=New -> exit 0, requests: none, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --url-redirect -> exit 0, requests: yes, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --tag-redirect -> exit 0, requests: yes, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --tag-error -> exit 0, requests: yes, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --del-error -> exit 0, requests: yes, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --export-on --export=x.md -> exit 0, requests: none, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=New --export-on 404 --export=x.md -> exit 0, requests: yes, titles after: ['New']
+$ buku --nostdin --np --db=b.db --tacit --add=https://example.net/e -> exit 0, requests: yes, titles after: ['Old', '']
+$ buku --nostdin --np --db=b.db --tacit --add=https://example.net/e --offline -> exit 0, requests: none, titles after: ['Old', '']
+$ buku --nostdin --np --db=b.db --tacit --cached 1 -> exit 0, requests: none, titles after: ['Old']
+$ buku --nostdin --np --db=b.db --tacit --cached https://example.net/c -> exit 0, requests: none, titles after: ['Old']
+
+Note: buku asks archive.org for --cached without the proxy, so the two lines above count no request.
+browse_cached_url in buku.py calls https://archive.org/wayback/available. A run with --debug showed the request:
+[DEBUG] Starting new HTTPS connection (1): archive.org:443
+[ERROR] Uncached

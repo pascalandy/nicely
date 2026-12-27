@@ -1,0 +1,82 @@
+$ buku --nostdin --np
+--db=d/b.db
+--tacit
+--offline
+--add=https://example.com/a
+--title=A
+
+[exit 0]
+== A file without the write permission
+$ buku --nostdin --np
+--db=d/b.db
+--tacit
+-u
+1
+--title=x
+
+[exit 0]
+[ERROR] attempt to write a readonly database
+== A folder without the write permission
+$ buku --nostdin --np
+--db=d/b.db
+--tacit
+-u
+1
+--title=x
+
+[exit 0]
+[ERROR] attempt to write a readonly database
+$ buku --nostdin --np
+--db=d/new.db
+--tacit
+--offline
+--add=https://example.com/a
+--title=A
+
+[exit 1]
+[ERROR] initdb(): unable to open database file
+== The database of another program, before and after a read
+[('notes',)]
+$ buku --nostdin --np
+--db=other.db
+-p
+-j
+
+[exit 0]
+[ERROR] 0 records
+[('notes',), ('bookmarks',), ('sqlite_autoindex_bookmarks_1',)]
+== Wildcards and dashes
+$ buku --nostdin --np
+--db=d/b.db
+--tacit
+-u
+1
+--tag=,old,-x
+
+[exit 0]
+$ buku --nostdin --np
+--db=d/b.db
+--replace
+old
+ -new
+
+[exit 0]
+Index 1 updated
+$ buku --nostdin --np
+--db=d/b.db
+--replace
+-x
+y
+
+[exit 2]
+usage: buku [OPTIONS] [KEYWORD [KEYWORD ...]]
+buku: error: argument --replace: expected at least one argument
+$ buku --nostdin --np
+--db=d/b.db
+-p
+-j
+
+[exit 0]
+        "uri": "https://example.com/a"
+    }
+]

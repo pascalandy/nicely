@@ -1,0 +1,21 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "2613ae8e5858d1b5b240b8273e4f1427ca41d65cbb8af875528bdb37df7c37d9"
+request = "add offline, list, search, update given fields, delete, import, export and rename a tag. Leave out an add without --offline, an update without a field, an empty --tag, --url on an update, --url-redirect, --tag-redirect, --tag-error, --del-error, --export-on, --cached and --ai"
+
+[[waves]]
+id = 1
+chosen = "add offline, list, search, update given fields, delete, import, export and rename a tag. Leave out an add without --offline, an update without a field, an empty --tag, --url on an update, --url-redirect, --tag-redirect, --tag-error, --del-error, --export-on, --cached and --ai"
+selected = [
+  "add-bookmark",
+  "list-bookmarks",
+  "search-any",
+  "search-all",
+  "search-regex",
+  "search-tags",
+  "update-fields",
+  "delete-bookmarks",
+  "import-bookmarks",
+  "export-bookmarks",
+  "rename-tag",
+]
