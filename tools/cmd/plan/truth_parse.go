@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // readProviderPages reads the First-party providers tables of providersDoc and
@@ -70,18 +72,18 @@ func readProviderPages(root string) (map[string]providerEntry, []string, error) 
 // names each provider that has a second row there.
 func parseProviderTable(text string) (map[string]providerEntry, []string) {
 	var header []string
-	var f fence
+	var reader markdown.Reader
 	inSection := false
 	var out map[string]providerEntry
 	var twice []string
 	for line := range strings.Lines(text) {
-		if f.in(line) {
+		l := reader.Next(line)
+		if l.Kind != markdown.Prose {
 			header = nil
 			continue
 		}
-		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "## ") {
-			inSection = strings.TrimSpace(strings.TrimPrefix(trimmed, "## ")) == "First-party providers"
+		if l.Section(2) {
+			inSection = l.Level == 2 && l.Title == "First-party providers"
 			header = nil
 			continue
 		}
@@ -127,17 +129,17 @@ func parseProviderTable(text string) (map[string]providerEntry, []string) {
 // parseSkillTable reads the Bundled skills table from docs/reference/commands.md.
 func parseSkillTable(text string) map[string]bool {
 	var header []string
-	var f fence
+	var reader markdown.Reader
 	inSection := false
 	var out map[string]bool
 	for line := range strings.Lines(text) {
-		if f.in(line) {
+		l := reader.Next(line)
+		if l.Kind != markdown.Prose {
 			header = nil
 			continue
 		}
-		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "## ") {
-			inSection = strings.TrimSpace(strings.TrimPrefix(trimmed, "## ")) == "Bundled skills"
+		if l.Section(2) {
+			inSection = l.Level == 2 && l.Title == "Bundled skills"
 			header = nil
 			continue
 		}
