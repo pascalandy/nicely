@@ -1,0 +1,277 @@
+{
+  "Fixtures": {
+    "apple.png": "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",
+    "keep.png": "a2VlcA=="
+  },
+  "Models": {
+    "models/u2netp.onnx": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+    "models/u2net.onnx": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491"
+  },
+  "Limits": {
+    "AssertionSeconds": 180,
+    "RunSeconds": 400
+  },
+  "Cases": [
+    {
+      "ID": "apple",
+      "Assertions": [
+        {
+          "Job": "remove",
+          "ID": "remove",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 160,
+              "height": 160,
+              "mask": false,
+              "fine": false,
+              "transparent_pixels": 15012,
+              "opaque_pixels": 278
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d49484452000000a0000000a00806"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-plan",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "mask",
+          "ID": "mask",
+          "Args": [
+            "mask",
+            "apple.png",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 160,
+              "height": 160,
+              "mask": true,
+              "fine": false,
+              "transparent_pixels": 15012,
+              "opaque_pixels": 278
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d49484452000000a0000000a00800"
+              }
+            }
+          }
+        },
+        {
+          "Job": "mask",
+          "ID": "mask-plan",
+          "Args": [
+            "mask",
+            "apple.png",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fine",
+          "ID": "fine",
+          "Args": [
+            "fine",
+            "apple.png",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 160,
+              "height": 160,
+              "mask": false,
+              "fine": true,
+              "transparent_pixels": 16136,
+              "opaque_pixels": 8890
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d49484452000000a0000000a00806"
+              }
+            }
+          }
+        },
+        {
+          "Job": "fine",
+          "ID": "fine-plan",
+          "Args": [
+            "fine",
+            "apple.png",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "model",
+          "ID": "model",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--model",
+            "models/u2net.onnx",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 160,
+              "height": 160,
+              "mask": false,
+              "fine": false,
+              "transparent_pixels": 15049,
+              "opaque_pixels": 1106
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d49484452000000a0000000a00806"
+              }
+            }
+          }
+        },
+        {
+          "Job": "model",
+          "ID": "model-plan",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--model",
+            "models/u2net.onnx",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "occupied",
+          "Args": [
+            "remove",
+            "apple.png",
+            "keep.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "keep.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "missing",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--model",
+            "models/absent.onnx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 78,
+            "Code": "PREREQ_MISSING",
+            "Files": {
+              "out.png": {
+                "Exists": false,
+                "Same": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remote",
+          "Args": [
+            "remove",
+            "apple.png",
+            "out.png",
+            "--model",
+            "withoutbg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 78,
+            "Code": "PREREQ_MISSING",
+            "Files": {
+              "out.png": {
+                "Exists": false,
+                "Same": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

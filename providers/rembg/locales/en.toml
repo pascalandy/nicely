@@ -1,0 +1,63 @@
+["rembg.summary"]
+description = "rembg summary message"
+other = "Cut out a subject or save its mask with a local model"
+["rembg.remove"]
+description = "rembg remove message"
+other = "Remove the background of one image"
+["rembg.mask"]
+description = "rembg mask message"
+other = "Save the foreground mask as a grayscale PNG"
+["rembg.fine"]
+description = "rembg fine message"
+other = "Remove the background with alpha matting for fine edges"
+["rembg.input"]
+description = "rembg input message"
+other = "Path to a JPEG, PNG or GIF image"
+["rembg.output"]
+description = "rembg output message"
+other = "Path for the new PNG"
+["rembg.model"]
+description = "rembg model message"
+other = "Path to a local U²-Net ONNX file (default models/u2netp.onnx)"
+["rembg.force"]
+description = "rembg force message"
+other = "Replace an existing output file"
+["rembg.done"]
+description = "rembg done message"
+other = "Wrote {{.Output}}"
+["rembg.plan"]
+description = "rembg plan message"
+other = "Would write {{.Output}}"
+["rembg.pending"]
+description = "rembg pending message"
+other = "Run the local model and check the PNG"
+["rembg.error.input"]
+description = "rembg error.input message"
+other = "Cannot read this image: {{.Path}}"
+["rembg.hint.input"]
+description = "rembg hint.input message"
+other = "Choose a JPEG, PNG or GIF file."
+["rembg.error.model"]
+description = "rembg error.model message"
+other = "A local U²-Net model is required: {{.Path}}"
+["rembg.hint.model"]
+description = "rembg hint.model message"
+other = "Use --model with an existing .onnx file. Remote services and downloads are unavailable."
+["rembg.error.output"]
+description = "rembg error.output message"
+other = "Cannot use this output: {{.Path}}"
+["rembg.hint.output"]
+description = "rembg hint.output message"
+other = "Choose a writable path distinct from the image and the model."
+["rembg.error.runtime"]
+description = "rembg error.runtime message"
+other = "Could not produce a valid PNG at {{.Path}}"
+["rembg.hint.runtime"]
+description = "rembg hint.runtime message"
+other = "Check the local U²-Net weights, available memory and output folder."
+["rembg.error.conflict"]
+description = "rembg error.conflict message"
+other = "The output changed during processing: {{.Path}}"
+["rembg.hint.conflict"]
+description = "rembg hint.conflict message"
+other = "Inspect the file before retrying."

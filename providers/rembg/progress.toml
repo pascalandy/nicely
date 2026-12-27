@@ -1,0 +1,120 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "3149736b524978923f9c2d729f4c269d9148e3e30ce388d3be3d0a0ffca78043"
+
+[[jobs]]
+id = "remove"
+source = "rembg i"
+flags = []
+class = "command"
+wave = 1
+command = "rembg remove"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "mask"
+source = "rembg i"
+flags = ["-om"]
+class = "command"
+wave = 1
+command = "rembg mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "fine"
+source = "rembg i"
+flags = ["-a"]
+class = "command"
+wave = 1
+command = "rembg fine"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "model"
+source = "rembg i"
+flags = ["-m"]
+class = "command"
+wave = 1
+command = "rembg remove"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "download"
+source = "rembg d"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "missing-model"
+source = "rembg i"
+flags = ["-m", "missing"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "withoutbg"
+source = "rembg i"
+flags = ["-m", "withoutbg"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "atlascloud"
+source = "rembg i"
+flags = ["-m", "atlascloud"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "folder"
+source = "rembg p"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "server"
+source = "rembg s"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "video"
+source = "rembg b"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
+
+[[jobs]]
+id = "migrate"
+source = "rembg m"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "rembg"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "rembg"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

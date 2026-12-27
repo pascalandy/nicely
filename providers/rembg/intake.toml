@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "rembg i processes one file. The other commands download or migrate models, repeat image processing on a folder, read raw video or serve HTTP."
+source = "sources/commands.txt"
+revision = "2.0.98"
+read = "rembg --help"
+
+[[facts]]
+kind = "sourced"
+statement = "The image command offers a mask (-om), alpha matting (-a) and model selection (-m), including u2net_custom with extras (-x)."
+source = "sources/image.txt"
+revision = "2.0.98"
+read = "rembg i --help"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: use only local U2Net weights through the custom file loader. Never fall back to the default model. Leave threshold, mask processing, color and refinement tuning private. Validate the PNG instead of relying on a zero exit. Unrecognized tool failures map to RUNTIME."
+
+[[experiments]]
+command = "rembg i -m u2net_custom -x '{\"model_path\":\"models/u2netp.onnx\"}' apple.png result.png with U2NET_HOME=models"
+result = "Generated apple on a pale background: exit 0, 160 by 160 RGBA PNG with alpha 0 to 255. With -om the PNG was grayscale from 0 to 255. With -a or u2net.onnx the RGBA pixels changed."

@@ -1,0 +1,93 @@
+format_version = 1
+contract_version = 1
+domain = "rembg"
+
+[programs.rembg]
+version = "2.0.98"
+probe = ["--version"]
+install = { uv = ["uv", "tool", "install", "rembg[cpu,cli]"] }
+
+[[errors]]
+code = "REMBG_OUTPUT_CONFLICT"
+exit = 1
+commands = ["rembg remove", "rembg mask", "rembg fine"]
+modes = ["run"]
+
+[[commands]]
+path = "rembg"
+summary = "rembg.summary"
+
+[[commands]]
+path = "rembg remove"
+summary = "rembg.remove"
+examples = ["ncly rembg remove apple.png result.png --dry-run", "ncly rembg remove apple.png result.png --model models/u2net.onnx"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rembg"] }
+args = [{ name = "input", required = true, summary = "rembg.input" }, { name = "output", required = true, summary = "rembg.output" }]
+flags = [
+  { name = "model", value = "path", type = "string", summary = "rembg.model" },
+  { name = "force", summary = "rembg.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "bytes_written", "transparent_pixels", "opaque_pixels"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, bytes_written = { type = "integer" }, transparent_pixels = { type = "integer" }, opaque_pixels = { type = "integer" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "dry_run", "pending_checks"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, dry_run = { const = true }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rembg mask"
+summary = "rembg.mask"
+examples = ["ncly rembg mask apple.png result.png --dry-run", "ncly rembg mask apple.png result.png --model models/u2net.onnx"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rembg"] }
+args = [{ name = "input", required = true, summary = "rembg.input" }, { name = "output", required = true, summary = "rembg.output" }]
+flags = [
+  { name = "model", value = "path", type = "string", summary = "rembg.model" },
+  { name = "force", summary = "rembg.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "bytes_written", "transparent_pixels", "opaque_pixels"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, bytes_written = { type = "integer" }, transparent_pixels = { type = "integer" }, opaque_pixels = { type = "integer" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "dry_run", "pending_checks"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, dry_run = { const = true }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rembg fine"
+summary = "rembg.fine"
+examples = ["ncly rembg fine apple.png result.png --dry-run", "ncly rembg fine apple.png result.png --model models/u2net.onnx"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["rembg"] }
+args = [{ name = "input", required = true, summary = "rembg.input" }, { name = "output", required = true, summary = "rembg.output" }]
+flags = [
+  { name = "model", value = "path", type = "string", summary = "rembg.model" },
+  { name = "force", summary = "rembg.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "bytes_written", "transparent_pixels", "opaque_pixels"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, bytes_written = { type = "integer" }, transparent_pixels = { type = "integer" }, opaque_pixels = { type = "integer" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "model", "width", "height", "mask", "fine", "dry_run", "pending_checks"]
+properties = { input = { type = "string" }, output = { type = "string" }, model = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, mask = { type = "boolean" }, fine = { type = "boolean" }, dry_run = { const = true }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

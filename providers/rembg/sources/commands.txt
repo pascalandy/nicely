@@ -1,0 +1,13 @@
+Usage: rembg [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  b  for a byte stream as input
+  d  download models
+  i  for a file as input
+  m  migrate models from the legacy ~/.u2net directory
+  p  for a folder as input
+  s  for a http server

@@ -1,0 +1,236 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "rembg"
+executable = "rembg"
+public_name = "rembg"
+version = "2.0.98"
+
+[[sources]]
+id = "commands"
+kind = "help"
+revision = "2.0.98"
+location = "sources/commands.txt"
+sha256 = "7e04854fda4f457b3174f2a0aa041e650a6c4b86098acf3cb38897b6f0f1ca89"
+items = ["remove", "download", "folder", "server", "video", "migrate", "help", "version"]
+
+[[sources]]
+id = "image"
+kind = "help"
+revision = "2.0.98"
+location = "sources/image.txt"
+sha256 = "c75d78b4fef97c77f545c61cf8d4cb93ccc5267b58d86d866bb17fef25f3bca0"
+items = ["mask", "fine", "model", "missing-model", "withoutbg", "atlascloud"]
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mask"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fine"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "model"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "missing-model"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "withoutbg"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "atlascloud"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "folder"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "video"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
+
+[[jobs]]
+id = "migrate"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "remove"
+source_id = "commands"
+kind = "operation"
+source = "rembg i"
+flags = []
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "mask"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-om"]
+target = "result"
+job = "mask"
+
+[[coverage]]
+id = "fine"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-a"]
+target = "result"
+job = "fine"
+
+[[coverage]]
+id = "model"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-m"]
+target = "result"
+job = "model"
+
+[[coverage]]
+id = "download"
+source_id = "commands"
+kind = "operation"
+source = "rembg d"
+flags = []
+target = "exclusion"
+job = "download"
+
+[[coverage]]
+id = "missing-model"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-m", "missing"]
+target = "exclusion"
+job = "missing-model"
+
+[[coverage]]
+id = "withoutbg"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-m", "withoutbg"]
+target = "exclusion"
+job = "withoutbg"
+
+[[coverage]]
+id = "atlascloud"
+source_id = "image"
+kind = "operation"
+source = "rembg i"
+flags = ["-m", "atlascloud"]
+target = "exclusion"
+job = "atlascloud"
+
+[[coverage]]
+id = "folder"
+source_id = "commands"
+kind = "operation"
+source = "rembg p"
+flags = []
+target = "exclusion"
+job = "folder"
+
+[[coverage]]
+id = "server"
+source_id = "commands"
+kind = "operation"
+source = "rembg s"
+flags = []
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "video"
+source_id = "commands"
+kind = "operation"
+source = "rembg b"
+flags = []
+target = "exclusion"
+job = "video"
+
+[[coverage]]
+id = "migrate"
+source_id = "commands"
+kind = "operation"
+source = "rembg m"
+flags = []
+target = "exclusion"
+job = "migrate"
+
+[[coverage]]
+id = "help"
+source_id = "commands"
+kind = "operation"
+source = "rembg"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "commands"
+kind = "operation"
+source = "rembg"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

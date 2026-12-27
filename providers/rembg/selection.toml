@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4ff8be01bc7b829f867671789ac8ffb8ae4ef8e189bd07205e57392ec4a881e2"
+request = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
+
+[[waves]]
+id = 1
+chosen = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
+selected = ["remove", "mask", "fine", "model"]

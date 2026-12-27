@@ -545,7 +545,8 @@ command = "sudo pacman -S inkscape"
 kind = "cli"
 collections = ["image"]
 evidence = "unverified; menu: remove background (iLoveIMG, TinyPNG); raycast 17,873 (Remove Background)"
-status = "candidate"
+status = "distilled"
+provider = "rembg"
 access = "open"
 
 [tool.rembg.install.macos]
