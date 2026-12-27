@@ -8,110 +8,132 @@ id = "search"
 source = "ocrmypdf"
 flags = ["--language"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:15"
 
 [[jobs]]
 id = "image"
 source = "ocrmypdf"
 flags = ["--image-dpi"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:41"
 
 [[jobs]]
 id = "sidecar"
 source = "ocrmypdf"
 flags = ["--sidecar"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:67"
 
 [[jobs]]
 id = "existing"
 source = "ocrmypdf"
 flags = ["--mode", "force"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:91"
 
 [[jobs]]
 id = "strip"
 source = "ocrmypdf"
 flags = ["--mode", "strip"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:151"
 
 [[jobs]]
 id = "straighten"
 source = "ocrmypdf"
 flags = ["--rotate-pages", "--deskew"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:174"
 
 [[jobs]]
 id = "clean"
 source = "ocrmypdf"
 flags = ["--clean"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:194"
 
 [[jobs]]
 id = "pages"
 source = "ocrmypdf"
 flags = ["--pages"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:232"
 
 [[jobs]]
 id = "archive"
 source = "ocrmypdf"
 flags = ["--ocr-engine", "none", "--output-type"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:258"
 
 [[jobs]]
 id = "optimize"
 source = "ocrmypdf"
 flags = ["--ocr-engine", "none", "--optimize"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:330"
 
 [[jobs]]
 id = "metadata"
 source = "ocrmypdf"
 flags = ["--title"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 command = "ocrmypdf process"
 owner = "astra"
+tool_version = "17.16.0"
+evidence = "providers/ocrmypdf/live.json:351"
 
 [[jobs]]
 id = "plugin"
