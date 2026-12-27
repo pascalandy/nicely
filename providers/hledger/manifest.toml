@@ -1,0 +1,921 @@
+format_version = 1
+contract_version = 1
+domain = "hledger"
+
+[programs.hledger]
+version = "1.52.4"
+probe = ["--version"]
+install = { brew = ["brew", "install", "hledger"], pacman = ["sudo", "pacman", "-S", "hledger"] }
+
+[[errors]]
+code = "HLEDGER_INVALID_INPUT"
+exit = 2
+
+[[commands]]
+path = "hledger"
+summary = "hledger.summary"
+examples = ["ncly hledger balance books.journal", "ncly hledger check books.journal --json"]
+
+[[commands]]
+path = "hledger accounts"
+summary = "hledger.command.accounts"
+examples = ["ncly hledger accounts a.journal", "ncly hledger accounts a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger codes"
+summary = "hledger.command.codes"
+examples = ["ncly hledger codes a.journal", "ncly hledger codes a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger commodities"
+summary = "hledger.command.commodities"
+examples = ["ncly hledger commodities a.journal", "ncly hledger commodities a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger descriptions"
+summary = "hledger.command.descriptions"
+examples = ["ncly hledger descriptions a.journal", "ncly hledger descriptions a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger files"
+summary = "hledger.command.files"
+examples = ["ncly hledger files a.journal", "ncly hledger files a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger notes"
+summary = "hledger.command.notes"
+examples = ["ncly hledger notes a.journal", "ncly hledger notes a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger payees"
+summary = "hledger.command.payees"
+examples = ["ncly hledger payees a.journal", "ncly hledger payees a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger prices"
+summary = "hledger.command.prices"
+examples = ["ncly hledger prices a.journal", "ncly hledger prices a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger stats"
+summary = "hledger.command.stats"
+examples = ["ncly hledger stats a.journal", "ncly hledger stats a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger tags"
+summary = "hledger.command.tags"
+examples = ["ncly hledger tags a.journal", "ncly hledger tags a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger print"
+summary = "hledger.command.print"
+examples = ["ncly hledger print a.journal", "ncly hledger print a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger aregister"
+summary = "hledger.command.aregister"
+examples = ["ncly hledger aregister a.journal assets:cash", "ncly hledger aregister a.journal assets:cash --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "account", required = true, summary = "hledger.arg.account" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger register"
+summary = "hledger.command.register"
+examples = ["ncly hledger register a.journal", "ncly hledger register a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger balancesheet"
+summary = "hledger.command.balancesheet"
+examples = ["ncly hledger balancesheet a.journal", "ncly hledger balancesheet a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger balancesheetequity"
+summary = "hledger.command.balancesheetequity"
+examples = ["ncly hledger balancesheetequity a.journal", "ncly hledger balancesheetequity a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger cashflow"
+summary = "hledger.command.cashflow"
+examples = ["ncly hledger cashflow a.journal", "ncly hledger cashflow a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger incomestatement"
+summary = "hledger.command.incomestatement"
+examples = ["ncly hledger incomestatement a.journal", "ncly hledger incomestatement a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger balance"
+summary = "hledger.command.balance"
+examples = ["ncly hledger balance a.journal", "ncly hledger balance a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger roi"
+summary = "hledger.command.roi"
+examples = ["ncly hledger roi a.journal assets:fund income:gain", "ncly hledger roi a.journal assets:fund income:gain --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "investment", required = true, summary = "hledger.arg.investment" },
+  { name = "profit-loss", required = true, summary = "hledger.arg.profit-loss" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger activity"
+summary = "hledger.command.activity"
+examples = ["ncly hledger activity a.journal", "ncly hledger activity a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger close"
+summary = "hledger.command.close"
+examples = ["ncly hledger close a.journal", "ncly hledger close a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger rewrite"
+summary = "hledger.command.rewrite"
+examples = ["ncly hledger rewrite a.journal '(memo)  1'", "ncly hledger rewrite a.journal '(memo)  1' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "posting", required = true, summary = "hledger.arg.posting" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger check"
+summary = "hledger.command.check"
+examples = ["ncly hledger check a.journal", "ncly hledger check a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger diff"
+summary = "hledger.command.diff"
+examples = ["ncly hledger diff a.journal baseline.journal assets:cash", "ncly hledger diff a.journal baseline.journal assets:cash --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "second", required = true, summary = "hledger.arg.second" },
+  { name = "account", required = true, summary = "hledger.arg.account" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger run"
+summary = "hledger.command.run"
+examples = ["ncly hledger run a.journal accounts,codes", "ncly hledger run a.journal accounts,codes --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "reports", required = true, summary = "hledger.arg.reports" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger import"
+summary = "hledger.command.import"
+examples = ["ncly hledger import a.journal baseline.journal result.journal --dry-run", "ncly hledger import a.journal baseline.journal result.journal --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "second", required = true, summary = "hledger.arg.second" },
+  { name = "output", required = true, summary = "hledger.arg.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "hledger.flag.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "hledger values"
+summary = "hledger.command.values"
+examples = ["ncly hledger values a.journal", "ncly hledger values a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger reverse"
+summary = "hledger.command.reverse"
+examples = ["ncly hledger reverse a.journal", "ncly hledger reverse a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger gain"
+summary = "hledger.command.gain"
+examples = ["ncly hledger gain a.journal", "ncly hledger gain a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger budget"
+summary = "hledger.command.budget"
+examples = ["ncly hledger budget a.journal", "ncly hledger budget a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger count"
+summary = "hledger.command.count"
+examples = ["ncly hledger count a.journal", "ncly hledger count a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger valuechange"
+summary = "hledger.command.valuechange"
+examples = ["ncly hledger valuechange a.journal", "ncly hledger valuechange a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger clopen"
+summary = "hledger.command.clopen"
+examples = ["ncly hledger clopen a.journal", "ncly hledger clopen a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger open"
+summary = "hledger.command.open"
+examples = ["ncly hledger open a.journal", "ncly hledger open a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger assign"
+summary = "hledger.command.assign"
+examples = ["ncly hledger assign a.journal", "ncly hledger assign a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger assert"
+summary = "hledger.command.assert"
+examples = ["ncly hledger assert a.journal", "ncly hledger assert a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger retain"
+summary = "hledger.command.retain"
+examples = ["ncly hledger retain a.journal", "ncly hledger retain a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger catchup"
+summary = "hledger.command.catchup"
+examples = ["ncly hledger catchup a.journal result.journal --dry-run", "ncly hledger catchup a.journal result.journal --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "output", required = true, summary = "hledger.arg.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "hledger.flag.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "hledger new"
+summary = "hledger.command.new"
+examples = ["ncly hledger new a.journal 2024-01-02", "ncly hledger new a.journal 2024-01-02 --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "date", required = true, summary = "hledger.arg.date" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger average"
+summary = "hledger.command.average"
+examples = ["ncly hledger average a.journal", "ncly hledger average a.journal --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger related"
+summary = "hledger.command.related"
+examples = ["ncly hledger related a.journal assets:cash", "ncly hledger related a.journal assets:cash --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "account", required = true, summary = "hledger.arg.account" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger match-transaction"
+summary = "hledger.command.match-transaction"
+examples = ["ncly hledger match-transaction a.journal Fund", "ncly hledger match-transaction a.journal Fund --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "description", required = true, summary = "hledger.arg.description" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger match-posting"
+summary = "hledger.command.match-posting"
+examples = ["ncly hledger match-posting a.journal Fund", "ncly hledger match-posting a.journal Fund --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "description", required = true, summary = "hledger.arg.description" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger patch"
+summary = "hledger.command.patch"
+examples = ["ncly hledger patch a.journal '(memo)  1'", "ncly hledger patch a.journal '(memo)  1' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "posting", required = true, summary = "hledger.arg.posting" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "hledger cashflows"
+summary = "hledger.command.cashflows"
+examples = ["ncly hledger cashflows a.journal assets:fund income:gain", "ncly hledger cashflows a.journal assets:fund income:gain --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["hledger"] }
+args = [
+  { name = "journal", required = true, summary = "hledger.arg.journal" },
+  { name = "investment", required = true, summary = "hledger.arg.investment" },
+  { name = "profit-loss", required = true, summary = "hledger.arg.profit-loss" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "lines", "bytes"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+bytes = { type = "integer", minimum = 0 }

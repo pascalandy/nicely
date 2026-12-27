@@ -1,0 +1,538 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "6e1cc7068bfa8e7242461db449a35f6b744db35f5330fa5d28cda32f28244af2"
+
+[[jobs]]
+id = "accounts"
+source = "accounts"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger accounts"
+
+[[jobs]]
+id = "codes"
+source = "codes"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger codes"
+
+[[jobs]]
+id = "commodities"
+source = "commodities"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger commodities"
+
+[[jobs]]
+id = "descriptions"
+source = "descriptions"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger descriptions"
+
+[[jobs]]
+id = "files"
+source = "files"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger files"
+
+[[jobs]]
+id = "notes"
+source = "notes"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger notes"
+
+[[jobs]]
+id = "payees"
+source = "payees"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger payees"
+
+[[jobs]]
+id = "prices"
+source = "prices"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger prices"
+
+[[jobs]]
+id = "stats"
+source = "stats"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger stats"
+
+[[jobs]]
+id = "tags"
+source = "tags"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger tags"
+
+[[jobs]]
+id = "print"
+source = "print"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger print"
+
+[[jobs]]
+id = "aregister"
+source = "aregister"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger aregister"
+
+[[jobs]]
+id = "register"
+source = "register"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger register"
+
+[[jobs]]
+id = "balancesheet"
+source = "balancesheet"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger balancesheet"
+
+[[jobs]]
+id = "balancesheetequity"
+source = "balancesheetequity"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger balancesheetequity"
+
+[[jobs]]
+id = "cashflow"
+source = "cashflow"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger cashflow"
+
+[[jobs]]
+id = "incomestatement"
+source = "incomestatement"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger incomestatement"
+
+[[jobs]]
+id = "balance"
+source = "balance"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger balance"
+
+[[jobs]]
+id = "roi"
+source = "roi"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger roi"
+
+[[jobs]]
+id = "activity"
+source = "activity"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger activity"
+
+[[jobs]]
+id = "close"
+source = "close"
+flags = ["--close"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger close"
+
+[[jobs]]
+id = "rewrite"
+source = "rewrite"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger rewrite"
+
+[[jobs]]
+id = "check"
+source = "check"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger check"
+
+[[jobs]]
+id = "diff"
+source = "diff"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger diff"
+
+[[jobs]]
+id = "run"
+source = "run"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger run"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger import"
+
+[[jobs]]
+id = "values"
+source = "tags"
+flags = ["--values"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger values"
+
+[[jobs]]
+id = "reverse"
+source = "prices"
+flags = ["--show-reverse"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger reverse"
+
+[[jobs]]
+id = "gain"
+source = "balance"
+flags = ["--gain"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger gain"
+
+[[jobs]]
+id = "budget"
+source = "balance"
+flags = ["--budget"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger budget"
+
+[[jobs]]
+id = "count"
+source = "balance"
+flags = ["--count"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger count"
+
+[[jobs]]
+id = "valuechange"
+source = "balance"
+flags = ["--valuechange"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger valuechange"
+
+[[jobs]]
+id = "clopen"
+source = "close"
+flags = ["--clopen"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger clopen"
+
+[[jobs]]
+id = "open"
+source = "close"
+flags = ["--open"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger open"
+
+[[jobs]]
+id = "assign"
+source = "close"
+flags = ["--assign"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger assign"
+
+[[jobs]]
+id = "assert"
+source = "close"
+flags = ["--assert"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger assert"
+
+[[jobs]]
+id = "retain"
+source = "close"
+flags = ["--retain"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger retain"
+
+[[jobs]]
+id = "catchup"
+source = "import"
+flags = ["--catchup"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger catchup"
+
+[[jobs]]
+id = "new"
+source = "print"
+flags = ["--new"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger new"
+
+[[jobs]]
+id = "average"
+source = "register"
+flags = ["--average"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger average"
+
+[[jobs]]
+id = "related"
+source = "register"
+flags = ["--related"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger related"
+
+[[jobs]]
+id = "match-transaction"
+source = "print"
+flags = ["--match"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger match-transaction"
+
+[[jobs]]
+id = "match-posting"
+source = "register"
+flags = ["--match"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger match-posting"
+
+[[jobs]]
+id = "patch"
+source = "rewrite"
+flags = ["--diff"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger patch"
+
+[[jobs]]
+id = "cashflows"
+source = "roi"
+flags = ["--cashflow"]
+class = "command"
+status = "implemented"
+wave = 1
+owner = "author"
+command = "hledger cashflows"
+
+[[jobs]]
+id = "commands"
+source = "commands"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "demo"
+source = "demo"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "tldr"
+source = "hledger"
+flags = ["--tldr"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "usage"
+source = "hledger"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "info"
+source = "hledger"
+flags = ["--info"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "man"
+source = "hledger"
+flags = ["--man"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "hledger"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "setup"
+source = "setup"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "test"
+source = "test"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "add"
+source = "add"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "repl"
+source = "repl"
+flags = []
+status = "out-of-scope"
+reason = "interactive"

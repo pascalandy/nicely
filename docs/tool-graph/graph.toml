@@ -4826,7 +4826,9 @@ notes = [
 kind = "cli"
 collections = ["money"]
 evidence = "brew 4,725"
-status = "candidate"
+status = "distilled"
+provider = "hledger"
+access = "open"
 
 [tool.hledger.install.macos]
 with = "brew"

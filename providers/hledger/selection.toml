@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6356a68e8e29d40643966ac0bb76d50642194d0235cf7c8e9e5e425c6f3ebcf1"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["accounts", "codes", "commodities", "descriptions", "files", "notes", "payees", "prices", "stats", "tags", "print", "aregister", "register", "balancesheet", "balancesheetequity", "cashflow", "incomestatement", "balance", "roi", "activity", "close", "rewrite", "check", "diff", "run", "import", "values", "reverse", "gain", "budget", "count", "valuechange", "clopen", "open", "assign", "assert", "retain", "catchup", "new", "average", "related", "match-transaction", "match-posting", "patch", "cashflows"]

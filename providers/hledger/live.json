@@ -1,0 +1,887 @@
+{
+  "Fixtures": {
+    "a.journal": "UCAyMDI0LTAxLTAxIEVVUiAyIFVTRAoyMDI0LTAxLTAxIChBKSBTaG9wIHwgU3RhcnQgIDsgcHJvamVjdDogYmx1ZQogICAgYXNzZXRzOmNhc2ggIDEwMCBVU0QKICAgIGluY29tZTpzYWxhcnkKMjAyNC0wMS0wMiBGdW5kCiAgICBhc3NldHM6ZnVuZCAgNTAgVVNECiAgICBhc3NldHM6Y2FzaAoyMDI0LTAyLTAyIEdhaW4KICAgIGFzc2V0czpmdW5kICA1IFVTRAogICAgaW5jb21lOmdhaW4K",
+    "baseline.journal": "OyBiYXNlbGluZQo=",
+    "bad.journal": "YmFkCg==",
+    "kept": "a2VlcAo="
+  },
+  "Cases": [
+    {
+      "ID": "accounting",
+      "Assertions": [
+        {
+          "Job": "accounts",
+          "ID": "accounts",
+          "Args": [
+            "accounts",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 4,
+              "bytes": 50
+            }
+          }
+        },
+        {
+          "Job": "codes",
+          "ID": "codes",
+          "Args": [
+            "codes",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "bytes": 2
+            }
+          }
+        },
+        {
+          "Job": "commodities",
+          "ID": "commodities",
+          "Args": [
+            "commodities",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2,
+              "bytes": 8
+            }
+          }
+        },
+        {
+          "Job": "descriptions",
+          "ID": "descriptions",
+          "Args": [
+            "descriptions",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 3,
+              "bytes": 23
+            }
+          }
+        },
+        {
+          "Job": "files",
+          "ID": "files",
+          "Args": [
+            "files",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1
+            }
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes",
+          "Args": [
+            "notes",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 3,
+              "bytes": 16
+            }
+          }
+        },
+        {
+          "Job": "payees",
+          "ID": "payees",
+          "Args": [
+            "payees",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 3,
+              "bytes": 15
+            }
+          }
+        },
+        {
+          "Job": "prices",
+          "ID": "prices",
+          "Args": [
+            "prices",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "bytes": 23
+            }
+          }
+        },
+        {
+          "Job": "stats",
+          "ID": "stats",
+          "Args": [
+            "stats",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 12
+            }
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags",
+          "Args": [
+            "tags",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "bytes": 8
+            }
+          }
+        },
+        {
+          "Job": "print",
+          "ID": "print",
+          "Args": [
+            "print",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 12,
+              "bytes": 228
+            }
+          }
+        },
+        {
+          "Job": "aregister",
+          "ID": "aregister",
+          "Args": [
+            "aregister",
+            "a.journal",
+            "assets:cash",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 3,
+              "bytes": 207
+            }
+          }
+        },
+        {
+          "Job": "register",
+          "ID": "register",
+          "Args": [
+            "register",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 486
+            }
+          }
+        },
+        {
+          "Job": "balancesheet",
+          "ID": "balancesheet",
+          "Args": [
+            "balancesheet",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 17,
+              "bytes": 446
+            }
+          }
+        },
+        {
+          "Job": "balancesheetequity",
+          "ID": "balancesheetequity",
+          "Args": [
+            "balancesheetequity",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 22,
+              "bytes": 598
+            }
+          }
+        },
+        {
+          "Job": "cashflow",
+          "ID": "cashflow",
+          "Args": [
+            "cashflow",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 9,
+              "bytes": 323
+            }
+          }
+        },
+        {
+          "Job": "incomestatement",
+          "ID": "incomestatement",
+          "Args": [
+            "incomestatement",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 17,
+              "bytes": 671
+            }
+          }
+        },
+        {
+          "Job": "balance",
+          "ID": "balance",
+          "Args": [
+            "balance",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 182
+            }
+          }
+        },
+        {
+          "Job": "roi",
+          "ID": "roi",
+          "Args": [
+            "roi",
+            "a.journal",
+            "assets:fund",
+            "income:gain",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 596
+            }
+          }
+        },
+        {
+          "Job": "activity",
+          "ID": "activity",
+          "Args": [
+            "activity",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 33
+            }
+          }
+        },
+        {
+          "Job": "close",
+          "ID": "close",
+          "Args": [
+            "close",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 5
+            }
+          }
+        },
+        {
+          "Job": "rewrite",
+          "ID": "rewrite",
+          "Args": [
+            "rewrite",
+            "a.journal",
+            "(memo)  1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 18,
+              "bytes": 424
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "Job": "diff",
+          "ID": "diff",
+          "Args": [
+            "diff",
+            "a.journal",
+            "baseline.journal",
+            "assets:cash",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 12
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "a.journal",
+            "accounts,codes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 5,
+              "bytes": 52
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "result.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.journal": {
+                "Exists": true,
+                "Prefix": "3b20626173656c696e650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-plan",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "result.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-occupied",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "values",
+          "ID": "values",
+          "Args": [
+            "values",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "bytes": 5
+            }
+          }
+        },
+        {
+          "Job": "reverse",
+          "ID": "reverse",
+          "Args": [
+            "reverse",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2,
+              "bytes": 48
+            }
+          }
+        },
+        {
+          "Job": "gain",
+          "ID": "gain",
+          "Args": [
+            "gain",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2,
+              "bytes": 44
+            }
+          }
+        },
+        {
+          "Job": "budget",
+          "ID": "budget",
+          "Args": [
+            "budget",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 163
+            }
+          }
+        },
+        {
+          "Job": "count",
+          "ID": "count",
+          "Args": [
+            "count",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 182
+            }
+          }
+        },
+        {
+          "Job": "valuechange",
+          "ID": "valuechange",
+          "Args": [
+            "valuechange",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 182
+            }
+          }
+        },
+        {
+          "Job": "clopen",
+          "ID": "clopen",
+          "Args": [
+            "clopen",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 10
+            }
+          }
+        },
+        {
+          "Job": "open",
+          "ID": "open",
+          "Args": [
+            "open",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 5
+            }
+          }
+        },
+        {
+          "Job": "assign",
+          "ID": "assign",
+          "Args": [
+            "assign",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 5
+            }
+          }
+        },
+        {
+          "Job": "assert",
+          "ID": "assert",
+          "Args": [
+            "assert",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 4
+            }
+          }
+        },
+        {
+          "Job": "retain",
+          "ID": "retain",
+          "Args": [
+            "retain",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 5
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "result.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.journal": {
+                "Exists": true,
+                "Prefix": "323032342d30322d3032"
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-plan",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "result.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-occupied",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new",
+          "Args": [
+            "new",
+            "a.journal",
+            "2024-01-02",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 4
+            }
+          }
+        },
+        {
+          "Job": "average",
+          "ID": "average",
+          "Args": [
+            "average",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 6,
+              "bytes": 486
+            }
+          }
+        },
+        {
+          "Job": "related",
+          "ID": "related",
+          "Args": [
+            "related",
+            "a.journal",
+            "assets:cash",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 2
+            }
+          }
+        },
+        {
+          "Job": "match-transaction",
+          "ID": "match-transaction",
+          "Args": [
+            "match-transaction",
+            "a.journal",
+            "Fund",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 4,
+              "bytes": 65
+            }
+          }
+        },
+        {
+          "Job": "match-posting",
+          "ID": "match-posting",
+          "Args": [
+            "match-posting",
+            "a.journal",
+            "Fund",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1,
+              "bytes": 81
+            }
+          }
+        },
+        {
+          "Job": "patch",
+          "ID": "patch",
+          "Args": [
+            "patch",
+            "a.journal",
+            "(memo)  1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 23
+            }
+          }
+        },
+        {
+          "Job": "cashflows",
+          "ID": "cashflows",
+          "Args": [
+            "cashflows",
+            "a.journal",
+            "assets:fund",
+            "income:gain",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 27,
+              "bytes": 1911
+            }
+          }
+        },
+        {
+          "Job": "roi",
+          "ID": "investment",
+          "Args": [
+            "roi",
+            "a.journal",
+            "assets:cash",
+            "income:gain",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 576
+            }
+          }
+        },
+        {
+          "Job": "roi",
+          "ID": "profit-loss",
+          "Args": [
+            "roi",
+            "a.journal",
+            "assets:fund",
+            "income:salary",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 576
+            }
+          }
+        },
+        {
+          "Job": "rewrite",
+          "ID": "add-posting",
+          "Args": [
+            "rewrite",
+            "a.journal",
+            "(memo:deliberately-long-account-for-review)  1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 706
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-invalid",
+          "Args": [
+            "check",
+            "bad.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-invalid",
+          "Args": [
+            "run",
+            "a.journal",
+            "import",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-invalid",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-invalid",
+          "Args": [
+            "import",
+            "a.journal",
+            "baseline.journal",
+            "a.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        }
+      ]
+    }
+  ]
+}

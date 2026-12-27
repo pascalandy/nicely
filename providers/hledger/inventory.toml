@@ -1,0 +1,867 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "hledger"
+public_name = "hledger"
+executable = "hledger"
+version = "1.52.4"
+
+[[sources]]
+id = "commands"
+kind = "help"
+revision = "1.52.4"
+location = "sources/commands"
+sha256 = "71b8cd569299ea19c3834818624558fa431c0ba074cf16cf8b417ef20251fd8d"
+items = ["accounts", "codes", "commodities", "descriptions", "files", "notes", "payees", "prices", "stats", "tags", "print", "aregister", "register", "balancesheet", "balancesheetequity", "cashflow", "incomestatement", "balance", "roi", "activity", "close", "rewrite", "check", "diff", "run", "import", "commands", "demo", "help", "tldr", "usage", "info", "man", "version", "setup", "test", "add", "repl"]
+
+[[sources]]
+id = "options"
+kind = "help"
+revision = "1.52.4"
+location = "sources/options"
+sha256 = "9d1f5515fc79fe0fe62b83b799c2e15c800d28d7f50128cbb5f98ef2b776feee"
+items = ["values", "reverse", "gain", "budget", "count", "valuechange", "clopen", "open", "assign", "assert", "retain", "catchup", "new", "average", "related", "match-transaction", "match-posting", "patch", "cashflows", "investment", "profit-loss", "add-posting"]
+
+[[jobs]]
+id = "accounts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "codes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "commodities"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "descriptions"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "notes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "payees"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prices"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "print"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "aregister"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "register"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "balancesheet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "balancesheetequity"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cashflow"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "incomestatement"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "balance"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "roi"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "activity"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "close"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rewrite"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "diff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "values"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reverse"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "budget"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "valuechange"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clopen"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "open"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "assign"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "assert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "retain"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "catchup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "average"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "related"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "match-transaction"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "match-posting"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "patch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cashflows"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "commands"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "demo"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "tldr"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "man"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "setup"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "repl"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "accounts"
+source_id = "commands"
+kind = "operation"
+source = "accounts"
+flags = []
+target = "result"
+job = "accounts"
+
+[[coverage]]
+id = "codes"
+source_id = "commands"
+kind = "operation"
+source = "codes"
+flags = []
+target = "result"
+job = "codes"
+
+[[coverage]]
+id = "commodities"
+source_id = "commands"
+kind = "operation"
+source = "commodities"
+flags = []
+target = "result"
+job = "commodities"
+
+[[coverage]]
+id = "descriptions"
+source_id = "commands"
+kind = "operation"
+source = "descriptions"
+flags = []
+target = "result"
+job = "descriptions"
+
+[[coverage]]
+id = "files"
+source_id = "commands"
+kind = "operation"
+source = "files"
+flags = []
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "notes"
+source_id = "commands"
+kind = "operation"
+source = "notes"
+flags = []
+target = "result"
+job = "notes"
+
+[[coverage]]
+id = "payees"
+source_id = "commands"
+kind = "operation"
+source = "payees"
+flags = []
+target = "result"
+job = "payees"
+
+[[coverage]]
+id = "prices"
+source_id = "commands"
+kind = "operation"
+source = "prices"
+flags = []
+target = "result"
+job = "prices"
+
+[[coverage]]
+id = "stats"
+source_id = "commands"
+kind = "operation"
+source = "stats"
+flags = []
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "tags"
+source_id = "commands"
+kind = "operation"
+source = "tags"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "print"
+source_id = "commands"
+kind = "operation"
+source = "print"
+flags = []
+target = "result"
+job = "print"
+
+[[coverage]]
+id = "aregister"
+source_id = "commands"
+kind = "operation"
+source = "aregister"
+flags = []
+target = "result"
+job = "aregister"
+
+[[coverage]]
+id = "register"
+source_id = "commands"
+kind = "operation"
+source = "register"
+flags = []
+target = "result"
+job = "register"
+
+[[coverage]]
+id = "balancesheet"
+source_id = "commands"
+kind = "operation"
+source = "balancesheet"
+flags = []
+target = "result"
+job = "balancesheet"
+
+[[coverage]]
+id = "balancesheetequity"
+source_id = "commands"
+kind = "operation"
+source = "balancesheetequity"
+flags = []
+target = "result"
+job = "balancesheetequity"
+
+[[coverage]]
+id = "cashflow"
+source_id = "commands"
+kind = "operation"
+source = "cashflow"
+flags = []
+target = "result"
+job = "cashflow"
+
+[[coverage]]
+id = "incomestatement"
+source_id = "commands"
+kind = "operation"
+source = "incomestatement"
+flags = []
+target = "result"
+job = "incomestatement"
+
+[[coverage]]
+id = "balance"
+source_id = "commands"
+kind = "operation"
+source = "balance"
+flags = []
+target = "result"
+job = "balance"
+
+[[coverage]]
+id = "roi"
+source_id = "commands"
+kind = "operation"
+source = "roi"
+flags = []
+target = "result"
+job = "roi"
+
+[[coverage]]
+id = "activity"
+source_id = "commands"
+kind = "operation"
+source = "activity"
+flags = []
+target = "result"
+job = "activity"
+
+[[coverage]]
+id = "close"
+source_id = "commands"
+kind = "operation"
+source = "close"
+flags = ["--close"]
+target = "result"
+job = "close"
+
+[[coverage]]
+id = "rewrite"
+source_id = "commands"
+kind = "operation"
+source = "rewrite"
+flags = []
+target = "result"
+job = "rewrite"
+
+[[coverage]]
+id = "check"
+source_id = "commands"
+kind = "operation"
+source = "check"
+flags = []
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "diff"
+source_id = "commands"
+kind = "operation"
+source = "diff"
+flags = []
+target = "result"
+job = "diff"
+
+[[coverage]]
+id = "run"
+source_id = "commands"
+kind = "operation"
+source = "run"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "import"
+source_id = "commands"
+kind = "operation"
+source = "import"
+flags = []
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "commands"
+source_id = "commands"
+kind = "operation"
+source = "commands"
+flags = []
+target = "exclusion"
+job = "commands"
+
+[[coverage]]
+id = "demo"
+source_id = "commands"
+kind = "operation"
+source = "demo"
+flags = []
+target = "exclusion"
+job = "demo"
+
+[[coverage]]
+id = "help"
+source_id = "commands"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "tldr"
+source_id = "commands"
+kind = "operation"
+source = "hledger"
+flags = ["--tldr"]
+target = "exclusion"
+job = "tldr"
+
+[[coverage]]
+id = "usage"
+source_id = "commands"
+kind = "operation"
+source = "hledger"
+flags = ["--help"]
+target = "exclusion"
+job = "usage"
+
+[[coverage]]
+id = "info"
+source_id = "commands"
+kind = "operation"
+source = "hledger"
+flags = ["--info"]
+target = "exclusion"
+job = "info"
+
+[[coverage]]
+id = "man"
+source_id = "commands"
+kind = "operation"
+source = "hledger"
+flags = ["--man"]
+target = "exclusion"
+job = "man"
+
+[[coverage]]
+id = "version"
+source_id = "commands"
+kind = "operation"
+source = "hledger"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "setup"
+source_id = "commands"
+kind = "operation"
+source = "setup"
+flags = []
+target = "exclusion"
+job = "setup"
+
+[[coverage]]
+id = "test"
+source_id = "commands"
+kind = "operation"
+source = "test"
+flags = []
+target = "exclusion"
+job = "test"
+
+[[coverage]]
+id = "add"
+source_id = "commands"
+kind = "operation"
+source = "add"
+flags = []
+target = "exclusion"
+job = "add"
+
+[[coverage]]
+id = "repl"
+source_id = "commands"
+kind = "operation"
+source = "repl"
+flags = []
+target = "exclusion"
+job = "repl"
+
+[[coverage]]
+id = "values"
+source_id = "options"
+kind = "operation"
+source = "tags"
+flags = ["--values"]
+target = "result"
+job = "values"
+
+[[coverage]]
+id = "reverse"
+source_id = "options"
+kind = "operation"
+source = "prices"
+flags = ["--show-reverse"]
+target = "result"
+job = "reverse"
+
+[[coverage]]
+id = "gain"
+source_id = "options"
+kind = "operation"
+source = "balance"
+flags = ["--gain"]
+target = "result"
+job = "gain"
+
+[[coverage]]
+id = "budget"
+source_id = "options"
+kind = "operation"
+source = "balance"
+flags = ["--budget"]
+target = "result"
+job = "budget"
+
+[[coverage]]
+id = "count"
+source_id = "options"
+kind = "operation"
+source = "balance"
+flags = ["--count"]
+target = "result"
+job = "count"
+
+[[coverage]]
+id = "valuechange"
+source_id = "options"
+kind = "operation"
+source = "balance"
+flags = ["--valuechange"]
+target = "result"
+job = "valuechange"
+
+[[coverage]]
+id = "clopen"
+source_id = "options"
+kind = "operation"
+source = "close"
+flags = ["--clopen"]
+target = "result"
+job = "clopen"
+
+[[coverage]]
+id = "open"
+source_id = "options"
+kind = "operation"
+source = "close"
+flags = ["--open"]
+target = "result"
+job = "open"
+
+[[coverage]]
+id = "assign"
+source_id = "options"
+kind = "operation"
+source = "close"
+flags = ["--assign"]
+target = "result"
+job = "assign"
+
+[[coverage]]
+id = "assert"
+source_id = "options"
+kind = "operation"
+source = "close"
+flags = ["--assert"]
+target = "result"
+job = "assert"
+
+[[coverage]]
+id = "retain"
+source_id = "options"
+kind = "operation"
+source = "close"
+flags = ["--retain"]
+target = "result"
+job = "retain"
+
+[[coverage]]
+id = "catchup"
+source_id = "options"
+kind = "operation"
+source = "import"
+flags = ["--catchup"]
+target = "result"
+job = "catchup"
+
+[[coverage]]
+id = "new"
+source_id = "options"
+kind = "operation"
+source = "print"
+flags = ["--new"]
+target = "result"
+job = "new"
+
+[[coverage]]
+id = "average"
+source_id = "options"
+kind = "operation"
+source = "register"
+flags = ["--average"]
+target = "result"
+job = "average"
+
+[[coverage]]
+id = "related"
+source_id = "options"
+kind = "operation"
+source = "register"
+flags = ["--related"]
+target = "result"
+job = "related"
+
+[[coverage]]
+id = "match-transaction"
+source_id = "options"
+kind = "operation"
+source = "print"
+flags = ["--match"]
+target = "result"
+job = "match-transaction"
+
+[[coverage]]
+id = "match-posting"
+source_id = "options"
+kind = "operation"
+source = "register"
+flags = ["--match"]
+target = "result"
+job = "match-posting"
+
+[[coverage]]
+id = "patch"
+source_id = "options"
+kind = "operation"
+source = "rewrite"
+flags = ["--diff"]
+target = "result"
+job = "patch"
+
+[[coverage]]
+id = "cashflows"
+source_id = "options"
+kind = "operation"
+source = "roi"
+flags = ["--cashflow"]
+target = "result"
+job = "cashflows"
+
+[[coverage]]
+id = "investment"
+source_id = "options"
+kind = "flag"
+source = "roi"
+flags = ["--investment"]
+target = "parameter"
+job = "roi"
+name = "investment"
+assertion = "investment"
+
+[[coverage]]
+id = "profit-loss"
+source_id = "options"
+kind = "flag"
+source = "roi"
+flags = ["--profit-loss"]
+target = "parameter"
+job = "roi"
+name = "profit-loss"
+assertion = "profit-loss"
+
+[[coverage]]
+id = "add-posting"
+source_id = "options"
+kind = "flag"
+source = "rewrite"
+flags = ["--add-posting"]
+target = "parameter"
+job = "rewrite"
+name = "add-posting"
+assertion = "add-posting"
