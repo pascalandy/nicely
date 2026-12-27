@@ -184,7 +184,9 @@ class = "command"
 wave = 1
 command = "pandoc export"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "pdf"
@@ -194,7 +196,9 @@ class = "command"
 wave = 1
 command = "pandoc pdf"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "reference"
@@ -204,7 +208,9 @@ class = "command"
 wave = 1
 command = "pandoc reference"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "extract"
@@ -214,4 +220,6 @@ class = "command"
 wave = 1
 command = "pandoc extract"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
