@@ -38,6 +38,10 @@ other = "Check the entry point or current project, the lockfile for list, and th
 description = "Bun failed message"
 other = "Bun did not produce a complete file."
 
+["bun.projectFailed"]
+description = "Failure while preparing, checking or publishing a project copy"
+other = "Bun could not prepare or save the complete project copy."
+
 ["bun.retry"]
 description = "Bun retry message"
 other = "Check the source and available space before trying again."

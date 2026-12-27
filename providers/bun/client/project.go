@@ -73,7 +73,7 @@ func document(b []byte) object {
 
 func localManifest(b []byte, leaf bool) object {
 	m := document(b)
-	for _, key := range []string{"workspaces", "overrides", "resolutions", "patchedDependencies", "devDependencies", "peerDependencies", "optionalDependencies", "bundledDependencies", "bundleDependencies", "catalog", "catalogs"} {
+	for _, key := range []string{"workspaces", "overrides", "resolutions", "patchedDependencies", "devDependencies", "peerDependencies", "optionalDependencies", "bundledDependencies", "bundleDependencies", "catalog", "catalogs", "trustedDependencies"} {
 		if _, ok := m[key]; ok {
 			return nil
 		}
@@ -137,8 +137,13 @@ func readArchive(dir, ref string) (string, dependency) {
 func readProject(dir string) (project, bool) {
 	b, err := os.ReadFile(filepath.Join(dir, "package.json"))
 	p := project{localManifest(b, false), map[string]dependency{}}
-	if _, ok := p.manifest["name"].(string); err != nil || !ok {
+	if name, _ := p.manifest["name"].(string); err != nil || !packageName.MatchString(name) {
 		return p, false
+	}
+	if v, present := p.manifest["version"]; present {
+		if version, ok := v.(string); !ok || !packageVersion.MatchString(version) {
+			return p, false
+		}
 	}
 	deps, _ := p.manifest["dependencies"].(object)
 	for name, value := range deps {

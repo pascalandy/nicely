@@ -7,7 +7,7 @@ read = "bun --help, build --help, pm --help and pm pack --help"
 
 [[facts]]
 kind = "inference"
-statement = "The original four results and isolated local package checks are exposed. The provider fixes destination handling and safety options internally. Tuning, filters, other targets and global options are not exposed. The no-machine-output gap for pm ls requires a strict tree parser. Reject malformed results and unmatched failures as RUNTIME."
+statement = "Build, compile, list and pack remain available. Install, add, remove and update operate on a private copy of the supplied project and publish it at a new destination. The provider fixes destination handling and safety options internally. Tuning, filters, other targets and global options are not exposed. The no-machine-output gap for pm ls requires a strict tree parser. Reject malformed results and unmatched failures as RUNTIME."
 
 [[experiments]]
 command = "bun pm ls"
@@ -24,3 +24,11 @@ result = "Exit 0, gzip archive and the output path on stdout."
 [[experiments]]
 command = "bun pm ls --no-env-file --config=/dev/null"
 result = "Bun 1.4.5 returned an empty stream for a project with no dependencies. The tree still listed demo@1.0.0 after removing node_modules or changing the installed manifest to version 2.0.0. Read the installed versions separately."
+
+[[experiments]]
+command = "bun install --ignore-scripts"
+result = "Bun 1.4.5 installed two direct file:./ archives and wrote bun.lock with lockfileVersion 2, configVersion 1, a root workspace and package rows containing archive references and SHA-512 integrity strings. A package with a postinstall script had hasInstallScript set without running the script."
+
+[[experiments]]
+command = "bun install --frozen-lockfile --ignore-scripts"
+result = "A matching text lock installed the local archives. The project copy retained the root manifest and source files. A root trustedDependencies list adds another lock field, outside the supported format."

@@ -16,7 +16,7 @@ Choose a fresh destination and dry-run writes first. Builds disable macros and a
 
 ## Work on a project copy
 
-Replace the former name/version JSON arguments with a project directory and a fresh output path outside it. Use a named project with a standard JSON package.json, direct dependencies on project-relative .tgz files (./ or file:./), and optionally a matching Bun 1.4.5 text lock. Use unscoped lowercase names and numeric versions. Supply a clean source without node_modules, links, other lock formats, .npmrc or bunfig.toml. Workspaces, extra dependency groups, packages with binaries, transitive dependencies, registry lookups and remote sources are unsupported. Scripts stay disabled.
+Replace the former name/version JSON arguments with a project directory and a fresh output path outside it. Use a named project with a standard JSON package.json, direct dependencies on project-relative .tgz files (./ or file:./), and optionally a matching Bun 1.4.5 text lock. Use unscoped lowercase names starting with a letter. If present, the project version must have numeric major, minor and patch components. Supply a clean source without node_modules, links, other lock formats, .npmrc or bunfig.toml. Workspaces, trustedDependencies, extra dependency groups, packages with binaries, transitive dependencies, registry lookups and remote sources are unsupported. Scripts stay disabled.
 
 - `ncly bun install app install-out --dry-run` previews installing declared local archives
 - `ncly bun add app change-2.0.0.tgz add-out --dry-run` previews adding an archive from the project

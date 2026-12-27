@@ -49,7 +49,7 @@ func (c Client) runLocal(ctx context.Context, call provider.Call, root string, a
 }
 
 func localFailure(call provider.Call) *contract.Outcome {
-	out := provider.Fail(call, contract.Runtime, "bun.failed", "bun.retry", nil)
+	out := provider.Fail(call, contract.Runtime, "bun.projectFailed", "bun.retry", nil)
 	return &out
 }
 
@@ -195,8 +195,10 @@ func (c Client) Local(ctx context.Context, call provider.Call, op string) (Trans
 	if err != nil || dst == "" || !plainDir(src) || !plainDir(parent) || rel == "." || filepath.IsLocal(rel) || !safeTree(src, true) {
 		return bad()
 	}
-	if _, err := os.Lstat(dst); !errors.Is(err, fs.ErrNotExist) {
+	if _, err := os.Lstat(dst); err == nil {
 		return Transition{}, destination(call, fs.ErrExist)
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return bad()
 	}
 	p, ok := readProject(src)
 	if !ok || !p.lock(src, false) {
@@ -236,7 +238,10 @@ func (c Client) Local(ctx context.Context, call provider.Call, op string) (Trans
 		return result, problem
 	}
 	if err := publishDirectory(dir, dst); err != nil {
-		return result, destination(call, err)
+		if errors.Is(err, fs.ErrExist) {
+			return result, destination(call, err)
+		}
+		return result, localFailure(call)
 	}
 	return result, nil
 }
