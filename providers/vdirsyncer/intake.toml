@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "vdirsyncer synchronizes calendars and contacts. One local filesystem pair maps to one collection. The provider generates its config, lists during discovery and keeps the default mass deletion guard. Config, logging, listing and deletion policy are fixed tuning choices. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "0.21.0"
+read = "Root help and all five command help pages"
+
+[[facts]]
+kind = "sourced"
+statement = "Repair always confirms, including unsafe UID repair. Neither form offers a noninteractive switch. DAV, HTTP and Google storage use server requests. Local storage needs no account."
+source = "sources/local.txt"
+revision = "0.21.0"
+read = "Installed CLI and storage modules and disposable filesystem probes"
+
+[[facts]]
+kind = "inference"
+statement = "Parse showconfig JSON and check generated cache and status files because progress logs are not machine output. Publish a fresh pair only on complete success. No conflict resolution or repeated metadata behavior is assumed."
+
+[[experiments]]
+command = "vdirsyncer -c config repair left </dev/null"
+result = "Mandatory confirmation, exit 1 without repair"
+
+[[experiments]]
+command = "vdirsyncer -c config discover --list demo, then sync demo and metasync demo"
+result = "One null mapping, calendar copied to right and displayname copied to right"

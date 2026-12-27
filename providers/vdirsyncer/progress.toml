@@ -1,0 +1,73 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "02d9f869cac98f8881a517ac66748969f734c238b78fb0be19f4ad3adf05c9d9"
+
+[[jobs]]
+id = "showconfig"
+source = "showconfig"
+flags = []
+class = "command"
+wave = 1
+command = "vdirsyncer showconfig"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "discover"
+source = "discover"
+flags = []
+class = "command"
+wave = 1
+command = "vdirsyncer discover"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "sync"
+source = "sync"
+flags = []
+class = "command"
+wave = 1
+command = "vdirsyncer sync"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "metasync"
+source = "metasync"
+flags = []
+class = "command"
+wave = 1
+command = "vdirsyncer metasync"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "repair"
+source = "repair"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "vdirsyncer"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "vdirsyncer"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-sync"
+source = "sync remote"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

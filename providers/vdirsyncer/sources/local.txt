@@ -1,0 +1,44 @@
+236:    "--repair-unsafe-uid/--no-repair-unsafe-uid",
+242:        "which is equivalent to `--no-repair-unsafe-uid`."
+254:    other clients, this command with --repair-unsafe-uid might help.
+268:    click.confirm("Do you want to continue?", abort=True)
+storage/google.py:30:TOKEN_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+storage/google.py:31:REFRESH_URL = "https://www.googleapis.com/oauth2/v4/token"
+storage/google.py:68:    async def request(self, method, path, **kwargs):
+storage/google.py:72:        return await super().request(method, path, **kwargs)
+storage/google.py:87:        https://developers.google.com/identity/protocols/oauth2/native-app.
+storage/google.py:172:        url = "https://apidata.googleusercontent.com/caldav/v2/"
+storage/google.py:173:        scope: ClassVar[list[str]] = ["https://www.googleapis.com/auth/calendar"]
+storage/google.py:225:        url = "https://www.googleapis.com/.well-known/carddav"
+storage/google.py:226:        scope: ClassVar[list[str]] = ["https://www.googleapis.com/auth/carddav"]
+storage/dav.py:187:        response = await self.session.request(
+storage/dav.py:210:        response = await self.session.request(
+storage/dav.py:252:        r = await self.session.request(
+storage/dav.py:314:        response = await self.session.request(
+storage/dav.py:399:    async def request(self, method, path, **kwargs):
+storage/dav.py:410:            return await http.request(method, url, session=session, **more)
+storage/dav.py:523:            response = await self.session.request(
+storage/dav.py:567:        response = await self.session.request(
+storage/dav.py:609:        await self.session.request("DELETE", href, headers=headers)
+storage/dav.py:673:        response = await self.session.request(
+storage/dav.py:704:        response = await self.session.request(
+storage/dav.py:746:        await self.session.request(
+storage/dav.py:880:            response = await self.session.request(
+storage/google_helpers.py:4:# https://github.com/googleapis/google-auth-library-python-oauthlib/blob/1fb16be1bad9050ee29293541be44e41e82defd7/google_auth_oauthlib/flow.py#L513
+storage/http.py:97:            r = await request(
+def generate_href(ident=None, safe=SAFE_UID_CHARS):
+    """
+    Generate a safe identifier, suitable for URLs, storage hrefs or UIDs.
+
+    If the given ident string is safe, it will be returned, otherwise a random
+    UUID.
+    """
+    if not ident or not href_safe(ident, safe):
+        return str(uuid.uuid4())
+    return ident
+vdirsyncer 0.21.0, two local filesystem storages, collections = null
+repair left with stdin closed: Do you want to continue? [y/N]: exit 1
+showconfig: JSON storages array with type, path, fileext, instance_name for left and right
+discover --list demo: Saved for demo: collections = null
+sync demo: Copying (uploading) item demo to right
+metasync demo: Copying displayname to right

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "0bc133f0f58d26cfe3901eb0285ef8efad367752d398662fed1305674dd1328c"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["showconfig", "discover", "sync", "metasync"]

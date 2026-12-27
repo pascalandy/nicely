@@ -1,0 +1,141 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "vdirsyncer"
+executable = "vdirsyncer"
+public_name = "vdirsyncer"
+version = "0.21.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.21.0"
+location = "sources/help.txt"
+sha256 = "6ff3dfc66bf16c8e3a6f93a8d87ecaf3856548323d1fb468bb71617c91c898ac"
+items = ["showconfig", "discover", "sync", "metasync", "repair", "help", "version"]
+
+[[sources]]
+id = "local"
+kind = "help"
+revision = "0.21.0"
+location = "sources/local.txt"
+sha256 = "9b9752f50a201ba34e672d8ef2e25fe77669321c2be88710b528d93a9380928b"
+items = ["remote-sync"]
+
+[[jobs]]
+id = "showconfig"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "discover"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "metasync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repair"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-sync"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "showconfig"
+source_id = "help"
+kind = "operation"
+source = "showconfig"
+flags = []
+target = "result"
+job = "showconfig"
+
+[[coverage]]
+id = "discover"
+source_id = "help"
+kind = "operation"
+source = "discover"
+flags = []
+target = "result"
+job = "discover"
+
+[[coverage]]
+id = "sync"
+source_id = "help"
+kind = "operation"
+source = "sync"
+flags = []
+target = "result"
+job = "sync"
+
+[[coverage]]
+id = "metasync"
+source_id = "help"
+kind = "operation"
+source = "metasync"
+flags = []
+target = "result"
+job = "metasync"
+
+[[coverage]]
+id = "repair"
+source_id = "help"
+kind = "operation"
+source = "repair"
+flags = []
+target = "exclusion"
+job = "repair"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "vdirsyncer"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "vdirsyncer"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "remote-sync"
+source_id = "local"
+kind = "operation"
+source = "sync remote"
+flags = []
+target = "exclusion"
+job = "remote-sync"

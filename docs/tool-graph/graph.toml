@@ -4460,7 +4460,8 @@ command = "sudo pacman -S khal"
 kind = "cli"
 collections = ["calendar"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "vdirsyncer"
 access = "open"
 
 [tool.vdirsyncer.install.macos]

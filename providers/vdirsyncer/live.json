@@ -1,0 +1,330 @@
+{
+  "Fixtures": {
+    "pair/left/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KRFRTVEFSVDoyMDI2MDIwMVQxMDAwMDBaDQpTVU1NQVJZOkxvY2FsDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "pair/right/b.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmINCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KRFRTVEFSVDoyMDI2MDIwMVQxMDAwMDBaDQpTVU1NQVJZOkxvY2FsDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "pair/left/displayname": "QWdlbmRh",
+    "contacts/left/c.vcf": "QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpVSUQ6Yw0KRk46RXhhbXBsZQ0KTjpFeGFtcGxlOzs7Ow0KRU5EOlZDQVJEDQo=",
+    "contacts/right/": "",
+    "taken": "a2VlcA==",
+    "bad/left/a.ics": "QkVHSU46VkNBTEVOREFS",
+    "bad/right/": ""
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "showconfig",
+          "ID": "showconfig",
+          "Args": [
+            "showconfig",
+            "pair",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "storages": 2,
+              "left_items": 1,
+              "right_items": 1
+            }
+          }
+        },
+        {
+          "Job": "showconfig",
+          "ID": "invalid",
+          "Args": [
+            "showconfig",
+            "bad",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR"
+          }
+        },
+        {
+          "Job": "discover",
+          "ID": "discover",
+          "Args": [
+            "discover",
+            "pair",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "collections": 1,
+              "left_items": 1,
+              "right_items": 1
+            },
+            "Files": {
+              "out/left/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/right/b.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/left/displayname": {
+                "Exists": true,
+                "Prefix": "4167656e6461"
+              },
+              "out/status/demo.collections": {
+                "Exists": true,
+                "Prefix": "7b22636f6c6c656374696f6e73223a205b5b6e756c6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "discover",
+          "ID": "discover-plan",
+          "Args": [
+            "discover",
+            "pair",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "discover",
+          "ID": "discover-occupied",
+          "Args": [
+            "discover",
+            "pair",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_OUTPUT_UNAVAILABLE",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync",
+          "Args": [
+            "sync",
+            "pair",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "collections": 1,
+              "left_items": 2,
+              "right_items": 2
+            },
+            "Files": {
+              "out/left/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/right/b.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/left/displayname": {
+                "Exists": true,
+                "Prefix": "4167656e6461"
+              },
+              "out/status/demo.collections": {
+                "Exists": true,
+                "Prefix": "7b22636f6c6c656374696f6e73223a205b5b6e756c6c"
+              },
+              "out/right/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/left/b.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/status/demo.items": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "contacts",
+          "Args": [
+            "sync",
+            "contacts",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "left_items": 1,
+              "right_items": 1
+            },
+            "Files": {
+              "out/left/c.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643415244"
+              },
+              "out/right/c.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643415244"
+              },
+              "out/status/demo.collections": {
+                "Exists": true,
+                "Prefix": "7b22636f6c6c656374696f6e7322"
+              },
+              "out/status/demo.items": {
+                "Exists": true,
+                "Prefix": "53514c69746520666f726d61742033"
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-plan",
+          "Args": [
+            "sync",
+            "pair",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-occupied",
+          "Args": [
+            "sync",
+            "pair",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_OUTPUT_UNAVAILABLE",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync",
+          "Args": [
+            "metasync",
+            "pair",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "collections": 1,
+              "left_items": 1,
+              "right_items": 1
+            },
+            "Files": {
+              "out/left/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/right/b.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+              },
+              "out/left/displayname": {
+                "Exists": true,
+                "Prefix": "4167656e6461"
+              },
+              "out/status/demo.collections": {
+                "Exists": true,
+                "Prefix": "7b22636f6c6c656374696f6e73223a205b5b6e756c6c"
+              },
+              "out/right/displayname": {
+                "Exists": true,
+                "Prefix": "4167656e6461"
+              },
+              "out/status/demo.metadata": {
+                "Exists": true,
+                "Prefix": "7b22646973706c61796e616d65223a20224167656e6461227d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync-plan",
+          "Args": [
+            "metasync",
+            "pair",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync-occupied",
+          "Args": [
+            "metasync",
+            "pair",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_OUTPUT_UNAVAILABLE",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

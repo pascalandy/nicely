@@ -1,0 +1,163 @@
+format_version = 1
+contract_version = 1
+domain = "vdirsyncer"
+
+[programs.vdirsyncer]
+version = "0.21.0"
+install = { brew = ["brew", "install", "vdirsyncer"], pacman = ["sudo", "pacman", "-S", "vdirsyncer"] }
+
+[[errors]]
+code = "VDIRSYNCER_INVALID_PAIR"
+exit = 2
+
+[[errors]]
+code = "VDIRSYNCER_OUTPUT_UNAVAILABLE"
+exit = 2
+commands = ["vdirsyncer discover", "vdirsyncer sync", "vdirsyncer metasync"]
+
+[[commands]]
+path = "vdirsyncer"
+summary = "vdirsyncer.summary"
+examples = ["ncly vdirsyncer showconfig pair", "ncly vdirsyncer sync pair synced --dry-run"]
+
+[[commands]]
+path = "vdirsyncer showconfig"
+summary = "vdirsyncer.cmd.showconfig"
+examples = ["ncly vdirsyncer showconfig pair"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["vdirsyncer"] }
+args = [
+  { name = "input", required = true, summary = "vdirsyncer.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "left", "right", "storages"]
+
+[commands.result.schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+left = { type = "string" }
+right = { type = "string" }
+storages = { type = "integer" }
+
+[[commands]]
+path = "vdirsyncer discover"
+summary = "vdirsyncer.cmd.discover"
+examples = ["ncly vdirsyncer discover pair result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["vdirsyncer"] }
+args = [
+  { name = "input", required = true, summary = "vdirsyncer.input" },
+  { name = "output", required = true, summary = "vdirsyncer.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "collections"]
+
+[commands.result.schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+collections = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "vdirsyncer sync"
+summary = "vdirsyncer.cmd.sync"
+examples = ["ncly vdirsyncer sync pair result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["vdirsyncer"] }
+args = [
+  { name = "input", required = true, summary = "vdirsyncer.input" },
+  { name = "output", required = true, summary = "vdirsyncer.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "collections"]
+
+[commands.result.schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+collections = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "vdirsyncer metasync"
+summary = "vdirsyncer.cmd.metasync"
+examples = ["ncly vdirsyncer metasync pair result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["vdirsyncer"] }
+args = [
+  { name = "input", required = true, summary = "vdirsyncer.input" },
+  { name = "output", required = true, summary = "vdirsyncer.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "collections"]
+
+[commands.result.schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+collections = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["extension", "left_items", "right_items", "output", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+extension = { type = "string" }
+left_items = { type = "integer" }
+right_items = { type = "integer" }
+output = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

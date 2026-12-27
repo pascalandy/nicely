@@ -21,3 +21,4 @@
 | `tmsu` | Tag files, search by tags and values, find untagged or duplicate files, edit tags and implications, and repair the tag database. |
 | `trashcli` | Move local files and folders to the trash instead of deleting them. |
 | `unison` | Synchronize two local folders in both directions. Skip conflicts, choose which side wins, or sync one path. |
+| `vdirsyncer` | Inspect or discover a local folder pair and synchronize calendars, contacts or collection metadata into a new folder. |

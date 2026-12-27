@@ -1,0 +1,87 @@
+["vdirsyncer.summary"]
+description = "Local pair summary"
+other = "Synchronize local calendar and contact folders with vdirsyncer"
+
+["vdirsyncer.input"]
+description = "Local pair input"
+other = "Folder containing left and right collections and optional status"
+
+["vdirsyncer.output"]
+description = "Local pair output"
+other = "New folder outside the input pair"
+
+["vdirsyncer.pair.invalid"]
+description = "Local pair pair invalid"
+other = "The local collection pair is invalid"
+
+["vdirsyncer.pair.hint"]
+description = "Local pair pair hint"
+other = "Use left and right folders with only .ics or only .vcf items and supported metadata"
+
+["vdirsyncer.output.invalid"]
+description = "Local pair output invalid"
+other = "The destination is unavailable"
+
+["vdirsyncer.output.hint"]
+description = "Local pair output hint"
+other = "Choose a new folder outside the pair under an existing parent"
+
+["vdirsyncer.run.failed"]
+description = "Local pair run failed"
+other = "vdirsyncer could not produce a verified result"
+
+["vdirsyncer.run.hint"]
+description = "Local pair run hint"
+other = "Check the items, sync status, conflicts and folder permissions"
+
+["vdirsyncer.plan.pending"]
+description = "Local pair plan pending"
+other = "Run vdirsyncer on private copies and verify the result"
+
+["vdirsyncer.plan.publish"]
+description = "Local pair plan publish"
+other = "Publish the pair only if the destination is still free"
+
+["vdirsyncer.done.showconfig"]
+description = "Local pair done showconfig"
+other = "Filesystem collections {{.Left}} and {{.Right}} use {{.Extension}} files"
+
+["vdirsyncer.cmd.showconfig"]
+description = "Local pair cmd showconfig"
+other = "Show both filesystem storage paths and their item format"
+
+["vdirsyncer.cmd.discover"]
+description = "Local pair cmd discover"
+other = "List both sides and save the collection cache in a new pair"
+
+["vdirsyncer.done.discover"]
+description = "Local pair done discover"
+other = "Saved the collection cache in {{.Output}}"
+
+["vdirsyncer.plan.discover"]
+description = "Local pair plan discover"
+other = "List both sides and save the collection cache in a new pair at {{.Output}}"
+
+["vdirsyncer.cmd.sync"]
+description = "Local pair cmd sync"
+other = "Synchronize calendar or contact items in a new pair"
+
+["vdirsyncer.done.sync"]
+description = "Local pair done sync"
+other = "Synchronized items in {{.Output}}"
+
+["vdirsyncer.plan.sync"]
+description = "Local pair plan sync"
+other = "Synchronize calendar or contact items in a new pair at {{.Output}}"
+
+["vdirsyncer.cmd.metasync"]
+description = "Local pair cmd metasync"
+other = "Synchronize display names, colors and descriptions in a new pair"
+
+["vdirsyncer.done.metasync"]
+description = "Local pair done metasync"
+other = "Synchronized metadata in {{.Output}}"
+
+["vdirsyncer.plan.metasync"]
+description = "Local pair plan metasync"
+other = "Synchronize display names, colors and descriptions in a new pair at {{.Output}}"

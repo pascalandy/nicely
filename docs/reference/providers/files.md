@@ -27,3 +27,4 @@ This page is part of [First-party providers](../providers.md).
 | `tmsu` | external | `tmsu` | none | none | Tag files, find matches and duplicates, and repair tag records | Distilled; verified with `just distill verify` |
 | `trashcli` | external | `trash-put` | none | none | Move local files and folders to the trash instead of deleting them | Distilled; verified with `just distill verify` |
 | `unison` | external | `unison` | none | none | Synchronize two local folders, resolve conflicts or limit updates to one path | Distilled; verified with `just distill verify` |
+| `vdirsyncer` | external | `vdirsyncer` | none | none | Inspect a local folder pair, discover its collection, and sync calendars, contacts or metadata into a fresh copy | Distilled; verified with `just distill verify` |
