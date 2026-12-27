@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "vdirsyncer showconfig"
-status = "implemented"
+status = "tested"
+tool_version = "0.21.0"
+evidence = "providers/vdirsyncer/live.json:18"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "vdirsyncer discover"
-status = "implemented"
+status = "tested"
+tool_version = "0.21.0"
+evidence = "providers/vdirsyncer/live.json:47"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "vdirsyncer sync"
-status = "implemented"
+status = "tested"
+tool_version = "0.21.0"
+evidence = "providers/vdirsyncer/live.json:123"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "vdirsyncer metasync"
-status = "implemented"
+status = "tested"
+tool_version = "0.21.0"
+evidence = "providers/vdirsyncer/live.json:245"
 owner = "codex"
 
 [[jobs]]
