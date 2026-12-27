@@ -2,6 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
+| `gnuplot` | Plot functions, data and 3D surfaces. Fit curves, calculate statistics, run and save checked scripts, and render charts to files. |
 | `inkscape` | Export or measure SVG drawings, isolate objects, turn text into paths, clean up SVG files, or import a PDF page. |
 | `librsvg` | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG. |
 | `potrace` | Trace a logo or signature to SVG, PDF, or DXF. |
