@@ -396,8 +396,6 @@ job = "read-lsv"
 id = "read-xml"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "read-xml"
@@ -405,15 +403,13 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-f", "xml"]
-target = "exclusion"
+target = "result"
 job = "read-xml"
 
 [[jobs]]
 id = "read-html"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "read-html"
@@ -421,7 +417,7 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-f", "html"]
-target = "exclusion"
+target = "result"
 job = "read-html"
 
 [[jobs]]
@@ -610,8 +606,6 @@ job = "write-jira"
 id = "write-xlsx"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "write-xlsx"
@@ -619,15 +613,13 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-of", "xlsx"]
-target = "exclusion"
+target = "result"
 job = "write-xlsx"
 
 [[jobs]]
 id = "write-parquet"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "write-parquet"
@@ -635,15 +627,13 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-of", "parquet"]
-target = "exclusion"
+target = "result"
 job = "write-parquet"
 
 [[jobs]]
 id = "write-arrow"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "write-arrow"
@@ -651,15 +641,13 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-of", "arrow"]
-target = "exclusion"
+target = "result"
 job = "write-arrow"
 
 [[jobs]]
 id = "write-npy"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[coverage]]
 id = "write-npy"
@@ -667,9 +655,13 @@ source_id = "manual"
 kind = "operation"
 source = "visidata"
 flags = ["-of", "npy"]
-target = "exclusion"
+target = "result"
 job = "write-npy"
 
 [[programs]]
 executable = "sqlite3"
 version = "3.55.0"
+
+[[programs]]
+executable = "python3"
+version = "3.14.10"

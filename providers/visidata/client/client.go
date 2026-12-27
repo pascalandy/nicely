@@ -89,6 +89,11 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 		}
 		if r.Job == "export" {
 			r.Format = extension(r.Output.Path, "tsv")
+			if binaryFormat(r.Format) {
+				if _, err := localRows(ctx, call, manifest, r.Format, ""); err != nil {
+					return r, err
+				}
+			}
 			if r.Format == "sqlite" {
 				if _, problem := wrap.Check(ctx, call, sqliteProgram(manifest)); problem != nil {
 					return r, &Failure{*problem}

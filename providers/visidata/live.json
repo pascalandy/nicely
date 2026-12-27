@@ -32,7 +32,16 @@
     "extra.fixed": "YSBiCnggMQp5IDIgMwo=",
     "hash.csv": "I2EsYgp4LDIK",
     "percent.csv": "JWEsYgp4LDIK",
-    "empty.csv": "YSxiCiwyCg=="
+    "empty.csv": "YSxiCiwyCg==",
+    "in.xml": "PHJvd3M+PHJvdyBuYW1lPSJRdWFydHoiIGNvdW50PSIzNyIvPjxyb3cgbmFtZT0iQW1iZXIiIGNvdW50PSI0MiIvPjwvcm93cz4=",
+    "in.html": "PHRhYmxlPjx0cj48dGg+bmFtZTwvdGg+PHRoPmNvdW50PC90aD48L3RyPjx0cj48dGQ+UXVhcnR6PC90ZD48dGQ+Mzc8L3RkPjwvdHI+PHRyPjx0ZD5BbWJlcjwvdGQ+PHRkPjQyPC90ZD48L3RyPjwvdGFibGU+",
+    "bad.xml": "PHJvd3M+PHJvdyBuYW1lPSJRdWFydHoiLz48cm93IG90aGVyPSJBbWJlciIvPjwvcm93cz4=",
+    "bad.html": "PHRhYmxlPjx0cj48dGg+YTwvdGg+PC90cj48dHI+PHRkIGNvbHNwYW49IjIiPng8L3RkPjwvdHI+PC90YWJsZT4=",
+    "formula.csv": "YSxiCj0xKzIsMwo=",
+    "keep.xlsx": "ZXhpc3RpbmcK",
+    "keep.arrow": "ZXhpc3RpbmcK",
+    "keep.parquet": "ZXhpc3RpbmcK",
+    "keep.npy": "ZXhpc3RpbmcK"
   },
   "Cases": [
     {
@@ -1177,6 +1186,315 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "read-xml",
+          "ID": "read-xml",
+          "Args": [
+            "sheet",
+            "in.xml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "rows": 3
+            }
+          }
+        },
+        {
+          "Job": "read-html",
+          "ID": "read-html",
+          "Args": [
+            "sheet",
+            "in.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "rows": 2
+            }
+          }
+        },
+        {
+          "Job": "write-xlsx",
+          "ID": "write-xlsx",
+          "Args": [
+            "export",
+            "data.csv",
+            "out.xlsx",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.xlsx": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-parquet",
+          "ID": "write-parquet",
+          "Args": [
+            "export",
+            "data.csv",
+            "out.parquet",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.parquet": {
+                "Exists": true,
+                "Prefix": "50415231"
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-arrow",
+          "ID": "write-arrow",
+          "Args": [
+            "export",
+            "data.csv",
+            "out.arrow",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.arrow": {
+                "Exists": true,
+                "Prefix": "4152524f5731"
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-npy",
+          "ID": "write-npy",
+          "Args": [
+            "export",
+            "data.csv",
+            "out.npy",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.npy": {
+                "Exists": true,
+                "Prefix": "934e554d5059"
+              }
+            }
+          }
+        },
+        {
+          "Job": "read-xml",
+          "ID": "reject-xml",
+          "Args": [
+            "sheet",
+            "bad.xml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "read-html",
+          "ID": "reject-html",
+          "Args": [
+            "sheet",
+            "bad.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "write-xlsx",
+          "ID": "formula-xlsx",
+          "Args": [
+            "export",
+            "formula.csv",
+            "unsafe.xlsx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "unsafe.xlsx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-xlsx",
+          "ID": "plan-xlsx",
+          "Args": [
+            "export",
+            "data.csv",
+            "plan.xlsx",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "plan.xlsx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-xlsx",
+          "ID": "occupied-xlsx",
+          "Args": [
+            "export",
+            "data.csv",
+            "keep.xlsx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "keep.xlsx": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-arrow",
+          "ID": "plan-arrow",
+          "Args": [
+            "export",
+            "data.csv",
+            "plan.arrow",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "plan.arrow": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-arrow",
+          "ID": "occupied-arrow",
+          "Args": [
+            "export",
+            "data.csv",
+            "keep.arrow",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "keep.arrow": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-parquet",
+          "ID": "plan-parquet",
+          "Args": [
+            "export",
+            "data.csv",
+            "plan.parquet",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "plan.parquet": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-parquet",
+          "ID": "occupied-parquet",
+          "Args": [
+            "export",
+            "data.csv",
+            "keep.parquet",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "keep.parquet": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-npy",
+          "ID": "plan-npy",
+          "Args": [
+            "export",
+            "data.csv",
+            "plan.npy",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "plan.npy": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "write-npy",
+          "ID": "occupied-npy",
+          "Args": [
+            "export",
+            "data.csv",
+            "keep.npy",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "keep.npy": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         }
       ]
