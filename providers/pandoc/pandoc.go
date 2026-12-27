@@ -21,7 +21,7 @@ var locales embed.FS
 //go:embed skill
 var skill embed.FS
 
-// Provider registers the read-only Pandoc commands.
+// Provider registers the Pandoc commands.
 var Provider = provider.Provider{
 	Manifest: manifest, Locales: locales, Skill: skill,
 	Handlers: map[string]provider.Handler{
@@ -29,6 +29,7 @@ var Provider = provider.Provider{
 		"pandoc extensions": read, "pandoc styles": read, "pandoc languages": read,
 		"pandoc template": read, "pandoc data": read, "pandoc style": read,
 		"pandoc arguments": read, "pandoc media": read, "pandoc lua": read,
+		"pandoc export": write, "pandoc pdf": write, "pandoc extract": write, "pandoc reference": write,
 	},
 }
 

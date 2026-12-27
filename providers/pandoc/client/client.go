@@ -86,6 +86,11 @@ func prepare(p *wrap.Program, op, arg string, flags map[string]string) bool {
 		}
 		if op == "media" {
 			p.Env["PANDOC_DOCUMENT"] = arg
+			reader := cmp.Or(flags["from"], "docx")
+			if !mediaReader(reader) {
+				return false
+			}
+			p.Env["PANDOC_READER"] = reader
 			p.Args = []string{"lua", "-E", "-e", extract}
 			break
 		}
@@ -104,6 +109,9 @@ func prepare(p *wrap.Program, op, arg string, flags map[string]string) bool {
 			path = "./" + path
 		}
 		p.Args = []string{"--sandbox", "--from=" + from, "--to=" + to, "--", path}
+		if flags["standalone"] == "true" {
+			p.Args = append([]string{"--standalone"}, p.Args...)
+		}
 	case "lua":
 		if !arithmetic.MatchString(arg) || strings.Contains(arg, "..") || strings.Contains(arg, "--") {
 			return false
@@ -146,7 +154,7 @@ print(n)`
 // Read only the embedded media bag. Never fetch references or unpack paths.
 const extract = `
 local file = assert(io.open(os.getenv("PANDOC_DOCUMENT"), "rb"))
-local ok = pcall(pandoc.read, file:read("a"), "docx")
+local ok = pcall(pandoc.read, file:read("a"), os.getenv("PANDOC_READER"))
 file:close()
 assert(ok, "invalid DOCX")
 local rows = pandoc.List()

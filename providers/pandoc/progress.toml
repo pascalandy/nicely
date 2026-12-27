@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "f3b559b7e0279e1e7b2eab5aa950332c17ccc21d40e602c8ce733a463fa52bcf"
+selection_sha256 = "20a900c688ef12dd41a02654af0771b8602adc4866fe60eed05f4735aef2c450"
 
 [[jobs]]
 id = "convert"
@@ -175,3 +175,43 @@ source = "pandoc"
 flags = ["--completion"]
 status = "out-of-scope"
 reason = "tool-upkeep"
+
+[[jobs]]
+id = "export"
+source = "pandoc"
+flags = ["--output"]
+class = "command"
+wave = 1
+command = "pandoc export"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "pdf"
+source = "pandoc"
+flags = ["--pdf-engine"]
+class = "command"
+wave = 1
+command = "pandoc pdf"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "reference"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+class = "command"
+wave = 1
+command = "pandoc reference"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "extract"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+class = "command"
+wave = 1
+command = "pandoc extract"
+owner = "codex"
+status = "implemented"

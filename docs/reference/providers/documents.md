@@ -12,6 +12,6 @@ This page is part of [First-party providers](../providers.md).
 | `jrnl` | external | `jrnl` | none | none | Write, search, count, export, and import the entries of plain-text jrnl journals | Distilled; verified with `just distill verify` |
 | `kepubify` | external | `kepubify` | none | none | Convert an EPUB book to a Kobo EPUB book, with typographic punctuation, extra CSS, hyphenation, or replaced text | Distilled; verified with `just distill verify` |
 | `markitdown` | external | `markitdown` | none | none | Convert local office files, PDFs, web pages, e-books, and data files to Markdown | Distilled; verified with `just distill verify` |
-| `pandoc` | external | `pandoc` | none | none | Convert local documents, extract embedded media, evaluate Lua arithmetic, and inspect formats and templates | Distilled; verified with `just distill verify` |
+| `pandoc` | external | `pandoc` | none | none | Export local documents and PDFs, save reference files, extract embedded media inline or to ZIP, evaluate Lua arithmetic, and inspect formats and templates | Distilled; verified with `just distill verify` |
 | `scanimage` | external | `scanimage` | none | none | Scan pages from a scanner of this machine into image files, and list scanners and their options | Distilled; verified with `just distill verify` |
 | `tesseract` | external | `tesseract` | none | none | Read text from local images, write hOCR, TSV, ALTO, or PDF output, and list OCR languages | Distilled; verified with `just distill verify` |

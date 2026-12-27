@@ -84,11 +84,11 @@ other = "Input name to parse"
 
 ["pandoc.command.media"]
 description = "Pandoc command.media message"
-other = "Extract embedded DOCX media as hexadecimal JSON records"
+other = "Extract embedded DOCX, EPUB, ODT or PPTX media as hexadecimal JSON records"
 
 ["pandoc.arg.document"]
 description = "Pandoc arg.document message"
-other = "Local DOCX file"
+other = "Local DOCX, EPUB, ODT or PPTX file"
 
 ["pandoc.command.lua"]
 description = "Pandoc command.lua message"
@@ -97,3 +97,63 @@ other = "Evaluate a Lua arithmetic expression"
 ["pandoc.arg.expression"]
 description = "Pandoc arg.expression message"
 other = "Lua expression with numbers, parentheses and arithmetic operators"
+
+["pandoc.standalone"]
+description = "Pandoc standalone message"
+other = "Include a document header and footer"
+
+["pandoc.reader"]
+description = "Pandoc reader message"
+other = "Archive reader (default docx)"
+
+["pandoc.output"]
+description = "Pandoc output message"
+other = "Destination file"
+
+["pandoc.force"]
+description = "Pandoc force message"
+other = "Replace an existing regular file"
+
+["pandoc.writer"]
+description = "Pandoc writer message"
+other = "Built-in writer (default html)"
+
+["pandoc.saved"]
+description = "Pandoc saved message"
+other = "Saved {{.Path}}"
+
+["pandoc.plan"]
+description = "Pandoc plan message"
+other = "Would write {{.Path}}"
+
+["pandoc.conflict"]
+description = "Pandoc conflict message"
+other = "The destination changed during publication."
+
+["pandoc.retry"]
+description = "Pandoc retry message"
+other = "Check the destination before trying again."
+
+["pandoc.failure"]
+description = "Pandoc failure message"
+other = "Could not verify or publish the result."
+
+["pandoc.arg.reference"]
+description = "Pandoc arg.reference message"
+other = "Built-in reference.docx, reference.odt or reference.pptx"
+
+["pandoc.command.export"]
+description = "Pandoc command.export message"
+other = "Write a local document or chunked HTML ZIP"
+
+["pandoc.command.pdf"]
+description = "Pandoc command.pdf message"
+other = "Render a PDF with Typst"
+
+["pandoc.command.reference"]
+description = "Pandoc command.reference message"
+other = "Save a built-in reference document"
+
+["pandoc.command.extract"]
+description = "Pandoc command.extract message"
+other = "Save embedded media in one ZIP file"

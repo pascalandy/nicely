@@ -1,6 +1,6 @@
 [[facts]]
 kind = "sourced"
-statement = "Pandoc converts documents and reports its readers, writers, extensions, highlighting, defaults and arguments. Limit conversion to sandboxed local readers and text writers. Layout, citations, filters, resources, logging and other tuning options stay private. Return results inline, including embedded DOCX media through the Lua media bag, without following external links."
+statement = "Pandoc converts documents and reports its readers, writers, extensions, highlighting, defaults and arguments. Limit conversion to sandboxed local readers and built-in writers. Layout, citations, filters, resources, logging and other tuning options stay private. Keep inline reads. Publish local documents, reference files and ZIP bundles of embedded media separately."
 source = "sources/help.txt"
 revision = "3.11"
 read = "pandoc --help, conversion and reporting flags"
@@ -14,7 +14,7 @@ read = "Server and Lua sections of pandoc(1)"
 
 [[facts]]
 kind = "inference"
-statement = "No account or payment. Text lists need shape checks for the no-machine-output gap. Other state, prompt, billing and retry gaps do not apply to local reads."
+statement = "No account or payment. Text lists need shape checks for the no-machine-output gap. Other state, prompt, billing and retry gaps do not apply to local files."
 
 [[experiments]]
 command = "pandoc --version and pacman -Q pandoc-cli"
@@ -35,3 +35,10 @@ result = "97 Could not find data file, 6 bad is not a recognized reader or write
 [[experiments]]
 command = "pandoc --sandbox with -f bad or -t bad on note.md"
 result = "Unknown input format or Unknown output format on stderr."
+
+[[facts]]
+kind = "sourced"
+statement = "Use output and standalone for local conversion, Typst for PDF only, print-default-data-file for reference documents and embedded media from DOCX, ODT, PPTX and EPUB. Force and dry-run are host publication controls."
+source = "sources/manual.txt"
+revision = "3.11"
+read = "Output, standalone, PDF engines, extract-media and default data files"
