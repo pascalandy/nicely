@@ -5,43 +5,40 @@ import (
 	"bytes"
 	"io"
 	"os"
-	"os/exec"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 func TestEditMemberNames(t *testing.T) {
-	if _, err := exec.LookPath("zip"); err != nil {
-		t.Skip("requires Info-ZIP")
-	}
-	path := os.Getenv("PATH")
 	for name, flag := range map[string]uint16{"café.txt": 0x800, "cafe.txt": 0} {
 		for _, op := range []string{"change", "remove"} {
 			t.Run(op+"/"+name, func(t *testing.T) {
-				c := setup(t, "exit 1")
-				t.Setenv("PATH", path)
+				body := `[ "$1" != -UN=N ] || exit 10
+`
+				if flag != 0 {
+					body = `[ "$1" = -UN=N ] || exit 11
+shift
+`
+				}
+				c := setup(t, body+`case "$2" in
+-d) /bin/cp result.zip "$3" ;;
+-r) /bin/cp result.zip "$4" ;;
+*) exit 12 ;;
+esac`)
 				c.Path = "zip " + op
 				c.Args = []string{"in.zip", "out.zip", name}
-				var buf bytes.Buffer
-				w := zip.NewWriter(&buf)
-				for n, data := range map[string]string{name: "initial", "b.txt": "keep\x00"} {
-					h := &zip.FileHeader{Name: n}
-					dst, err := w.CreateHeader(h)
-					if err != nil {
-						t.Fatal(err)
-					}
-					if n == name && h.Flags&0x800 != flag {
-						t.Fatal(h.Flags)
-					}
-					if _, err = io.WriteString(dst, data); err != nil {
-						t.Fatal(err)
-					}
+				input := memberArchive(t, map[string]string{name: "initial", "b.txt": "keep\x00"}, false)
+				want := map[string]string{"b.txt": "keep\x00"}
+				if op == "change" {
+					want[name] = "changed"
 				}
-				if err := w.Close(); err != nil {
+				// Zip 3.0 drops the flag on the staged output with -UN=N.
+				if err := os.WriteFile("result.zip", memberArchive(t, want, true), 0o600); err != nil {
 					t.Fatal(err)
 				}
-				sources := map[string]string{"in.zip": buf.String(), name: "changed", "occupied.zip": "other"}
+				sources := map[string]string{"in.zip": string(input), name: "changed", "occupied.zip": "other"}
 				for n, data := range sources {
 					if err := os.WriteFile(n, []byte(data), 0o600); err != nil {
 						t.Fatal(err)
@@ -50,7 +47,7 @@ func TestEditMemberNames(t *testing.T) {
 				if err := os.Link("in.zip", "alias.zip"); err != nil {
 					t.Fatal(err)
 				}
-				sources["alias.zip"] = buf.String()
+				sources["alias.zip"] = string(input)
 				m, err := contract.ParseManifest(manifest, "")
 				if err != nil {
 					t.Fatal(err)
@@ -81,10 +78,6 @@ func TestEditMemberNames(t *testing.T) {
 						}
 					}
 				}
-				want := map[string]string{"b.txt": "keep\x00"}
-				if op == "change" {
-					want[name] = "changed"
-				}
 				checkMembers(t, want)
 			})
 		}
@@ -100,7 +93,7 @@ func checkMembers(t *testing.T, want map[string]string) {
 	defer func() { _ = z.Close() }()
 	for _, f := range z.File {
 		data, ok := want[f.Name]
-		if !ok || f.NonUTF8 {
+		if !ok || (f.Flags&0x800 != 0) != (len(f.Name) != utf8.RuneCountInString(f.Name)) {
 			t.Fatalf("unexpected or misencoded entry %q", f.Name)
 		}
 		delete(want, f.Name)
@@ -115,5 +108,47 @@ func checkMembers(t *testing.T, want map[string]string) {
 	}
 	if len(want) != 0 {
 		t.Fatal(want)
+	}
+}
+
+func memberArchive(t *testing.T, entries map[string]string, unflagged bool) []byte {
+	t.Helper()
+	var buf bytes.Buffer
+	w := zip.NewWriter(&buf)
+	for name, data := range entries {
+		dst, err := w.CreateHeader(&zip.FileHeader{Name: name, NonUTF8: unflagged})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := io.WriteString(dst, data); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+func TestReadUTF8Names(t *testing.T) {
+	c := setup(t, `[ "$2" = -UU ] || exit 10
+case "$1" in
+-Z1) echo café.txt ;;
+-p) printf content ;;
+-n) printf content > "$6/café.txt" ;;
+*) exit 11 ;;
+esac`)
+	if err := os.WriteFile("in.zip", memberArchive(t, map[string]string{"café.txt": "content"}, false), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for op, args := range map[string][]string{"list": {"in.zip"}, "entry": {"in.zip", "café.txt"}, "extract": {"in.zip", "out"}} {
+		c.Path, c.Args = "zip "+op, args
+		if v := m.Registry().Decide(handle(t.Context(), c)); v.Exit != 0 {
+			t.Errorf("%s: %v", op, v)
+		}
 	}
 }

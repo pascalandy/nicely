@@ -32,7 +32,7 @@ func (j Job) Extract(ctx context.Context, c provider.Call) (*contract.Outcome, e
 		return nil, e
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	end, bad := wrap.Exec(ctx, c, j.program("unzip", "-n", "-qq", platform.FileArg(j.Archive), "-d", dir))
+	end, bad := wrap.Exec(ctx, c, j.unzip("-n", "-qq", platform.FileArg(j.Archive), "-d", dir))
 	if bad != nil {
 		return bad, nil
 	}

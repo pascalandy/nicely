@@ -39,6 +39,16 @@ func (j Job) program(name string, args ...string) wrap.Program {
 	return wrap.Program{Name: name, Manifest: j.Manifest, Args: args, Timeout: 2 * time.Minute, Env: map[string]string{"LC_ALL": "C", "ZIP": "", "ZIPOPT": "", "UNZIP": "", "UNZIPOPT": "", "ZIPINFO": "", "ZIPINFOOPT": ""}}
 }
 
+// UnZip 6 escapes flagged names under LC_ALL=C. Read the literal UTF-8
+// bytes already checked by names. ZipInfo mode requires -Z first.
+func (j Job) unzip(flag string, args ...string) wrap.Program {
+	options := []string{flag}
+	if j.hasUTF8Names() {
+		options = append(options, "-UU")
+	}
+	return j.program("unzip", append(options, args...)...)
+}
+
 func literal(s string) bool {
 	return utf8.ValidString(s) && !strings.ContainsAny(s, "*?[]\\\r\n\x00") && !strings.HasPrefix(s, "-") && fs.ValidPath(s) && s != "."
 }
@@ -150,7 +160,7 @@ func (j *Job) Prepare(ctx context.Context, c provider.Call) (*contract.Outcome, 
 
 func (j Job) Read(ctx context.Context, c provider.Call) ([]byte, *contract.Outcome, error) {
 	flag := map[string]string{"list": "-Z1", "entry": "-p", "test": "-tqq", "check": "-T"}[j.Op]
-	p := j.program("unzip", flag, platform.FileArg(j.Archive))
+	p := j.unzip(flag, platform.FileArg(j.Archive))
 	if j.Op == "entry" {
 		p.Args = append(p.Args, j.Item)
 	}
