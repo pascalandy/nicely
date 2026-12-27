@@ -1,0 +1,16 @@
+format_version = 1
+contract_version = 1
+domain = "programcheck"
+
+[[commands]]
+path = "programcheck"
+summary = "root"
+
+[[commands]]
+path = "programcheck features"
+summary = "group"
+effects = {}
+
+[[commands]]
+path = "programcheck features show"
+summary = "leaf"

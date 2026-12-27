@@ -33,7 +33,7 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], S7
 | S68 | The host reserves the last 2 seconds of its 15-second cancellation budget for handler cleanup, after force-stopping descendants, including cleanup children. The final deadline still kills an unresponsive handler | [Cancellation][programs] | [runner cleanup][cleanup], [host dispatch][dispatch], [staged cleanup scenario][staged-test], [real-host stress driver][staged-stress], [stubborn handler control][cancel-stubborn] |
 | S69 | Give both streams of one child one writer, or share only *os.File or io.Discard, so two goroutines never race | [Analyzers][analyzers] | [sharedstream test][sharedstream-test], [template recipes test][template-recipes-test], partial: no writer-variable flow |
 | S70 | Run ends a program only through the moves of `next` in phases.go. That table alone decides how an end of ctx, the limit, or the exit ends the program | [phases.go][phases] | [phases test][phases-test], [runner phases model][runner-model] |
-| S73 | Child environment fields reject direct caller copies. Filesystem lookups reject immediate cleaning and walks with an appended slash | [Analyzers][analyzers] | [Boundary analyzer](../../../sdk/analysis/boundary/boundary.go), [cases](../../../sdk/analysis/boundary/boundary_test.go) |
+| S73 | Reject raw child environments, inconsistent path splitting, cleaned split directories and walks with an appended slash | [Analyzers][analyzers] | [Boundary analyzer](../../../sdk/analysis/boundary/boundary.go), [cases](../../../sdk/analysis/boundary/boundary_test.go) |
 
 [proctree]: ../../../sdk/platform/proctree.go
 [platform-file]: ../../../sdk/platform/file_test.go

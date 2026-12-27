@@ -23,20 +23,21 @@ func run(pass *analysis.Pass) (any, error) {
 		if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "_test.go") {
 			continue
 		}
+		facts := collect(pass, file)
 		for node := range ast.Preorder(file) {
 			switch n := node.(type) {
 			case *ast.KeyValueExpr:
 				if key, ok := n.Key.(*ast.Ident); ok {
-					checkEnv(pass, key, n.Value)
+					facts.checkEnv(pass, key, n.Value)
 				}
 			case *ast.AssignStmt:
 				for i, lhs := range n.Lhs {
 					if field, ok := ast.Unparen(lhs).(*ast.SelectorExpr); ok && i < len(n.Rhs) {
-						checkEnv(pass, field.Sel, n.Rhs[i])
+						facts.checkEnv(pass, field.Sel, n.Rhs[i])
 					}
 				}
 			case *ast.CallExpr:
-				checkPath(pass, n)
+				facts.checkPath(pass, n)
 			}
 		}
 	}
@@ -52,7 +53,79 @@ func called(pass *analysis.Pass, expr ast.Expr) string {
 	return ""
 }
 
-func checkEnv(pass *analysis.Pass, key *ast.Ident, value ast.Expr) {
+type facts struct {
+	initial     map[types.Object]ast.Expr
+	stat, split map[types.Object]bool
+}
+
+func object(pass *analysis.Pass, expr ast.Expr) types.Object {
+	if id, ok := ast.Unparen(expr).(*ast.Ident); ok {
+		return pass.TypesInfo.ObjectOf(id)
+	}
+	return nil
+}
+
+func collect(pass *analysis.Pass, file *ast.File) facts {
+	f := facts{map[types.Object]ast.Expr{}, map[types.Object]bool{}, map[types.Object]bool{}}
+	for node := range ast.Preorder(file) {
+		switch n := node.(type) {
+		case *ast.CallExpr:
+			if called(pass, n) == "os.Stat" {
+				if obj := object(pass, n.Args[0]); obj != nil {
+					f.stat[obj] = true
+				}
+			}
+		case *ast.AssignStmt:
+			for i, lhs := range n.Lhs {
+				obj := object(pass, lhs)
+				if obj == nil {
+					continue
+				}
+				delete(f.initial, obj)
+				delete(f.split, obj)
+				if id, ok := lhs.(*ast.Ident); !ok || pass.TypesInfo.Defs[id] == nil {
+					continue
+				}
+				if len(n.Rhs) == len(n.Lhs) {
+					f.initial[obj] = n.Rhs[i]
+				}
+				if i == 0 && called(pass, n.Rhs[0]) == "path/filepath.Split" {
+					f.split[obj] = true
+				}
+			}
+		case *ast.ValueSpec:
+			if len(n.Names) == len(n.Values) {
+				for i, id := range n.Names {
+					if obj := pass.TypesInfo.Defs[id]; obj != nil && obj.Parent() != pass.Pkg.Scope() {
+						f.initial[obj] = n.Values[i]
+					}
+				}
+			}
+		}
+	}
+	return f
+}
+
+func (f facts) raw(pass *analysis.Pass, expr ast.Expr) bool {
+	if init := f.initial[object(pass, expr)]; init != nil {
+		return f.raw(pass, init)
+	}
+	switch called(pass, expr) {
+	case "os.Environ", "syscall.Environ":
+		return true
+	}
+	call, ok := ast.Unparen(expr).(*ast.CallExpr)
+	if !ok {
+		return false
+	}
+	fn, ok := object(pass, call.Fun).(*types.Builtin)
+	if !ok || fn.Name() != "append" {
+		return false
+	}
+	return f.raw(pass, call.Args[0]) || call.Ellipsis.IsValid() && f.raw(pass, call.Args[1])
+}
+
+func (f facts) checkEnv(pass *analysis.Pass, key *ast.Ident, value ast.Expr) {
 	if key.Name != "Env" {
 		return
 	}
@@ -62,23 +135,35 @@ func checkEnv(pass *analysis.Pass, key *ast.Ident, value ast.Expr) {
 	}
 	switch field.Pkg().Path() {
 	case "os/exec", "github.com/pascalandy/nicely/sdk/runner":
-		switch called(pass, value) {
-		case "os.Environ", "syscall.Environ":
+		if f.raw(pass, value) {
 			pass.Reportf(value.Pos(), "raw child environment: filter the caller with runner.Environ")
 		}
 	}
 }
 
-func checkPath(pass *analysis.Pass, call *ast.CallExpr) {
+func (f facts) checkPath(pass *analysis.Pass, call *ast.CallExpr) {
 	if len(call.Args) == 0 {
 		return
 	}
 	arg := ast.Unparen(call.Args[0])
-	switch called(pass, call) {
-	case "os.Stat", "os.Lstat", "os.Open", "os.OpenFile", "os.ReadFile", "os.ReadDir", "path/filepath.Split", "path/filepath.EvalSymlinks":
-		if called(pass, arg) == "path/filepath.Clean" {
-			pass.Reportf(arg.Pos(), "cleaning before lookup can change link/..: keep the original path")
+	switch name := called(pass, call); name {
+	case "os.ReadDir", "path/filepath.Split":
+		if called(pass, arg) != "path/filepath.Clean" {
+			return
 		}
+		path := ast.Unparen(arg.(*ast.CallExpr).Args[0])
+		if name == "os.ReadDir" {
+			add, ok := path.(*ast.BinaryExpr)
+			if !ok || add.Op != token.ADD || !f.split[object(pass, add.X)] {
+				return
+			}
+			if suffix := pass.TypesInfo.Types[add.Y].Value; suffix == nil || suffix.ExactString() != `"."` {
+				return
+			}
+		} else if !f.stat[object(pass, path)] {
+			return
+		}
+		pass.Reportf(arg.Pos(), "cleaning before lookup can change link/..: keep the original path")
 	case "path/filepath.Walk", "path/filepath.WalkDir":
 		if add, ok := arg.(*ast.BinaryExpr); ok && add.Op == token.ADD {
 			if suffix := pass.TypesInfo.Types[add.Y].Value; suffix != nil && suffix.ExactString() == `"/"` {

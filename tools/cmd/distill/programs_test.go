@@ -1,22 +1,50 @@
 package main
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
-	"go/ast"
-	"go/parser"
-	"go/token"
-	"io/fs"
+	"maps"
 	"os"
+	"os/exec"
 	"path/filepath"
-	"strconv"
+	"slices"
 	"strings"
 	"testing"
 
-	"github.com/BurntSushi/toml"
 	"github.com/pascalandy/nicely/tools/cmd/distill/inventory"
 )
 
+type providerCode struct {
+	Commands map[string]bool
+	Programs []string
+	Names    map[string]string
+}
+
 func TestProviderPrograms(t *testing.T) {
+	// The root module owns the SDK. Run one typed inspection for the entire catalog.
+	cmd := exec.CommandContext(t.Context(), "go", "run", "tools/cmd/distill/testdata/inspect.go")
+	cmd.Dir = "../../.."
+	cmd.Stderr = os.Stderr
+	data, err := cmd.Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var catalog map[string]providerCode
+	if err := json.Unmarshal(data, &catalog); err != nil {
+		t.Fatal(err)
+	}
+	t.Run("declarations", func(t *testing.T) {
+		code := catalog["testdata/programcheck"]
+		want := []string{"assignment", "command", "constant", "context", "declared", "literal", "lookup", "positional", "probe", "runner-assignment", "variable"}
+		if got := slices.Sorted(maps.Keys(code.Names)); !slices.Equal(got, want) {
+			t.Errorf("program uses %v, want %v", got, want)
+		}
+		// Effects are present only on the group.
+		if code.Commands["programcheck features"] || !code.Commands["programcheck features show"] {
+			t.Errorf("wrong executable commands: %v", code.Commands)
+		}
+	})
 	const parent = "../../../providers"
 	entries, err := os.ReadDir(parent)
 	if err != nil || len(entries) == 0 {
@@ -24,9 +52,10 @@ func TestProviderPrograms(t *testing.T) {
 	}
 	// These providers predate proof inventories or still need approved helper versions.
 	baseline := map[string]string{
-		"agent missing inventory.toml":        "original agent provider, outside distillation",
+		"agent inventory lacks codex":         "original agent provider, outside distillation",
 		"skill missing inventory.toml":        "bundled skill provider, outside distillation",
-		"transcript missing inventory.toml":   "original transcript provider, outside distillation",
+		"transcript inventory lacks uv":       "original transcript provider, outside distillation",
+		"transcript inventory lacks python3":  "original transcript interpreter, outside distillation",
 		"autoeditor inventory lacks yt-dlp":   "URL downloads need a pinned downloader",
 		"editly inventory lacks ffmpeg":       "rendering needs a pinned encoder",
 		"editly inventory lacks ffprobe":      "rendering needs a pinned media probe",
@@ -39,20 +68,25 @@ func TestProviderPrograms(t *testing.T) {
 		if entry.Type()&os.ModeSymlink != 0 {
 			t.Errorf("linked provider: %s", entry.Name())
 		}
-		if entry.IsDir() {
-			name := entry.Name()
-			dir := filepath.Join(parent, name)
-			missing, err := programGaps(dir)
-			if err != nil {
-				t.Errorf("%s: %v", name, err)
+		if !entry.IsDir() {
+			continue
+		}
+		name := entry.Name()
+		code, ok := catalog["providers/"+name]
+		if !ok {
+			t.Errorf("%s: no production Go package", name)
+			continue
+		}
+		missing, err := programGaps(filepath.Join(parent, name), code)
+		if err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		for _, gap := range missing {
+			key := name + " " + gap
+			if _, ok := baseline[key]; !ok {
+				t.Error(key)
 			}
-			for _, gap := range missing {
-				key := name + " " + gap
-				if _, ok := baseline[key]; !ok {
-					t.Error(key)
-				}
-				delete(baseline, key)
-			}
+			delete(baseline, key)
 		}
 	}
 	for key, reason := range baseline {
@@ -60,80 +94,22 @@ func TestProviderPrograms(t *testing.T) {
 	}
 }
 
-func TestProgramDeclarations(t *testing.T) {
-	dir := t.TempDir()
-	write := func(name, data string) {
-		t.Helper()
-		if err := os.WriteFile(filepath.Join(dir, name), []byte(data), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
-	data, err := os.ReadFile("../../../providers/avifenc/inventory.toml")
-	if err != nil {
-		t.Fatal(err)
-	}
-	write("inventory.toml", string(data))
-	write("progress.toml", "skill='"+strings.Repeat("a", 40)+"'\nwaves=[{id=1,chosen='all'}]\n[[jobs]]\nid='encode'\nsource='avifenc'\nclass='command'\nstatus='missing'\n")
-	write("main.go", `package demo
-import child "os/exec"
-func run(){ child.LookPath("avifdec"); _ = "unrelated" }`)
-	const manifest = "[programs.avifenc]\n[programs.avifdec]\n[[commands]]\nrequires = { bins = ['avifenc', 'avifdec'] }\n"
-	for _, tc := range []struct{ text, want string }{
-		{manifest, ""},
-		{strings.ReplaceAll(manifest, "[programs.avifdec]", ""), "declare avifdec"},
-		{strings.ReplaceAll(manifest, ", 'avifdec'", ""), "no command requires avifdec"},
-		{manifest + "[programs.extra]\n", "inventory lacks extra"},
-	} {
-		write("manifest.toml", tc.text)
-		gaps, err := programGaps(dir)
-		if err != nil || (tc.want == "" && len(gaps) > 0) || !strings.Contains(strings.Join(gaps, " "), tc.want) {
-			t.Errorf("%q: %v, %v", tc.want, gaps, err)
-		}
-	}
-	write("main.go", "broken")
-	if _, err := programGaps(dir); err == nil {
-		t.Error("malformed source passed")
-	}
-}
-
-func programGaps(dir string) ([]string, error) {
-	var manifest struct {
-		Programs map[string]struct{}
-		Commands []struct {
-			Path     string
-			Effects  map[string]any
-			Requires struct{ Bins []string }
-		}
-	}
-	if _, err := toml.DecodeFile(filepath.Join(dir, "manifest.toml"), &manifest); err != nil {
-		return nil, err
-	}
+func programGaps(dir string, code providerCode) ([]string, error) {
 	var gaps []string
-	commands := map[string]bool{}
-	required := map[string]bool{}
-	for _, cmd := range manifest.Commands {
-		commands[cmd.Path] = cmd.Effects != nil
-		for _, name := range cmd.Requires.Bins {
-			required[name] = true
-		}
-	}
-	for name := range manifest.Programs {
-		if !required[name] {
-			gaps = append(gaps, "no command requires "+name)
-		}
-	}
-	names, err := programNames(dir)
-	if err != nil {
-		return nil, err
-	}
-	for name, pos := range names {
-		if _, ok := manifest.Programs[name]; !ok {
+	for name, pos := range code.Names {
+		if !slices.Contains(code.Programs, name) {
 			gaps = append(gaps, fmt.Sprintf("%s: declare %s in manifest.toml", pos, name))
 		}
 	}
 	data, err := os.ReadFile(filepath.Join(dir, "inventory.toml"))
-	if os.IsNotExist(err) {
-		return append(gaps, "missing inventory.toml"), nil
+	if errors.Is(err, os.ErrNotExist) {
+		if len(code.Programs) == 0 {
+			gaps = append(gaps, "missing inventory.toml")
+		}
+		for _, name := range code.Programs {
+			gaps = append(gaps, "inventory lacks "+name)
+		}
+		return gaps, nil
 	}
 	if err != nil {
 		return nil, err
@@ -144,106 +120,70 @@ func programGaps(dir string) ([]string, error) {
 	}
 	programs := inv.ProgramVersions()
 	programs[inv.Tool.Executable] = inv.Tool.Version
-	for name := range manifest.Programs {
+	for _, name := range code.Programs {
 		if _, ok := programs[name]; !ok {
 			gaps = append(gaps, "inventory lacks "+name)
 		}
 	}
 	for name := range programs {
-		if _, ok := manifest.Programs[name]; !ok {
+		if !slices.Contains(code.Programs, name) {
 			gaps = append(gaps, "manifest lacks "+name)
 		}
 	}
-	return gaps, commandJobs(dir, commands)
+	return gaps, commandJobs(dir, code.Commands)
 }
 
-func programNames(dir string) (map[string]token.Position, error) {
-	names := map[string]token.Position{}
-	files := 0
-	set := token.NewFileSet()
-	err := filepath.WalkDir(dir, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		if entry.IsDir() && entry.Name() == "testdata" {
-			return filepath.SkipDir
-		}
-		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
-			return nil
-		}
-		files++
-		file, err := parser.ParseFile(set, path, nil, parser.SkipObjectResolution)
-		if err != nil {
-			return err
-		}
-		imports := map[string]string{}
-		for _, imp := range file.Imports {
-			pkg, err := strconv.Unquote(imp.Path.Value)
-			if err != nil {
-				return err
-			}
-			name := filepath.Base(pkg)
-			if imp.Name != nil {
-				name = imp.Name.Name
-			}
-			imports[name] = pkg
-		}
-		for node := range ast.Preorder(file) {
-			if lit, ok := programName(node, imports).(*ast.BasicLit); ok && lit.Kind == token.STRING {
-				name, err := strconv.Unquote(lit.Value)
-				if err != nil {
-					return err
-				}
-				names[name] = set.Position(lit.Pos())
-			}
-		}
-		return nil
-	})
-	if err == nil && files == 0 {
-		return nil, fmt.Errorf("no production Go files in %s", dir)
-	}
-	return names, err
-}
-
-func programName(node ast.Node, imports map[string]string) ast.Expr {
-	qualified := func(expr ast.Expr) string {
-		if sel, ok := expr.(*ast.SelectorExpr); ok {
-			if pkg, ok := sel.X.(*ast.Ident); ok {
-				return imports[pkg.Name] + "." + sel.Sel.Name
-			}
-		}
-		return ""
-	}
-	const sdk = "github.com/pascalandy/nicely/sdk/"
-	switch n := node.(type) {
-	case *ast.CallExpr:
-		switch qualified(n.Fun) {
-		case "os/exec.LookPath", "os/exec.Command":
-			if len(n.Args) > 0 {
-				return n.Args[0]
-			}
-		case "os/exec.CommandContext", sdk + "runner.CheckProgram":
-			if len(n.Args) > 1 {
-				return n.Args[1]
-			}
-		}
-	case *ast.CompositeLit:
-		field := ""
-		switch qualified(n.Type) {
-		case sdk + "wrap.Program":
-			field = "Name"
-		case sdk + "runner.Program":
-			field = "Path"
-		default:
-			return nil
-		}
-		for _, elt := range n.Elts {
-			if kv, ok := elt.(*ast.KeyValueExpr); ok {
-				if key, ok := kv.Key.(*ast.Ident); ok && key.Name == field {
-					return kv.Value
-				}
-			}
+func TestProgramDeclarations(t *testing.T) {
+	dir := t.TempDir()
+	check := func(code providerCode, want ...string) {
+		t.Helper()
+		gaps, err := programGaps(dir, code)
+		slices.Sort(gaps)
+		if err != nil || !slices.Equal(gaps, want) {
+			t.Errorf("got %v, %v, want %v", gaps, err, want)
 		}
 	}
-	return nil
+	check(providerCode{}, "missing inventory.toml")
+	check(providerCode{Programs: []string{"codex", "extra"}}, "inventory lacks codex", "inventory lacks extra")
+	write := func(name string, data []byte) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(dir, name), data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	data, err := os.ReadFile("../../../providers/avifenc/inventory.toml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("inventory.toml", data)
+	code := providerCode{Programs: []string{"avifenc", "avifdec"}, Names: map[string]string{"avifdec": "main.go:1"}}
+	if _, err := programGaps(dir, code); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("absent progress: %v", err)
+	}
+	write("progress.toml", []byte("broken"))
+	if _, err := programGaps(dir, code); err == nil {
+		t.Error("malformed progress passed")
+	}
+	write("progress.toml", []byte("skill='"+strings.Repeat("a", 40)+"'"+`
+waves=[{id=1,chosen='all'}]
+[[jobs]]
+id='encode'
+source='avifenc'
+class='command'
+command='avifenc encode'
+status='implemented'
+owner='tester'
+wave=1
+`))
+	if _, err := programGaps(dir, code); err == nil || !strings.Contains(err.Error(), "executable manifest command") {
+		t.Errorf("absent command passed: %v", err)
+	}
+	code.Commands = map[string]bool{"avifenc encode": true}
+	check(code)
+	code.Programs = []string{"avifenc", "extra"}
+	check(code, "inventory lacks extra", "main.go:1: declare avifdec in manifest.toml", "manifest lacks avifdec")
+	write("inventory.toml", []byte("broken"))
+	if _, err := programGaps(dir, code); err == nil {
+		t.Error("malformed inventory passed")
+	}
 }

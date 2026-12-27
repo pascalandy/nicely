@@ -30,7 +30,10 @@ Contract Markdown also selects uncached assertions in `internal/cli`, `sdk/contr
 Exact architecture and core-spec Markdown select uncached `internal/cli` assertions.
 Documentation assertions skip separate build, format, lint, and vet phases. A Go demand restores those phases.
 Plan JSON admission preserves existing policy. It adds no syntax or semantic validator, and limits skips `plan/`.
-A change to provider production Go files also selects the uncached distillation tests, which read program names.
+A change to provider production Go files selects the uncached distillation tests.
+They read program declarations, field assignments, executable lookups and probes, including positional literals, string constants and variables with one constant initializer.
+Review names that depend on control flow, indirect calls, reassignment or a different build.
+Each inventory exception names the exact provider and program. A provider with no programs can lack an inventory only by explicit exception.
 Changes to provider progress, inventory, selection or the selection digest run the [offline record tests](../contract/distillation-records.md#offline-validation) without caching.
 Full checks run the same tests for the complete catalog.
 Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.

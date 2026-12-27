@@ -28,7 +28,7 @@ Historical records without versions retain their legacy format until explicitly 
 
 ## Offline validation
 
-Tests match Go program literals to manifest programs, required bins and inventories.
+Tests match Go program names to manifest programs, required bins and inventories.
 Blocked jobs name planned commands. Implemented and tested command jobs name executable commands.
 
 Run `just distill verify --offline qpdf` for one provider or `just distill verify --offline --all` for the catalog.

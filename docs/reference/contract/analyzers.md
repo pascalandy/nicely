@@ -24,11 +24,13 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 |---|---|---|---|
 | `callerenv` | `os.Environ` or `syscall.Environ` in `sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, and their child packages, outside the exact allowed readers below | An [owned run](owned-runs.md) | The parent of 09809608 |
 | `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` or `io.Discard` | One writer value for both streams | #564, at b01764a0 |
-| `boundary` | Raw `os.Environ` or `syscall.Environ` assigned to a child, or lexical cleaning immediately before filesystem lookup or splitting | Filter with `runner.Environ`. Preserve link and parent components until lookup | 05fe4802a, 045c142b0, 2c1b5b428 |
+| `boundary` | Raw `os.Environ` or `syscall.Environ` assigned to a child, or the path patterns below | Filter with `runner.Environ`. Preserve link and parent components until lookup | 05fe4802a, 045c142b0, 2c1b5b428 |
 
 **boundary.** The environment check reads direct assignments and keyed literals of `exec.Cmd` and `runner.Program`.
-It cannot follow an intermediate variable or implicit inheritance.
-The path check rejects `filepath.Clean` passed directly to a filesystem lookup or `filepath.Split`.
+It follows built-in `append` and local values with a single initializer. Reassignments, helper calls and implicit inheritance need review.
+The path check flags splitting a cleaned name while inspecting the original with `os.Stat`.
+It flags `os.ReadDir(filepath.Clean(dir + "."))` when `dir` comes from `filepath.Split`.
+It permits cleaning before `Lstat`, where a trailing slash can hide the link itself.
 It also rejects a slash appended to the root of `filepath.Walk` or `filepath.WalkDir`.
 These walkers clean child paths even when the root ends with a slash. A link followed by `..` can then select another folder.
 Use `os.ReadDir` and preserve the supplied prefix when descending.
