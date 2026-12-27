@@ -254,6 +254,12 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 // A nil map means the folder did not exist.
 func OutputEntries(dir string) (map[string]fs.FileInfo, error) {
 	entries, err := os.ReadDir(dir)
+	if errors.Is(err, fs.ErrPermission) {
+		// An unlistable directory may still allow exclusive creation, never replacement.
+		if info, e := os.Stat(dir); e == nil && info.IsDir() {
+			return map[string]fs.FileInfo{}, nil
+		}
+	}
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}

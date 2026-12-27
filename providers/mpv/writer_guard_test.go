@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -70,7 +71,7 @@ func TestFrameHardLinks(t *testing.T) {
 }
 
 func TestFrameDirectory(t *testing.T) {
-	for _, kind := range []string{"new", "trailing slash", "readonly parent", "retarget", "existing link", "dangling link"} {
+	for _, kind := range []string{"new", "trailing slash", "linked parent", "write only", "readonly parent", "retarget", "existing link", "dangling link"} {
 		t.Run(kind, func(t *testing.T) {
 			d := t.TempDir()
 			for _, name := range []string{"a", "b"} {
@@ -82,6 +83,25 @@ func TestFrameDirectory(t *testing.T) {
 				t.Fatal(err)
 			}
 			out := d + "/current/frames"
+			if kind == "linked parent" {
+				if err := os.Mkdir(d+"/a/sub", 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink("a/sub", d+"/link"); err != nil {
+					t.Fatal(err)
+				}
+				out = d + "/link/../frames"
+			}
+			if kind == "write only" {
+				if err := os.Mkdir(out, 0o300); err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() {
+					if err := os.Chmod(out, 0o700); err != nil {
+						t.Error(err)
+					}
+				})
+			}
 			if kind == "trailing slash" {
 				out += "/"
 			}
@@ -139,7 +159,7 @@ func TestFrameDirectory(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if len(result.Files) != 1 || result.Files[0] != filepath.Join(out, "00000001.png") {
+			if len(result.Files) != 1 || result.Files[0] != strings.TrimRight(out, "/")+"/00000001.png" {
 				t.Errorf("returned frame names: %v", result.Files)
 			}
 			if b, e := os.ReadFile(out + "/00000001.png"); e != nil || string(b) != "png\n" {

@@ -42,7 +42,6 @@ var missingWritersAM = map[string]string{
 	"gpsbabel":        "filter, last-position, merge, tag-photo",
 	"graphicsmagick":  "batch, combine, composite, conjure, convert, difference, mogrify, montage",
 	"gzip":            "compress, decompress",
-	"handbrake":       "preset write",
 	"himalaya":        "attachment download, flag add, flag remove, flag set, message add, message compose, message copy, message delete, message forward, message move, message reply",
 	"hledger":         "catchup, import",
 	"hunspell":        "learn",
