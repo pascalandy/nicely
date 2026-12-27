@@ -86,6 +86,7 @@ func TestFailures(t *testing.T) {
 		{"wal", goodSQL, goodCLI, "THINGSCLI_WAL_INVALID", 2},
 		{"schema", "printf 'ok\\n0\\n'", goodCLI, "THINGSCLI_SCHEMA", 2},
 		{"corrupt", "echo database disk image is malformed >&2; exit 1", goodCLI, "THINGSCLI_INVALID", 2},
+		{"malformed", "echo malformed database schema >&2; exit 1", goodCLI, "THINGSCLI_INVALID", 2},
 		{"tag", goodSQL, "echo 'ValueError: Unrecognized tag type:' >&2; exit 1", "THINGSCLI_TAG", 2},
 		{"no-cli", goodSQL, "", contract.PrereqMissing, 78},
 		{"no-sql", "", goodCLI, contract.PrereqMissing, 78},

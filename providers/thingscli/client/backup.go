@@ -102,10 +102,11 @@ func backup(ctx context.Context, c provider.Call, sql wrap.Program, dir string) 
 	if stage(ctx, src, staged) != nil {
 		return "", fail(c, "THINGSCLI_WAL", "wal")
 	}
-	if !validJournal(staged) {
+	var j journal
+	if !j.valid(staged, src) {
 		return "", fail(c, "THINGSCLI_WAL_INVALID", "wal_invalid")
 	}
-	if problem := snapshot(c, staged); problem != nil {
+	if problem := snapshot(c, staged, &j); problem != nil {
 		return "", problem
 	}
 	path := filepath.Join(dir, "copy.sqlite")
@@ -117,7 +118,7 @@ func backup(ctx context.Context, c provider.Call, sql wrap.Program, dir string) 
 	if r.Exit != 0 {
 		return "", failure(c, r)
 	}
-	if problem = snapshot(c, path); problem != nil {
+	if problem = snapshot(c, path, &journal{}); problem != nil {
 		return "", problem
 	}
 	return path, integrity(ctx, c, sql, path)
@@ -129,6 +130,7 @@ var diagnostics = []struct {
 	code    contract.Code
 	key     string
 }{
+	{"malformed database schema", "THINGSCLI_INVALID", "invalid"},
 	{"database disk image is malformed", "THINGSCLI_INVALID", "invalid"},
 	{"ValueError: Unrecognized tag type:", "THINGSCLI_TAG", "tag"},
 }

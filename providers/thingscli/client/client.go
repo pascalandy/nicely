@@ -28,7 +28,7 @@ func fail(c provider.Call, code contract.Code, key string) *contract.Outcome {
 	return &o
 }
 
-func snapshot(c provider.Call, path string) *contract.Outcome {
+func snapshot(c provider.Call, path string, j *journal) *contract.Outcome {
 	if err := platform.CheckRegularInput(path); err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
 			return fail(c, "THINGSCLI_MISSING", "missing")
@@ -47,7 +47,16 @@ func snapshot(c provider.Call, path string) *contract.Outcome {
 	if page == 1 {
 		page = 65536
 	}
-	if err != nil || statErr != nil || string(h[:16]) != "SQLite format 3\x00" || page*int64(binary.BigEndian.Uint32(h[28:])) != info.Size() {
+	if err != nil || statErr != nil || string(h[:16]) != "SQLite format 3\x00" || page < 512 || page&(page-1) != 0 || info.Size()%page != 0 {
+		return fail(c, "THINGSCLI_INVALID", "invalid")
+	}
+	// A passive checkpoint can backfill the smaller header while a reader
+	// still pins the old file length. Require both sizes in the staged WAL.
+	pages := binary.BigEndian.Uint32(h[28:])
+	if j == nil || page*int64(pages) == info.Size() {
+		return nil
+	}
+	if j.shrinkTo != pages || j.shrinkFrom <= pages || int64(j.pageSize) != page || page*int64(j.shrinkFrom) != info.Size() {
 		return fail(c, "THINGSCLI_INVALID", "invalid")
 	}
 	return nil
@@ -155,7 +164,7 @@ func Read(ctx context.Context, c provider.Call, manifest []byte) (Result, *contr
 	if problem != nil {
 		return result, problem
 	}
-	if problem = snapshot(c, c.Args[0]); problem != nil {
+	if problem = snapshot(c, c.Args[0], nil); problem != nil {
 		return result, problem
 	}
 	cli := wrap.Program{Name: "things-cli", Manifest: manifest, OutputLimit: 16 << 20}
