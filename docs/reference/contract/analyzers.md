@@ -22,6 +22,7 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 
 | Rule | Refuses | Use instead | Past mistake |
 |---|---|---|---|
+| `markdownreader` | Independent fence or heading scans in Nicely checks | `sdk/markdown` | The parents of 447daa0a and 2363b86b |
 | `callerenv` | `os.Environ` or `syscall.Environ` in `sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, and their child packages, outside the exact allowed readers below | An [owned run](owned-runs.md) | The parent of 09809608 |
 | `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` or `io.Discard` | One writer value for both streams | #564, at b01764a0 |
 | `boundary` | Raw `os.Environ` or `syscall.Environ` assigned to a child, or the path patterns below | Filter with `runner.Environ`. Preserve link and parent components until lookup | 05fe4802a, 045c142b0, 2c1b5b428 |
@@ -42,6 +43,12 @@ Review other path operations, including `os.Readlink` or a walk on a cleaned roo
 
 The offline program check reads direct calls to `runner.Lookup`, `runner.CheckProgram` and `exec.LookPath` in provider code.
 It misses lookups through function variables, private wrappers with dynamic arguments, and programs resolved by another process.
+
+**markdownreader.** Repository checks read ATX headings and fenced code with the same line reader.
+A fence starts with at least three backticks or tildes after at most three spaces.
+A closing line holds only the same marker, at least as long, and optional spaces or tabs.
+An unclosed block reaches the end of the file.
+The analyzer checks constant marker arguments of string operations in the documentation, repository, and tools checks.
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
 Each new caller setting then needs a fix in each copy, as 17 past corrections did.

@@ -62,6 +62,7 @@ Each part has one owner: one package and one spec section.
 | 2 | Provider entry | One entry point that serves a provider as `ncly-<slug>` or bundled, the export of its sidecars, and its embedded workers | `sdk/provider/`, `sdk/internal/programs/` | [SDK](contract/sdk.md) |
 | 2 | Provider repository | The subcommands of the recipes that its spec lists | `sdk/providerrepo/` | [Provider repository](contract/provider-repository.md) |
 | 2 | Wrap helper | One program that a handler runs, such as a worker: its check, input, environment, captured output, and failures | `sdk/wrap/` | [Wrapped programs](contract/wrap.md) |
+| 2 | Markdown | Line numbers, headings, fences, links, code spans, and table cells for repository checks | `sdk/markdown/` | [Analyzers](contract/analyzers.md) |
 | 2 | Analyzers | The Go analyzers that core's `just lint` and `providerrepo check` run through `go vet -vettool` | `sdk/analysis/` | [Analyzers](contract/analyzers.md) |
 | 2 | Test kit | The tests of a provider repository: its checks, its scenarios, and an install into scratch folders | `sdk/providertest/` | [Test kit](contract/test-kit.md) |
 | 2 | TLC runner | The pinned TLC that checks the TLA+ models of a repository, and the record that `just check` reads | `sdk/verification/` | [Formal models](contract/formal-models.md) |
